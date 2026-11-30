@@ -4,7 +4,9 @@ namespace App\Livewire\Profiling;
 
 use App\Concerns\ProfilingRules;
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\CvServiceInterface;
 use App\Contracts\ProfilingServiceInterface;
+use App\Data\CvSectionData;
 use App\Enums\ActivityName;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
@@ -35,8 +37,10 @@ use Livewire\Component;
  * @property-read array<string, string> $locationOptions
  * @property-read array<string, mixed> $initialAnswers
  * @property-read string $storageKey
+ * @property-read User $profile
+ * @property-read Collection<int, CvSectionData> $cvSections
  */
-#[Title('Profiling')]
+#[Title('Profil Diri')]
 class Wizard extends Component
 {
     use ProfilingRules;
@@ -62,6 +66,9 @@ class Wizard extends Component
      */
     public const STORAGE_KEY = 'skular.profiling.wizard.v1';
 
+    #[Url(as: 'tab')]
+    public string $tab = 'profil';
+
     #[Url(as: 'step')]
     public int $step = 1;
 
@@ -77,6 +84,10 @@ class Wizard extends Component
      */
     public function mount(ProfilingServiceInterface $profiling_service, ActivityTrackerInterface $tracker): void
     {
+        if (! in_array($this->tab, ['profil', 'cv'], true)) {
+            $this->tab = 'profil';
+        }
+
         $this->answers = $profiling_service->values($this->user());
 
         if (! $this->user()->hasCompletedProfile()) {
@@ -267,6 +278,30 @@ class Wizard extends Component
     public function storageKey(): string
     {
         return self::STORAGE_KEY.':'.$this->user()->getKey();
+    }
+
+    /**
+     * Get the signed-in mentee profile with its cluster loaded for display.
+     */
+    #[Computed]
+    public function profile(): User
+    {
+        return $this->user()->loadMissing('cluster');
+    }
+
+    /**
+     * Get the CV sections sourced from practice answers when the CV tab is open.
+     *
+     * @return Collection<int, CvSectionData>
+     */
+    #[Computed]
+    public function cvSections(): Collection
+    {
+        if ($this->tab !== 'cv') {
+            return collect();
+        }
+
+        return app(CvServiceInterface::class)->sections($this->user());
     }
 
     /**

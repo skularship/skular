@@ -6,11 +6,11 @@
 
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
     <x-ui.section-heading
-        :eyebrow="__('Jelajahi beasiswa')"
+        :eyebrow="__('Eksplor beasiswa')"
         eyebrow-icon="magnifying-glass"
         level="1"
         :title="__('Semua Beasiswa')"
-        :description="__('Cari beasiswa yang cocok, lalu tambahkan ke daftar persiapanmu.')"
+        :description="__('Kepoin peluang beasiswa yang lagi buka, lalu masukin ke daftar targetmu!')"
     >
         <x-ui.pill :variant="$at_limit ? 'warning' : 'success'" icon="academic-cap" data-test="selection-count">
             {{ __(':count dari :max beasiswa dipilih', ['count' => $selected_count, 'max' => $max_selections]) }}

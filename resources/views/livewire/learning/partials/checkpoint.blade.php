@@ -1,20 +1,21 @@
-{{-- Final step: AI result label and the mandatory module feedback (score 1-5, hardest part, one open question, reason for a low score). "Kirim masukan & lanjut" stores the feedback and completes the module in one click. Only reachable once the checkpoint gate passes (enforced server side in ModulePlayer and ProgressService). --}}
+{{-- Final step: AI result label (when AI evaluation is enabled) and the mandatory module feedback. "Kirim masukan & lanjut" stores the feedback and completes the module in one click. --}}
 @php
     $submitted_forms = $forms->filter(fn ($form) => $responses->has($form->id))->count();
-    $score_label = \App\Enums\AiScoreLabel::tryFromScore($average_score);
+    $ai_evaluated = (bool) ($module->is_ai_evaluated ?? true);
+    $score_label = $ai_evaluated ? \App\Enums\AiScoreLabel::tryFromScore($average_score) : null;
     $is_low_score = $helpful_score !== null && $helpful_score <= $low_score_max;
-    $input_classes = 'block w-full rounded-2xl border-2 border-zinc-300 bg-white px-4 py-3 text-base text-zinc-800 transition focus:border-brand-teal focus:outline-hidden focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-600 dark:bg-white/10 dark:text-zinc-200';
+    $input_classes = 'block w-full rounded-2xl border-2 border-zinc-300 bg-white px-4 py-3 text-base text-zinc-800 transition focus:border-brand-teal focus:outline-hidden focus:ring-2 focus:ring-brand-teal/30';
 @endphp
 
 <div class="sk-rise flex flex-col gap-6">
     <div class="flex flex-col gap-2">
-        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-amber/25 px-2.5 py-1 text-xs font-bold text-brand-teal dark:text-brand-amber">
+        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-amber/25 px-2.5 py-1 text-xs font-bold text-brand-teal">
             <x-icons.app-icon name="flag" class="size-3.5" />
             {{ __('Checkpoint') }}
         </span>
-        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">{{ __('Kunci progresmu') }}</h2>
-        <p class="max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
-            {{ __('Isi masukan singkat tentang modul ini. Setelah terkirim, modul ditandai selesai dan modul berikutnya terbuka.') }}
+        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Kunci progres modulmu!') }}</h2>
+        <p class="max-w-2xl text-base text-zinc-600">
+            {{ __('Kasih masukan singkat dulu buat modul ini ya. Begitu terkirim, modul ini resmi beres dan modul selanjutnya langsung kebuka!') }}
         </p>
     </div>
 
@@ -24,28 +25,38 @@
             tone="peach"
             :label="__('Latihan praktik')"
             :value="$submitted_forms.'/'.$forms->count()"
-            :hint="__('form terkirim')"
+            :hint="__('form tersimpan')"
         />
 
-        <x-ui.stat
-            icon="sparkles"
-            tone="teal"
-            :label="__('Hasil penilaian AI')"
-            :value="$score_label?->label() ?? '—'"
-            :hint="$score_label?->hint() ?? __('belum ada penilaian')"
-        />
+        @if ($ai_evaluated)
+            <x-ui.stat
+                icon="sparkles"
+                tone="teal"
+                :label="__('Hasil penilaian AI')"
+                :value="$score_label?->label() ?? '—'"
+                :hint="$score_label?->hint() ?? __('belum ada penilaian')"
+            />
+        @else
+            <x-ui.stat
+                icon="shield-check"
+                tone="teal"
+                :label="__('Status jawaban')"
+                :value="$forms->isEmpty() ? '—' : __('Tersimpan')"
+                :hint="__('disimpan langsung tanpa penilaian AI')"
+            />
+        @endif
 
         <x-ui.stat
             icon="check-badge"
             :tone="$module_completed ? 'mint' : 'amber'"
             :label="__('Status checkpoint')"
             :value="$module_completed ? __('Selesai') : __('Belum dikunci')"
-            :hint="$module_completed ? __('modul selesai') : __('setelah masukan terkirim')"
+            :hint="$module_completed ? __('modul selesai') : __('terkunci setelah masukan dikirim')"
         />
     </div>
 
     @if ($module_completed)
-        <div class="relative overflow-hidden rounded-4xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-brand-amber/15 p-6 shadow-soft dark:border-emerald-500/30 dark:from-emerald-950/60 dark:to-brand-amber/5" data-test="module-completed">
+        <div class="relative overflow-hidden rounded-4xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-brand-amber/15 p-6 shadow-soft" data-test="module-completed">
             <div class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-brand-amber/25 blur-3xl" aria-hidden="true"></div>
 
             <div class="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -55,12 +66,12 @@
                     </span>
 
                     <div>
-                        <p class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300">{{ __('Modul selesai, bagus sekali! 🎉') }}</p>
-                        <p class="mt-1 text-base text-emerald-700/90 dark:text-emerald-300/90">
+                        <p class="text-lg font-extrabold text-emerald-700">{{ __('Modul selesai, keren banget! 🎉') }}</p>
+                        <p class="mt-1 text-base text-emerald-700/90">
                             @if ($next_module)
-                                {{ __('Modul ":title" sudah terbuka untukmu.', ['title' => $next_module->title]) }}
+                                {{ __('Modul ":title" udah kebuka buat kamu.', ['title' => $next_module->title]) }}
                             @else
-                                {{ __('Ini modul terakhirmu. Lanjutkan ke pendaftaran beasiswamu ya!') }}
+                                {{ __('Ini modul terakhirmu di jalur ini. Yuk lanjut gas persiapan pendaftaran beasiswamu!') }}
                             @endif
                         </p>
                     </div>
@@ -73,8 +84,8 @@
                         </x-actions.button>
                     @endif
 
-                    <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline" icon="map">
-                        {{ __('Lihat roadmap') }}
+                    <x-actions.link-button :href="route('roadmap.show')" wire:navigate variant="outline" icon="map">
+                        {{ __('Buka Daftar') }}
                     </x-actions.link-button>
                 </div>
             </div>
@@ -90,7 +101,7 @@
                     @if ($checkpoint_block === 'unsaved')
                         {{ trans_choice('Kerjakan :count latihan dulu|Kerjakan :count latihan dulu', $practice_pending, ['count' => $practice_pending]) }}
                     @else
-                        {{ __('Lihat status penilaian') }}
+                        {{ __('Cek status penilaian') }}
                     @endif
                 </x-actions.button>
             </div>
@@ -102,47 +113,47 @@
             <div class="flex items-start gap-3">
                 <x-ui.icon-badge icon="chat-bubble-left-right" tone="teal" />
                 <div>
-                    <p class="text-lg font-bold text-zinc-900 dark:text-white">{{ __('Masukan singkat untuk modul ini') }}</p>
-                    <p class="text-base text-zinc-600 dark:text-zinc-400">
-                        {{ __('Jawab dengan jujur, tidak ada jawaban yang salah. Masukanmu langsung kami pakai untuk memperbaiki Skular.') }}
+                    <p class="text-lg font-bold text-zinc-900">{{ __('Spill jujur pendapatmu soal modul ini') }}</p>
+                    <p class="text-base text-zinc-600">
+                        {{ __('Santai aja, nggak ada jawaban benar atau salah. Masukan jujurmu langsung ngebantu tim Skular bikin materi yang makin enak dipelajari.') }}
                     </p>
                 </div>
             </div>
 
             {{-- 1. Helpfulness, five large buttons --}}
             <fieldset class="flex flex-col gap-3">
-                <legend class="mb-3 text-base font-bold text-zinc-900 dark:text-white">
-                    {{ __('1. Seberapa membantu modul ini untuk persiapan beasiswamu?') }}
+                <legend class="mb-3 text-base font-bold text-zinc-900">
+                    {{ __('1. Seberapa ngebantu modul ini buat persiapan beasiswamu?') }}
                 </legend>
 
                 <div class="grid grid-cols-5 gap-2 sm:gap-3">
                     @foreach (range(1, 5) as $score)
-                        <label class="flex min-h-14 cursor-pointer items-center justify-center rounded-2xl border-2 border-zinc-300 bg-white text-xl font-extrabold text-zinc-700 transition hover:border-brand-teal/60 has-[:checked]:border-brand-teal has-[:checked]:bg-brand-teal has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal/40 dark:border-zinc-600 dark:bg-zinc-900/50 dark:text-zinc-200">
+                        <label class="flex min-h-14 cursor-pointer items-center justify-center rounded-2xl border-2 border-zinc-300 bg-white text-xl font-extrabold text-zinc-700 transition hover:border-brand-teal/60 has-[:checked]:border-brand-teal has-[:checked]:bg-brand-teal has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal/40">
                             <input type="radio" wire:model.live="helpful_score" value="{{ $score }}" class="sr-only" data-test="helpful-score-{{ $score }}">
                             {{ $score }}
                         </label>
                     @endforeach
                 </div>
 
-                <div class="flex justify-between text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                    <span>{{ __('Tidak membantu') }}</span>
-                    <span>{{ __('Sangat membantu') }}</span>
+                <div class="flex justify-between text-sm font-medium text-zinc-600">
+                    <span>{{ __('Kurang ngebantu') }}</span>
+                    <span>{{ __('Ngebantu banget!') }}</span>
                 </div>
 
                 @error('helpful_score')
-                    <p class="text-base font-medium text-red-700 dark:text-red-400" role="alert">{{ $message }}</p>
+                    <p class="text-base font-medium text-red-700" role="alert">{{ $message }}</p>
                 @enderror
             </fieldset>
 
             {{-- 2. Hardest part, chips --}}
             <fieldset class="flex flex-col gap-3">
-                <legend class="mb-3 text-base font-bold text-zinc-900 dark:text-white">
-                    {{ __('2. Bagian mana yang paling menyulitkan?') }}
+                <legend class="mb-3 text-base font-bold text-zinc-900">
+                    {{ __('2. Bagian mana yang paling bikin mikir keras atau bingung?') }}
                 </legend>
 
                 <div class="flex flex-wrap gap-2 sm:gap-3">
                     @foreach ($difficulty_options as $value => $label)
-                        <label class="flex min-h-12 cursor-pointer items-center rounded-full border-2 border-zinc-300 bg-white px-5 text-base font-semibold text-zinc-700 transition hover:border-brand-teal/60 has-[:checked]:border-brand-teal has-[:checked]:bg-brand-teal/10 has-[:checked]:text-brand-teal has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal/40 dark:border-zinc-600 dark:bg-zinc-900/50 dark:text-zinc-200">
+                        <label class="flex min-h-12 cursor-pointer items-center rounded-full border-2 border-zinc-300 bg-white px-5 text-base font-semibold text-zinc-700 transition hover:border-brand-teal/60 has-[:checked]:border-brand-teal has-[:checked]:bg-brand-teal/10 has-[:checked]:text-brand-teal has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal/40">
                             <input type="radio" wire:model="difficulty" value="{{ $value }}" class="sr-only" data-test="difficulty-{{ $value }}">
                             {{ $label }}
                         </label>
@@ -150,43 +161,43 @@
                 </div>
 
                 @error('difficulty')
-                    <p class="text-base font-medium text-red-700 dark:text-red-400" role="alert">{{ $message }}</p>
+                    <p class="text-base font-medium text-red-700" role="alert">{{ $message }}</p>
                 @enderror
             </fieldset>
 
             {{-- 3. Rotating open question --}}
             <div class="flex flex-col gap-2">
-                <label for="feedback-open-answer" class="text-base font-bold text-zinc-900 dark:text-white">
+                <label for="feedback-open-answer" class="text-base font-bold text-zinc-900">
                     {{ __('3. :question', ['question' => $open_question]) }}
                 </label>
                 <textarea
                     id="feedback-open-answer"
                     wire:model="open_answer"
                     rows="3"
-                    placeholder="{{ __('Tulis dengan kalimatmu sendiri, minimal :min karakter.', ['min' => $min_text_length]) }}"
+                    placeholder="{{ __('Ceritain pakai bahasamu sendiri, minimal :min karakter ya.', ['min' => $min_text_length]) }}"
                     class="{{ $input_classes }}"
                     data-test="open-answer"
                 ></textarea>
                 @error('open_answer')
-                    <p class="text-base font-medium text-red-700 dark:text-red-400" role="alert">{{ $message }}</p>
+                    <p class="text-base font-medium text-red-700" role="alert">{{ $message }}</p>
                 @enderror
             </div>
 
             {{-- 4. Only for a score of 1-3 --}}
             @if ($is_low_score)
                 <div class="flex flex-col gap-2" data-test="low-score-reason-field">
-                    <label for="feedback-low-score" class="text-base font-bold text-zinc-900 dark:text-white">
-                        {{ __('4. Apa yang bikin kurang membantu?') }}
+                    <label for="feedback-low-score" class="text-base font-bold text-zinc-900">
+                        {{ __('4. Apa nih yang bikin modul ini terasa kurang ngebantu?') }}
                     </label>
                     <textarea
                         id="feedback-low-score"
                         wire:model="low_score_reason"
                         rows="3"
-                        placeholder="{{ __('Ceritakan sejujurnya, minimal :min karakter.', ['min' => $min_text_length]) }}"
+                        placeholder="{{ __('Tulis jujur aja biar bisa kami perbaiki, minimal :min karakter.', ['min' => $min_text_length]) }}"
                         class="{{ $input_classes }}"
                     ></textarea>
                     @error('low_score_reason')
-                        <p class="text-base font-medium text-red-700 dark:text-red-400" role="alert">{{ $message }}</p>
+                        <p class="text-base font-medium text-red-700" role="alert">{{ $message }}</p>
                     @enderror
                 </div>
             @endif
@@ -201,10 +212,10 @@
                 <p class="text-base font-medium text-amber-700" role="alert">{{ $message }}</p>
             @enderror
 
-            <div class="flex flex-col gap-3 border-t border-brand-teal/10 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+            <div class="flex flex-col gap-3 border-t border-brand-teal/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
                 @unless ($module_completed)
                     <x-actions.button type="button" variant="outline" icon="arrow-left" wire:click="previousSection" loading="module.section">
-                        {{ __('Kembali ke praktik') }}
+                        {{ __('Kembali') }}
                     </x-actions.button>
                 @endunless
 
@@ -217,7 +228,7 @@
                     class="w-full sm:ms-auto sm:w-auto"
                     data-test="submit-feedback-continue"
                 >
-                    {{ $module_completed ? __('Kirim masukan') : __('Kirim masukan & lanjut') }}
+                    {{ $module_completed ? __('Perbarui masukan') : __('Kirim masukan & lanjut') }}
                 </x-actions.button>
             </div>
         </x-ui.card>

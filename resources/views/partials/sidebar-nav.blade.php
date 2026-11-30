@@ -10,8 +10,8 @@
             'label' => __('Ruang Belajar'),
             'links' => [
                 ['route' => 'dashboard', 'label' => __('Beranda'), 'icon' => 'home', 'pattern' => 'dashboard'],
-                ['route' => 'roadmap.show', 'label' => __('Roadmap Belajar'), 'icon' => 'map', 'pattern' => 'roadmap.show'],
-                ['route' => 'library.index', 'label' => __('Perpustakaan'), 'icon' => 'book-open', 'pattern' => 'library.*'],
+                ['route' => 'roadmap.show', 'label' => __('Daftar'), 'icon' => 'map', 'pattern' => 'roadmap.show'],
+                ['route' => 'library.index', 'label' => __('Latihan'), 'icon' => 'book-open', 'pattern' => 'library.*'],
                 ['route' => 'events.index', 'label' => __('Event'), 'icon' => 'video-camera', 'pattern' => 'events.*'],
                 ['route' => 'tryout.index', 'label' => __('Try Out IELTS'), 'icon' => 'academic-cap', 'pattern' => 'tryout.*'],
                 ['route' => 'iq.index', 'label' => __('Tes IQ Latihan'), 'icon' => 'light-bulb', 'pattern' => 'iq.*'],
@@ -28,8 +28,7 @@
         [
             'label' => __('Akun'),
             'links' => [
-                ['route' => 'profiling', 'label' => __('Profil & Profiling'), 'icon' => 'identification', 'pattern' => 'profiling'],
-                ['route' => 'cv.show', 'label' => __('CV Saya'), 'icon' => 'document-text', 'pattern' => 'cv.show'],
+                ['route' => 'profiling', 'label' => __('Profil Diri'), 'icon' => 'user-circle', 'pattern' => ['profiling', 'cv.show']],
                 ['route' => 'guide.index', 'label' => __('Panduan'), 'icon' => 'question-mark-circle', 'pattern' => 'guide.index'],
                 ['route' => 'support.index', 'label' => __('Bantuan'), 'icon' => 'lifebuoy', 'pattern' => 'support.index'],
             ],
@@ -38,7 +37,7 @@
 
     // Premium entry only while Premium is switched on (config/pricing.php).
     if (config('pricing.enabled')) {
-        array_splice($groups[2]['links'], 3, 0, [
+        array_splice($groups[2]['links'], 2, 0, [
             ['route' => 'vault.index', 'label' => __('Vault Dokumen'), 'icon' => 'document-text', 'pattern' => ['vault.*', 'checklist.*']],
             ['route' => 'payment.index', 'label' => __('Paket dan Tagihan'), 'icon' => 'star', 'pattern' => 'payment.*'],
         ]);
@@ -100,17 +99,17 @@
     @endforeach
 
     @if (! $user?->hasCompletedProfile())
-        <div class="rounded-2xl border border-brand-amber/50 bg-brand-amber/12 p-3 dark:border-brand-amber/25 dark:bg-brand-amber/5">
-            <p class="flex items-center gap-1.5 text-xs font-bold text-zinc-800 dark:text-zinc-100">
+        <div class="rounded-2xl border border-brand-amber/50 bg-brand-amber/12 p-3">
+            <p class="flex items-center gap-1.5 text-xs font-bold text-zinc-800">
                 <x-icons.app-icon name="sparkles" class="size-3.5 text-brand-orange" />
-                {{ __('Profil belum lengkap') }}
+                {{ __('Profil Diri belum lengkap') }}
             </p>
-            <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-                {{ __('Selesaikan profiling agar rekomendasi beasiswamu muncul.') }}
+            <p class="mt-1 text-xs text-zinc-600">
+                {{ __('Lengkapi dulu yuk biar rekomendasi beasiswamu langsung keluar.') }}
             </p>
 
             <x-actions.link-button :href="route('profiling')" wire:navigate size="sm" class="mt-3 w-full">
-                {{ __('Lanjutkan profiling') }}
+                {{ __('Lengkapi Profil Diri') }}
             </x-actions.link-button>
         </div>
     @endif

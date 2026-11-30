@@ -5,11 +5,11 @@
 --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
     <x-ui.section-heading
-        :eyebrow="__('Panduan penggunaan')"
+        :eyebrow="__('Panduan singkat')"
         eyebrow-icon="question-mark-circle"
         level="1"
-        :title="__('Panduan Skular')"
-        :description="__('Begini alur persiapan beasiswamu di Skular, dari awal sampai melaporkan hasil. Setiap tahap punya tur singkat yang bisa kamu ulang kapan saja.')"
+        :title="__('Panduan Pakai Skular')"
+        :description="__('Ini contekan alur persiapan beasiswamu di Skular dari awal kenalan sampai update hasil seleksi. Tiap tahap punya tur interaktif yang bebas kamu putar ulang kapan aja!')"
     />
 
     <ol class="relative flex flex-col gap-4" data-test="guide-stages">

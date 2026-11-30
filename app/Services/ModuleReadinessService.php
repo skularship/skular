@@ -52,13 +52,13 @@ class ModuleReadinessService implements ModuleReadinessServiceInterface
             new ModuleReadinessCheckData(
                 key: 'introduction',
                 label: 'Kata pengantar tersedia',
-                hint: 'Kata pengantar tampil sebelum quick question dan sebelum latihan praktik.',
+                hint: 'Kata pengantar tampil sebagai konteks pembuka di langkah Praktik.',
                 passed: filled($module->introduction),
                 required: false,
             ),
             new ModuleReadinessCheckData(
                 key: 'material',
-                label: 'Materi Pahami tersedia',
+                label: 'Materi modul tersedia',
                 hint: 'Isi minimal salah satu: ringkasan materi, inti materi, atau poin penting.',
                 passed: $this->hasMaterial($module),
             ),

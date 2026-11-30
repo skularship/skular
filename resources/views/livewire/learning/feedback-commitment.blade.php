@@ -7,19 +7,19 @@
             {{ __('Kamu masuk program akses gratis Skular') }}
         </h1>
 
-        <div class="mt-4 flex flex-col gap-3 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-            <p>{{ __('Gratisnya eksklusif: sebagai gantinya, kamu memberi masukan jujur di akhir setiap modul.') }}</p>
-            <p>{{ __('Masukanmu langsung kami pakai untuk memperbaiki Skular.') }}</p>
+        <div class="mt-4 flex flex-col gap-3 text-lg leading-relaxed text-zinc-700">
+            <p>{{ __('Akses belajarmu gratis! Gantinya simpel banget: cukup kasih masukan jujur di akhir tiap modul yang kamu kerjain.') }}</p>
+            <p>{{ __('Cerita dan saranmu langsung kami pakai buat bikin Skular makin nyaman dipelajari.') }}</p>
         </div>
 
-        <ul class="mt-6 flex flex-col gap-3 rounded-3xl bg-brand-teal/6 p-5 text-base text-zinc-700 dark:bg-white/5 dark:text-zinc-300">
+        <ul class="mt-6 flex flex-col gap-3 rounded-3xl bg-brand-teal/6 p-5 text-base text-zinc-700">
             <li class="flex items-start gap-3">
                 <x-icons.app-icon name="check-circle" class="mt-0.5 size-6 shrink-0 text-brand-teal" />
-                {{ __('Cukup 1 sampai 2 menit di akhir modul.') }}
+                {{ __('Cuma butuh 1–2 menit di akhir tiap modul, nggak ribet!') }}
             </li>
             <li class="flex items-start gap-3">
                 <x-icons.app-icon name="check-circle" class="mt-0.5 size-6 shrink-0 text-brand-teal" />
-                {{ __('Modul berikutnya terbuka setelah masukanmu terkirim.') }}
+                {{ __('Modul berikutnya langsung kebuka begitu masukanmu terkirim.') }}
             </li>
         </ul>
 
@@ -32,11 +32,11 @@
                 class="w-full"
                 data-test="accept-commitment"
             >
-                {{ __('Saya setuju') }}
+                {{ __('Oke, aku setuju!') }}
             </x-actions.button>
 
-            <a href="{{ $later_url }}" wire:navigate class="flex min-h-11 items-center justify-center text-base font-semibold text-zinc-600 underline-offset-4 hover:underline dark:text-zinc-300">
-                {{ __('Nanti saja') }}
+            <a href="{{ $later_url }}" wire:navigate class="flex min-h-11 items-center justify-center text-base font-semibold text-zinc-600 underline-offset-4 hover:underline">
+                {{ __('Nanti dulu deh') }}
             </a>
         </div>
     </section>

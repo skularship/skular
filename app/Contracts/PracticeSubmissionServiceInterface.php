@@ -16,11 +16,13 @@ use Illuminate\Validation\ValidationException;
 interface PracticeSubmissionServiceInterface
 {
     /**
-     * Validate and store a practice submission, then evaluate it with AI in the same request.
+     * Validate and store a practice submission, then evaluate it with AI in the same request
+     * when the module has AI evaluation enabled.
      *
-     * The returned response is normally Completed or Failed. It stays
-     * Processing only when another request already holds the evaluation lock
-     * of this submission; that request grades the newest answers.
+     * When `Module::$is_ai_evaluated` is false, the submission is stored with
+     * `AiFeedbackStatus::Skipped` and returned immediately without calling AI.
+     * Otherwise the returned response is normally Completed or Failed, and stays
+     * Processing only when another request already holds the evaluation lock.
      *
      * @param  array<string, mixed>  $answers
      * @return UserPracticeResponse The stored submission with its evaluation outcome.

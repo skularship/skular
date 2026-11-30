@@ -8,8 +8,8 @@ use Filament\Support\Contracts\HasLabel;
 
 /**
  * Lifecycle of the AI evaluation of a practice submission
- * (user_practice_responses.ai_status): pending -> processing -> completed | failed.
- * The checkpoint (feedback step) only opens when every submission is completed.
+ * (user_practice_responses.ai_status): pending -> processing -> completed | failed,
+ * or skipped when the module saves answers directly without AI evaluation.
  */
 enum AiFeedbackStatus: string implements HasColor, HasLabel
 {
@@ -19,6 +19,7 @@ enum AiFeedbackStatus: string implements HasColor, HasLabel
     case Processing = 'processing';
     case Completed = 'completed';
     case Failed = 'failed';
+    case Skipped = 'skipped';
 
     /**
      * Get the Indonesian label shown to mentees and in the Filament admin.
@@ -32,6 +33,7 @@ enum AiFeedbackStatus: string implements HasColor, HasLabel
             self::Processing => 'Diproses',
             self::Completed => 'Selesai',
             self::Failed => 'Gagal',
+            self::Skipped => 'Tanpa Penilaian AI',
         };
     }
 
@@ -43,7 +45,7 @@ enum AiFeedbackStatus: string implements HasColor, HasLabel
     public function getColor(): string
     {
         return match ($this) {
-            self::Pending => 'gray',
+            self::Pending, self::Skipped => 'gray',
             self::Processing => 'warning',
             self::Completed => 'success',
             self::Failed => 'danger',

@@ -39,6 +39,7 @@ class ModuleFactory extends Factory
             'link_video' => null,
             'ai_knowledge' => fake()->paragraphs(2, true),
             'brainstorming_questions' => null,
+            'is_ai_evaluated' => true,
         ];
     }
 
@@ -83,6 +84,16 @@ class ModuleFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'link_video' => 'https://www.youtube.com/watch?v='.fake()->regexify('[A-Za-z0-9_-]{11}'),
+        ]);
+    }
+
+    /**
+     * Indicate that practice answers on this module are saved without AI evaluation.
+     */
+    public function withoutAiEvaluation(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'is_ai_evaluated' => false,
         ]);
     }
 }

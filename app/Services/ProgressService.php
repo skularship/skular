@@ -669,6 +669,12 @@ class ProgressService implements ProgressServiceInterface
             ]);
         }
 
+        // Modules with AI grading disabled only require every active form to be
+        // saved in the database; no AI evaluation outcome is expected.
+        if (! ($module->is_ai_evaluated ?? true)) {
+            return;
+        }
+
         if ($statuses->contains(fn (mixed $status): bool => $status !== AiFeedbackStatus::Completed->value)) {
             throw ValidationException::withMessages([
                 'checkpoint' => 'Tunggu sampai semua jawabanmu selesai dinilai AI. Bila penilaian gagal, tekan "Nilai ulang" di langkah Praktik.',

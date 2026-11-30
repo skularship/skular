@@ -44,7 +44,7 @@ test('opening the checkpoint by url without a saved answer redirects back to pra
     Livewire::actingAs($this->mentee)
         ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'checkpoint'])
         ->assertSet('section', 'praktik')
-        ->assertSee('Tahap akhir belum terbuka')
+        ->assertSee('Tahap akhir belum kebuka nih')
         ->assertSee('Simpan jawaban semua latihan praktik dulu');
 });
 
@@ -53,7 +53,7 @@ test('the checkpoint stays closed while the ai is still assessing the answer', f
 
     Livewire::actingAs($this->mentee)
         ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
-        ->assertSee('Jawabanmu sedang dinilai AI')
+        ->assertSee('Jawabanmu lagi dinilai AI')
         ->assertSeeHtml('data-test="checkpoint-step-locked"')
         ->assertSeeHtml('data-test="evaluation-poll"')
         ->call('goToSection', 'checkpoint')
@@ -177,7 +177,7 @@ test('submitting a practice answer shows the ai label in the same request withou
         ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->set('answers.'.$this->form->id.'.jawaban', 'Jawaban pribadi saya tentang tujuan studi.')
         ->call('submitPractice', $this->form->id)
-        ->assertDispatched('toast', variant: 'success', text: 'Jawabanmu tersimpan dan feedback AI sudah siap.')
+        ->assertDispatched('toast', variant: 'success', text: 'Mantap! Jawabanmu tersimpan dan feedback AI sudah siap.')
         ->assertSee('Sangat baik')
         ->assertDontSee('Skor')
         ->assertDontSeeHtml('>91<')
@@ -250,5 +250,38 @@ test('a submission graded by another tab keeps polling as a fallback until it fi
     Livewire::actingAs($this->mentee)
         ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->assertSeeHtml('wire:poll.'.ModulePlayer::EVALUATION_POLL_SECONDS.'s')
-        ->assertSee('Jawabanmu sedang dinilai AI');
+        ->assertSee('Jawabanmu lagi dinilai AI');
+});
+
+test('a module with ai evaluation disabled saves practice answers directly and opens the checkpoint without calling ai', function () {
+    PracticeFeedbackAgent::fake()->preventStrayPrompts();
+    $this->module->update(['is_ai_evaluated' => false]);
+
+    Livewire::actingAs($this->mentee)
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
+        ->assertDontSeeHtml('data-test="practice-loading"')
+        ->assertSee('Simpan Jawaban')
+        ->set('answers.'.$this->form->id.'.jawaban', 'Jawaban langsung disimpan ke database tanpa evaluasi AI.')
+        ->call('submitPractice', $this->form->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('toast', variant: 'success', text: 'Sip, jawabanmu sudah aman tersimpan!')
+        ->assertSee('Tersimpan')
+        ->assertDontSeeHtml('data-test="ai-feedback"')
+        ->assertDontSeeHtml('data-test="checkpoint-step-locked"')
+        ->call('goToSection', 'checkpoint')
+        ->assertSet('section', 'checkpoint')
+        ->assertSee('disimpan langsung tanpa penilaian AI')
+        ->set('helpful_score', 5)
+        ->set('difficulty', 'tidak_ada')
+        ->set('open_answer', 'Praktik langsung tanpa nunggu AI bikin pengisian data diri jauh lebih cepat.')
+        ->call('submitFeedbackAndContinue')
+        ->assertHasNoErrors()
+        ->assertSet('module_completed', true);
+
+    $response = $this->mentee->practiceResponses()->sole();
+
+    expect($response->ai_status)->toBe(AiFeedbackStatus::Skipped)
+        ->and($response->ai_score)->toBeNull()
+        ->and($response->ai_feedback)->toBeNull()
+        ->and($response->answers['jawaban'])->toBe('Jawaban langsung disimpan ke database tanpa evaluasi AI.');
 });

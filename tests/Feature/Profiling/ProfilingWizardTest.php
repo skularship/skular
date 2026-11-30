@@ -326,3 +326,29 @@ test('a rejected batch writes nothing and can be retried without losing the prof
 
     expect($user->refresh()->hasCompletedProfile())->toBeTrue();
 });
+
+test('the unified profil diri page exposes both profile and cv tabs and updates the sidebar labels', function () {
+    $user = User::factory()->profiled()->create([
+        'name' => 'Alya Mentee',
+        'phone' => '081298765432',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('profiling'))
+        ->assertOk()
+        ->assertSee('Profil Diri')
+        ->assertSee('Profil & Target Beasiswa')
+        ->assertSee('CV Saya')
+        ->assertSee('Daftar')
+        ->assertSee('Latihan')
+        ->assertDontSee('Roadmap Belajar')
+        ->assertSeeHtml('data-test="profile-summary-card"')
+        ->assertSee('Alya Mentee');
+
+    $this->actingAs($user)
+        ->get(route('profiling', ['tab' => 'cv']))
+        ->assertOk()
+        ->assertSeeHtml('data-test="cv-tab-content"')
+        ->assertSee('Belum ada isi CV')
+        ->assertDontSeeHtml('data-test="profiling-wizard"');
+});

@@ -36,5 +36,6 @@ test('the library page shows an empty state without modules', function () {
     $this->actingAs($mentee)
         ->get(route('library.index'))
         ->assertOk()
-        ->assertSee('Belum ada modul perpustakaan');
+        ->assertSee('Latihan Ekstra')
+        ->assertSee('Belum ada modul latihan');
 });

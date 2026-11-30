@@ -33,16 +33,16 @@ enum ProductTour: string implements HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Landing => 'Kenalan dengan Skular',
-            self::Scholarships => 'Lihat info beasiswa',
-            self::Profiling => 'Isi profiling 8 langkah',
-            self::Recommendation => 'Pilih beasiswa yang cocok',
+            self::Landing => 'Kenalan sama Skular',
+            self::Scholarships => 'Kepoin info beasiswa',
+            self::Profiling => 'Lengkapi Profil Diri',
+            self::Recommendation => 'Pilih beasiswa yang pas',
             self::Dashboard => 'Kenali ruang belajarmu',
-            self::Roadmap => 'Ikuti roadmap belajar',
-            self::Module => 'Kerjakan modul sampai checkpoint',
-            self::Tracker => 'Daftar dan laporkan hasil',
-            self::Events => 'Ikut event Skular',
-            self::Tryout => 'Kerjakan Try Out IELTS',
+            self::Roadmap => 'Ikuti Daftar modul',
+            self::Module => 'Gas praktik sampai Checkpoint',
+            self::Tracker => 'Daftar & update hasilmu',
+            self::Events => 'Ikutan event Skular',
+            self::Tryout => 'Simulasi Try Out IELTS',
             self::Iq => 'Coba Tes IQ Latihan',
         };
     }
@@ -53,17 +53,17 @@ enum ProductTour: string implements HasLabel
     public function summary(): string
     {
         return match ($this) {
-            self::Landing => 'Lihat apa yang Skular tawarkan dan cek kesiapanmu lewat Profiling Kilat sebelum daftar.',
-            self::Scholarships => 'Lihat semua beasiswa, saring sesuai keinginanmu, lalu minta Skular carikan yang paling cocok.',
-            self::Profiling => 'Jawab 8 pertanyaan singkat tentang jenjang, usia, IPK, dan tujuan studimu.',
-            self::Recommendation => 'Pilih maksimal 5 beasiswa yang cocok, lalu tandai satu sebagai beasiswa utama.',
-            self::Dashboard => 'Pantau progres, label hasil penilaian AI, dan langkah berikutnya yang paling penting.',
-            self::Roadmap => 'Kerjakan fase aktif modul demi modul. Fase berikutnya terbuka setelah fase ini selesai.',
-            self::Module => 'Pembukaan, Pahami, Quick Question, Praktik dengan feedback AI, lalu Checkpoint.',
-            self::Tracker => 'Unggah bukti pendaftaran, laporkan hasilnya, dan rayakan dengan twibbon kalau lolos.',
-            self::Events => 'Daftar webinar, kelas intensif, atau mentoring. Link acara muncul H-1 dan pengingat dikirim lewat email.',
-            self::Tryout => 'Ukur kemampuan bahasa Inggrismu lewat Listening, Reading, Writing, dan Speaking. Band estimasi dan level bisa dilihat gratis.',
-            self::Iq => 'Kerjakan soal Numerik, Visuospasial, Verbal, Logika, dan Teks dalam waktu terbatas. Ini latihan, bukan tes IQ resmi.',
+            self::Landing => 'Intip apa aja yang ada di Skular dan cek kesiapanmu lewat Profiling Kilat sebelum daftar akun.',
+            self::Scholarships => 'Cek semua beasiswa yang lagi buka, filter sesukamu, atau minta Skular carikan yang paling cocok.',
+            self::Profiling => 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan rencana studimu di halaman Profil Diri.',
+            self::Recommendation => 'Pilih maksimal 5 beasiswa yang paling pas, lalu tandai satu sebagai fokus utamamu.',
+            self::Dashboard => 'Pantau progres belajarmu, cek label evaluasi AI, dan lihat langkah paling penting selanjutnya.',
+            self::Roadmap => 'Cicil modul di fase aktif secara berurutan. Fase berikutnya auto kebuka begitu fase ini kelar.',
+            self::Module => 'Pembukaan singkat, langsung Praktik ditemani contekan materi & feedback AI, Quick Question, lalu Checkpoint.',
+            self::Tracker => 'Simpan bukti submit pendaftaran, catat hasil pengumuman, dan bikin twibbon keren kalau lolos!',
+            self::Events => 'Daftar webinar, kelas intensif, atau sesi mentoring sekali klik. Link acara muncul H-1 plus pengingat email.',
+            self::Tryout => 'Ukur kemampuan bahasa Inggrismu lewat Listening, Reading, Writing, dan Speaking. Band estimasi bisa dicek gratis.',
+            self::Iq => 'Latihan soal Numerik, Visuospasial, Verbal, Logika, dan Teks berwaktu. Ini latihan mandiri, bukan tes IQ resmi.',
         };
     }
 

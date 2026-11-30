@@ -72,7 +72,7 @@ test('the content readiness board lists only draft modules and their missing par
         ->test(ContentReadiness::class)
         ->assertCanSeeTableRecords([$draft])
         ->assertCanNotSeeTableRecords([$published])
-        ->assertSee('Materi Pahami tersedia');
+        ->assertSee('Materi modul tersedia');
 });
 
 test('curriculum widgets stay hidden from admins without module access', function () {

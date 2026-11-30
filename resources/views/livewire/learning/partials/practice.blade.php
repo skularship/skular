@@ -1,22 +1,31 @@
-{{-- Praktik step: the read-only "Data dirimu" CV reference panel (when the admin linked sources), practice forms (dynamic fields), in-request grading status (submit and "Nilai ulang" wait for the AI), AI result label and feedback, re-assessment button, brainstorming, AI Mentor chat, and the gated "Lanjut ke checkpoint" button. --}}
+{{-- Praktik step: video & collapsible theory cheat-sheet, read-only "Data dirimu" CV reference panel, dynamic practice forms (AI-evaluated or direct-save), brainstorming, AI Mentor chat, and navigation to Quick Question or Checkpoint. --}}
 @php
     $submitted_forms = $forms->filter(fn ($form) => $responses->has($form->id))->count();
+    $ai_evaluated = (bool) ($module->is_ai_evaluated ?? true);
+    $step_keys = array_keys($steps);
+    $current_step = array_search($section, $step_keys, true);
+    $next_step = $current_step === false ? 'checkpoint' : ($step_keys[$current_step + 1] ?? 'checkpoint');
+    $next_is_checkpoint = $next_step === 'checkpoint';
 @endphp
 
 <div class="sk-rise flex flex-col gap-6">
-    <div class="flex flex-col gap-2">
-        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-peach-soft px-2.5 py-1 text-xs font-bold text-brand-orange dark:bg-brand-orange/20 dark:text-brand-peach">
+    <div class="flex flex-col gap-2" data-test="praktik-header">
+        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-peach-soft px-2.5 py-1 text-xs font-bold text-brand-orange">
             <x-icons.app-icon name="beaker" class="size-3.5" />
             {{ __('Praktik') }}
         </span>
-        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">{{ __('Latihan praktik') }}</h2>
-        <p class="max-w-2xl text-sm text-zinc-500 dark:text-zinc-400">
-            {{ __('Kerjakan sesuai materi yang sudah kamu baca. Setelah dikirim, AI akan menilai jawabanmu dan memberi saran perbaikan.') }}
+        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Langsung praktik, yuk!') }}</h2>
+        <p class="max-w-2xl text-sm text-zinc-500">
+            @if ($ai_evaluated)
+                {{ __('Cek poin penting atau buka contekan materi di bawah kapan aja kamu butuh. Begitu dikirim, AI bakal kasih masukan buat mempertajam jawabanmu.') }}
+            @else
+                {{ __('Cek poin penting atau buka contekan materi di bawah kapan aja kamu butuh. Tulis versimu sendiri — jawabanmu langsung tersimpan aman.') }}
+            @endif
         </p>
 
         @if ($forms->isNotEmpty())
             <div class="mt-1 flex items-center gap-3">
-                <span class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                <span class="text-xs font-semibold text-zinc-500">
                     {{ __(':done/:total latihan terkirim', ['done' => $submitted_forms, 'total' => $forms->count()]) }}
                 </span>
                 <x-ui.progress :value="(int) round(($submitted_forms / max($forms->count(), 1)) * 100)" :showValue="false" size="sm" class="w-40" />
@@ -25,14 +34,12 @@
     </div>
 
     @if (filled($gate_notice) && $checkpoint_block !== null)
-        <x-feedback.callout variant="warning" :heading="__('Tahap akhir belum terbuka')" data-test="checkpoint-gate-notice">
+        <x-feedback.callout variant="warning" :heading="__('Tahap akhir belum kebuka nih')" data-test="checkpoint-gate-notice">
             {{ $gate_notice }}
         </x-feedback.callout>
     @endif
 
-    @if (filled($module->introduction))
-        @include('livewire.learning.partials.module-introduction', ['variant' => 'practice'])
-    @endif
+    @include('livewire.learning.partials.practice-material')
 
     @if ($cv_sources->isNotEmpty())
         @include('livewire.learning.partials.cv-reference-panel')
@@ -45,21 +52,27 @@
         @endphp
 
         <x-ui.card padding="none" class="overflow-hidden" data-test="practice-form">
-            <div class="flex flex-col gap-2 border-b border-brand-teal/10 bg-linear-to-r from-brand-teal/6 to-brand-amber/10 px-5 py-4 dark:border-white/10">
+            <div class="flex flex-col gap-2 border-b border-brand-teal/10 bg-linear-to-r from-brand-teal/6 to-brand-amber/10 px-5 py-4">
                 <div class="flex flex-wrap items-center gap-2">
                     <x-ui.icon-badge icon="beaker" tone="peach" size="sm" />
-                    <h3 class="text-base font-bold text-zinc-900 dark:text-white">{{ $form->title }}</h3>
+                    <h3 class="text-base font-bold text-zinc-900">{{ $form->title }}</h3>
 
                     @if ($response instanceof \App\Models\UserPracticeResponse)
-                        <x-ui.pill :variant="$response->hasFeedback() ? 'success' : ($response->canRetryEvaluation() ? 'warning' : 'info')" data-test="evaluation-status">
-                            @if ($response->hasFeedback())
-                                {{ __('Sudah dinilai') }}
-                            @elseif ($response->canRetryEvaluation())
-                                {{ __('Penilaian gagal') }}
-                            @else
-                                {{ __('Sedang dinilai AI') }}
-                            @endif
-                        </x-ui.pill>
+                        @if (! $ai_evaluated || $response->isSavedWithoutAi())
+                            <x-ui.pill variant="success" data-test="evaluation-status">
+                                {{ __('Tersimpan') }}
+                            </x-ui.pill>
+                        @else
+                            <x-ui.pill :variant="$response->hasFeedback() ? 'success' : ($response->canRetryEvaluation() ? 'warning' : 'info')" data-test="evaluation-status">
+                                @if ($response->hasFeedback())
+                                    {{ __('Sudah dinilai') }}
+                                @elseif ($response->canRetryEvaluation())
+                                    {{ __('Penilaian gagal') }}
+                                @else
+                                    {{ __('Sedang dinilai AI') }}
+                                @endif
+                            </x-ui.pill>
+                        @endif
 
                         @if ($response->attempts > 1)
                             <x-ui.pill>{{ trans_choice('Percobaan :count|Percobaan :count', $response->attempts) }}</x-ui.pill>
@@ -68,7 +81,7 @@
                 </div>
 
                 @if (filled($form->description))
-                    <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $form->description }}</p>
+                    <p class="text-sm text-zinc-500">{{ $form->description }}</p>
                 @endif
             </div>
 
@@ -79,7 +92,7 @@
                         size="sm"
                         icon="beaker"
                         :title="__('Latihan belum tersedia')"
-                        :description="__('Admin belum menambahkan kolom untuk latihan ini.')"
+                        :description="__('Tim Skular belum menambahkan kolom pertanyaan untuk latihan ini.')"
                     />
                 @else
                     <form wire:submit.prevent="submitPractice({{ $form->id }})" class="flex flex-col gap-5">
@@ -90,40 +103,46 @@
                             />
                         @endforeach
 
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-brand-teal/10 pt-5 dark:border-white/10">
-                            <p class="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-                                <x-icons.app-icon name="shield-check" class="size-3.5 text-brand-teal dark:text-brand-teal-light" />
-                                {{ __('Jawabanmu disimpan aman dan hanya dipakai untuk evaluasi.') }}
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-brand-teal/10 pt-5">
+                            <p class="inline-flex items-center gap-1.5 text-xs text-zinc-500">
+                                <x-icons.app-icon name="shield-check" class="size-3.5 text-brand-teal" />
+                                {{ $ai_evaluated
+                                    ? __('Jawabanmu disimpan aman & langsung dicek AI buat bahan evaluasi.')
+                                    : __('Jawabanmu langsung tersimpan aman di akunmu.') }}
                             </p>
 
                             <x-actions.button
                                 type="submit"
-                                icon="sparkles"
+                                :icon="$ai_evaluated ? 'sparkles' : 'check'"
                                 loading="ai.feedback_submit"
                                 loading-target="submitPractice({{ $form->id }})"
                                 data-test="submit-practice"
                             >
-                                {{ $response instanceof \App\Models\UserPracticeResponse ? __('Submit ulang') : __('Submit Jawaban') }}
+                                @if ($ai_evaluated)
+                                    {{ $response instanceof \App\Models\UserPracticeResponse ? __('Submit ulang') : __('Submit Jawaban') }}
+                                @else
+                                    {{ $response instanceof \App\Models\UserPracticeResponse ? __('Perbarui Jawaban') : __('Simpan Jawaban') }}
+                                @endif
                             </x-actions.button>
                         </div>
 
-                        {{-- The AI grades inside this request, so the mentee sees how long to wait while the button stays disabled. --}}
-                        <x-loading.inline
-                            loading="ai.feedback_grading"
-                            :detail="__(config('loading.detail')['ai.feedback_grading'])"
-                            target="submitPractice({{ $form->id }})"
-                            :delay="false"
-                            class="justify-end text-sm"
-                            data-test="practice-loading"
-                        />
+                        @if ($ai_evaluated)
+                            {{-- The AI grades inside this request, so the mentee sees how long to wait while the button stays disabled. --}}
+                            <x-loading.inline
+                                loading="ai.feedback_grading"
+                                :detail="__(config('loading.detail')['ai.feedback_grading'])"
+                                target="submitPractice({{ $form->id }})"
+                                :delay="false"
+                                class="justify-end text-sm"
+                                data-test="practice-loading"
+                            />
+                        @endif
                     </form>
                 @endif
 
-                @if ($response instanceof \App\Models\UserPracticeResponse && $response->ai_status->value !== 'pending')
+                @if ($ai_evaluated && $response instanceof \App\Models\UserPracticeResponse && ! in_array($response->ai_status->value, ['pending', 'skipped'], true))
                     @if ($response->hasFeedback())
                         @php
-                            // Rows hold either the {point, explanation} shape or the legacy
-                            // plain strings; FeedbackPointData reads both without rewriting data.
                             $feedback = is_array($response->ai_feedback) ? $response->ai_feedback : [];
                             $strengths = \App\Data\FeedbackPointData::listFrom($feedback['strengths'] ?? []);
                             $improvements = \App\Data\FeedbackPointData::listFrom($feedback['improvements'] ?? []);
@@ -134,7 +153,7 @@
                             ));
                         @endphp
 
-                        <section class="flex flex-col gap-5 rounded-3xl border border-brand-teal/20 bg-brand-teal/5 p-5 dark:border-brand-teal-light/20 dark:bg-brand-teal/10" data-test="ai-feedback">
+                        <section class="flex flex-col gap-5 rounded-3xl border border-brand-teal/20 bg-brand-teal/5 p-5" data-test="ai-feedback">
                             <div class="flex flex-wrap items-center justify-between gap-4">
                                 @php $score_label = \App\Enums\AiScoreLabel::tryFromScore($response->ai_score); @endphp
 
@@ -164,18 +183,17 @@
                                 </div>
                             @endif
 
-                            {{-- Stacked full-width cards: a bold point plus its explanation needs more width than three columns give. --}}
                             <div class="flex flex-col gap-4">
                                 @if ($strengths !== [])
-                                    @include('livewire.learning.partials.feedback-points', ['items' => $strengths, 'title' => __('Kekuatanmu'), 'icon' => 'check-circle', 'marker' => 'check', 'tone' => 'emerald', 'test' => 'ai-feedback-strengths'])
+                                    @include('livewire.learning.partials.feedback-points', ['items' => $strengths, 'title' => __('Yang udah keren dari jawabanmu'), 'icon' => 'check-circle', 'marker' => 'check', 'tone' => 'emerald', 'test' => 'ai-feedback-strengths'])
                                 @endif
 
                                 @if ($improvements !== [])
-                                    @include('livewire.learning.partials.feedback-points', ['items' => $improvements, 'title' => __('Yang perlu diperbaiki'), 'icon' => 'arrow-path', 'marker' => 'arrow-right', 'tone' => 'amber', 'test' => 'ai-feedback-improvements'])
+                                    @include('livewire.learning.partials.feedback-points', ['items' => $improvements, 'title' => __('Yang bisa kamu pertajam lagi'), 'icon' => 'arrow-path', 'marker' => 'arrow-right', 'tone' => 'amber', 'test' => 'ai-feedback-improvements'])
                                 @endif
 
                                 @if ($next_steps !== [])
-                                    @include('livewire.learning.partials.feedback-points', ['items' => $next_steps, 'title' => __('Langkah berikutnya'), 'icon' => 'flag', 'marker' => 'arrow-right', 'tone' => 'teal', 'test' => 'ai-feedback-next-steps'])
+                                    @include('livewire.learning.partials.feedback-points', ['items' => $next_steps, 'title' => __('Langkah selanjutnya'), 'icon' => 'flag', 'marker' => 'arrow-right', 'tone' => 'teal', 'test' => 'ai-feedback-next-steps'])
                                 @endif
                             </div>
                         </section>
@@ -184,9 +202,9 @@
                             @if ($response->ai_status->value === 'failed' && filled($response->ai_error))
                                 {{ $response->ai_error }}
                             @elseif ($response->ai_status->value === 'failed')
-                                {{ __('Layanan AI sedang tidak bisa dihubungi. Jawabanmu tetap tersimpan, coba lagi nanti.') }}
+                                {{ __('Layanan AI lagi sibuk atau belum terjangkau. Tenang, jawabanmu tetap aman tersimpan—coba nilai ulang sebentar lagi ya.') }}
                             @else
-                                {{ __('Penilaian AI berhenti sebelum selesai. Jawabanmu tetap tersimpan, nilai ulang ya.') }}
+                                {{ __('Penilaian AI sempat terhenti sebelum beres. Jawabanmu tetap aman tersimpan, klik nilai ulang ya.') }}
                             @endif
 
                             <div class="mt-3">
@@ -214,8 +232,8 @@
                         </x-feedback.callout>
                     @else
                         <div class="flex flex-col gap-2" role="status" aria-live="polite">
-                            <p class="text-sm font-semibold text-brand-teal">{{ __('Jawabanmu sedang dinilai AI. Halaman ini diperbarui otomatis.') }}</p>
-                            <p class="text-sm text-zinc-600" data-test="feedback-pending-estimate">{{ __('Biasanya selesai dalam 10–30 detik. Kamu boleh lanjut membaca, hasilnya muncul sendiri di sini.') }}</p>
+                            <p class="text-sm font-semibold text-brand-teal">{{ __('Jawabanmu lagi dinilai AI. Halaman ini bakal update otomatis.') }}</p>
+                            <p class="text-sm text-zinc-600" data-test="feedback-pending-estimate">{{ __('Biasanya kelar dalam 10–30 detik. Tunggu sebentar ya, hasilnya muncul sendiri di sini.') }}</p>
                             <x-loading.ai loading="ai.feedback" :active="true" skeleton :skeleton-lines="2" data-test="feedback-pending" />
                         </div>
                     @endif
@@ -239,12 +257,12 @@
     @empty
         <x-ui.empty-state
             icon="beaker"
-            :title="__('Belum ada latihan praktik')"
-            :description="__('Admin belum menambahkan latihan untuk modul ini. Kamu bisa langsung menuju checkpoint.')"
+            :title="__('Nggak ada form latihan di modul ini')"
+            :description="__('Kalau udah selesai menyimak video atau materi di atas, kamu bisa langsung lanjut ke tahap berikutnya!')"
             data-test="practice-empty"
         >
             <x-actions.button type="button" iconTrailing="arrow-right" wire:click="nextSection" loading="module.section">
-                {{ __('Ke checkpoint') }}
+                {{ $next_is_checkpoint ? __('Lanjut ke Checkpoint') : __('Lanjut ke Quick Question') }}
             </x-actions.button>
         </x-ui.empty-state>
     @endforelse
@@ -267,11 +285,11 @@
                 iconTrailing="arrow-right"
                 wire:click="nextSection"
                 loading="module.section"
-                :disabled="$checkpoint_block !== null"
+                :disabled="$next_is_checkpoint && $checkpoint_block !== null"
                 aria-describedby="checkpoint-gate-status"
                 data-test="next-section"
             >
-                {{ __('Lanjut ke checkpoint') }}
+                {{ $next_is_checkpoint ? __('Lanjut ke Checkpoint') : __('Lanjut ke Quick Question') }}
             </x-actions.button>
 
             @if ($checkpoint_block_message !== null)

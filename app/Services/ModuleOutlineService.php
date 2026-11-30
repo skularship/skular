@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 /**
  * The single source of truth for the Skular learning loop:
- * pembukaan → pahami → quick question → praktik → checkpoint.
+ * pembukaan → praktik (video + materi + latihan) → quick question → checkpoint.
  *
  * Both the mentee module player and the admin curriculum outline read from
  * here, so the preview an admin approves can never drift from what the mentee
@@ -27,9 +27,8 @@ class ModuleOutlineService implements ModuleOutlineServiceInterface
      */
     public const STEP_LABELS = [
         'opening' => 'Pembukaan',
-        'pahami' => 'Pahami',
-        'quick' => 'Quick Question',
         'praktik' => 'Praktik',
+        'quick' => 'Quick Question',
         'checkpoint' => 'Checkpoint',
     ];
 
@@ -42,21 +41,34 @@ class ModuleOutlineService implements ModuleOutlineServiceInterface
     {
         $questions = $this->activeQuestions($module);
         $forms = $this->activeForms($module);
+        $ai_evaluated = (bool) ($module->is_ai_evaluated ?? true);
+
+        $practice_purpose = $forms->isEmpty()
+            ? 'Mentee menyimak video serta poin materi sebelum lanjut ke tahap berikutnya.'
+            : ($ai_evaluated
+                ? 'Mentee langsung berpraktik ditemani video, contekan materi, dan penilaian AI.'
+                : 'Mentee langsung berpraktik ditemani video dan contekan materi; jawaban disimpan langsung tanpa penilaian AI.');
 
         $steps = [
             new ModuleOutlineStepData(
                 key: 'opening',
                 label: self::STEP_LABELS['opening'],
-                purpose: 'Mentee melihat tujuan modul, estimasi waktu, dan hasil yang harus dibuat.',
+                purpose: 'Mentee melihat tujuan modul, estimasi waktu, dan output latihan secara singkat.',
                 present: true,
                 items: $this->openingItems($module, $forms),
             ),
             new ModuleOutlineStepData(
-                key: 'pahami',
-                label: self::STEP_LABELS['pahami'],
-                purpose: 'Materi utama yang dibaca mentee sebelum berlatih.',
+                key: 'praktik',
+                label: self::STEP_LABELS['praktik'],
+                purpose: $practice_purpose,
                 present: true,
-                items: $this->materialItems($module),
+                items: [
+                    ...$this->materialItems($module),
+                    ...$forms
+                        ->map(fn (PracticeForm $form): string => 'Latihan: '.$form->title)
+                        ->values()
+                        ->all(),
+                ],
             ),
         ];
 
@@ -64,7 +76,7 @@ class ModuleOutlineService implements ModuleOutlineServiceInterface
             $steps[] = new ModuleOutlineStepData(
                 key: 'quick',
                 label: self::STEP_LABELS['quick'],
-                purpose: 'Pertanyaan Benar/Salah untuk menguji pemahaman setelah membaca materi.',
+                purpose: 'Pertanyaan Benar/Salah singkat untuk mengecek pemahaman.',
                 present: true,
                 items: $questions
                     ->map(fn (QuickQuestion $question): string => Str::limit($question->question, 90))
@@ -73,23 +85,10 @@ class ModuleOutlineService implements ModuleOutlineServiceInterface
             );
         }
 
-        if ($forms->isNotEmpty()) {
-            $steps[] = new ModuleOutlineStepData(
-                key: 'praktik',
-                label: self::STEP_LABELS['praktik'],
-                purpose: 'Latihan tertulis yang dinilai AI, memakai kata pengantar sebagai konteks.',
-                present: true,
-                items: $forms
-                    ->map(fn (PracticeForm $form): string => $form->title)
-                    ->values()
-                    ->all(),
-            );
-        }
-
         $steps[] = new ModuleOutlineStepData(
             key: 'checkpoint',
             label: self::STEP_LABELS['checkpoint'],
-            purpose: 'Mentee mengunci progres modul dan membuka modul berikutnya.',
+            purpose: 'Mentee mengisi masukan singkat, mengunci progres modul, dan membuka modul berikutnya.',
             present: true,
             items: ['Konfirmasi penyelesaian modul'],
         );
@@ -109,15 +108,11 @@ class ModuleOutlineService implements ModuleOutlineServiceInterface
     {
         $labels = [
             'opening' => self::STEP_LABELS['opening'],
-            'pahami' => self::STEP_LABELS['pahami'],
+            'praktik' => self::STEP_LABELS['praktik'],
         ];
 
         if ($this->activeQuestions($module)->isNotEmpty()) {
             $labels['quick'] = self::STEP_LABELS['quick'];
-        }
-
-        if ($this->activeForms($module)->isNotEmpty()) {
-            $labels['praktik'] = self::STEP_LABELS['praktik'];
         }
 
         $labels['checkpoint'] = self::STEP_LABELS['checkpoint'];
@@ -153,7 +148,7 @@ class ModuleOutlineService implements ModuleOutlineServiceInterface
     }
 
     /**
-     * Describe what the Pahami step shows the mentee.
+     * Describe the video and theory items shown in the Praktik step.
      *
      * @return array<int, string>
      */

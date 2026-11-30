@@ -78,7 +78,7 @@ test('the roadmap shows the active fase modules and never the module titles of l
 
     $response = $this->actingAs($data['mentee'])->get(route('roadmap.show'))->assertOk();
 
-    $response->assertSee('Roadmap Belajar')
+    $response->assertSee('Daftar Modul Belajar')
         ->assertSee('Modul Fase Fondasi 1')
         ->assertSee('Modul Fase Fondasi 2')
         // The next fase appears by name only.
@@ -89,7 +89,7 @@ test('the roadmap shows the active fase modules and never the module titles of l
         ->assertDontSee('Fase Final')
         ->assertDontSee('Modul Fase Wawancara 1')
         ->assertDontSee('Modul Fase Final 1')
-        ->assertSee('Lihat lebih lanjut');
+        ->assertSee('Intip nama fasenya');
 });
 
 test('lihat lebih lanjut reveals only the names of locked fases', function () {
@@ -133,7 +133,7 @@ test('a finished path shows every fase and the finished state', function () {
 
     $this->actingAs($data['mentee'])->get(route('roadmap.show'))
         ->assertOk()
-        ->assertSee('Semua fase di jalur ini sudah selesai')
+        ->assertSee('Semua fase di jalur ini udah kelar!')
         ->assertSee('Modul Fase Final 2')
         ->assertDontSee('data-test="roadmap-locked"', false);
 });
@@ -145,7 +145,7 @@ test('a mentee without a scholarship sees the inti roadmap and a prompt to choos
 
     $this->actingAs($mentee)->get(route('roadmap.show'))
         ->assertOk()
-        ->assertSee('Belum ada beasiswa aktif')
+        ->assertSee('Belum pilih beasiswa aktif')
         ->assertSee('Modul Mandiri');
 });
 
@@ -154,7 +154,7 @@ test('an empty curriculum shows the roadmap empty state', function () {
 
     $this->actingAs($mentee)->get(route('roadmap.show'))
         ->assertOk()
-        ->assertSee('Roadmap belum tersedia');
+        ->assertSee('Daftar modul belum tersedia');
 });
 
 test('a queued second scholarship is mentioned without showing its modules', function () {
@@ -169,7 +169,7 @@ test('a queued second scholarship is mentioned without showing its modules', fun
 
     $this->actingAs($data['mentee'])->get(route('roadmap.show'))
         ->assertOk()
-        ->assertSee('+1 beasiswa lain di antreanmu')
+        ->assertSee('+1 beasiswa lain menunggu di antreanmu')
         ->assertDontSee('Template Antre Rahasia');
 });
 
@@ -224,7 +224,7 @@ test('the dashboard links to the roadmap without listing every module', function
 
     Livewire::actingAs($data['mentee'])
         ->test(Dashboard::class)
-        ->assertSee('Roadmap belajar')
+        ->assertSee('Daftar modul belajar')
         ->assertSee('Fase Fondasi')
         ->assertSee(route('roadmap.show'))
         ->assertDontSee('Modul Fase Esai 1')

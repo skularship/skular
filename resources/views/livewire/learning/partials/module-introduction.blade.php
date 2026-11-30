@@ -1,13 +1,12 @@
-{{-- Kata Pengantar card. Prop: variant (pahami | quiz | practice) changes the title and hint. --}}
+{{-- Kata Pengantar card. Prop: variant (quiz | practice) changes the title and hint. --}}
 @props([
-    'variant' => 'quiz',
+    'variant' => 'practice',
 ])
 
 @php
     [$title, $subtitle, $section_icon] = match ($variant) {
-        'pahami' => [__('Sebelum Mulai Belajar'), __('Baca pengantar ini dulu, lalu lanjut ke inti materi di bawah.'), 'book-open'],
-        'quiz' => [__('Refleksi Menuju Kuis'), __('Baca dulu arahan ini sebelum menguji pemahamanmu.'), 'clipboard-document-check'],
-        default => [__('Ayo Mulai Praktik'), __('Konteks dari modul ini sebelum kamu mengerjakan latihan.'), 'beaker'],
+        'quiz' => [__('Pemanasan Sebelum Kuis'), __('Baca arahan singkat ini sebelum ngecek pemahamanmu.'), 'clipboard-document-check'],
+        default => [__('Konteks Singkat Sebelum Praktik'), __('Pegang poin ini biar jawaban latihanmu makin tepat sasaran.'), 'beaker'],
     };
 @endphp
 
@@ -22,16 +21,16 @@
             </span>
 
             <div>
-                <p class="text-xs font-semibold tracking-wide text-brand-teal uppercase dark:text-brand-teal-light">
+                <p class="text-xs font-semibold tracking-wide text-brand-teal uppercase">
                     {{ __('Kata Pengantar') }}
                 </p>
-                <p class="text-base font-bold text-zinc-900 dark:text-white">{{ $title }}</p>
+                <p class="text-base font-bold text-zinc-900">{{ $title }}</p>
             </div>
         </div>
 
         <x-learning.rich-content :content="$module->introduction" :level="4" />
 
-        <p class="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+        <p class="flex items-center gap-1.5 text-xs text-zinc-500">
             <x-icons.app-icon name="arrow-right" class="size-3.5 text-brand-orange" />
             {{ $subtitle }}
         </p>

@@ -116,20 +116,28 @@ class PracticeSubmissionService implements PracticeSubmissionServiceInterface
     ) {}
 
     /**
-     * Validate and store a practice submission, then evaluate it with AI in the same request.
+     * Validate and store a practice submission, then evaluate it with AI in the same request
+     * when AI evaluation is enabled on the module.
      *
      * The answers are saved and committed in one transaction before the
      * provider is called, so the mentee keeps their work even when the AI
-     * call is slow, fails, or the request dies halfway.
+     * call is slow, fails, or the request dies halfway. When the module has
+     * `is_ai_evaluated` turned off, the submission is stored with status
+     * `Skipped` and returned right away without calling the AI provider.
      *
      * @param  array<string, mixed>  $answers
-     * @return UserPracticeResponse Completed or Failed; Processing only when another request holds the evaluation lock.
+     * @return UserPracticeResponse Completed, Failed, or Skipped; Processing only when another request holds the evaluation lock.
      *
      * @throws ValidationException When the answers do not match the form schema.
      */
     public function submit(User $user, PracticeForm $practice_form, array $answers): UserPracticeResponse
     {
-        $response = DB::transaction(function () use ($user, $practice_form, $answers): UserPracticeResponse {
+        $module = $practice_form->relationLoaded('module') && $practice_form->module instanceof Module
+            ? $practice_form->module
+            : $this->moduleOf($practice_form);
+        $ai_evaluated = (bool) ($module->is_ai_evaluated ?? true);
+
+        $response = DB::transaction(function () use ($user, $practice_form, $answers, $ai_evaluated): UserPracticeResponse {
             // firstOrCreate + the unique (user_id, practice_form_id) index makes
             // concurrent submissions converge on one row instead of creating
             // duplicates. The row lock then serialises their updates.
@@ -141,7 +149,7 @@ class PracticeSubmissionService implements PracticeSubmissionServiceInterface
                 [
                     'module_id' => $practice_form->module_id,
                     'answers' => [],
-                    'ai_status' => AiFeedbackStatus::Pending,
+                    'ai_status' => $ai_evaluated ? AiFeedbackStatus::Pending : AiFeedbackStatus::Skipped,
                     'attempts' => 0,
                 ],
             );
@@ -164,12 +172,24 @@ class PracticeSubmissionService implements PracticeSubmissionServiceInterface
                 'attempts' => $response->attempts + 1,
             ]);
 
-            $response->ai_status = AiFeedbackStatus::Processing;
-            $response->ai_error = null;
+            if ($ai_evaluated) {
+                $response->ai_status = AiFeedbackStatus::Processing;
+                $response->ai_error = null;
+            } else {
+                $response->ai_status = AiFeedbackStatus::Skipped;
+                $response->ai_feedback = null;
+                $response->ai_score = null;
+                $response->ai_error = null;
+            }
+
             $response->save();
 
             return $response;
         });
+
+        if (! $ai_evaluated) {
+            return $response;
+        }
 
         return $this->evaluate($response, 'submit', false);
     }

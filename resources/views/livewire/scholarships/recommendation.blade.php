@@ -7,14 +7,14 @@
 --}}
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6" x-data>
         <x-ui.section-heading
-            :eyebrow="__('Scholarship matching')"
+            :eyebrow="__('Rekomendasi personal')"
             eyebrow-icon="academic-cap"
             level="1"
             :title="__('Beasiswa yang cocok untukmu')"
-            :description="__('Hasil ini dihitung dari profil, IPK, usia, SKTM, dan preferensi lokasimu. Pilih maksimal :count beasiswa, lalu tandai satu sebagai beasiswa utama.', ['count' => $max_selections])"
+            :description="__('Dicocokin langsung dari Profil Diri, IPK, usia, dan target studimu. Pilih maksimal :count beasiswa yang pengen kamu kejar, lalu tandai satu jadi fokus utama!', ['count' => $max_selections])"
         >
             <x-actions.link-button :href="route('profiling')" wire:navigate variant="outline" icon="pencil-square">
-                {{ __('Edit profil') }}
+                {{ __('Ubah Profil Diri') }}
             </x-actions.link-button>
         </x-ui.section-heading>
 

@@ -2,10 +2,10 @@
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
     <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <x-ui.pill variant="brand" icon="document-arrow-up">{{ __('Pendaftaran beasiswa') }}</x-ui.pill>
+            <x-ui.pill variant="brand" icon="document-arrow-up">{{ __('Tracker pendaftaran') }}</x-ui.pill>
             <x-display.heading level="1" size="2xl" class="mt-3">{{ __('Beasiswa Saya') }}</x-display.heading>
             <x-display.text class="mt-1 text-zinc-500 dark:text-zinc-400">
-                {{ __('Konfirmasi saat kamu sudah mendaftar, unggah bukti screenshot, lalu laporkan hasilnya ketika sudah keluar.') }}
+                {{ __('Udah resmi daftar di web penyelenggara? Upload bukti submit-nya di sini, terus update hasilnya pas pengumuman keluar ya!') }}
             </x-display.text>
         </div>
 

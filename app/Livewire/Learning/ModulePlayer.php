@@ -38,7 +38,7 @@ use Livewire\WithFileUploads;
 
 /**
  * Plays a single module through the Skular learning loop:
- * pembukaan → pahami → quick question → praktik → feedback AI → checkpoint.
+ * pembukaan → praktik (video + materi + latihan) → quick question → checkpoint.
  *
  * @property-read array<string, string> $steps
  * @property-read Collection<int, PracticeForm> $activeForms
@@ -181,6 +181,10 @@ class ModulePlayer extends Component
 
         $this->module = $module->loadMissing(['fase', 'practiceForms', 'quickQuestions', 'scholarship', 'coreSections']);
 
+        if ($this->section === 'pahami') {
+            $this->section = 'praktik';
+        }
+
         if (! array_key_exists($this->section, $this->steps)) {
             $this->section = 'opening';
         }
@@ -227,13 +231,13 @@ class ModulePlayer extends Component
     }
 
     /**
-     * Open the module and jump to the Pahami section.
+     * Open the module and jump straight to the Praktik section.
      */
     public function start(): void
     {
         $this->ensureStarted();
 
-        $this->section = 'pahami';
+        $this->section = 'praktik';
 
         $this->notifySectionChanged();
     }
@@ -243,6 +247,10 @@ class ModulePlayer extends Component
      */
     public function goToSection(string $section): void
     {
+        if ($section === 'pahami') {
+            $section = 'praktik';
+        }
+
         if (! array_key_exists($section, $this->steps) || $section === $this->section) {
             return;
         }
@@ -275,6 +283,11 @@ class ModulePlayer extends Component
      */
     public function updatedSection(string $section): void
     {
+        if ($section === 'pahami') {
+            $section = 'praktik';
+            $this->section = 'praktik';
+        }
+
         if ($section === $this->previous_section) {
             return;
         }
@@ -339,7 +352,8 @@ class ModulePlayer extends Component
     public function checkQuickAnswers(): void
     {
         if ($this->questions->isEmpty()) {
-            $this->section = $this->hasPracticeForms() ? 'praktik' : 'checkpoint';
+            $this->section = 'checkpoint';
+            $this->guardCheckpointSection();
 
             $this->notifySectionChanged();
 
@@ -348,7 +362,7 @@ class ModulePlayer extends Component
 
         if ($this->questions->contains(fn (QuickQuestion $question): bool => ! array_key_exists($question->id, $this->quick_answers))) {
             throw ValidationException::withMessages([
-                'quick_answers' => 'Jawab semua pertanyaan dulu sebelum memeriksa jawabanmu.',
+                'quick_answers' => 'Jawab semua pernyataan dulu sebelum cek hasilnya ya.',
             ]);
         }
 
@@ -357,10 +371,11 @@ class ModulePlayer extends Component
     }
 
     /**
-     * Submit a practice form and grade it with AI in the same request.
+     * Submit a practice form and grade it with AI in the same request when enabled.
      *
-     * The answers are stored first; the evaluation outcome (normally
-     * Completed or Failed) is known when the request returns.
+     * The answers are stored first; when AI evaluation is enabled on the
+     * module, the evaluation outcome (Completed or Failed) is known when the
+     * request returns. Otherwise the submission is saved directly as Skipped.
      *
      * @throws ValidationException
      */
@@ -372,8 +387,10 @@ class ModulePlayer extends Component
             return;
         }
 
-        if ($this->aiRateLimited()) {
-            $this->dispatch('toast', variant: 'warning', text: __('Terlalu banyak permintaan AI. Tunggu sebentar lalu coba lagi.'));
+        $ai_evaluated = (bool) ($this->module->is_ai_evaluated ?? true);
+
+        if ($ai_evaluated && $this->aiRateLimited()) {
+            $this->dispatch('toast', variant: 'warning', text: __('Permintaan AI lagi padat banget. Tunggu sebentar lalu coba lagi ya.'));
 
             return;
         }
@@ -399,8 +416,10 @@ class ModulePlayer extends Component
         // The submission is saved before the AI call, so a failed evaluation
         // still gets an honest message and a retry action instead of a
         // success toast for work the AI never completed.
-        if ($response->ai_status === AiFeedbackStatus::Completed) {
-            $this->dispatch('toast', variant: 'success', text: __('Jawabanmu tersimpan dan feedback AI sudah siap.'));
+        if ($response->ai_status === AiFeedbackStatus::Skipped) {
+            $this->dispatch('toast', variant: 'success', text: __('Sip, jawabanmu sudah aman tersimpan!'));
+        } elseif ($response->ai_status === AiFeedbackStatus::Completed) {
+            $this->dispatch('toast', variant: 'success', text: __('Mantap! Jawabanmu tersimpan dan feedback AI sudah siap.'));
         } elseif ($response->ai_status === AiFeedbackStatus::Failed) {
             $this->dispatch('toast', variant: 'warning', text: __('Jawabanmu tersimpan, tapi feedback AI belum tersedia. Kamu bisa coba lagi.'));
         } else {
@@ -724,6 +743,7 @@ class ModulePlayer extends Component
         }
 
         $responses = $this->responses();
+        $ai_evaluated = (bool) ($this->module->is_ai_evaluated ?? true);
         $blocked = null;
 
         foreach ($this->activeForms as $form) {
@@ -731,6 +751,10 @@ class ModulePlayer extends Component
 
             if ($response === null) {
                 return 'unsaved';
+            }
+
+            if (! $ai_evaluated) {
+                continue;
             }
 
             if ($response->canRetryEvaluation()) {
@@ -849,14 +873,6 @@ class ModulePlayer extends Component
         }
 
         return $prefixed;
-    }
-
-    /**
-     * Determine whether the mentee still has practice forms to submit.
-     */
-    private function hasPracticeForms(): bool
-    {
-        return $this->activeForms->isNotEmpty();
     }
 
     /**

@@ -67,7 +67,8 @@ test('an unlocked module opens with its learning sections', function () {
         ->get(route('modules.show', $this->module))
         ->assertOk()
         ->assertSee('Modul Pembuka Beasiswa')
-        ->assertSee('Mulai Modul')
+        ->assertSee('Mulai Praktik')
+        ->assertDontSee('Pahami')
         ->assertDontSee('<iframe', false);
 });
 
@@ -77,15 +78,21 @@ test('a locked module cannot be opened', function () {
         ->assertForbidden();
 });
 
-test('starting the module marks it in progress', function () {
+test('starting the module marks it in progress and jumps straight to praktik', function () {
     Livewire::actingAs($this->mentee)
         ->test(ModulePlayer::class, ['module' => $this->module])
         ->call('start')
-        ->assertSet('section', 'pahami');
+        ->assertSet('section', 'praktik');
 
     $checkpoint = $this->mentee->checkpoints()->where('module_id', $this->module->id)->first();
 
     expect($checkpoint->status)->toBe(CheckpointStatus::InProgress);
+});
+
+test('legacy pahami query parameter maps directly to praktik', function () {
+    Livewire::actingAs($this->mentee)
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->assertSet('section', 'praktik');
 });
 
 test('quick questions must all be answered before they are checked', function () {
@@ -241,36 +248,35 @@ test('the checkpoint can be confirmed once every practice form is submitted', fu
         ->toBe(CheckpointStatus::Completed);
 });
 
-test('the module introduction opens pahami right before the core material', function () {
+test('the module introduction appears right before the core material inside praktik', function () {
     $this->module->update([
         'introduction' => 'Baca pengantar ini dulu supaya jawabanmu tepat.',
         'inti_material' => 'Isi inti materi lama.',
     ]);
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->assertSee('Kata Pengantar')
-        ->assertSee('Sebelum Mulai Belajar')
+        ->assertSee('Konteks Singkat Sebelum Praktik')
         ->assertSeeInOrder(['Baca pengantar ini dulu supaya jawabanmu tepat.', 'Inti Materi', 'Isi inti materi lama.']);
 });
 
 test('the module introduction appears before the practice forms', function () {
-    PracticeForm::factory()->create(['module_id' => $this->module->id]);
+    $form = PracticeForm::factory()->create(['module_id' => $this->module->id, 'title' => 'Form Esai Motivasi']);
 
     $this->module->update(['introduction' => 'Arahkan jawabanmu ke pengalaman organisasimu.']);
 
     Livewire::actingAs($this->mentee)
         ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->assertSee('Kata Pengantar')
-        ->assertSee('Arahkan jawabanmu ke pengalaman organisasimu.')
-        ->assertSee('Latihan praktik');
+        ->assertSeeInOrder(['Arahkan jawabanmu ke pengalaman organisasimu.', $form->title]);
 });
 
 test('the module introduction is hidden when the admin left it empty', function () {
     $this->module->update(['introduction' => null]);
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->assertDontSee('Kata Pengantar');
 });
 
@@ -287,12 +293,11 @@ test('the module introduction only shows content of the active module', function
         ->assertDontSee('Ini kata pengantar modul lain.');
 });
 
-test('quick answers transition to practice with a loading state and keep their progress', function () {
+test('quick answers transition to checkpoint with a loading state and keep their progress', function () {
     $question = QuickQuestion::factory()->create([
         'module_id' => $this->module->id,
         'answer' => true,
     ]);
-    PracticeForm::factory()->create(['module_id' => $this->module->id]);
 
     Livewire::actingAs($this->mentee)
         ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'quick'])
@@ -301,13 +306,12 @@ test('quick answers transition to practice with a loading state and keep their p
         ->set('quick_answers', [(string) $question->id => '1'])
         ->call('checkQuickAnswers')
         ->assertNotDispatched('module-section-changed')
-        ->assertSee('Lagi nyiapin halaman praktik', false)
         ->assertSeeHtml('data-test="quick-next-loading"')
         ->call('nextSection')
-        ->assertSet('section', 'praktik')
+        ->assertSet('section', 'checkpoint')
         ->assertSet('quick_checked', true)
         ->assertSet('quick_answers.'.$question->id, '1')
-        ->assertDispatched('module-section-changed', section: 'praktik');
+        ->assertDispatched('module-section-changed', section: 'checkpoint');
 });
 
 test('choosing the section that is already open does not ask the page to scroll', function () {
@@ -370,7 +374,7 @@ test('module feedback is stored for the admin report', function () {
         ->and($feedback->low_score_reason)->toBe('Penjelasannya kurang contoh yang dekat dengan kondisiku.');
 });
 
-test('pahami only lists filled text insights from the stored json list', function () {
+test('praktik only lists filled text insights from the stored json list', function () {
     $this->module->update([
         'summary_material' => null,
         'inti_material' => null,
@@ -378,14 +382,14 @@ test('pahami only lists filled text insights from the stored json list', functio
     ]);
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->assertOk()
-        ->assertSee('Insight penting')
+        ->assertSee('Poin Penting (Intip Cepat!)')
         ->assertSee('Tujuan harus spesifik')
         ->assertDontSee('bentuk lama');
 });
 
-test('pahami shows the empty state when stored insights hold no usable text', function () {
+test('praktik shows the empty state when stored insights hold no usable text', function () {
     $this->module->update([
         'summary_material' => null,
         'inti_material' => null,
@@ -393,9 +397,9 @@ test('pahami shows the empty state when stored insights hold no usable text', fu
     ]);
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->assertOk()
-        ->assertDontSee('Insight penting')
+        ->assertDontSee('Poin Penting (Intip Cepat!)')
         ->assertSee('Materi belum tersedia');
 });
 
@@ -425,22 +429,22 @@ test('a missing or unusable video link has no player', function (?string $link) 
     'not a url' => 'bukan link',
 ]);
 
-test('the pahami step embeds the module video from a youtube watch link', function () {
+test('the praktik step embeds the module video from a youtube watch link', function () {
     $this->module->update(['link_video' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->assertSeeHtml('data-test="module-video"')
         ->assertSeeHtml('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0"')
-        ->assertDontSee('Tidak ada materi video');
+        ->assertDontSee('Tidak ada materi video di modul ini');
 });
 
-test('the pahami step says so when the module has no video', function () {
+test('the praktik step says so when the module has no video', function () {
     $this->module->update(['link_video' => null]);
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
-        ->assertSee('Tidak ada materi video')
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
+        ->assertSee('Tidak ada materi video di modul ini')
         ->assertSeeHtml('data-test="module-video-empty"')
         ->assertDontSeeHtml('<iframe');
 });

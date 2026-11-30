@@ -18,8 +18,10 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\BadgeColumn;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -91,6 +93,13 @@ class ModulesTable
                     ->color('warning')
                     ->toggleable()
                     ->hiddenFrom('md'),
+                IconColumn::make('is_ai_evaluated')
+                    ->label('Dinilai AI')
+                    ->boolean()
+                    ->tooltip(fn (Module $record): string => $record->is_ai_evaluated
+                        ? 'Jawaban latihan praktik dinilai oleh AI.'
+                        : 'Jawaban latihan praktik langsung disimpan tanpa penilaian AI.')
+                    ->toggleable(),
                 TextColumn::make('quick_questions_count')
                     ->label('Kuis')
                     ->counts('quickQuestions')
@@ -128,6 +137,10 @@ class ModulesTable
                 SelectFilter::make('type')
                     ->label('Format penyajian')
                     ->options(ModuleType::options()),
+                TernaryFilter::make('is_ai_evaluated')
+                    ->label('Penilaian AI')
+                    ->trueLabel('Dinilai AI')
+                    ->falseLabel('Langsung simpan (tanpa AI)'),
             ])
             ->recordActions([
                 EditAction::make(),

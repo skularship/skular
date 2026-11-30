@@ -129,12 +129,10 @@
     <main class="flex flex-col gap-6">
         @if ($section === 'opening')
             @include('livewire.learning.partials.opening')
-        @elseif ($section === 'pahami')
-            @include('livewire.learning.partials.pahami')
-        @elseif ($section === 'quick')
-            @include('livewire.learning.partials.quick')
         @elseif ($section === 'praktik')
             @include('livewire.learning.partials.practice')
+        @elseif ($section === 'quick')
+            @include('livewire.learning.partials.quick')
         @elseif ($section === 'checkpoint')
             @include('livewire.learning.partials.checkpoint')
         @endif

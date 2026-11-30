@@ -81,9 +81,8 @@
             $bottom_links = [
                 ['route' => 'dashboard', 'label' => __('Beranda'), 'icon' => 'home', 'pattern' => 'dashboard'],
                 ['route' => 'scholarships.index', 'label' => __('Beasiswa'), 'icon' => 'magnifying-glass', 'pattern' => 'scholarships.index'],
-                ['route' => 'roadmap.show', 'label' => __('Roadmap'), 'icon' => 'map', 'pattern' => 'roadmap.show'],
-                ['route' => 'cv.show', 'label' => __('CV'), 'icon' => 'document-text', 'pattern' => 'cv.show'],
-                ['route' => 'profiling', 'label' => __('Profil'), 'icon' => 'user-circle', 'pattern' => 'profiling'],
+                ['route' => 'roadmap.show', 'label' => __('Daftar'), 'icon' => 'map', 'pattern' => 'roadmap.show'],
+                ['route' => 'profiling', 'label' => __('Profil Diri'), 'icon' => 'user-circle', 'pattern' => ['profiling', 'cv.show']],
             ];
         @endphp
 

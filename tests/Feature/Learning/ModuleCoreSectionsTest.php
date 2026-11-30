@@ -24,17 +24,17 @@ beforeEach(function () {
     $this->mentee = User::factory()->profiled()->create();
 });
 
-test('pahami shows every core column with its subtitle, in order, after the introduction', function () {
+test('praktik shows every core column with its subtitle, in order, after the introduction', function () {
     ModuleCoreSection::factory()->for($this->module)->create(['subtitle' => 'Langkah kedua', 'body' => 'Isi kedua.', 'ordering' => 2]);
     ModuleCoreSection::factory()->for($this->module)->create(['subtitle' => 'Langkah pertama', 'body' => 'Isi pertama.', 'ordering' => 1]);
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
         ->assertSeeInOrder(['Pengantar modul ini.', 'Inti Materi', 'Langkah pertama', 'Isi pertama.', 'Langkah kedua', 'Isi kedua.'])
         ->assertDontSee('Teks inti materi lama.');
 });
 
-test('pahami renders the core material as one document with parts, a table of contents and an end marker', function () {
+test('praktik renders the core material inside the collapsible cheat-sheet with parts, a table of contents and an end marker', function () {
     ModuleCoreSection::factory()->for($this->module)->html()->create([
         'subtitle' => 'Bagian berformat HTML',
         'body' => '<h2>Key Points</h2><p><span class="color" data-color="merah">Penting</span></p>',
@@ -43,13 +43,14 @@ test('pahami renders the core material as one document with parts, a table of co
     ModuleCoreSection::factory()->for($this->module)->create(['subtitle' => 'Bagian Markdown', 'body' => 'Isi **tebal**.', 'ordering' => 1]);
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'praktik'])
+        ->assertSeeHtml('data-test="material-accordion"')
         ->assertSeeHtml('data-test="inti-materi"')
         ->assertSeeHtml('data-test="inti-materi-daftar-isi"')
         ->assertSeeHtml('data-test="inti-materi-selesai"')
-        ->assertSeeHtml('data-test="pahami-header"')
+        ->assertSeeHtml('data-test="praktik-header"')
         ->assertSeeHtml('data-test="next-section"')
-        ->assertSeeInOrder(['Bagian 1 dari 2', 'Bagian Markdown', 'Bagian 2 dari 2', 'Bagian berformat HTML', 'Kamu sudah sampai di akhir inti materi.'])
+        ->assertSeeInOrder(['Bagian 1 dari 2', 'Bagian Markdown', 'Bagian 2 dari 2', 'Bagian berformat HTML', 'Sip, kamu udah sampai di ujung materi!'])
         ->assertSeeHtml('<h6 class="sk-h2">Key Points</h6>')
         ->assertSeeHtml('<span data-color="merah" style="color: #b91c1c">Penting</span>')
         ->assertSeeHtml('<strong>tebal</strong>');

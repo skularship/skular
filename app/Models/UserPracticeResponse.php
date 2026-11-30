@@ -122,6 +122,14 @@ class UserPracticeResponse extends Model
     }
 
     /**
+     * Determine whether this submission was saved directly without AI evaluation.
+     */
+    public function isSavedWithoutAi(): bool
+    {
+        return $this->ai_status === AiFeedbackStatus::Skipped;
+    }
+
+    /**
      * Get the mentee that submitted this practice.
      *
      * @return BelongsTo<User, $this>

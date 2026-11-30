@@ -18,7 +18,7 @@ use Livewire\Component;
  * @property-read Collection<int, CvSectionData> $sections
  * @property-read User $profile
  */
-#[Title('CV Saya')]
+#[Title('Profil Diri — CV Saya')]
 class Show extends Component
 {
     /**
@@ -27,7 +27,7 @@ class Show extends Component
     #[Computed]
     public function profile(): User
     {
-        return $this->user();
+        return $this->user()->loadMissing('cluster');
     }
 
     /**

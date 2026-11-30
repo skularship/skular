@@ -95,7 +95,7 @@ test('the panel only appears on the praktik step of a module with cv sources', f
         ->assertSee('Tampilkan pengalamanku');
 
     Livewire::actingAs($this->mentee)
-        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'pahami'])
+        ->test(ModulePlayer::class, ['module' => $this->module, 'section' => 'opening'])
         ->assertDontSeeHtml('data-test="cv-reference-panel"');
 });
 

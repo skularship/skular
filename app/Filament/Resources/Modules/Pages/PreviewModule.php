@@ -183,9 +183,11 @@ class PreviewModule extends Page
     {
         return match ($key) {
             'opening' => $this->openingSchema($module),
-            'pahami' => $this->materialSchema($module),
+            'praktik' => [
+                ...$this->materialSchema($module),
+                ...$this->practiceSchema($module),
+            ],
             'quick' => $this->quickQuestionSchema($module),
-            'praktik' => $this->practiceSchema($module),
             default => [
                 Text::make('Mentee menekan tombol konfirmasi setelah semua latihan praktik dikirim. Progres modul tersimpan dan modul berikutnya terbuka.'),
             ],
@@ -267,7 +269,7 @@ class PreviewModule extends Page
         }
 
         if (! filled($module->link_video) && ! filled($module->summary_material) && $insights === [] && ! $module->hasCoreMaterial()) {
-            $schema[] = Text::make('Materi Pahami masih kosong, mentee akan melihat pesan bahwa materi belum tersedia.')
+            $schema[] = Text::make('Materi modul masih kosong, mentee belum melihat contekan teori pada langkah Praktik.')
                 ->icon('heroicon-m-exclamation-triangle')
                 ->color('warning');
         }
@@ -308,19 +310,22 @@ class PreviewModule extends Page
     private function practiceSchema(Module $module): array
     {
         $forms = $this->activeForms($module);
+        $ai_note = Text::make(($module->is_ai_evaluated ?? true)
+            ? 'Mode penilaian: Jawaban praktik dinilai dan diberi feedback oleh AI.'
+            : 'Mode penilaian: Jawaban praktik langsung disimpan ke database tanpa penilaian AI.')
+            ->badge()
+            ->color(($module->is_ai_evaluated ?? true) ? 'info' : 'gray');
 
         if ($forms->isEmpty()) {
             return [
-                Text::make('Belum ada latihan praktik. Mentee langsung diarahkan ke checkpoint.')
+                $ai_note,
+                Text::make('Belum ada latihan praktik tertulis. Mentee dapat menyimak materi lalu langsung lanjut ke langkah berikutnya.')
                     ->icon('heroicon-m-information-circle')
                     ->color('gray'),
             ];
         }
 
-        $schema = [
-            Text::make('Kata pengantar yang dibaca sebelum latihan:')->weight('bold')->size('sm'),
-            $this->paragraph($module->introduction ?? ''),
-        ];
+        $schema = [$ai_note];
 
         foreach ($forms as $form) {
             $schema[] = Section::make($form->title)

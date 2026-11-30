@@ -9,7 +9,7 @@
         eyebrow-icon="lifebuoy"
         level="1"
         :title="__('Bantuan')"
-        :description="__('Ada yang error, tidak bisa dibuka, atau terasa janggal? Ceritakan ke kami. Untuk hal mendesak, chat tim Skular lewat WhatsApp.')"
+        :description="__('Ada tampilan yang error, nggak bisa diklik, atau bikin bingung? Spill ke kami di bawah ya! Kalau darurat, bisa langsung chat WhatsApp tim Skular.')"
     />
 
     <div class="grid gap-6 lg:grid-cols-3">

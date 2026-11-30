@@ -11,22 +11,22 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 | `/` | Landing page + Profiling Kilat (tanpa login, tidak disimpan) | Publik |
 | `/faq` | FAQ publik | Publik (layout `layouts.public`) |
 | `/auth/google/redirect`, `/auth/google/callback` | Login/daftar dengan Google | Publik, throttle 30/menit |
-| `/profiling` | Wizard profiling 8 langkah (`?step=1..8`) | auth + verified |
+| `/profiling` | Halaman terpadu **Profil Diri** (`?tab=profil\|cv`, `?step=1..8`): Tab Profil & Target Beasiswa (ringkasan + wizard 8 langkah) dan Tab CV Saya | auth + verified |
 | `/profiling/recommendation` | Rekomendasi beasiswa, pilih ≤ 5 + 1 utama | auth + verified |
-| `/dashboard` | Ringkasan progres, beasiswa aktif, kartu ringkas roadmap (fase aktif) | auth + verified |
-| `/roadmap` | Roadmap Belajar: fase selesai, fase aktif + modulnya, fase berikutnya (nama saja), fase lain tertutup awan | auth + verified |
-| `/modules/{module}` | Module player (`?section=opening\|pahami\|quick\|praktik\|checkpoint`); draf → 404, modul terkunci → 403, checkpoint dialihkan ke praktik bila gate belum terpenuhi | auth + verified |
-| `/akses-gratis` | Komitmen akses gratis ("Saya setuju" memberi masukan jujur di akhir setiap modul). `?modul={id}` = lanjut ke modul itu setelah setuju; tanpa parameter lanjut ke rekomendasi | auth + verified |
+| `/dashboard` | Ringkasan progres, beasiswa aktif, kartu ringkas Daftar modul (fase aktif) | auth + verified |
+| `/roadmap` | Menu **Daftar**: fase selesai, fase aktif + modulnya, fase berikutnya (nama saja), fase lain tertutup awan | auth + verified |
+| `/modules/{module}` | Module player (`?section=opening\|praktik\|quick\|checkpoint`; `?section=pahami` dipetakan ke `praktik`); draf → 404, modul terkunci → 403, checkpoint dialihkan ke praktik bila gate belum terpenuhi | auth + verified |
+| `/akses-gratis` | Komitmen akses gratis ("Oke, aku setuju!" memberi masukan jujur di akhir setiap modul). `?modul={id}` = lanjut ke modul itu setelah setuju; tanpa parameter lanjut ke rekomendasi | auth + verified |
 | `/event` | Daftar event (`?tab=rekaman` untuk rekaman) | auth + verified |
 | `/event/{event:slug}` | Detail event, daftar (+ pertanyaan singkat), batal, link acara H-1 untuk peserta, masukan 1-5 setelah acara; draf/batal/di luar audiens → 404 | auth + verified |
 | `/event/{event:slug}/kalender` | Unduh file .ics (tanpa link acara) | auth + verified |
-| `/library` | Modul Perpustakaan (opsional) | auth + verified |
+| `/library` | Menu **Latihan** (modul latihan opsional lintas beasiswa) | auth + verified |
 | `/scholarships` | Katalog beasiswa (`?q`, `?jenjang`, `?cakupan`, `?lokasi`, `?ditutup`, `?urut`, `?page`) | auth + verified |
 | `/scholarships/saya` | Tracker "Beasiswa Saya" | auth + verified |
 | `/scholarships/{scholarship}` | Detail beasiswa (draf/arsip → 404) | auth + verified |
 | `/scholarships/{application}/twibbon` | Generator twibbon untuk satu aplikasi | auth + verified, pemilik |
 | `/scholarships/{application}/proof` | Unduh bukti pendaftaran (disk privat) | auth + verified, pemilik atau admin |
-| `/cv` | CV dari jawaban praktik | auth + verified |
+| `/cv` | Halaman **Profil Diri** dengan tab **CV Saya** aktif | auth + verified |
 | `/settings` → `/settings/profile` | Pengaturan profil | auth |
 | `/settings/security` | Password, passkey, 2FA | auth + verified + konfirmasi password |
 | `/sitemap.xml` | Sitemap halaman publik | Publik |

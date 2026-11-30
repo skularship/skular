@@ -249,9 +249,16 @@ class ModuleForm
                             ->live()
                             ->helperText('Inti: untuk semua mentee. Template: hanya untuk beasiswa tertentu. Perpustakaan: pelatihan tambahan lintas beasiswa.'),
                         Toggle::make('is_tryout_theory')
-                            ->label('Modul teori Try Out (khusus Pro, disembunyikan dari Perpustakaan)')
+                            ->label('Modul teori Try Out (khusus Pro, disembunyikan dari Latihan)')
                             ->helperText('Hanya dibaca lewat halaman Teori Try Out dan oleh mentor AI Try Out. Tidak bisa dibuka sebagai modul biasa (tanpa Quick Question, praktik, atau checkpoint).')
                             ->visible(fn (Get $get): bool => $get('category') === ModuleCategory::Perpustakaan || $get('category') === ModuleCategory::Perpustakaan->value)
+                            ->columnSpanFull(),
+                        Toggle::make('is_ai_evaluated')
+                            ->label('Nilai jawaban praktik dengan feedback AI')
+                            ->default(true)
+                            ->live()
+                            ->helperText('Aktif: jawaban latihan praktik dinilai AI dan diberi saran perbaikan sebelum checkpoint terbuka. Nonaktif: jawaban langsung disimpan ke database tanpa diproses AI (AI Mentor & Brainstorming tetap berjalan sesuai isi modul).')
+                            ->hidden(fn (Get $get): bool => (bool) $get('is_tryout_theory'))
                             ->columnSpanFull(),
                         Select::make('scholarship_id')
                             ->label('Beasiswa terkait')
@@ -285,28 +292,28 @@ class ModuleForm
                     ->columns(2),
 
                 Section::make('2. Kata pengantar')
-                    ->description('Orientasi singkat sebelum mentee mengerjakan quick question dan latihan praktik. Kosongkan bila modul tidak memerlukannya.')
+                    ->description('Orientasi singkat sebelum mentee mengerjakan latihan praktik dan quick question. Kosongkan bila modul tidak memerlukannya.')
                     ->schema([
                         self::materialEditor('introduction')
                             ->label('Kata pengantar modul')
                             ->placeholder('Contoh: Sebelum berlatih, pahami dulu apa yang dinilai penyelenggara beasiswa pada bagian ini.')
                             ->minHeight('8rem')
-                            ->helperText('Tampil dua kali di sisi mentee: di awal langkah Pahami (tepat sebelum inti materi) dan sebelum latihan praktik. '.self::MARKDOWN_HINT),
+                            ->helperText('Tampil ringkas di bagian atas langkah Praktik sebagai konteks pembuka. '.self::MARKDOWN_HINT),
                     ]),
 
-                Section::make('3. Materi langkah Pahami')
-                    ->description('Bahan bacaan yang dibuka mentee pada langkah Pahami. Isi minimal salah satu bagian.')
+                Section::make('3. Materi modul (tampil di langkah Praktik)')
+                    ->description('Video, poin penting, dan contekan teori yang mendampingi mentee langsung pada langkah Praktik. Isi minimal salah satu bagian.')
                     ->schema([
                         self::materialEditor('summary_material')
                             ->label('Ringkasan materi')
                             ->minHeight('7rem')
-                            ->helperText('Ikhtisar singkat yang dibaca mentee paling awal. '.self::MARKDOWN_HINT),
+                            ->helperText('Ikhtisar singkat di dalam contekan materi pada langkah Praktik. '.self::MARKDOWN_HINT),
                         ListRepeater::make(
                             name: 'insights',
                             addItemLabel: 'Tambah poin penting',
                             placeholder: 'Contoh: Tujuan belajar harus spesifik dan dapat diukur.',
                             label: 'Poin penting',
-                            helperText: 'Ditampilkan sebagai kartu berurutan pada langkah Pahami. Susun ulang dengan menarik barisnya.',
+                            helperText: 'Ditampilkan ringkas paling atas pada langkah Praktik agar mentee cepat menangkap intinya. Susun ulang dengan menarik barisnya.',
                             maxLength: 255,
                         ),
                         Repeater::make('coreSections')
@@ -330,7 +337,7 @@ class ModuleForm
                                 : 'Kolom baru')
                             ->addActionLabel('Tambah kolom inti materi')
                             ->defaultItems(0)
-                            ->helperText('Tampil tepat setelah kata pengantar di langkah Pahami. Satu kolom atau lebih, masing-masing dengan subjudul. Tarik barisnya untuk mengubah urutan.')
+                            ->helperText('Tampil di dalam panel contekan materi pada langkah Praktik. Satu kolom atau lebih, masing-masing dengan subjudul. Tarik barisnya untuk mengubah urutan.')
                             ->columnSpanFull(),
                         self::materialEditor('inti_material')
                             ->label('Inti materi lama (satu teks)')
@@ -348,7 +355,7 @@ class ModuleForm
                                     $fail('Gunakan link video YouTube, misalnya https://www.youtube.com/watch?v=xxxxxxxxxxx atau https://youtu.be/xxxxxxxxxxx.');
                                 }
                             })
-                            ->helperText('Tempel link YouTube apa saja (tonton, youtu.be, shorts, atau embed); sistem mengubahnya jadi pemutar di langkah Pahami. Kosongkan bila modul tidak punya video, mentee akan melihat info "Tidak ada materi video".')
+                            ->helperText('Tempel link YouTube apa saja (tonton, youtu.be, shorts, atau embed); sistem mengubahnya jadi pemutar langsung di atas langkah Praktik. Kosongkan bila modul tidak punya video.')
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
@@ -532,13 +539,15 @@ class ModuleForm
                     ->collapsed(),
 
                 Section::make('Konteks untuk AI')
-                    ->description('Rubrik dan basis pengetahuan yang dipakai AI Mentor, Brainstorming, dan penilaian latihan. Pengaturan teknis AI — penyedia, model, dan API key — tidak diubah dari halaman ini.')
+                    ->description(fn (Get $get): string => ((bool) ($get('is_ai_evaluated') ?? true))
+                        ? 'Rubrik dan basis pengetahuan yang dipakai AI Mentor, Brainstorming, dan penilaian latihan. Pengaturan teknis AI — penyedia, model, dan API key — tidak diubah dari halaman ini.'
+                        : 'Penilaian AI pada latihan praktik sedang dimatikan untuk modul ini; catatan di bawah hanya dipakai oleh AI Mentor dan Brainstorming bila diaktifkan.')
                     ->schema([
                         Textarea::make('ai_knowledge')
                             ->label('Rubrik dan catatan penilaian')
                             ->rows(6)
                             ->columnSpanFull()
-                            ->helperText('Tuliskan kriteria penilaian yang harus dipakai AI saat menanggapi jawaban mentee pada modul ini.'),
+                            ->helperText('Tuliskan kriteria penilaian atau konteks materi yang harus dipakai AI pada modul ini.'),
                     ])
                     ->collapsible()
                     ->collapsed(),

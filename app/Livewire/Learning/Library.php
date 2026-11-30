@@ -12,10 +12,10 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * The Perpustakaan: optional training modules open to every mentee,
- * independent of the scholarship roadmap.
+ * The Latihan catalog (formerly Perpustakaan): optional training modules open
+ * to every mentee, independent of the scholarship path.
  */
-#[Title('Perpustakaan')]
+#[Title('Latihan')]
 class Library extends Component
 {
     /**

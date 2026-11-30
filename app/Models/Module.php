@@ -41,6 +41,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property array<int, mixed>|null $mentor_suggestions
  * @property string|null $feedback_question Admin's open question for the module feedback; empty = rotating default.
  * @property bool $is_tryout_theory Try Out theory: hidden from the Perpustakaan and the module player, read only (Pro) on the Try Out theory page.
+ * @property bool $is_ai_evaluated Whether practice submissions on this module are evaluated by AI or stored directly without AI grading.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read int|null $practice_forms_count
@@ -75,6 +76,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'mentor_suggestions',
     'feedback_question',
     'is_tryout_theory',
+    'is_ai_evaluated',
 ])]
 class Module extends Model
 {
@@ -96,6 +98,7 @@ class Module extends Model
             'content_status' => ContentStatus::class,
             'category' => ModuleCategory::class,
             'is_tryout_theory' => 'boolean',
+            'is_ai_evaluated' => 'boolean',
             'modul_order' => 'integer',
             'duration' => 'integer',
         ];

@@ -39,10 +39,26 @@ test('the module editor shows the completeness checklist and the content manager
     Livewire::actingAs($admin)
         ->test(EditModule::class, ['record' => $module->getRouteKey()])
         ->assertSee('Kelengkapan modul')
-        ->assertSee('Materi Pahami tersedia')
+        ->assertSee('Materi modul tersedia')
+        ->assertSee('Nilai jawaban praktik dengan feedback AI')
         ->assertSee('Konteks untuk AI')
         ->assertSee('Quick Question')
         ->assertSee('Latihan praktik');
+});
+
+test('an admin can toggle whether a module evaluates practice answers with ai', function () {
+    $admin = curriculumAdmin();
+    $module = Module::factory()->draft()->create(['is_ai_evaluated' => true]);
+
+    Livewire::actingAs($admin)
+        ->test(EditModule::class, ['record' => $module->getRouteKey()])
+        ->fillForm([
+            'is_ai_evaluated' => false,
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($module->refresh()->is_ai_evaluated)->toBeFalse();
 });
 
 test('a quick question can be added from the module editor', function () {

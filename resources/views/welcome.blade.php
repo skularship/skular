@@ -45,35 +45,34 @@
 
     $moduleSteps = [
         ['label' => 'Pembukaan', 'state' => 'done'],
-        ['label' => 'Pahami', 'state' => 'done'],
-        ['label' => 'Quick Question', 'state' => 'done'],
         ['label' => 'Praktik', 'state' => 'current'],
+        ['label' => 'Quick Question', 'state' => 'locked'],
         ['label' => 'Checkpoint', 'state' => 'locked'],
     ];
 
     $journey = [
         [
             'icon' => 'identification',
-            'title' => 'Isi profiling',
-            'text' => 'Delapan pertanyaan singkat tentang jenjang, usia, IPK, dan rencana studimu. Profil ini bisa kamu ubah lagi nanti.',
+            'title' => 'Isi Profil Diri',
+            'text' => 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan rencana studimu. Kapan aja mau update, tinggal buka Profil Diri!',
             'tint' => 'bg-brand-peach-soft',
         ],
         [
             'icon' => 'academic-cap',
             'title' => 'Pilih beasiswa',
-            'text' => 'Skular menampilkan beasiswa yang cocok beserta alasannya. Kamu memilih sampai 5 beasiswa dan satu beasiswa utama.',
+            'text' => 'Skular nunjukin beasiswa yang klop lengkap sama alasannya. Pilih sampai 5 beasiswa dan tentuin satu fokus utamamu.',
             'tint' => 'bg-brand-mint-soft',
         ],
         [
             'icon' => 'map',
-            'title' => 'Ikuti roadmap',
-            'text' => 'Kerjakan modul satu per satu: baca materi, jawab Quick Question, lalu tulis jawaban praktikmu sendiri dan baca feedbacknya.',
+            'title' => 'Gas di menu Daftar',
+            'text' => 'Langsung coba praktik ditemani video & contekan materi ringkas, cek pemahaman di Quick Question, lalu kunci progresmu.',
             'tint' => 'bg-brand-teal-soft',
         ],
         [
             'icon' => 'paper-airplane',
-            'title' => 'Daftar dan laporkan',
-            'text' => 'Daftar di situs resmi penyelenggara, unggah bukti pendaftaranmu di Beasiswa Saya, lalu laporkan hasilnya setelah pengumuman.',
+            'title' => 'Submit & catat hasil',
+            'text' => 'Daftar di situs resmi penyelenggara, simpan bukti submit di Beasiswa Saya, lalu catat hasilnya pas pengumuman keluar.',
             'tint' => 'bg-brand-rose-soft',
         ],
     ];
@@ -505,13 +504,13 @@
                             <span class="clay-sm flex size-14 items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-brand-ink">02</span>
                             <h3 class="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ __('Step-by-step Daftar') }}</h3>
                             <p class="mt-4 leading-relaxed text-zinc-800">
-                                {{ __('Setelah memilih beasiswa, kamu mendapat roadmap modul. Setiap modul punya urutan yang sama, jadi kamu selalu tahu sedang di mana dan apa yang perlu dikerjakan berikutnya.') }}
+                                {{ __('Begitu pilih beasiswa, daftar modul belajarmu langsung tersusun rapi. Nggak perlu pusing baca teori berhalaman-halaman—kamu langsung diajak praktik sambil nyontek poin materi!') }}
                             </p>
                             <ul class="mt-6 flex flex-col gap-3 text-sm font-medium">
                                 @foreach ([
-                                    'Materi singkat, lalu Quick Question untuk mengecek pemahamanmu',
-                                    'Praktik menulis dengan feedback AI dan AI Mentor untuk bertanya',
-                                    'Beasiswa Saya untuk mencatat status sampai hasil pengumuman',
+                                    'Langsung praktik ditemani video singkat & contekan materi lipat',
+                                    'Dapat masukan dari AI dan bisa tanya AI Mentor pas mentok',
+                                    'Beasiswa Saya buat pantau status dari persiapan sampai pengumuman',
                                 ] as $point)
                                     <li class="flex items-start gap-3">
                                         <span class="clay-sm flex size-7 shrink-0 items-center justify-center rounded-lg bg-white">
@@ -842,7 +841,7 @@
                                 </li>
                                 <li>
                                     <a href="{{ route('profiling') }}" wire:navigate class="flex min-h-11 items-center text-sm transition-colors hover:text-brand-amber">
-                                        {{ __('Profiling') }}
+                                        {{ __('Profil Diri') }}
                                     </a>
                                 </li>
                             @else

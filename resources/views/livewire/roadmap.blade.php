@@ -1,5 +1,5 @@
 {{--
-    Roadmap Belajar page (App\Livewire\Roadmap). Shows finished fases (collapsed), the active fase
+    Daftar (learning roadmap) page (App\Livewire\Roadmap). Shows finished fases (collapsed), the active fase
     with its modules, the next fase by name only, and the remaining fases behind animated clouds.
     "Lihat lebih lanjut" reveals fase names only; locked fases arrive as FaseOutlineData without modules.
 --}}
@@ -8,20 +8,20 @@
         :eyebrow="__('Ruang belajar')"
         eyebrow-icon="map"
         level="1"
-        :title="__('Roadmap Belajar')"
-        :description="__('Fokus ke fase yang sedang kamu kerjakan. Fase berikutnya terbuka setelah fase ini selesai.')"
+        :title="__('Daftar Modul Belajar')"
+        :description="__('Fokus beresin fase yang lagi aktif dulu ya. Fase selanjutnya bakal kebuka otomatis begitu fase ini kelar!')"
     >
         <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline" icon="home">
-            {{ __('Ke dashboard') }}
+            {{ __('Ke Beranda') }}
         </x-actions.link-button>
     </x-ui.section-heading>
 
     @if (! $user->hasCompletedProfile())
         <x-ui.empty-state
             icon="identification"
-            :title="__('Lengkapi profiling dulu ya')"
-            :description="__('Roadmap disusun dari beasiswa yang kamu pilih setelah profiling.')"
-            :action-label="__('Mulai profiling')"
+            :title="__('Isi Profil Diri dulu, yuk!')"
+            :description="__('Daftar modulmu bakal disusun sesuai beasiswa yang cocok sama profil dan target studimu.')"
+            :action-label="__('Isi Profil Diri')"
             :action-url="route('profiling')"
             action-icon-trailing="arrow-right"
             data-test="roadmap-profile-empty"
@@ -30,9 +30,9 @@
         <x-ui.empty-state
             variant="activity"
             icon="map"
-            :title="__('Roadmap belum tersedia')"
-            :description="__('Pilih beasiswa atau tunggu tim Skular menambahkan modul pembelajaran.')"
-            :action-label="$active_application ? null : __('Lihat rekomendasi')"
+            :title="__('Daftar modul belum tersedia')"
+            :description="__('Pilih beasiswa targetmu dulu atau tunggu tim Skular menambahkan modul baru ya.')"
+            :action-label="$active_application ? null : __('Cek rekomendasi')"
             :action-url="$active_application ? null : route('profiling.recommendation')"
             data-test="roadmap-empty"
         />
@@ -49,13 +49,13 @@
 
                         @if ($queued_count > 0)
                             <p class="mt-0.5 text-xs text-zinc-500" data-test="roadmap-queue-note">
-                                {{ __('+:count beasiswa lain di antreanmu. Jalurnya terbuka setelah jalur ini selesai, tanpa mengulang Modul Inti.', ['count' => $queued_count]) }}
+                                {{ __('+:count beasiswa lain menunggu di antreanmu. Jalurnya kebuka setelah jalur ini selesai, tanpa perlu ngulang Modul Inti.', ['count' => $queued_count]) }}
                             </p>
                         @endif
                     @else
-                        <p class="text-xs font-bold tracking-wide text-brand-orange uppercase">{{ __('Belum ada beasiswa aktif') }}</p>
+                        <p class="text-xs font-bold tracking-wide text-brand-orange uppercase">{{ __('Belum pilih beasiswa aktif') }}</p>
                         <p class="text-sm text-zinc-700">
-                            {{ __('Sementara roadmap ini berisi Modul Inti. Pilih beasiswa supaya modul khususnya ikut muncul.') }}
+                            {{ __('Sementara daftar ini berisi Modul Inti dulu. Pilih beasiswa biar modul khususnya ikut muncul!') }}
                         </p>
                     @endif
                 </div>
@@ -74,7 +74,7 @@
 
         @if ($active_application && $summary->template_total_modules === 0)
             <p class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-800">
-                {{ __('Belum ada modul Template untuk beasiswa ini. Kamu tetap bisa menyelesaikan Modul Inti; tim Skular sedang menyiapkan materi khusus beasiswanya.') }}
+                {{ __('Belum ada modul khusus buat beasiswa ini. Kamu tetap bisa nyicil Modul Inti dulu sambil tim Skular nyiapin materi khususnya!') }}
             </p>
         @endif
 
@@ -84,12 +84,12 @@
                 <div class="flex items-start gap-3">
                     <x-ui.icon-badge icon="check-badge" tone="mint" solid />
                     <div>
-                        <p class="text-base font-bold text-zinc-900">{{ __('Semua fase di jalur ini sudah selesai') }}</p>
+                        <p class="text-base font-bold text-zinc-900">{{ __('Semua fase di jalur ini udah kelar! 🎉') }}</p>
                         <p class="mt-0.5 text-sm text-zinc-600">
                             @if ($path_completed && $next_application)
-                                {{ __('Lanjutkan ke :name dari dashboard. Modul Inti yang sudah selesai tetap tersimpan.', ['name' => $next_application->scholarship?->scholarship_name ?? __('beasiswa berikutnya')]) }}
+                                {{ __('Yuk gas lanjut ke :name dari Beranda. Modul Inti yang udah beres tetap aman tersimpan.', ['name' => $next_application->scholarship?->scholarship_name ?? __('beasiswa berikutnya')]) }}
                             @else
-                                {{ __('Hasil belajar dan feedback-mu tetap tersimpan. Kamu bisa membuka ulang modul kapan saja.') }}
+                                {{ __('Semua progres dan feedback-mu tetap aman tersimpan. Kamu bebas buka ulang modul kapan aja.') }}
                             @endif
                         </p>
                     </div>
@@ -97,7 +97,7 @@
 
                 @if ($path_completed && $next_application)
                     <x-actions.link-button :href="route('dashboard')" wire:navigate iconTrailing="arrow-right" class="shrink-0">
-                        {{ __('Lanjut di dashboard') }}
+                        {{ __('Lanjut di Beranda') }}
                     </x-actions.link-button>
                 @endif
             </div>
@@ -173,7 +173,7 @@
                         <p class="text-sm text-zinc-600">{{ $roadmap->upcoming->subtitle }}</p>
                     @endif
                     @if ($roadmap->active)
-                        <p class="mt-1 text-xs text-zinc-500">{{ __('Terbuka setelah :fase selesai.', ['fase' => $roadmap->active->title]) }}</p>
+                        <p class="mt-1 text-xs text-zinc-500">{{ __('Kebuka otomatis setelah :fase beres.', ['fase' => $roadmap->active->title]) }}</p>
                     @endif
                 </div>
             </div>
@@ -194,10 +194,10 @@
                     </span>
 
                     <h2 id="roadmap-locked-heading" class="text-base font-bold text-zinc-900">
-                        {{ __(':count fase lagi masih tertutup awan', ['count' => count($roadmap->locked)]) }}
+                        {{ __(':count fase lagi masih ketutup awan', ['count' => count($roadmap->locked)]) }}
                     </h2>
                     <p class="text-sm text-zinc-600">
-                        {{ __('Fokus selesaikan fase aktifmu dulu. Isi fase-fase ini terbuka satu per satu.') }}
+                        {{ __('Fokus beresin fase aktifmu dulu biar nggak kewalahan. Fase-fase ini bakal kebuka satu per satu!') }}
                     </p>
 
                     @if ($show_locked_fases)
@@ -221,7 +221,7 @@
                         </button>
                     @else
                         <x-actions.button type="button" variant="outline" iconTrailing="chevron-down" wire:click="showLockedFases" data-test="roadmap-show-more">
-                            {{ __('Lihat lebih lanjut') }}
+                            {{ __('Intip nama fasenya') }}
                         </x-actions.button>
                     @endif
                 </div>

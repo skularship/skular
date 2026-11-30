@@ -19,7 +19,7 @@ use Livewire\Component;
  * Locked fases are reduced to their names by ProgressService::focusRoadmap()
  * before rendering, so their module titles never reach the browser.
  */
-#[Title('Roadmap Belajar')]
+#[Title('Daftar')]
 class Roadmap extends Component
 {
     /**

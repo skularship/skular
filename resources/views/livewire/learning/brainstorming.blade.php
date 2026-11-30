@@ -16,10 +16,10 @@
 
         <span class="min-w-0 flex-1">
             <span class="block text-sm font-bold text-zinc-900 dark:text-white">
-                {{ __('Butuh pemicu ide sebelum menulis?') }}
+                {{ __('Lagi mentok nyari ide buat nulis?') }}
             </span>
             <span class="block text-xs text-zinc-600 dark:text-zinc-300">
-                {{ __('Jawab pertanyaan pemancing, lalu minta AI menyusun kerangka draf dari jawabanmu.') }}
+                {{ __('Jawab beberapa pertanyaan pemicu singkat, nanti AI bantu nyusun kerangka draf dari ceritamu sendiri.') }}
             </span>
         </span>
 

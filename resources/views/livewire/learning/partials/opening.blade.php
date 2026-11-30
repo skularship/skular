@@ -1,10 +1,24 @@
-{{-- Opening step: module goal, estimated time and expected output. --}}
+{{-- Opening step: concise module context, estimated time, expected output, and quick jump straight to Praktik. --}}
 @php
+    $ai_evaluated = (bool) ($module->is_ai_evaluated ?? true);
     $mission_tiles = [
-        ['icon' => 'flag', 'tone' => 'peach', 'title' => __('Tujuan modul'), 'body' => filled($module->goal) ? $module->goal : __('Tujuan modul ini belum diatur oleh admin.')],
-        ['icon' => 'clock', 'tone' => 'teal', 'title' => __('Estimasi waktu'), 'body' => $module->duration ? __('Sekitar :minutes menit, bisa kamu kerjakan sambil santai.', ['minutes' => $module->duration]) : __('Sesuaikan dengan ritmemu sendiri.')],
-        ['icon' => 'book-open-text', 'tone' => 'mint', 'title' => __('Apa yang akan dipelajari'), 'body' => filled($module->summary_material) ? \Illuminate\Support\Str::limit(strip_tags($module->summary_material), 180) : __('Ringkasan materi sedang disiapkan.')],
+        ['icon' => 'flag', 'tone' => 'peach', 'title' => __('Target modul ini'), 'body' => filled($module->goal) ? $module->goal : __('Tujuan modul ini lagi disiapin tim.')],
+        ['icon' => 'clock', 'tone' => 'teal', 'title' => __('Estimasi waktu'), 'body' => $module->duration ? __('Cuma sekitar :minutes menit, bisa dicicil santai.', ['minutes' => $module->duration]) : __('Atur sesuai ritme belajarmu sendiri.')],
+        ['icon' => 'book-open-text', 'tone' => 'mint', 'title' => __('Gambaran singkat'), 'body' => filled($module->summary_material) ? \Illuminate\Support\Str::limit(strip_tags($module->summary_material), 180) : __('Poin materi udah disiapin langsung di halaman praktik.')],
     ];
+
+    $flow_steps = [
+        __('Langsung masuk Praktik: tonton video (kalau ada) dan intip contekan materi singkat.'),
+        $ai_evaluated
+            ? __('Kerjakan latihan dengan versimu sendiri, lalu dapetin feedback dari AI.')
+            : __('Kerjakan latihan dengan versimu sendiri, jawabanmu auto tersimpan aman.'),
+    ];
+
+    if ($questions->isNotEmpty()) {
+        $flow_steps[] = __('Jawab Quick Question singkat buat ngecek pemahamanmu.');
+    }
+
+    $flow_steps[] = __('Isi masukan singkat di Checkpoint buat lanjut ke modul berikutnya.');
 @endphp
 
 <div class="sk-rise flex flex-col gap-6">
@@ -17,10 +31,10 @@
                 {{ __('Pembukaan modul') }}
             </span>
 
-            <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ __('Kenali dulu ya') }}</h2>
+            <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ __('Cek konteks bentar, langsung gas praktik!') }}</h2>
 
             <p class="max-w-2xl text-sm leading-relaxed text-brand-ink/80">
-                {{ __('Modul ini mengikuti alur belajar Skular: kamu memahami materi, mempraktikkannya, menerima feedback AI, lalu mengunci progresmu lewat checkpoint.') }}
+                {{ __('Nggak perlu baca teori panjang di awal. Di modul ini kamu bisa langsung nyoba praktik sambil buka contekan materi kapan aja kamu butuh.') }}
             </p>
         </div>
     </div>
@@ -30,8 +44,8 @@
             <x-ui.card class="flex items-start gap-4">
                 <x-ui.icon-badge :icon="$tile['icon']" :tone="$tile['tone']" />
                 <div class="min-w-0">
-                    <p class="text-sm font-bold text-zinc-900 dark:text-white">{{ $tile['title'] }}</p>
-                    <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">{{ $tile['body'] }}</p>
+                    <p class="text-sm font-bold text-zinc-900">{{ $tile['title'] }}</p>
+                    <p class="mt-1 text-sm text-zinc-600">{{ $tile['body'] }}</p>
                 </div>
             </x-ui.card>
         @endforeach
@@ -39,10 +53,10 @@
         <x-ui.card class="flex items-start gap-4">
             <x-ui.icon-badge icon="clipboard-document-check" tone="amber" />
             <div class="min-w-0">
-                <p class="text-sm font-bold text-zinc-900 dark:text-white">{{ __('Output yang harus dibuat') }}</p>
+                <p class="text-sm font-bold text-zinc-900">{{ __('Output yang bakal kamu buat') }}</p>
 
                 @if ($forms->isNotEmpty())
-                    <ul class="mt-2 flex flex-col gap-1.5 text-sm text-zinc-600 dark:text-zinc-300">
+                    <ul class="mt-2 flex flex-col gap-1.5 text-sm text-zinc-600">
                         @foreach ($forms as $form)
                             <li class="inline-flex items-start gap-2">
                                 <x-icons.app-icon name="check-circle" class="mt-0.5 size-4 shrink-0 text-emerald-500" />
@@ -51,26 +65,21 @@
                         @endforeach
                     </ul>
                 @else
-                    <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">{{ __('Tidak ada latihan tertulis untuk modul ini.') }}</p>
+                    <p class="mt-1 text-sm text-zinc-600">{{ __('Belum ada latihan tertulis di modul ini, cukup simak materinya aja.') }}</p>
                 @endif
             </div>
         </x-ui.card>
     </div>
 
     <x-ui.card variant="teal" class="flex flex-col gap-3">
-        <p class="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
-            <x-icons.app-icon name="map" class="size-4 text-brand-teal dark:text-brand-teal-light" />
-            {{ __('Cara menggunakan modul') }}
+        <p class="flex items-center gap-2 text-sm font-bold text-zinc-900">
+            <x-icons.app-icon name="bolt" class="size-4 text-brand-teal" />
+            {{ __('Alur cepat di modul ini') }}
         </p>
 
         <ol class="grid gap-3 sm:grid-cols-2">
-            @foreach ([
-                __('Baca materi di bagian Pahami sampai kamu paham intinya.'),
-                __('Jawab quick question singkat untuk menguji pemahamanmu.'),
-                __('Kerjakan latihan praktik, lalu baca feedback dari AI.'),
-                __('Setujui checkpoint untuk membuka modul berikutnya.'),
-            ] as $index => $step)
-                <li class="flex items-start gap-3 rounded-2xl bg-white/70 px-3 py-2.5 text-sm text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-200">
+            @foreach ($flow_steps as $index => $step)
+                <li class="flex items-start gap-3 rounded-2xl bg-white/70 px-3 py-2.5 text-sm text-zinc-700">
                     <span class="flex size-6 shrink-0 items-center justify-center rounded-full brand-gradient text-[0.6875rem] font-bold text-brand-ink">{{ $index + 1 }}</span>
                     <span>{{ $step }}</span>
                 </li>
@@ -78,7 +87,7 @@
         </ol>
     </x-ui.card>
 
-    <div class="flex flex-wrap items-center gap-3 border-t border-brand-teal/10 pt-5 dark:border-white/10">
+    <div class="flex flex-wrap items-center gap-3 border-t border-brand-teal/10 pt-5">
         <x-actions.button
             type="button"
             size="lg"
@@ -87,11 +96,11 @@
             loading="module.open"
             data-test="start-module"
         >
-            {{ __('Mulai Modul') }}
+            {{ __('Mulai Praktik') }}
         </x-actions.button>
 
         <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline">
-            {{ __('Kembali ke dashboard') }}
+            {{ __('Balik ke Beranda') }}
         </x-actions.link-button>
     </div>
 </div>
