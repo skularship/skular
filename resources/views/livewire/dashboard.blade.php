@@ -11,33 +11,25 @@
 @endphp
 
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
-    {{-- A. Welcome hero --}}
-    <header class="sk-rise hero-mesh relative overflow-hidden rounded-4xl border border-brand-teal/12 p-6 shadow-soft sm:p-8">
-        <div class="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-brand-amber/30 blur-3xl" aria-hidden="true"></div>
-
-        <div class="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+    {{-- A. Welcome hero: teal page hero (Beranda tint), next step + progress ring. --}}
+    <x-ui.page-hero tone="teal" :eyebrow="__('Ruang belajar')" :title="__('Hai, :name', ['name' => $first_name])">
+        <div class="mt-2 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div class="max-w-xl">
-                <x-ui.pill variant="brand" icon="sparkles">{{ __('Ruang belajar') }}</x-ui.pill>
-
-                <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">
-                    {{ __('Hai, :name 👋', ['name' => $first_name]) }}
-                </h1>
-
-                <p class="mt-2 text-sm text-zinc-700 sm:text-base dark:text-zinc-200">
+                <p class="text-[0.9375rem] leading-relaxed text-zinc-700">
                     @if ($path_completed && $next_application)
                         {{ __('Jalur :done udah beres! Fondasi Inti-mu tetap aman tersimpan, sekarang yuk gas ke :next.', ['done' => $active_application->scholarship?->scholarship_name ?? __('beasiswa ini'), 'next' => $next_application->scholarship?->scholarship_name ?? __('beasiswa berikutnya')]) }}
                     @elseif ($path_completed || ($completed_paths->isNotEmpty() && ! $active_application))
                         {{ __('Semua jalur beasiswa pilihanmu udah tuntas! Seluruh progres dan draf jawabanmu tetap aman tersimpan.') }}
                     @elseif ($active_application)
-                        {{ __('Sekarang kamu lagi fokus nyiapin :name. Yuk cicil lagi hari ini!', ['name' => $active_application->scholarship?->scholarship_name ?? __('sebuah beasiswa')]) }}
+                        {{ __('Sekarang kamu lagi fokus nyiapin :name. Yuk cicil lagi hari ini.', ['name' => $active_application->scholarship?->scholarship_name ?? __('sebuah beasiswa')]) }}
                     @else
-                        {{ __('Yuk mulai cicil persiapan beasiswa impianmu hari ini—pelan-pelan asal konsisten!') }}
+                        {{ __('Yuk mulai cicil persiapan beasiswa impianmu hari ini. Pelan-pelan asal konsisten.') }}
                     @endif
                 </p>
 
                 <div class="mt-5 flex flex-wrap gap-3">
                     @if ($next_action['url'])
-                        <x-actions.link-button :href="$next_action['url']" wire:navigate iconTrailing="arrow-right">
+                        <x-actions.link-button :href="$next_action['url']" wire:navigate iconTrailing="arrow-right" x-magnet>
                             {{ $next_action['label'] }}
                         </x-actions.link-button>
                     @endif
@@ -48,24 +40,24 @@
                 </div>
             </div>
 
-            <div class="flex flex-col items-start gap-4 rounded-3xl border border-white/60 bg-white/70 p-4 shadow-soft backdrop-blur-sm sm:flex-row sm:items-center sm:gap-5 dark:border-white/10 dark:bg-zinc-900/60">
-                <x-ui.ring-progress :value="$summary->percentage" :size="112" :caption="__('Belajar')" />
+            <div class="flex items-center gap-4 rounded-[22px] bg-white/80 p-4 sm:gap-5">
+                <x-ui.ring-progress :value="$summary->percentage" :size="104" :caption="__('Belajar')" />
 
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{{ __('Progress belajar') }}</p>
-                    <p class="mt-0.5 text-lg font-bold text-zinc-900 dark:text-white">
+                    <p class="sk-label">{{ __('Progress belajar') }}</p>
+                    <p class="num mt-0.5 font-display text-lg font-extrabold text-zinc-900">
                         {{ __(':done / :total modul', ['done' => $summary->completed_modules, 'total' => $summary->total_modules]) }}
                     </p>
 
                     @if ($summary->current_module_title)
-                        <p class="mt-1 text-xs leading-snug text-zinc-500 dark:text-zinc-400">
+                        <p class="mt-1 text-xs leading-snug text-zinc-500">
                             {{ __('Sedang di: :module', ['module' => $summary->current_module_title]) }}
                         </p>
                     @endif
                 </div>
             </div>
         </div>
-    </header>
+    </x-ui.page-hero>
 
     @if (! $user->hasCompletedProfile())
         <x-ui.empty-state
@@ -185,17 +177,17 @@
 
                         <div class="relative z-10 mt-6 grid gap-3 sm:grid-cols-3">
                             <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                                <p class="text-[0.6875rem] font-semibold tracking-wide text-white/70 uppercase">{{ __('Status') }}</p>
+                                <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Status') }}</p>
                                 <p class="mt-0.5 text-sm font-bold text-white">{{ $active_application->status->label() }}</p>
                             </div>
                             <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                                <p class="text-[0.6875rem] font-semibold tracking-wide text-white/70 uppercase">{{ __('Progress belajar') }}</p>
+                                <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Progress belajar') }}</p>
                                 <p class="mt-0.5 text-sm font-bold text-white">
                                     {{ __(':done dari :total modul', ['done' => $summary->completed_modules, 'total' => $summary->total_modules]) }}
                                 </p>
                             </div>
                             <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                                <p class="text-[0.6875rem] font-semibold tracking-wide text-white/70 uppercase">{{ __('Hasil') }}</p>
+                                <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Hasil') }}</p>
                                 <p class="mt-0.5 text-sm font-bold text-white">{{ $active_application->result?->label() ?? '—' }}</p>
                             </div>
                         </div>
@@ -232,7 +224,7 @@
                         <x-ui.icon-badge :icon="$next_action['icon']" tone="amber" size="lg" solid />
 
                         <div class="min-w-0 flex-1">
-                            <p class="text-xs font-bold tracking-wide text-brand-gold uppercase dark:text-brand-amber">{{ __('Langkah berikutnya') }}</p>
+                            <p class="text-xs font-bold text-brand-gold dark:text-brand-amber">{{ __('Langkah berikutnya') }}</p>
                             <p class="mt-1 text-base font-bold text-zinc-900 dark:text-white">{{ $next_action['title'] }}</p>
                             <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">{{ $next_action['description'] }}</p>
 
@@ -267,7 +259,7 @@
                     <div class="rounded-3xl border border-brand-teal/20 bg-white p-5 shadow-soft dark:border-white/10 dark:bg-zinc-800/60" data-test="path-transition">
                         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                             <div class="min-w-0">
-                                <p class="text-xs font-bold tracking-wide text-brand-teal uppercase dark:text-brand-teal-light">{{ __('Jalur selesai') }}</p>
+                                <p class="text-xs font-bold text-brand-teal dark:text-brand-teal-light">{{ __('Jalur selesai') }}</p>
                                 <p class="mt-1 text-base font-bold text-zinc-900 dark:text-white">
                                     {{ __('Persiapan :name tuntas.', ['name' => $active_application->scholarship?->scholarship_name ?? __('beasiswa ini')]) }}
                                 </p>
@@ -278,7 +270,7 @@
 
                             <div class="shrink-0 rounded-2xl bg-brand-mint-soft/70 px-4 py-3 text-center">
                                 <p class="text-2xl font-extrabold text-brand-teal dark:text-brand-teal-light">100%</p>
-                                <p class="text-[0.625rem] font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{{ __('Jalur ini') }}</p>
+                                <p class="text-[0.625rem] font-semibold text-zinc-500 dark:text-zinc-400">{{ __('Jalur ini') }}</p>
                             </div>
                         </div>
 
@@ -376,7 +368,7 @@
 
                     @if ($roadmap_focus->active)
                         <div class="rounded-2xl bg-brand-teal/5 px-4 py-3">
-                            <p class="text-xs font-bold tracking-wide text-brand-teal uppercase">{{ __('Fase aktif') }}</p>
+                            <p class="text-xs font-bold text-brand-teal">{{ __('Fase aktif') }}</p>
                             <p class="mt-0.5 text-sm font-bold break-words text-zinc-900">{{ $roadmap_focus->active->title }}</p>
                             <div class="mt-2 flex items-center gap-3">
                                 <x-ui.progress :value="$roadmap_focus->active->percentage" :showValue="false" size="sm" class="flex-1" />
@@ -459,7 +451,7 @@
 
             {{-- Quick access --}}
             <section class="flex flex-col gap-3">
-                <h2 class="text-sm font-bold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{{ __('Akses cepat') }}</h2>
+                <h2 class="text-sm font-bold text-zinc-500 dark:text-zinc-400">{{ __('Akses cepat') }}</h2>
 
                 <div class="grid grid-cols-2 gap-3">
                     @foreach ($quick_links as $link)

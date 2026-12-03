@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-{{-- Main mentee layout: desktop sidebar, mobile top bar and fixed bottom navigation, toast area. Data: optional $title. --}}
+{{-- Main mentee layout: floating glass sidebar on desktop, glass top bar + drawer and a floating bottom
+     navigation on phones, blob backdrop, page transition root (data-page-root) with auto-reveal, toast area.
+     Data: optional $title. --}}
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         {{-- Every page behind this shell requires a session: crawling is
@@ -9,20 +11,18 @@
     {{-- The empty x-data root is required: the sidebar toggle and its x-show
          panel live outside any component, and Alpine only evaluates directives
          that sit inside an Alpine scope. --}}
-    <body x-data class="min-h-screen bg-linear-to-b from-warm-cream to-brand-amber/10 text-zinc-800 antialiased dark:bg-linear-to-b dark:from-zinc-900 dark:to-zinc-950 dark:text-zinc-100">
+    <body x-data class="min-h-screen bg-brand-cream text-zinc-800 antialiased">
         @include('partials.cookie-consent')
 
+        @include('partials.backdrop')
+
         <div class="flex min-h-screen">
-            <!-- Desktop Sidebar -->
-            <aside class="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col gap-4 overflow-y-auto overscroll-contain border-e border-brand-teal/12 bg-warm-cream/85 p-4 backdrop-blur lg:flex dark:border-white/10 dark:bg-zinc-900/85">
-                @include('partials.sidebar-nav')
-
-                <p class="pt-2 text-center text-[0.625rem] font-medium tracking-wide text-zinc-400 uppercase dark:text-zinc-500">
-                    {{ __('Skular · belajar beasiswa dengan AI') }}
-                </p>
-
-                <x-legal.links class="justify-center gap-x-3 gap-y-1 text-[0.6875rem]" link-class="text-zinc-500 hover:text-brand-teal" />
-            </aside>
+            <!-- Desktop Sidebar: a glass panel floating 12px from the edges -->
+            <div class="sticky top-0 hidden h-dvh shrink-0 p-3 pe-0 lg:block">
+                <aside class="sk-glass flex h-full w-[264px] flex-col rounded-[30px] px-3 pt-5 pb-4">
+                    @include('partials.sidebar-nav')
+                </aside>
+            </div>
 
             <!-- Mobile Sidebar Backdrop -->
             <div
@@ -30,44 +30,49 @@
                 x-show="$store.sidebar.open"
                 x-transition.opacity
                 x-on:click="$store.sidebar.open = false"
-                class="fixed inset-0 z-40 bg-zinc-950/50 backdrop-blur-sm lg:hidden"
+                class="fixed inset-0 z-40 bg-brand-ink/35 lg:hidden"
             ></div>
 
-            <!-- Mobile Sidebar -->
-            <aside
+            <!-- Mobile Sidebar: the same glass panel in a drawer -->
+            <div
                 x-cloak
                 x-show="$store.sidebar.open"
+                x-on:keydown.escape.window="$store.sidebar.open = false"
                 x-transition:enter="transition ease-out duration-200"
                 x-transition:enter-start="-translate-x-full"
                 x-transition:enter-end="translate-x-0"
                 x-transition:leave="transition ease-in duration-150"
                 x-transition:leave-start="translate-x-0"
                 x-transition:leave-end="-translate-x-full"
-                class="fixed inset-y-0 start-0 z-50 flex w-72 max-w-[80vw] flex-col gap-4 overflow-y-auto overscroll-contain border-e border-brand-teal/15 bg-warm-cream p-4 lg:hidden dark:border-white/10 dark:bg-zinc-900"
+                class="fixed inset-y-0 start-0 z-50 flex max-w-[86vw] p-2 lg:hidden"
             >
-                @include('partials.sidebar-nav', ['mobile' => true])
-            </aside>
+                <aside class="sk-glass flex h-full w-[264px] max-w-full flex-col rounded-[30px] px-3 pt-4 pb-4">
+                    @include('partials.sidebar-nav', ['mobile' => true])
+                </aside>
+            </div>
 
             <div class="flex min-w-0 flex-1 flex-col">
                 <!-- Mobile Header -->
-                <header class="sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b border-brand-teal/12 bg-warm-cream/90 px-4 backdrop-blur lg:hidden dark:border-white/10 dark:bg-zinc-900/90">
+                <header class="sk-glass sticky top-0 z-30 flex min-h-16 items-center gap-2 rounded-b-[22px] px-4 py-3 lg:hidden">
                     <button
                         type="button"
                         x-on:click="$store.sidebar.open = true"
                         aria-label="{{ __('Toggle sidebar') }}"
-                        class="-ms-1 flex size-9 shrink-0 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-zinc-800/5 hover:text-zinc-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent dark:text-white/80 dark:hover:bg-white/[7%] dark:hover:text-white"
+                        class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-brand-line bg-white text-brand-ink transition hover:bg-brand-cream"
                     >
                         <x-icons.app-icon name="bars-2" class="size-5" />
                     </button>
 
-                    <x-brand.app-logo href="{{ route('dashboard') }}" wire:navigate />
+                    <div class="flex flex-1 justify-center">
+                        <x-brand.app-logo href="{{ route('dashboard') }}" wire:navigate />
+                    </div>
 
-                    <div class="flex-1"></div>
+                    <x-ui.sound-toggle compact />
 
                     <x-navigation.user-menu :show-name="false" />
                 </header>
 
-                <main class="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:p-8">
+                <main data-page-root data-auto-reveal class="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:p-8">
                     {{ $slot }}
 
                     {{-- The desktop sidebar carries these links; phones get them under the page. --}}
@@ -76,7 +81,7 @@
             </div>
         </div>
 
-        <!-- Mobile primary navigation -->
+        <!-- Mobile primary navigation: floating glass bar -->
         @php
             $bottom_links = [
                 ['route' => 'dashboard', 'label' => __('Beranda'), 'icon' => 'home', 'pattern' => 'dashboard'],
@@ -87,29 +92,29 @@
         @endphp
 
         <nav
-            class="fixed inset-x-0 bottom-0 z-40 border-t border-brand-teal/12 bg-warm-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden dark:border-white/10 dark:bg-zinc-900/95"
+            class="sk-glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-[24px] lg:hidden"
             aria-label="{{ __('Navigasi cepat') }}"
         >
-            <ul class="mx-auto flex max-w-lg items-stretch justify-between px-2">
+            <ul class="mx-auto grid h-16 max-w-md grid-cols-4">
                 @foreach ($bottom_links as $link)
                     @php $is_active = request()->routeIs($link['pattern']); @endphp
 
-                    <li class="flex-1">
+                    <li>
                         <a
                             href="{{ route($link['route']) }}"
                             wire:navigate
                             @if ($is_active) aria-current="page" @endif
                             @class([
-                                'flex flex-col items-center gap-1 rounded-2xl px-1 py-2.5 text-[0.6875rem] font-semibold transition',
-                                'text-brand-teal dark:text-brand-teal-light' => $is_active,
-                                'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white' => ! $is_active,
+                                'flex h-full flex-col items-center justify-center gap-1 rounded-[20px] font-display text-[0.6875rem] font-bold transition-colors',
+                                'text-brand-ink' => $is_active,
+                                'text-zinc-500 hover:text-zinc-800' => ! $is_active,
                             ])
                         >
                             <span @class([
-                                'flex size-9 items-center justify-center rounded-2xl transition',
-                                'brand-gradient text-brand-ink shadow-pop' => $is_active,
+                                'grid h-7 w-10 place-items-center rounded-xl transition-colors',
+                                'bg-brand-gold text-brand-ink' => $is_active,
                             ])>
-                                <x-icons.app-icon :name="$link['icon']" class="size-5" />
+                                <x-icons.app-icon :name="$link['icon']" class="size-[1.125rem]" />
                             </span>
                             {{ $link['label'] }}
                         </a>

@@ -21,7 +21,7 @@
             aria-haspopup="true"
             x-bind:aria-expanded="open"
             aria-label="{{ __('Menu profil') }}"
-            class="group flex size-8 items-center justify-center rounded-lg transition hover:bg-zinc-800/5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-orange dark:hover:bg-white/15"
+            class="group flex size-10 items-center justify-center rounded-xl transition hover:bg-white/60"
         >
             <x-display.avatar :initials="$user->initials()" :name="$user->name" />
         </button>
@@ -31,7 +31,7 @@
             x-cloak
             x-transition
             x-transition.origin.top.right
-            class="absolute end-0 top-full z-60 mt-2 min-w-64 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg dark:border-zinc-600 dark:bg-zinc-700"
+            class="absolute end-0 top-full z-60 mt-2 min-w-64 rounded-2xl border border-brand-line bg-white p-1.5 shadow-[0_22px_50px_-24px_rgb(27_27_24/0.4)]"
         >
             <x-navigation.user-menu-items :on-click-string="'open = false'" />
         </div>
@@ -52,11 +52,11 @@
             data-test="sidebar-menu-button"
             aria-haspopup="true"
             x-bind:aria-expanded="open"
-            class="group flex w-full items-center rounded-lg p-1 transition hover:bg-zinc-800/5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-orange dark:hover:bg-white/15"
+            class="group flex w-full items-center rounded-xl p-1.5 transition hover:bg-white/45"
         >
             <x-display.avatar :initials="$user->initials()" :name="$user->name" />
 
-            <span class="mx-2 min-w-0 flex-1 truncate text-start text-sm font-medium text-zinc-500 group-hover:text-zinc-800 dark:text-white/80 dark:group-hover:text-white">
+            <span class="mx-2 min-w-0 flex-1 truncate text-start font-display text-sm font-bold text-zinc-700 group-hover:text-brand-ink">
                 {{ $user->name }}
             </span>
 
@@ -70,7 +70,7 @@
             x-cloak
             x-transition
             x-transition.origin.bottom.left
-            class="absolute start-0 bottom-full z-60 mb-2 min-w-64 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg dark:border-zinc-600 dark:bg-zinc-700"
+            class="absolute start-0 bottom-full z-60 mb-2 min-w-64 rounded-2xl border border-brand-line bg-white p-1.5 shadow-[0_22px_50px_-24px_rgb(27_27_24/0.4)]"
         >
             <x-navigation.user-menu-items :on-click-string="'open = false'" />
         </div>
