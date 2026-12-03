@@ -8,17 +8,17 @@
 <div
     class="mx-auto flex w-full max-w-4xl flex-col gap-6"
     data-learning-player
-    data-request-error-message="{{ __('Koneksi bermasalah. Aksi tadi belum selesai — coba lagi ya.') }}"
+    data-request-error-message="{{ __('Koneksi bermasalah. Aksi tadi belum selesai, coba lagi ya.') }}"
 >
-    <header class="sk-rise hero-mesh relative overflow-hidden rounded-4xl border border-brand-teal/12 p-6 shadow-soft sm:p-7">
-        <div class="pointer-events-none absolute -top-20 -right-12 size-52 rounded-full bg-brand-amber/25 blur-3xl" aria-hidden="true"></div>
+    <header class="sk-rise relative overflow-hidden rounded-[28px] bg-brand-mint-soft p-6 sm:p-7">
 
         <div class="relative z-10 flex flex-col gap-5">
             <div class="flex flex-wrap items-center gap-2">
                 <a
                     href="{{ route('dashboard') }}"
                     wire:navigate
-                    class="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-zinc-600 shadow-sm backdrop-blur-sm transition hover:text-brand-teal dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:text-brand-teal-light"
+                    data-sfx="back"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 font-display text-xs font-bold text-zinc-700 transition hover:bg-white hover:text-brand-teal"
                 >
                     <x-icons.app-icon name="arrow-left" class="size-3.5" />
                     {{ __('Dashboard') }}
@@ -39,8 +39,8 @@
 
             <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div class="min-w-0">
-                    <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
-                        {{ __('Modul :order — :title', ['order' => $module->modul_order, 'title' => $module->title]) }}
+                    <h1 class="text-2xl font-extrabold text-zinc-900 sm:text-3xl">
+                        {{ __('Modul :order · :title', ['order' => $module->modul_order, 'title' => $module->title]) }}
                     </h1>
 
                     @if (filled($module->goal))
@@ -81,7 +81,7 @@
                         @endif
                         @class([
                             'flex min-h-11 w-full min-w-[6.5rem] items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60',
-                            'border-transparent brand-gradient text-brand-ink shadow-pop' => $is_active,
+                            'border-transparent bg-brand-gold text-brand-ink shadow-card' => $is_active,
                             'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300' => $is_done && ! $is_active,
                             'border-brand-teal/15 bg-white/70 text-zinc-500 hover:border-brand-teal/40 hover:text-brand-teal dark:border-white/10 dark:bg-zinc-800/60 dark:text-zinc-300' => ! $is_active && ! $is_done,
                         ])

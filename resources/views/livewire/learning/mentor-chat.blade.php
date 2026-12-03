@@ -7,7 +7,7 @@
             class="sk-pop flex max-h-[70vh] w-full flex-col overflow-hidden rounded-3xl border border-brand-teal/15 bg-white shadow-lift dark:border-white/10 dark:bg-zinc-900"
             aria-label="{{ __('AI Mentor') }}"
         >
-            <header class="flex items-center gap-3 bg-linear-to-br from-brand-teal to-brand-teal-deep px-4 py-3.5 text-white">
+            <header class="flex items-center gap-3 bg-brand-teal px-4 py-3.5 text-white">
                 <span class="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-white backdrop-blur-sm">
                     <x-icons.app-icon name="sparkles" class="size-5" />
                 </span>
@@ -32,17 +32,17 @@
 
             <div class="flex-1 space-y-3 overflow-y-auto bg-warm-cream/70 px-4 py-4 dark:bg-zinc-950/40" data-test="mentor-transcript">
                 <div class="flex items-start gap-2">
-                    <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full brand-gradient text-brand-ink">
+                    <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-gold text-brand-ink">
                         <x-icons.app-icon name="sparkles" class="size-4" />
                     </span>
                     <p class="rounded-2xl rounded-tl-sm border border-brand-teal/10 bg-white px-3.5 py-2.5 text-sm text-zinc-700 shadow-sm dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-200">
-                        {{ __('Hai! Aku AI Mentor di modul ini 👋 Ada bagian materi atau latihan yang bikin kamu bingung? Yuk diskusi bareng!') }}
+                        {{ __('Hai, aku AI Mentor di modul ini. Ada bagian materi atau latihan yang bikin kamu bingung? Yuk diskusi bareng.') }}
                     </p>
                 </div>
 
                 @if ($messages === [])
                     <div class="flex flex-col gap-2 pt-2" data-test="mentor-suggestions">
-                        <p class="text-xs font-bold tracking-wide text-zinc-500 uppercase">{{ __('Saran pertanyaan') }}</p>
+                        <p class="text-xs font-bold text-zinc-500">{{ __('Saran pertanyaan') }}</p>
                         @foreach ($suggestions as $index => $suggestion)
                             @php $needs_ai = $suggestion['answer'] === null; @endphp
 
@@ -78,7 +78,7 @@
                             <span @class([
                                 'mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full',
                                 'bg-red-100 text-red-600 dark:bg-red-500/20 dark:text-red-300' => $message['error'] ?? false,
-                                'brand-gradient text-brand-ink' => ! ($message['error'] ?? false),
+                                'bg-brand-gold text-brand-ink' => ! ($message['error'] ?? false),
                             ])>
                                 <x-icons.app-icon :name="($message['error'] ?? false) ? 'exclamation-triangle' : 'sparkles'" class="size-4" />
                             </span>
@@ -161,7 +161,7 @@
                         wire:loading.attr="disabled"
                         wire:target="send"
                         @disabled($remaining <= 0)
-                        class="flex size-11 shrink-0 items-center justify-center rounded-2xl border-transparent brand-gradient text-brand-ink shadow-pop transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+                        class="flex size-11 shrink-0 items-center justify-center rounded-2xl border-transparent bg-brand-gold text-brand-ink shadow-card transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="{{ __('Kirim pertanyaan') }}"
                         data-test="mentor-send"
                     >
@@ -184,10 +184,10 @@
         <button
             type="button"
             wire:click="toggle"
-            class="flex w-full items-center gap-3 rounded-3xl border border-brand-teal/20 bg-white/80 p-4 text-left shadow-soft transition hover:border-brand-teal/50 hover:bg-white dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-brand-teal-light/40"
+            class="flex w-full items-center gap-3 rounded-3xl border border-brand-teal/20 bg-white/80 p-4 text-left shadow-card transition hover:border-brand-teal/50 hover:bg-white dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-brand-teal-light/40"
             data-test="mentor-launcher"
         >
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl brand-gradient-teal text-white shadow-soft">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-teal text-white shadow-card">
                 <x-icons.app-icon name="chat-bubble-left-right" class="size-5" />
             </span>
 

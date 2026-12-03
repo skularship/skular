@@ -11,7 +11,7 @@
 @endphp
 
 <section
-    class="relative overflow-hidden rounded-2xl border border-brand-orange/30 bg-linear-135 from-brand-amber/20 via-brand-amber/10 to-brand-orange/10 p-5 sm:p-6"
+    class="relative overflow-hidden rounded-2xl border border-brand-orange/30 bg-brand-amber/20 p-5 sm:p-6"
     data-test="module-introduction"
 >
     <div class="flex flex-col gap-3">
@@ -21,7 +21,7 @@
             </span>
 
             <div>
-                <p class="text-xs font-semibold tracking-wide text-brand-teal uppercase">
+                <p class="text-xs font-semibold text-brand-teal">
                     {{ __('Kata Pengantar') }}
                 </p>
                 <p class="text-base font-bold text-zinc-900">{{ $title }}</p>

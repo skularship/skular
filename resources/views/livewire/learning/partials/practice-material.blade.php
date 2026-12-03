@@ -40,7 +40,7 @@
                 <iframe
                     class="absolute inset-0 h-full w-full"
                     src="{{ $module->videoEmbedUrl() }}"
-                    title="{{ __('Video materi — :title', ['title' => $module->title]) }}"
+                    title="{{ __('Video materi: :title', ['title' => $module->title]) }}"
                     loading="lazy"
                     allowfullscreen
                     referrerpolicy="strict-origin-when-cross-origin"
@@ -75,7 +75,7 @@
             <ul class="grid gap-2.5 sm:grid-cols-2">
                 @foreach ($insights as $insight)
                     <li class="flex items-start gap-2.5 rounded-2xl border border-brand-amber/30 bg-white/85 px-3.5 py-2.5 text-sm text-zinc-700">
-                        <span class="flex size-5 shrink-0 items-center justify-center rounded-full brand-gradient text-[0.6875rem] font-bold text-brand-ink">{{ $loop->iteration }}</span>
+                        <span class="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-gold text-[0.6875rem] font-bold text-brand-ink">{{ $loop->iteration }}</span>
                         <span>{{ $insight }}</span>
                     </li>
                 @endforeach
@@ -87,10 +87,10 @@
         <details
             wire:ignore.self
             @if ($default_open_theory) open @endif
-            class="group overflow-hidden rounded-3xl border border-brand-teal/20 bg-white shadow-soft"
+            class="group overflow-hidden rounded-3xl border border-brand-teal/20 bg-white shadow-card"
             data-test="material-accordion"
         >
-            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 bg-linear-to-r from-brand-teal/8 via-white to-brand-amber/10 px-5 py-3.5 transition hover:from-brand-teal/12 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal [&::-webkit-details-marker]:hidden">
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 bg-brand-teal/8 px-5 py-3.5 transition hover:bg-brand-teal/12 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal [&::-webkit-details-marker]:hidden">
                 <span class="flex min-w-0 items-center gap-3">
                     <span class="flex size-9 shrink-0 items-center justify-center rounded-2xl bg-brand-teal text-white shadow-sm">
                         <x-icons.app-icon name="book-open-text" class="size-4" />
@@ -154,7 +154,7 @@
                                 class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:sticky lg:top-3 lg:z-10 lg:mx-0 lg:rounded-2xl lg:border lg:border-zinc-200/80 lg:bg-white/95 lg:p-2 lg:shadow-sm lg:backdrop-blur xl:top-6 xl:order-first xl:flex-col xl:gap-1 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none xl:backdrop-blur-none"
                                 data-test="inti-materi-daftar-isi"
                             >
-                                <p class="hidden px-3 pb-2 text-[0.6875rem] font-bold tracking-widest text-zinc-500 uppercase xl:block">{{ __('Daftar isi') }}</p>
+                                <p class="hidden px-3 pb-2 text-[0.6875rem] font-bold text-zinc-500 xl:block">{{ __('Daftar isi') }}</p>
                                 @foreach ($core_sections as $core_section)
                                     <a
                                         href="#inti-{{ $core_section->id }}"
@@ -174,7 +174,7 @@
                         <article class="min-w-0 rounded-2xl border border-zinc-200/80 bg-zinc-50/40 px-4 py-6 sm:px-8 sm:py-8">
                             <div class="mx-auto max-w-[68ch]">
                                 <header class="border-b border-zinc-200 pb-5">
-                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest text-brand-teal uppercase">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-teal">
                                         <x-icons.app-icon name="bolt" class="size-4" />
                                         {{ __('Inti Materi') }}
                                     </span>
@@ -203,7 +203,7 @@
                                                 data-inti-part
                                             >
                                                 @if ($core_count > 1)
-                                                    <p class="text-xs font-semibold tracking-widest text-zinc-500 uppercase">{{ __('Bagian :current dari :total', ['current' => $loop->iteration, 'total' => $core_count]) }}</p>
+                                                    <p class="text-xs font-semibold text-zinc-500">{{ __('Bagian :current dari :total', ['current' => $loop->iteration, 'total' => $core_count]) }}</p>
                                                 @endif
                                                 <h4 class="mt-1.5 text-xl leading-tight font-extrabold tracking-tight wrap-break-word text-brand-teal-deep">{{ $core_section->subtitle }}</h4>
 
@@ -235,7 +235,7 @@
             size="sm"
             icon="book-open-text"
             :title="__('Materi belum tersedia')"
-            :description="__('Tim Skular belum nambahin bacaan di modul ini. Kamu bisa langsung lanjut ngerjain latihan di bawah!')"
+            :description="__('Tim Skular belum nambahin bacaan di modul ini. Kamu bisa langsung lanjut ngerjain latihan di bawah.')"
         />
     @endif
 </div>

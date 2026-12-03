@@ -1,6 +1,6 @@
 {{-- Brainstorming panel inside a practice form (App\Livewire\Learning\Brainstorming): admin questions, then an AI draft outline built only from the mentee answers. --}}
 <section
-    class="overflow-hidden rounded-3xl border border-brand-amber/45 bg-brand-amber/10 shadow-soft dark:border-brand-amber/25 dark:bg-brand-amber/5"
+    class="overflow-hidden rounded-3xl border border-brand-amber/45 bg-brand-amber/10 shadow-card dark:border-brand-amber/25 dark:bg-brand-amber/5"
     x-data="{ copied: false }"
     data-test="brainstorming"
 >
@@ -10,7 +10,7 @@
         class="flex w-full items-center gap-3 px-4 py-4 text-left transition hover:bg-brand-amber/10"
         data-test="brainstorm-toggle"
     >
-        <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl brand-gradient text-brand-ink shadow-pop">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-gold text-brand-ink shadow-card">
             <x-icons.app-icon name="light-bulb" class="size-5" />
         </span>
 
@@ -68,7 +68,7 @@
                 <div class="flex flex-col gap-4" data-test="brainstorm-summary">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <span class="flex size-10 items-center justify-center rounded-2xl brand-gradient-teal text-white shadow-soft">
+                            <span class="flex size-10 items-center justify-center rounded-2xl bg-brand-teal text-white shadow-card">
                                 <x-icons.app-icon name="sparkles" class="size-5" />
                             </span>
                             <div>
@@ -88,7 +88,7 @@
                     @if ($show_outline)
                         <div class="flex flex-col gap-4" data-test="brainstorm-outline">
                             <div class="rounded-2xl border border-brand-amber/30 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-zinc-800">
-                                <p class="text-xs font-bold tracking-wide text-brand-orange uppercase">{{ __('Inti gagasan') }}</p>
+                                <p class="text-xs font-bold text-brand-orange">{{ __('Inti gagasan') }}</p>
                                 <p class="mt-1 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">{{ $outline['core_idea'] ?? '' }}</p>
                             </div>
 
@@ -212,11 +212,11 @@
 
                         <fieldset class="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-800/60" data-test="brainstorm-question">
                             <legend class="flex flex-wrap items-center gap-2 px-1">
-                                <span class="flex size-6 items-center justify-center rounded-full brand-gradient text-xs font-bold text-brand-ink">{{ $index + 1 }}</span>
+                                <span class="flex size-6 items-center justify-center rounded-full bg-brand-gold text-xs font-bold text-brand-ink">{{ $index + 1 }}</span>
                                 <span class="text-sm font-bold text-zinc-900 dark:text-white">{{ $question['question'] }}</span>
 
                                 @if ($question['required'])
-                                    <span class="rounded-full bg-brand-orange/10 px-2 py-0.5 text-[0.625rem] font-bold tracking-wide text-brand-orange uppercase">{{ __('Wajib') }}</span>
+                                    <span class="rounded-full bg-brand-orange/10 px-2 py-0.5 text-[0.625rem] font-bold text-brand-orange">{{ __('Wajib') }}</span>
                                 @endif
 
                                 <span class="rounded-full bg-brand-teal/10 px-2 py-0.5 text-[0.625rem] font-semibold text-brand-teal dark:text-brand-teal-light">

@@ -22,16 +22,15 @@
 @endphp
 
 <div class="sk-rise flex flex-col gap-6">
-    <div class="relative overflow-hidden rounded-4xl brand-gradient-warm p-6 text-brand-ink shadow-pop sm:p-8">
-        <div class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-white/30 blur-3xl" aria-hidden="true"></div>
+    <div class="relative overflow-hidden rounded-[28px] bg-brand-amber p-6 text-brand-ink shadow-card sm:p-8">
 
         <div class="relative z-10 flex flex-col gap-3">
-            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-ink/10 px-3 py-1 text-xs font-bold tracking-wide text-brand-ink uppercase">
+            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-ink/10 px-3 py-1 text-xs font-bold text-brand-ink">
                 <x-icons.app-icon name="play" class="size-3.5" />
                 {{ __('Pembukaan modul') }}
             </span>
 
-            <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ __('Cek konteks bentar, langsung gas praktik!') }}</h2>
+            <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ __('Cek konteks bentar, langsung gas praktik.') }}</h2>
 
             <p class="max-w-2xl text-sm leading-relaxed text-brand-ink/80">
                 {{ __('Nggak perlu baca teori panjang di awal. Di modul ini kamu bisa langsung nyoba praktik sambil buka contekan materi kapan aja kamu butuh.') }}
@@ -80,7 +79,7 @@
         <ol class="grid gap-3 sm:grid-cols-2">
             @foreach ($flow_steps as $index => $step)
                 <li class="flex items-start gap-3 rounded-2xl bg-white/70 px-3 py-2.5 text-sm text-zinc-700">
-                    <span class="flex size-6 shrink-0 items-center justify-center rounded-full brand-gradient text-[0.6875rem] font-bold text-brand-ink">{{ $index + 1 }}</span>
+                    <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-gold text-[0.6875rem] font-bold text-brand-ink">{{ $index + 1 }}</span>
                     <span>{{ $step }}</span>
                 </li>
             @endforeach

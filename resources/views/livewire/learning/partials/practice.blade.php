@@ -14,12 +14,12 @@
             <x-icons.app-icon name="beaker" class="size-3.5" />
             {{ __('Praktik') }}
         </span>
-        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Langsung praktik, yuk!') }}</h2>
+        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Langsung praktik, yuk') }}</h2>
         <p class="max-w-2xl text-sm text-zinc-500">
             @if ($ai_evaluated)
                 {{ __('Cek poin penting atau buka contekan materi di bawah kapan aja kamu butuh. Begitu dikirim, AI bakal kasih masukan buat mempertajam jawabanmu.') }}
             @else
-                {{ __('Cek poin penting atau buka contekan materi di bawah kapan aja kamu butuh. Tulis versimu sendiri — jawabanmu langsung tersimpan aman.') }}
+                {{ __('Cek poin penting atau buka contekan materi di bawah kapan aja kamu butuh. Tulis versimu sendiri. Jawabanmu langsung tersimpan aman.') }}
             @endif
         </p>
 
@@ -52,7 +52,7 @@
         @endphp
 
         <x-ui.card padding="none" class="overflow-hidden" data-test="practice-form">
-            <div class="flex flex-col gap-2 border-b border-brand-teal/10 bg-linear-to-r from-brand-teal/6 to-brand-amber/10 px-5 py-4">
+            <div class="flex flex-col gap-2 border-b border-brand-teal/10 bg-brand-teal/6 px-5 py-4">
                 <div class="flex flex-wrap items-center gap-2">
                     <x-ui.icon-badge icon="beaker" tone="peach" size="sm" />
                     <h3 class="text-base font-bold text-zinc-900">{{ $form->title }}</h3>
@@ -116,6 +116,7 @@
                                 :icon="$ai_evaluated ? 'sparkles' : 'check'"
                                 loading="ai.feedback_submit"
                                 loading-target="submitPractice({{ $form->id }})"
+                                :data-sfx="$ai_evaluated ? 'ai' : 'upload'"
                                 data-test="submit-practice"
                             >
                                 @if ($ai_evaluated)
@@ -158,7 +159,7 @@
                                 @php $score_label = \App\Enums\AiScoreLabel::tryFromScore($response->ai_score); @endphp
 
                                 <div class="flex flex-col gap-1.5">
-                                    <p class="text-xs font-bold tracking-wide text-brand-teal uppercase">{{ __('Feedback AI') }}</p>
+                                    <p class="text-xs font-bold text-brand-teal">{{ __('Feedback AI') }}</p>
 
                                     @if ($score_label !== null)
                                         <div class="flex flex-wrap items-center gap-2" data-test="ai-score-label">
@@ -202,7 +203,7 @@
                             @if ($response->ai_status->value === 'failed' && filled($response->ai_error))
                                 {{ $response->ai_error }}
                             @elseif ($response->ai_status->value === 'failed')
-                                {{ __('Layanan AI lagi sibuk atau belum terjangkau. Tenang, jawabanmu tetap aman tersimpan—coba nilai ulang sebentar lagi ya.') }}
+                                {{ __('Layanan AI lagi sibuk atau belum terjangkau. Tenang, jawabanmu tetap aman tersimpan. Coba nilai ulang sebentar lagi ya.') }}
                             @else
                                 {{ __('Penilaian AI sempat terhenti sebelum beres. Jawabanmu tetap aman tersimpan, klik nilai ulang ya.') }}
                             @endif
@@ -214,6 +215,7 @@
                                     variant="outline"
                                     icon="arrow-path"
                                     wire:click="retryFeedback({{ $form->id }})"
+                                    data-sfx="ai"
                                     loading="ai.feedback_retry"
                                     data-test="retry-feedback"
                                 >
@@ -258,7 +260,7 @@
         <x-ui.empty-state
             icon="beaker"
             :title="__('Nggak ada form latihan di modul ini')"
-            :description="__('Kalau udah selesai menyimak video atau materi di atas, kamu bisa langsung lanjut ke tahap berikutnya!')"
+            :description="__('Kalau udah selesai menyimak video atau materi di atas, kamu bisa langsung lanjut ke tahap berikutnya.')"
             data-test="practice-empty"
         >
             <x-actions.button type="button" iconTrailing="arrow-right" wire:click="nextSection" loading="module.section">

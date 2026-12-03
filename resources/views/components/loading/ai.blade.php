@@ -30,7 +30,7 @@
 @endphp
 
 <div
-    {{ $attributes->class(['rounded-3xl border border-brand-teal/15 bg-linear-to-br from-brand-amber/12 via-white/60 to-brand-teal/10 p-4 dark:border-white/10 dark:from-brand-amber/10 dark:via-zinc-900/60 dark:to-brand-teal/15']) }}
+    {{ $attributes->class(['rounded-3xl border border-brand-teal/15 bg-brand-amber/12 p-4 dark:border-white/10 dark:bg-brand-amber/10']) }}
     @unless ($active)
         {{-- `.block` keeps the card full-width while Livewire toggles it. --}}
         wire:loading.block
@@ -41,7 +41,7 @@
     data-test="ai-loading"
 >
     <div class="flex items-start gap-3">
-        <span class="relative flex size-10 shrink-0 items-center justify-center rounded-2xl brand-gradient text-brand-ink shadow-pop">
+        <span class="relative flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-gold text-brand-ink shadow-card">
             <x-icons.app-icon name="sparkles" class="size-5" />
             <span class="absolute inset-0 rounded-2xl ring-2 ring-brand-amber/40 motion-safe:animate-pulse" aria-hidden="true"></span>
         </span>

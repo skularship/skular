@@ -21,14 +21,14 @@
             <x-icons.app-icon name="bolt" class="size-3.5" />
             {{ __('Quick Question') }}
         </span>
-        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Tes cepat pemahamanmu!') }}</h2>
+        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Tes cepat pemahamanmu') }}</h2>
         <p class="max-w-2xl text-sm text-zinc-500">
             {{ __('Pilih Benar atau Salah buat tiap pernyataan di bawah. Jawabanmu langsung dikoreksi detik itu juga.') }}
         </p>
     </div>
 
     @if ($quick_checked)
-        <div class="flex items-center gap-4 rounded-3xl border border-brand-teal/20 bg-linear-to-r from-brand-teal/8 to-brand-amber/10 px-5 py-4">
+        <div class="flex items-center gap-4 rounded-3xl border border-brand-teal/20 bg-brand-teal/8 px-5 py-4">
             <x-ui.ring-progress :value="(int) round(($correct_count / max($questions->count(), 1)) * 100)" :size="72" tone="mint" />
 
             <div>
@@ -36,7 +36,7 @@
                     {{ __(':correct dari :total benar', ['correct' => $correct_count, 'total' => $questions->count()]) }}
                 </p>
                 <p class="text-xs text-zinc-600">
-                    {{ $correct_count === $questions->count() ? __('Gokil, bener semua! Yuk lanjut ke Checkpoint. 🎉') : __('Cek pembahasannya bentar biar makin paham, abis itu gas ke Checkpoint!') }}
+                    {{ $correct_count === $questions->count() ? __('Gokil, bener semua! Yuk lanjut ke Checkpoint.') : __('Cek pembahasannya bentar biar makin paham, abis itu gas ke Checkpoint!') }}
                 </p>
             </div>
         </div>
@@ -58,14 +58,14 @@
             <li
                 wire:key="quick-question-{{ $question->id }}"
                 @class([
-                    'rounded-3xl border bg-white p-5 shadow-soft transition',
+                    'rounded-3xl border bg-white p-5 shadow-card transition',
                     'border-emerald-300' => $is_correct === true,
                     'border-red-300' => $is_correct === false,
                     'border-brand-teal/12' => $is_correct === null,
                 ])
             >
                 <div class="flex items-start gap-3">
-                    <span class="flex size-7 shrink-0 items-center justify-center rounded-full brand-gradient text-xs font-bold text-brand-ink">
+                    <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-gold text-xs font-bold text-brand-ink">
                         {{ $loop->iteration }}
                     </span>
                     <p class="text-sm font-semibold text-zinc-800">{{ $question->question }}</p>
@@ -130,6 +130,7 @@
                 icon="check"
                 wire:click="checkQuickAnswers"
                 loading="module.quick"
+                data-sfx="check"
                 data-test="check-quick"
             >
                 {{ __('Cek jawaban') }}

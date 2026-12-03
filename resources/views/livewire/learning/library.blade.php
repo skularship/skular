@@ -5,18 +5,19 @@
 
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-6">
     <x-ui.section-heading
+        hero="peach"
         :eyebrow="__('Latihan')"
         eyebrow-icon="book-open"
         level="1"
         :title="__('Latihan Ekstra')"
-        :description="__('Asah skill tambahan lintas beasiswa kayak TOEFL, Academic Writing, sampai Public Speaking. Bebas kamu akses kapan aja tanpa ngunci jalur utama!')"
+        :description="__('Asah skill tambahan lintas beasiswa kayak TOEFL, Academic Writing, sampai Public Speaking. Bebas kamu akses kapan aja tanpa ngunci jalur utama.')"
     />
 
     @if ($modules->isEmpty())
         <x-ui.empty-state
             icon="book-open"
             :title="__('Belum ada modul latihan')"
-            :description="__('Tim Skular lagi nyiapin modul latihan tambahan buat kamu. Cek lagi nanti ya!')"
+            :description="__('Tim Skular lagi nyiapin modul latihan tambahan buat kamu. Cek lagi nanti ya.')"
         />
     @else
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,9 +1,10 @@
-{{-- Free-access commitment (App\Livewire\Learning\FeedbackCommitment): one goal, one large "Saya setuju" button. Modules stay closed until the mentee agrees. --}}
+{{-- Free-access commitment (App\Livewire\Learning\FeedbackCommitment): one goal, one large "Saya setuju" button (unlock sound).
+     Modules stay closed until the mentee agrees. --}}
 <div class="mx-auto flex w-full max-w-2xl flex-col gap-6 py-4 sm:py-10">
-    <section class="sk-rise rounded-4xl border-2 border-brand-teal/25 bg-white p-6 shadow-soft sm:p-10 dark:bg-zinc-800/60" data-test="feedback-commitment">
+    <section class="sk-pop rounded-[28px] border-2 border-brand-line bg-white p-6 shadow-card sm:p-10" data-test="feedback-commitment">
         <x-ui.icon-badge icon="sparkles" tone="amber" size="lg" solid />
 
-        <h1 class="mt-5 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
+        <h1 class="mt-5 text-2xl font-extrabold text-zinc-900 sm:text-3xl">
             {{ __('Kamu masuk program akses gratis Skular') }}
         </h1>
 
@@ -12,10 +13,10 @@
             <p>{{ __('Cerita dan saranmu langsung kami pakai buat bikin Skular makin nyaman dipelajari.') }}</p>
         </div>
 
-        <ul class="mt-6 flex flex-col gap-3 rounded-3xl bg-brand-teal/6 p-5 text-base text-zinc-700">
+        <ul class="mt-6 flex flex-col gap-3 rounded-[22px] bg-brand-mint-soft p-5 text-base text-zinc-700">
             <li class="flex items-start gap-3">
                 <x-icons.app-icon name="check-circle" class="mt-0.5 size-6 shrink-0 text-brand-teal" />
-                {{ __('Cuma butuh 1–2 menit di akhir tiap modul, nggak ribet!') }}
+                {{ __('Cuma butuh 1–2 menit di akhir tiap modul, nggak ribet.') }}
             </li>
             <li class="flex items-start gap-3">
                 <x-icons.app-icon name="check-circle" class="mt-0.5 size-6 shrink-0 text-brand-teal" />
@@ -30,6 +31,7 @@
                 icon="hand-thumb-up"
                 wire:click="accept"
                 class="w-full"
+                data-sfx="unlock"
                 data-test="accept-commitment"
             >
                 {{ __('Oke, aku setuju!') }}

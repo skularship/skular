@@ -13,9 +13,9 @@
             <x-icons.app-icon name="flag" class="size-3.5" />
             {{ __('Checkpoint') }}
         </span>
-        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Kunci progres modulmu!') }}</h2>
+        <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Kunci progres modulmu') }}</h2>
         <p class="max-w-2xl text-base text-zinc-600">
-            {{ __('Kasih masukan singkat dulu buat modul ini ya. Begitu terkirim, modul ini resmi beres dan modul selanjutnya langsung kebuka!') }}
+            {{ __('Kasih masukan singkat dulu buat modul ini ya. Begitu terkirim, modul ini beres dan modul selanjutnya langsung kebuka.') }}
         </p>
     </div>
 
@@ -56,22 +56,21 @@
     </div>
 
     @if ($module_completed)
-        <div class="relative overflow-hidden rounded-4xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-brand-amber/15 p-6 shadow-soft" data-test="module-completed">
-            <div class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-brand-amber/25 blur-3xl" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-[28px] border border-emerald-200 bg-emerald-50 p-6 shadow-card" data-test="module-completed">
 
             <div class="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-start gap-4">
-                    <span class="sk-pop flex size-14 shrink-0 items-center justify-center rounded-2xl brand-gradient text-brand-ink shadow-pop">
+                    <span class="sk-pop flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand-gold text-brand-ink shadow-card">
                         <x-icons.app-icon name="trophy" class="size-7" />
                     </span>
 
                     <div>
-                        <p class="text-lg font-extrabold text-emerald-700">{{ __('Modul selesai, keren banget! 🎉') }}</p>
+                        <p class="text-lg font-extrabold text-emerald-700">{{ __('Modul selesai, keren banget!') }}</p>
                         <p class="mt-1 text-base text-emerald-700/90">
                             @if ($next_module)
                                 {{ __('Modul ":title" udah kebuka buat kamu.', ['title' => $next_module->title]) }}
                             @else
-                                {{ __('Ini modul terakhirmu di jalur ini. Yuk lanjut gas persiapan pendaftaran beasiswamu!') }}
+                                {{ __('Ini modul terakhirmu di jalur ini. Yuk lanjut gas persiapan pendaftaran beasiswamu.') }}
                             @endif
                         </p>
                     </div>
@@ -226,6 +225,7 @@
                     wire:click="submitFeedbackAndContinue"
                     loading="module.checkpoint"
                     class="w-full sm:ms-auto sm:w-auto"
+                    data-sfx="success"
                     data-test="submit-feedback-continue"
                 >
                     {{ $module_completed ? __('Perbarui masukan') : __('Kirim masukan & lanjut') }}
