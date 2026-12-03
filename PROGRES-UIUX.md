@@ -9,10 +9,10 @@ Diperbarui setiap tahap selesai.
 | 0 | Audit dan rencana | Selesai |
 | 1 | Pondasi: font, token, utilitas, komponen dasar, SFX, motion, page transition | Selesai (Beranda sebagai contoh) |
 | 2 | Sidebar + layout app (desktop, drawer, bottom nav, header HP) | Selesai, dicek di browser 375/768/1440 |
-| 3 | Landing page | **Kerangka menunggu persetujuan** (bagian 3 di bawah) |
-| 4 | Profiling + layar Menyusun + rekomendasi + Profiling Kilat | **Storyboard menunggu persetujuan** (bagian 4 di bawah) |
-| 5 | Halaman lain per kelompok | Belum |
-| 6 | QA dan bersih-bersih | Belum |
+| 3 | Landing page | Selesai (kerangka disetujui 2026-12-04) |
+| 4 | Profiling + layar Menyusun + rekomendasi + Profiling Kilat | Selesai (storyboard disetujui 2026-12-04) |
+| 5 | Halaman lain per kelompok | Selesai (7 kelompok, bagian 5) |
+| 6 | QA dan bersih-bersih | Selesai (bagian 6) |
 
 ---
 
@@ -112,7 +112,7 @@ ukuran h-8/h-10/h-11/h-14), `ui/card` (+varian `rose`), `ui/pill` (+`gold`), `ui
 `partials/backdrop`.
 
 **SFX** (`resources/js/sfx.js`): port apa adanya dari ESTAFET, kunci `skular.sfx.v1`, volume 0,3, 14 jenis bunyi.
-Listener klik global sekali (`window.__skularSfx`), pemetaan: default `tap`; `.sk-btn--primary`/`brand-gradient` =
+Listener klik global sekali (`window.__skularSfx`), pemetaan: default `tap`; `.sk-btn--primary` =
 `next`; `.sk-btn--teal|dark` = `select`; checkbox = `check/uncheck`; `data-sfx` menimpa, `data-sfx="none"` diam;
 disabled diam. `page` saat `livewire:navigated` (bukan saat load pertama, tidak jika ada bunyi <250ms).
 API: `window.skularSfx.play()`, Alpine `$sfx('success')`, event `sfx` (juga dari Livewire `dispatch('sfx', name: ...)`).
@@ -258,6 +258,34 @@ singkat (2 baris centang, ±1,1s) sebelum hasil label muncul. Logika, teks, dan 
 
 ---
 
+## 5. Halaman lain (selesai)
+
+Pola umum: gradasi jadi warna solid, label grup jadi `sk-label` (sentence case), kartu memakai `sk-card`/`shadow-card`,
+panel atas halaman lewat `<x-ui.page-hero>` atau prop `hero="tone"` di `<x-ui.section-heading>` (slot menjadi area aksi),
+dan copy dibersihkan dari em-dash, emoji, serta tanda seru berlebihan.
+
+| Kelompok | Halaman | Catatan |
+|---|---|---|
+| 1 | Beranda, Daftar (`/roadmap`) | Roadmap `hero="mint"` |
+| 2 | Beasiswa (indeks, detail, rekomendasi, tracker, dashboard) | Hero amber; detail memakai panel `bg-brand-teal-deep`; blob dekoratif dihapus |
+| 3 | Modul, Perpustakaan, komitmen akses gratis | Header modul `bg-brand-mint-soft`; bunyi: kirim praktik `ai`/`upload`, nilai ulang `ai`, Quick Question `check`, masukan + lanjut `success`, komitmen `unlock` |
+| 4 | Try Out, Tes IQ | `data-sfx-scope="quiet"` di akar runner (hanya `tap`/`select`) |
+| 5 | Event, Panduan, Bantuan, Vault, Premium, CV | Hero teal; Vault `tone="rose"` + `sk-field`, unggah berbunyi `upload` |
+| 6 | Layout auth, 404, under construction | 404 memakai tombol 3D solid di CSS inline (halaman berdiri sendiri) |
+| 7 | Product Tour, toast | Kartu tour radius 22px + tepi solid, Lanjut = tombol 3D teal, bunyi `next/back/skip/success`; toast `sk-glass` |
+
+## 6. QA dan bersih-bersih (selesai)
+
+- Utilitas lama dihapus dari `app.css`: `clay*`, `brand-gradient*`, `hero-mesh`, `tint-*`, `card-brand`, `brand-grid`.
+  `sk-word-in` dan `sk-rotator` tetap (dipakai hero landing). Selektor `brand-gradient` di pemetaan SFX ikut dibuang.
+- Kelas `dark:` dihapus dari semua view mentee (UI light-only), begitu juga aturan `.dark .faq-answer`. View di
+  `resources/views/filament` tidak disentuh (panel admin tetap punya dark mode).
+- DoD: hook `data-test`/`data-tour` tidak ada yang hilang (tambahan: `sound-toggle`, `profiling-composing`,
+  `quick-processing`); tidak ada nama model AI di `app`/`resources`/`routes`; skor angka tidak muncul di halaman mentee
+  selain Try Out dan Tes IQ; efek gerak mati di `prefers-reduced-motion`.
+
+---
+
 ## Keputusan
 
 1. CTA utama = `brand-gold` solid + edge `brand-gold-edge`, teks `brand-ink` (paling dekat dengan gradasi amber→oranye
@@ -274,8 +302,7 @@ singkat (2 baris centang, ±1,1s) sebelum hasil label muncul. Logika, teks, dan 
 
 ## Tertunda
 
-- `data-sfx-scope="quiet"` di runner Try Out dan Tes IQ (tahap 5, kelompok 4).
-- Bunyi kontekstual (`upload`, `ai`, `success`, `unlock`) di halaman masing-masing (tahap 5).
+- Dua test yang sudah gagal sebelum migrasi (lihat Hasil test) belum diperbaiki karena di luar lingkup UI.
 
 ## Hasil test
 
@@ -292,3 +319,9 @@ Example), kecuali `SmokeTest` yang sudah gagal sebelumnya (lihat atas). Hook `da
 **Tahap 4** (2026-12-04): `tests/Feature/Profiling` (termasuk ProfilingWizardTest, QuickAssessmentTest),
 ProductTourTest, LandingPageTest, dan `tests/Feature/Scholarship` lulus (87 + 120 test). Hook baru:
 `profiling-composing`, `quick-processing`; tidak ada yang hilang.
+
+**Tahap 5** (2026-12-04): test per kelompok lulus (Learning 291, Try Out + IQ 109, Scholarship 120, Auth/Legal/UC/
+LightMode/Seo 100, Onboarding 30), kecuali `EventTest` yang sudah gagal sebelumnya.
+
+**Tahap 6** (2026-12-04): `composer test` setara (Pint lulus, PHPStan 0 error, Pest 1033 lulus / 2 gagal dari 1035).
+Dua yang gagal sama dengan tahap 0-2 (`EventTest` tanggal hardcode, `SmokeTest` teks "Profiling").
