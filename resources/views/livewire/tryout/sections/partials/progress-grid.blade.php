@@ -1,6 +1,6 @@
 {{-- Question number panel of Listening/Reading: progress only, never a jump link (answers lock, D9).
      Data: answered, sequence (current), total, columns. --}}
-<div class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-soft" data-test="progress-grid">
+<div class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card" data-test="progress-grid">
     <p class="text-sm font-extrabold text-zinc-900">{{ __('Progres soal') }}</p>
     <ol class="mt-3 grid gap-1.5" style="grid-template-columns: repeat({{ $columns }}, minmax(0, 1fr));">
         @for ($n = 1; $n <= $total; $n++)

@@ -3,9 +3,7 @@
      attempts. Scores are never shown here. Data: test (IqTest|null), question_count, active (IqAttempt|null),
      history (closed attempts), unlocked (paid access). --}}
 <div class="mx-auto flex w-full max-w-3xl flex-col gap-6">
-    <section class="relative overflow-hidden rounded-4xl bg-brand-teal-deep px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10" data-tour="iq-hero">
-        <div class="pointer-events-none absolute -end-16 -top-16 size-64 rounded-full bg-brand-teal-light/30 blur-2xl"></div>
-        <div class="pointer-events-none absolute -bottom-20 end-24 size-56 rounded-full bg-brand-amber/25 blur-2xl"></div>
+    <section class="relative overflow-hidden rounded-[28px] bg-brand-teal-deep px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10" data-tour="iq-hero">
 
         <div class="relative">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
@@ -75,7 +73,7 @@
         <section class="flex flex-col gap-3" data-test="iq-history">
             <h2 class="text-base font-extrabold text-zinc-900">{{ __('Percobaanmu') }}</h2>
             @foreach ($history as $past)
-                <a href="{{ route('iq.result', $past) }}" wire:navigate wire:key="iq-attempt-{{ $past->id }}" class="flex items-center justify-between gap-3 rounded-3xl border border-brand-teal/10 bg-white px-5 py-4 shadow-soft transition hover:border-brand-teal/30">
+                <a href="{{ route('iq.result', $past) }}" wire:navigate wire:key="iq-attempt-{{ $past->id }}" class="flex items-center justify-between gap-3 rounded-3xl border border-brand-teal/10 bg-white px-5 py-4 shadow-card transition hover:border-brand-teal/30">
                     <span>
                         <span class="block text-sm font-bold text-zinc-900">{{ $past->completed_at?->setTimezone('Asia/Jakarta')->translatedFormat('j M Y, H:i') }}</span>
                         <span class="block text-xs text-zinc-500">{{ __(':n dari :total soal dijawab', ['n' => $past->answered_count ?? 0, 'total' => $past->total_questions]) }} · {{ $past->status->getLabel() }}</span>

@@ -11,7 +11,7 @@
 
     @if ($locked)
         <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center" data-test="review-locked">
-            <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-soft">
+            <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card">
                 <x-icons.app-icon name="lock-closed" class="size-7" />
             </span>
             <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Pembahasan tersedia untuk paket Pro') }}</h2>
@@ -37,7 +37,7 @@
 
                 @forelse ($items as $item)
                     @php $label = ucfirst($item->skill).' · '.__('Soal').' '.$item->sequence; @endphp
-                    <article class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-soft sm:p-6" wire:key="review-{{ $item->code }}" data-test="review-item">
+                    <article class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card sm:p-6" wire:key="review-{{ $item->code }}" data-test="review-item">
                         <p class="text-xs font-extrabold text-brand-teal">{{ $label }} · {{ __('level :n', ['n' => $item->level_at_answer]) }}@if ($item->unit_title) · {{ $item->unit_title }}@endif</p>
                         <h3 class="mt-2 text-base font-extrabold text-zinc-900">{{ $item->prompt }}</h3>
 

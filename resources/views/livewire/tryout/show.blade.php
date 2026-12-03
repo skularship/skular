@@ -34,7 +34,7 @@
 
         <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-test="tryout-sections">
             @foreach ($tryout->sections as $section)
-                <li class="relative overflow-hidden rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-soft">
+                <li class="relative overflow-hidden rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card">
                     <span class="absolute end-4 top-4 flex size-9 items-center justify-center rounded-2xl bg-brand-teal-soft text-brand-teal">
                         <x-icons.app-icon :name="$section->skill->icon()" class="size-5" />
                     </span>
@@ -69,7 +69,7 @@
                             data-test="mode-{{ $option->value }}"
                             @class([
                                 'flex flex-col gap-2 rounded-3xl border-2 p-5 text-start transition',
-                                'border-brand-teal bg-brand-teal-soft shadow-soft' => $is_selected,
+                                'border-brand-teal bg-brand-teal-soft shadow-card' => $is_selected,
                                 'border-brand-cream-deep bg-white hover:border-brand-teal/40' => ! $is_selected,
                             ])
                         >
@@ -94,7 +94,7 @@
     </div>
 
     <aside class="lg:pt-10">
-        <div class="sticky top-6 flex flex-col gap-4 rounded-4xl border border-brand-teal/10 bg-white p-6 shadow-lift" x-data="{ headset: false, mic: false, network: false, speech: !! (window.SpeechRecognition || window.webkitSpeechRecognition) }">
+        <div class="sticky top-6 flex flex-col gap-4 rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-lift" x-data="{ headset: false, mic: false, network: false, speech: !! (window.SpeechRecognition || window.webkitSpeechRecognition) }">
             @if ($active_attempt)
                 <h2 class="text-lg font-extrabold text-zinc-900">{{ __('Lanjutkan Try Out') }}</h2>
                 <p class="text-sm text-zinc-600">{{ __('Kamu masih punya Try Out yang belum selesai. Waktunya tetap berjalan dari server, jadi lanjutkan sekarang ya.') }}</p>
@@ -145,7 +145,7 @@
                         wire:click="start"
                         wire:loading.attr="disabled"
                         x-bind:disabled="! (headset && network)"
-                        class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-soft transition hover:bg-brand-teal-deep disabled:cursor-not-allowed disabled:opacity-50"
+                        class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-card transition hover:bg-brand-teal-deep disabled:cursor-not-allowed disabled:opacity-50"
                         data-test="start-tryout"
                     >
                         <span wire:loading.remove wire:target="start">{{ __('Mulai :skill', ['skill' => $tryout->sections->first()?->skill->getLabel() ?? '']) }}</span>

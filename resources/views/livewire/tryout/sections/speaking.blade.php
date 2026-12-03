@@ -33,7 +33,7 @@
                     wire:click="goToPart({{ $index }})"
                     @class([
                         'flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition',
-                        'bg-brand-amber text-brand-ink shadow-soft' => $active === $index,
+                        'bg-brand-amber text-brand-ink shadow-card' => $active === $index,
                         'bg-brand-mint-soft text-emerald-800' => $active !== $index && $states[$index]['sent'],
                         'bg-zinc-100 text-zinc-600' => $active !== $index && ! $states[$index]['sent'],
                     ])
@@ -55,8 +55,8 @@
         @endphp
 
         <div class="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-2" wire:key="part-{{ $prompt['code'] }}">
-            <section class="flex flex-col gap-4 rounded-4xl border border-brand-teal/10 bg-white p-6 shadow-soft sm:p-8">
-                <p class="text-xs font-extrabold tracking-wide text-brand-teal uppercase">
+            <section class="flex flex-col gap-4 rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-card sm:p-8">
+                <p class="text-xs font-extrabold text-brand-teal">
                     Part {{ $prompt['part'] ?? $active + 1 }}{{ $prep > 0 ? ' · '.__('Cue card') : '' }}
                 </p>
                 <h2 class="text-2xl leading-tight font-extrabold text-zinc-900">{{ $prompt['prompt'] }}</h2>
@@ -81,7 +81,7 @@
             <section
                 wire:key="recorder-{{ $prompt['code'] }}"
                 x-data="tryoutSpeechRecorder({ index: {{ $active }}, prep: {{ $prep }}, max: {{ $max }}, lang: @js($language) })"
-                class="flex flex-col items-center gap-5 rounded-4xl border border-brand-teal/10 bg-white p-6 text-center shadow-lift sm:p-8"
+                class="flex flex-col items-center gap-5 rounded-[28px] border border-brand-teal/10 bg-white p-6 text-center shadow-lift sm:p-8"
                 data-test="recorder"
             >
                 {{-- Browsers without speech recognition (Firefox) cannot answer Speaking. --}}
@@ -143,7 +143,7 @@
                                 </button>
                             </template>
                             <template x-if="phase === 'prep'">
-                                <button type="button" x-on:click="skipPrep()" class="h-12 rounded-2xl bg-brand-amber px-6 font-bold text-brand-ink shadow-soft">{{ __('Mulai bicara sekarang') }}</button>
+                                <button type="button" x-on:click="skipPrep()" class="h-12 rounded-2xl bg-brand-amber px-6 font-bold text-brand-ink shadow-card">{{ __('Mulai bicara sekarang') }}</button>
                             </template>
                             <template x-if="phase === 'recording'">
                                 <button type="button" x-on:click="stop()" class="flex size-24 items-center justify-center rounded-full bg-red-600 text-white shadow-lift ring-8 ring-brand-rose-soft transition hover:scale-105" aria-label="{{ __('Berhenti') }}" data-test="record-stop">
@@ -161,7 +161,7 @@
 
                         <div class="grid w-full grid-cols-2 gap-3" x-show="phase === 'recorded' || phase === 'sending'" x-cloak>
                             <button type="button" x-on:click="reset()" :disabled="phase === 'sending'" class="h-12 rounded-2xl bg-zinc-100 font-bold text-zinc-700 hover:bg-zinc-200 disabled:opacity-50">{{ __('Rekam ulang') }}</button>
-                            <button type="button" x-on:click="send()" :disabled="phase === 'sending'" class="h-12 rounded-2xl bg-brand-teal font-bold text-white shadow-soft hover:bg-brand-teal-deep disabled:opacity-60" data-test="send-part">
+                            <button type="button" x-on:click="send()" :disabled="phase === 'sending'" class="h-12 rounded-2xl bg-brand-teal font-bold text-white shadow-card hover:bg-brand-teal-deep disabled:opacity-60" data-test="send-part">
                                 <span x-show="phase !== 'sending'">{{ __('Kirim Part :n', ['n' => $prompt['part'] ?? $active + 1]) }}</span>
                                 <span x-show="phase === 'sending'" x-cloak>{{ __('Mengirim...') }}</span>
                             </button>

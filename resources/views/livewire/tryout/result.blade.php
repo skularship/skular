@@ -22,8 +22,7 @@
     </a>
 
     {{-- Hero --}}
-    <section class="relative overflow-hidden rounded-4xl border border-brand-teal/10 bg-white p-6 shadow-lift sm:p-8">
-        <div class="pointer-events-none absolute -end-20 -top-24 size-72 rounded-full bg-brand-teal-soft blur-2xl"></div>
+    <section class="relative overflow-hidden rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-lift sm:p-8">
         <div class="relative flex flex-col items-center gap-6 sm:flex-row sm:items-center">
             <div class="relative flex size-40 shrink-0 items-center justify-center" data-test="overall-band">
                 <svg viewBox="0 0 120 120" class="size-full -rotate-90">
@@ -142,7 +141,7 @@
     </div>
 
     {{-- Learn more: theory, PDF, materials, review --}}
-    <section class="rounded-4xl bg-brand-teal-deep p-6 text-white shadow-lift sm:p-8">
+    <section class="rounded-[28px] bg-brand-teal-deep p-6 text-white shadow-lift sm:p-8">
         <h2 class="text-xl font-extrabold">{{ __('Mau tahu kenapa jawabanmu benar atau salah?') }}</h2>
         <p class="mt-1 text-sm text-white/80">{{ __('Jika kamu ingin mengetahui teori IELTS, jawaban benar beserta pembahasannya, silakan tanya mentor AI kami.') }}</p>
 

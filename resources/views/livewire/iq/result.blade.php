@@ -10,7 +10,7 @@
     </a>
 
     @if (! $result->unlocked)
-        <section class="flex flex-col items-center gap-4 rounded-4xl border border-brand-teal/10 bg-white p-6 text-center shadow-lift sm:p-10" data-test="iq-result-locked">
+        <section class="flex flex-col items-center gap-4 rounded-[28px] border border-brand-teal/10 bg-white p-6 text-center shadow-lift sm:p-10" data-test="iq-result-locked">
             <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-teal-soft text-brand-teal"><x-icons.app-icon name="check-badge" class="size-7" /></span>
             <h1 class="text-2xl font-extrabold text-zinc-900">{{ __('Tes selesai') }}</h1>
             <p class="text-base text-zinc-700" data-test="iq-answered-count">
@@ -40,8 +40,7 @@
             @endif
         </section>
     @else
-        <section class="relative overflow-hidden rounded-4xl border border-brand-teal/10 bg-white p-6 shadow-lift sm:p-8" data-test="iq-score">
-            <div class="pointer-events-none absolute -end-20 -top-24 size-72 rounded-full bg-brand-teal-soft blur-2xl"></div>
+        <section class="relative overflow-hidden rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-lift sm:p-8" data-test="iq-score">
             <div class="relative flex flex-col items-center gap-6 sm:flex-row">
                 <div class="relative flex size-36 shrink-0 items-center justify-center">
                     <svg viewBox="0 0 120 120" class="size-full -rotate-90" aria-hidden="true">
@@ -94,7 +93,7 @@
                 </div>
 
                 @foreach ($review as $item)
-                    <details class="rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-soft" wire:key="iq-review-{{ $item->position }}">
+                    <details class="rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-card" wire:key="iq-review-{{ $item->position }}">
                         <summary class="flex cursor-pointer list-none items-center gap-3">
                             <span @class([
                                 'flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold',

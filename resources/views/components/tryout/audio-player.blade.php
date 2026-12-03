@@ -30,7 +30,7 @@
             this.$refs.audio.play();
         },
     }"
-    class="flex items-center gap-4 rounded-4xl border border-brand-teal/10 bg-white p-4 shadow-soft sm:p-5"
+    class="flex items-center gap-4 rounded-[28px] border border-brand-teal/10 bg-white p-4 shadow-card sm:p-5"
     data-test="audio-player"
 >
     <audio
@@ -48,7 +48,7 @@
         type="button"
         x-on:click="play()"
         :disabled="playing || loading || playsLeft <= 0"
-        class="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-teal text-white shadow-soft transition hover:bg-brand-teal-deep disabled:bg-zinc-300 sm:size-16"
+        class="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-teal text-white shadow-card transition hover:bg-brand-teal-deep disabled:bg-zinc-300 sm:size-16"
         aria-label="{{ __('Putar audio') }}"
         data-test="play-audio"
     >
@@ -58,7 +58,7 @@
     </button>
 
     <div class="min-w-0 flex-1">
-        <p class="text-xs font-extrabold tracking-wide text-brand-teal uppercase">{{ $label ?? __('Audio') }}</p>
+        <p class="text-xs font-extrabold text-brand-teal">{{ $label ?? __('Audio') }}</p>
         <p class="truncate text-base font-extrabold text-zinc-900">{{ $unit['title'] }}</p>
         <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-brand-teal-soft">
             <div class="h-full rounded-full bg-brand-teal transition-[width]" :style="`width: ${duration ? Math.min(100, current / duration * 100) : 0}%`"></div>

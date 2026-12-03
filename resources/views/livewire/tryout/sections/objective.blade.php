@@ -45,14 +45,14 @@
                     ? __('Mode ujian: audio hanya bisa diputar sekali. Siapkan headset dan baca soal pertama dulu.')
                     : __('Mode latihan: audio bisa diputar maksimal :n kali.', ['n' => $unit['plays_allowed']]) }}
             </p>
-            <button type="button" wire:click="dismissBlockIntro" class="h-14 w-full max-w-xs rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-soft hover:bg-brand-teal-deep" data-test="begin-block">
+            <button type="button" wire:click="dismissBlockIntro" class="h-14 w-full max-w-xs rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-card hover:bg-brand-teal-deep" data-test="begin-block">
                 {{ __('Saya siap') }}
             </button>
         </div>
     @else
         @if ($is_reading)
             {{-- Phone tabs --}}
-            <div class="sticky top-29 z-30 grid grid-cols-2 gap-2 bg-white px-4 py-3 shadow-soft lg:hidden">
+            <div class="sticky top-29 z-30 grid grid-cols-2 gap-2 bg-white px-4 py-3 shadow-card lg:hidden">
                 <button type="button" x-on:click="tab = 'teks'" :class="tab === 'teks' ? 'bg-brand-teal text-white' : 'bg-zinc-100 text-zinc-700'" class="h-11 rounded-xl text-sm font-bold">{{ __('Teks') }}</button>
                 <button type="button" x-on:click="tab = 'soal'" :class="tab === 'soal' ? 'bg-brand-teal text-white' : 'bg-zinc-100 text-zinc-700'" class="h-11 rounded-xl text-sm font-bold">{{ __('Soal') }}</button>
             </div>
@@ -67,11 +67,11 @@
                 <article
                     x-ref="passage"
                     :class="tab === 'teks' ? 'block' : 'hidden lg:block'"
-                    class="rounded-4xl border border-brand-teal/10 bg-white p-6 shadow-soft lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto sm:p-8"
+                    class="rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-card lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto sm:p-8"
                     wire:key="passage-{{ $unit['code'] }}"
                     data-test="reading-passage"
                 >
-                    <p class="text-xs font-extrabold tracking-wide text-brand-teal uppercase">{{ __('Teks :n dari :total', ['n' => $unit['block_number'], 'total' => $unit['block_total']]) }}</p>
+                    <p class="text-xs font-extrabold text-brand-teal">{{ __('Teks :n dari :total', ['n' => $unit['block_number'], 'total' => $unit['block_total']]) }}</p>
                     <h2 class="mt-1 text-2xl font-extrabold text-zinc-900">{{ $unit['title'] }}</h2>
                     <div class="mt-4 text-[17px] leading-[1.7] text-zinc-800">
                         <x-learning.rich-content :content="$unit['passage']" />
@@ -86,18 +86,18 @@
                     </div>
 
                     @if (! empty($unit['attachment']))
-                        <x-tryout.data-table :table="$unit['attachment']" class="shadow-soft" />
+                        <x-tryout.data-table :table="$unit['attachment']" class="shadow-card" />
                     @endif
 
                     @if (filled($unit['image_url']))
-                        <img src="{{ $unit['image_url'] }}" alt="{{ __('Peta atau gambar soal') }}" class="w-full rounded-3xl border border-brand-teal/10 bg-white object-contain shadow-soft">
+                        <img src="{{ $unit['image_url'] }}" alt="{{ __('Peta atau gambar soal') }}" class="w-full rounded-3xl border border-brand-teal/10 bg-white object-contain shadow-card">
                     @endif
                 @endif
 
-                <section class="rounded-4xl border border-brand-teal/10 bg-white p-6 shadow-soft sm:p-7" wire:key="question-{{ $question['code'] }}" data-test="question-card">
+                <section class="rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-card sm:p-7" wire:key="question-{{ $question['code'] }}" data-test="question-card">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-sm font-extrabold text-brand-teal">{{ __('Soal :n', ['n' => $sequence]) }}</span>
-                        <span class="text-xs font-semibold tracking-wide text-zinc-500 uppercase">
+                        <span class="text-xs font-semibold text-zinc-500">
                             {{ $question['source_type'] ?: ($type?->hasOptions() ? __('Pilih satu jawaban') : __('Isi jawaban')) }}
                         </span>
                     </div>
@@ -139,7 +139,7 @@
                             type="button"
                             wire:click="submit"
                             wire:loading.attr="disabled"
-                            class="h-12 rounded-2xl bg-brand-teal px-8 text-base font-extrabold text-white shadow-soft transition hover:bg-brand-teal-deep disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
+                            class="h-12 rounded-2xl bg-brand-teal px-8 text-base font-extrabold text-white shadow-card transition hover:bg-brand-teal-deep disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
                             data-test="submit-answer"
                         >
                             <span wire:loading.remove wire:target="submit">{{ __('Kirim dan lanjut') }}</span>

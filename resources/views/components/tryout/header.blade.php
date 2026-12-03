@@ -87,7 +87,7 @@
 
     {{-- Confirmation dialog --}}
     <div x-cloak x-show="confirming" x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-zinc-950/50 p-4 sm:items-center" role="dialog" aria-modal="true">
-        <div x-on:click.outside="confirming = false" class="w-full max-w-md rounded-4xl bg-white p-6 shadow-lift">
+        <div x-on:click.outside="confirming = false" class="w-full max-w-md rounded-[28px] bg-white p-6 shadow-lift">
             <span class="flex size-12 items-center justify-center rounded-2xl bg-brand-amber-soft text-brand-orange">
                 <x-icons.app-icon name="flag" class="size-6" />
             </span>

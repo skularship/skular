@@ -3,13 +3,14 @@
      (Visuospasial), the prompt and four large A-D buttons; a pick is saved at once and can be changed. Then
      Sebelumnya / Berikutnya and the number grid. A support message (from the mentee's own counts only) slides in
      above the card for a few seconds and never covers the question.
-     Data: question (view array, no key), answered (positions), answered_count, total, progress, deadline, server_now, grace. --}}
+     Data: question (view array, no key), answered (positions), answered_count, total, progress, deadline, server_now, grace.
+     data-sfx-scope="quiet": only tap/select sounds play during the test. --}}
 @php
     $position = (int) ($question['position'] ?? 1);
     $unanswered = max(0, $total - $answered_count);
 @endphp
 
-<div>
+<div data-sfx-scope="quiet">
     <x-tryout.header
         :title="__('Tes IQ Latihan')"
         :mobile-title="__('Tes IQ · :n/:total', ['n' => $position, 'total' => $total])"
@@ -44,7 +45,7 @@
                 ></p>
             </div>
 
-            <section class="rounded-4xl border border-brand-teal/10 bg-white p-5 shadow-soft sm:p-7" wire:key="iq-question-{{ $position }}" data-test="iq-question">
+            <section class="rounded-[28px] border border-brand-teal/10 bg-white p-5 shadow-card sm:p-7" wire:key="iq-question-{{ $position }}" data-test="iq-question">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-sm font-extrabold text-brand-teal">{{ __('Soal :n dari :total', ['n' => $position, 'total' => $total]) }}</span>
                     <span class="rounded-full bg-brand-teal-soft px-3 py-1 text-xs font-bold text-brand-teal-deep" data-test="iq-subtest">{{ $question['subtest_label'] }}</span>
@@ -102,17 +103,17 @@
                     <x-icons.app-icon name="chevron-left" class="size-4" /> {{ __('Sebelumnya') }}
                 </button>
                 @if ($position < $total)
-                    <button type="button" wire:click="next" class="flex h-12 items-center justify-center gap-2 rounded-2xl bg-brand-teal font-bold text-white shadow-soft transition hover:bg-brand-teal-deep" data-test="iq-next">
+                    <button type="button" wire:click="next" class="flex h-12 items-center justify-center gap-2 rounded-2xl bg-brand-teal font-bold text-white shadow-card transition hover:bg-brand-teal-deep" data-test="iq-next">
                         {{ __('Berikutnya') }} <x-icons.app-icon name="chevron-right" class="size-4" />
                     </button>
                 @else
-                    <button type="button" x-on:click="window.scrollTo({ top: 0, behavior: 'smooth' })" class="flex h-12 items-center justify-center gap-2 rounded-2xl bg-brand-amber font-bold text-brand-ink shadow-soft" data-test="iq-last">
+                    <button type="button" x-on:click="window.scrollTo({ top: 0, behavior: 'smooth' })" class="flex h-12 items-center justify-center gap-2 rounded-2xl bg-brand-amber font-bold text-brand-ink shadow-card" data-test="iq-last">
                         {{ __('Soal terakhir') }}
                     </button>
                 @endif
             </div>
 
-            <details class="group rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-soft" open>
+            <details class="group rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-card" open>
                 <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-zinc-800">
                     {{ __('Nomor soal') }}
                     <span class="text-xs font-semibold text-zinc-500">{{ __(':n dari :total dijawab', ['n' => $answered_count, 'total' => $total]) }}</span>

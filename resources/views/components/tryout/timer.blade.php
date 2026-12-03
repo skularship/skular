@@ -34,7 +34,7 @@
     x-init="tick(); timer = setInterval(() => tick(), 1000)"
     x-on:livewire:navigating.window="clearInterval(timer)"
     :class="left < 60 ? 'bg-brand-orange text-white animate-pulse' : (left < 300 ? 'bg-brand-orange text-white' : 'bg-white text-brand-teal-deep')"
-    class="flex h-10 items-center gap-2 rounded-full px-4 font-extrabold tabular-nums shadow-soft transition-colors"
+    class="flex h-10 items-center gap-2 rounded-full px-4 font-extrabold tabular-nums shadow-card transition-colors"
     role="timer"
     aria-live="off"
     data-test="tryout-timer"

@@ -1,7 +1,8 @@
 {{-- Try Out runner shell (App\Livewire\Tryout\Runner). Transition screen between subtests (the next timer starts on
      "Lanjut"), otherwise the child of the active subtest, keyed by its row so a new subtest mounts fresh.
-     Data: attempt, current (TryoutAttemptSection|null), previous, previous_answered, show_transition. --}}
-<div class="min-h-screen">
+     Data: attempt, current (TryoutAttemptSection|null), previous, previous_answered, show_transition.
+     data-sfx-scope="quiet": only tap/select sounds play during the test. --}}
+<div class="min-h-screen" data-sfx-scope="quiet">
     @if ($current === null)
         <div class="flex min-h-[70vh] items-center justify-center p-6">
             <div class="flex flex-col items-center gap-3 text-center">
@@ -24,7 +25,7 @@
 
         <div class="mx-auto flex max-w-xl flex-col items-center gap-6 px-4 py-12 text-center sm:py-20" data-test="tryout-transition">
             @unless ($is_first)
-                <span class="flex size-16 items-center justify-center rounded-3xl bg-brand-mint-soft text-emerald-600 shadow-soft">
+                <span class="flex size-16 items-center justify-center rounded-3xl bg-brand-mint-soft text-emerald-600 shadow-card">
                     <x-icons.app-icon name="check-circle" variant="s" class="size-9" />
                 </span>
                 <div>
@@ -39,8 +40,8 @@
                 </div>
             @endunless
 
-            <div class="w-full rounded-4xl border border-brand-teal/10 bg-white p-6 text-start shadow-lift">
-                <p class="text-xs font-extrabold tracking-wide text-brand-teal uppercase">{{ $is_first ? __('Subtes pertama') : __('Berikutnya') }}</p>
+            <div class="w-full rounded-[28px] border border-brand-teal/10 bg-white p-6 text-start shadow-lift">
+                <p class="text-xs font-extrabold text-brand-teal">{{ $is_first ? __('Subtes pertama') : __('Berikutnya') }}</p>
                 <div class="mt-3 flex items-center gap-4">
                     <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-teal-soft text-brand-teal">
                         <x-icons.app-icon :name="$current->skill->icon()" class="size-7" />
@@ -62,7 +63,7 @@
                 type="button"
                 wire:click="startNext"
                 wire:loading.attr="disabled"
-                class="flex h-14 w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-soft transition hover:bg-brand-teal-deep"
+                class="flex h-14 w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-card transition hover:bg-brand-teal-deep"
                 data-test="start-next-section"
             >
                 <span wire:loading.remove wire:target="startNext">{{ __('Lanjut ke :skill', ['skill' => $current->skill->getLabel()]) }}</span>

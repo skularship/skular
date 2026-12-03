@@ -12,7 +12,7 @@
     @if (! $has_pdf)
         <x-ui.empty-state icon="presentation-chart-bar" :title="__('Materi sedang disiapkan')" :description="__('Tim Skular sedang menyiapkan materi Tes IQ. Cek lagi nanti ya.')" data-test="iq-material-empty" />
     @elseif ($unlocked)
-        <section class="overflow-hidden rounded-4xl border border-brand-teal/10 bg-white shadow-lift" data-test="iq-material">
+        <section class="overflow-hidden rounded-[28px] border border-brand-teal/10 bg-white shadow-lift" data-test="iq-material">
             <header class="flex items-center gap-3 bg-brand-teal-deep px-5 py-4 text-white">
                 <span class="flex size-10 items-center justify-center rounded-2xl bg-white/15"><x-icons.app-icon name="presentation-chart-bar" class="size-5 text-brand-amber" /></span>
                 <div class="min-w-0 flex-1">
@@ -30,24 +30,24 @@
                 data-test="iq-material-viewer"
             >
                 <div class="flex flex-wrap items-center gap-2 border-b border-brand-teal/10 bg-brand-cream/70 px-4 py-2.5 text-sm" x-show="status === 'ready'" x-cloak>
-                    <button type="button" x-on:click="goTo(current - 1)" class="flex size-9 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-soft hover:text-brand-teal" aria-label="{{ __('Halaman sebelumnya') }}"><x-icons.app-icon name="chevron-up" class="size-4" /></button>
-                    <button type="button" x-on:click="goTo(current + 1)" class="flex size-9 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-soft hover:text-brand-teal" aria-label="{{ __('Halaman berikutnya') }}"><x-icons.app-icon name="chevron-down" class="size-4" /></button>
+                    <button type="button" x-on:click="goTo(current - 1)" class="flex size-9 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-card hover:text-brand-teal" aria-label="{{ __('Halaman sebelumnya') }}"><x-icons.app-icon name="chevron-up" class="size-4" /></button>
+                    <button type="button" x-on:click="goTo(current + 1)" class="flex size-9 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-card hover:text-brand-teal" aria-label="{{ __('Halaman berikutnya') }}"><x-icons.app-icon name="chevron-down" class="size-4" /></button>
                     <span class="font-semibold text-zinc-700 tabular-nums">{{ __('Halaman') }} <span x-text="current"></span> / <span x-text="pages"></span></span>
                     <span class="ms-auto flex items-center gap-2">
-                        <button type="button" x-on:click="setZoom(-0.2)" class="flex size-9 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-soft hover:text-brand-teal" aria-label="{{ __('Perkecil') }}"><x-icons.app-icon name="minus" class="size-4" /></button>
+                        <button type="button" x-on:click="setZoom(-0.2)" class="flex size-9 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-card hover:text-brand-teal" aria-label="{{ __('Perkecil') }}"><x-icons.app-icon name="minus" class="size-4" /></button>
                         <span class="w-12 text-center font-semibold text-zinc-700 tabular-nums" x-text="Math.round(zoom * 100) + '%'"></span>
-                        <button type="button" x-on:click="setZoom(0.2)" class="flex size-9 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-soft hover:text-brand-teal" aria-label="{{ __('Perbesar') }}"><x-icons.app-icon name="plus" class="size-4" /></button>
+                        <button type="button" x-on:click="setZoom(0.2)" class="flex size-9 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-card hover:text-brand-teal" aria-label="{{ __('Perbesar') }}"><x-icons.app-icon name="plus" class="size-4" /></button>
                     </span>
                 </div>
 
                 <div x-ref="scroller" class="h-[75vh] overflow-auto bg-zinc-100/80 px-3 py-4 sm:px-6">
                     <template x-if="status === 'loading'">
                         <div class="mx-auto flex max-w-3xl flex-col gap-4">
-                            <div class="aspect-[1/1.414] w-full animate-pulse rounded-lg bg-white shadow-soft"></div>
+                            <div class="aspect-[1/1.414] w-full animate-pulse rounded-lg bg-white shadow-card"></div>
                         </div>
                     </template>
                     <template x-if="status === 'error'">
-                        <div class="mx-auto mt-10 max-w-md rounded-3xl bg-white p-6 text-center text-sm text-zinc-600 shadow-soft" x-text="error"></div>
+                        <div class="mx-auto mt-10 max-w-md rounded-3xl bg-white p-6 text-center text-sm text-zinc-600 shadow-card" x-text="error"></div>
                     </template>
                     <div class="mx-auto flex max-w-5xl flex-col gap-4" x-show="status === 'ready'">
                         <template x-for="number in pages" :key="number">
@@ -67,7 +67,7 @@
         </section>
     @else
         <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center" data-test="iq-material-locked">
-            <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-soft"><x-icons.app-icon name="lock-closed" class="size-7" /></span>
+            <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card"><x-icons.app-icon name="lock-closed" class="size-7" /></span>
             <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Materi terbuka setelah kamu membuka akses') }}</h2>
             <p class="max-w-lg text-sm text-zinc-600">{{ __('Satu akses membuka skor, pembahasan, materi, dan mentor AI Tes IQ untuk akunmu.') }}</p>
             @if ($premium_enabled)

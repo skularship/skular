@@ -1,6 +1,6 @@
 {{-- Try Out mentor chat (App\Livewire\Tryout\MentorChat, Pro). Shows the anchored question, the transcript, the
      remaining quota and the question box. Data: messages, question, question_label, remaining (computed), limit. --}}
-<div class="flex max-h-[80vh] flex-col overflow-hidden rounded-4xl border border-brand-teal/10 bg-white shadow-lift" data-test="tryout-mentor-chat">
+<div class="flex max-h-[80vh] flex-col overflow-hidden rounded-[28px] border border-brand-teal/10 bg-white shadow-lift" data-test="tryout-mentor-chat">
     <div class="flex items-center gap-3 bg-brand-teal-deep px-5 py-4 text-white">
         <span class="flex size-10 items-center justify-center rounded-2xl bg-white/15"><x-icons.app-icon name="sparkles" class="size-5 text-brand-amber" /></span>
         <div>

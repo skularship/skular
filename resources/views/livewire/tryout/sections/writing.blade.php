@@ -30,7 +30,7 @@
                     wire:click="switchTask({{ $index }})"
                     @class([
                         'h-11 rounded-xl px-4 text-sm font-bold transition',
-                        'bg-brand-teal text-white shadow-soft' => $active === $index,
+                        'bg-brand-teal text-white shadow-card' => $active === $index,
                         'bg-zinc-100 text-zinc-700 hover:bg-brand-teal-soft' => $active !== $index,
                     ])
                     data-test="task-tab-{{ $index + 1 }}"
@@ -48,8 +48,8 @@
         @php $min = (int) ($prompt['min_words'] ?? 0); @endphp
 
         <div class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[2fr_3fr]" wire:key="task-{{ $prompt['code'] }}">
-            <section class="flex flex-col gap-4 rounded-4xl border border-brand-teal/10 bg-white p-6 shadow-soft sm:p-7">
-                <p class="text-xs font-extrabold tracking-wide text-brand-teal uppercase">
+            <section class="flex flex-col gap-4 rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-card sm:p-7">
+                <p class="text-xs font-extrabold text-brand-teal">
                     Task {{ $prompt['part'] ?? $active + 1 }}@if ($min) · {{ __('minimal :n kata', ['n' => $min]) }}@endif
                 </p>
                 <p class="text-base leading-relaxed whitespace-pre-line text-zinc-800">{{ $prompt['prompt'] }}</p>
@@ -59,7 +59,7 @@
                 @endif
             </section>
 
-            <section class="flex flex-col rounded-4xl border border-brand-teal/10 bg-white p-6 shadow-soft sm:p-7">
+            <section class="flex flex-col rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-card sm:p-7">
                 <label for="essay-{{ $active }}" class="text-sm font-extrabold text-zinc-900">{{ __('Jawabanmu') }}</label>
                 <textarea
                     id="essay-{{ $active }}"

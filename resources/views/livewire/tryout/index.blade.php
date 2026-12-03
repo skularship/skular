@@ -1,9 +1,7 @@
 {{-- Try Out list (App\Livewire\Tryout\Index): hero, then one card per published Try Out with its four subtests,
      total duration, labels (Versi uji / Pro) and the mentee's attempt status. Data: cards (tryout, attempt, in_progress). --}}
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-8">
-    <section class="relative overflow-hidden rounded-4xl bg-brand-teal-deep px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10" data-tour="tryout-hero">
-        <div class="pointer-events-none absolute -end-16 -top-16 size-64 rounded-full bg-brand-teal-light/30 blur-2xl"></div>
-        <div class="pointer-events-none absolute -bottom-20 end-24 size-56 rounded-full bg-brand-amber/25 blur-2xl"></div>
+    <section class="relative overflow-hidden rounded-[28px] bg-brand-teal-deep px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10" data-tour="tryout-hero">
 
         <div class="relative max-w-2xl">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
