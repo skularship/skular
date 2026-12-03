@@ -1,4 +1,6 @@
-{{-- Public Profiling Kilat readiness quiz (App\Livewire\Profiling\QuickAssessment); rule based, nothing is stored. --}}
+{{-- Public Profiling Kilat readiness quiz (App\Livewire\Profiling\QuickAssessment); rule based, nothing is stored.
+     ESTAFET style: solid teal-deep band, one chat-bubble question per screen, single choices move on 420ms after a
+     tap, and a short two-row processing screen (about 1.1s) before the answers are sent. --}}
 @php
     use App\Enums\QuickProfilingAsset;
     use App\Enums\QuickProfilingGoal;
@@ -12,21 +14,18 @@
 
 <section
     id="cek-kesiapan"
-    class="relative scroll-mt-24 overflow-hidden bg-linear-160 from-brand-teal via-brand-teal/90 to-brand-ink py-20 text-white sm:py-28"
+    class="relative scroll-mt-24 overflow-hidden bg-brand-teal-deep py-20 text-white sm:py-28"
     aria-labelledby="quick-assessment-heading"
 >
-    <div class="brand-grid pointer-events-none absolute inset-0 opacity-15" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -top-24 -right-16 size-80 rounded-full bg-brand-amber/20 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-28 -left-16 size-80 rounded-full bg-brand-orange/20 blur-3xl" aria-hidden="true"></div>
 
     <div class="relative mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
         <div class="lg:sticky lg:top-24">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-amber px-3 py-1 text-xs font-bold tracking-wide text-brand-ink uppercase">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-gold px-3 py-1 font-display text-xs font-bold text-brand-ink">
                 <x-icons.app-icon name="bolt" class="size-3.5" />
                 {{ __('Profiling Kilat') }}
             </span>
 
-            <h2 id="quick-assessment-heading" class="mt-5 text-3xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl">
+            <h2 id="quick-assessment-heading" class="mt-5 text-3xl leading-[1.08] font-extrabold text-balance text-white sm:text-5xl">
                 {{ __('Seberapa Siap Kamu Mengejar Beasiswa?') }}
             </h2>
 
@@ -48,7 +47,7 @@
             </ul>
         </div>
 
-        <div class="clay rounded-[2rem] bg-warm-cream p-5 sm:p-8">
+        <div class="sk-card rounded-[28px] p-5 text-brand-ink sm:p-8">
             @if ($this->result)
                 @php
                     $result = $this->result;
@@ -75,22 +74,16 @@
                                     fill="none"
                                     stroke-width="12"
                                     stroke-linecap="round"
-                                    stroke="url(#readinessGradient)"
+                                    stroke="var(--color-brand-gold)"
                                     stroke-dasharray="{{ $circumference }}"
                                     stroke-dashoffset="{{ $offset }}"
                                     class="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
                                 />
-                                <defs>
-                                    <linearGradient id="readinessGradient" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#F2C94C" />
-                                        <stop offset="100%" stop-color="#F2994A" />
-                                    </linearGradient>
-                                </defs>
                             </svg>
 
                             <div class="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true">
-                                <span class="text-3xl font-bold text-zinc-900">{{ $result->score }}</span>
-                                <span class="text-[0.625rem] font-semibold tracking-wide text-zinc-400 uppercase">/ 100</span>
+                                <span class="num font-display text-3xl font-extrabold text-zinc-900">{{ $result->score }}</span>
+                                <span class="num font-display text-xs font-bold text-zinc-400">/ 100</span>
                             </div>
                         </div>
 
@@ -99,13 +92,13 @@
                                 {{ $result->categoryLabel() }}
                             </x-ui.pill>
 
-                            <p class="mt-3 text-lg font-bold text-zinc-900">{{ $result->headline }}</p>
+                            <p class="mt-3 font-display text-lg font-extrabold text-zinc-900">{{ $result->headline }}</p>
                             <p class="mt-1 text-sm text-zinc-600">{{ $result->subheadline }}</p>
                         </div>
                     </div>
 
-                    <div class="rounded-2xl border border-brand-amber/40 bg-brand-amber/10 p-4">
-                        <p class="flex items-center gap-2 text-xs font-semibold tracking-wide text-brand-teal uppercase">
+                    <div class="rounded-[20px] bg-brand-amber-soft p-4">
+                        <p class="sk-label flex items-center gap-2 text-brand-teal-deep">
                             <x-icons.app-icon name="exclamation-triangle" class="size-4" />
                             {{ __('Hambatan utama') }}
                         </p>
@@ -113,14 +106,14 @@
                     </div>
 
                     <div>
-                        <p class="text-xs font-semibold tracking-wide text-brand-teal uppercase">
+                        <p class="sk-label text-brand-teal-deep">
                             {{ __('Tiga langkah berikutnya') }}
                         </p>
 
                         <ol class="mt-3 flex flex-col gap-2.5">
                             @foreach ($result->recommendations as $index => $recommendation)
-                                <li class="flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-white/70 p-3">
-                                    <span class="brand-gradient mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-brand-ink" aria-hidden="true">
+                                <li class="sk-pop flex items-start gap-3 rounded-2xl border-2 border-brand-line bg-white p-3" style="animation-delay: {{ $index * 70 }}ms">
+                                    <span class="num mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-gold font-display text-xs font-extrabold text-brand-ink" aria-hidden="true">
                                         {{ $index + 1 }}
                                     </span>
                                     <span class="text-sm text-zinc-700">{{ $recommendation }}</span>
@@ -129,16 +122,16 @@
                         </ol>
                     </div>
 
-                    <div class="rounded-2xl border border-brand-teal/20 bg-brand-teal/5 p-4">
-                        <p class="flex items-center gap-2 text-xs font-semibold tracking-wide text-brand-teal uppercase">
+                    <div class="rounded-[20px] bg-brand-teal-soft p-4">
+                        <p class="sk-label flex items-center gap-2 text-brand-teal-deep">
                             <x-icons.app-icon name="calendar-days" class="size-4" />
                             {{ __('Ringkasan waktu') }}
                         </p>
                         <p class="mt-1.5 text-sm text-zinc-700">{{ $result->timeline_summary }}</p>
                     </div>
 
-                    <div class="rounded-2xl border border-brand-teal/15 bg-linear-135 from-brand-amber/20 via-white/40 to-brand-teal/10 p-5">
-                        <p class="text-base font-bold text-zinc-900">{{ __('Bangun Kesiapanmu Bersama Skular') }}</p>
+                    <div class="rounded-[22px] border-2 border-brand-line bg-brand-cream p-5">
+                        <p class="font-display text-base font-extrabold text-zinc-900">{{ __('Bangun Kesiapanmu Bersama Skular') }}</p>
                         <p class="mt-1 text-sm text-zinc-600">
                             {{ __('Daftar untuk mulai menyusun langkah persiapan beasiswamu secara lebih terarah.') }}
                         </p>
@@ -180,6 +173,11 @@
                         error: '',
                         storageKey: @js(\App\Livewire\Profiling\QuickAssessment::STORAGE_KEY),
                         none: @js(QuickProfilingAsset::None->value),
+                        dir: 'fwd',
+                        pointerPick: 0,
+                        advanceTimer: null,
+                        processing: false,
+                        processStage: 0,
                         init() {
                             this.restore();
 
@@ -226,8 +224,26 @@
                                 return;
                             }
 
+                            clearTimeout(this.advanceTimer);
                             this.error = '';
+                            this.dir = number < this.step ? 'back' : 'fwd';
                             this.step = number;
+                        },
+                        autoAdvance() {
+                            {{-- Only after a tap or click, never while arrow keys move through the options. --}}
+                            if (Date.now() - this.pointerPick > 1200 || this.step >= this.total) {
+                                return;
+                            }
+
+                            const from = this.step;
+
+                            clearTimeout(this.advanceTimer);
+                            this.advanceTimer = setTimeout(() => {
+                                if (this.step === from && ! this.submitting) {
+                                    window.skularSfx?.play('next');
+                                    this.next();
+                                }
+                            }, 420);
                         },
                         next() {
                             if (! this.isAnswered(this.current.field)) {
@@ -263,15 +279,39 @@
 
                             this.submitting = true;
                             this.error = '';
+                            this.processing = true;
+                            this.processStage = 0;
 
+                            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                                this.processStage = 2;
+                                this.send();
+
+                                return;
+                            }
+
+                            setTimeout(() => {
+                                this.processStage = 1;
+                                window.skularSfx?.play('check');
+                            }, 550);
+
+                            setTimeout(() => {
+                                this.processStage = 2;
+                                window.skularSfx?.play('check');
+                                this.send();
+                            }, 1100);
+                        },
+                        send() {
                             this.$wire.submit(this.answers).then((result) => {
                                 this.submitting = false;
 
                                 if (result && result.ok) {
                                     this.clearSaved();
+                                    window.skularSfx?.play('success');
 
                                     return;
                                 }
+
+                                this.processing = false;
 
                                 if (result && typeof result.step === 'number') {
                                     this.step = result.step;
@@ -280,6 +320,7 @@
                                 this.error = (result && result.message) ? result.message : 'Jawabanmu belum bisa diproses. Coba lagi ya.';
                             }).catch(() => {
                                 this.submitting = false;
+                                this.processing = false;
                                 this.error = 'Koneksi bermasalah. Jawabanmu masih tersimpan di halaman ini, coba kirim ulang.';
                             });
                         },
@@ -326,8 +367,8 @@
                     x-on:submit.prevent="next()"
                     x-on:change="save()"
                 >
-                    <div>
-                        <div class="flex items-center justify-between text-xs font-semibold tracking-wide text-brand-teal uppercase">
+                    <div x-show="! processing">
+                        <div class="flex items-center justify-between font-display text-xs font-bold text-brand-teal-deep">
                             <span>
                                 {{ __('Pertanyaan') }}
                                 <span x-text="step" class="tabular-nums">{{ $question_count > 0 ? 1 : 0 }}</span>
@@ -337,7 +378,7 @@
                         </div>
 
                         <div
-                            class="mt-2 h-2 w-full overflow-hidden rounded-full bg-zinc-200/80"
+                            class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-brand-cream-deep"
                             role="progressbar"
                             aria-valuenow="{{ (int) round(1 / max(1, $question_count) * 100) }}"
                             x-bind:aria-valuenow="percent"
@@ -346,7 +387,7 @@
                             aria-label="{{ __('Progres cek kesiapan') }}"
                         >
                             <div
-                                class="h-2 brand-gradient rounded-full transition-all duration-500 motion-reduce:transition-none"
+                                class="h-full rounded-full bg-brand-gold transition-[width] duration-700 ease-out motion-reduce:transition-none"
                                 style="width: {{ (int) round(1 / max(1, $question_count) * 100) }}%"
                                 x-bind:style="'width: ' + percent + '%'"
                             ></div>
@@ -357,16 +398,19 @@
                         @php $number = $index + 1; @endphp
 
                         <fieldset
-                            x-show="step === {{ $number }}"
+                            x-show="step === {{ $number }} && ! processing"
                             @if ($number > 1) x-cloak @endif
+                            x-bind:class="dir === 'back' ? 'sk-step-back' : 'sk-step-fwd'"
                             class="m-0 min-w-0 border-0 p-0"
                         >
-                            <legend class="block">
-                                <span class="block text-lg font-bold text-zinc-900">{{ __($question['title']) }}</span>
-                                <span class="mt-1 block text-sm text-zinc-500">{{ __($question['description']) }}</span>
+                            <legend class="block w-full">
+                                @include('livewire.profiling.partials.question', ['key' => 'quick-'.$question['field'], 'question' => __($question['title']), 'hint' => __($question['description'])])
                             </legend>
 
-                            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                            <div
+                                class="mt-4 grid gap-3 sm:grid-cols-2"
+                                @if ($question['field'] !== 'assets') x-on:pointerdown="pointerPick = Date.now()" x-on:change="autoAdvance()" @endif
+                            >
                                 @switch($question['field'])
                                     @case('currentStatus')
                                         @foreach (QuickProfilingStatus::cases() as $option)
@@ -377,6 +421,8 @@
                                                 :title="$option->getLabel()"
                                                 :description="$option->description()"
                                                 :icon="$option->icon()"
+                                                class="sk-opt-in"
+                                                style="--i: {{ $loop->index }}"
                                                 data-test="option-status-{{ $option->value }}"
                                             />
                                         @endforeach
@@ -391,6 +437,8 @@
                                                 :title="$option->getLabel()"
                                                 :description="$option->description()"
                                                 :icon="$option->icon()"
+                                                class="sk-opt-in"
+                                                style="--i: {{ $loop->index }}"
                                                 data-test="option-target-{{ $option->value }}"
                                             />
                                         @endforeach
@@ -404,6 +452,8 @@
                                                 :value="$option->value"
                                                 :title="$option->getLabel()"
                                                 :icon="$option->icon()"
+                                                class="sk-opt-in"
+                                                style="--i: {{ $loop->index }}"
                                                 data-test="option-timeline-{{ $option->value }}"
                                             />
                                         @endforeach
@@ -419,6 +469,8 @@
                                                     :value="$option->value"
                                                     :title="$option->getLabel()"
                                                     :icon="$option->icon()"
+                                                    class="sk-opt-in"
+                                                    style="--i: {{ $loop->index }}"
                                                     data-test="option-asset-{{ $option->value }}"
                                                 />
                                             @endforeach
@@ -433,6 +485,8 @@
                                                 :value="$option->value"
                                                 :title="$option->getLabel()"
                                                 :icon="$option->icon()"
+                                                class="sk-opt-in"
+                                                style="--i: {{ $loop->index }}"
                                                 data-test="option-weekly-{{ $option->value }}"
                                             />
                                         @endforeach
@@ -452,12 +506,33 @@
                         x-show="error"
                         x-cloak
                         role="alert"
-                        class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800"
+                        class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 text-sm text-amber-800"
                     >
                         <span class="font-medium" x-text="error"></span>
                     </div>
 
-                    <div class="flex flex-col-reverse gap-3 border-t border-zinc-200/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    {{-- Short processing screen: two timed rows, then the answers are sent. --}}
+                    <div x-show="processing" x-cloak class="sk-rise flex flex-col items-center gap-5 py-6 text-center" role="status" aria-live="polite" data-test="quick-processing">
+                        <span class="flex size-16 items-center justify-center rounded-3xl bg-brand-gold text-brand-ink shadow-[0_4px_0_var(--color-brand-gold-edge)]" aria-hidden="true">
+                            <x-icons.app-icon name="sparkles" class="size-8" />
+                        </span>
+                        <p class="font-display text-lg font-extrabold text-zinc-900">{{ __('Lagi ngitung kesiapanmu') }}</p>
+                        <ol class="flex w-full max-w-xs flex-col gap-2.5 text-start">
+                            @foreach ([__('Membaca jawabanmu'), __('Nyusun langkah berikutnya')] as $row_index => $row)
+                                <li class="flex items-center gap-3 rounded-2xl border-2 border-brand-line bg-white px-4 py-3">
+                                    <span class="flex size-7 shrink-0 items-center justify-center" aria-hidden="true">
+                                        <span x-show="processStage > {{ $row_index }}" x-cloak class="sk-tick flex size-7 items-center justify-center rounded-full bg-brand-gold text-brand-ink">
+                                            <x-icons.app-icon name="check" class="size-4" />
+                                        </span>
+                                        <span x-show="processStage <= {{ $row_index }}" class="size-6 animate-spin rounded-full border-[3px] border-brand-line border-t-brand-teal motion-reduce:animate-none"></span>
+                                    </span>
+                                    <span class="font-display text-sm font-bold text-zinc-900">{{ $row }}</span>
+                                </li>
+                            @endforeach
+                        </ol>
+                    </div>
+
+                    <div x-show="! processing" class="flex flex-col-reverse gap-3 border-t border-brand-line pt-5 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <x-actions.button type="button" variant="ghost" size="lg" icon="arrow-left" x-on:click="back()" x-show="step > 1" x-cloak data-test="quick-back">
                                 {{ __('Kembali') }}

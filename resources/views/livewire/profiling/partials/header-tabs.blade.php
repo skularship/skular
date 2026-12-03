@@ -7,7 +7,7 @@
     <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
             <x-ui.pill variant="brand" icon="user-circle">{{ __('Profil Diri') }}</x-ui.pill>
-            <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Profil Diri') }}</h1>
+            <h1 class="mt-3 text-2xl font-extrabold text-zinc-900 sm:text-3xl">{{ __('Profil Diri') }}</h1>
             <p class="mt-1 max-w-2xl text-sm text-zinc-500">
                 {{ __('Semua data diri, target beasiswa, sampai CV otomatismu ngumpul rapi di satu tempat.') }}
             </p>
@@ -28,7 +28,7 @@
 
     <nav
         aria-label="{{ __('Bagian Profil Diri') }}"
-        class="inline-flex w-full gap-1.5 rounded-2xl border border-brand-teal/15 bg-white/85 p-1.5 shadow-soft sm:w-fit"
+        class="inline-flex w-full gap-1.5 rounded-2xl border-2 border-brand-line bg-white p-1.5 sm:w-fit"
         data-test="profil-diri-tabs"
     >
         <a
@@ -37,9 +37,9 @@
             data-test="tab-profil"
             @if ($activeTab === 'profil') aria-current="page" @endif
             @class([
-                'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:flex-none sm:text-sm',
-                'brand-gradient text-brand-ink shadow-pop' => $activeTab === 'profil',
-                'text-zinc-600 hover:bg-brand-teal/8 hover:text-brand-teal' => $activeTab !== 'profil',
+                'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 font-display text-xs font-bold transition sm:flex-none sm:text-sm',
+                'bg-brand-gold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]' => $activeTab === 'profil',
+                'text-zinc-600 hover:bg-brand-cream hover:text-brand-teal' => $activeTab !== 'profil',
             ])
         >
             <x-icons.app-icon name="identification" class="size-4" />
@@ -52,9 +52,9 @@
             data-test="tab-cv"
             @if ($activeTab === 'cv') aria-current="page" @endif
             @class([
-                'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:flex-none sm:text-sm',
-                'brand-gradient text-brand-ink shadow-pop' => $activeTab === 'cv',
-                'text-zinc-600 hover:bg-brand-teal/8 hover:text-brand-teal' => $activeTab !== 'cv',
+                'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 font-display text-xs font-bold transition sm:flex-none sm:text-sm',
+                'bg-brand-gold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]' => $activeTab === 'cv',
+                'text-zinc-600 hover:bg-brand-cream hover:text-brand-teal' => $activeTab !== 'cv',
             ])
         >
             <x-icons.app-icon name="document-text" class="size-4" />

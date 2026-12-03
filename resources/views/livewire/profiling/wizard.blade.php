@@ -1,4 +1,6 @@
-{{-- Unified Profil Diri page (App\Livewire\Profiling\Wizard): Tab 1 = Profil & Target Beasiswa (summary + 8-step wizard), Tab 2 = CV Saya. --}}
+{{-- Unified Profil Diri page (App\Livewire\Profiling\Wizard): Tab 1 = Profil & Target Beasiswa (summary + 8-step wizard,
+     ESTAFET style: one question per screen in a 540px column, chat-bubble questions, "Menyusun rekomendasi" screen),
+     Tab 2 = CV Saya. --}}
 @php
     $profile = $this->profile;
     $has_profile = $profile->hasCompletedProfile();
@@ -14,15 +16,15 @@
         ])
     @else
         @if ($has_profile)
-            <section class="relative overflow-hidden rounded-4xl border border-brand-teal/15 bg-white p-5 shadow-soft sm:p-6" data-test="profile-summary-card">
+            <section class="sk-card relative overflow-hidden p-5 sm:p-6" data-test="profile-summary-card">
                 <div class="flex flex-col gap-5">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center gap-3.5">
-                            <span class="flex size-13 shrink-0 items-center justify-center rounded-2xl brand-gradient text-lg font-extrabold text-brand-ink shadow-pop">
+                            <span class="flex size-13 shrink-0 items-center justify-center rounded-2xl bg-brand-gold font-display text-lg font-extrabold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]">
                                 {{ \Illuminate\Support\Str::initials($profile->name, true) }}
                             </span>
                             <div class="min-w-0">
-                                <p class="break-words text-lg font-extrabold text-zinc-900">{{ $profile->name }}</p>
+                                <p class="break-words font-display text-lg font-extrabold text-zinc-900">{{ $profile->name }}</p>
                                 <p class="break-all text-xs text-zinc-500">{{ $profile->email }}</p>
                             </div>
                         </div>
@@ -37,7 +39,7 @@
                         </div>
                     </div>
 
-                    <dl class="grid gap-3 border-t border-brand-teal/10 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <dl class="grid gap-3 border-t border-brand-line pt-4 sm:grid-cols-2 lg:grid-cols-4">
                         @foreach ([
                             __('Jenjang saat ini') => $profile->level?->label(),
                             __('Usia') => $profile->age ? __(':age tahun', ['age' => $profile->age]) : null,
@@ -49,9 +51,9 @@
                             __('Nomor telepon') => $profile->phone,
                         ] as $label => $value)
                             @if (filled($value))
-                                <div class="rounded-2xl bg-brand-teal/5 px-3.5 py-2.5">
-                                    <dt class="text-[0.6875rem] font-semibold tracking-wide text-zinc-500 uppercase">{{ $label }}</dt>
-                                    <dd class="mt-0.5 text-sm font-bold text-zinc-900">{{ $value }}</dd>
+                                <div class="rounded-2xl bg-brand-cream px-3.5 py-2.5">
+                                    <dt class="sk-label">{{ $label }}</dt>
+                                    <dd class="mt-0.5 font-display text-sm font-bold text-zinc-900">{{ $value }}</dd>
                                 </div>
                             @endif
                         @endforeach
@@ -61,7 +63,7 @@
         @endif
 
         <div
-            class="flex w-full min-w-0 flex-col gap-5 sm:gap-6"
+            class="relative mx-auto flex w-full max-w-[540px] min-w-0 flex-col gap-5"
             data-test="profiling-wizard"
             {{--
                 Temporary frontend state + batch submission.
@@ -72,6 +74,12 @@
                 it. The whole profile is sent to $wire.submit() once, from the last
                 step, and the backend re-validates it before writing it in one
                 transaction.
+
+                ESTAFET flow (UI only): one question per screen, single choices move
+                on by themselves 420ms after a pointer pick, and the last step shows a
+                short "Menyusun rekomendasi" screen whose first two rows are timed
+                (650ms each) before $wire.submit() is called. A failed submit closes
+                that screen and returns to the step with the problem.
             --}}
             x-data="{
                 steps: @js($this->steps),
@@ -83,6 +91,12 @@
                 error: '',
                 fieldErrors: {},
                 announcement: '',
+                dir: 'fwd',
+                pointerPick: 0,
+                advanceTimer: null,
+                composing: false,
+                composeStage: 0,
+                bumpDir: '',
                 init() {
                     this.restore();
 
@@ -110,6 +124,19 @@
                 },
                 get progressPercent() {
                     return Math.round((this.answeredCount / this.total) * 100);
+                },
+                get gpaBand() {
+                    if (this.isEmpty(this.answers.gpa)) {
+                        return '';
+                    }
+
+                    const gpa = Number(this.answers.gpa);
+
+                    if (! Number.isFinite(gpa) || gpa < 0 || gpa > 4) {
+                        return '';
+                    }
+
+                    return gpa >= 3.5 ? 'Sangat baik' : (gpa >= 3 ? 'Baik' : 'Cukup');
                 },
                 isEmpty(value) {
                     return value === null || value === undefined || String(value).trim() === '';
@@ -187,6 +214,8 @@
                         return;
                     }
 
+                    clearTimeout(this.advanceTimer);
+                    this.dir = number < this.step ? 'back' : 'fwd';
                     this.step = number;
                     this.announcement = 'Langkah ' + number + ' dari ' + this.total + ': ' + this.currentLabel;
                     this.syncUrl();
@@ -240,6 +269,36 @@
                     if (this.step > 1) {
                         this.goTo(this.step - 1);
                     }
+                },
+                autoAdvance() {
+                    {{-- Only after a tap or click: arrow keys inside a radio group also fire change, and must not skip ahead. --}}
+                    if (Date.now() - this.pointerPick > 1200 || this.isLast) {
+                        return;
+                    }
+
+                    const from = this.step;
+
+                    clearTimeout(this.advanceTimer);
+                    this.advanceTimer = setTimeout(() => {
+                        if (this.step === from && ! this.submitting && ! this.composing) {
+                            window.skularSfx?.play('next');
+                            this.next();
+                        }
+                    }, 420);
+                },
+                bump(key, delta) {
+                    const current = Number(this.answers[key]);
+                    const value = this.isEmpty(this.answers[key]) || ! Number.isFinite(current)
+                        ? 17
+                        : Math.min(60, Math.max(15, Math.round(current) + delta));
+
+                    this.answers[key] = String(value);
+                    this.bumpDir = '';
+                    this.$nextTick(() => {
+                        this.bumpDir = delta > 0 ? 'up' : 'down';
+                    });
+                    this.save();
+                    this.revalidate();
                 },
                 onSubmit() {
                     if (this.isLast) {
@@ -298,15 +357,49 @@
 
                     this.submitting = true;
                     this.error = '';
+                    this.composing = true;
+                    this.composeStage = 0;
 
+                    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                    if (reduced) {
+                        this.composeStage = 2;
+                        this.send();
+
+                        return;
+                    }
+
+                    setTimeout(() => {
+                        this.composeStage = 1;
+                        window.skularSfx?.play('check');
+                    }, 650);
+
+                    setTimeout(() => {
+                        this.composeStage = 2;
+                        window.skularSfx?.play('check');
+                        this.send();
+                    }, 1300);
+                },
+                send() {
                     this.$wire.submit(this.payload()).then((result) => {
                         this.submitting = false;
 
                         if (result && result.ok) {
                             this.clearSaved();
+                            this.composeStage = 3;
+                            window.skularSfx?.play('success');
+
+                            try {
+                                {{-- One-time flag: the recommendation page throws confetti once after profiling. --}}
+                                window.sessionStorage.setItem('skular.profiling.celebrate', '1');
+                            } catch (error) {
+                                // Without storage the page simply skips the confetti.
+                            }
 
                             return;
                         }
+
+                        this.composing = false;
 
                         const message = (result && result.message) ? result.message : 'Jawabanmu belum bisa disimpan. Coba lagi ya.';
 
@@ -321,7 +414,8 @@
                         this.error = message;
                     }).catch(() => {
                         this.submitting = false;
-                        this.error = 'Koneksi lagi kurang stabil nih. Tenang, jawabanmu masih aman di halaman ini—coba kirim ulang ya.';
+                        this.composing = false;
+                        this.error = 'Koneksi lagi kurang stabil nih. Tenang, jawabanmu masih aman di halaman ini. Coba kirim ulang ya.';
                     });
                 },
                 save() {
@@ -376,40 +470,32 @@
                 }
             }"
         >
-            <header class="flex min-w-0 flex-col gap-5 rounded-3xl border border-brand-amber/30 bg-linear-135 from-brand-amber/15 via-white/60 to-brand-teal/5 p-5 sm:p-7">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div class="min-w-0">
-                        <x-ui.pill variant="brand" icon="sparkles">
-                            {{ $has_profile ? __('Update Target & Data Diri') : __('Kenalan Dulu') }}
-                        </x-ui.pill>
-                        <x-display.heading level="2" size="xl" class="mt-2.5">
-                            {{ $has_profile ? __('Mau ubah profil atau ganti target studi?') : __('Kenalan bentar, yuk!') }}
-                        </x-display.heading>
-                        <x-display.text class="mt-1 text-zinc-600">
-                            {{ $has_profile
-                                ? __('Klik langkah mana aja di bawah buat perbarui datamu, lalu simpan di langkah terakhir buat nyegerin rekomendasi beasiswamu.')
-                                : __('Jawab 8 pertanyaan singkat ini biar Skular bisa nyariin beasiswa yang paling pas buat kamu.') }}
-                        </x-display.text>
-                    </div>
-                </div>
+            {{-- Soft decorative curves left and right of the column (desktop only). --}}
+            <svg class="pointer-events-none absolute top-24 -left-40 hidden h-72 w-32 text-brand-gold/40 xl:block" viewBox="0 0 120 280" fill="none" aria-hidden="true">
+                <path d="M110 6C40 40 10 110 30 170s70 80 50 104" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" />
+            </svg>
+            <svg class="pointer-events-none absolute top-64 -right-40 hidden h-72 w-32 text-brand-teal-light/50 xl:block" viewBox="0 0 120 280" fill="none" aria-hidden="true">
+                <path d="M10 6c70 34 100 104 80 164S20 250 40 274" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" />
+            </svg>
 
-                <div class="flex flex-col gap-2">
-                    <div class="flex items-end justify-between gap-3">
-                        <p class="text-sm font-semibold text-zinc-700">
-                            {{ __('Langkah') }}
-                            <span class="tabular-nums" x-text="step">{{ $step }}</span>
-                            {{ __('dari') }} {{ count($this->steps) }}
-                            <span class="text-zinc-400" aria-hidden="true">·</span>
-                            <span class="text-brand-teal" x-text="currentLabel">{{ $this->currentLabel }}</span>
-                        </p>
-
-                        <p class="shrink-0 text-xs font-semibold text-zinc-600 tabular-nums">
-                            <span x-text="answeredCount">{{ $this->progress['completed'] }}</span>/{{ count($this->steps) }} {{ __('terisi') }}
-                        </p>
-                    </div>
+            {{-- Top bar: round back button, progress bar, sound toggle; step dots below for jumping. --}}
+            <header class="flex min-w-0 flex-col gap-3" x-show="! composing">
+                <div class="flex items-center gap-3">
+                    <button
+                        type="button"
+                        x-on:click="back()"
+                        x-bind:disabled="step <= 1 || submitting"
+                        x-bind:aria-disabled="step <= 1 ? 'true' : 'false'"
+                        class="sk-btn-3d sk-btn--outline flex size-11 shrink-0 items-center justify-center rounded-full disabled:invisible"
+                        aria-label="{{ __('Kembali ke pertanyaan sebelumnya') }}"
+                        data-sfx="back"
+                        data-test="profiling-back"
+                    >
+                        <x-icons.app-icon name="arrow-left" class="size-5" />
+                    </button>
 
                     <div
-                        class="h-2.5 w-full overflow-hidden rounded-full bg-white/80 ring-1 ring-brand-amber/20"
+                        class="h-2.5 min-w-0 flex-1 overflow-hidden rounded-full bg-brand-cream-deep"
                         role="progressbar"
                         aria-valuenow="{{ $this->progress['percentage'] }}"
                         x-bind:aria-valuenow="progressPercent"
@@ -418,53 +504,52 @@
                         aria-label="{{ __('Progres profiling') }}"
                     >
                         <div
-                            class="h-full rounded-full brand-gradient transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                            class="h-full rounded-full bg-brand-gold transition-[width] duration-700 ease-out motion-reduce:transition-none"
                             style="width: {{ $this->progress['percentage'] }}%"
                             x-bind:style="'width: ' + progressPercent + '%'"
                         ></div>
                     </div>
                 </div>
 
-                <nav aria-label="{{ __('Progres langkah') }}" class="-mx-5 min-w-0 sm:-mx-7">
-                    <ol
-                        x-ref="stepper"
-                        class="flex snap-x gap-2 overflow-x-auto scroll-smooth px-5 pb-1 [scrollbar-width:none] sm:px-7 lg:grid lg:grid-cols-8 lg:overflow-visible [&::-webkit-scrollbar]:hidden"
-                    >
+                <div class="flex items-center justify-between gap-3 px-1">
+                    <p class="font-display text-sm font-bold text-zinc-700">
+                        {{ $has_profile ? __('Perbarui profil') : __('Kenalan dulu') }}
+                        <span class="text-zinc-400" aria-hidden="true">·</span>
+                        <span class="text-brand-teal" x-text="currentLabel">{{ $this->currentLabel }}</span>
+                    </p>
+                    <p class="num shrink-0 font-display text-xs font-bold text-zinc-500">
+                        <span x-text="answeredCount">{{ $this->progress['completed'] }}</span>/{{ count($this->steps) }} {{ __('terisi') }}
+                    </p>
+                </div>
+
+                <nav aria-label="{{ __('Progres langkah') }}" class="min-w-0">
+                    <ol x-ref="stepper" class="sk-no-scrollbar flex gap-1.5 overflow-x-auto px-1 pb-1">
                         @foreach ($this->steps as $index => $key)
                             @php
                                 $number = $index + 1;
                                 $label = \App\Livewire\Profiling\Wizard::STEP_LABELS[$key] ?? '';
                             @endphp
 
-                            <li class="shrink-0 snap-center lg:min-w-0">
+                            <li class="shrink-0">
                                 <button
                                     type="button"
                                     x-on:click="goTo({{ $number }})"
                                     data-test="stepper-dot-{{ $key }}"
-                                    class="group flex min-h-11 w-full items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink lg:flex-col lg:gap-1 lg:rounded-2xl lg:px-1 lg:py-2"
+                                    data-sfx="tap"
+                                    class="num flex size-8 items-center justify-center rounded-full border-2 font-display text-xs font-extrabold transition-colors"
                                     x-bind:class="{
-                                        'border-brand-orange bg-white text-brand-ink shadow-sm ring-2 ring-brand-orange/30': stepState({{ $number }}) === 'current',
-                                        'border-transparent bg-white/70 text-brand-teal hover:bg-white': stepState({{ $number }}) === 'done',
-                                        'border-red-300 bg-red-50 text-red-700 hover:bg-red-100': stepState({{ $number }}) === 'error',
-                                        'border-zinc-200 bg-white/50 text-zinc-600 hover:border-brand-orange/50 hover:text-brand-ink': stepState({{ $number }}) === 'todo',
+                                        'border-brand-gold bg-brand-gold text-brand-ink': stepState({{ $number }}) === 'current',
+                                        'border-brand-teal-soft bg-brand-teal-soft text-brand-teal-deep': stepState({{ $number }}) === 'done',
+                                        'border-red-300 bg-red-50 text-red-700': stepState({{ $number }}) === 'error',
+                                        'border-brand-line bg-white text-zinc-500 hover:border-brand-gold': stepState({{ $number }}) === 'todo',
                                     }"
                                     aria-current="{{ $number === $step ? 'step' : 'false' }}"
                                     x-bind:aria-current="step === {{ $number }} ? 'step' : 'false'"
                                     aria-label="{{ __('Langkah :number: :label', ['number' => $number, 'label' => $label]) }}"
+                                    title="{{ $label }}"
                                 >
-                                    <span
-                                        class="flex size-7 shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-bold transition"
-                                        x-bind:class="{
-                                            'brand-gradient text-brand-ink': stepState({{ $number }}) === 'current' || stepState({{ $number }}) === 'done',
-                                            'bg-red-100 text-red-700': stepState({{ $number }}) === 'error',
-                                            'bg-zinc-100 text-zinc-600': stepState({{ $number }}) === 'todo',
-                                        }"
-                                        aria-hidden="true"
-                                    >
-                                        <x-icons.app-icon name="check" class="size-3.5" x-show="stepState({{ $number }}) === 'done'" x-cloak />
-                                        <span x-show="stepState({{ $number }}) !== 'done'">{{ $number }}</span>
-                                    </span>
-                                    <span class="whitespace-nowrap pe-1 lg:max-w-full lg:truncate lg:pe-0">{{ $label }}</span>
+                                    <x-icons.app-icon name="check" class="size-3.5" x-show="stepState({{ $number }}) === 'done'" x-cloak />
+                                    <span x-show="stepState({{ $number }}) !== 'done'">{{ $number }}</span>
                                 </button>
                             </li>
                         @endforeach
@@ -474,225 +559,265 @@
                 <p class="sr-only" role="status" aria-live="polite" x-text="announcement"></p>
             </header>
 
-            <x-ui.card padding="none" class="min-w-0 border-brand-teal/15 p-4 sm:p-6">
-                <form class="flex flex-col gap-6" x-on:submit.prevent="onSubmit()" x-on:change="save(); revalidate()" x-on:input.debounce.250ms="save(); revalidate()" novalidate>
-                    <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">{{ __('Lanjut') }}</button>
+            <form
+                class="flex flex-col gap-6"
+                x-show="! composing"
+                x-on:submit.prevent="onSubmit()"
+                x-on:change="save(); revalidate()"
+                x-on:input.debounce.250ms="save(); revalidate()"
+                novalidate
+            >
+                <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">{{ __('Lanjut') }}</button>
 
-                    @php
-                        $enter = [
-                            'x-transition:enter' => 'transition duration-300 ease-out motion-reduce:transition-none',
-                            'x-transition:enter-start' => 'opacity-0 translate-y-3',
-                            'x-transition:enter-end' => 'opacity-100 translate-y-0',
-                        ];
-                        $legendClass = 'mb-4 flex flex-col gap-1 outline-none';
-                        $headingClass = 'text-lg font-bold text-zinc-900 outline-none sm:text-xl';
-                        $hintClass = 'text-sm text-zinc-600';
-                        $errorClass = 'mt-2 flex items-start gap-1.5 text-sm font-medium text-red-700';
-                    @endphp
+                @php
+                    $stepAttributes = 'x-bind:class="dir === \'back\' ? \'sk-step-back\' : \'sk-step-fwd\'"';
+                    $errorClass = 'mt-3 flex items-start gap-1.5 text-sm font-medium text-red-700';
+                    $groupEvents = 'x-on:pointerdown="pointerPick = Date.now()" x-on:change="autoAdvance()"';
+                    $bigNumber = 'num h-16! text-center! font-display text-4xl! font-extrabold';
+                @endphp
 
-                    <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="level" x-show="currentKey === 'level'" {{ new \Illuminate\View\ComponentAttributeBag($enter) }} @if ($this->activeStep !== 'level') x-cloak @endif>
-                        <legend class="{{ $legendClass }}">
-                            <span id="step-heading-level" tabindex="-1" class="{{ $headingClass }}">{{ __('Sekarang kamu lagi di jenjang pendidikan apa?') }}</span>
-                            <span class="{{ $hintClass }}">{{ __('Ini dipakai buat nyaring beasiswa yang buka buat jenjangmu.') }}</span>
-                        </legend>
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="level" x-show="currentKey === 'level'" {!! $stepAttributes !!} @if ($this->activeStep !== 'level') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'level', 'question' => __('Sekarang kamu lagi di jenjang pendidikan apa?'), 'hint' => __('Ini dipakai buat nyaring beasiswa yang buka buat jenjangmu.')])
+                    </legend>
 
-                        <p id="error-level" class="{{ $errorClass }} mt-0! mb-3" role="alert" x-show="hasError('level')" x-cloak>
-                            <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                            <span x-text="fieldErrors.level"></span>
-                        </p>
-
-                        <div role="radiogroup" aria-labelledby="step-heading-level" aria-describedby="error-level" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-                            @foreach ($this->levelOptions as $value => $label)
-                                <x-forms.selection-card
-                                    grouped="single"
-                                    compact
-                                    model="answers.level"
-                                    :value="$value"
-                                    :title="$label"
-                                    class="min-h-11"
-                                    data-test="option-level-{{ $value }}"
-                                />
-                            @endforeach
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="age" x-show="currentKey === 'age'" {{ new \Illuminate\View\ComponentAttributeBag($enter) }} @if ($this->activeStep !== 'age') x-cloak @endif>
-                        <legend class="{{ $legendClass }}">
-                            <span id="step-heading-age" tabindex="-1" class="{{ $headingClass }}">{{ __('Berapa usiamu sekarang?') }}</span>
-                            <span id="hint-age" class="{{ $hintClass }}">{{ __('Soalnya beberapa beasiswa punya batas usia maksimal pendaftar.') }}</span>
-                        </legend>
-
-                        <x-forms.input
-                            name="age"
-                            x-model="answers.age"
-                            type="number"
-                            inputmode="numeric"
-                            min="15"
-                            max="60"
-                            aria-labelledby="step-heading-age"
-                            aria-describedby="hint-age error-age"
-                            x-bind:aria-invalid="hasError('age') ? 'true' : 'false'"
-                            x-bind:class="hasError('age') ? 'border-red-500! focus:ring-red-500!' : ''"
-                            class="h-12! sm:max-w-xs"
-                            :placeholder="__('Contoh: 21')"
-                            data-test="input-age"
-                        />
-
-                        <p id="error-age" class="{{ $errorClass }}" role="alert" x-show="hasError('age')" x-cloak>
-                            <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                            <span x-text="fieldErrors.age"></span>
-                        </p>
-                    </fieldset>
-
-                    <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="gpa" x-show="currentKey === 'gpa'" {{ new \Illuminate\View\ComponentAttributeBag($enter) }} @if ($this->activeStep !== 'gpa') x-cloak @endif>
-                        <legend class="{{ $legendClass }}">
-                            <span id="step-heading-gpa" tabindex="-1" class="{{ $headingClass }}">{{ __('Berapa IPK terakhirmu?') }}</span>
-                            <span id="hint-gpa" class="{{ $hintClass }}">{{ __('Pakai skala 0–4 ya. Kalau masih sekolah/belum ada IPK, isi perkiraan nilai rata-ratamu aja.') }}</span>
-                        </legend>
-
-                        <x-forms.input
-                            name="gpa"
-                            x-model="answers.gpa"
-                            type="number"
-                            inputmode="decimal"
-                            step="0.01"
-                            min="0"
-                            max="4"
-                            aria-labelledby="step-heading-gpa"
-                            aria-describedby="hint-gpa error-gpa"
-                            x-bind:aria-invalid="hasError('gpa') ? 'true' : 'false'"
-                            x-bind:class="hasError('gpa') ? 'border-red-500! focus:ring-red-500!' : ''"
-                            class="h-12! sm:max-w-xs"
-                            :placeholder="__('Contoh: 3.75')"
-                            data-test="input-gpa"
-                        />
-
-                        <p id="error-gpa" class="{{ $errorClass }}" role="alert" x-show="hasError('gpa')" x-cloak>
-                            <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                            <span x-text="fieldErrors.gpa"></span>
-                        </p>
-                    </fieldset>
-
-                    <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="has_sktm" x-show="currentKey === 'has_sktm'" {{ new \Illuminate\View\ComponentAttributeBag($enter) }} @if ($this->activeStep !== 'has_sktm') x-cloak @endif>
-                        <legend class="{{ $legendClass }}">
-                            <span id="step-heading-has_sktm" tabindex="-1" class="{{ $headingClass }}">{{ __('Apakah kamu punya SKTM / KIS / KIP?') }}</span>
-                            <span class="{{ $hintClass }}">{{ __('Tenang, ini cuma buat nyocokin jalur beasiswa afirmasi/bantuan biaya kalau ada.') }}</span>
-                        </legend>
-
-                        <p id="error-has_sktm" class="{{ $errorClass }} mt-0! mb-3" role="alert" x-show="hasError('has_sktm')" x-cloak>
-                            <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                            <span x-text="fieldErrors.has_sktm"></span>
-                        </p>
-
-                        <div role="radiogroup" aria-labelledby="step-heading-has_sktm" aria-describedby="error-has_sktm" class="grid gap-3 sm:grid-cols-2">
+                    <div role="radiogroup" aria-labelledby="step-heading-level" aria-describedby="error-level" class="grid grid-cols-2 gap-2.5" {!! $groupEvents !!}>
+                        @foreach ($this->levelOptions as $value => $label)
                             <x-forms.selection-card
                                 grouped="single"
-                                model="answers.has_sktm"
-                                value="1"
-                                :title="__('Ya, punya')"
-                                :description="__('Punya Surat Keterangan Tidak Mampu, KIS, atau sejenisnya.')"
-                                icon="document-text"
-                                data-test="option-sktm-1"
+                                compact
+                                model="answers.level"
+                                :value="$value"
+                                :title="$label"
+                                class="sk-opt-in min-h-14"
+                                style="--i: {{ $loop->index }}"
+                                data-test="option-level-{{ $value }}"
                             />
+                        @endforeach
+                    </div>
 
+                    <p id="error-level" class="{{ $errorClass }}" role="alert" x-show="hasError('level')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.level"></span>
+                    </p>
+                </fieldset>
+
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="age" x-show="currentKey === 'age'" {!! $stepAttributes !!} @if ($this->activeStep !== 'age') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'age', 'question' => __('Berapa usiamu sekarang?'), 'hint' => __('Soalnya beberapa beasiswa punya batas usia maksimal pendaftar.'), 'hintId' => 'hint-age'])
+                    </legend>
+
+                    <div class="flex items-center justify-center gap-4">
+                        <button type="button" x-on:click="bump('age', -1)" class="sk-btn-3d sk-btn--outline flex size-14 shrink-0 items-center justify-center rounded-2xl" aria-label="{{ __('Kurangi usia satu tahun') }}" data-sfx="tap">
+                            <x-icons.app-icon name="minus" class="size-6" />
+                        </button>
+
+                        <div class="w-32 overflow-hidden">
+                            <x-forms.input
+                                name="age"
+                                x-model="answers.age"
+                                type="number"
+                                inputmode="numeric"
+                                min="15"
+                                max="60"
+                                aria-labelledby="step-heading-age"
+                                aria-describedby="hint-age error-age"
+                                x-bind:aria-invalid="hasError('age') ? 'true' : 'false'"
+                                x-bind:class="(hasError('age') ? 'border-red-500! focus:ring-red-500! ' : '') + (bumpDir === 'up' ? 'sk-bump-up' : (bumpDir === 'down' ? 'sk-bump-down' : ''))"
+                                class="{{ $bigNumber }}"
+                                :placeholder="__('21')"
+                                data-test="input-age"
+                            />
+                        </div>
+
+                        <button type="button" x-on:click="bump('age', 1)" class="sk-btn-3d sk-btn--outline flex size-14 shrink-0 items-center justify-center rounded-2xl" aria-label="{{ __('Tambah usia satu tahun') }}" data-sfx="tap">
+                            <x-icons.app-icon name="plus" class="size-6" />
+                        </button>
+                    </div>
+                    <p class="mt-2 text-center text-sm text-zinc-500">{{ __('tahun') }}</p>
+
+                    <p id="error-age" class="{{ $errorClass }} justify-center" role="alert" x-show="hasError('age')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.age"></span>
+                    </p>
+                </fieldset>
+
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="gpa" x-show="currentKey === 'gpa'" {!! $stepAttributes !!} @if ($this->activeStep !== 'gpa') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'gpa', 'question' => __('Berapa IPK terakhirmu?'), 'hint' => __('Pakai skala 0 sampai 4 ya. Kalau masih sekolah atau belum ada IPK, isi perkiraan nilai rata-ratamu aja.'), 'hintId' => 'hint-gpa'])
+                    </legend>
+
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="w-36">
+                            <x-forms.input
+                                name="gpa"
+                                x-model="answers.gpa"
+                                type="number"
+                                inputmode="decimal"
+                                step="0.01"
+                                min="0"
+                                max="4"
+                                aria-labelledby="step-heading-gpa"
+                                aria-describedby="hint-gpa error-gpa"
+                                x-bind:aria-invalid="hasError('gpa') ? 'true' : 'false'"
+                                x-bind:class="hasError('gpa') ? 'border-red-500! focus:ring-red-500!' : ''"
+                                class="{{ $bigNumber }}"
+                                :placeholder="__('3.50')"
+                                data-test="input-gpa"
+                            />
+                        </div>
+
+                        <span x-show="gpaBand" x-cloak x-text="gpaBand" class="rounded-full bg-brand-teal-soft px-3 py-1 font-display text-sm font-bold text-brand-teal-deep"></span>
+                    </div>
+
+                    <input
+                        type="range"
+                        min="0"
+                        max="4"
+                        step="0.01"
+                        x-model="answers.gpa"
+                        x-on:change="window.skularSfx?.play('tap')"
+                        class="sk-range mt-6 w-full"
+                        aria-label="{{ __('Geser untuk mengisi IPK') }}"
+                        data-sfx="none"
+                    />
+                    <div class="num mt-1 flex justify-between px-1 font-display text-xs font-bold text-zinc-400" aria-hidden="true">
+                        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                    </div>
+
+                    <p id="error-gpa" class="{{ $errorClass }} justify-center" role="alert" x-show="hasError('gpa')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.gpa"></span>
+                    </p>
+                </fieldset>
+
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="has_sktm" x-show="currentKey === 'has_sktm'" {!! $stepAttributes !!} @if ($this->activeStep !== 'has_sktm') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'has_sktm', 'question' => __('Apakah kamu punya SKTM, KIS, atau KIP?'), 'hint' => __('Tenang, ini cuma buat nyocokin jalur beasiswa afirmasi atau bantuan biaya kalau ada.')])
+                    </legend>
+
+                    <div role="radiogroup" aria-labelledby="step-heading-has_sktm" aria-describedby="error-has_sktm" class="grid gap-3" {!! $groupEvents !!}>
+                        <x-forms.selection-card
+                            grouped="single"
+                            model="answers.has_sktm"
+                            value="1"
+                            :title="__('Ya, punya')"
+                            :description="__('Punya Surat Keterangan Tidak Mampu, KIS, atau sejenisnya.')"
+                            icon="document-text"
+                            class="sk-opt-in"
+                            style="--i: 0"
+                            data-test="option-sktm-1"
+                        />
+
+                        <x-forms.selection-card
+                            grouped="single"
+                            model="answers.has_sktm"
+                            value="0"
+                            :title="__('Belum / nggak ada')"
+                            :description="__('Aman kok, mayoritas beasiswa tetap terbuka lebar tanpa dokumen ini.')"
+                            icon="x-circle"
+                            class="sk-opt-in"
+                            style="--i: 1"
+                            data-test="option-sktm-0"
+                        />
+                    </div>
+
+                    <p id="error-has_sktm" class="{{ $errorClass }}" role="alert" x-show="hasError('has_sktm')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.has_sktm"></span>
+                    </p>
+                </fieldset>
+
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="desired_level" x-show="currentKey === 'desired_level'" {!! $stepAttributes !!} @if ($this->activeStep !== 'desired_level') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'desired_level', 'question' => __('Jenjang apa yang pengen kamu kejar?'), 'hint' => __('Pilih satu target jenjang studi tujuanmu.')])
+                    </legend>
+
+                    <div role="radiogroup" aria-labelledby="step-heading-desired_level" aria-describedby="error-desired_level" class="grid grid-cols-2 gap-2.5" {!! $groupEvents !!}>
+                        @foreach ($this->levelOptions as $value => $label)
                             <x-forms.selection-card
                                 grouped="single"
-                                model="answers.has_sktm"
-                                value="0"
-                                :title="__('Belum / nggak ada')"
-                                :description="__('Aman kok, mayoritas beasiswa tetap terbuka lebar tanpa dokumen ini.')"
-                                icon="x-circle"
-                                data-test="option-sktm-0"
+                                compact
+                                model="answers.desired_level"
+                                :value="$value"
+                                :title="$label"
+                                class="sk-opt-in min-h-14"
+                                style="--i: {{ $loop->index }}"
+                                data-test="option-desired-level-{{ $value }}"
                             />
-                        </div>
-                    </fieldset>
+                        @endforeach
+                    </div>
 
-                    <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="desired_level" x-show="currentKey === 'desired_level'" {{ new \Illuminate\View\ComponentAttributeBag($enter) }} @if ($this->activeStep !== 'desired_level') x-cloak @endif>
-                        <legend class="{{ $legendClass }}">
-                            <span id="step-heading-desired_level" tabindex="-1" class="{{ $headingClass }}">{{ __('Jenjang apa yang pengen kamu kejar?') }}</span>
-                            <span class="{{ $hintClass }}">{{ __('Pilih satu target jenjang studi tujuanmu.') }}</span>
-                        </legend>
+                    <p id="error-desired_level" class="{{ $errorClass }}" role="alert" x-show="hasError('desired_level')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.desired_level"></span>
+                    </p>
+                </fieldset>
 
-                        <p id="error-desired_level" class="{{ $errorClass }} mt-0! mb-3" role="alert" x-show="hasError('desired_level')" x-cloak>
-                            <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                            <span x-text="fieldErrors.desired_level"></span>
-                        </p>
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="desired_location" x-show="currentKey === 'desired_location'" {!! $stepAttributes !!} @if ($this->activeStep !== 'desired_location') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'desired_location', 'question' => __('Preferensi lokasi beasiswa'), 'hint' => __('Pilih tujuan kampus impianmu: di dalam negeri atau lanjut ke luar negeri.')])
+                    </legend>
 
-                        <div role="radiogroup" aria-labelledby="step-heading-desired_level" aria-describedby="error-desired_level" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-                            @foreach ($this->levelOptions as $value => $label)
-                                <x-forms.selection-card
-                                    grouped="single"
-                                    compact
-                                    model="answers.desired_level"
-                                    :value="$value"
-                                    :title="$label"
-                                    class="min-h-11"
-                                    data-test="option-desired-level-{{ $value }}"
-                                />
-                            @endforeach
-                        </div>
-                    </fieldset>
+                    <div role="radiogroup" aria-labelledby="step-heading-desired_location" aria-describedby="error-desired_location" class="grid gap-3" {!! $groupEvents !!}>
+                        @foreach ($this->locationOptions as $value => $label)
+                            <x-forms.selection-card
+                                grouped="single"
+                                model="answers.desired_location"
+                                :value="$value"
+                                :title="$label"
+                                :description="$value === 'dalam_negeri'
+                                    ? __('Pengen kuliah di kampus terbaik di Indonesia.')
+                                    : __('Pengen lanjut studi ke kampus luar negeri.')"
+                                :icon="$value === 'dalam_negeri' ? 'flag' : 'globe-alt'"
+                                class="sk-opt-in"
+                                style="--i: {{ $loop->index }}"
+                                data-test="option-desired-location-{{ $value }}"
+                            />
+                        @endforeach
+                    </div>
 
-                    <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="desired_location" x-show="currentKey === 'desired_location'" {{ new \Illuminate\View\ComponentAttributeBag($enter) }} @if ($this->activeStep !== 'desired_location') x-cloak @endif>
-                        <legend class="{{ $legendClass }}">
-                            <span id="step-heading-desired_location" tabindex="-1" class="{{ $headingClass }}">{{ __('Preferensi lokasi beasiswa') }}</span>
-                            <span class="{{ $hintClass }}">{{ __('Pilih tujuan kampus impianmu: di dalam negeri atau lanjut ke luar negeri.') }}</span>
-                        </legend>
+                    <p id="error-desired_location" class="{{ $errorClass }}" role="alert" x-show="hasError('desired_location')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.desired_location"></span>
+                    </p>
+                </fieldset>
 
-                        <p id="error-desired_location" class="{{ $errorClass }} mt-0! mb-3" role="alert" x-show="hasError('desired_location')" x-cloak>
-                            <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                            <span x-text="fieldErrors.desired_location"></span>
-                        </p>
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="cluster" x-show="currentKey === 'cluster'" {!! $stepAttributes !!} @if ($this->activeStep !== 'cluster') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'cluster', 'question' => __('Bidang studi apa yang paling bikin kamu tertarik?'), 'hint' => __('Pilih satu rumpun bidang yang paling mendekati jurusan impianmu.')])
+                    </legend>
 
-                        <div role="radiogroup" aria-labelledby="step-heading-desired_location" aria-describedby="error-desired_location" class="grid gap-3 sm:grid-cols-2">
-                            @foreach ($this->locationOptions as $value => $label)
-                                <x-forms.selection-card
-                                    grouped="single"
-                                    model="answers.desired_location"
-                                    :value="$value"
-                                    :title="$label"
-                                    :description="$value === 'dalam_negeri'
-                                        ? __('Pengen kuliah di kampus terbaik di Indonesia.')
-                                        : __('Pengen lanjut studi ke kampus luar negeri.')"
-                                    :icon="$value === 'dalam_negeri' ? 'flag' : 'globe-alt'"
-                                    data-test="option-desired-location-{{ $value }}"
-                                />
-                            @endforeach
-                        </div>
-                    </fieldset>
+                    <div role="radiogroup" aria-labelledby="step-heading-cluster" aria-describedby="error-cluster" class="grid gap-3" {!! $groupEvents !!}>
+                        @foreach ($this->clusters as $clusterOption)
+                            <x-forms.selection-card
+                                grouped="single"
+                                model="answers.cluster"
+                                :value="(string) $clusterOption->id"
+                                :title="$clusterOption->label"
+                                :description="$clusterOption->description"
+                                icon="academic-cap"
+                                class="sk-opt-in"
+                                style="--i: {{ $loop->index }}"
+                                data-test="option-cluster-{{ $clusterOption->id }}"
+                            />
+                        @endforeach
+                    </div>
 
-                    <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="cluster" x-show="currentKey === 'cluster'" {{ new \Illuminate\View\ComponentAttributeBag($enter) }} @if ($this->activeStep !== 'cluster') x-cloak @endif>
-                        <legend class="{{ $legendClass }}">
-                            <span id="step-heading-cluster" tabindex="-1" class="{{ $headingClass }}">{{ __('Bidang studi apa yang paling bikin kamu tertarik?') }}</span>
-                            <span class="{{ $hintClass }}">{{ __('Pilih satu rumpun bidang yang paling mendekati jurusan impianmu.') }}</span>
-                        </legend>
+                    <p id="error-cluster" class="{{ $errorClass }}" role="alert" x-show="hasError('cluster')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.cluster"></span>
+                    </p>
+                </fieldset>
 
-                        <p id="error-cluster" class="{{ $errorClass }} mt-0! mb-3" role="alert" x-show="hasError('cluster')" x-cloak>
-                            <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                            <span x-text="fieldErrors.cluster"></span>
-                        </p>
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="phone" x-show="currentKey === 'phone'" {!! $stepAttributes !!} @if ($this->activeStep !== 'phone') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'phone', 'question' => __('Nomor WhatsApp atau telepon aktifmu?'), 'hint' => __('Cuma dipakai buat info penting dan pengingat deadline beasiswamu. Anti spam.'), 'hintId' => 'hint-phone'])
+                    </legend>
 
-                        <div role="radiogroup" aria-labelledby="step-heading-cluster" aria-describedby="error-cluster" class="grid gap-3 sm:grid-cols-2">
-                            @foreach ($this->clusters as $clusterOption)
-                                <x-forms.selection-card
-                                    grouped="single"
-                                    model="answers.cluster"
-                                    :value="(string) $clusterOption->id"
-                                    :title="$clusterOption->label"
-                                    :description="$clusterOption->description"
-                                    icon="academic-cap"
-                                    data-test="option-cluster-{{ $clusterOption->id }}"
-                                />
-                            @endforeach
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="phone" x-show="currentKey === 'phone'" {{ new \Illuminate\View\ComponentAttributeBag($enter) }} @if ($this->activeStep !== 'phone') x-cloak @endif>
-                        <legend class="{{ $legendClass }}">
-                            <span id="step-heading-phone" tabindex="-1" class="{{ $headingClass }}">{{ __('Nomor WhatsApp / telepon aktifmu') }}</span>
-                            <span id="hint-phone" class="{{ $hintClass }}">{{ __('Cuma dipakai buat info penting & pengingat deadline beasiswamu, anti spam!') }}</span>
-                        </legend>
-
+                    {{-- The number is stored exactly as typed (no country prefix is added), so the field shows an icon, not "+62". --}}
+                    <div class="relative">
+                        <x-icons.app-icon name="phone" class="pointer-events-none absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-brand-teal" />
                         <x-forms.input
                             name="phone"
                             x-model="answers.phone"
@@ -702,79 +827,121 @@
                             aria-describedby="hint-phone error-phone"
                             x-bind:aria-invalid="hasError('phone') ? 'true' : 'false'"
                             x-bind:class="hasError('phone') ? 'border-red-500! focus:ring-red-500!' : ''"
-                            class="h-12! sm:max-w-sm"
-                            :placeholder="__('Contoh: 081234567890')"
+                            class="h-14! ps-12! font-display text-lg! font-bold"
+                            :placeholder="__('081234567890')"
                             autocomplete="tel"
                             data-test="input-phone"
                         />
+                    </div>
 
-                        <p id="error-phone" class="{{ $errorClass }}" role="alert" x-show="hasError('phone')" x-cloak>
-                            <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                            <span x-text="fieldErrors.phone"></span>
-                        </p>
-                    </fieldset>
+                    <p id="error-phone" class="{{ $errorClass }}" role="alert" x-show="hasError('phone')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.phone"></span>
+                    </p>
+                </fieldset>
 
-                    @if ($errors->any())
-                        <x-feedback.callout variant="warning" icon="exclamation-triangle" :heading="__('Cek lagi bentar ya')">
-                            {{ $errors->first() }}
-                        </x-feedback.callout>
-                    @endif
+                @if ($errors->any())
+                    <x-feedback.callout variant="warning" icon="exclamation-triangle" :heading="__('Cek lagi bentar ya')">
+                        {{ $errors->first() }}
+                    </x-feedback.callout>
+                @endif
 
-                    <div
-                        x-show="error"
-                        x-cloak
-                        role="alert"
-                        class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+                <div
+                    x-show="error"
+                    x-cloak
+                    role="alert"
+                    class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+                >
+                    <span class="font-medium" x-text="error"></span>
+                </div>
+
+                {{-- Sticky action: one big 3D button, grey (outline) until the current question has an answer. It stays clickable
+                     then too, so validation can explain what is missing. --}}
+                <div class="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-10 flex flex-col gap-2 lg:bottom-4">
+                    <x-actions.button
+                        type="button"
+                        size="lg"
+                        iconTrailing="arrow-right"
+                        x-on:click="next()"
+                        x-show="! isLast"
+                        x-bind:disabled="submitting"
+                        x-bind:class="isAnswered(currentKey) ? '' : 'sk-btn--outline text-zinc-500'"
+                        class="w-full"
+                        data-test="profiling-next"
                     >
-                        <span class="font-medium" x-text="error"></span>
-                    </div>
+                        {{ __('Lanjut') }}
+                    </x-actions.button>
 
-                    <div class="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 -mx-4 -mb-4 flex items-center justify-between gap-3 rounded-b-3xl border-t border-brand-amber/20 bg-white/95 px-4 py-3 shadow-[0_-12px_24px_-20px_rgba(39,124,147,0.5)] backdrop-blur-sm sm:static sm:mx-0 sm:mb-0 sm:rounded-none sm:bg-transparent sm:px-0 sm:pt-5 sm:pb-0 sm:shadow-none sm:backdrop-blur-none">
-                        <x-actions.button
-                            type="button"
-                            variant="outline"
-                            icon="arrow-left"
-                            x-on:click="back()"
-                            x-bind:disabled="step <= 1 || submitting"
-                            x-bind:aria-disabled="step <= 1 ? 'true' : 'false'"
-                            class="min-h-11 disabled:invisible"
-                            data-test="profiling-back"
-                        >
-                            {{ __('Kembali') }}
-                        </x-actions.button>
+                    <x-actions.button
+                        type="button"
+                        size="lg"
+                        iconTrailing="sparkles"
+                        x-on:click="finish()"
+                        x-show="isLast"
+                        x-cloak
+                        x-bind:disabled="submitting"
+                        x-bind:class="isAnswered(currentKey) ? '' : 'sk-btn--outline text-zinc-500'"
+                        class="w-full"
+                        data-test="profiling-finish"
+                    >
+                        <span x-show="! submitting">{{ $has_profile ? __('Simpan dan cek rekomendasi') : __('Lihat rekomendasiku') }}</span>
+                        <span x-show="submitting" x-cloak>{{ __('Lagi nyimpan datamu…') }}</span>
+                    </x-actions.button>
 
-                        <x-actions.button
-                            type="button"
-                            iconTrailing="arrow-right"
-                            x-on:click="next()"
-                            x-show="! isLast"
-                            x-bind:disabled="submitting"
-                            class="min-h-11 flex-1 sm:flex-none"
-                            data-test="profiling-next"
-                        >
-                            {{ __('Lanjut') }}
-                        </x-actions.button>
+                    <p class="hidden text-center text-xs text-zinc-500 sm:block">
+                        {{ __('Pertanyaan') }} <span class="num" x-text="step">{{ $step }}</span> {{ __('dari') }} {{ count($this->steps) }}
+                        <span aria-hidden="true">·</span>
+                        {{ __('tekan Enter untuk lanjut') }}
+                    </p>
+                </div>
+            </form>
 
-                        <x-actions.button
-                            type="button"
-                            iconTrailing="sparkles"
-                            x-on:click="finish()"
-                            x-show="isLast"
-                            x-cloak
-                            x-bind:disabled="submitting"
-                            class="min-h-11 flex-1 sm:flex-none"
-                            data-test="profiling-finish"
-                        >
-                            <span x-show="! submitting">{{ $has_profile ? __('Simpan & Cek Rekomendasi') : __('Lihat Rekomendasi Beasiswa') }}</span>
-                            <span x-show="submitting" x-cloak>{{ __('Lagi nyimpan datamu…') }}</span>
-                        </x-actions.button>
-                    </div>
-                </form>
-            </x-ui.card>
+            {{-- "Menyusun rekomendasi": two timed rows, then the real request; closes again when saving fails. --}}
+            <section
+                x-show="composing"
+                x-cloak
+                class="sk-rise sk-card flex flex-col items-center gap-6 px-6 py-10 text-center"
+                role="status"
+                aria-live="polite"
+                data-test="profiling-composing"
+            >
+                <div class="relative size-28">
+                    <svg class="size-28 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-brand-cream-deep)" stroke-width="10" />
+                        <circle
+                            cx="60" cy="60" r="52" fill="none"
+                            stroke="var(--color-brand-gold)" stroke-width="10" stroke-linecap="round"
+                            stroke-dasharray="326.7"
+                            x-bind:stroke-dashoffset="326.7 - (326.7 * Math.min(composeStage, 3) / 3)"
+                            class="transition-[stroke-dashoffset] duration-500 ease-out motion-reduce:transition-none"
+                        />
+                    </svg>
+                    <span class="absolute inset-0 flex items-center justify-center text-brand-orange" aria-hidden="true">
+                        <x-icons.app-icon name="sparkles" class="size-9" />
+                    </span>
+                </div>
 
-            <p class="px-1 text-xs leading-relaxed text-zinc-600">
+                <h2 class="text-xl font-extrabold text-zinc-900 sm:text-2xl">{{ __('Lagi nyusun beasiswa yang cocok buatmu') }}</h2>
+
+                <ol class="flex w-full max-w-sm flex-col gap-2.5 text-start">
+                    @foreach ([__('Nyocokin profilmu dengan beasiswa yang ada'), __('Ngurutin dari yang paling cocok'), __('Nyiapin langkah belajarmu di Daftar')] as $index => $row)
+                        <li class="flex items-center gap-3 rounded-2xl border-2 border-brand-line bg-white px-4 py-3">
+                            <span class="flex size-7 shrink-0 items-center justify-center" aria-hidden="true">
+                                <span x-show="composeStage > {{ $index }}" x-cloak class="sk-tick flex size-7 items-center justify-center rounded-full bg-brand-gold text-brand-ink">
+                                    <x-icons.app-icon name="check" class="size-4" />
+                                </span>
+                                <span x-show="composeStage === {{ $index }}" class="size-6 animate-spin rounded-full border-[3px] border-brand-line border-t-brand-teal motion-reduce:animate-none"></span>
+                                <span x-show="composeStage < {{ $index }}" x-cloak class="size-6 rounded-full border-[3px] border-brand-line"></span>
+                            </span>
+                            <span class="font-display text-sm font-bold" x-bind:class="composeStage >= {{ $index }} ? 'text-zinc-900' : 'text-zinc-400'">{{ $row }}</span>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
+            <p class="px-1 text-xs leading-relaxed text-zinc-600" x-show="! composing">
                 <x-icons.app-icon name="lock-closed" class="me-1 inline size-3.5 align-[-2px] text-brand-teal" />
-                {{ __('Isianmu auto tersimpan sementara di perangkat ini kalau kamu refresh halaman, dan resmi masuk ke Profil Diri begitu kamu klik tombol simpan di langkah terakhir.') }}
+                {{ __('Isianmu tersimpan sementara di perangkat ini kalau kamu refresh halaman, dan masuk ke Profil Diri begitu kamu simpan di langkah terakhir.') }}
             </p>
         </div>
 

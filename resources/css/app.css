@@ -695,6 +695,122 @@
     animation: skular-tick 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
+/* Profiling question that "speaks" word by word (partials/question: one span per word with --i).
+   Restarts by itself whenever its step goes from display:none to visible. */
+.sk-say > [aria-hidden] > span {
+    display: inline-block;
+    animation: skular-word-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+.sk-say-after {
+    animation: skular-fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--after, 0ms);
+}
+
+/* Step change in the profiling wizard: forward slides in from the right, back from the left. */
+@keyframes skular-step-fwd {
+    from {
+        opacity: 0;
+        transform: translate3d(24px, 0, 0);
+    }
+}
+
+@keyframes skular-step-back {
+    from {
+        opacity: 0;
+        transform: translate3d(-24px, 0, 0);
+    }
+}
+
+.sk-step-fwd {
+    animation: skular-step-fwd 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.sk-step-back {
+    animation: skular-step-back 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Age stepper: the number nudges in the direction of the change. */
+@keyframes skular-bump-up {
+    from {
+        transform: translate3d(0, 10px, 0);
+        opacity: 0.4;
+    }
+}
+
+@keyframes skular-bump-down {
+    from {
+        transform: translate3d(0, -10px, 0);
+        opacity: 0.4;
+    }
+}
+
+.sk-bump-up {
+    animation: skular-bump-up 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sk-bump-down {
+    animation: skular-bump-down 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Thick slider (profiling IPK): 10px track, 28px gold thumb with a 3D edge. */
+.sk-range {
+    height: 28px;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.sk-range::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--color-brand-cream-deep);
+}
+
+.sk-range::-moz-range-track {
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--color-brand-cream-deep);
+}
+
+.sk-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -9px;
+    border: 3px solid white;
+    border-radius: 9999px;
+    background: var(--color-brand-gold);
+    box-shadow: 0 3px 0 var(--color-brand-gold-edge);
+}
+
+.sk-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 3px solid white;
+    border-radius: 9999px;
+    background: var(--color-brand-gold);
+    box-shadow: 0 3px 0 var(--color-brand-gold-edge);
+}
+
+.sk-range:focus-visible {
+    outline: 2px solid var(--color-brand-teal);
+    outline-offset: 4px;
+    border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-say > [aria-hidden] > span,
+    .sk-say-after,
+    .sk-step-fwd,
+    .sk-step-back,
+    .sk-bump-up,
+    .sk-bump-down {
+        animation: none;
+    }
+}
+
 /* One-off confetti rain (x-ui.confetti). */
 @keyframes skular-confetti-fall {
     0% {

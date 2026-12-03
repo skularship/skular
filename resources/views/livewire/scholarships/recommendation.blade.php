@@ -4,14 +4,33 @@
     a primary-choice star and a link to the detail page; deadlines, quota, location and the
     eligibility reasons live on the detail page. The 5-scholarship cap is enforced server-side.
     Matches are paginated (6 per page); selections persist across pages in $wire.selected.
+    ESTAFET entrance: cards pop in one by one (70ms apart) and, only right after profiling (one-time
+    sessionStorage flag set by the wizard), a light confetti rain without sound.
 --}}
-<div class="mx-auto flex w-full max-w-6xl flex-col gap-6" x-data>
+<div
+    class="relative mx-auto flex w-full max-w-6xl flex-col gap-6"
+    x-data="{
+        celebrate: false,
+        init() {
+            try {
+                this.celebrate = window.sessionStorage.getItem('skular.profiling.celebrate') === '1';
+                window.sessionStorage.removeItem('skular.profiling.celebrate');
+            } catch (error) {
+                this.celebrate = false;
+            }
+        },
+    }"
+>
+        <template x-if="celebrate">
+            <x-ui.confetti />
+        </template>
+
         <x-ui.section-heading
             :eyebrow="__('Rekomendasi personal')"
             eyebrow-icon="academic-cap"
             level="1"
             :title="__('Beasiswa yang cocok untukmu')"
-            :description="__('Dicocokin langsung dari Profil Diri, IPK, usia, dan target studimu. Pilih maksimal :count beasiswa yang pengen kamu kejar, lalu tandai satu jadi fokus utama!', ['count' => $max_selections])"
+            :description="__('Dicocokin langsung dari Profil Diri, IPK, usia, dan target studimu. Pilih maksimal :count beasiswa yang pengen kamu kejar, lalu tandai satu jadi fokus utama.', ['count' => $max_selections])"
         >
             <x-actions.link-button :href="route('profiling')" wire:navigate variant="outline" icon="pencil-square">
                 {{ __('Ubah Profil Diri') }}
@@ -57,10 +76,10 @@
                         $checkbox_id = 'pilih-beasiswa-'.$scholarship->id;
                     @endphp
 
-                    <li wire:key="recommendation-{{ $scholarship->id }}">
+                    <li wire:key="recommendation-{{ $scholarship->id }}" class="sk-pop" style="animation-delay: {{ $loop->index * 70 }}ms">
                         <article
-                            class="group relative flex aspect-square flex-col overflow-hidden rounded-3xl border border-brand-teal/10 bg-white shadow-soft transition focus-within:ring-2 focus-within:ring-brand-teal/40"
-                            x-bind:class="isSelected({{ $scholarship->id }}) && 'border-brand-teal ring-2 ring-brand-teal'"
+                            class="group relative flex aspect-square flex-col overflow-hidden rounded-[22px] border-2 border-brand-line bg-white shadow-card transition focus-within:ring-2 focus-within:ring-brand-teal/40"
+                            x-bind:class="isSelected({{ $scholarship->id }}) && 'border-brand-gold! shadow-[0_4px_0_var(--color-brand-gold-edge)]!'"
                             data-test="scholarship-card"
                         >
                             <div class="relative h-1/2 shrink-0">
@@ -100,7 +119,7 @@
                                         wire:click="makePrimary({{ $scholarship->id }})"
                                         @class([
                                             'absolute top-2 right-2 z-20 flex size-9 items-center justify-center rounded-full shadow-soft transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal',
-                                            'bg-brand-amber text-brand-ink' => $is_primary,
+                                            'bg-brand-gold text-brand-ink' => $is_primary,
                                             'bg-white/95 text-zinc-500 hover:text-brand-orange' => ! $is_primary,
                                         ])
                                         aria-pressed="{{ $is_primary ? 'true' : 'false' }}"
@@ -118,7 +137,7 @@
                             </div>
 
                             <div class="flex min-h-0 flex-1 flex-col gap-1 p-3 sm:p-4">
-                                <h2 class="line-clamp-2 text-[0.8125rem] leading-snug font-bold break-words text-zinc-900 sm:text-sm">
+                                <h2 class="line-clamp-2 font-display text-[0.8125rem] leading-snug font-bold break-words text-zinc-900 sm:text-sm">
                                     {{-- Stretched link: the whole card opens the detail page; the checkbox and star sit above it. --}}
                                     <a
                                         href="{{ route('scholarships.show', $scholarship->id) }}"
@@ -126,7 +145,7 @@
                                         class="after:absolute after:inset-0 after:z-0 focus-visible:outline-hidden"
                                     >
                                         {{ $scholarship->scholarship_name }}
-                                        <span class="sr-only">{{ __('— lihat detail') }}</span>
+                                        <span class="sr-only">{{ __(', lihat detail') }}</span>
                                     </a>
                                 </h2>
 
@@ -160,9 +179,9 @@
             {{-- Sit above the fixed mobile tab bar; `bottom-4` would hide the
                  save action behind it until the page is scrolled further. --}}
             <div class="sticky bottom-20 z-20 lg:bottom-4">
-                <x-ui.card class="flex flex-col gap-4 shadow-lg sm:flex-row sm:items-center sm:justify-between">
+                <x-ui.card class="sk-glass flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <p class="text-sm font-semibold text-zinc-900" aria-live="polite">
+                        <p class="font-display text-sm font-bold text-zinc-900" aria-live="polite">
                             <span x-text="($wire.selected ?? []).length">{{ count($selected) }}</span>
                             {{ __('dari :max beasiswa dipilih', ['max' => $max_selections]) }}
                         </p>
@@ -178,7 +197,7 @@
                         loading="scholarship.save"
                         data-test="confirm-selection"
                     >
-                        {{ __('Simpan & mulai belajar') }}
+                        {{ __('Simpan dan mulai belajar') }}
                     </x-actions.button>
                 </x-ui.card>
             </div>

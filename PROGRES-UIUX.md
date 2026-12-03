@@ -186,7 +186,7 @@ Semua assertion lain tetap lulus tanpa diubah.
 Angka FCP/LCP lokal dipengaruhi `php artisan serve` (satu thread) dan font; nilai absolut tidak mewakili production.
 Satu dari tiga run sesudah masih punya TBT tinggi (1,3 dtk); sumbernya raster awal di emulasi GPU software.
 
-## 4. Profiling: STORYBOARD (menunggu persetujuan)
+## 4. Profiling (selesai, storyboard disetujui)
 
 ### 4.1 Wizard (satu pertanyaan per layar)
 
@@ -236,6 +236,26 @@ Versi ringkas pola yang sama: satu pertanyaan per layar dengan kartu `opt` + lan
 singkat (2 baris centang, ±1,1s) sebelum hasil label muncul. Logika, teks, dan `data-test` yang di-assert
 `QuickAssessmentTest` tetap.
 
+### 4.6 Catatan pengerjaan dan penyimpangan dari storyboard
+
+- Pertanyaan: `livewire/profiling/partials/question.blade.php` (dipakai wizard dan Profiling Kilat). Kalimat lengkap
+  ada sebagai teks `sr-only` (pembaca layar dan test membaca satu kalimat utuh); kata-kata animasi `aria-hidden`.
+- Avatar = ikon persegi Skular (`/icon-192.png`). `x-brand.app-logo-icon` ternyata wordmark lebar, jadi tidak dipakai.
+- **Tanpa prefix "+62" di telepon.** Nomor disimpan persis seperti diketik (validasi 10-15 karakter, boleh diawali 0).
+  Prefix visual akan membuat mentee mengetik tanpa 0 dan mengubah data yang tersimpan; diganti ikon telepon.
+- Tanpa blur di animasi kata dan transisi antar pertanyaan (hanya transform + opacity), sesuai temuan performa tahap 3.
+- Lanjut otomatis 420ms hanya setelah ketukan/klik (`pointerdown`), tidak saat panah keyboard menggeser pilihan radio.
+- Tombol "Lanjut" berbentuk outline abu selama jawaban kosong, tetap bisa ditekan agar pesan validasi muncul.
+- Tombol kembali (`profiling-back`) pindah ke bar atas. Sound toggle tidak diulang di wizard karena sudah ada di
+  sidebar dan header HP.
+- Layar Menyusun: `data-test="profiling-composing"`; Profiling Kilat: `data-test="quick-processing"` (hook baru).
+  Sukses ditandai dari hasil `$wire.submit()` (`ok: true`); redirect tetap dari server.
+- Konfeti rekomendasi memakai penanda `sessionStorage` sekali pakai (`skular.profiling.celebrate`) yang ditulis wizard
+  saat simpan sukses, jadi tidak ada perubahan PHP/session server.
+- Diuji di browser (Edge headless): pilih kartu → lanjut otomatis, stepper usia (kosong → 17, lalu ±1), slider IPK,
+  kembali, lompat lewat titik langkah, validasi akhir melompat ke langkah kosong, layar Menyusun sampai tahap 3, lalu
+  pindah ke `/profiling/recommendation` tanpa error konsol.
+
 ---
 
 ## Keputusan
@@ -268,3 +288,7 @@ Hook `data-test`/`data-tour`: tidak ada yang hilang, satu tambahan (`data-test="
 **Tahap 3** (2026-12-04): semua test yang membuka route `home` lulus (LandingPage, FaqLanding, ProductTour,
 PremiumPages, LegalPages, LightMode, Seo, QuickAssessment, GoogleAnalyticsTag, UnderConstruction, Authentication,
 Example), kecuali `SmokeTest` yang sudah gagal sebelumnya (lihat atas). Hook `data-test`/`data-tour` tidak berubah.
+
+**Tahap 4** (2026-12-04): `tests/Feature/Profiling` (termasuk ProfilingWizardTest, QuickAssessmentTest),
+ProductTourTest, LandingPageTest, dan `tests/Feature/Scholarship` lulus (87 + 120 test). Hook baru:
+`profiling-composing`, `quick-processing`; tidak ada yang hilang.

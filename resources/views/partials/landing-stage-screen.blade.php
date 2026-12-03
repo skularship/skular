@@ -19,7 +19,7 @@
             </div>
             <div class="mt-3 h-2 overflow-hidden rounded-full bg-brand-cream-deep"><div class="h-full w-3/8 rounded-full bg-brand-gold"></div></div>
             <div class="mt-4 flex items-start gap-2.5">
-                <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand-gold text-brand-ink"><x-brand.app-logo-icon class="size-4 fill-current" /></span>
+                <span class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-brand-line"><img src="/icon-192.png" alt="" width="192" height="192" class="size-7" loading="lazy" decoding="async" /></span>
                 <p class="rounded-2xl rounded-tl-md bg-brand-cream px-3 py-2.5 text-sm">{{ __('Kamu sekarang di jenjang apa?') }}</p>
             </div>
             <div @class(['mt-3 grid gap-2', 'grid-cols-2' => $compact, 'grid-cols-1' => ! $compact])>
