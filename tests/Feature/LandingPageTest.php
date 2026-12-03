@@ -48,14 +48,18 @@ test('the hero rotates through every phrase and reads it once to screen readers'
     expect(strtolower($response->content()))->not->toContain('peluang lolos');
 });
 
-test('the fact strip repeats its content so the loop is seamless', function () {
+test('the how-it-works stage shows all four steps with labels instead of scores', function () {
     $content = $this->get(route('home'))->content();
 
-    // Two identical tracks: one readable, one hidden from the accessibility
-    // tree, which is what lets the -50% translation loop.
-    expect(substr_count($content, 'sk-marquee__track'))->toBe(2)
-        ->and(preg_match_all('/<ul class="sk-marquee__track[^>]*aria-hidden="true"/', $content))->toBe(1)
-        ->and(substr_count($content, 'Profiling 8 langkah'))->toBeGreaterThanOrEqual(2);
+    // The pinned desktop stage and the phone card list both render the four steps.
+    foreach (['Isi Profil Diri sekali', 'Informasi Beasiswa', 'Step-by-step Daftar', 'Submit di situs resmi'] as $title) {
+        expect(substr_count($content, $title))->toBeGreaterThanOrEqual(2);
+    }
+
+    // The fact strip (marquee) was replaced by this stage.
+    expect($content)->not->toContain('sk-marquee')
+        ->and($content)->toContain('Kenapa cocok')
+        ->and($content)->not->toMatch('/\b\d{2}\s*\/\s*100\b/');
 });
 
 test('the landing page shows no invented statistics or numeric scores', function () {

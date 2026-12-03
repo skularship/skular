@@ -1,4 +1,6 @@
-{{-- Landing-only clay call-to-action link (<x-landing.cta>). At least 44px tall, pressable, with a visible keyboard focus ring. Props: variant (primary/quiet/inverse), size (base/lg), iconTrailing. --}}
+{{-- Landing call-to-action link (<x-landing.cta>), ESTAFET 3D button shape with solid brand colors. At least 44px
+     tall, presses down on click, visible keyboard focus. Props: variant (primary/quiet/inverse), size (base/lg),
+     iconTrailing. "inverse" is for dark panels. --}}
 @props([
     'variant' => 'primary',
     'size' => 'base',
@@ -7,20 +9,19 @@
 
 @php
     $sizeClasses = match ($size) {
-        'lg' => 'min-h-13 px-6 text-base',
+        'lg' => 'h-14 px-6 text-base',
         default => 'min-h-11 px-5 text-sm',
     };
 
     $variantClasses = match ($variant) {
-        'quiet' => 'clay-sm clay-press bg-white text-brand-ink hover:bg-brand-cream',
-        'inverse' => 'border-2 border-white/30 text-white hover:border-brand-amber hover:text-brand-amber',
-        default => 'clay-sm clay-press bg-brand-amber text-brand-ink hover:bg-brand-gold',
+        'quiet' => 'sk-btn-3d sk-btn--outline',
+        'inverse' => 'border-2 border-white/40 text-white transition-colors hover:border-brand-amber hover:text-brand-amber',
+        default => 'sk-btn-3d sk-btn--primary',
     };
 @endphp
 
 <a {{ $attributes->class([
-    'inline-flex items-center justify-center gap-2 rounded-2xl font-bold whitespace-nowrap transition-colors',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal',
+    'relative inline-flex select-none items-center justify-center gap-2 rounded-2xl font-display font-bold whitespace-nowrap',
     $sizeClasses,
     $variantClasses,
 ]) }}>

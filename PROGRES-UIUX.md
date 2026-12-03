@@ -142,7 +142,7 @@ emoji dan em-dash dihapus ("Hai, :name", "Yuk cicil lagi hari ini.", "... hari i
 - Dicek di Edge headless (DB SQLite terpisah, bukan DB `.env`): Beranda di 1440, 768, 375 dan drawer 375, tanpa error
   konsol. Screenshot ada di scratchpad sesi (tidak di-commit).
 
-## 3. Landing page: KERANGKA (menunggu persetujuan)
+## 3. Landing page (selesai, kerangka disetujui)
 
 Prinsip: satu pesan, sedikit elemen, gerak dari scroll. 6 bagian + footer. Yang dihapus: marquee fakta, dekorasi clay,
 ajakan ganda, kartu fitur berlapis, bagian "Manfaat" dua panel besar (isinya pindah ke tahap 2 dan 3 Cara kerja).
@@ -158,8 +158,33 @@ ajakan ganda, kartu fitur berlapis, bagian "Manfaat" dua panel besar (isinya pin
 | 7 | CTA akhir | `mulai` | Panel teal-deep radius besar: "Mulai dari profil, sisanya pelan-pelan." + satu tombol 3D "Daftar gratis" (atau "Buka Dashboard" jika login). |
 | 8 | Footer | – | Disclaimer `data-test="landing-disclaimer"` dengan kalimat lama ("tidak berafiliasi dengan penyelenggara beasiswa mana pun", "selalu gratis dan dilakukan di situs resmi penyelenggaranya"), link legal, link Masuk / Daftar. |
 
-Perubahan test: hapus test `the fact strip repeats its content so the loop is seamless` (marquee dihapus atas
-permintaan spesifikasi). Semua assertion lain tetap lulus tanpa diubah.
+Perubahan test: test `the fact strip repeats its content so the loop is seamless` diganti (bukan sekadar dihapus)
+dengan `the how-it-works stage shows all four steps with labels instead of scores`, karena marquee sudah tidak ada.
+Semua assertion lain tetap lulus tanpa diubah.
+
+### Catatan pengerjaan
+
+- File: `welcome.blade.php` (ditulis ulang), `partials/landing-stage-screen.blade.php` (baru, layar ilustrasi per
+  tahap, `$compact` untuk versi HP), `components/landing/cta.blade.php` (clay → `sk-btn-3d`), `pricing/price-card`
+  (kartu `sk-card`, unggulan = border gold + edge 3D, "Paling populer" sentence case). CSS marquee dan `sk-float` dihapus.
+- Navbar landing memakai `.sk-glass-lite` (putih hampir opak, garis tipis, satu bayangan), bukan `.sk-glass` penuh.
+  Backdrop blob di landing hanya di belakang hero (`partials.backdrop` dengan `local`, posisi absolute), bukan fixed.
+  Alasan: dengan glass penuh + backdrop fixed, TBT Lighthouse naik dari ±170ms ke 1,5-4,7 detik (raster di
+  compositor; dibuktikan dengan mematikan tiap bagian satu per satu). Layout app tetap memakai glass penuh.
+- Animasi masuk (`skular-rise`, `.sk-reveal`, page enter) sekarang hanya transform + opacity. `filter: blur()` hanya
+  di varian eksplisit `x-reveal:blur`, karena filter tidak bisa di-composite dan dicat ulang di main thread.
+- Blob backdrop memakai `radial-gradient(closest-side, currentColor, transparent)` (warna dari kelas `text-*`), bukan
+  `filter: blur(64px)`.
+
+### Lighthouse (mobile, throttling bawaan, Edge headless, 3 kali, server lokal SQLite)
+
+| | Perf (median) | A11y | FCP | LCP | TBT (median) | CLS |
+|---|---|---|---|---|---|---|
+| Sebelum (67f4832) | 52 (48-64) | 97 | 3,1-4,2 dtk | 6,7-7,1 dtk | 170 ms | 0-0,248 |
+| Sesudah | 60 (34-61) | 97 | 4,6-5,8 dtk | 6,6-7,0 dtk | 190 ms (150-1.320) | 0 |
+
+Angka FCP/LCP lokal dipengaruhi `php artisan serve` (satu thread) dan font; nilai absolut tidak mewakili production.
+Satu dari tiga run sesudah masih punya TBT tinggi (1,3 dtk); sumbernya raster awal di emulasi GPU software.
 
 ## 4. Profiling: STORYBOARD (menunggu persetujuan)
 
@@ -217,19 +242,18 @@ singkat (2 baris centang, ±1,1s) sebelum hasil label muncul. Logika, teks, dan 
 
 1. CTA utama = `brand-gold` solid + edge `brand-gold-edge`, teks `brand-ink` (paling dekat dengan gradasi amber→oranye
    yang lama, kontras tinggi). `--color-accent` (oranye) tetap untuk aksen kecil (ikon aktif sidebar).
-2. Komponen baru memakai warna solid. Utilitas `brand-gradient*` belum dihapus (masih dipakai 26 file); lihat pertanyaan 1.
+2. **Gradasi → solid (keputusan tim, 2026-12-04).** Semua gradasi brand diganti warna solid. Utilitas `brand-gradient*`
+   dihapus di tahap 6 setelah semua halaman pindah.
 3. Rubik dipertahankan hanya sebagai font materi opsional (lihat bagian 1).
-4. Avatar di gelembung chat profiling = ikon logo Skular, bukan maskot (lihat pertanyaan 2).
+4. Avatar di gelembung chat profiling = ikon logo Skular, bukan maskot (disetujui bersama storyboard).
+5. Kerangka landing (bagian 3) dan storyboard profiling (bagian 4) disetujui 2026-12-04.
 
 ## Pertanyaan terbuka (butuh keputusan tim)
 
-1. **Gradasi brand.** Apakah `brand-gradient` (amber→oranye) bagian dari brand guideline Skular? Jika tidak, semua sisa
-   gradasi diganti warna solid di tahap 5-6. Jika ya, gradasi dipakai lagi untuk aksen kecil (progress path, node roadmap).
-2. **Maskot.** Belum ada maskot di repo. Profiling memakai ikon logo sampai ada aset maskot.
+1. **Maskot.** Belum ada aset maskot di repo. Profiling memakai ikon logo; bisa diganti bila aset maskot tersedia.
 
 ## Tertunda
 
-- Angka Lighthouse landing sebelum/sesudah (diambil sebelum tahap 3 dikerjakan).
 - `data-sfx-scope="quiet"` di runner Try Out dan Tes IQ (tahap 5, kelompok 4).
 - Bunyi kontekstual (`upload`, `ai`, `success`, `unlock`) di halaman masing-masing (tahap 5).
 
@@ -240,3 +264,7 @@ sebelum perubahan ini (dicek dengan menjalankan test yang sama di kode asli):
 - `Events\EventTest` "the event list shows upcoming events...": tanggal acara di-hardcode 2026-11-25, sudah lewat.
 - `SmokeTest` "every core mentee page renders...": halaman Profil Diri tidak memuat teks "Profiling", juga gagal di kode asli.
 Hook `data-test`/`data-tour`: tidak ada yang hilang, satu tambahan (`data-test="sound-toggle"`).
+
+**Tahap 3** (2026-12-04): semua test yang membuka route `home` lulus (LandingPage, FaqLanding, ProductTour,
+PremiumPages, LegalPages, LightMode, Seo, QuickAssessment, GoogleAnalyticsTag, UnderConstruction, Authentication,
+Example), kecuali `SmokeTest` yang sudah gagal sebelumnya (lihat atas). Hook `data-test`/`data-tour` tidak berubah.

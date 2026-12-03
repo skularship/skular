@@ -239,6 +239,18 @@
         pointer-events: none;
     }
 
+    /* Light glass for the public landing navbar: the same white bar look without
+       backdrop-filter or pseudo layers. Full .sk-glass on a sticky bar over a long
+       page cost seconds of raster time on throttled phones (Lighthouse TBT). */
+    .sk-glass-lite {
+        position: relative;
+        background: color-mix(in oklab, white 92%, var(--color-brand-cream));
+        border: 1px solid white;
+        box-shadow:
+            inset 0 1px 0 white,
+            0 12px 30px -18px color-mix(in oklab, var(--color-brand-teal-deep) 35%, transparent);
+    }
+
     /* The white "pill" that marks the active item on glass. */
     .sk-glass-pill {
         background: linear-gradient(180deg, white, rgb(255 255 255 / 0.92));
@@ -395,10 +407,17 @@
     pointer-events: none;
 }
 
+.sk-backdrop--local {
+    position: absolute;
+    /* Reaches up under the floating navbar so the blobs sit behind it too. */
+    inset: -6rem 0 0;
+}
+
 .sk-backdrop > span {
     position: absolute;
     border-radius: 9999px;
-    filter: blur(64px);
+    /* A radial fade instead of filter: blur(), which cost seconds of main-thread time on throttled phones. */
+    background: radial-gradient(closest-side, currentColor, transparent);
 }
 
 /* Rich FAQ answers: keep lists, links and emphasis readable without pulling
@@ -519,12 +538,10 @@
     from {
         opacity: 0;
         transform: translate3d(0, 12px, 0);
-        filter: blur(6px);
     }
     to {
         opacity: 1;
         transform: translate3d(0, 0, 0);
-        filter: blur(0);
     }
 }
 
@@ -582,11 +599,12 @@
 }
 
 /* Two-way scroll reveal (resources/js/motion.js adds these classes; never
-   render them from the server). Enters from below, leaves upwards. */
+   render them from the server). Enters from below, leaves upwards. Only the
+   explicit "blur" variant animates filter: filter cannot be composited and
+   repaints on the main thread, which made the landing page janky on phones. */
 .sk-reveal {
     --sk-reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     opacity: 0;
-    filter: blur(8px);
     transform: translate3d(0, 26px, 0);
     transition:
         opacity 0.85s var(--sk-reveal-ease) var(--reveal-delay, 0ms),
@@ -619,7 +637,6 @@
 
 .sk-reveal.is-above {
     transform: translate3d(0, -22px, 0) scale(0.98);
-    filter: blur(6px);
 }
 
 .sk-reveal.is-above[data-rv='clip'] {
@@ -639,7 +656,6 @@
     from {
         opacity: 0;
         transform: translate3d(0, 14px, 0);
-        filter: blur(10px);
     }
 }
 
@@ -953,16 +969,6 @@
     }
 }
 
-@keyframes skular-float {
-    0%,
-    100% {
-        transform: translate3d(0, 0, 0);
-    }
-    50% {
-        transform: translate3d(0, -0.6rem, 0);
-    }
-}
-
 .sk-word-in {
     display: inline-block;
 }
@@ -1011,15 +1017,6 @@
     .sk-rotator__word:nth-child(3) {
         animation-delay: 5s;
     }
-
-    .sk-float {
-        animation: skular-float 6s ease-in-out infinite;
-    }
-
-    .sk-float--late {
-        animation-delay: -2.5s;
-        animation-duration: 8s;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1030,58 +1027,19 @@
     }
 }
 
-/* Pastel band behind the fact strip: Skular teal, amber and peach, softened. */
-.sk-marquee-band {
-    background-image: linear-gradient(100deg, var(--color-brand-teal-soft), var(--color-brand-amber-soft) 50%, var(--color-brand-peach-soft));
-}
-
-@keyframes skular-marquee-scroll {
-    from {
-        transform: translate3d(0, 0, 0);
+/* Landing hero cards: on desktop they drift apart while the hero scrolls away (--p from x-scrub,
+   offsets per card in --sk-card-x/-y/-r). x-parallax adds the mouse offset through `translate`. */
+@media (width >= 64rem) {
+    .sk-hero-card {
+        transform: translate3d(calc(var(--p, 0) * var(--sk-card-x, 0px)), calc(var(--p, 0) * var(--sk-card-y, 0px)), 0) rotate(var(--sk-card-r, 0deg));
+        transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    to {
-        transform: translate3d(-50%, 0, 0);
-    }
-}
-
-/* Clips the track and fades both edges so the loop never ends in a hard cut. */
-.sk-marquee-frame {
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-
-/* Two identical tracks: shifting by exactly half the width is a seam-free loop. */
-.sk-marquee {
-    display: flex;
-    width: max-content;
-    animation: skular-marquee-scroll var(--sk-marquee-duration, 40s) linear infinite;
-}
-
-.sk-marquee-band:hover .sk-marquee {
-    animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    /* Without motion the strip becomes a static, wrapping list. */
-    .sk-marquee-frame {
-        mask-image: none;
-    }
-
-    .sk-marquee {
-        width: auto;
-        animation: none;
-        justify-content: center;
-        padding-inline: 1rem;
-    }
-
-    .sk-marquee__track {
-        flex-wrap: wrap;
-        justify-content: center;
-        row-gap: 0.5rem;
-    }
-
-    .sk-marquee__track[aria-hidden='true'] {
-        display: none;
+    .sk-hero-card {
+        transform: none !important;
+        translate: none !important;
     }
 }
 
