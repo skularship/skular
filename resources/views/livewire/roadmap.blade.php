@@ -5,11 +5,12 @@
 --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
     <x-ui.section-heading
+        hero="mint"
         :eyebrow="__('Ruang belajar')"
         eyebrow-icon="map"
         level="1"
         :title="__('Daftar Modul Belajar')"
-        :description="__('Fokus beresin fase yang lagi aktif dulu ya. Fase selanjutnya bakal kebuka otomatis begitu fase ini kelar!')"
+        :description="__('Fokus beresin fase yang lagi aktif dulu ya. Fase selanjutnya kebuka otomatis begitu fase ini kelar.')"
     >
         <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline" icon="home">
             {{ __('Ke Beranda') }}
@@ -19,7 +20,7 @@
     @if (! $user->hasCompletedProfile())
         <x-ui.empty-state
             icon="identification"
-            :title="__('Isi Profil Diri dulu, yuk!')"
+            :title="__('Isi Profil Diri dulu, yuk')"
             :description="__('Daftar modulmu bakal disusun sesuai beasiswa yang cocok sama profil dan target studimu.')"
             :action-label="__('Isi Profil Diri')"
             :action-url="route('profiling')"
@@ -38,13 +39,13 @@
         />
     @else
         {{-- Path context: which scholarship the roadmap follows, and what waits in the queue. --}}
-        <div class="flex flex-col gap-3 rounded-3xl border border-brand-teal/12 bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between" data-test="roadmap-context">
+        <div class="flex flex-col gap-3 rounded-3xl border border-brand-teal/12 bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between" data-test="roadmap-context">
             <div class="flex min-w-0 items-start gap-3">
                 <x-ui.icon-badge icon="academic-cap" tone="teal" />
 
                 <div class="min-w-0">
                     @if ($active_application)
-                        <p class="text-xs font-bold tracking-wide text-brand-teal uppercase">{{ __('Jalur aktif') }}</p>
+                        <p class="text-xs font-bold text-brand-teal">{{ __('Jalur aktif') }}</p>
                         <p class="text-base font-bold break-words text-zinc-900">{{ $active_application->scholarship?->scholarship_name }}</p>
 
                         @if ($queued_count > 0)
@@ -53,9 +54,9 @@
                             </p>
                         @endif
                     @else
-                        <p class="text-xs font-bold tracking-wide text-brand-orange uppercase">{{ __('Belum pilih beasiswa aktif') }}</p>
+                        <p class="text-xs font-bold text-brand-orange">{{ __('Belum pilih beasiswa aktif') }}</p>
                         <p class="text-sm text-zinc-700">
-                            {{ __('Sementara daftar ini berisi Modul Inti dulu. Pilih beasiswa biar modul khususnya ikut muncul!') }}
+                            {{ __('Sementara daftar ini berisi Modul Inti dulu. Pilih beasiswa biar modul khususnya ikut muncul.') }}
                         </p>
                     @endif
                 </div>
@@ -74,7 +75,7 @@
 
         @if ($active_application && $summary->template_total_modules === 0)
             <p class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-800">
-                {{ __('Belum ada modul khusus buat beasiswa ini. Kamu tetap bisa nyicil Modul Inti dulu sambil tim Skular nyiapin materi khususnya!') }}
+                {{ __('Belum ada modul khusus buat beasiswa ini. Kamu tetap bisa nyicil Modul Inti dulu sambil tim Skular nyiapin materi khususnya.') }}
             </p>
         @endif
 
@@ -84,7 +85,7 @@
                 <div class="flex items-start gap-3">
                     <x-ui.icon-badge icon="check-badge" tone="mint" solid />
                     <div>
-                        <p class="text-base font-bold text-zinc-900">{{ __('Semua fase di jalur ini udah kelar! 🎉') }}</p>
+                        <p class="text-base font-bold text-zinc-900">{{ __('Semua fase di jalur ini udah kelar.') }}</p>
                         <p class="mt-0.5 text-sm text-zinc-600">
                             @if ($path_completed && $next_application)
                                 {{ __('Yuk gas lanjut ke :name dari Beranda. Modul Inti yang udah beres tetap aman tersimpan.', ['name' => $next_application->scholarship?->scholarship_name ?? __('beasiswa berikutnya')]) }}
@@ -106,13 +107,13 @@
         {{-- Finished fases: collapsed, still open for "Ulangi modul". --}}
         @if ($roadmap->completed !== [])
             <section class="flex flex-col gap-3" aria-labelledby="roadmap-completed-heading" data-test="roadmap-completed">
-                <h2 id="roadmap-completed-heading" class="text-sm font-bold tracking-wide text-zinc-500 uppercase">{{ __('Fase selesai') }}</h2>
+                <h2 id="roadmap-completed-heading" class="text-sm font-bold text-zinc-500">{{ __('Fase selesai') }}</h2>
 
                 @foreach ($roadmap->completed as $fase)
-                    <details class="group rounded-3xl border border-emerald-200/80 bg-white shadow-soft" wire:key="roadmap-done-{{ $fase->id }}">
+                    <details class="group rounded-3xl border border-emerald-200/80 bg-white shadow-card" wire:key="roadmap-done-{{ $fase->id }}">
                         <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-5 py-3 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal [&::-webkit-details-marker]:hidden">
                             <span class="flex min-w-0 items-center gap-3">
-                                <span class="flex size-8 shrink-0 items-center justify-center rounded-full brand-gradient text-brand-ink" aria-hidden="true">
+                                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-gold text-brand-ink" aria-hidden="true">
                                     <x-icons.app-icon name="check" class="size-4" />
                                 </span>
                                 <span class="min-w-0">
@@ -136,7 +137,7 @@
             @php $fase = $roadmap->active; @endphp
 
             <x-ui.card padding="none" class="overflow-hidden ring-2 ring-brand-teal/20" data-test="roadmap-active-fase">
-                <div class="flex flex-wrap items-end justify-between gap-3 border-b border-brand-teal/10 bg-linear-to-r from-brand-teal/10 to-brand-amber/10 px-5 py-4 sm:px-6">
+                <div class="flex flex-wrap items-end justify-between gap-3 border-b border-brand-teal/10 bg-brand-teal/10 px-5 py-4 sm:px-6">
                     <div class="min-w-0">
                         <x-ui.pill variant="info" icon="play">{{ __('Fase aktif') }}</x-ui.pill>
                         <h2 class="mt-2 text-lg font-bold break-words text-zinc-900">{{ $fase->title }}</h2>
@@ -167,7 +168,7 @@
                 </span>
 
                 <div class="min-w-0">
-                    <p class="text-xs font-bold tracking-wide text-zinc-500 uppercase">{{ __('Fase berikutnya') }}</p>
+                    <p class="text-xs font-bold text-zinc-500">{{ __('Fase berikutnya') }}</p>
                     <p class="text-base font-bold break-words text-zinc-900">{{ $roadmap->upcoming->title }}</p>
                     @if (filled($roadmap->upcoming->subtitle))
                         <p class="text-sm text-zinc-600">{{ $roadmap->upcoming->subtitle }}</p>
@@ -181,7 +182,7 @@
 
         {{-- Fases further ahead: hidden behind drifting clouds; only their names can be revealed. --}}
         @if ($roadmap->locked !== [])
-            <section class="sk-cloud-veil relative overflow-hidden rounded-3xl border border-brand-teal/10 bg-linear-to-b from-brand-teal-soft/70 via-brand-cream to-white px-5 py-8 shadow-soft" aria-labelledby="roadmap-locked-heading" data-test="roadmap-locked">
+            <section class="sk-cloud-veil relative overflow-hidden rounded-3xl border border-brand-teal/10 bg-brand-teal-soft/70 px-5 py-8 shadow-card" aria-labelledby="roadmap-locked-heading" data-test="roadmap-locked">
                 @foreach ([['sk-cloud--1', 'top-3 -left-6 w-36'], ['sk-cloud--2', 'top-10 right-0 w-44'], ['sk-cloud--3', 'bottom-2 left-1/3 w-32']] as [$cloud_class, $cloud_position])
                     <svg class="sk-cloud {{ $cloud_class }} {{ $cloud_position }}" viewBox="0 0 64 36" fill="currentColor" aria-hidden="true" focusable="false">
                         <path d="M16 34h34a12 12 0 0 0 1.6-23.9A16 16 0 0 0 21.3 7.8 11 11 0 0 0 16 34Z" />
@@ -189,7 +190,7 @@
                 @endforeach
 
                 <div class="relative z-10 mx-auto flex max-w-md flex-col items-center gap-3 text-center">
-                    <span class="flex size-12 items-center justify-center rounded-2xl bg-white text-brand-teal shadow-soft" aria-hidden="true">
+                    <span class="flex size-12 items-center justify-center rounded-2xl bg-white text-brand-teal shadow-card" aria-hidden="true">
                         <x-icons.app-icon name="lock-closed" class="size-6" />
                     </span>
 
@@ -197,13 +198,13 @@
                         {{ __(':count fase lagi masih ketutup awan', ['count' => count($roadmap->locked)]) }}
                     </h2>
                     <p class="text-sm text-zinc-600">
-                        {{ __('Fokus beresin fase aktifmu dulu biar nggak kewalahan. Fase-fase ini bakal kebuka satu per satu!') }}
+                        {{ __('Fokus beresin fase aktifmu dulu biar nggak kewalahan. Fase-fase ini kebuka satu per satu.') }}
                     </p>
 
                     @if ($show_locked_fases)
                         <ol class="mt-2 flex w-full flex-col gap-2 text-left" data-test="roadmap-locked-names">
                             @foreach ($roadmap->locked as $outline)
-                                <li class="flex items-center gap-3 rounded-2xl bg-white/90 px-4 py-3 shadow-soft" wire:key="roadmap-locked-{{ $outline->id }}">
+                                <li class="flex items-center gap-3 rounded-2xl bg-white/90 px-4 py-3 shadow-card" wire:key="roadmap-locked-{{ $outline->id }}">
                                     <x-icons.app-icon name="lock-closed" class="size-4 text-zinc-400" />
                                     <span class="min-w-0">
                                         <span class="block text-sm font-semibold break-words text-zinc-800">{{ $outline->title }}</span>

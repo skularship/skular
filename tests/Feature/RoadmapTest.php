@@ -133,7 +133,7 @@ test('a finished path shows every fase and the finished state', function () {
 
     $this->actingAs($data['mentee'])->get(route('roadmap.show'))
         ->assertOk()
-        ->assertSee('Semua fase di jalur ini udah kelar!')
+        ->assertSee('Semua fase di jalur ini udah kelar.')
         ->assertSee('Modul Fase Final 2')
         ->assertDontSee('data-test="roadmap-locked"', false);
 });

@@ -129,7 +129,7 @@
                         $urgent = $days !== null && $days <= 14;
                     @endphp
 
-                    <div class="spotlight relative overflow-hidden rounded-4xl bg-linear-to-br from-brand-teal to-brand-teal-deep p-6 text-white shadow-soft sm:p-7" data-test="active-scholarship">
+                    <div class="spotlight relative overflow-hidden rounded-[28px] bg-brand-teal p-6 text-white shadow-card sm:p-7" data-test="active-scholarship">
                         <div class="pointer-events-none absolute -top-20 -right-16 size-56 rounded-full bg-brand-amber/25 blur-3xl" aria-hidden="true"></div>
                         <div class="pointer-events-none absolute -bottom-24 -left-10 size-48 rounded-full bg-brand-teal-light/30 blur-3xl" aria-hidden="true"></div>
 
@@ -219,7 +219,7 @@
                 @endif
 
                 {{-- D. Next best action --}}
-                <div class="relative overflow-hidden rounded-3xl border border-brand-amber/45 bg-brand-amber/12 p-5 shadow-soft dark:border-brand-amber/25 dark:bg-brand-amber/5" data-test="next-best-action">
+                <div class="relative overflow-hidden rounded-3xl border border-brand-amber/45 bg-brand-amber/12 p-5 shadow-card dark:border-brand-amber/25 dark:bg-brand-amber/5" data-test="next-best-action">
                     <div class="flex items-start gap-4">
                         <x-ui.icon-badge :icon="$next_action['icon']" tone="amber" size="lg" solid />
 
@@ -256,7 +256,7 @@
 
                 {{-- D2. Path transition summary --}}
                 @if ($path_completed)
-                    <div class="rounded-3xl border border-brand-teal/20 bg-white p-5 shadow-soft dark:border-white/10 dark:bg-zinc-800/60" data-test="path-transition">
+                    <div class="rounded-3xl border border-brand-teal/20 bg-white p-5 shadow-card dark:border-white/10 dark:bg-zinc-800/60" data-test="path-transition">
                         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                             <div class="min-w-0">
                                 <p class="text-xs font-bold text-brand-teal dark:text-brand-teal-light">{{ __('Jalur selesai') }}</p>
@@ -328,7 +328,7 @@
                                 <li class="flex flex-wrap items-center gap-3 px-5 py-3.5" data-test="queue-item">
                                     <span @class([
                                         'flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold',
-                                        'brand-gradient text-brand-ink shadow-pop' => $is_active,
+                                        'bg-brand-gold text-brand-ink shadow-card' => $is_active,
                                         'bg-zinc-100 text-zinc-500 dark:bg-white/10 dark:text-zinc-300' => ! $is_active,
                                     ])>{{ $index + 1 }}</span>
 
@@ -458,7 +458,7 @@
                         <a
                             href="{{ $link['url'] }}"
                             wire:navigate
-                            class="sk-lift group flex flex-col gap-3 rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-soft dark:border-white/10 dark:bg-zinc-800/60"
+                            class="sk-lift group flex flex-col gap-3 rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-card dark:border-white/10 dark:bg-zinc-800/60"
                         >
                             <x-ui.icon-badge :icon="$link['icon']" :tone="$link['tone']" />
                             <span class="text-sm font-semibold text-zinc-800 group-hover:text-brand-teal dark:text-zinc-100 dark:group-hover:text-brand-teal-light">
