@@ -6,11 +6,12 @@
 
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
     <x-ui.section-heading
+        hero="amber"
         :eyebrow="__('Eksplor beasiswa')"
         eyebrow-icon="magnifying-glass"
         level="1"
         :title="__('Semua Beasiswa')"
-        :description="__('Kepoin peluang beasiswa yang lagi buka, lalu masukin ke daftar targetmu!')"
+        :description="__('Kepoin beasiswa yang lagi buka, lalu masukin ke daftar targetmu.')"
     >
         <x-ui.pill :variant="$at_limit ? 'warning' : 'success'" icon="academic-cap" data-test="selection-count">
             {{ __(':count dari :max beasiswa dipilih', ['count' => $selected_count, 'max' => $max_selections]) }}
@@ -28,7 +29,7 @@
     @endif
 
     @if (! $has_profile)
-        <section class="sk-rise rounded-4xl border-2 border-brand-teal/25 bg-white p-6 shadow-soft sm:p-8 dark:bg-zinc-800/60" data-tour="match-cta" data-test="match-cta">
+        <section class="sk-rise rounded-[28px] border-2 border-brand-teal/25 bg-white p-6 shadow-card sm:p-8 dark:bg-zinc-800/60" data-tour="match-cta" data-test="match-cta">
             <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-start gap-4">
                     <x-ui.icon-badge icon="sparkles" tone="amber" size="lg" solid />
@@ -220,7 +221,7 @@
 
                     <div class="flex items-center justify-between gap-2 border-t border-brand-teal/10 pt-3 dark:border-white/10">
                         <div class="text-xs">
-                            <p class="font-semibold tracking-wide text-zinc-400 uppercase dark:text-zinc-500">{{ __('Tutup') }}</p>
+                            <p class="font-semibold text-zinc-400 dark:text-zinc-500">{{ __('Tutup') }}</p>
                             <p class="font-bold text-zinc-700 dark:text-zinc-200">
                                 {{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}
                             </p>

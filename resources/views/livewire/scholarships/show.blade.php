@@ -14,8 +14,7 @@
         </x-actions.link-button>
     </div>
 
-    <section class="sk-rise relative overflow-hidden rounded-4xl bg-linear-to-br from-brand-teal to-brand-teal-deep p-6 text-white shadow-soft sm:p-8" data-test="scholarship-detail">
-        <div class="pointer-events-none absolute -top-20 -right-14 size-56 rounded-full bg-brand-amber/25 blur-3xl" aria-hidden="true"></div>
+    <section class="sk-rise relative overflow-hidden rounded-[28px] bg-brand-teal-deep p-6 text-white sm:p-8" data-test="scholarship-detail">
 
         <div class="relative z-10 flex flex-col gap-5">
             <div class="flex flex-wrap items-center gap-2">
@@ -48,12 +47,12 @@
             </div>
 
             <div class="flex items-center gap-4 sm:gap-5">
-                <div class="size-20 shrink-0 overflow-hidden rounded-3xl bg-white/90 shadow-soft ring-2 ring-white/30 sm:size-24">
+                <div class="size-20 shrink-0 overflow-hidden rounded-3xl bg-white/90 shadow-card ring-2 ring-white/30 sm:size-24">
                     <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $scholarship->isOpen()" />
                 </div>
 
                 <div class="min-w-0">
-                    <h1 class="text-3xl font-extrabold tracking-tight break-words sm:text-4xl">{{ $scholarship->scholarship_name }}</h1>
+                    <h1 class="text-3xl font-extrabold break-words sm:text-4xl">{{ $scholarship->scholarship_name }}</h1>
                     @if (filled($scholarship->institution))
                         <p class="mt-1.5 text-sm text-white/80 sm:text-base">{{ $scholarship->institution }}</p>
                     @endif
@@ -83,15 +82,15 @@
 
             <div class="grid gap-3 sm:grid-cols-3">
                 <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                    <p class="text-[0.6875rem] font-semibold tracking-wide text-white/70 uppercase">{{ __('Dibuka') }}</p>
+                    <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Dibuka') }}</p>
                     <p class="mt-0.5 text-sm font-bold text-white">{{ $scholarship->opening_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
                 </div>
                 <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                    <p class="text-[0.6875rem] font-semibold tracking-wide text-white/70 uppercase">{{ __('Ditutup') }}</p>
+                    <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Ditutup') }}</p>
                     <p class="mt-0.5 text-sm font-bold text-white">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
                 </div>
                 <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                    <p class="text-[0.6875rem] font-semibold tracking-wide text-white/70 uppercase">{{ __('Sisa hari') }}</p>
+                    <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Sisa hari') }}</p>
                     <p class="mt-0.5 text-sm font-bold text-white">{{ $days === null ? '—' : __(':days hari', ['days' => $days]) }}</p>
                 </div>
             </div>

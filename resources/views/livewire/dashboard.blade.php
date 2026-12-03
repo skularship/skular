@@ -130,8 +130,6 @@
                     @endphp
 
                     <div class="spotlight relative overflow-hidden rounded-[28px] bg-brand-teal p-6 text-white shadow-card sm:p-7" data-test="active-scholarship">
-                        <div class="pointer-events-none absolute -top-20 -right-16 size-56 rounded-full bg-brand-amber/25 blur-3xl" aria-hidden="true"></div>
-                        <div class="pointer-events-none absolute -bottom-24 -left-10 size-48 rounded-full bg-brand-teal-light/30 blur-3xl" aria-hidden="true"></div>
 
                         <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                             <div class="min-w-0">

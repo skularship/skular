@@ -1,18 +1,17 @@
 {{-- "Beasiswa Saya" tracker (App\Livewire\Scholarships\Tracker): status, proof upload and result per selected scholarship. --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
-    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-            <x-ui.pill variant="brand" icon="document-arrow-up">{{ __('Tracker pendaftaran') }}</x-ui.pill>
-            <x-display.heading level="1" size="2xl" class="mt-3">{{ __('Beasiswa Saya') }}</x-display.heading>
-            <x-display.text class="mt-1 text-zinc-500 dark:text-zinc-400">
-                {{ __('Udah resmi daftar di web penyelenggara? Upload bukti submit-nya di sini, terus update hasilnya pas pengumuman keluar ya!') }}
-            </x-display.text>
-        </div>
-
-        <x-actions.link-button :href="route('profiling.recommendation')" wire:navigate variant="outline" icon="magnifying-glass">
-            {{ __('Tambah beasiswa') }}
-        </x-actions.link-button>
-    </header>
+    <x-ui.page-hero
+        tone="amber"
+        :eyebrow="__('Tracker pendaftaran')"
+        :title="__('Beasiswa Saya')"
+        :sub="__('Udah daftar di situs penyelenggara? Upload bukti submit-nya di sini, terus update hasilnya pas pengumuman keluar ya.')"
+    >
+        <x-slot:actions>
+            <x-actions.link-button :href="route('profiling.recommendation')" wire:navigate variant="outline" icon="magnifying-glass">
+                {{ __('Tambah beasiswa') }}
+            </x-actions.link-button>
+        </x-slot:actions>
+    </x-ui.page-hero>
 
     @if ($applications->isEmpty())
         <x-ui.empty-state
@@ -246,7 +245,7 @@
                             <x-icons.app-icon name="trophy" class="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                             <div>
                                 <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                                    {{ __('Selamat, kamu diterima! 🎉') }}
+                                    {{ __('Selamat, kamu diterima!') }}
                                 </p>
                                 <p class="mt-1 text-sm text-emerald-700/90 dark:text-emerald-300/90">
                                     {{ __('Bagikan kabar bahagiamu dengan twibbon Skular, lalu tetapkan rencana studimu.') }}

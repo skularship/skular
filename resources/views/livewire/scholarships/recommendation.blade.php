@@ -26,6 +26,7 @@
         </template>
 
         <x-ui.section-heading
+            hero="amber"
             :eyebrow="__('Rekomendasi personal')"
             eyebrow-icon="academic-cap"
             level="1"
@@ -89,7 +90,7 @@
                                 <label
                                     for="{{ $checkbox_id }}"
                                     @class([
-                                        'absolute top-2 left-2 z-20 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white/95 py-1.5 ps-2 pe-3 text-xs font-bold text-zinc-800 shadow-soft',
+                                        'absolute top-2 left-2 z-20 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white/95 py-1.5 ps-2 pe-3 text-xs font-bold text-zinc-800 shadow-card',
                                         'cursor-pointer' => $scholarship->is_open,
                                         'cursor-not-allowed text-zinc-500' => ! $scholarship->is_open,
                                     ])
@@ -118,7 +119,7 @@
                                         type="button"
                                         wire:click="makePrimary({{ $scholarship->id }})"
                                         @class([
-                                            'absolute top-2 right-2 z-20 flex size-9 items-center justify-center rounded-full shadow-soft transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal',
+                                            'absolute top-2 right-2 z-20 flex size-9 items-center justify-center rounded-full shadow-card transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal',
                                             'bg-brand-gold text-brand-ink' => $is_primary,
                                             'bg-white/95 text-zinc-500 hover:text-brand-orange' => ! $is_primary,
                                         ])
@@ -131,7 +132,7 @@
                                     </button>
                                 @endif
 
-                                <x-ui.pill :variant="$tier_variant" class="absolute bottom-2 left-2 z-10 shadow-soft" data-test="match-tier">
+                                <x-ui.pill :variant="$tier_variant" class="absolute bottom-2 left-2 z-10 shadow-card" data-test="match-tier">
                                     {{ $match->tier->label() }}
                                 </x-ui.pill>
                             </div>
