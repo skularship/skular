@@ -54,8 +54,8 @@
                         </div>
 
                         <div>
-                            <p class="text-lg font-semibold text-zinc-900 dark:text-white">{{ $scholarship?->scholarship_name }}</p>
-                            <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $scholarship?->institution }}</p>
+                            <p class="text-lg font-semibold text-zinc-900">{{ $scholarship?->scholarship_name }}</p>
+                            <p class="text-sm text-zinc-500">{{ $scholarship?->institution }}</p>
                         </div>
 
                         <div class="flex flex-wrap gap-2">
@@ -74,7 +74,7 @@
                             href="{{ $scholarship->link }}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-brand-teal hover:text-brand-teal dark:border-zinc-700 dark:text-zinc-300"
+                            class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-brand-teal hover:text-brand-teal"
                         >
                             <x-icons.app-icon name="arrow-up-right" class="size-3.5" />
                             {{ __('Situs resmi') }}
@@ -82,13 +82,13 @@
                     @endif
                 </div>
 
-                <ol class="flex flex-wrap gap-x-6 gap-y-2 border-y border-zinc-100 py-3 text-xs dark:border-zinc-700">
+                <ol class="flex flex-wrap gap-x-6 gap-y-2 border-y border-zinc-100 py-3 text-xs">
                     @foreach ([
                         ['label' => __('Dipilih'), 'date' => $application->selected_at, 'done' => true],
                         ['label' => __('Pendaftaran dikonfirmasi'), 'date' => $application->submitted_at, 'done' => $application->submitted_at !== null],
                         ['label' => __('Hasil dilaporkan'), 'date' => $application->result_reported_at, 'done' => $application->result_reported_at !== null],
                     ] as $step)
-                        <li class="inline-flex items-center gap-1.5 {{ $step['done'] ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-400 dark:text-zinc-500' }}">
+                        <li class="inline-flex items-center gap-1.5 {{ $step['done'] ? 'text-emerald-600 ' : 'text-zinc-400 ' }}">
                             <x-icons.app-icon :name="$step['done'] ? 'check-circle' : 'minus-circle'" class="size-3.5" />
                             <span class="font-medium">{{ $step['label'] }}</span>
                             @if ($step['date'] !== null)
@@ -99,8 +99,8 @@
                 </ol>
 
                 @if ($application->hasSubmissionProof())
-                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-zinc-50 px-4 py-3 text-sm dark:bg-zinc-900/40">
-                        <span class="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-zinc-50 px-4 py-3 text-sm">
+                        <span class="inline-flex items-center gap-2 text-zinc-600">
                             <x-icons.app-icon name="photo" class="size-4 text-emerald-500" />
                             {{ __('Bukti screenshot tersimpan') }}
                             @if (filled($application->submission_note))
@@ -110,7 +110,7 @@
 
                         <a
                             href="{{ route('applications.proof', $application) }}"
-                            class="inline-flex items-center gap-1.5 font-medium text-brand-teal transition hover:underline dark:text-brand-teal-light"
+                            class="inline-flex items-center gap-1.5 font-medium text-brand-teal transition hover:underline"
                         >
                             <x-icons.app-icon name="document-arrow-up" class="size-3.5" />
                             {{ __('Unduh bukti') }}
@@ -122,14 +122,14 @@
                     @if ($is_confirming)
                         <form wire:submit.prevent="confirmSubmission" class="flex flex-col gap-4 rounded-xl border border-brand-teal/25 bg-brand-teal/5 p-4" data-test="confirm-form">
                             <div>
-                                <p class="text-sm font-semibold text-zinc-900 dark:text-white">{{ __('Sudah mengirim pendaftaran di situs beasiswa?') }}</p>
-                                <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
+                                <p class="text-sm font-semibold text-zinc-900">{{ __('Sudah mengirim pendaftaran di situs beasiswa?') }}</p>
+                                <p class="mt-1 text-sm text-zinc-600">
                                     {{ __('Unggah screenshot halaman konfirmasi pendaftaranmu sebagai bukti.') }}
                                 </p>
                             </div>
 
                             <div>
-                                <label for="proof-{{ $application->id }}" class="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                                <label for="proof-{{ $application->id }}" class="mb-1.5 block text-sm font-medium text-zinc-700">
                                     {{ __('Screenshot bukti pendaftaran') }}
                                     <span class="text-xs font-medium text-red-500">{{ __('wajib') }}</span>
                                 </label>
@@ -139,18 +139,18 @@
                                     type="file"
                                     accept="image/*"
                                     wire:model="proof"
-                                    class="block w-full cursor-pointer rounded-lg border border-dashed border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-600 file:mr-3 file:rounded-md file:border-0 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-zinc-700 hover:border-brand-teal dark:border-zinc-600 dark:bg-zinc-900/40 dark:text-zinc-300 dark:file:bg-zinc-700 dark:file:text-zinc-200"
+                                    class="block w-full cursor-pointer rounded-lg border border-dashed border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-600 file:mr-3 file:rounded-md file:border-0 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-zinc-700 hover:border-brand-teal"
                                 >
 
-                                <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{{ __('Format JPG/PNG/WEBP, maksimal 5 MB.') }}</p>
+                                <p class="mt-1 text-xs text-zinc-500">{{ __('Format JPG/PNG/WEBP, maksimal 5 MB.') }}</p>
 
                                 @error('proof')
-                                    <p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                    <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
-                                <label for="note-{{ $application->id }}" class="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                                <label for="note-{{ $application->id }}" class="mb-1.5 block text-sm font-medium text-zinc-700">
                                     {{ __('Catatan (opsional)') }}
                                 </label>
                                 <input
@@ -159,11 +159,11 @@
                                     wire:model="note"
                                     maxlength="500"
                                     placeholder="{{ __('Contoh: sudah submit lewat portal pukul 14.30.') }}"
-                                    class="block h-11 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-700 shadow-none transition focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-accent focus:ring-offset-accent-foreground sm:h-10 sm:text-sm dark:border-zinc-600 dark:bg-white/10 dark:text-zinc-300"
+                                    class="block h-11 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-700 shadow-none transition focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-accent focus:ring-offset-accent-foreground sm:h-10 sm:text-sm"
                                 >
 
                                 @error('note')
-                                    <p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                    <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
 
@@ -182,7 +182,7 @@
                         </form>
                     @else
                         <div class="flex flex-wrap items-center justify-between gap-3">
-                            <p class="text-sm text-zinc-600 dark:text-zinc-300">
+                            <p class="text-sm text-zinc-600">
                                 {{ __('Belum konfirmasi pendaftaran untuk beasiswa ini.') }}
                             </p>
 
@@ -197,8 +197,8 @@
                     @if ($is_reporting)
                         <div class="flex flex-col gap-4 rounded-xl border border-brand-teal/25 bg-brand-teal/5 p-4" data-test="report-form">
                             <div>
-                                <p class="text-sm font-semibold text-zinc-900 dark:text-white">{{ __('Bagaimana hasil pendaftaranmu?') }}</p>
-                                <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
+                                <p class="text-sm font-semibold text-zinc-900">{{ __('Bagaimana hasil pendaftaranmu?') }}</p>
+                                <p class="mt-1 text-sm text-zinc-600">
                                     {{ __('Pilih satu. Keputusan bisa diperbarui kapan saja lewat halaman ini.') }}
                                 </p>
                             </div>
@@ -229,8 +229,8 @@
                             </div>
                         </div>
                     @else
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-700">
-                            <p class="text-sm text-zinc-600 dark:text-zinc-300">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4">
+                            <p class="text-sm text-zinc-600">
                                 {{ __('Pendaftaran sudah dikonfirmasi. Laporkan hasilnya begitu pengumuman keluar.') }}
                             </p>
 
@@ -240,14 +240,14 @@
                         </div>
                     @endif
                 @elseif ($application->result === \App\Enums\ApplicationResult::Accepted)
-                    <div class="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-500/30 dark:bg-emerald-950" data-test="accepted-state">
+                    <div class="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4" data-test="accepted-state">
                         <div class="flex items-start gap-3">
-                            <x-icons.app-icon name="trophy" class="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            <x-icons.app-icon name="trophy" class="mt-0.5 size-5 shrink-0 text-emerald-600" />
                             <div>
-                                <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                                <p class="text-sm font-semibold text-emerald-700">
                                     {{ __('Selamat, kamu diterima!') }}
                                 </p>
-                                <p class="mt-1 text-sm text-emerald-700/90 dark:text-emerald-300/90">
+                                <p class="mt-1 text-sm text-emerald-700/90">
                                     {{ __('Bagikan kabar bahagiamu dengan twibbon Skular, lalu tetapkan rencana studimu.') }}
                                 </p>
                             </div>
@@ -260,13 +260,13 @@
                         </div>
                     </div>
                 @elseif ($application->result === \App\Enums\ApplicationResult::Rejected)
-                    <div class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-500/30 dark:bg-amber-950" data-test="rejected-state">
-                        <x-icons.app-icon name="fire" class="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" />
+                    <div class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4" data-test="rejected-state">
+                        <x-icons.app-icon name="fire" class="mt-0.5 size-5 shrink-0 text-amber-600" />
                         <div>
-                            <p class="text-sm font-semibold text-amber-800 dark:text-amber-200">
+                            <p class="text-sm font-semibold text-amber-800">
                                 {{ __('Terima kasih sudah melapor. Belum berhasil kali ini.') }}
                             </p>
-                            <p class="mt-1 text-sm text-amber-800/90 dark:text-amber-200/90">
+                            <p class="mt-1 text-sm text-amber-800/90">
                                 {{ __('Evaluasi feedback AI dan perbaiki bagian yang kurang, lalu coba beasiswa berikutnya. Banyak mentee berhasil di percobaan kedua.') }}
                             </p>
                         </div>

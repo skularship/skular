@@ -60,7 +60,7 @@
                 {{ $user->name }}
             </span>
 
-            <span class="flex size-8 shrink-0 items-center justify-center text-zinc-400 transition group-hover:text-zinc-800 dark:text-white/80 dark:group-hover:text-white">
+            <span class="flex size-8 shrink-0 items-center justify-center text-zinc-400 transition group-hover:text-zinc-800">
                 <x-icons.app-icon name="chevron-down" variant="m" class="size-4 transition-transform duration-200" x-bind:class="open ? 'rotate-180' : ''" />
             </span>
         </button>

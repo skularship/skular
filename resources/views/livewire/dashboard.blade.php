@@ -116,8 +116,8 @@
             {{-- C. Current scholarship spotlight --}}
             <section class="flex flex-col gap-4">
                 <div class="flex items-center justify-between gap-3">
-                    <h2 class="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">{{ __('Beasiswa yang sedang disiapkan') }}</h2>
-                    <a href="{{ route('scholarships.tracker') }}" wire:navigate class="text-sm font-semibold text-brand-teal transition hover:underline dark:text-brand-teal-light">
+                    <h2 class="text-lg font-bold tracking-tight text-zinc-900">{{ __('Beasiswa yang sedang disiapkan') }}</h2>
+                    <a href="{{ route('scholarships.tracker') }}" wire:navigate class="text-sm font-semibold text-brand-teal transition hover:underline">
                         {{ __('Kelola semua') }}
                     </a>
                 </div>
@@ -217,14 +217,14 @@
                 @endif
 
                 {{-- D. Next best action --}}
-                <div class="relative overflow-hidden rounded-3xl border border-brand-amber/45 bg-brand-amber/12 p-5 shadow-card dark:border-brand-amber/25 dark:bg-brand-amber/5" data-test="next-best-action">
+                <div class="relative overflow-hidden rounded-3xl border border-brand-amber/45 bg-brand-amber/12 p-5 shadow-card" data-test="next-best-action">
                     <div class="flex items-start gap-4">
                         <x-ui.icon-badge :icon="$next_action['icon']" tone="amber" size="lg" solid />
 
                         <div class="min-w-0 flex-1">
-                            <p class="text-xs font-bold text-brand-gold dark:text-brand-amber">{{ __('Langkah berikutnya') }}</p>
-                            <p class="mt-1 text-base font-bold text-zinc-900 dark:text-white">{{ $next_action['title'] }}</p>
-                            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">{{ $next_action['description'] }}</p>
+                            <p class="text-xs font-bold text-brand-gold">{{ __('Langkah berikutnya') }}</p>
+                            <p class="mt-1 text-base font-bold text-zinc-900">{{ $next_action['title'] }}</p>
+                            <p class="mt-1 text-sm text-zinc-600">{{ $next_action['description'] }}</p>
 
                             @if ($next_action['action'] === 'advance')
                                 <x-actions.button
@@ -241,7 +241,7 @@
                                 <x-loading.inline loading="dashboard.advance" target="advanceToNextScholarship" class="mt-2" />
 
                                 @error('transition')
-                                    <p class="mt-2 text-xs font-semibold text-red-600 dark:text-red-400">{{ $message }}</p>
+                                    <p class="mt-2 text-xs font-semibold text-red-600">{{ $message }}</p>
                                 @enderror
                             @elseif ($next_action['url'])
                                 <x-actions.link-button :href="$next_action['url']" wire:navigate iconTrailing="arrow-right" class="mt-4">
@@ -254,30 +254,30 @@
 
                 {{-- D2. Path transition summary --}}
                 @if ($path_completed)
-                    <div class="rounded-3xl border border-brand-teal/20 bg-white p-5 shadow-card dark:border-white/10 dark:bg-zinc-800/60" data-test="path-transition">
+                    <div class="rounded-3xl border border-brand-teal/20 bg-white p-5 shadow-card" data-test="path-transition">
                         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                             <div class="min-w-0">
-                                <p class="text-xs font-bold text-brand-teal dark:text-brand-teal-light">{{ __('Jalur selesai') }}</p>
-                                <p class="mt-1 text-base font-bold text-zinc-900 dark:text-white">
+                                <p class="text-xs font-bold text-brand-teal">{{ __('Jalur selesai') }}</p>
+                                <p class="mt-1 text-base font-bold text-zinc-900">
                                     {{ __('Persiapan :name tuntas.', ['name' => $active_application->scholarship?->scholarship_name ?? __('beasiswa ini')]) }}
                                 </p>
-                                <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
+                                <p class="mt-1 text-sm text-zinc-600">
                                     {{ __(':core Modul Inti yang sudah kamu selesaikan tetap selesai dan dipakai bersama. Kamu tidak perlu mengulanginya.', ['core' => $summary->core_completed_modules]) }}
                                 </p>
                             </div>
 
                             <div class="shrink-0 rounded-2xl bg-brand-mint-soft/70 px-4 py-3 text-center">
-                                <p class="text-2xl font-extrabold text-brand-teal dark:text-brand-teal-light">100%</p>
-                                <p class="text-[0.625rem] font-semibold text-zinc-500 dark:text-zinc-400">{{ __('Jalur ini') }}</p>
+                                <p class="text-2xl font-extrabold text-brand-teal">100%</p>
+                                <p class="text-[0.625rem] font-semibold text-zinc-500">{{ __('Jalur ini') }}</p>
                             </div>
                         </div>
 
                         @if ($next_application)
                             <div class="mt-4 rounded-2xl border border-brand-teal/15 bg-brand-teal/5 p-4">
-                                <p class="text-sm font-bold text-zinc-900 dark:text-white">
+                                <p class="text-sm font-bold text-zinc-900">
                                     {{ __('Berikutnya: :name', ['name' => $next_application->scholarship?->scholarship_name ?? __('beasiswa berikutnya')]) }}
                                 </p>
-                                <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                                <p class="mt-1 text-xs text-zinc-500">
                                     @if ($next_template_count === 0)
                                         {{ __('Belum ada modul Template untuk beasiswa ini. Tim Skular sedang menyiapkannya.') }}
                                     @else
@@ -286,7 +286,7 @@
                                 </p>
                             </div>
                         @else
-                            <p class="mt-4 rounded-2xl bg-zinc-50 px-4 py-3 text-sm text-zinc-600 dark:bg-white/5 dark:text-zinc-300">
+                            <p class="mt-4 rounded-2xl bg-zinc-50 px-4 py-3 text-sm text-zinc-600">
                                 {{ __('Tidak ada beasiswa lain di antreanmu saat ini. Riwayat dan fondasi belajarmu tetap tersimpan.') }}
                             </p>
                         @endif
@@ -300,8 +300,8 @@
                             <x-ui.icon-badge :icon="$next_event->type->icon()" tone="teal" size="lg" />
                             <div>
                                 <p class="text-sm font-bold text-brand-teal">{{ __('Acara berikutnya untukmu') }}</p>
-                                <p class="mt-1 text-lg font-extrabold text-zinc-900 dark:text-white">{{ $next_event->title }}</p>
-                                <p class="mt-1 text-base text-zinc-700 dark:text-zinc-300">{{ $next_event->startsAtLabel() }}</p>
+                                <p class="mt-1 text-lg font-extrabold text-zinc-900">{{ $next_event->title }}</p>
+                                <p class="mt-1 text-base text-zinc-700">{{ $next_event->startsAtLabel() }}</p>
                             </div>
                         </div>
 
@@ -314,12 +314,12 @@
                 {{-- E. Scholarship queue --}}
                 @if ($queue->count() > 1)
                     <x-ui.card padding="none" class="overflow-hidden" data-test="scholarship-queue">
-                        <div class="flex items-center justify-between gap-3 border-b border-brand-teal/10 px-5 py-4 dark:border-white/10">
-                            <p class="text-sm font-bold text-zinc-900 dark:text-white">{{ __('Antrean beasiswamu') }}</p>
-                            <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">{{ __('Diurutkan deadline terdekat') }}</span>
+                        <div class="flex items-center justify-between gap-3 border-b border-brand-teal/10 px-5 py-4">
+                            <p class="text-sm font-bold text-zinc-900">{{ __('Antrean beasiswamu') }}</p>
+                            <span class="text-xs font-medium text-zinc-500">{{ __('Diurutkan deadline terdekat') }}</span>
                         </div>
 
-                        <ol class="flex flex-col divide-y divide-brand-teal/8 dark:divide-white/10">
+                        <ol class="flex flex-col divide-y divide-brand-teal/8">
                             @foreach ($queue as $index => $application)
                                 @php $is_active = $active_application && $application->id === $active_application->id; @endphp
 
@@ -327,14 +327,14 @@
                                     <span @class([
                                         'flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold',
                                         'bg-brand-gold text-brand-ink shadow-card' => $is_active,
-                                        'bg-zinc-100 text-zinc-500 dark:bg-white/10 dark:text-zinc-300' => ! $is_active,
+                                        'bg-zinc-100 text-zinc-500' => ! $is_active,
                                     ])>{{ $index + 1 }}</span>
 
                                     <div class="min-w-0 flex-1">
-                                        <p class="text-sm font-semibold break-words text-zinc-800 dark:text-zinc-100">
+                                        <p class="text-sm font-semibold break-words text-zinc-800">
                                             {{ $application->scholarship?->scholarship_name }}
                                         </p>
-                                        <p class="text-xs text-zinc-500 dark:text-zinc-400">
+                                        <p class="text-xs text-zinc-500">
                                             {{ __('Tutup') }} {{ $application->scholarship?->closing_date?->translatedFormat('d M Y') ?? '—' }}
                                         </p>
                                     </div>
@@ -449,17 +449,17 @@
 
             {{-- Quick access --}}
             <section class="flex flex-col gap-3">
-                <h2 class="text-sm font-bold text-zinc-500 dark:text-zinc-400">{{ __('Akses cepat') }}</h2>
+                <h2 class="text-sm font-bold text-zinc-500">{{ __('Akses cepat') }}</h2>
 
                 <div class="grid grid-cols-2 gap-3">
                     @foreach ($quick_links as $link)
                         <a
                             href="{{ $link['url'] }}"
                             wire:navigate
-                            class="sk-lift group flex flex-col gap-3 rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-card dark:border-white/10 dark:bg-zinc-800/60"
+                            class="sk-lift group flex flex-col gap-3 rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-card"
                         >
                             <x-ui.icon-badge :icon="$link['icon']" :tone="$link['tone']" />
-                            <span class="text-sm font-semibold text-zinc-800 group-hover:text-brand-teal dark:text-zinc-100 dark:group-hover:text-brand-teal-light">
+                            <span class="text-sm font-semibold text-zinc-800 group-hover:text-brand-teal">
                                 {{ $link['label'] }}
                             </span>
                         </a>
@@ -473,15 +473,15 @@
 
             @if ($completed_paths->isNotEmpty())
                 <x-ui.card class="flex flex-col gap-2" data-test="completed-paths">
-                    <p class="text-sm font-bold text-zinc-900 dark:text-white">{{ __('Riwayat jalur belajar') }}</p>
-                    <p class="text-xs text-zinc-500 dark:text-zinc-400">{{ __('Jalur yang sudah selesai tetap tersimpan beserta jawaban dan feedback-nya.') }}</p>
+                    <p class="text-sm font-bold text-zinc-900">{{ __('Riwayat jalur belajar') }}</p>
+                    <p class="text-xs text-zinc-500">{{ __('Jalur yang sudah selesai tetap tersimpan beserta jawaban dan feedback-nya.') }}</p>
 
-                    <ul class="flex flex-col divide-y divide-brand-teal/8 dark:divide-white/10">
+                    <ul class="flex flex-col divide-y divide-brand-teal/8">
                         @foreach ($completed_paths as $application)
                             <li class="flex items-center justify-between gap-2 py-2.5">
                                 <div class="min-w-0 flex-1">
-                                    <p class="break-words text-sm text-zinc-700 dark:text-zinc-200">{{ $application->scholarship?->scholarship_name }}</p>
-                                    <p class="text-xs text-zinc-500 dark:text-zinc-400">{{ $application->learning_completed_at?->translatedFormat('d M Y') }}</p>
+                                    <p class="break-words text-sm text-zinc-700">{{ $application->scholarship?->scholarship_name }}</p>
+                                    <p class="text-xs text-zinc-500">{{ $application->learning_completed_at?->translatedFormat('d M Y') }}</p>
                                 </div>
                                 <x-ui.pill variant="success" icon="check">{{ __('Selesai') }}</x-ui.pill>
                             </li>
@@ -492,14 +492,14 @@
 
             @if ($completed_applications->isNotEmpty())
                 <x-ui.card class="flex flex-col gap-2" data-test="completed-applications">
-                    <p class="text-sm font-bold text-zinc-900 dark:text-white">{{ __('Sudah selesai diproses') }}</p>
+                    <p class="text-sm font-bold text-zinc-900">{{ __('Sudah selesai diproses') }}</p>
 
-                    <ul class="flex flex-col divide-y divide-brand-teal/8 dark:divide-white/10">
+                    <ul class="flex flex-col divide-y divide-brand-teal/8">
                         @foreach ($completed_applications as $application)
                             <li class="flex items-center justify-between gap-2 py-2.5">
                                 <div class="min-w-0 flex-1">
-                                    <p class="break-words text-sm text-zinc-700 dark:text-zinc-200">{{ $application->scholarship?->scholarship_name }}</p>
-                                    <p class="text-xs text-zinc-500 dark:text-zinc-400">{{ $application->result_reported_at?->translatedFormat('d M Y') }}</p>
+                                    <p class="break-words text-sm text-zinc-700">{{ $application->scholarship?->scholarship_name }}</p>
+                                    <p class="text-xs text-zinc-500">{{ $application->result_reported_at?->translatedFormat('d M Y') }}</p>
                                 </div>
                                 <x-ui.pill :variant="($application->result?->getColor() ?? 'neutral')">
                                     {{ $application->result?->label() ?? '—' }}

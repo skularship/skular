@@ -29,14 +29,14 @@
     @endif
 
     @if (! $has_profile)
-        <section class="sk-rise rounded-[28px] border-2 border-brand-teal/25 bg-white p-6 shadow-card sm:p-8 dark:bg-zinc-800/60" data-tour="match-cta" data-test="match-cta">
+        <section class="sk-rise rounded-[28px] border-2 border-brand-teal/25 bg-white p-6 shadow-card sm:p-8" data-tour="match-cta" data-test="match-cta">
             <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-start gap-4">
                     <x-ui.icon-badge icon="sparkles" tone="amber" size="lg" solid />
 
                     <div class="max-w-xl">
-                        <h2 class="text-xl font-extrabold text-zinc-900 sm:text-2xl dark:text-white">{{ __('Bingung pilih yang mana?') }}</h2>
-                        <p class="mt-2 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+                        <h2 class="text-xl font-extrabold text-zinc-900 sm:text-2xl">{{ __('Bingung pilih yang mana?') }}</h2>
+                        <p class="mt-2 text-base leading-relaxed text-zinc-700">
                             {{ __('Jawab beberapa pertanyaan singkat, nanti Skular carikan beasiswa yang paling cocok untukmu.') }}
                         </p>
                     </div>
@@ -55,8 +55,8 @@
             </div>
         </section>
     @else
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-brand-teal/15 bg-white px-5 py-4 dark:bg-zinc-800/60" data-tour="match-cta" data-test="my-recommendations">
-            <p class="text-base text-zinc-700 dark:text-zinc-300">{{ __('Skular sudah mencarikan beasiswa yang cocok dengan profilmu.') }}</p>
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-brand-teal/15 bg-white px-5 py-4" data-tour="match-cta" data-test="my-recommendations">
+            <p class="text-base text-zinc-700">{{ __('Skular sudah mencarikan beasiswa yang cocok dengan profilmu.') }}</p>
 
             <x-actions.button type="button" size="lg" variant="outline" icon="sparkles" wire:click="findMatches">
                 {{ __('Lihat rekomendasiku') }}
@@ -68,7 +68,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
                 <x-ui.icon-badge icon="funnel" tone="teal" size="sm" />
-                <p class="text-base font-bold text-zinc-900 dark:text-white">{{ __('Filter & pencarian') }}</p>
+                <p class="text-base font-bold text-zinc-900">{{ __('Filter & pencarian') }}</p>
             </div>
 
             @if ($has_search || $has_filters)
@@ -80,19 +80,19 @@
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <label class="flex flex-col gap-1.5 lg:col-span-2">
-                <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Cari') }}</span>
+                <span class="text-sm font-semibold text-zinc-700">{{ __('Cari') }}</span>
                 <input
                     type="search"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Nama beasiswa atau institusi...') }}"
-                    class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent dark:border-zinc-600 dark:bg-white/10 dark:text-zinc-200"
+                    class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent"
                     data-test="search-input"
                 >
             </label>
 
             <label class="flex flex-col gap-1.5">
-                <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Jenjang') }}</span>
-                <select wire:model.live="level" class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent dark:border-zinc-600 dark:bg-white/10 dark:text-zinc-200">
+                <span class="text-sm font-semibold text-zinc-700">{{ __('Jenjang') }}</span>
+                <select wire:model.live="level" class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent">
                     <option value="">{{ __('Semua jenjang') }}</option>
                     @foreach ($levels as $option)
                         <option value="{{ $option->value }}">{{ $option->label() }}</option>
@@ -101,8 +101,8 @@
             </label>
 
             <label class="flex flex-col gap-1.5">
-                <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Cakupan') }}</span>
-                <select wire:model.live="scope" class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent dark:border-zinc-600 dark:bg-white/10 dark:text-zinc-200">
+                <span class="text-sm font-semibold text-zinc-700">{{ __('Cakupan') }}</span>
+                <select wire:model.live="scope" class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent">
                     <option value="">{{ __('Semua cakupan') }}</option>
                     @foreach ($scopes as $option)
                         <option value="{{ $option->value }}">{{ $option->label() }}</option>
@@ -111,8 +111,8 @@
             </label>
 
             <label class="flex flex-col gap-1.5">
-                <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Lokasi') }}</span>
-                <select wire:model.live="location" class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent dark:border-zinc-600 dark:bg-white/10 dark:text-zinc-200">
+                <span class="text-sm font-semibold text-zinc-700">{{ __('Lokasi') }}</span>
+                <select wire:model.live="location" class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent">
                     <option value="">{{ __('Semua lokasi') }}</option>
                     @foreach ($locations as $option)
                         <option value="{{ $option }}">{{ $option }}</option>
@@ -121,8 +121,8 @@
             </label>
 
             <label class="flex flex-col gap-1.5">
-                <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Urutkan') }}</span>
-                <select wire:model.live="sort" class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent dark:border-zinc-600 dark:bg-white/10 dark:text-zinc-200">
+                <span class="text-sm font-semibold text-zinc-700">{{ __('Urutkan') }}</span>
+                <select wire:model.live="sort" class="block h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-800 focus:outline-hidden focus:ring-2 focus:ring-accent">
                     <option value="deadline">{{ __('Deadline terdekat') }}</option>
                     <option value="name">{{ __('Nama A-Z') }}</option>
                 </select>
@@ -130,7 +130,7 @@
 
             <label class="flex min-h-11 cursor-pointer items-center gap-3 self-end sm:col-span-2">
                 <input type="checkbox" wire:model.live="include_closed" class="size-5 rounded border-zinc-300 text-brand-teal focus:ring-brand-teal">
-                <span class="text-base text-zinc-700 dark:text-zinc-300">{{ __('Tampilkan yang sudah ditutup') }}</span>
+                <span class="text-base text-zinc-700">{{ __('Tampilkan yang sudah ditutup') }}</span>
             </label>
         </div>
 
@@ -190,9 +190,9 @@
                     </div>
 
                     <div class="flex-1">
-                        <h3 class="text-base font-bold break-words text-zinc-900 dark:text-white">{{ $scholarship->scholarship_name }}</h3>
+                        <h3 class="text-base font-bold break-words text-zinc-900">{{ $scholarship->scholarship_name }}</h3>
                         @if (filled($scholarship->institution))
-                            <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $scholarship->institution }}</p>
+                            <p class="text-sm text-zinc-500">{{ $scholarship->institution }}</p>
                         @endif
 
                         <div class="mt-3 flex flex-wrap gap-2">
@@ -210,7 +210,7 @@
                         @if ($scholarship->hasKeyBenefits())
                             <ul class="mt-3 flex flex-col gap-1.5">
                                 @foreach (array_slice($scholarship->keyBenefits(), 0, 2) as $benefit)
-                                    <li class="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                                    <li class="flex items-start gap-2 text-xs text-zinc-600">
                                         <x-icons.app-icon name="gift" class="mt-0.5 size-3.5 shrink-0 text-brand-orange" />
                                         <span>{{ $benefit }}</span>
                                     </li>
@@ -219,10 +219,10 @@
                         @endif
                     </div>
 
-                    <div class="flex items-center justify-between gap-2 border-t border-brand-teal/10 pt-3 dark:border-white/10">
+                    <div class="flex items-center justify-between gap-2 border-t border-brand-teal/10 pt-3">
                         <div class="text-xs">
-                            <p class="font-semibold text-zinc-400 dark:text-zinc-500">{{ __('Tutup') }}</p>
-                            <p class="font-bold text-zinc-700 dark:text-zinc-200">
+                            <p class="font-semibold text-zinc-400">{{ __('Tutup') }}</p>
+                            <p class="font-bold text-zinc-700">
                                 {{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}
                             </p>
                         </div>

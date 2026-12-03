@@ -88,7 +88,7 @@
             </div>
         </form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
+        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600">
             <span>{{ __('Already have an account?') }}</span>
             <x-actions.link :href="route('login')" wire:navigate>{{ __('Log in') }}</x-actions.link>
         </div>

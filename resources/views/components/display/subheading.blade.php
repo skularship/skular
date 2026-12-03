@@ -14,5 +14,5 @@
 
 <div data-flux-subheading {{ $attributes->class([
     $sizeClasses,
-    'text-zinc-500 dark:text-white/70',
+    'text-zinc-500',
 ]) }}>{{ $slot }}</div>

@@ -7,21 +7,21 @@
 
 @php
     $variantClasses = match ($variant) {
-        'success' => 'border-green-200 bg-green-50 dark:border-green-500/30 dark:bg-green-950',
-        'warning' => 'border-amber-300 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-950',
-        default => 'border-red-200 bg-red-50 dark:border-red-500/30 dark:bg-red-950',
+        'success' => 'border-green-200 bg-green-50',
+        'warning' => 'border-amber-300 bg-amber-50',
+        default => 'border-red-200 bg-red-50',
     };
 
     $textClasses = match ($variant) {
-        'success' => 'text-green-700 dark:text-green-200',
-        'warning' => 'text-amber-800 dark:text-amber-200',
-        default => 'text-red-700 dark:text-red-200',
+        'success' => 'text-green-700',
+        'warning' => 'text-amber-800',
+        default => 'text-red-700',
     };
 
     $iconClasses = match ($variant) {
-        'success' => 'text-green-500 dark:text-green-400',
-        'warning' => 'text-amber-500 dark:text-amber-400',
-        default => 'text-red-500 dark:text-red-400',
+        'success' => 'text-green-500',
+        'warning' => 'text-amber-500',
+        default => 'text-red-500',
     };
 @endphp
 

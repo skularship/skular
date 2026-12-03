@@ -23,7 +23,7 @@
 @endphp
 
 <{{ $tag }} {{ $attributes->class([
-    'font-medium text-zinc-800 dark:text-white',
+    'font-medium text-zinc-800',
     $sizeClasses,
     '[&:has(+[data-flux-subheading])]:mb-2',
 ]) }}>{{ $slot }}</{{ $tag }}>

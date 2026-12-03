@@ -15,14 +15,14 @@
     };
 
     $colorClasses = match ($color) {
-        'red' => 'text-red-600 dark:text-red-400',
-        'green' => 'text-green-600 dark:text-green-500',
-        'lime' => 'text-lime-600 dark:text-lime-500',
-        'amber' => 'text-amber-600 dark:text-amber-500',
+        'red' => 'text-red-600',
+        'green' => 'text-green-600',
+        'lime' => 'text-lime-600',
+        'amber' => 'text-amber-600',
         default => match ($variant) {
-            'strong' => 'text-zinc-800 dark:text-white',
-            'subtle' => 'text-zinc-400 dark:text-white/50',
-            default => 'text-zinc-500 dark:text-white/70',
+            'strong' => 'text-zinc-800',
+            'subtle' => 'text-zinc-400',
+            default => 'text-zinc-500',
         },
     };
 @endphp

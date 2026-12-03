@@ -38,6 +38,6 @@
             {{ $errors->first($name) }}
         </p>
     @elseif (filled($hint))
-        <p class="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">{{ $hint }}</p>
+        <p class="mt-1.5 text-sm text-zinc-500">{{ $hint }}</p>
     @endif
 </div>

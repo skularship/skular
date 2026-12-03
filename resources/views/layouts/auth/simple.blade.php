@@ -5,14 +5,14 @@
         {{-- Authentication screens may be crawled and followed, never indexed. --}}
         @include('partials.head', ['robots' => $robots ?? 'noindex, follow'])
     </head>
-    <body class="min-h-screen bg-warm-cream antialiased dark:bg-neutral-950">
+    <body class="min-h-screen bg-warm-cream antialiased">
         @include('partials.cookie-consent')
 
         <div class="flex min-h-svh flex-col items-center justify-center gap-6 p-4 sm:p-6 md:p-10">
             <div class="flex w-full max-w-sm flex-col gap-2">
                 <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
                     <span class="mb-1 flex items-center justify-center rounded-md">
-                        <x-brand.app-logo-icon class="text-black dark:text-white" />
+                        <x-brand.app-logo-icon class="text-black" />
                     </span>
                     <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
                 </a>

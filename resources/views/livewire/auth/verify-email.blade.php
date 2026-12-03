@@ -6,7 +6,7 @@
         </x-display.text>
 
         @if (session('status') == 'verification-link-sent')
-            <x-display.text class="text-center font-medium text-green-600 dark:text-green-400">
+            <x-display.text class="text-center font-medium text-green-600">
                 {{ __('A new verification link has been sent to the email address you provided during registration.') }}
             </x-display.text>
         @endif

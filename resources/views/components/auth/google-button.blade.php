@@ -6,7 +6,7 @@
 @if ($configured)
     <a
         href="{{ route('auth.google.redirect') }}"
-        class="inline-flex h-10 w-full items-center justify-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+        class="inline-flex h-10 w-full items-center justify-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal"
         data-test="google-login-button"
     >
         <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">

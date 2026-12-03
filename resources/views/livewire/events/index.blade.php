@@ -21,7 +21,7 @@
                 @class([
                     'min-h-12 rounded-full px-6 text-base font-bold transition',
                     'bg-brand-gold text-brand-ink shadow-card' => $tab === $key,
-                    'border-2 border-zinc-300 bg-white text-zinc-700 hover:border-brand-teal/50 dark:border-zinc-600 dark:bg-zinc-800/60 dark:text-zinc-200' => $tab !== $key,
+                    'border-2 border-zinc-300 bg-white text-zinc-700 hover:border-brand-teal/50' => $tab !== $key,
                 ])
             >
                 {{ $label }}
@@ -68,9 +68,9 @@
                             @endif
                         </div>
 
-                        <h2 class="text-xl font-extrabold text-zinc-900 dark:text-white">{{ $event->title }}</h2>
+                        <h2 class="text-xl font-extrabold text-zinc-900">{{ $event->title }}</h2>
 
-                        <p class="flex items-start gap-2 text-base text-zinc-700 dark:text-zinc-300">
+                        <p class="flex items-start gap-2 text-base text-zinc-700">
                             <x-icons.app-icon name="calendar-days" class="mt-0.5 size-5 shrink-0 text-brand-teal" />
                             {{ $event->startsAtLabel() }}
                         </p>

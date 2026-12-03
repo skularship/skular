@@ -161,14 +161,6 @@
     }
 }
 
-@utility brand-gradient {
-    background-image: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-orange));
-}
-
-@utility card-brand {
-    background-image: linear-gradient(150deg, color-mix(in oklab, var(--color-brand-amber) 14%, white 86%), white 55%, color-mix(in oklab, var(--color-brand-teal) 7%, white 93%));
-}
-
 /* Alpine keeps pre-hydration panels out of the layout until it boots. */
 [x-cloak] {
     display: none !important;
@@ -474,63 +466,6 @@
     border-inline-start: 3px solid var(--color-brand-amber);
     padding-inline-start: 0.9rem;
     color: var(--color-zinc-600);
-}
-
-.dark .faq-answer strong,
-.dark .faq-answer b,
-.dark .faq-answer h3,
-.dark .faq-answer h4 {
-    color: var(--color-white);
-}
-
-.dark .faq-answer a {
-    color: var(--color-brand-teal-light);
-}
-
-.dark .faq-answer a:hover {
-    color: var(--color-brand-amber);
-}
-
-.dark .faq-answer blockquote {
-    color: var(--color-zinc-300);
-}
-
-@utility brand-grid {
-    background-image:
-        linear-gradient(to right, color-mix(in oklab, var(--color-brand-teal) 12%, transparent) 1px, transparent 1px),
-        linear-gradient(to bottom, color-mix(in oklab, var(--color-brand-teal) 12%, transparent) 1px, transparent 1px);
-    background-size: 32px 32px;
-}
-
-/* Teal counterpart of the amber CTA gradient, for supporting actions. */
-@utility brand-gradient-teal {
-    background-image: linear-gradient(135deg, var(--color-brand-teal-light), var(--color-brand-teal));
-}
-
-/* Warm wash used for celebratory surfaces (checkpoint done, twibbon). */
-@utility brand-gradient-warm {
-    background-image: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-peach));
-}
-
-/* A soft multi-stop backdrop so page heroes feel colourful without noise. */
-@utility hero-mesh {
-    background-image:
-        radial-gradient(120% 120% at 0% 0%, color-mix(in oklab, var(--color-brand-amber) 40%, transparent) 0%, transparent 55%),
-        radial-gradient(120% 120% at 100% 0%, color-mix(in oklab, var(--color-brand-teal-light) 34%, transparent) 0%, transparent 50%),
-        radial-gradient(140% 140% at 50% 120%, color-mix(in oklab, var(--color-brand-orange) 26%, transparent) 0%, transparent 60%);
-}
-
-/* Tinted card surfaces. Each maps to one functional role, not decoration. */
-@utility tint-amber {
-    background-image: linear-gradient(150deg, color-mix(in oklab, var(--color-brand-amber) 18%, white 82%), white 70%);
-}
-
-@utility tint-teal {
-    background-image: linear-gradient(150deg, color-mix(in oklab, var(--color-brand-teal-light) 16%, white 84%), white 70%);
-}
-
-@utility tint-peach {
-    background-image: linear-gradient(150deg, color-mix(in oklab, var(--color-brand-peach) 22%, white 78%), white 70%);
 }
 
 /* Motion primitives: transform/opacity only, so they stay on the compositor. */
@@ -1003,43 +938,6 @@
 .sk-landing :where(a, button, summary, input, [tabindex]):focus-visible {
     outline: 2px solid var(--color-brand-teal);
     outline-offset: 3px;
-}
-
-/* Claymorphism: soft outer drop plus a light top-left and a shaded bottom
-   inner edge, so a flat colour reads as a puffy, pressable surface. Shadow
-   only; radius and colour come from regular utilities on the element. */
-@utility clay {
-    box-shadow:
-        0 24px 44px -24px rgb(27 27 24 / 0.32),
-        0 6px 14px -8px rgb(27 27 24 / 0.12),
-        inset 0 -10px 18px -6px rgb(27 27 24 / 0.1),
-        inset 0 10px 16px -6px rgb(255 255 255 / 0.9);
-}
-
-@utility clay-sm {
-    box-shadow:
-        0 10px 20px -12px rgb(27 27 24 / 0.32),
-        inset 0 -5px 10px -4px rgb(27 27 24 / 0.12),
-        inset 0 5px 8px -3px rgb(255 255 255 / 0.85);
-}
-
-/* Lifts on hover and sinks on press, like squeezing clay. */
-@utility clay-press {
-    transition:
-        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.18s ease,
-        background-color 0.18s ease;
-
-    &:hover {
-        transform: translate3d(0, -2px, 0);
-    }
-
-    &:active {
-        transform: translate3d(0, 1px, 0);
-        box-shadow:
-            0 4px 10px -8px rgb(27 27 24 / 0.3),
-            inset 0 4px 10px -4px rgb(27 27 24 / 0.18);
-    }
 }
 
 /* Hero text entrance: plays once on load. The `backwards` fill mode means the

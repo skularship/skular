@@ -30,7 +30,7 @@
 @endphp
 
 <div
-    {{ $attributes->class(['rounded-3xl border border-brand-teal/15 bg-brand-amber/12 p-4 dark:border-white/10 dark:bg-brand-amber/10']) }}
+    {{ $attributes->class(['rounded-3xl border border-brand-teal/15 bg-brand-amber/12 p-4']) }}
     @unless ($active)
         {{-- `.block` keeps the card full-width while Livewire toggles it. --}}
         wire:loading.block
@@ -47,7 +47,7 @@
         </span>
 
         <div class="min-w-0">
-            <p class="flex flex-wrap items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+            <p class="flex flex-wrap items-center gap-2 text-sm font-bold text-zinc-900">
                 {{ $copy }}
                 <span class="sk-loading-dots" aria-hidden="true">
                     <span class="bg-brand-amber"></span>
@@ -57,7 +57,7 @@
             </p>
 
             @if (filled($detailCopy))
-                <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{{ $detailCopy }}</p>
+                <p class="mt-1 text-xs text-zinc-500">{{ $detailCopy }}</p>
             @endif
         </div>
     </div>

@@ -18,9 +18,9 @@
     $copy = filled($copy) ? __($copy) : __('Lagi diproses…');
 
     $toneClasses = match ($tone) {
-        'amber' => 'text-brand-gold dark:text-brand-amber',
-        'peach' => 'text-brand-orange dark:text-brand-peach',
-        default => 'text-brand-teal dark:text-brand-teal-light',
+        'amber' => 'text-brand-gold',
+        'peach' => 'text-brand-orange',
+        default => 'text-brand-teal',
     };
 
     $dotColors = match ($tone) {
@@ -46,6 +46,6 @@
     <span>{{ $copy }}</span>
 
     @if (filled($detail))
-        <span class="font-normal text-zinc-500 dark:text-zinc-400">{{ $detail }}</span>
+        <span class="font-normal text-zinc-500">{{ $detail }}</span>
     @endif
 </p>

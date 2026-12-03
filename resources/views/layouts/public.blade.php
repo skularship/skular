@@ -20,7 +20,7 @@
             'structuredData' => $structuredData ?? null,
         ])
     </head>
-    <body class="min-h-screen bg-warm-cream text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <body class="min-h-screen bg-warm-cream text-zinc-800 antialiased">
         <a
             href="#konten-utama"
             class="sr-only z-[100] rounded-xl bg-brand-ink px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
@@ -30,7 +30,7 @@
 
         @include('partials.cookie-consent')
 
-        <header class="sticky top-0 z-50 border-b border-brand-teal/12 bg-warm-cream/90 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/85">
+        <header class="sticky top-0 z-50 border-b border-brand-teal/12 bg-warm-cream/90 backdrop-blur-xl">
             <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:h-18 sm:px-6">
                 <x-brand.app-logo href="{{ route('home') }}" class="me-0" aria-label="{{ __('Beranda Skular') }}" />
 
@@ -39,7 +39,7 @@
                          remaining actions from being pushed past the viewport edge. --}}
                     <a
                         href="{{ route('home') }}"
-                        class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-zinc-600 transition hover:text-brand-teal sm:inline dark:text-zinc-300 dark:hover:text-brand-amber"
+                        class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-zinc-600 transition hover:text-brand-teal sm:inline"
                     >
                         {{ __('Beranda') }}
                     </a>
@@ -63,7 +63,7 @@
                     @else
                         <a
                             href="{{ route('login') }}"
-                            class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-zinc-600 transition hover:text-brand-teal sm:inline dark:text-zinc-300 dark:hover:text-brand-amber"
+                            class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-zinc-600 transition hover:text-brand-teal sm:inline"
                         >
                             {{ __('Masuk') }}
                         </a>
@@ -80,7 +80,7 @@
             {{ $slot }}
         </main>
 
-        <footer class="border-t border-white/10 bg-brand-ink dark:bg-zinc-950">
+        <footer class="border-t border-white/10 bg-brand-ink">
             <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div>
                     <x-brand.app-logo href="{{ route('home') }}" class="me-0" />

@@ -6,7 +6,7 @@
 ])
 
 <span {{ $attributes->class([
-    'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-200 font-medium text-zinc-800 dark:bg-zinc-600 dark:text-white',
+    'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-200 font-medium text-zinc-800',
     'size-6 text-[0.625rem]' => $size === 'xs',
     'size-8 text-xs' => $size === 'sm',
     'size-10 text-sm' => $size === 'md',

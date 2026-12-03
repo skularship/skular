@@ -50,7 +50,7 @@
     <div
         x-ref="panel"
         tabindex="-1"
-        class="relative z-10 max-h-[calc(100dvh-2rem)] w-full overflow-y-auto overscroll-contain rounded-xl bg-white p-5 shadow-lg ring ring-black/5 focus:outline-hidden sm:p-6 dark:bg-zinc-800 dark:ring-zinc-700 {{ $panelClass }}"
+        class="relative z-10 max-h-[calc(100dvh-2rem)] w-full overflow-y-auto overscroll-contain rounded-xl bg-white p-5 shadow-lg ring ring-black/5 focus:outline-hidden sm:p-6 {{ $panelClass }}"
     >
         {{ $slot }}
 
@@ -58,7 +58,7 @@
             type="button"
             x-on:click="close()"
             aria-label="{{ __('Close modal') }}"
-            class="absolute end-2 top-2 rounded-md p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent dark:text-zinc-500 dark:hover:bg-white/10 dark:hover:text-white"
+            class="absolute end-2 top-2 rounded-md p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
         >
             <x-icons.app-icon name="x-mark" class="size-5" />
         </button>

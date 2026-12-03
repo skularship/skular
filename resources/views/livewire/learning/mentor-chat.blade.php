@@ -4,7 +4,7 @@
 <div class="w-full" data-test="mentor-chat">
     @if ($open)
         <section
-            class="sk-pop flex max-h-[70vh] w-full flex-col overflow-hidden rounded-3xl border border-brand-teal/15 bg-white shadow-lift dark:border-white/10 dark:bg-zinc-900"
+            class="sk-pop flex max-h-[70vh] w-full flex-col overflow-hidden rounded-3xl border border-brand-teal/15 bg-white shadow-lift"
             aria-label="{{ __('AI Mentor') }}"
         >
             <header class="flex items-center gap-3 bg-brand-teal px-4 py-3.5 text-white">
@@ -30,12 +30,12 @@
                 </button>
             </header>
 
-            <div class="flex-1 space-y-3 overflow-y-auto bg-warm-cream/70 px-4 py-4 dark:bg-zinc-950/40" data-test="mentor-transcript">
+            <div class="flex-1 space-y-3 overflow-y-auto bg-warm-cream/70 px-4 py-4" data-test="mentor-transcript">
                 <div class="flex items-start gap-2">
                     <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-gold text-brand-ink">
                         <x-icons.app-icon name="sparkles" class="size-4" />
                     </span>
-                    <p class="rounded-2xl rounded-tl-sm border border-brand-teal/10 bg-white px-3.5 py-2.5 text-sm text-zinc-700 shadow-sm dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-200">
+                    <p class="rounded-2xl rounded-tl-sm border border-brand-teal/10 bg-white px-3.5 py-2.5 text-sm text-zinc-700 shadow-sm">
                         {{ __('Hai, aku AI Mentor di modul ini. Ada bagian materi atau latihan yang bikin kamu bingung? Yuk diskusi bareng.') }}
                     </p>
                 </div>
@@ -77,15 +77,15 @@
                         <div class="flex items-start gap-2">
                             <span @class([
                                 'mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full',
-                                'bg-red-100 text-red-600 dark:bg-red-500/20 dark:text-red-300' => $message['error'] ?? false,
+                                'bg-red-100 text-red-600' => $message['error'] ?? false,
                                 'bg-brand-gold text-brand-ink' => ! ($message['error'] ?? false),
                             ])>
                                 <x-icons.app-icon :name="($message['error'] ?? false) ? 'exclamation-triangle' : 'sparkles'" class="size-4" />
                             </span>
                             <p @class([
                                 'max-w-[85%] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm whitespace-pre-line shadow-sm',
-                                'border border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-200' => $message['error'] ?? false,
-                                'border border-brand-teal/10 bg-white text-zinc-700 dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-200' => ! ($message['error'] ?? false),
+                                'border border-red-200 bg-red-50 text-red-700' => $message['error'] ?? false,
+                                'border border-brand-teal/10 bg-white text-zinc-700' => ! ($message['error'] ?? false),
                             ])>
                                 {{ $message['content'] }}
                                 @if (($message['source'] ?? null) === 'suggestion')
@@ -104,7 +104,7 @@
                         wire:click="retry"
                         wire:loading.attr="disabled"
                         wire:target="retry"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-brand-teal hover:text-brand-teal disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-brand-teal hover:text-brand-teal disabled:opacity-50"
                         data-test="mentor-retry"
                     >
                         <x-icons.app-icon name="arrow-path" class="size-3.5" />
@@ -113,7 +113,7 @@
                 @endif
             </div>
 
-            <form wire:submit.prevent="send" class="border-t border-brand-teal/10 bg-white px-4 py-3 dark:border-white/10 dark:bg-zinc-900">
+            <form wire:submit.prevent="send" class="border-t border-brand-teal/10 bg-white px-4 py-3">
                 @if ($messages !== [])
                     <div class="-mx-4 mb-2.5 flex gap-2 overflow-x-auto px-4 pb-1" data-test="mentor-suggestions-row" aria-label="{{ __('Saran pertanyaan') }}">
                         @foreach ($suggestions as $index => $suggestion)
@@ -153,7 +153,7 @@
                         maxlength="{{ \App\Services\ModuleMentorService::MAX_QUESTION_LENGTH }}"
                         placeholder="{{ $remaining > 0 ? __('Tulis pertanyaanmu...') : __('Kuota pertanyaan habis') }}"
                         @disabled($remaining <= 0)
-                        class="block max-h-28 min-h-11 w-full resize-none rounded-2xl border border-zinc-200 bg-white px-3.5 py-2.5 text-base text-zinc-700 transition focus:outline-hidden focus:ring-2 focus:ring-brand-teal disabled:cursor-not-allowed disabled:bg-zinc-100 sm:text-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                        class="block max-h-28 min-h-11 w-full resize-none rounded-2xl border border-zinc-200 bg-white px-3.5 py-2.5 text-base text-zinc-700 transition focus:outline-hidden focus:ring-2 focus:ring-brand-teal disabled:cursor-not-allowed disabled:bg-zinc-100 sm:text-sm"
                     ></textarea>
 
                     <button
@@ -171,10 +171,10 @@
                 </div>
 
                 @error('question')
-                    <p class="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400" data-test="mentor-error">{{ $message }}</p>
+                    <p class="mt-1.5 text-xs font-medium text-red-600" data-test="mentor-error">{{ $message }}</p>
                 @enderror
 
-                <p class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-zinc-400 dark:text-zinc-500">
+                <p class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-zinc-400">
                     <x-icons.app-icon name="lock-closed" class="size-3" />
                     {{ __('AI Mentor membantu berpikir, bukan mengisi jawabanmu.') }}
                 </p>
@@ -184,7 +184,7 @@
         <button
             type="button"
             wire:click="toggle"
-            class="flex w-full items-center gap-3 rounded-3xl border border-brand-teal/20 bg-white/80 p-4 text-left shadow-card transition hover:border-brand-teal/50 hover:bg-white dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-brand-teal-light/40"
+            class="flex w-full items-center gap-3 rounded-3xl border border-brand-teal/20 bg-white/80 p-4 text-left shadow-card transition hover:border-brand-teal/50 hover:bg-white"
             data-test="mentor-launcher"
         >
             <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-teal text-white shadow-card">
@@ -192,13 +192,13 @@
             </span>
 
             <span class="min-w-0 flex-1">
-                <span class="block text-sm font-bold text-zinc-900 dark:text-white">{{ __('AI Mentor') }}</span>
-                <span class="block text-xs text-zinc-500 dark:text-zinc-400">
+                <span class="block text-sm font-bold text-zinc-900">{{ __('AI Mentor') }}</span>
+                <span class="block text-xs text-zinc-500">
                     {{ __('Tanya materi atau bagian latihan yang masih membingungkan.') }}
                 </span>
             </span>
 
-            <x-icons.app-icon name="chevron-down" class="size-5 shrink-0 text-brand-teal dark:text-brand-teal-light" />
+            <x-icons.app-icon name="chevron-down" class="size-5 shrink-0 text-brand-teal" />
         </button>
     @endif
 </div>

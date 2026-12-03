@@ -82,21 +82,21 @@
             >
                 <div class="space-y-6">
                     <div class="flex flex-col items-center space-y-4">
-                        <div class="p-0.5 w-auto rounded-full border border-stone-100 dark:border-stone-600 bg-white dark:bg-stone-800 shadow-sm">
-                            <div class="p-2.5 rounded-full border border-stone-200 dark:border-stone-600 overflow-hidden bg-stone-100 dark:bg-stone-200 relative">
-                                <div class="flex items-stretch absolute inset-0 w-full h-full divide-x [&>div]:flex-1 divide-stone-200 dark:divide-stone-300 justify-around opacity-50">
+                        <div class="p-0.5 w-auto rounded-full border border-stone-100 bg-white shadow-sm">
+                            <div class="p-2.5 rounded-full border border-stone-200 overflow-hidden bg-stone-100 relative">
+                                <div class="flex items-stretch absolute inset-0 w-full h-full divide-x [&>div]:flex-1 divide-stone-200 justify-around opacity-50">
                                     @for ($i = 1; $i <= 5; $i++)
                                         <div></div>
                                     @endfor
                                 </div>
 
-                                <div class="flex flex-col items-stretch absolute w-full h-full divide-y [&>div]:flex-1 inset-0 divide-stone-200 dark:divide-stone-300 justify-around opacity-50">
+                                <div class="flex flex-col items-stretch absolute w-full h-full divide-y [&>div]:flex-1 inset-0 divide-stone-200 justify-around opacity-50">
                                     @for ($i = 1; $i <= 5; $i++)
                                         <div></div>
                                     @endfor
                                 </div>
 
-                                <x-icons.app-icon name="qr-code" class="relative z-20 size-6 dark:text-accent-foreground" />
+                                <x-icons.app-icon name="qr-code" class="relative z-20 size-6" />
                             </div>
                         </div>
 
@@ -146,9 +146,9 @@
                         @enderror
 
                         <div class="flex justify-center">
-                            <div class="relative aspect-square w-full max-w-64 overflow-hidden rounded-lg border border-stone-200 dark:border-stone-700">
+                            <div class="relative aspect-square w-full max-w-64 overflow-hidden rounded-lg border border-stone-200">
                                 @empty($qrCodeSvg)
-                                    <div class="absolute inset-0 flex items-center justify-center bg-white dark:bg-stone-700 animate-pulse">
+                                    <div class="absolute inset-0 flex items-center justify-center bg-white animate-pulse">
                                         <x-icons.app-icon name="spinner" class="size-6" />
                                     </div>
                                 @else
@@ -174,8 +174,8 @@
 
                         <div class="space-y-4">
                             <div class="relative flex items-center justify-center w-full">
-                                <div class="absolute inset-0 w-full h-px top-1/2 bg-stone-200 dark:bg-stone-600"></div>
-                                <span class="relative px-2 text-sm bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400">
+                                <div class="absolute inset-0 w-full h-px top-1/2 bg-stone-200"></div>
+                                <span class="relative px-2 text-sm bg-white text-stone-600">
                                     {{ __('or, enter the code manually') }}
                                 </span>
                             </div>
@@ -195,9 +195,9 @@
                                     }
                                 }"
                             >
-                                <div class="flex items-stretch w-full border rounded-xl dark:border-stone-700">
+                                <div class="flex items-stretch w-full border rounded-xl">
                                     @empty($manualSetupKey)
-                                        <div class="flex items-center justify-center w-full p-3 bg-stone-100 dark:bg-stone-700">
+                                        <div class="flex items-center justify-center w-full p-3 bg-stone-100">
                                             <x-icons.app-icon name="spinner" class="size-5" />
                                         </div>
                                     @else
@@ -205,12 +205,12 @@
                                             type="text"
                                             readonly
                                             value="{{ $manualSetupKey }}"
-                                            class="w-full p-3 bg-transparent outline-none text-stone-900 dark:text-stone-100"
+                                            class="w-full p-3 bg-transparent outline-none text-stone-900"
                                         />
 
                                         <button
                                             x-on:click="copy()"
-                                            class="px-3 transition-colors border-l cursor-pointer border-stone-200 dark:border-stone-600"
+                                            class="px-3 transition-colors border-l cursor-pointer border-stone-200"
                                         >
                                             <x-icons.app-icon name="document-duplicate" class="size-5" x-show="!copied" />
                                             <x-icons.app-icon
@@ -236,12 +236,12 @@
                 <x-display.subheading>{{ __('Manage your passkeys for passwordless sign-in') }}</x-display.subheading>
 
                 <div class="mt-6 flex flex-col w-full mx-auto space-y-6 text-sm" wire:cloak>
-                    <div class="border rounded-lg border-zinc-200 dark:border-zinc-700 overflow-hidden">
+                    <div class="border rounded-lg border-zinc-200 overflow-hidden">
                         @forelse ($passkeys as $passkey)
-                            <div class="flex flex-wrap items-center justify-between gap-3 p-4 {{ ! $loop->last ? 'border-b border-zinc-200 dark:border-zinc-700' : '' }}">
+                            <div class="flex flex-wrap items-center justify-between gap-3 p-4 {{ ! $loop->last ? 'border-b border-zinc-200' : '' }}">
                                 <div class="flex min-w-0 items-center gap-4">
-                                    <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800">
-                                        <x-icons.app-icon name="key" class="size-5 text-zinc-500 dark:text-zinc-400" />
+                                    <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100">
+                                        <x-icons.app-icon name="key" class="size-5 text-zinc-500" />
                                     </div>
                                     <div class="min-w-0 space-y-1">
                                         <div class="flex flex-wrap items-center gap-2.5">
@@ -250,7 +250,7 @@
                                                 <x-feedback.badge>{{ $passkey['authenticator'] }}</x-feedback.badge>
                                             @endif
                                         </div>
-                                        <p class="text-zinc-500 dark:text-zinc-400 text-xs">
+                                        <p class="text-zinc-500 text-xs">
                                             {{ __('Added :time', ['time' => $passkey['created_at_diff']]) }}
                                             @if ($passkey['last_used_at_diff'])
                                                 <span class="opacity-50 mx-1">/</span>
@@ -265,7 +265,7 @@
                                     size="sm"
                                     icon="trash"
                                     wire:click="confirmDelete({{ $passkey['id'] }})"
-                                    class="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50"
+                                    class="text-red-500 hover:text-red-600 hover:bg-red-50"
                                     aria-label="{{ __('Delete passkey') }}"
                                 />
                             </div>

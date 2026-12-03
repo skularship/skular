@@ -50,9 +50,9 @@
                     type="checkbox"
                     name="remember"
                     @checked(old('remember'))
-                    class="size-4 rounded border-zinc-300 accent-zinc-800 dark:border-zinc-600"
+                    class="size-4 rounded border-zinc-300 accent-zinc-800"
                 />
-                <span class="font-medium text-zinc-700 dark:text-zinc-300">{{ __('Remember me') }}</span>
+                <span class="font-medium text-zinc-700">{{ __('Remember me') }}</span>
             </label>
 
             <div class="flex items-center justify-end">
@@ -62,7 +62,7 @@
             </div>
         </form>
 
-        <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600 dark:text-zinc-400">
+        <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600">
             <span>{{ __('Don\'t have an account?') }}</span>
             <x-actions.link :href="route('register')" wire:navigate>{{ __('Sign up') }}</x-actions.link>
         </div>

@@ -20,11 +20,11 @@
     };
 
     $toneClasses = match ($tone) {
-        'teal' => 'bg-brand-teal-soft text-brand-teal dark:bg-brand-teal/25 dark:text-brand-teal-light',
-        'peach' => 'bg-brand-peach-soft text-brand-orange dark:bg-brand-orange/20 dark:text-brand-peach',
-        'mint' => 'bg-brand-mint-soft text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
-        'rose' => 'bg-brand-rose-soft text-red-600 dark:bg-red-500/20 dark:text-red-300',
-        default => 'bg-brand-amber-soft text-brand-gold dark:bg-brand-amber/20 dark:text-brand-amber',
+        'teal' => 'bg-brand-teal-soft text-brand-teal',
+        'peach' => 'bg-brand-peach-soft text-brand-orange',
+        'mint' => 'bg-brand-mint-soft text-emerald-700',
+        'rose' => 'bg-brand-rose-soft text-red-600',
+        default => 'bg-brand-amber-soft text-brand-gold',
     };
 @endphp
 

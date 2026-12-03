@@ -192,12 +192,12 @@
         <x-ui.card variant="amber" class="flex flex-col gap-4" data-test="key-benefits">
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="gift" tone="amber" />
-                <h2 class="text-lg font-bold text-zinc-900 dark:text-white">{{ __('Benefit Utama') }}</h2>
+                <h2 class="text-lg font-bold text-zinc-900">{{ __('Benefit Utama') }}</h2>
             </div>
 
             <ul class="grid gap-2 sm:grid-cols-2">
                 @foreach ($scholarship->keyBenefits() as $benefit)
-                    <li class="flex items-start gap-2.5 rounded-2xl bg-white/70 px-3.5 py-3 text-sm text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-200">
+                    <li class="flex items-start gap-2.5 rounded-2xl bg-white/70 px-3.5 py-3 text-sm text-zinc-700">
                         <x-icons.app-icon name="check-circle" class="mt-0.5 size-4 shrink-0 text-brand-orange" />
                         <span>{{ $benefit }}</span>
                     </li>
@@ -210,10 +210,10 @@
         <x-ui.card class="flex flex-col gap-3" data-test="values-sought">
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="sparkles" tone="teal" />
-                <h2 class="text-lg font-bold text-zinc-900 dark:text-white">{{ __('Nilai yang Dicari') }}</h2>
+                <h2 class="text-lg font-bold text-zinc-900">{{ __('Nilai yang Dicari') }}</h2>
             </div>
 
-            <p class="text-sm text-zinc-500 dark:text-zinc-400">
+            <p class="text-sm text-zinc-500">
                 {{ __('Karakteristik yang dihargai penyelenggara. Ini bukan syarat mutlak yang menggugurkan.') }}
             </p>
 
@@ -228,29 +228,29 @@
     <x-ui.card class="flex flex-col gap-4">
         <div class="flex items-center gap-3">
             <x-ui.icon-badge icon="clipboard-document-check" tone="peach" />
-            <h2 class="text-lg font-bold text-zinc-900 dark:text-white">{{ __('Persyaratan') }}</h2>
+            <h2 class="text-lg font-bold text-zinc-900">{{ __('Persyaratan') }}</h2>
         </div>
 
         <dl class="grid gap-3 sm:grid-cols-2">
-            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3 dark:bg-zinc-900/40">
-                <dt class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('IPK minimum') }}</dt>
-                <dd class="text-sm font-bold text-zinc-800 dark:text-zinc-100">
+            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3">
+                <dt class="text-sm text-zinc-500">{{ __('IPK minimum') }}</dt>
+                <dd class="text-sm font-bold text-zinc-800">
                     {{ $scholarship->minimumGpa() === null ? __('Tidak ada') : number_format($scholarship->minimumGpa(), 2) }}
                 </dd>
             </div>
-            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3 dark:bg-zinc-900/40">
-                <dt class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('Usia maksimal') }}</dt>
-                <dd class="text-sm font-bold text-zinc-800 dark:text-zinc-100">
+            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3">
+                <dt class="text-sm text-zinc-500">{{ __('Usia maksimal') }}</dt>
+                <dd class="text-sm font-bold text-zinc-800">
                     {{ $scholarship->maximum_age === null ? __('Tidak ada') : __(':age tahun', ['age' => $scholarship->maximum_age]) }}
                 </dd>
             </div>
-            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3 dark:bg-zinc-900/40">
-                <dt class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('Wajib SKTM/KHI') }}</dt>
-                <dd class="text-sm font-bold text-zinc-800 dark:text-zinc-100">{{ $scholarship->sktm_require ? __('Ya') : __('Tidak') }}</dd>
+            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3">
+                <dt class="text-sm text-zinc-500">{{ __('Wajib SKTM/KHI') }}</dt>
+                <dd class="text-sm font-bold text-zinc-800">{{ $scholarship->sktm_require ? __('Ya') : __('Tidak') }}</dd>
             </div>
-            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3 dark:bg-zinc-900/40">
-                <dt class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('Tanggal verifikasi') }}</dt>
-                <dd class="text-sm font-bold text-zinc-800 dark:text-zinc-100">
+            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3">
+                <dt class="text-sm text-zinc-500">{{ __('Tanggal verifikasi') }}</dt>
+                <dd class="text-sm font-bold text-zinc-800">
                     {{ $scholarship->verification_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}
                 </dd>
             </div>
@@ -259,8 +259,8 @@
 
     @if (filled($scholarship->note))
         <x-ui.card variant="teal" class="flex flex-col gap-2">
-            <h2 class="text-lg font-bold text-zinc-900 dark:text-white">{{ __('Catatan') }}</h2>
-            <p class="text-sm leading-relaxed whitespace-pre-line text-zinc-600 dark:text-zinc-300">{{ $scholarship->note }}</p>
+            <h2 class="text-lg font-bold text-zinc-900">{{ __('Catatan') }}</h2>
+            <p class="text-sm leading-relaxed whitespace-pre-line text-zinc-600">{{ $scholarship->note }}</p>
         </x-ui.card>
     @endif
 

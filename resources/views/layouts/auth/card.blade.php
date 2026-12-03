@@ -4,21 +4,21 @@
     <head>
         @include('partials.head', ['robots' => 'noindex, follow'])
     </head>
-    <body class="min-h-screen bg-warm-cream antialiased dark:bg-neutral-950">
+    <body class="min-h-screen bg-warm-cream antialiased">
         @include('partials.cookie-consent')
 
         <div class="flex min-h-svh flex-col items-center justify-center gap-6 p-4 sm:p-6 md:p-10">
             <div class="flex w-full max-w-md flex-col gap-6">
                 <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
                     <span class="flex h-9 w-9 items-center justify-center rounded-md">
-                        <x-brand.app-logo-icon class="size-9 fill-current text-black dark:text-white" />
+                        <x-brand.app-logo-icon class="size-9 fill-current text-black" />
                     </span>
 
                     <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
                 </a>
 
                 <div class="flex flex-col gap-6">
-                    <div class="rounded-2xl border border-brand-teal/15 bg-white shadow-lg shadow-brand-teal/5 dark:border-stone-800 dark:bg-stone-950">
+                    <div class="rounded-2xl border border-brand-teal/15 bg-white shadow-lg shadow-brand-teal/5">
                         <div class="px-5 py-7 sm:px-8 sm:py-8 lg:px-10">{{ $slot }}</div>
                     </div>
                 </div>

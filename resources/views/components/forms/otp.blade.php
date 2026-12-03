@@ -101,7 +101,7 @@
                 x-model="digits[{{ $index }}]"
                 x-on:input="handleInput({{ $index }}, $event)"
                 x-on:keydown="handleKeydown({{ $index }}, $event)"
-                class="h-12 min-w-0 max-w-11 flex-1 rounded-lg border border-zinc-200 bg-white text-center text-lg font-medium text-zinc-800 transition focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-accent focus:ring-offset-accent-foreground dark:border-zinc-600 dark:bg-white/10 dark:text-white"
+                class="h-12 min-w-0 max-w-11 flex-1 rounded-lg border border-zinc-200 bg-white text-center text-lg font-medium text-zinc-800 transition focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-accent focus:ring-offset-accent-foreground"
             />
         @endfor
     </div>

@@ -4,7 +4,7 @@
         <a
             href="{{ route('scholarships.tracker') }}"
             wire:navigate
-            class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-zinc-500 transition hover:text-brand-teal dark:text-zinc-400 dark:hover:text-brand-teal-light"
+            class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-zinc-500 transition hover:text-brand-teal"
         >
             <x-icons.app-icon name="arrow-left" class="size-4" />
             {{ __('Beasiswa Saya') }}
@@ -38,8 +38,8 @@
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="photo" tone="peach" />
                 <div>
-                    <p class="text-base font-bold text-zinc-900 dark:text-white">{{ __('Pilih template') }}</p>
-                    <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('Pilih template yang paling cocok dengan gayamu.') }}</p>
+                    <p class="text-base font-bold text-zinc-900">{{ __('Pilih template') }}</p>
+                    <p class="text-sm text-zinc-500">{{ __('Pilih template yang paling cocok dengan gayamu.') }}</p>
                 </div>
             </div>
 
@@ -62,7 +62,7 @@
                             @class([
                                 'overflow-hidden rounded-2xl border-2 text-left transition',
                                 'border-brand-teal ring-4 ring-brand-teal/20' => $template_id === $template->id,
-                                'border-zinc-200 hover:border-brand-teal/50 dark:border-zinc-700' => $template_id !== $template->id,
+                                'border-zinc-200 hover:border-brand-teal/50' => $template_id !== $template->id,
                             ])
                         >
                             <img
@@ -71,7 +71,7 @@
                                 loading="lazy"
                                 class="aspect-square w-full object-cover"
                             >
-                            <span class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200">
+                            <span class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-zinc-700">
                                 @if ($template_id === $template->id)
                                     <x-icons.app-icon name="check-badge" class="size-3.5 text-brand-teal" />
                                 @endif
@@ -82,7 +82,7 @@
                 </div>
             @endif
 
-            <div class="flex flex-wrap items-center gap-3 border-t border-brand-teal/10 pt-4 dark:border-white/10">
+            <div class="flex flex-wrap items-center gap-3 border-t border-brand-teal/10 pt-4">
                 <x-actions.button
                     type="button"
                     icon="sparkles"
@@ -101,15 +101,15 @@
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="eye" tone="teal" />
                 <div>
-                    <p class="text-base font-bold text-zinc-900 dark:text-white">{{ __('Pratinjau') }}</p>
-                    <p class="text-sm text-zinc-500 dark:text-zinc-400">
+                    <p class="text-base font-bold text-zinc-900">{{ __('Pratinjau') }}</p>
+                    <p class="text-sm text-zinc-500">
                         {{ $generated_path ? __('Ini hasil twibbonmu. Unduh atau bagikan langsung.') : __('Hasil twibbonmu akan muncul di sini.') }}
                     </p>
                 </div>
             </div>
 
             @if ($generated_path)
-                <div class="sk-pop overflow-hidden rounded-2xl border border-brand-teal/20 shadow-card dark:border-white/10">
+                <div class="sk-pop overflow-hidden rounded-2xl border border-brand-teal/20 shadow-card">
                     <img
                         src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($generated_path) }}"
                         alt="{{ __('Twibbon :name', ['name' => $application->scholarship?->scholarship_name]) }}"
@@ -130,7 +130,7 @@
                     </a>
                 </div>
             @else
-                <div class="flex aspect-square w-full items-center justify-center rounded-2xl border border-dashed border-brand-teal/25 bg-warm-cream/70 dark:border-white/15 dark:bg-zinc-800/40">
+                <div class="flex aspect-square w-full items-center justify-center rounded-2xl border border-dashed border-brand-teal/25 bg-warm-cream/70">
                     <div class="flex flex-col items-center gap-2 text-zinc-400">
                         <x-ui.icon-badge icon="photo" tone="peach" solid />
                         <span class="text-sm font-medium">{{ __('Belum ada twibbon') }}</span>

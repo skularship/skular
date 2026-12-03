@@ -21,11 +21,11 @@
         @if ($isGroup)
             {{-- An option group has no single control to point at, so the
                  question text names the group through aria-labelledby. --}}
-            <span id="{{ $fieldId }}-label" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <span id="{{ $fieldId }}-label" class="block text-sm font-medium text-zinc-700">
                 {{ $field->label }}
             </span>
         @else
-            <label for="{{ $fieldId }}" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <label for="{{ $fieldId }}" class="block text-sm font-medium text-zinc-700">
                 {{ $field->label }}
             </label>
         @endif
@@ -45,14 +45,14 @@
                 x-on:input="count = $event.target.value.length"
                 @class([
                     'block w-full rounded-xl border bg-white px-3.5 py-3 text-base leading-relaxed shadow-none transition sm:text-sm',
-                    'text-zinc-700 placeholder:text-zinc-400 dark:bg-white/10 dark:text-zinc-300 dark:placeholder:text-zinc-400',
+                    'text-zinc-700 placeholder:text-zinc-400',
                     'focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-accent focus:ring-offset-accent-foreground',
-                    'border-red-500 focus:ring-red-500 dark:border-red-500/60' => $hasError,
-                    'border-zinc-200 dark:border-zinc-600' => ! $hasError,
+                    'border-red-500 focus:ring-red-500' => $hasError,
+                    'border-zinc-200' => ! $hasError,
                 ])
             ></textarea>
 
-            <p class="mt-1 text-end text-[0.6875rem] font-medium text-zinc-400 dark:text-zinc-500">
+            <p class="mt-1 text-end text-[0.6875rem] font-medium text-zinc-400">
                 <span x-text="count">{{ mb_strlen((string) ($selected ?? '')) }}</span> {{ __('karakter') }}
             </p>
         </div>
@@ -96,8 +96,8 @@
 
                 <label for="{{ $optionId }}" @class([
                     'flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-sm font-medium transition has-focus-visible:ring-2 has-focus-visible:ring-brand-teal',
-                    'border-brand-teal bg-brand-teal/5 text-brand-teal dark:text-brand-teal-light' => $selected === $option,
-                    'border-zinc-200 text-zinc-600 hover:border-zinc-300 dark:border-zinc-700 dark:text-zinc-300' => $selected !== $option,
+                    'border-brand-teal bg-brand-teal/5 text-brand-teal' => $selected === $option,
+                    'border-zinc-200 text-zinc-600 hover:border-zinc-300' => $selected !== $option,
                 ])>
                     <input
                         type="radio"
@@ -120,7 +120,7 @@
             @foreach ($field->options as $option)
                 @php $optionId = $fieldId.'-option-'.$loop->index; @endphp
 
-                <label for="{{ $optionId }}" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-medium text-zinc-600 transition hover:border-zinc-300 has-checked:border-brand-teal has-checked:bg-brand-teal/5 has-checked:text-brand-teal has-focus-visible:ring-2 has-focus-visible:ring-brand-teal dark:border-zinc-700 dark:text-zinc-300">
+                <label for="{{ $optionId }}" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-medium text-zinc-600 transition hover:border-zinc-300 has-checked:border-brand-teal has-checked:bg-brand-teal/5 has-checked:text-brand-teal has-focus-visible:ring-2 has-focus-visible:ring-brand-teal">
                     <input
                         type="checkbox"
                         id="{{ $optionId }}"
@@ -141,7 +141,7 @@
                 id="{{ $fieldId }}"
                 type="file"
                 wire:model="{{ $model }}"
-                class="block w-full cursor-pointer rounded-lg border border-dashed border-zinc-300 bg-zinc-50 px-4 py-3 text-sm text-zinc-600 file:mr-3 file:rounded-md file:border-0 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-zinc-700 hover:border-brand-teal dark:border-zinc-600 dark:bg-zinc-900/40 dark:text-zinc-300 dark:file:bg-zinc-700 dark:file:text-zinc-200"
+                class="block w-full cursor-pointer rounded-lg border border-dashed border-zinc-300 bg-zinc-50 px-4 py-3 text-sm text-zinc-600 file:mr-3 file:rounded-md file:border-0 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-zinc-700 hover:border-brand-teal"
             >
             <x-loading.inline loading="upload" :target="$model" tone="teal" />
         </div>
@@ -156,8 +156,8 @@
     @endif
 
     @if ($hasError)
-        <p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $errorMessage }}</p>
+        <p class="mt-1.5 text-sm text-red-600">{{ $errorMessage }}</p>
     @elseif (filled($helpText))
-        <p class="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">{{ $helpText }}</p>
+        <p class="mt-1.5 text-sm text-zinc-500">{{ $helpText }}</p>
     @endif
 </div>
