@@ -1542,10 +1542,12 @@
     z-index: 1;
     max-width: calc(100vw - 24px);
     padding: 1.1rem 1.15rem 1rem;
-    border: 1px solid color-mix(in oklab, var(--color-brand-teal) 15%, transparent);
-    border-radius: 1.5rem;
+    border: 2px solid var(--color-brand-line);
+    border-radius: 22px;
     background-color: white;
-    box-shadow: 0 24px 60px -20px rgb(9 9 11 / 0.45);
+    box-shadow:
+        0 6px 0 var(--color-brand-line),
+        0 24px 60px -20px rgb(9 9 11 / 0.45);
     outline: none;
 }
 

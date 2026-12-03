@@ -37,17 +37,17 @@
                 x-bind:style="cardStyle()"
             >
                 <div class="flex items-center justify-between gap-3">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-amber/25 px-2.5 py-1 text-[0.6875rem] font-bold text-brand-teal">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-amber-soft px-2.5 py-1 font-display text-xs font-bold text-brand-teal-deep">
                         <x-icons.app-icon name="sparkles" class="size-3.5" />
                         {{ __('Panduan') }} <span x-text="(index + 1) + '/' + steps.length"></span>
                     </span>
 
-                    <button type="button" x-on:click="skip()" class="inline-flex min-h-9 items-center rounded-lg px-2 text-xs font-semibold text-zinc-500 transition hover:text-zinc-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal" data-test="tour-skip">
+                    <button type="button" x-on:click="skip()" data-sfx="skip" class="font-display inline-flex min-h-9 items-center rounded-lg px-2 text-xs font-semibold text-zinc-500 transition hover:text-zinc-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal" data-test="tour-skip">
                         {{ __('Lewati') }}
                     </button>
                 </div>
 
-                <h2 x-bind:id="'sk-tour-title-' + key" class="mt-3 text-base font-extrabold tracking-tight text-zinc-900" x-text="step ? step.title : ''"></h2>
+                <h2 x-bind:id="'sk-tour-title-' + key" class="mt-3 font-display text-lg font-extrabold text-zinc-900" x-text="step ? step.title : ''"></h2>
                 <p x-bind:id="'sk-tour-body-' + key" class="mt-1.5 text-sm leading-relaxed text-zinc-600" x-text="step ? step.body : ''"></p>
 
                 {{-- Progress dots --}}
@@ -61,8 +61,9 @@
                     <button
                         type="button"
                         x-on:click="prev()"
+                        data-sfx="back"
                         x-bind:disabled="index === 0"
-                        class="inline-flex min-h-10 items-center gap-1 rounded-xl px-3 text-sm font-semibold text-zinc-600 transition hover:text-brand-teal disabled:invisible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal"
+                        class="inline-flex min-h-10 items-center gap-1 rounded-xl px-3 font-display text-sm font-bold text-zinc-600 transition hover:text-brand-teal disabled:invisible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal"
                     >
                         <x-icons.app-icon name="arrow-left" class="size-4" />
                         {{ __('Kembali') }}
@@ -71,7 +72,8 @@
                     <button
                         type="button"
                         x-on:click="next()"
-                        class="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand-teal px-4 text-sm font-bold text-white shadow-sm transition hover:bg-brand-teal-deep focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+                        class="sk-btn-3d sk-btn--teal inline-flex min-h-10 items-center gap-1.5 rounded-2xl px-4 font-display text-sm font-extrabold"
+                        x-bind:data-sfx="isLast ? 'success' : 'next'"
                         data-test="tour-next"
                     >
                         <span x-text="isLast ? @js(__('Selesai')) : @js(__('Lanjut'))"></span>

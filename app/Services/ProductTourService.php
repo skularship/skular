@@ -28,20 +28,20 @@ class ProductTourService implements ProductTourServiceInterface
     {
         $rows = match ($tour) {
             ProductTour::Landing => [
-                [null, 'Selamat datang di Skular 👋', 'Skular siap nemenin kamu nyiapin beasiswa dari nol: kenali profilmu, pilih beasiswa yang paling cocok, lalu gas latihan terarah sampai siap daftar!'],
+                [null, 'Selamat datang di Skular', 'Skular siap nemenin kamu nyiapin beasiswa dari nol: kenali profilmu, pilih beasiswa yang paling cocok, lalu gas latihan terarah sampai siap daftar.'],
                 ['#manfaat', 'Apa yang kamu dapat', 'Rekomendasi beasiswa sesuai profilmu, modul praktik langsung anti bosan, plus masukan buat tiap draf tulisanmu.'],
                 ['#cara-kerja', 'Empat tahap, satu perjalanan', 'Isi Profil Diri, pilih beasiswa, ikuti Daftar modul, lalu submit dan catat hasilnya. Panduan ini bakal nemenin kamu di tiap tahap.'],
                 ['#cek-kesiapan', 'Cek kesiapanmu dulu', 'Penasaran seberapa siap kamu sekarang? Cobain Profiling Kilat di sini tanpa perlu login dulu.'],
                 ['#mulai', 'Siap mulai?', 'Daftar gratis sekarang, kepoin info beasiswa, dan biarkan Skular bantu nyusun langkah persiapanmu sampai beres.'],
             ],
             ProductTour::Scholarships => [
-                [null, 'Eksplor info beasiswa', 'Semua beasiswa yang bisa kamu kejar ngumpul di sini. Santai, lihat-lihat dulu aja!'],
+                [null, 'Eksplor info beasiswa', 'Semua beasiswa yang bisa kamu kejar ngumpul di sini. Santai, lihat-lihat dulu aja.'],
                 ['[data-tour="match-cta"]', 'Biar Skular yang pilihin', 'Klik tombol ini, jawab 8 pertanyaan singkat, dan Skular bakal nyariin beasiswa yang paling klop sama profilmu.'],
                 ['[data-tour="scholarship-filters"]', 'Filter sesukamu', 'Saring berdasarkan jenjang, cakupan, atau lokasi studi. Klik "Hapus filter" buat balik lihat semuanya.'],
                 ['[data-test="scholarship-grid"]', 'Intip detailnya', 'Klik kartu beasiswa buat ngecek syarat lengkap, deadline, dan link ke situs resminya.'],
             ],
             ProductTour::Profiling => [
-                [null, 'Lengkapi Profil Diri', 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan target studimu. Di halaman ini kamu juga bisa buka tab CV Saya kapan aja!'],
+                [null, 'Lengkapi Profil Diri', 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan target studimu. Di halaman ini kamu juga bisa buka tab CV Saya kapan aja.'],
                 ['[data-test="profiling-wizard"]', 'Satu pertanyaan per langkah', 'Pilih kondisi yang paling sesuai sama kamu sekarang biar hasil rekomendasinya makin akurat.'],
                 ['[data-test="profiling-next"]', 'Auto tersimpan sementara', 'Isianmu aman tersimpan di perangkat ini pas kamu pindah langkah, dan bisa kamu update kapan aja nanti.'],
             ],
@@ -49,26 +49,26 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-test="recommendation-grid"]', 'Beasiswa yang klop buat kamu', 'Tiap kartu punya label Sangat Cocok, Cocok, atau Kurang Cocok sesuai profilmu. Buka detailnya buat lihat alasannya.'],
                 ['[data-test="scholarship-card"] label', 'Pilih maksimal 5 beasiswa', 'Centang beasiswa yang pengen kamu kejar. Yang pendaftarannya udah tutup otomatis nggak bisa dipilih ya.'],
                 ['[data-test="make-primary"]', 'Tandai fokus utamamu', 'Klik ikon bintang buat nentuin satu beasiswa utama yang bakal diprioritaskan duluan di Daftar modulmu.'],
-                ['[data-test="confirm-selection"]', 'Simpan & gas belajar', 'Begitu disimpan, urutan modul belajarmu langsung siap di Beranda dan menu Daftar!'],
+                ['[data-test="confirm-selection"]', 'Simpan & gas belajar', 'Begitu disimpan, urutan modul belajarmu langsung siap di Beranda dan menu Daftar.'],
             ],
             ProductTour::Dashboard => [
                 [null, 'Ini markas belajarmu!', 'Semua progres dan langkah persiapan beasiswa pilihanmu ngumpul rapi di sini.'],
-                ['[data-test="progress-overview"]', 'Pantau progresmu', 'Cek berapa modul yang udah beres dan hasil evaluasi AI dalam bentuk label—mulai dari Perlu diperbaiki sampai Sangat baik.'],
+                ['[data-test="progress-overview"]', 'Pantau progresmu', 'Cek berapa modul yang udah beres dan hasil evaluasi AI dalam bentuk label, mulai dari Perlu diperbaiki sampai Sangat baik.'],
                 ['[data-test="next-best-action"]', 'Fokus satu langkah dulu', 'Bingung harus ngapain sekarang? Kartu ini selalu nunjukin satu aksi paling penting buat kamu kerjain.'],
                 ['[data-test="dashboard-roadmap"]', 'Daftar modul aktif', 'Intip fase yang lagi kamu garap sekarang, atau buka menu Daftar buat lihat jalur belajarmu.'],
                 ['[data-tour="main-nav"]', 'Navigasi cepat', 'Dari sini kamu bisa pindah ke Daftar, Latihan, Beasiswa Saya, Profil Diri (termasuk CV), Panduan, atau Bantuan.'],
             ],
             ProductTour::Roadmap => [
-                ['[data-test="roadmap-active-fase"]', 'Fase yang lagi kamu garap', 'Kerjain modulnya berurutan ya. Begitu satu modul kelar, modul di bawahnya langsung kebuka!'],
+                ['[data-test="roadmap-active-fase"]', 'Fase yang lagi kamu garap', 'Kerjain modulnya berurutan ya. Begitu satu modul kelar, modul di bawahnya langsung kebuka.'],
                 ['[data-test="roadmap-upcoming-fase"]', 'Fase selanjutnya', 'Fase ini bakal kebuka otomatis begitu semua modul di fase aktifmu beres.'],
-                ['[data-test="roadmap-locked"]', 'Masih ketutup awan', 'Fase sisanya sengaja disimpan dulu biar kamu nggak kewalahan. Klik tombolnya kalau penasaran sama nama fasenya!'],
+                ['[data-test="roadmap-locked"]', 'Masih ketutup awan', 'Fase sisanya sengaja disimpan dulu biar kamu nggak kewalahan. Klik tombolnya kalau penasaran sama nama fasenya.'],
             ],
             ProductTour::Module => [
-                ['[data-module-steps]', 'Alur ringkas langsung praktik', 'Cukup Pembukaan singkat, langsung Praktik (ditemani video & contekan materi), Quick Question kalau ada, lalu Checkpoint!'],
+                ['[data-module-steps]', 'Alur ringkas langsung praktik', 'Cukup Pembukaan singkat, langsung Praktik (ditemani video & contekan materi), Quick Question kalau ada, lalu Checkpoint.'],
                 ['[data-test="practice-material"]', 'Video & contekan materi', 'Malas baca panjang? Cek poin penting di atas atau buka lipatan Contekan Materi kapan aja sambil kamu ngetik latihan.'],
                 [null, 'Praktik personal & AI Mentor', 'Tulis jawaban versimu sendiri. Kalau modul memakai evaluasi AI, kamu dapat label dan saran perbaikan tanpa AI menuliskan jawaban untukmu. AI Mentor juga siap diajak diskusi maksimal '.$this->mentorLimit().' pertanyaan per modul.'],
                 ['[data-tour="cv-reference-panel"]', 'Intip data dirimu', 'Di modul tertentu ada tombol buat ngintip jawaban yang udah pernah kamu isi di modul lain sebagai bahan referensi, tanpa ngisi otomatis.'],
-                [null, 'Kunci di Checkpoint', 'Begitu semua latihan beres disimpan, isi masukan singkat di Checkpoint dan klik "Kirim masukan & lanjut" buat buka modul berikutnya!'],
+                [null, 'Kunci di Checkpoint', 'Begitu semua latihan beres disimpan, isi masukan singkat di Checkpoint dan klik "Kirim masukan & lanjut" buat buka modul berikutnya.'],
             ],
             ProductTour::Events => [
                 [null, 'Event Skular', 'Di sini ada webinar, kelas intensif, dan mentoring bersama tim Skular. Daftarnya cukup sekali tekan.'],
