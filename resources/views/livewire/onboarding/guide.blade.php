@@ -5,11 +5,12 @@
 --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
     <x-ui.section-heading
+        hero="teal"
         :eyebrow="__('Panduan singkat')"
         eyebrow-icon="question-mark-circle"
         level="1"
         :title="__('Panduan Pakai Skular')"
-        :description="__('Ini contekan alur persiapan beasiswamu di Skular dari awal kenalan sampai update hasil seleksi. Tiap tahap punya tur interaktif yang bebas kamu putar ulang kapan aja!')"
+        :description="__('Ini contekan alur persiapan beasiswamu di Skular dari awal kenalan sampai update hasil seleksi. Tiap tahap punya tur interaktif yang bebas kamu putar ulang kapan aja.')"
     />
 
     <ol class="relative flex flex-col gap-4" data-test="guide-stages">
@@ -22,12 +23,12 @@
                 @endif
 
                 <span @class([
-                    'relative z-10 flex size-11 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold shadow-soft',
-                    'brand-gradient text-brand-ink' => $stage['seen'],
+                    'relative z-10 flex size-11 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold shadow-card',
+                    'bg-brand-gold text-brand-ink' => $stage['seen'],
                     'bg-white text-brand-teal ring-1 ring-brand-teal/20' => ! $stage['seen'],
                 ])>{{ $loop->iteration }}</span>
 
-                <div class="flex min-w-0 flex-1 flex-col gap-3 rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between" data-test="guide-stage">
+                <div class="flex min-w-0 flex-1 flex-col gap-3 rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between" data-test="guide-stage">
                     <div class="flex min-w-0 items-start gap-3">
                         <x-icons.app-icon :name="$tour->icon()" class="mt-0.5 size-5 shrink-0 text-brand-teal" />
                         <div class="min-w-0">

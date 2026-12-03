@@ -2,8 +2,6 @@
 <div>
     @if ($faqs->isNotEmpty())
         <section id="faq" class="relative scroll-mt-24 overflow-hidden bg-warm-sand py-20 sm:py-24" data-test="landing-faq-section">
-            <div class="pointer-events-none absolute -left-24 top-10 size-72 rounded-full bg-brand-amber/20 blur-3xl" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute -right-20 bottom-0 size-72 rounded-full bg-brand-teal/12 blur-3xl" aria-hidden="true"></div>
 
             <div class="relative mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-14">
                 <div class="lg:sticky lg:top-24">

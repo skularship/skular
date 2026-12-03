@@ -1,8 +1,7 @@
 <div>
     {{-- Hero --}}
-    <section class="relative overflow-hidden bg-linear-165 from-brand-amber/30 via-warm-cream to-brand-teal/15 pt-12 pb-14 sm:pt-16 sm:pb-20 dark:from-brand-amber/12 dark:via-zinc-950 dark:to-brand-teal/15">
-        <div class="hero-mesh pointer-events-none absolute inset-x-0 -top-32 h-96 opacity-50" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -right-24 top-10 size-72 rounded-full bg-brand-teal/10 blur-3xl" aria-hidden="true"></div>
+    <section class="relative overflow-hidden bg-brand-amber/30 pt-12 pb-14 sm:pt-16 sm:pb-20 dark:bg-brand-amber/12">
+        <div class="bg-brand-amber-soft pointer-events-none absolute inset-x-0 -top-32 h-96 opacity-50" aria-hidden="true"></div>
 
         <div class="relative mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
             <x-ui.pill variant="brand" icon="chat-bubble-left-right">{{ __('Pusat Bantuan') }}</x-ui.pill>
@@ -30,7 +29,7 @@
                         maxlength="100"
                         autocomplete="off"
                         placeholder="{{ __('Cari pertanyaan atau kata kunci...') }}"
-                        class="h-14 w-full rounded-2xl border border-brand-teal/20 bg-white/95 pe-5 ps-12 text-sm text-zinc-800 shadow-soft transition placeholder:text-zinc-400 focus:border-brand-teal focus:outline-hidden focus:ring-4 focus:ring-brand-teal/15 sm:text-base dark:border-white/15 dark:bg-zinc-900/90 dark:text-white dark:focus:border-brand-amber dark:focus:ring-brand-amber/20"
+                        class="h-14 w-full rounded-2xl border border-brand-teal/20 bg-white/95 pe-5 ps-12 text-sm text-zinc-800 shadow-card transition placeholder:text-zinc-400 focus:border-brand-teal focus:outline-hidden focus:ring-4 focus:ring-brand-teal/15 sm:text-base dark:border-white/15 dark:bg-zinc-900/90 dark:text-white dark:focus:border-brand-amber dark:focus:ring-brand-amber/20"
                         data-test="faq-search"
                     >
                 </div>
@@ -50,7 +49,7 @@
         <div class="mx-auto w-full max-w-5xl px-4 sm:px-6">
             {{-- Category filters --}}
             @if ($categories->isNotEmpty())
-                <nav class="-mt-7 relative z-10 rounded-2xl border border-brand-teal/12 bg-white/95 p-3 shadow-soft backdrop-blur dark:border-white/10 dark:bg-zinc-900/90" aria-label="{{ __('Filter kategori FAQ') }}">
+                <nav class="-mt-7 relative z-10 rounded-2xl border border-brand-teal/12 bg-white/95 p-3 shadow-card backdrop-blur dark:border-white/10 dark:bg-zinc-900/90" aria-label="{{ __('Filter kategori FAQ') }}">
                     <div class="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
                         <button
                             type="button"
@@ -58,7 +57,7 @@
                             aria-pressed="{{ $category === '' ? 'true' : 'false' }}"
                             @class([
                                 'inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition',
-                                'brand-gradient text-brand-ink shadow-sm' => $category === '',
+                                'bg-brand-gold text-brand-ink shadow-sm' => $category === '',
                                 'bg-zinc-100 text-zinc-600 hover:bg-brand-amber/20 hover:text-brand-teal dark:bg-white/10 dark:text-zinc-300 dark:hover:text-brand-amber' => $category !== '',
                             ])
                         >
@@ -73,7 +72,7 @@
                                 aria-pressed="{{ $category === $faqCategory->slug ? 'true' : 'false' }}"
                                 @class([
                                     'inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition',
-                                    'brand-gradient text-brand-ink shadow-sm' => $category === $faqCategory->slug,
+                                    'bg-brand-gold text-brand-ink shadow-sm' => $category === $faqCategory->slug,
                                     'bg-zinc-100 text-zinc-600 hover:bg-brand-amber/20 hover:text-brand-teal dark:bg-white/10 dark:text-zinc-300 dark:hover:text-brand-amber' => $category !== $faqCategory->slug,
                                 ])
                             >
@@ -171,7 +170,7 @@
             </div>
 
             {{-- Helpful call to action --}}
-            <div class="mt-14 overflow-hidden rounded-3xl border border-brand-teal/12 bg-linear-150 from-brand-amber/25 via-white to-brand-teal/10 p-6 shadow-soft sm:p-8 dark:border-white/10 dark:from-brand-amber/10 dark:via-zinc-900 dark:to-brand-teal/15">
+            <div class="mt-14 overflow-hidden rounded-3xl border border-brand-teal/12 bg-brand-amber/25 p-6 shadow-card sm:p-8 dark:border-white/10 dark:bg-brand-amber/10">
                 <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <div class="max-w-xl">
                         <h2 class="text-lg font-bold text-zinc-900 sm:text-xl dark:text-white">

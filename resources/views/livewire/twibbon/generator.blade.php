@@ -10,11 +10,10 @@
             {{ __('Beasiswa Saya') }}
         </a>
 
-        <div class="relative overflow-hidden rounded-4xl brand-gradient-warm p-6 text-brand-ink shadow-pop sm:p-8">
-            <div class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-white/30 blur-3xl" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-[28px] bg-brand-amber p-6 text-brand-ink shadow-card sm:p-8">
 
             <div class="relative z-10 flex flex-col gap-3">
-                <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-ink/10 px-3 py-1 text-xs font-bold tracking-wide text-brand-ink uppercase">
+                <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-ink/10 px-3 py-1 text-xs font-bold text-brand-ink">
                     <x-icons.app-icon name="sparkles" class="size-3.5" />
                     {{ __('Twibbon') }}
                 </span>
@@ -110,7 +109,7 @@
             </div>
 
             @if ($generated_path)
-                <div class="sk-pop overflow-hidden rounded-2xl border border-brand-teal/20 shadow-soft dark:border-white/10">
+                <div class="sk-pop overflow-hidden rounded-2xl border border-brand-teal/20 shadow-card dark:border-white/10">
                     <img
                         src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($generated_path) }}"
                         alt="{{ __('Twibbon :name', ['name' => $application->scholarship?->scholarship_name]) }}"
@@ -123,7 +122,7 @@
                     <a
                         href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($generated_path) }}"
                         download
-                        class="inline-flex h-10 items-center justify-center gap-2 rounded-xl brand-gradient px-4 text-sm font-bold text-brand-ink shadow-pop transition hover:brightness-105"
+                        class="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-gold px-4 text-sm font-bold text-brand-ink shadow-card transition hover:brightness-105"
                         data-test="twibbon-download"
                     >
                         <x-icons.app-icon name="arrow-down-tray" class="size-4" />

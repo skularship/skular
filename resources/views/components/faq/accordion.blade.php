@@ -10,12 +10,12 @@
 @endphp
 
 <details {{ $attributes->class([
-    'group rounded-2xl border border-brand-teal/12 bg-white/90 shadow-soft transition-colors open:border-brand-teal/30 dark:border-white/10 dark:bg-zinc-900/70 dark:open:border-brand-teal-light/40',
+    'group rounded-2xl border border-brand-teal/12 bg-white/90 shadow-card transition-colors open:border-brand-teal/30 dark:border-white/10 dark:bg-zinc-900/70 dark:open:border-brand-teal-light/40',
 ]) }}>
     <summary class="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl px-5 py-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-warm-cream sm:px-6 dark:focus-visible:ring-brand-amber dark:focus-visible:ring-offset-zinc-950 [&::-webkit-details-marker]:hidden">
         <span class="min-w-0">
             @if ($showCategory && $faq->category)
-                <span class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-brand-amber/25 px-2.5 py-1 text-[0.6875rem] font-bold tracking-wide text-brand-teal uppercase dark:bg-brand-amber/15 dark:text-brand-amber">
+                <span class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-brand-amber/25 px-2.5 py-1 text-[0.6875rem] font-bold text-brand-teal dark:bg-brand-amber/15 dark:text-brand-amber">
                     {{ $faq->category->name }}
                 </span>
             @endif

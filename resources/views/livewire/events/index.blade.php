@@ -3,6 +3,7 @@
      Data: events, locked_recordings, show_recordings, is_pro, registered_ids. --}}
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-6">
     <x-ui.section-heading
+        hero="teal"
         :eyebrow="__('Webinar, kelas, mentoring')"
         eyebrow-icon="video-camera"
         level="1"
@@ -19,7 +20,7 @@
                 wire:click="$set('tab', '{{ $key }}')"
                 @class([
                     'min-h-12 rounded-full px-6 text-base font-bold transition',
-                    'brand-gradient text-brand-ink shadow-pop' => $tab === $key,
+                    'bg-brand-gold text-brand-ink shadow-card' => $tab === $key,
                     'border-2 border-zinc-300 bg-white text-zinc-700 hover:border-brand-teal/50 dark:border-zinc-600 dark:bg-zinc-800/60 dark:text-zinc-200' => $tab !== $key,
                 ])
             >
@@ -104,7 +105,7 @@
                             <img src="{{ $event->image_url }}" alt="" class="size-full object-cover opacity-60 grayscale" loading="lazy">
                         @endif
                         <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="flex size-16 items-center justify-center rounded-full bg-white/90 shadow-soft">
+                            <span class="flex size-16 items-center justify-center rounded-full bg-white/90 shadow-card">
                                 <x-icons.app-icon name="lock-closed" class="size-8 text-zinc-700" />
                             </span>
                         </div>

@@ -104,7 +104,7 @@
     class="bg-warm-cream pb-36"
 >
     {{-- Top: two columns on desktop (hero + logo + feature list | price card); one column on phones in DOM order --}}
-    <section class="relative bg-linear-180 from-brand-amber/20 via-warm-cream to-warm-cream pt-10 pb-12 sm:pt-14 lg:pb-16">
+    <section class="relative bg-brand-rose-soft pt-10 pb-12 sm:pt-14 lg:pb-16">
         <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-12">
             {{-- Hero: headline, promises and the logo illustration --}}
             <div class="lg:col-start-1 lg:row-start-1">
@@ -160,7 +160,7 @@
                 @endif
 
                 {{-- Price card: plan picker, referral code, checkout and consent --}}
-                <div class="rounded-4xl border border-zinc-200 bg-white p-5 shadow-[0_28px_50px_-30px_rgb(27_27_24/0.45)]" x-ref="priceCard" data-test="premium-price-card">
+                <div class="rounded-[28px] border border-zinc-200 bg-white p-5 shadow-[0_28px_50px_-30px_rgb(27_27_24/0.45)]" x-ref="priceCard" data-test="premium-price-card">
                     <p class="text-sm font-bold text-zinc-500">{{ __('Paket Pro Skular') }}</p>
 
                     <div class="mt-6 flex flex-col gap-5" role="radiogroup" aria-label="{{ __('Pilih paket') }}">
@@ -183,7 +183,7 @@
                                 ])
                             >
                                 @if ($is_year)
-                                    <span class="absolute -top-3 start-4 rounded-full bg-brand-ink px-3 py-1 text-[0.65rem] font-bold tracking-wide text-white">{{ __('PALING POPULER') }}</span>
+                                    <span class="absolute -top-3 start-4 rounded-full bg-brand-ink px-3 py-1 text-[0.65rem] font-bold text-white">{{ __('PALING POPULER') }}</span>
                                 @endif
 
                                 <span class="block px-4 pt-5 pb-4">
@@ -246,7 +246,7 @@
                         @if ($current?->code === 'pro_12bln' && $current->is_launching)
                             <div class="mt-4 rounded-2xl border border-zinc-200 bg-warm-cream/60 p-3.5" data-test="premium-promo">
                                 <label for="promo" class="text-sm font-semibold text-zinc-700">{{ __('Punya kode referral?') }}</label>
-                                <input id="promo" type="text" wire:model.live.debounce.500ms="promo" maxlength="20" autocomplete="off" placeholder="{{ __('Contoh: K7M2QPX') }}" class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 uppercase focus:border-brand-teal focus:ring-brand-teal" />
+                                <input id="promo" type="text" wire:model.live.debounce.500ms="promo" maxlength="20" autocomplete="off" placeholder="{{ __('Contoh: K7M2QPX') }}" class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 focus:border-brand-teal focus:ring-brand-teal" />
                                 @if ($promo_error)
                                     <p class="mt-1.5 text-sm text-red-600" data-test="promo-error">{{ $promo_error }}</p>
                                 @elseif ($promo_discount > 0)
@@ -269,7 +269,7 @@
                         x-on:click="loading = true"
                         x-on:livewire:error.window="loading = false"
                         data-test="premium-checkout"
-                        class="clay-sm clay-press mt-3 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-brand-amber px-6 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal disabled:opacity-60"
+                        class="shadow-card mt-3 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-brand-amber px-6 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal disabled:opacity-60"
                     >
                         {{ __('Ambil :months bulan', ['months' => $current?->months]) }}
                         <x-icons.app-icon name="arrow-right" class="size-4" />
@@ -347,7 +347,7 @@
         <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Perjalananmu bareng Pro') }}</h2>
 
         <ol class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
-            <span class="absolute top-6 bottom-6 start-6 w-0.5 bg-linear-180 from-brand-teal-light/60 to-emerald-300/70 md:top-6 md:start-12 md:end-12 md:bottom-auto md:h-0.5 md:w-auto md:bg-linear-90" aria-hidden="true"></span>
+            <span class="absolute top-6 bottom-6 start-6 w-0.5 bg-brand-teal-light/60 md:top-6 md:start-12 md:end-12 md:bottom-auto md:h-0.5 md:w-auto" aria-hidden="true"></span>
 
             @foreach ($journey as $step)
                 <li class="relative flex gap-4 md:flex-col md:gap-0">
@@ -355,7 +355,7 @@
                         <x-icons.app-icon :name="$step['icon']" class="size-5" />
                     </span>
                     <span class="md:mt-4">
-                        <span class="block text-xs font-bold tracking-wider text-zinc-500 uppercase">{{ $step['when'] }}</span>
+                        <span class="block text-xs font-bold text-zinc-500">{{ $step['when'] }}</span>
                         <span class="mt-1 block text-lg leading-snug font-extrabold text-zinc-900 sm:text-xl">{{ $step['text'] }}</span>
                     </span>
                 </li>
@@ -370,7 +370,7 @@
         <div class="mt-6 rounded-[2rem] border border-zinc-200 bg-white p-5 sm:p-6">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="text-lg font-bold text-zinc-900">{{ __('Satu profil, banyak beasiswa') }}</h3>
-                <span class="text-xs font-bold tracking-wider text-zinc-500">{{ __('CONTOH') }}</span>
+                <span class="text-xs font-bold text-zinc-500">{{ __('CONTOH') }}</span>
             </div>
 
             <div class="mt-4 grid items-center gap-3 rounded-3xl bg-brand-amber-soft/50 p-3 sm:grid-cols-[9rem_1fr] sm:gap-4 sm:p-4">
@@ -410,7 +410,7 @@
         <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Gratis vs Pro') }}</h2>
 
         {{-- The whole Pro column carries a tint from header to last row --}}
-        <div class="mt-6 overflow-hidden rounded-4xl border border-zinc-200 bg-white shadow-[0_24px_40px_-28px_rgb(27_27_24/0.4)]">
+        <div class="mt-6 overflow-hidden rounded-[28px] border border-zinc-200 bg-white shadow-[0_24px_40px_-28px_rgb(27_27_24/0.4)]">
             <table class="w-full table-fixed">
                 <thead>
                     <tr class="border-b border-zinc-100">
@@ -466,11 +466,11 @@
 
     {{-- Closing call --}}
     <section class="px-4 sm:px-6">
-        <div class="clay relative mx-auto flex w-full max-w-3xl flex-col items-start gap-5 overflow-hidden rounded-[2.5rem] bg-brand-teal-deep px-6 py-10 text-white sm:px-12">
+        <div class="shadow-card relative mx-auto flex w-full max-w-3xl flex-col items-start gap-5 overflow-hidden rounded-[2.5rem] bg-brand-teal-deep px-6 py-10 text-white sm:px-12">
             <span class="pointer-events-none absolute -top-10 -end-10 size-40 rounded-full bg-brand-teal" aria-hidden="true"></span>
             <h2 class="relative text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{{ __('Musim beasiswa ini, kita daftar bareng.') }}</h2>
             <p class="relative text-brand-teal-soft">{{ __('Amankan semua fitur masa depan sebelum harga normal.') }}</p>
-            <button type="button" wire:click="checkout" class="clay-sm clay-press relative inline-flex min-h-13 items-center gap-2 rounded-full bg-brand-amber px-6 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold">
+            <button type="button" wire:click="checkout" class="shadow-card relative inline-flex min-h-13 items-center gap-2 rounded-full bg-brand-amber px-6 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold">
                 {{ __('Ambil :months bulan', ['months' => $current?->months]) }}
                 <x-icons.app-icon name="arrow-right" class="size-4" />
             </button>
@@ -503,7 +503,7 @@
                 >
                     <x-icons.app-icon name="chat-bubble-oval-left-ellipsis" class="size-6" />
                 </a>
-                <button type="button" wire:click="checkout" class="clay-sm clay-press inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand-amber px-5 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold">
+                <button type="button" wire:click="checkout" class="shadow-card inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand-amber px-5 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold">
                     {{ __('Ambil :months bulan', ['months' => $current?->months]) }}
                     <span class="hidden font-semibold text-brand-ink/70 sm:inline">&middot; {{ $current ? Rupiah::format($current->monthly) : '' }}/bln</span>
                     <x-icons.app-icon name="arrow-right" class="size-4" />

@@ -12,7 +12,7 @@
         {{ __('Semua event') }}
     </a>
 
-    <article class="overflow-hidden rounded-4xl border border-brand-teal/15 bg-white shadow-soft dark:bg-zinc-800/60">
+    <article class="overflow-hidden rounded-[28px] border border-brand-teal/15 bg-white shadow-card dark:bg-zinc-800/60">
         @if ($event->image_url)
             <img src="{{ $event->image_url }}" alt="" class="aspect-video w-full object-cover">
         @endif

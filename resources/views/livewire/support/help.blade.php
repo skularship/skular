@@ -5,6 +5,7 @@
 --}}
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
     <x-ui.section-heading
+        hero="teal"
         :eyebrow="__('Pusat bantuan')"
         eyebrow-icon="lifebuoy"
         level="1"
@@ -119,7 +120,7 @@
         <aside class="flex flex-col gap-4">
             {{-- WhatsApp help line --}}
             @if ($whatsapp_url)
-                <div class="flex flex-col gap-4 rounded-3xl border border-emerald-200 bg-brand-mint-soft/70 p-5 shadow-soft" data-test="support-whatsapp">
+                <div class="flex flex-col gap-4 rounded-3xl border border-emerald-200 bg-brand-mint-soft/70 p-5 shadow-card" data-test="support-whatsapp">
                     <div class="flex items-start gap-3">
                         <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-sm" aria-hidden="true">
                             <x-icons.app-icon name="chat-bubble-left-right" class="size-5" />
@@ -171,7 +172,7 @@
                         <x-ui.pill :variant="$ticket->status->pillVariant()" class="shrink-0">{{ $ticket->status->label() }}</x-ui.pill>
                     </div>
                 @empty
-                    <p class="text-sm text-zinc-500">{{ __('Belum ada laporan. Semoga semuanya lancar ya!') }}</p>
+                    <p class="text-sm text-zinc-500">{{ __('Belum ada laporan. Semoga semuanya lancar ya.') }}</p>
                 @endforelse
             </x-ui.card>
         </aside>
