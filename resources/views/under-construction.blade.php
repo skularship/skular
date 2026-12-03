@@ -207,7 +207,7 @@
             </section>
 
             <footer class="flex flex-col gap-3 border-t border-brand-teal/10 pt-5 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:text-sm">
-                <span>{{ __('Skular — platform persiapan beasiswa.') }}</span>
+                <span>{{ __('Skular, platform persiapan beasiswa.') }}</span>
                 <x-legal.links link-class="text-zinc-500 transition hover:text-brand-teal" />
             </footer>
         </div>

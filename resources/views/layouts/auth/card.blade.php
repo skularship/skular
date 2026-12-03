@@ -4,7 +4,7 @@
     <head>
         @include('partials.head', ['robots' => 'noindex, follow'])
     </head>
-    <body class="min-h-screen bg-linear-to-b from-warm-cream to-brand-amber/15 antialiased dark:bg-linear-to-b dark:from-neutral-950 dark:to-neutral-900">
+    <body class="min-h-screen bg-warm-cream antialiased dark:bg-neutral-950">
         @include('partials.cookie-consent')
 
         <div class="flex min-h-svh flex-col items-center justify-center gap-6 p-4 sm:p-6 md:p-10">

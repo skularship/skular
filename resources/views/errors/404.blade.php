@@ -174,7 +174,7 @@
             height: .6rem;
             margin-top: clamp(.75rem, 2vw, 1.5rem);
             border-radius: 9999px;
-            background: linear-gradient(90deg, #f2c94c, #f0b34b 45%, #f2994a);
+            background: #f0b34b;
             transform: rotate(-1.4deg);
         }
 
@@ -194,10 +194,7 @@
         /* ---------- copy ---------- */
 
         #sk-404 .sk404-grad {
-            background-image: linear-gradient(135deg, #f0b34b, #f2994a 55%, #f2c94c);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: #f2994a;
         }
 
         /* ---------- actions ---------- */
@@ -222,33 +219,35 @@
             box-shadow: 0 0 0 3px #fdfaef, 0 0 0 5px #277c93;
         }
 
+        /* ESTAFET 3D buttons in solid brand colours: a darker bottom edge that the button presses into. */
         #sk-404 .sk404-btn:active {
-            transform: translateY(1px);
+            transform: translateY(3px);
+            box-shadow: none;
         }
 
         #sk-404 .sk404-btn--primary {
-            background-image: linear-gradient(135deg, #f2c94c, #f2994a);
+            background-color: #f0b34b;
             color: #1b1b18;
-            box-shadow: 0 12px 26px -14px rgba(242, 153, 74, .85);
+            font-weight: 700;
+            border-radius: 1rem;
+            box-shadow: 0 4px 0 color-mix(in oklab, #f0b34b 74%, #1b1b18);
         }
 
         #sk-404 .sk404-btn--primary:hover {
-            filter: brightness(1.05);
-            transform: translateY(-2px);
-            box-shadow: 0 18px 32px -16px rgba(242, 153, 74, .95);
+            filter: brightness(1.04);
         }
 
         #sk-404 .sk404-btn--ghost {
-            background-color: rgba(255, 255, 255, .72);
-            border: 2px solid rgba(39, 124, 147, .28);
+            background-color: #fff;
+            border: 1px solid color-mix(in oklab, #fdfaef 80%, #1b1b18);
             color: #1c5f73;
-            backdrop-filter: blur(6px);
+            font-weight: 700;
+            border-radius: 1rem;
+            box-shadow: 0 4px 0 color-mix(in oklab, #fdfaef 80%, #1b1b18);
         }
 
         #sk-404 .sk404-btn--ghost:hover {
             border-color: #277c93;
-            background-color: #fff;
-            transform: translateY(-2px);
         }
 
         /* ---------- entrance ---------- */
@@ -411,7 +410,7 @@
                     </h1>
 
                     <p class="sk404-rise mt-4 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg" style="--d: 340ms">
-                        {{ __('Halaman yang kamu cari sedang tidak ada di sini — bisa jadi link-nya sudah berubah atau alamatnya kurang tepat. Tenang, perjalananmu bersama Skular tetap bisa dilanjutkan.') }}
+                        {{ __('Halaman yang kamu cari sedang tidak ada di sini. Bisa jadi link-nya sudah berubah atau alamatnya kurang tepat. Tenang, perjalananmu bersama Skular tetap bisa dilanjutkan.') }}
                     </p>
 
                     <div class="sk404-rise mt-7 flex flex-col gap-3 sm:flex-row sm:items-center" style="--d: 420ms">
@@ -446,8 +445,8 @@
             </div>
 
             <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-brand-teal/10 pt-5 text-xs text-zinc-400 sm:text-sm" style="animation: none">
-                <span>{{ __('Skular — platform persiapan beasiswa untuk masa depanmu.') }}</span>
-                <span aria-hidden="true" class="font-semibold tracking-wide text-brand-teal/70">404 · {{ __('Halaman tidak ditemukan') }}</span>
+                <span>{{ __('Skular, platform persiapan beasiswa untuk masa depanmu.') }}</span>
+                <span aria-hidden="true" class="font-semibold text-brand-teal/70">404 · {{ __('Halaman tidak ditemukan') }}</span>
             </footer>
         </div>
     </main>
