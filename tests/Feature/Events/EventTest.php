@@ -29,7 +29,8 @@ beforeEach(function () {
 });
 
 test('the event list shows upcoming events with their WIB time and hides drafts', function () {
-    Event::factory()->create(['title' => 'Webinar Esai LPDP', 'starts_at' => '2026-11-25 12:00:00', 'ends_at' => '2026-11-25 14:00:00']);
+    $starts_at = now()->addWeek()->setTime(12, 0);
+    Event::factory()->create(['title' => 'Webinar Esai LPDP', 'starts_at' => $starts_at, 'ends_at' => $starts_at->copy()->addHours(2)]);
     Event::factory()->draft()->create(['title' => 'Webinar Rahasia']);
 
     $this->actingAs($this->mentee)->get(route('events.index'))->assertOk();

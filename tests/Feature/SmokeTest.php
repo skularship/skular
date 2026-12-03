@@ -15,9 +15,9 @@ test('every core mentee page renders with seeded demo data', function () {
 
     $mentee = User::query()->where('email', 'mentee.progress@skular.test')->firstOrFail();
 
-    $this->actingAs($mentee)->get(route('profiling'))->assertOk()->assertSee('Profiling');
+    $this->actingAs($mentee)->get(route('profiling'))->assertOk()->assertSee('Profil Diri');
     $this->actingAs($mentee)->get(route('profiling.recommendation'))->assertOk();
-    $this->actingAs($mentee)->get(route('dashboard'))->assertOk()->assertSee('Roadmap belajar');
+    $this->actingAs($mentee)->get(route('dashboard'))->assertOk()->assertSee('Daftar modul belajar');
 
     $module = Module::query()->ordered()->firstOrFail();
 

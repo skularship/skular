@@ -302,7 +302,7 @@ dan copy dibersihkan dari em-dash, emoji, serta tanda seru berlebihan.
 
 ## Tertunda
 
-- Dua test yang sudah gagal sebelum migrasi (lihat Hasil test) belum diperbaiki karena di luar lingkup UI.
+- Tidak ada.
 
 ## Hasil test
 
@@ -325,3 +325,6 @@ LightMode/Seo 100, Onboarding 30), kecuali `EventTest` yang sudah gagal sebelumn
 
 **Tahap 6** (2026-12-04): `composer test` setara (Pint lulus, PHPStan 0 error, Pest 1033 lulus / 2 gagal dari 1035).
 Dua yang gagal sama dengan tahap 0-2 (`EventTest` tanggal hardcode, `SmokeTest` teks "Profiling").
+
+**Perbaikan test lama** (2026-12-04): `EventTest` memakai tanggal relatif (`now()->addWeek()`), `SmokeTest` mengikuti
+judul halaman sekarang ("Profil Diri", "Daftar modul belajar"). Pest 1035/1035 lulus.
