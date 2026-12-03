@@ -1,4 +1,4 @@
-{{-- Generic step indicator. Props: steps, current. --}}
+{{-- Step indicator as rounded pills (done = gold with tick, current = white with a gold ring). Props: steps, current. --}}
 @props([
     'steps' => [],
     'current' => 1,
@@ -14,10 +14,10 @@
 
         <li>
             <span @class([
-                'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition',
-                'border-transparent brand-gradient text-brand-ink' => $isCompleted,
-                'border-brand-teal bg-white text-brand-teal dark:bg-zinc-800 dark:text-brand-teal-light' => $isCurrent,
-                'border-zinc-200 text-zinc-400 dark:border-zinc-700 dark:text-zinc-500' => ! $isCompleted && ! $isCurrent,
+                'inline-flex min-h-8 items-center gap-2 rounded-full border px-3 py-1.5 font-display text-xs font-bold transition-colors duration-300',
+                'border-transparent bg-brand-gold text-brand-ink' => $isCompleted,
+                'border-2 border-brand-gold-edge bg-white text-brand-ink' => $isCurrent,
+                'border-brand-line bg-brand-cream text-zinc-400' => ! $isCompleted && ! $isCurrent,
             ])>
                 @if ($isCompleted)
                     <x-icons.app-icon name="check" class="size-3.5" />
@@ -25,7 +25,7 @@
                     <span @class([
                         'flex size-4 items-center justify-center rounded-full text-[0.625rem] font-semibold',
                         'bg-brand-teal text-white' => $isCurrent,
-                        'bg-zinc-200 text-zinc-500 dark:bg-white/10 dark:text-zinc-400' => ! $isCurrent,
+                        'bg-brand-cream-deep text-zinc-500' => ! $isCurrent,
                     ])>{{ $number }}</span>
                 @endif
 

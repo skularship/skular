@@ -1,4 +1,4 @@
-{{-- Circular progress ring. Props: value (0-100), size, stroke, label, caption, tone. --}}
+{{-- Circular progress ring (solid stroke on a warm track). Props: value (0-100), size, stroke, label, caption, tone (brand/teal/mint). --}}
 @props([
     'value' => 0,
     'size' => 96,
@@ -13,12 +13,10 @@
     $radius = round(($size - $stroke) / 2, 2);
     $circumference = round(2 * M_PI * $radius, 2);
     $offset = round($circumference * (1 - $percentage / 100), 2);
-    $gradient_id = 'sk-ring-'.substr(md5((string) $tone), 0, 8);
-
-    [$from, $to] = match ($tone) {
-        'teal' => ['#56a5b2', '#277c93'],
-        'mint' => ['#34d399', '#059669'],
-        default => ['#f2c94c', '#f2994a'],
+    $stroke_color = match ($tone) {
+        'teal' => 'var(--color-brand-teal)',
+        'mint' => 'var(--color-emerald-500)',
+        default => 'var(--color-brand-gold)',
     };
 @endphp
 
@@ -31,21 +29,13 @@
         aria-label="{{ $label ?? __('Progress') }} {{ $percentage }}%"
         class="-rotate-90"
     >
-        <defs>
-            <linearGradient id="{{ $gradient_id }}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="{{ $from }}" />
-                <stop offset="100%" stop-color="{{ $to }}" />
-            </linearGradient>
-        </defs>
-
         <circle
             cx="{{ $size / 2 }}"
             cy="{{ $size / 2 }}"
             r="{{ $radius }}"
             fill="none"
-            stroke="currentColor"
+            stroke="var(--color-brand-cream-deep)"
             stroke-width="{{ $stroke }}"
-            class="text-zinc-100 dark:text-white/10"
         />
 
         <circle
@@ -53,19 +43,19 @@
             cy="{{ $size / 2 }}"
             r="{{ $radius }}"
             fill="none"
-            stroke="url(#{{ $gradient_id }})"
+            stroke="{{ $stroke_color }}"
             stroke-width="{{ $stroke }}"
             stroke-linecap="round"
             stroke-dasharray="{{ $circumference }}"
             stroke-dashoffset="{{ $offset }}"
-            class="transition-[stroke-dashoffset] duration-700 ease-out"
+            class="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
         />
     </svg>
 
     <div class="absolute inset-0 flex flex-col items-center justify-center">
-        <span class="text-lg font-bold text-zinc-900 dark:text-white">{{ $percentage }}%</span>
+        <span class="num font-display text-lg font-extrabold text-zinc-900">{{ $percentage }}%</span>
         @if (filled($caption))
-            <span class="text-[0.625rem] font-semibold tracking-wide font-white uppercase">{{ $caption }}</span>
+            <span class="text-[0.6875rem] font-medium text-zinc-500">{{ $caption }}</span>
         @endif
     </div>
 </div>

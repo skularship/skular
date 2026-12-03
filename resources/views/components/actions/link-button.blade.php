@@ -1,4 +1,4 @@
-{{-- Anchor styled as a button (<x-actions.link-button>). Props: variant, size, icon, iconTrailing; href and other attributes pass through. --}}
+{{-- Anchor styled as a button (<x-actions.link-button>). Props: variant (primary/teal/dark/outline/filled/ghost), size (xs/sm/base|md/lg), icon, iconTrailing; href and other attributes pass through. Same shapes as <x-actions.button>. --}}
 @props([
     'variant' => 'primary',
     'size' => 'base',
@@ -8,24 +8,24 @@
 
 @php
     $sizeClasses = match ($size) {
-        'xs' => 'h-6 px-2 text-xs',
-        'sm' => 'h-8 px-3 text-sm',
-        'lg' => 'h-12 px-6 text-base',
-        default => 'h-10 px-4 text-sm',
+        'xs' => 'h-8 rounded-xl px-3 text-[13px]',
+        'sm' => 'h-10 rounded-xl px-4 text-sm',
+        'lg' => 'h-14 rounded-2xl px-6 text-base',
+        default => 'h-11 rounded-2xl px-5 text-[15px]',
     };
 
     $variantClasses = match ($variant) {
-        'primary' => 'brand-gradient text-brand-ink shadow-sm hover:brightness-105',
-        'outline' => 'border border-zinc-200 bg-white text-zinc-700 hover:border-brand-teal hover:text-brand-teal dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100',
-        'teal' => 'bg-brand-teal text-white hover:bg-brand-teal-light',
-        'ghost' => 'text-zinc-600 hover:bg-zinc-800/5 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/10',
-        default => 'bg-[var(--color-accent)] text-[var(--color-accent-foreground)] hover:brightness-105',
+        'teal' => 'sk-btn-3d sk-btn--teal',
+        'dark' => 'sk-btn-3d sk-btn--dark',
+        'outline' => 'sk-btn-3d sk-btn--outline',
+        'filled' => 'bg-brand-cream-deep text-brand-ink hover:bg-brand-sand/70',
+        'ghost' => 'text-zinc-600 hover:bg-brand-cream-deep/80 hover:text-zinc-900',
+        default => 'sk-btn-3d sk-btn--primary',
     };
 @endphp
 
 <a {{ $attributes->class([
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-medium transition',
-    'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2',
+    'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-display font-bold',
     $sizeClasses,
     $variantClasses,
 ]) }}>

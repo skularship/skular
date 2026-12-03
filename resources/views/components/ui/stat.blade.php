@@ -1,4 +1,4 @@
-{{-- Statistic tile. Props: label, value, hint, icon, tone. --}}
+{{-- Statistic tile (card shape, Nunito tabular number). Props: label, value, hint, icon, tone. --}}
 @props([
     'label',
     'value',
@@ -19,7 +19,7 @@
 @endphp
 
 <div {{ $attributes->class([
-    'flex items-start gap-3 rounded-3xl border border-brand-teal/10 bg-white p-4 shadow-soft dark:border-white/10 dark:bg-zinc-800/60',
+    'sk-card flex items-start gap-3 p-4',
 ]) }}>
     @if (filled($icon))
         <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl {{ $toneClasses }}">
@@ -28,8 +28,8 @@
     @endif
 
     <div class="min-w-0">
-        <p class="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{{ $label }}</p>
-        <p class="mt-0.5 text-2xl font-bold text-zinc-900 dark:text-white">{{ $value }}</p>
+        <p class="sk-label">{{ $label }}</p>
+        <p class="num mt-0.5 font-display text-2xl font-extrabold text-zinc-900">{{ $value }}</p>
 
         @if (filled($hint))
             <p class="mt-0.5 text-xs leading-snug text-zinc-500 dark:text-zinc-400">{{ $hint }}</p>

@@ -42,7 +42,7 @@
 <div {{ $attributes->class([
     'flex flex-col items-center justify-center text-center',
     $width,
-    $contained ? 'rounded-3xl border border-brand-teal/12 bg-white/55' : '',
+    $contained ? 'rounded-[28px] border border-brand-line bg-white/70' : '',
     $padding,
 ]) }}>
     <span
@@ -52,7 +52,7 @@
         <x-icons.app-icon :name="$icon" class="{{ $iconSize }}" />
     </span>
 
-    <p class="mt-4 max-w-sm text-balance font-bold text-zinc-900 {{ $titleClasses }}">{{ $title }}</p>
+    <p class="mt-4 max-w-sm text-balance font-display font-extrabold text-zinc-900 {{ $titleClasses }}">{{ $title }}</p>
 
     @if (filled($description))
         <p class="mt-2 max-w-md text-sm leading-relaxed text-zinc-500">{{ $description }}</p>

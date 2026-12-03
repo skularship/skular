@@ -1,4 +1,4 @@
-{{-- Rounded card container. Props: padding (none/sm/md/lg), variant (plain/amber/teal/peach/mint/brand), hover. --}}
+{{-- Rounded card container (.sk-card: radius 22px, warm hairline, soft shadow). Props: padding (none/sm/md/lg), variant (plain/amber/teal/peach/mint/rose/brand, solid soft tints), hover. --}}
 @props([
     'padding' => 'md',
     'variant' => 'plain',
@@ -14,18 +14,20 @@
     };
 
     // Each variant maps to a functional role instead of pure decoration.
+    // Solid soft tints (no gradients); each maps to a functional role, not decoration.
     $variantClasses = match ($variant) {
-        'amber' => 'tint-amber border-brand-amber/45 dark:border-brand-amber/25 dark:bg-none dark:bg-zinc-800/60',
-        'teal' => 'tint-teal border-brand-teal/25 dark:border-brand-teal-light/25 dark:bg-none dark:bg-zinc-800/60',
-        'peach' => 'tint-peach border-brand-orange/30 dark:border-brand-orange/25 dark:bg-none dark:bg-zinc-800/60',
-        'mint' => 'bg-brand-mint-soft/70 border-emerald-200/80 dark:border-emerald-500/25 dark:bg-emerald-950/30',
-        'brand' => 'card-brand border-brand-teal/15 dark:bg-none dark:border-white/10 dark:bg-zinc-800/60',
-        default => 'bg-white border-brand-teal/10 dark:border-white/10 dark:bg-zinc-800/60',
+        'amber' => 'border-brand-amber/45 bg-brand-amber-soft/70',
+        'teal' => 'border-brand-teal/20 bg-brand-teal-soft/70',
+        'peach' => 'border-brand-orange/25 bg-brand-peach-soft/70',
+        'mint' => 'border-emerald-200/80 bg-brand-mint-soft/70',
+        'rose' => 'border-red-200/70 bg-brand-rose-soft/70',
+        'brand' => 'border-brand-line bg-brand-cream',
+        default => 'border-brand-line bg-white',
     };
 @endphp
 
 <div {{ $attributes->class([
-    'rounded-3xl border shadow-soft',
+    'sk-card',
     $variantClasses,
     $paddingClasses,
     'sk-lift' => (bool) $hover,

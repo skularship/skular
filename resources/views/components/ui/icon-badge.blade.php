@@ -1,4 +1,4 @@
-{{-- Icon inside a tinted square. Props: icon, tone, size, solid. --}}
+{{-- Icon inside a tinted rounded square. Props: icon, tone (amber/teal/peach/mint/rose), size (sm/md/lg), solid (gold fill). --}}
 @props([
     'icon',
     'tone' => 'amber',
@@ -31,7 +31,7 @@
 <span {{ $attributes->class([
     'inline-flex shrink-0 items-center justify-center',
     $sizeClasses,
-    $solid ? 'brand-gradient text-brand-ink shadow-pop' : $toneClasses,
+    $solid ? 'bg-brand-gold text-brand-ink shadow-[0_3px_0_0_var(--color-brand-gold-edge)]' : $toneClasses,
 ]) }}>
     <x-icons.app-icon :name="$icon" class="{{ $iconSize }}" />
 </span>

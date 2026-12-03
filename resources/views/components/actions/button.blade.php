@@ -1,4 +1,4 @@
-{{-- Primary button (<x-actions.button>). Props: variant, size, icon, iconTrailing, type, loading (config/loading.php copy key), loadingText, loadingTarget. Shows a loading label while its wire:click target runs. --}}
+{{-- Button (<x-actions.button>). Props: variant (primary/teal/dark/outline/filled/ghost/danger), size (xs/sm/base|md/lg), icon, iconTrailing, type, loading (config/loading.php copy key), loadingText, loadingTarget. Raised 3D shape for primary/teal/dark/outline/danger; shows a loading label while its wire:click target runs. --}}
 @props([
     'variant' => 'primary',
     'size' => 'base',
@@ -32,19 +32,22 @@
 
     $square = $slot->isEmpty() && ! $iconTrailing;
 
+    // ESTAFET sizes: h-8 / h-10 / h-11 / h-14, radius 12px for the small ones, 16px above.
     $sizeClasses = match ($size) {
-        'xs' => $square ? 'size-6 text-xs' : 'h-6 px-2 text-xs',
-        'sm' => $square ? 'size-8 text-sm' : 'h-8 px-3 text-sm',
-        'lg' => $square ? 'size-12 text-base' : 'h-12 px-6 text-base',
-        default => $square ? 'size-10 text-sm' : 'h-10 px-4 text-sm',
+        'xs' => $square ? 'size-8 rounded-xl text-[13px]' : 'h-8 rounded-xl px-3 text-[13px]',
+        'sm' => $square ? 'size-10 rounded-xl text-sm' : 'h-10 rounded-xl px-4 text-sm',
+        'lg' => $square ? 'size-14 rounded-2xl text-base' : 'h-14 rounded-2xl px-6 text-base',
+        default => $square ? 'size-11 rounded-2xl text-[15px]' : 'h-11 rounded-2xl px-5 text-[15px]',
     };
 
     $variantClasses = match ($variant) {
-        'primary' => 'border-transparent brand-gradient text-[var(--color-accent-foreground)] shadow-sm hover:brightness-105',
-        'filled' => 'border-transparent bg-zinc-800/5 text-zinc-800 hover:bg-zinc-800/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/20',
-        'outline' => 'border border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-700 dark:text-white dark:hover:bg-zinc-600/75',
-        'ghost' => 'border-transparent bg-transparent text-zinc-800 hover:bg-zinc-800/5 dark:text-white dark:hover:bg-white/15',
-        'danger' => 'border-transparent bg-red-500 text-white hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-500',
+        'teal' => 'sk-btn-3d sk-btn--teal',
+        'dark' => 'sk-btn-3d sk-btn--dark',
+        'outline' => 'sk-btn-3d sk-btn--outline',
+        'filled' => 'bg-brand-cream-deep text-brand-ink hover:bg-brand-sand/70',
+        'ghost' => 'bg-transparent text-zinc-800 hover:bg-brand-cream-deep/80',
+        'danger' => 'sk-btn-3d sk-btn--danger',
+        default => 'sk-btn-3d sk-btn--primary',
     };
 
     $iconSize = $square ? 'size-5' : 'size-4';
@@ -54,9 +57,8 @@
 
 <button
     {{ $attributes->class([
-        'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition',
-        'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent focus-visible:ring-offset-accent-foreground',
-        'disabled:pointer-events-none disabled:cursor-default disabled:opacity-50',
+        'relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-display font-bold',
+        'disabled:pointer-events-none disabled:cursor-default disabled:opacity-50 disabled:shadow-none',
         $sizeClasses,
         $variantClasses,
     ])->merge(['type' => $type])->merge($loadingAttributes) }}

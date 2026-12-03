@@ -1,0 +1,440 @@
+/**
+ * Skular motion: subtle movement that responds to the mentee, ported from the
+ * ESTAFET prototype to Alpine directives and plain functions. Everything is off
+ * when the visitor prefers reduced motion, and only transform, opacity and
+ * filter are animated.
+ *
+ * - `x-reveal`, `x-reveal:left="2"` (variants: up, left, right, scale, blur, clip; value = stagger step)
+ *   and the older `data-reveal` attribute: two-way reveal, in when entering the
+ *   viewport and out again when leaving it.
+ * - `data-auto-reveal` on a page wrapper: reveals cards and sections inside it
+ *   without marking each one; opt out with `data-no-reveal`.
+ * - `x-scrub` (`x-scrub:pass`, `x-scrub:top`): writes the scroll progress 0..1 to `--p`.
+ * - `x-tilt="4"`, `x-parallax="12"`, `x-magnet`: pointer-driven, desktop only.
+ * - Page transition on `wire:navigate` for the element marked `data-page-root`.
+ *
+ * The reveal classes are only ever added here, never rendered by the server:
+ * a Livewire morph resets the class attribute, which then simply shows the
+ * element instead of leaving it hidden.
+ */
+
+/**
+ * Whether the visitor asked the OS to reduce motion.
+ *
+ * @returns {boolean}
+ */
+export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Whether the primary pointer cannot hover (touch screens).
+ *
+ * @returns {boolean}
+ */
+const isTouch = () => window.matchMedia('(hover: none)').matches;
+
+/** Reveal variants in the order auto-reveal cycles through them. @type {string[]} */
+const VARIANTS = ['up', 'scale', 'left', 'blur', 'right'];
+
+/** Elements already armed once (a morph may strip their classes; do not re-hide them). @type {WeakSet<Element>} */
+const armed = new WeakSet();
+
+/** @type {IntersectionObserver|null} */
+let revealObserver = null;
+
+/**
+ * Shared two-way observer.
+ *
+ * @returns {IntersectionObserver}
+ */
+function observer() {
+    if (revealObserver !== null) {
+        return revealObserver;
+    }
+
+    revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                const element = entry.target;
+
+                if (entry.isIntersecting) {
+                    element.classList.add('is-in');
+                    element.classList.remove('is-above');
+                } else if (element.classList.contains('is-in') || element.classList.contains('is-above')) {
+                    element.classList.remove('is-in');
+                    element.classList.toggle('is-above', entry.boundingClientRect.top < 0);
+                }
+            });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+    );
+
+    return revealObserver;
+}
+
+/**
+ * Prepare an element for the two-way reveal.
+ *
+ * @param {Element} element
+ * @param {string} variant
+ * @param {number} [step] Stagger step (70ms each).
+ * @returns {void}
+ */
+export function arm(element, variant = 'up', step = 0) {
+    if (prefersReducedMotion() || !('IntersectionObserver' in window) || armed.has(element)) {
+        return;
+    }
+
+    armed.add(element);
+    element.classList.add('sk-reveal');
+    element.dataset.rv = VARIANTS.includes(variant) || variant === 'clip' ? variant : 'up';
+    element.style.setProperty('--reveal-delay', `${Math.max(0, step) * 70}ms`);
+
+    // Anything already on screen shows at once instead of waiting for the observer.
+    const rect = element.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+        element.classList.add('is-in');
+    }
+
+    observer().observe(element);
+}
+
+/**
+ * Arm every `[data-reveal]` element (landing page markup). The attribute value
+ * may name a variant; `--sk-reveal-delay` set inline is kept.
+ *
+ * @returns {void}
+ */
+function initDataReveal() {
+    document.querySelectorAll('[data-reveal]').forEach((element) => {
+        const delay = Number.parseInt(element.style.getPropertyValue('--sk-reveal-delay'), 10) || 0;
+        arm(element, element.dataset.reveal || 'up', Math.round(delay / 70));
+    });
+}
+
+/** Elements auto-reveal looks at. @type {string} */
+const AUTO_CANDIDATES = [
+    'section',
+    'article',
+    '.sk-card',
+    '[data-reveal-auto]',
+].join(',');
+
+/**
+ * Arm the leaf cards and sections inside a page wrapper.
+ *
+ * @param {Element} root
+ * @returns {void}
+ */
+function scanAutoReveal(root) {
+    if (prefersReducedMotion()) {
+        return;
+    }
+
+    const viewport = window.innerHeight;
+    const candidates = Array.from(root.querySelectorAll(AUTO_CANDIDATES)).filter((element) => {
+        if (armed.has(element) || element.closest('[data-no-reveal], .fixed, .sticky, [role="dialog"], .sk-rise, .sk-pop')) {
+            return false;
+        }
+
+        const rect = element.getBoundingClientRect();
+
+        return rect.height > 24 && rect.height < viewport * 1.15 && rect.width > 60;
+    });
+
+    // The deepest matches win, so cards inside a grid can come in one after another.
+    const leaves = candidates.filter((element) => !candidates.some((other) => other !== element && element.contains(other)));
+
+    leaves.forEach((element, index) => {
+        const siblings = element.parentElement ? Array.from(element.parentElement.children).filter((child) => leaves.includes(child)) : [];
+        const order = Math.max(0, siblings.indexOf(element));
+        const variant = siblings.length > 2 ? (index % 2 ? 'scale' : 'up') : VARIANTS[index % VARIANTS.length];
+        arm(element, variant, order % 5);
+    });
+}
+
+/** @type {MutationObserver|null} */
+let autoRevealMutations = null;
+
+/** @type {number} */
+let autoRevealTimer = 0;
+
+/**
+ * Start auto-reveal for the current page's `[data-auto-reveal]` wrapper.
+ *
+ * @returns {void}
+ */
+function initAutoReveal() {
+    autoRevealMutations?.disconnect();
+
+    const root = document.querySelector('[data-auto-reveal]');
+
+    if (root === null || prefersReducedMotion() || !('IntersectionObserver' in window)) {
+        return;
+    }
+
+    window.setTimeout(() => window.requestAnimationFrame(() => scanAutoReveal(root)), 80);
+
+    autoRevealMutations = new MutationObserver(() => {
+        window.clearTimeout(autoRevealTimer);
+        autoRevealTimer = window.setTimeout(() => scanAutoReveal(root), 160);
+    });
+    autoRevealMutations.observe(root, { childList: true, subtree: true });
+}
+
+/** Elements driven by x-scrub. @type {Set<HTMLElement>} */
+const scrubbed = new Set();
+
+/** @type {number} */
+let scrubFrame = 0;
+
+/**
+ * Write `--p` for every scrubbed element.
+ *
+ * @returns {void}
+ */
+function updateScrub() {
+    scrubFrame = 0;
+    const viewport = window.innerHeight;
+
+    scrubbed.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        const mode = element.dataset.scrubMode;
+        let progress;
+
+        if (mode === 'pass') {
+            progress = (viewport - rect.top) / (viewport + rect.height);
+        } else if (mode === 'top') {
+            progress = -rect.top / Math.max(1, rect.height);
+        } else {
+            progress = -rect.top / Math.max(1, rect.height - viewport);
+        }
+
+        progress = Math.min(1, Math.max(0, progress));
+
+        if (Math.abs((element._skProgress ?? -1) - progress) > 0.001) {
+            element._skProgress = progress;
+            element.style.setProperty('--p', progress.toFixed(4));
+            element.dispatchEvent(new CustomEvent('scrub', { detail: { progress } }));
+        }
+    });
+}
+
+/**
+ * Throttle scroll handling to one frame.
+ *
+ * @returns {void}
+ */
+function onScrubScroll() {
+    if (!scrubFrame) {
+        scrubFrame = window.requestAnimationFrame(updateScrub);
+    }
+}
+
+/** Layers driven by x-parallax. @type {Set<HTMLElement>} */
+const parallaxLayers = new Set();
+
+/** @type {number} */
+let parallaxFrame = 0;
+
+/**
+ * Move every parallax layer with the pointer.
+ *
+ * @param {MouseEvent} event
+ * @returns {void}
+ */
+function onParallaxMove(event) {
+    const x = event.clientX / window.innerWidth - 0.5;
+    const y = event.clientY / window.innerHeight - 0.5;
+
+    if (parallaxFrame) {
+        return;
+    }
+
+    parallaxFrame = window.requestAnimationFrame(() => {
+        parallaxLayers.forEach((element) => {
+            const depth = element._skDepth;
+            element.style.translate = `${(x * depth).toFixed(1)}px ${(y * depth).toFixed(1)}px`;
+        });
+        parallaxFrame = 0;
+    });
+}
+
+/**
+ * Play the page entrance on the page root after a Livewire navigation.
+ *
+ * @returns {void}
+ */
+function playPageEnter() {
+    const root = document.querySelector('[data-page-root]');
+
+    if (root === null || prefersReducedMotion()) {
+        return;
+    }
+
+    root.classList.remove('sk-page-enter');
+    // Force a reflow so the animation restarts.
+    void root.offsetWidth;
+    root.classList.add('sk-page-enter');
+    root.addEventListener('animationend', () => root.classList.remove('sk-page-enter'), { once: true });
+}
+
+/** The first livewire:navigated is the initial load, which gets no transition. @type {boolean} */
+let firstNavigation = true;
+
+document.addEventListener('DOMContentLoaded', () => {
+    initDataReveal();
+    initAutoReveal();
+});
+
+document.addEventListener('livewire:navigated', () => {
+    initDataReveal();
+    initAutoReveal();
+
+    if (firstNavigation) {
+        firstNavigation = false;
+
+        return;
+    }
+
+    playPageEnter();
+});
+
+document.addEventListener('alpine:init', () => {
+    const Alpine = window.Alpine;
+
+    Alpine.directive('reveal', (element, { value, expression }) => {
+        arm(element, value || 'up', Number(expression) || 0);
+    });
+
+    Alpine.directive('scrub', (element, { value }, { cleanup }) => {
+        element.dataset.scrubMode = value || 'pin';
+
+        if (scrubbed.size === 0) {
+            window.addEventListener('scroll', onScrubScroll, { passive: true });
+            window.addEventListener('resize', onScrubScroll, { passive: true });
+        }
+
+        scrubbed.add(element);
+
+        if (prefersReducedMotion()) {
+            element.style.setProperty('--p', '1');
+        } else {
+            onScrubScroll();
+        }
+
+        cleanup(() => {
+            scrubbed.delete(element);
+
+            if (scrubbed.size === 0) {
+                window.removeEventListener('scroll', onScrubScroll);
+                window.removeEventListener('resize', onScrubScroll);
+            }
+        });
+    });
+
+    Alpine.directive('tilt', (element, { expression }, { cleanup }) => {
+        if (prefersReducedMotion() || isTouch()) {
+            return;
+        }
+
+        const max = Math.min(Number(expression) || 4, 4);
+        element.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1)';
+
+        const move = (event) => {
+            const rect = element.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            element.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
+        };
+        const leave = () => {
+            element.style.transform = '';
+        };
+
+        element.addEventListener('mousemove', move);
+        element.addEventListener('mouseleave', leave);
+        cleanup(() => {
+            element.removeEventListener('mousemove', move);
+            element.removeEventListener('mouseleave', leave);
+        });
+    });
+
+    Alpine.directive('parallax', (element, { expression }, { cleanup }) => {
+        if (prefersReducedMotion() || isTouch()) {
+            return;
+        }
+
+        element._skDepth = Number(expression) || 10;
+        element.style.transition = 'translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1)';
+
+        if (parallaxLayers.size === 0) {
+            window.addEventListener('mousemove', onParallaxMove, { passive: true });
+        }
+
+        parallaxLayers.add(element);
+        cleanup(() => {
+            parallaxLayers.delete(element);
+
+            if (parallaxLayers.size === 0) {
+                window.removeEventListener('mousemove', onParallaxMove);
+            }
+        });
+    });
+
+    Alpine.directive('magnet', (element, _directive, { cleanup }) => {
+        if (prefersReducedMotion() || isTouch()) {
+            return;
+        }
+
+        const move = (event) => {
+            const rect = element.getBoundingClientRect();
+            const x = event.clientX - (rect.left + rect.width / 2);
+            const y = event.clientY - (rect.top + rect.height / 2);
+            element.style.translate = `${(x * 0.12).toFixed(1)}px ${(y * 0.18).toFixed(1)}px`;
+        };
+        const leave = () => {
+            element.style.translate = '0 0';
+        };
+
+        element.style.transition = 'translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        element.addEventListener('mousemove', move);
+        element.addEventListener('mouseleave', leave);
+        cleanup(() => {
+            element.removeEventListener('mousemove', move);
+            element.removeEventListener('mouseleave', leave);
+        });
+    });
+
+    /**
+     * Animated number (`x-data="skularCountUp(42)"`): counts from 0 when it
+     * enters the viewport. Text content stays the real value without JS.
+     */
+    Alpine.data('skularCountUp', (target = 0, duration = 900) => ({
+        init() {
+            if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+                return;
+            }
+
+            const end = Number(target) || 0;
+            const element = this.$el;
+            const once = new IntersectionObserver((entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) {
+                    return;
+                }
+
+                once.disconnect();
+                const started = performance.now();
+                const tick = (now) => {
+                    const t = Math.min(1, (now - started) / duration);
+                    element.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
+
+                    if (t < 1) {
+                        window.requestAnimationFrame(tick);
+                    }
+                };
+                window.requestAnimationFrame(tick);
+            });
+            once.observe(element);
+        },
+    }));
+});

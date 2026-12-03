@@ -2,7 +2,7 @@
  * Global front-end behaviour for every Skular page (bundled by Vite from
  * resources/js/app.js and loaded in the layouts). Alpine and Livewire are
  * provided by Livewire itself; this file only adds progressive enhancements:
- * scroll reveal, the navigation progress bar, module player scrolling and a
+ * sound effects, motion, the navigation progress bar, module player scrolling and a
  * toast when a learning request fails. Nothing here is required for a page to
  * work without JavaScript.
  */
@@ -19,99 +19,12 @@ import './pdf-viewer';
 // Try Out Speaking recorder: live transcription in the browser (Alpine "tryoutSpeechRecorder").
 import './speech-recorder';
 
-/**
- * Scroll reveal for the marketing landing page.
- *
- * The hidden state lives behind the `js` class on <html>, which the head
- * partial only adds when IntersectionObserver is available and the visitor has
- * not asked for reduced motion. That keeps the page readable without
- * JavaScript, and the refresh below always reveals what is still pending so a
- * failed observer can never hide content for good.
- */
-/** Elements that fade in when scrolled into view. @type {string} */
-const REVEAL_SELECTOR = '[data-reveal]';
+// Click sounds synthesised with Web Audio (window.skularSfx, Alpine $sfx), see resources/js/sfx.js.
+import './sfx';
 
-/** Class that makes a reveal element visible. @type {string} */
-const REVEAL_CLASS = 'is-revealed';
+// Two-way scroll reveal, page transition and pointer effects (x-reveal, x-scrub, ...), see resources/js/motion.js.
+import { prefersReducedMotion } from './motion';
 
-/** Shared observer, created lazily on the first page that needs it. @type {IntersectionObserver|null} */
-let revealObserver = null;
-
-/**
- * Whether the visitor asked the OS to reduce motion.
- *
- * @returns {boolean}
- */
-const prefersReducedMotion = () =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/**
- * Reveal every pending element at once (fallback and safety net).
- *
- * @returns {void}
- */
-const revealAll = () => {
-    document.querySelectorAll(REVEAL_SELECTOR).forEach((element) => {
-        element.classList.add(REVEAL_CLASS);
-    });
-};
-
-/**
- * Observe the reveal elements of the current page. Safe to call again after
- * every Livewire navigation; already revealed elements are skipped.
- *
- * @returns {void}
- */
-const initScrollReveal = () => {
-    const elements = Array.from(document.querySelectorAll(REVEAL_SELECTOR));
-
-    if (elements.length === 0) {
-        return;
-    }
-
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-        revealAll();
-
-        return;
-    }
-
-    if (revealObserver === null) {
-        revealObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) {
-                        return;
-                    }
-
-                    entry.target.classList.add(REVEAL_CLASS);
-                    revealObserver.unobserve(entry.target);
-                });
-            },
-            { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
-        );
-    }
-
-    elements.forEach((element) => {
-        if (element.classList.contains(REVEAL_CLASS)) {
-            return;
-        }
-
-        // Anything already on screen should not wait for a scroll event.
-        if (element.getBoundingClientRect().top < window.innerHeight * 0.9) {
-            element.classList.add(REVEAL_CLASS);
-
-            return;
-        }
-
-        revealObserver.observe(element);
-    });
-
-    // Safety net: never leave a section invisible if an observe call is missed.
-    window.setTimeout(revealAll, 3000);
-};
-
-document.addEventListener('DOMContentLoaded', initScrollReveal);
-document.addEventListener('livewire:navigated', initScrollReveal);
 
 /**
  * Page-navigation progress bar.

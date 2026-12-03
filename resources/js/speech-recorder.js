@@ -96,9 +96,13 @@ const tryoutSpeechRecorder = (config) => {
             lastFinal = '';
             stopping = false;
 
+            // Click sounds must never end up in the transcript: silence them while recording.
+            window.skularSfx?.suspend('speech');
+
             try {
                 stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             } catch (exception) {
+                window.skularSfx?.resume('speech');
                 this.phase = 'idle';
                 this.error = 'Mikrofon belum diizinkan. Izinkan akses mikrofon di browser, lalu coba lagi.';
 
@@ -253,6 +257,7 @@ const tryoutSpeechRecorder = (config) => {
             this.interimText = '';
             this.phase = 'recorded';
             stream?.getTracks().forEach((track) => track.stop());
+            window.skularSfx?.resume('speech');
         },
 
         reset() {
@@ -291,6 +296,7 @@ const tryoutSpeechRecorder = (config) => {
             recognition = null;
             mediaRecorder = null;
             stream = null;
+            window.skularSfx?.resume('speech');
         },
     };
 };
