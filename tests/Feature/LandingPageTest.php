@@ -58,7 +58,7 @@ test('cara kerja and bedanya stay near the bottom and only name real features', 
         ->assertSee('Kenapa Skular beda')
         ->assertSee('kamu tulis ulang dengan gayamu');
 
-    foreach (['Isi Profil Diri', 'Pilih beasiswa', 'Kenali diri', 'Siapkan jalur', 'Daftar &amp; lapor'] as $step) {
+    foreach (['Jejak pengalaman', 'SWOT &amp; Ikigai', 'Rancang kontribusi', 'Susun esai', 'Latihan wawancara'] as $step) {
         $response->assertSee($step, false);
     }
 

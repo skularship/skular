@@ -17,7 +17,8 @@ test('every core mentee page renders with seeded demo data', function () {
 
     $this->actingAs($mentee)->get(route('profiling'))->assertOk()->assertSee('Profil Diri');
     $this->actingAs($mentee)->get(route('profiling.recommendation'))->assertOk();
-    $this->actingAs($mentee)->get(route('dashboard'))->assertOk()->assertSee('Daftar modul belajar');
+    $this->actingAs($mentee)->get(route('dashboard'))->assertOk()->assertSee('Langkah 1');
+    $this->actingAs($mentee)->get(route('settings.hub'))->assertOk()->assertSee('Pengaturan');
 
     $module = Module::query()->ordered()->firstOrFail();
 

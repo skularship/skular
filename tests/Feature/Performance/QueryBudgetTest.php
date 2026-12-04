@@ -105,27 +105,23 @@ test('mentee hot pages stay within their query budget', function () {
     $dashboard = measureQueries(fn () => $this->get(route('dashboard'))->assertOk());
     $module = measureQueries(fn () => $this->get(route('modules.show', $data['first_module']))->assertOk());
     $catalog = measureQueries(fn () => $this->get(route('scholarships.index'))->assertOk());
-    $library = measureQueries(fn () => $this->get(route('library.index'))->assertOk());
 
     fwrite(STDERR, sprintf(
-        "\nQUERY BUDGET dashboard=%d (%.2fms) module=%d (%.2fms) catalog=%d (%.2fms) library=%d (%.2fms)\n",
+        "\nQUERY BUDGET dashboard=%d (%.2fms) module=%d (%.2fms) catalog=%d (%.2fms)\n",
         $dashboard['count'],
         $dashboard['time_ms'],
         $module['count'],
         $module['time_ms'],
         $catalog['count'],
         $catalog['time_ms'],
-        $library['count'],
-        $library['time_ms'],
     ));
 
-    // Dashboard 11: +1 for the "Acara berikutnya untukmu" card (upcoming events).
-    // +7 for the ESTAFET part: experiences, answers, content overrides, XP total,
-    // streak, and the batched checklist + essay reads behind the Jalur tickets.
+    // Dashboard (Daftar path, revisi 2026-12-04): queue, next event, experiences,
+    // answers, content overrides, XP total, streak and the main scholarship's
+    // essay blocks. The old module curriculum is no longer read here.
     expect($dashboard['count'])->toBeLessThanOrEqual(18)
         ->and($module['count'])->toBeLessThanOrEqual(25)
-        ->and($catalog['count'])->toBeLessThanOrEqual(8)
-        ->and($library['count'])->toBeLessThanOrEqual(6);
+        ->and($catalog['count'])->toBeLessThanOrEqual(8);
 });
 
 test('progress overview reads the curriculum a bounded number of times', function () {

@@ -233,6 +233,5 @@ test('the dashboard shows the primary scholarship and progress to the mentee', f
     $this->actingAs($mentee)
         ->get(route('dashboard'))
         ->assertOk()
-        ->assertSee('Beasiswa Dashboard Uji')
-        ->assertSee('Daftar modul belajar');
+        ->assertSee('Beasiswa Dashboard Uji');
 });

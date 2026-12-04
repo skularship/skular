@@ -5,7 +5,6 @@ use App\Contracts\ProgressServiceInterface;
 use App\Contracts\ScholarshipPathServiceInterface;
 use App\Enums\CheckpointStatus;
 use App\Enums\ModuleCategory;
-use App\Livewire\Dashboard;
 use App\Models\Fase;
 use App\Models\Module;
 use App\Models\Scholarship;
@@ -13,7 +12,6 @@ use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Validation\ValidationException;
-use Livewire\Livewire;
 
 /**
  * Build two scholarships in one fase with shared Inti and distinct templates.
@@ -241,12 +239,6 @@ test('finishing the last path leaves no active scholarship but keeps the history
         ->and($data['mentee']->checkpoints()->where('module_id', $data['template_a']->id)->first()?->status)
         ->toBe(CheckpointStatus::Completed)
         ->and($paths->history($data['mentee'])->pluck('id')->all())->toBe([$data['application_a']->id]);
-
-    Livewire::actingAs($data['mentee'])
-        ->test(Dashboard::class)
-        ->assertSee('Semua jalur beasiswa selesai')
-        ->assertSee('Riwayat jalur belajar')
-        ->assertSee('Beasiswa Alpha');
 });
 
 test('a new inti module published later reopens the completed path', function () {
@@ -297,21 +289,15 @@ test('rendering the dashboard never writes progress rows', function () {
     expect($data['mentee']->checkpoints()->count())->toBe(0);
 });
 
-test('the dashboard only offers the next scholarship once the path is complete', function () {
+test('the next scholarship only opens once the path is complete', function () {
     $data = sharedCurriculum();
+    $paths = app(ScholarshipPathServiceInterface::class);
 
-    Livewire::actingAs($data['mentee'])
-        ->test(Dashboard::class)
-        ->assertDontSee('advance-path', false);
+    expect(fn () => $paths->advance($data['mentee'], $data['application_a']->id))->toThrow(ValidationException::class);
 
     completeModules($data['mentee'], [$data['first'], $data['second'], $data['template_a']]);
 
-    Livewire::actingAs($data['mentee'])
-        ->test(Dashboard::class)
-        ->assertSee('advance-path', false)
-        ->assertSee('Beasiswa Beta')
-        ->call('advanceToNextScholarship')
-        ->assertHasNoErrors();
+    $paths->advance($data['mentee'], $data['application_a']->id);
 
     expect($data['application_b']->refresh()->is_primary)->toBeTrue()
         ->and($data['application_a']->refresh()->hasCompletedLearning())->toBeTrue();
