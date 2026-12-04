@@ -48,7 +48,7 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::Recommendation => [
                 ['[data-test="recommendation-grid"]', 'Beasiswa yang klop buat kamu', 'Tiap kartu punya label Sangat Cocok, Cocok, atau Kurang Cocok sesuai profilmu. Buka detailnya buat lihat alasannya.'],
                 ['[data-test="scholarship-card"] label', 'Pilih maksimal 5 beasiswa', 'Centang beasiswa yang pengen kamu kejar. Yang pendaftarannya udah tutup otomatis nggak bisa dipilih ya.'],
-                ['[data-test="make-primary"]', 'Tandai fokus utamamu', 'Klik ikon bintang buat nentuin satu beasiswa utama yang bakal diprioritaskan duluan di Daftar modulmu.'],
+                ['[data-test="make-primary"]', 'Tandai fokus utamamu', 'Klik "Jadikan utama" buat nentuin satu beasiswa utama yang bakal diprioritaskan duluan di Beranda dan Daftar modulmu.'],
                 ['[data-test="confirm-selection"]', 'Simpan & gas belajar', 'Begitu disimpan, urutan modul belajarmu langsung siap di Beranda dan menu Daftar.'],
             ],
             ProductTour::Dashboard => [
