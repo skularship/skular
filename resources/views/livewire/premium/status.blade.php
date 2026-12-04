@@ -9,7 +9,7 @@
             <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Pembayaran berhasil') }}</h1>
             <p class="text-zinc-600">
                 @if ($pro_until)
-                    {{ __('Pro aktif sampai :date.', ['date' => $pro_until->translatedFormat('j F Y')]) }}
+                    {{ __('Pro aktif sampai :date.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) }}
                 @else
                     {{ __('Pro kamu sedang diaktifkan.') }}
                 @endif
@@ -32,7 +32,7 @@
                                 eyebrow: @js(__('Pembayaran berhasil')),
                                 title: @js(__('Yeay, kamu udah Pro!')),
                                 lines: [
-                                    @js($pro_until ? __('Semua fitur Pro kebuka sampai :date.', ['date' => $pro_until->translatedFormat('j F Y')]) : __('Semua fitur Pro langsung kebuka.')),
+                                    @js($pro_until ? __('Semua fitur Pro kebuka sampai :date.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) : __('Semua fitur Pro langsung kebuka.')),
                                     @js(__('Mulai dari Vault: simpan berkasmu sekali, pakai buat semua beasiswa.')),
                                 ],
                                 badge: 'gift',

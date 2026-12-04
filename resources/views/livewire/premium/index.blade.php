@@ -157,7 +157,7 @@
                 </ul>
 
                 {{-- Logo in a halo with a speech bubble; the small bubbles around it are decoration only --}}
-                <div class="relative mx-auto mt-6 flex w-full max-w-md justify-center pt-16 pb-4 sm:pt-14 lg:mt-8">
+                <div class="relative mx-auto mt-6 hidden w-full max-w-md justify-center pt-16 pb-4 sm:flex sm:pt-14 lg:mt-8">
                     <div class="relative">
                         <span class="pointer-events-none absolute -inset-4 rounded-full border-2 border-dashed border-brand-teal-light/40 sm:-inset-5" aria-hidden="true"></span>
 
@@ -190,7 +190,7 @@
                 @if ($has_pro && $pro_until)
                     <p class="mb-5 flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
                         <x-icons.app-icon name="check" class="mt-0.5 size-4" />
-                        {{ __('Pro kamu aktif sampai :date. Membeli lagi menyambung dari tanggal itu.', ['date' => $pro_until->translatedFormat('j F Y')]) }}
+                        {{ __('Pro kamu aktif sampai :date. Membeli lagi menyambung dari tanggal itu.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) }}
                     </p>
                 @endif
 
@@ -217,7 +217,7 @@
                         >
                             <x-icons.app-icon name="clock" class="size-4" />
                             {{ __('Harga promo tinggal') }}
-                            <span class="num font-display tabular-nums" x-text="left">{{ $launch_until->translatedFormat('j F Y') }}</span>
+                            <span class="num font-display tabular-nums" x-text="left">{{ $launch_until->locale('id')->translatedFormat('j F Y') }}</span>
                         </div>
                     @endif
 
@@ -314,7 +314,7 @@
                                             <x-icons.app-icon name="gift" class="mt-0.5 size-4 text-brand-orange" />
                                             <span>
                                                 <strong class="block text-xs leading-snug text-zinc-900">{{ __('Amankan semua fitur masa depan sebelum harga normal') }}</strong>
-                                                <span class="block text-xs text-zinc-600">{{ __('Promo berakhir :date', ['date' => $quote->launching_until->translatedFormat('j F Y')]) }}</span>
+                                                <span class="block text-xs text-zinc-600">{{ __('Promo berakhir :date', ['date' => $quote->launching_until->locale('id')->translatedFormat('j F Y')]) }}</span>
                                             </span>
                                         </span>
                                     </span>
