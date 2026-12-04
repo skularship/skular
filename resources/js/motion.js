@@ -279,8 +279,7 @@ function playPageEnter() {
     root.addEventListener('animationend', () => root.classList.remove('sk-page-enter'), { once: true });
 }
 
-/** The first livewire:navigated is the initial load, which gets no transition. @type {boolean} */
-let firstNavigation = true;
+/** Revisi 2026-12-06: every page, the first one included, plays its entrance. */
 
 document.addEventListener('DOMContentLoaded', () => {
     initDataReveal();
@@ -290,13 +289,6 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('livewire:navigated', () => {
     initDataReveal();
     initAutoReveal();
-
-    if (firstNavigation) {
-        firstNavigation = false;
-
-        return;
-    }
-
     playPageEnter();
 });
 

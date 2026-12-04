@@ -18,7 +18,7 @@ return [
 
     'copy' => [
         // Generic
-        'save' => 'Bentar ya, lagi disimpan…',
+        'save' => 'Bentar, lagi disimpan biar aman…',
         'send' => 'Oke, lagi dikirim…',
         'upload' => 'Lagi upload, jangan tutup dulu ya…',
         'page' => 'Lagi nyiapin halaman…',
@@ -38,7 +38,7 @@ return [
         'module.feedback' => 'Lagi kirim masukanmu…',
 
         // Beasiswa & dokumen
-        'scholarship.search' => 'Lagi nyari peluang buat kamu…',
+        'scholarship.search' => 'Lagi nyari peluang buat kamu, gaspol…',
         'scholarship.save' => 'Lagi nyimpen pilihan beasiswamu…',
         'scholarship.confirm' => 'Lagi nyimpen konfirmasi pendaftaranmu…',
         'scholarship.result' => 'Lagi nyimpen hasilnya…',
@@ -47,12 +47,12 @@ return [
         'faq.search' => 'Lagi nyari jawaban yang pas…',
 
         // AI
-        'ai.brainstorm' => 'Lagi bantu kamu nyari ide…',
+        'ai.brainstorm' => 'Lagi brainstorming bareng kamu, otak lagi on fire…',
         'ai.brainstorm_summary' => 'Lagi ngerangkum idemu…',
-        'ai.mentor' => 'Minskul lagi mikir nih…',
-        'ai.draft' => 'Lagi nyusun dari ceritamu…',
-        'ai.tidy' => 'Lagi rapikan tulisanmu…',
-        'ai.feedback' => 'Lagi nge-review jawabanmu…',
+        'ai.mentor' => 'Minskul lagi mikir keras, sampe ngebul…',
+        'ai.draft' => 'Lagi meracik draf dari ceritamu, bukan kaleng-kaleng…',
+        'ai.tidy' => 'Lagi dirapihin biar makin slay…',
+        'ai.feedback' => 'Lagi nge-review jawabanmu, detail parah…',
         'ai.feedback_submit' => 'Lagi nilai jawabanmu…',
         'ai.feedback_retry' => 'Lagi nilai ulang jawabanmu…',
         // Practice evaluation runs inside the request: the mentee waits on the page.
@@ -60,6 +60,65 @@ return [
 
         // Auth
         'auth.submit' => 'Bentar ya, lagi diproses…',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Slang lines for long waits (revisi 2026-12-06)
+    |--------------------------------------------------------------------------
+    |
+    | <x-ui.thinking> shuffles one group and swaps the line every few seconds so a long wait never feels the same
+    | twice. Casual Gen-Z Indonesian, "kamu", no emoji, never a promise of the result or a fake percentage.
+    |
+    */
+    'slang' => [
+        'general' => [
+            'Bentar ya, lagi loading tipis-tipis…',
+            'Sabar, bestie. Lagi dimasak…',
+            'Otw, jangan ke mana-mana dulu…',
+            'Lagi gaspol di belakang layar…',
+            'Dikit lagi, no debat…',
+            'Santuy, sistem lagi kerja rodi…',
+            'Lagi beresin, biar hasilnya cakep…',
+            'Tunggu bentar, lagi ngebut kayak ojol…',
+        ],
+        'ai' => [
+            'AI lagi mikir keras, sampe ngebul…',
+            'Lagi meracik jawaban, bukan kaleng-kaleng…',
+            'Otak AI lagi overthinking dikit, wajar…',
+            'Lagi nyusun kata, biar nggak cringe…',
+            'Bentar, AI-nya lagi ngopi dulu…',
+            'Lagi baca ceritamu pelan-pelan, no skip…',
+            'Lagi cari kalimat yang paling ngena…',
+            'Proses ini lagi on fire, tunggu ya…',
+            'Lagi dirapihin biar makin slay…',
+        ],
+        'scholarship' => [
+            'Lagi kepoin beasiswa ini sampe ke akar-akarnya…',
+            'Lagi baca guidebook, biar kamu nggak perlu…',
+            'Lagi bongkar syaratnya satu-satu, detail parah…',
+            'Lagi stalking situs resminya, legal kok…',
+            'Lagi ngerangkum tahapan, biar nggak zonk…',
+            'Lagi nyusun strategi, auto siap tempur…',
+            'Bentar, lagi deep dive ke info terbarunya…',
+            'Lagi nyocokin info, biar nggak hoax…',
+            'Santai, kamu boleh buka tab lain. Prosesnya jalan terus…',
+        ],
+        'matching' => [
+            'Lagi nyocokin profilmu sama syaratnya…',
+            'Jenjang, IPK, usia, lagi dicek satu-satu…',
+            'Lagi cari jodoh beasiswamu, eaa…',
+            'Data kamu lagi kenalan sama beasiswanya…',
+            'Lagi ngitung seberapa klop kalian…',
+            'Bentar, lagi ngecek vibes-nya cocok atau nggak…',
+        ],
+        'berkas' => [
+            'Lagi nyari daftar berkas yang beneran dibutuhin…',
+            'Lagi cek dokumen wajib, biar nggak ada yang ketinggalan…',
+            'Lagi ngintip guidebook-nya…',
+            'Lagi bikin checklist yang rapi jali…',
+            'Lagi pilah mana berkas wajib, mana opsional…',
+        ],
     ],
 
     /*

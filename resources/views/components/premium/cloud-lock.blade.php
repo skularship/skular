@@ -12,7 +12,8 @@
     <div class="sk-teaser__body pointer-events-none p-4 select-none" aria-hidden="true">
         {{ $slot }}
     </div>
-    <span class="sk-teaser__cloud" aria-hidden="true"></span>
+    {{-- Revisi 2026-12-06: thick, visible clouds instead of a thin white fade. --}}
+    <x-ui.cloud-veil />
 
     <div class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-5 pb-5 text-center">
         <span class="sk-float inline-flex items-center gap-1.5 rounded-full sk-grad-sunrise px-3 py-1 font-display text-xs font-black text-brand-ink">

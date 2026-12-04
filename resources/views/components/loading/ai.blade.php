@@ -27,6 +27,10 @@
     }
 
     $detailCopy = filled($detailCopy) ? __($detailCopy) : null;
+
+    // Revisi 2026-12-06: the headline rotates through slang lines (config('loading.slang.ai')), starting with the
+    // copy of this action, so a long wait keeps moving.
+    $lines = array_values(array_unique([$copy, ...array_filter((array) config('loading.slang.ai', []), 'is_string')]));
 @endphp
 
 <div
@@ -42,13 +46,13 @@
 >
     <div class="flex items-start gap-3">
         <span class="relative flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-gold text-brand-ink shadow-card">
-            <x-icons.app-icon name="sparkles" class="size-5" />
-            <span class="absolute inset-0 rounded-2xl ring-2 ring-brand-amber/40 motion-safe:animate-pulse" aria-hidden="true"></span>
+            <x-icons.app-icon name="sparkles" class="sk-think-float size-5" />
+            <span class="sk-think-spin absolute -inset-1 rounded-2xl border-2 border-dashed border-brand-teal/40" aria-hidden="true"></span>
         </span>
 
         <div class="min-w-0">
-            <p class="flex flex-wrap items-center gap-2 text-sm font-bold text-zinc-900">
-                {{ $copy }}
+            <p class="flex flex-wrap items-center gap-2 text-sm font-bold text-zinc-900" x-data="skThinking(@js($lines))">
+                <span class="sk-think-line" x-ref="line" x-text="line">{{ $copy }}</span>
                 <span class="sk-loading-dots" aria-hidden="true">
                     <span class="bg-brand-amber"></span>
                     <span class="bg-brand-orange"></span>

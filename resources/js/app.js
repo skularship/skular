@@ -37,6 +37,9 @@ import './celebrate';
 // Two-way scroll reveal, page transition and pointer effects (x-reveal, x-scrub, ...), see resources/js/motion.js.
 import { prefersReducedMotion } from './motion';
 
+// Revisi 2026-12-06: pointer-follow buttons, page leave, card peek, Pro padlock, thinking lines, notice board.
+import './fx';
+
 
 /**
  * Page-navigation progress bar.
