@@ -234,7 +234,7 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             }
 
             // Proof of achievement comes from the Jagoan, which a document-only scholarship never asks for.
-            if ($row['id'] === 'prestasi' && $scholarship !== null && ! $scholarship->needsStory()) {
+            if ($row['id'] === 'prestasi' && ! $scholarship->needsStory()) {
                 continue;
             }
 
@@ -269,8 +269,8 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             }
 
             // Only the special documents this scholarship asks for.
-            if ($scholarship !== null && (($row['step'] ?? null) === 'esai' && ! $scholarship->requires_essay
-                || ($row['step'] ?? null) === 'tes' && ! $scholarship->requires_language_test)) {
+            if (($row['step'] ?? null) === 'esai' && ! $scholarship->requires_essay
+                || ($row['step'] ?? null) === 'tes' && ! $scholarship->requires_language_test) {
                 continue;
             }
 

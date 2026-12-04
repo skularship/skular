@@ -18,7 +18,7 @@ class LandingAnnouncementFactory extends Factory
     public function definition(): array
     {
         return [
-            'message' => 'Kelas live baru minggu ini, '.fake()->words(2, true),
+            'message' => 'Kelas live baru minggu ini, '.fake()->word().' '.fake()->word(),
             'link_url' => null,
             'link_label' => null,
             'is_active' => true,

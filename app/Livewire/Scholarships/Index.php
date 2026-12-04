@@ -257,18 +257,27 @@ class Index extends Component
 
         $models = Scholarship::query()->whereIn('id', $matches->map(fn (ScholarshipMatchData $match): int => $match->scholarship->id)->all())->get()->keyBy('id');
 
-        return $matches
-            ->filter(fn (ScholarshipMatchData $match): bool => $models->has($match->scholarship->id))
-            ->map(fn (ScholarshipMatchData $match): array => [
-                'scholarship' => $models->get($match->scholarship->id),
+        $recommendations = [];
+
+        foreach ($matches as $match) {
+            $scholarship = $models->get($match->scholarship->id);
+
+            if ($scholarship === null) {
+                continue;
+            }
+
+            $recommendations[] = [
+                'scholarship' => $scholarship,
                 'tier' => $match->tier->label(),
                 'tier_variant' => match ($match->tier->getColor()) {
                     'success' => 'leaf',
                     'warning' => 'honey',
                     default => 'sky',
                 },
-            ])
-            ->values();
+            ];
+        }
+
+        return collect($recommendations);
     }
 
     /**

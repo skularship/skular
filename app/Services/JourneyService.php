@@ -654,7 +654,7 @@ class JourneyService implements JourneyServiceInterface
             'special' => $zones['special'],
             'done' => $done,
             'total' => $total,
-            'percent' => $total > 0 ? (int) floor($sum / $total) : 0,
+            'percent' => (int) floor($sum / $total),
             'current' => $current,
         ];
     }
