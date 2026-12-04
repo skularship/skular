@@ -8,7 +8,7 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 
 | URL | Fungsi | Catatan akses |
 |---|---|---|
-| `/` | Landing page + Profiling Kilat (tanpa login, tidak disimpan) | Publik |
+| `/` | Landing page (ticker pengumuman dari admin, tanpa harga) + Profiling Kilat (tanpa login, tidak disimpan) | Publik |
 | `/faq` | FAQ publik | Publik (layout `layouts.public`) |
 | `/auth/google/redirect`, `/auth/google/callback` | Login/daftar dengan Google | Publik, throttle 30/menit |
 | `/profiling` | Halaman terpadu **Profil Diri** (`?tab=profil\|cv`, `?step=1..8`): Tab Profil & Target Beasiswa (ringkasan + wizard 8 langkah) dan Tab CV Saya | auth + verified |

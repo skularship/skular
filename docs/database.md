@@ -80,6 +80,7 @@ Role & permission memakai tabel spatie/laravel-permission: `roles`, `permissions
 | `checklist_items` | Checklist berkas per `scholarship_applications`; dibuat dari daftar bawaan saat pertama dibuka (plus SKTM bila beasiswa mensyaratkan). `vault_document_id` boleh null dan di-null-kan saat dokumen dihapus. |
 | `reminder_logs` | Bukti pengingat deadline terkirim, unique `(application, days_before)` agar tidak terkirim dua kali. |
 | `faq_categories`, `faqs` | FAQ publik; kategori berisi FAQ menolak `delete()`. |
+| `landing_announcements` | Pesan ticker di atas landing page (`message` maks 160, `link_url` opsional: hanya https/`/`/`#`, `link_label`, `is_active`, `sort_order`, `starts_at`/`ends_at`). Diatur tim di Filament (Konten Publik > Pengumuman landing); dibaca `LandingAnnouncementService::current()` lewat `ContentCache`, maks 5 pesan. |
 | `clusters` | Bidang studi untuk profiling & pencocokan. |
 | `passkeys` | Kredensial WebAuthn (Laravel passkeys). |
 | `user_consents` | Log persetujuan dokumen legal: satu baris per (user, `document`, `version`, `source`). `document` = `LegalDocument` (`privacy`/`terms`/`cookies`/`refund`), `source` = `ConsentSource` (`register`/`google`/`checkout`/`reconsent`), `age_confirmed` = pernyataan "18+ atau diizinkan orang tua/wali" (null bila tidak ditanya). Ditulis hanya oleh `ConsentService::record()` (tidak pernah di-update; versi baru = baris baru). **Tanpa alamat IP.** Ikut terhapus (cascade) saat akun dihapus. Pilihan cookie tidak disimpan di sini, melainkan di cookie browser `skular_cookie_consent`. |

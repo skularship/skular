@@ -292,12 +292,37 @@ dan copy dibersihkan dari em-dash, emoji, serta tanda seru berlebihan.
 
 ---
 
+## 7. Revisi landing 2026-12-04 (Farhan + Aqilah)
+
+Landing ditulis ulang supaya sesimpel Duolingo, dengan satu pesan kuat: *Satu persiapan, banyak beasiswa.* Pesan
+tersiratnya: daftar lebih banyak beasiswa, lebih cepat. Tidak ada klaim "peluang lolos" (dijaga `LandingPageTest`).
+
+- **Bar pengumuman** (`partials/landing-ticker`, pola pelajarin.ai): sticky 40px, pesan dari admin (Filament > Konten
+  Publik > Pengumuman landing, tabel `landing_announcements`) berganti tiap 5 detik dengan crossfade, berhenti saat
+  di-hover, bisa ditutup (sessionStorage). Tanpa pesan aktif, bar tidak dirender.
+- **Navbar `.sk-nav`**: bar statis lebar penuh, berubah jadi pil kaca (`.is-pill`, blur + saturate, rim specular) saat
+  scroll >24px, transisi 0,5 dtk `cubic-bezier(.25,.8,.25,1)`. Indikator link aktif bergeser mengikuti section.
+- **Urutan:** hero (ilustrasi SVG `partials/landing-art`, satu h1, dua tombol bertumpuk) → strip jenis beasiswa → 3
+  langkah (Temukan beberapa beasiswa / Siapkan berkasnya bareng kami / Latihan sampai pede wawancara) → band "pintu"
+  → Profiling Kilat → Cara kerja (5 langkah) → Bedanya → FAQ → CTA akhir. Bagian harga, masalah, pinned stage, jalan
+  berkelok, dan prinsip dihapus (`partials/landing-stage-screen` ikut dihapus).
+- **Font lebih tebal:** h1–h4 default 800, tombol `font-extrabold`, preload Nunito 800/900.
+- **Gradasi kembali** lewat utilitas `.sk-grad-sunrise|ocean|coral|leaf|dawn|mist` dan `.sk-grad-text`; tombol
+  primary/teal memakai gradasi lembut. Semua stop dari token brand (keputusan 2 di bawah diganti).
+- **Copy** lebih santai ala Pintarly ("nggak", "aja", "bareng"), tanpa emoji; ikon diganti ilustrasi.
+- **Perbaikan bug lama:** Lightning CSS membuang `backdrop-filter` tanpa prefix bila ditulis bersama `-webkit-`,
+  sehingga `.sk-glass`/`.sk-glass-dark` tidak pernah blur di Chrome. Sekarang hanya ditulis tanpa prefix.
+- **Mobile:** hero, langkah, dan band diuji di 375px; tombol penuh lebar, ilustrasi di atas teks.
+
+Test yang diubah: `LandingPageTest` (ditulis ulang), `PremiumPagesTest` (landing tanpa harga), `FaqLandingTest`,
+`QuickAssessmentTest` (judul baru), baru `Content/LandingAnnouncementTest`.
+
 ## Keputusan
 
 1. CTA utama = `brand-gold` solid + edge `brand-gold-edge`, teks `brand-ink` (paling dekat dengan gradasi amber→oranye
    yang lama, kontras tinggi). `--color-accent` (oranye) tetap untuk aksen kecil (ikon aktif sidebar).
-2. **Gradasi → solid (keputusan tim, 2026-12-04).** Semua gradasi brand diganti warna solid. Utilitas `brand-gradient*`
-   dihapus di tahap 6 setelah semua halaman pindah.
+2. ~~**Gradasi → solid (2026-12-04).**~~ Diganti revisi Aqilah (2026-12-04): gradasi kembali, hanya lewat utilitas
+   `.sk-grad-*` dari token brand (bagian 7). Utilitas lama `brand-gradient*` tetap dihapus.
 3. Rubik dipertahankan hanya sebagai font materi opsional (lihat bagian 1).
 4. Avatar di gelembung chat profiling = ikon logo Skular, bukan maskot (disetujui bersama storyboard).
 5. Kerangka landing (bagian 3) dan storyboard profiling (bagian 4) disetujui 2026-12-04.
@@ -308,7 +333,9 @@ dan copy dibersihkan dari em-dash, emoji, serta tanda seru berlebihan.
 
 ## Tertunda
 
-- Tidak ada.
+- **Struktur fase (revisi Aqilah):** Fase 0 "Mulai di Skular" dan Fase 1 "Kenali beasiswamu" dijadikan draf, Fondasi
+  diri jadi Fase 1 (3 langkah), Esai jadi Fase 2, Wawancara jadi Fase 3. Data fase ada di database produksi, jadi
+  diubah lewat Filament, bukan kode.
 
 ## Hasil test
 
@@ -334,3 +361,7 @@ Dua yang gagal sama dengan tahap 0-2 (`EventTest` tanggal hardcode, `SmokeTest` 
 
 **Perbaikan test lama** (2026-12-04): `EventTest` memakai tanggal relatif (`now()->addWeek()`), `SmokeTest` mengikuti
 judul halaman sekarang ("Profil Diri", "Daftar modul belajar"). Pest 1035/1035 lulus.
+
+**Revisi landing 2026-12-04:** test belum dijalankan di lingkungan pengerjaan (PHP 8.5 tidak tersedia). Pint lulus,
+semua view lolos kompilasi Blade + `php -l`, tampilan dicek dengan Playwright di 1440px dan 375px. Jalankan
+`composer test` sebelum merge.

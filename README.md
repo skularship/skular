@@ -99,7 +99,7 @@ Nilai rahasia tidak pernah ditulis di dokumentasi. Daftar lengkap ada di [`.env.
 | `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_IS_PRODUCTION` | Kunci Midtrans Snap (sandbox dulu, production setelah akun disetujui). Server key rahasia, jangan di repo | Wajib bila `PREMIUM_ENABLED=true` |
 | `QUEUE_CONNECTION` (worker) | Pembayaran dan reminder (termasuk pengingat event) berjalan di antrean. Production wajib menjalankan `php artisan queue:work --queue=payments,reminders,default` (Supervisor) dan scheduler (`schedule:run` tiap menit) | Wajib bila `PREMIUM_ENABLED=true` atau ada event terbit |
 | `SUPPORT_WHATSAPP_NUMBER` | Nomor WhatsApp untuk tombol bantuan di `/bantuan` dan `/premium` | Opsional |
-| `PREMIUM_ENABLED` | Saklar fitur Premium (`/premium`, bagian Harga di landing, kartu paket di dashboard). Default `false` | Opsional |
+| `PREMIUM_ENABLED` | Saklar fitur Premium (`/premium` dan kartu paket di dashboard; landing tidak menampilkan harga). Default `false` | Opsional |
 | `UNDER_CONSTRUCTION` | Mode "Skular sedang diperbarui": halaman publik & mentee menjawab 503 + `Retry-After`; admin, `/health`, `/up`, halaman legal, login, dan webhook Midtrans tetap jalan. Default `false`. Wajib `php artisan optimize` setelah diubah | Opsional |
 | `PRICING_LAUNCHING_UNTIL` | Akhir promo launching (ISO 8601). Kosong atau lewat = harga normal | Opsional |
 | `BLAZE_ENABLED` | Default `true`. `false` hanya untuk debugging komponen Blade, lalu `php artisan view:clear` | Opsional |
@@ -149,7 +149,7 @@ public/build/              # Aset Vite hasil build (DI-COMMIT)
 
 | Fitur | Route | File utama |
 |---|---|---|
-| Landing + Profiling Kilat (tanpa login, tidak disimpan) | `GET /` (`home`) | `resources/views/welcome.blade.php`, `app/Livewire/Profiling/QuickAssessment.php`, `app/Services/ReadinessScoringService.php` |
+| Landing + Profiling Kilat (tanpa login, tidak disimpan) + ticker pengumuman yang diatur admin (Konten Publik > Pengumuman landing) | `GET /` (`home`) | `resources/views/welcome.blade.php`, `partials/landing-ticker.blade.php`, `partials/landing-art.blade.php`, `app/Livewire/Profiling/QuickAssessment.php`, `app/Services/ReadinessScoringService.php`, `LandingAnnouncementService.php` |
 | FAQ publik | `/faq` | `app/Livewire/Faq/Index.php`, `LandingSection.php` |
 | Registrasi, login, verifikasi email, reset password, 2FA | `/register`, `/login`, ... (Fortify) | `app/Providers/FortifyServiceProvider.php`, `app/Actions/Fortify/*`, `app/Http/Responses/*`, `resources/views/livewire/auth/*` |
 | Login Google | `/auth/google/redirect`, `/auth/google/callback` | `app/Http/Controllers/Auth/GoogleAuthController.php`, `app/Services/GoogleAuthService.php` |
