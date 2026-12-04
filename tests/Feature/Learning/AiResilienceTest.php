@@ -4,6 +4,7 @@ use App\Ai\Agents\IqMentorAgent;
 use App\Ai\Agents\ModuleBrainstormingAgent;
 use App\Ai\Agents\ModuleMentorAgent;
 use App\Ai\Agents\PracticeFeedbackAgent;
+use App\Ai\Agents\ScholarshipAnalysisAgent;
 use App\Ai\Agents\SpeakingAssessmentAgent;
 use App\Ai\Agents\TryoutMentorAgent;
 use App\Ai\Agents\WritingAssessmentAgent;
@@ -50,6 +51,7 @@ test('no ai agent pins its own provider or model', function (string $agent) {
     SpeakingAssessmentAgent::class,
     TryoutMentorAgent::class,
     IqMentorAgent::class,
+    ScholarshipAnalysisAgent::class,
 ]);
 
 test('provider failures are classified for friendly messages', function (Throwable $exception, AiFailureReason $reason) {

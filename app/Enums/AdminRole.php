@@ -12,7 +12,8 @@ use Filament\Support\Contracts\HasLabel;
  * permissions assigned by RoleSeeder. staff_modul gets panel access, and its
  * permissions are managed from the Shield role page. admin_product edits
  * mentee-visible content in place on the mentee pages (pencil and "+"),
- * see ContentOverrideService.
+ * see ContentOverrideService, and since revisi 2026-12-05 also manages the
+ * scholarship catalog in /admin (only the resources RoleSeeder grants).
  */
 enum AdminRole: string implements HasLabel
 {
@@ -53,12 +54,13 @@ enum AdminRole: string implements HasLabel
     /**
      * Get the roles that may open the Filament panel.
      *
-     * Admin Product works on the mentee pages (edit mode), not in /admin.
+     * Every admin role, Admin Product included (it only sees the resources its permissions allow: the
+     * scholarship catalog, landing announcements and notifications).
      *
      * @return array<int, string>
      */
     public static function panelValues(): array
     {
-        return array_values(array_diff(self::values(), [self::AdminProduct->value]));
+        return self::values();
     }
 }

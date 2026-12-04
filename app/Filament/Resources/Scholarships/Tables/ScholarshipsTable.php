@@ -3,7 +3,11 @@
 namespace App\Filament\Resources\Scholarships\Tables;
 
 use App\Enums\EducationLevel;
+use App\Enums\FundingType;
+use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipStatus;
+use App\Filament\Actions\MarkScholarshipLearnedAction;
+use App\Models\Scholarship;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteBulkAction;
@@ -30,8 +34,34 @@ class ScholarshipsTable
             ->columns([
                 TextColumn::make('scholarship_name')
                     ->searchable(),
+                TextColumn::make('knowledge_status')
+                    ->label('Tahap')
+                    ->badge()
+                    ->description(fn (Scholarship $record): ?string => match (true) {
+                        $record->isLearned() => null,
+                        $record->analysis_status === 'processing' => 'AI sedang menyusun',
+                        $record->analysis_status === 'failed' => 'AI gagal, coba lagi',
+                        $record->analysis_status === 'done' => 'Tahapan AI, perlu dicek',
+                        default => 'Menunggu dipilih mentee',
+                    }),
+                TextColumn::make('funding_type')
+                    ->label('Pendanaan')
+                    ->badge()
+                    ->description(fn (Scholarship $record): ?string => $record->funding_summary)
+                    ->toggleable(),
+                TextColumn::make('requirement_count')
+                    ->label('Syarat')
+                    ->numeric()
+                    ->sortable()
+                    ->toggleable(),
+                TextColumn::make('applications_count')
+                    ->label('Dipilih')
+                    ->counts('applications')
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('institution')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('level')
                     ->badge()
                     ->searchable(),
@@ -88,6 +118,12 @@ class ScholarshipsTable
             ])
             ->stackedOnMobile()
             ->filters([
+                SelectFilter::make('knowledge_status')
+                    ->label('Tahap')
+                    ->options(ScholarshipKnowledge::options()),
+                SelectFilter::make('funding_type')
+                    ->label('Pendanaan')
+                    ->options(FundingType::options()),
                 SelectFilter::make('status')
                     ->label('Status')
                     ->options(ScholarshipStatus::options()),
@@ -100,6 +136,7 @@ class ScholarshipsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                MarkScholarshipLearnedAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

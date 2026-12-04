@@ -4,7 +4,10 @@ namespace App\Models;
 
 use App\Contracts\ScholarshipImageServiceInterface;
 use App\Enums\EducationLevel;
+use App\Enums\FundingType;
 use App\Enums\LocationScope;
+use App\Enums\ScholarshipKnowledge;
+use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStatus;
 use App\Services\ContentCache;
 use Carbon\CarbonImmutable;
@@ -46,6 +49,15 @@ use Illuminate\Support\Facades\Storage;
  * @property bool $requires_interview Whether the selection has an interview.
  * @property bool $requires_language_test Whether the selection asks for a language test score.
  * @property string|null $video_url Optional material video (YouTube link) shown on "Persiapkan Berkasnya".
+ * @property FundingType|null $funding_type Pendanaan (penuh/parsial/tunjangan), apart from the destination in scope.
+ * @property string|null $funding_summary Short benefit line on the card, e.g. "Kuliah + Rp3 jt/bulan".
+ * @property int|null $benefit_value Rough rupiah value of the whole benefit, only for "Benefit terbesar".
+ * @property array<int, string>|null $requirement_tags ScholarshipRequirement values.
+ * @property int $requirement_count Cached number of requirements, for "Syarat paling sedikit".
+ * @property ScholarshipKnowledge $knowledge_status Admin-only stage: info | learned.
+ * @property string|null $analysis_status AI analysis: processing | done | failed, null = not started.
+ * @property CarbonImmutable|null $analyzed_at
+ * @property CarbonImmutable|null $learned_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read string|null $image_url Public URL of the card image, or null for the placeholder.
@@ -54,6 +66,7 @@ use Illuminate\Support\Facades\Storage;
  * @property-read Collection<int, Module> $templateModules
  * @property-read Collection<int, User> $applicants
  * @property-read Collection<int, ScholarshipInfoReport> $infoReports
+ * @property-read Collection<int, ScholarshipStep> $steps
  */
 #[Fillable([
     'scholarship_name',
@@ -79,11 +92,29 @@ use Illuminate\Support\Facades\Storage;
     'requires_interview',
     'requires_language_test',
     'video_url',
+    'funding_type',
+    'funding_summary',
+    'benefit_value',
+    'requirement_tags',
+    'knowledge_status',
+    'analysis_status',
+    'analyzed_at',
+    'learned_at',
 ])]
 class Scholarship extends Model
 {
     /** @use HasFactory<ScholarshipFactory> */
     use HasFactory;
+
+    /**
+     * Default attribute values (mirrors the column defaults so a fresh model reads them before a refresh).
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'knowledge_status' => 'info',
+        'requirement_count' => 0,
+    ];
 
     /**
      * Flush cached public catalog data when a scholarship changes.
@@ -95,6 +126,11 @@ class Scholarship extends Model
         // reported results. Such scholarships are closed or archived instead.
         static::deleting(function (Scholarship $scholarship): bool {
             return ! $scholarship->hasMenteeHistory();
+        });
+
+        // The cached requirement count drives "Syarat paling sedikit" without JSON functions in SQL.
+        static::saving(function (Scholarship $scholarship): void {
+            $scholarship->requirement_count = $scholarship->countRequirements();
         });
 
         static::saved(function (): void {
@@ -141,6 +177,13 @@ class Scholarship extends Model
             'verification_date' => 'date',
             'key_benefits' => 'array',
             'values_sought' => 'array',
+            'funding_type' => FundingType::class,
+            'benefit_value' => 'integer',
+            'requirement_tags' => 'array',
+            'requirement_count' => 'integer',
+            'knowledge_status' => ScholarshipKnowledge::class,
+            'analyzed_at' => 'immutable_datetime',
+            'learned_at' => 'immutable_datetime',
         ];
     }
 
@@ -357,5 +400,74 @@ class Scholarship extends Model
         $youtube_id = Module::youtubeVideoId($this->video_url);
 
         return $youtube_id === null ? null : 'https://www.youtube-nocookie.com/embed/'.$youtube_id.'?rel=0';
+    }
+
+    /**
+     * Get the special selection steps ("Tahapan khusus"), in order.
+     *
+     * @return HasMany<ScholarshipStep, $this>
+     */
+    public function steps(): HasMany
+    {
+        return $this->hasMany(ScholarshipStep::class)->orderBy('position')->orderBy('id');
+    }
+
+    /**
+     * Get the requirement tags as enum cases (unknown values are dropped).
+     *
+     * @return array<int, ScholarshipRequirement>
+     */
+    public function requirements(): array
+    {
+        return array_map(
+            fn (string $value): ScholarshipRequirement => ScholarshipRequirement::from($value),
+            ScholarshipRequirement::sanitize($this->requirement_tags),
+        );
+    }
+
+    /**
+     * Count the requirements a mentee must meet: tags plus SKTM, minimum GPA and maximum age.
+     */
+    public function countRequirements(): int
+    {
+        $tags = ScholarshipRequirement::sanitize($this->requirement_tags);
+
+        return count($tags)
+            + ($this->sktm_require && ! in_array(ScholarshipRequirement::Sktm->value, $tags, true) ? 1 : 0)
+            + ($this->minimum_value !== null ? 1 : 0)
+            + ($this->maximum_age !== null ? 1 : 0);
+    }
+
+    /**
+     * The benefit line under the name on a card: the admin summary, else the funding type, else the first benefit.
+     */
+    public function benefitLine(): ?string
+    {
+        $summary = trim((string) $this->funding_summary);
+
+        if ($summary !== '') {
+            return $summary;
+        }
+
+        return $this->funding_type?->label() ?? ($this->keyBenefits()[0] ?? null);
+    }
+
+    /**
+     * Whether the AI should study this scholarship: still "Hanya informasi", no special steps yet and no analysis
+     * running or finished. A failed analysis may be retried.
+     */
+    public function needsAnalysis(): bool
+    {
+        return $this->knowledge_status === ScholarshipKnowledge::Info
+            && in_array($this->analysis_status, [null, 'failed'], true)
+            && ! $this->steps()->exists();
+    }
+
+    /**
+     * Whether the team marked this scholarship as "Sudah dipelajari".
+     */
+    public function isLearned(): bool
+    {
+        return $this->knowledge_status === ScholarshipKnowledge::Learned;
     }
 }

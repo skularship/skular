@@ -110,8 +110,14 @@ class RoleSeeder extends Seeder
             'IqQuestion' => self::WRITE,
         ],
         // Admin Product edits mentee-facing texts in place on the mentee site
-        // (ContentOverrideService); it has no access to the Filament panel.
-        AdminRole::AdminProduct->value => [],
+        // (ContentOverrideService) and manages the scholarship catalog in /admin:
+        // info, benefit, syarat, Tahapan khusus and "Tandai sudah dipelajari".
+        // Deleting a scholarship stays with Co-Admin and Super Admin.
+        AdminRole::AdminProduct->value => [
+            'Scholarship' => self::WRITE,
+            'ScholarshipInfoReport' => self::REVIEW,
+            'LandingAnnouncement' => self::MANAGE,
+        ],
     ];
 
     /**

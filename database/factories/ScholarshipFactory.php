@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
+use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipStatus;
 use App\Models\Scholarship;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -40,7 +41,22 @@ class ScholarshipFactory extends Factory
             'requires_interview' => true,
             'requires_language_test' => true,
             'video_url' => null,
+            'funding_type' => null,
+            'funding_summary' => null,
+            'benefit_value' => null,
+            'requirement_tags' => null,
+            'knowledge_status' => ScholarshipKnowledge::Learned,
         ];
+    }
+
+    /**
+     * Indicate a scholarship the team only entered facts for ("Hanya informasi"): the AI studies it on first pick.
+     */
+    public function infoOnly(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'knowledge_status' => ScholarshipKnowledge::Info,
+        ]);
     }
 
     /**
