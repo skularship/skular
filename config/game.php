@@ -26,6 +26,14 @@ return [
     // once at least this many are active.
     'min_statements' => 10,
 
+    // "Kuis Beasiswa" mode (GameService::scholarshipStatements()): statements built from the scholarship data.
+    // The mode only shows once at least min_statements can be built.
+    'scholarship_quiz' => [
+        'max_scholarships' => 40,
+        'per_scholarship' => 3,
+        'min_statements' => 6,
+    ],
+
     'statements' => [
         ['text' => 'Skor IELTS umumnya dianggap berlaku dua tahun sejak tanggal tes.', 'answer' => true, 'why' => 'Kebanyakan kampus dan beasiswa memakai batas dua tahun. Cek lagi syarat tiap beasiswa ya.'],
         ['text' => 'IPK tinggi pasti bikin kamu lolos beasiswa.', 'answer' => false, 'why' => 'IPK biasanya cuma syarat minimal. Esai, wawancara, dan rekam jejakmu yang membedakan.'],

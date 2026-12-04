@@ -1,11 +1,16 @@
 {{-- "Game" (App\Livewire\Game\Index): the original quiz game "Benar atau Mitos?". Everything runs in Alpine:
      a round of shuffled statements, a timer bar (transform only), three hearts, combo streak, level every five
      correct answers, the reason after each answer, and the best round in localStorage (skular.game.best). A new
-     best opens the full-screen celebration (resources/js/celebrate.js). Keys: B = Benar, M = Mitos, Enter = lanjut. --}}
+     best opens the full-screen celebration (resources/js/celebrate.js). Keys: B = Benar, M = Mitos, Enter = lanjut.
+     Two modes: "Benar atau Mitos?" (tips) and "Kuis Beasiswa" (built from the scholarship data, only when there is
+     enough); each keeps its own best round. --}}
 <div
     class="mx-auto flex w-full max-w-2xl flex-col gap-5"
     x-data="{
-        all: @js($statements),
+        decks: { mitos: @js($statements), kuis: @js($quiz) },
+        mode: 'mitos',
+        get all() { return this.decks[this.mode] ?? [] },
+        get bestKey() { return this.mode === 'kuis' ? 'skular.game.best.kuis' : 'skular.game.best' },
         seconds: {{ $seconds }},
         maxHearts: {{ $hearts }},
         roundSize: {{ $round_size }},
@@ -21,6 +26,11 @@
         timer: null,
         verdict: null,
         best: Number(localStorage.getItem('skular.game.best') || 0),
+        pick(mode) {
+            this.mode = mode;
+            this.best = Number(localStorage.getItem(this.bestKey) || 0);
+            this.$sfx('select');
+        },
         newBest: false,
         praise: ['Mantap!', 'Anjay, bener!', 'Gas terus!', 'Jago juga kamu!', 'Asek, tepat!', 'Bhap, kena!'],
         oops: ['Hampir!', 'Yah, meleset dikit.', 'Nggak apa, catat alasannya.', 'Santai, lanjut!'],
@@ -73,7 +83,7 @@
             if (this.score > this.best) {
                 this.newBest = this.best > 0 || this.score > 0;
                 this.best = this.score;
-                localStorage.setItem('skular.game.best', String(this.score));
+                localStorage.setItem(this.bestKey, String(this.score));
             }
             if (this.newBest && window.skularCelebrate) {
                 window.skularCelebrate({ title: 'Rekor baru: ' + this.score + '!', lines: ['Kombo terpanjangmu ' + this.bestCombo + '. Jujur, keren banget.'], badge: 'trophy', cta: 'Main lagi nanti' });
@@ -101,6 +111,21 @@
             <span class="sk-float grid size-20 place-items-center rounded-3xl text-white sk-grad-dawn" aria-hidden="true">
                 <x-icons.app-icon name="puzzle-piece" variant="s" class="size-10" />
             </span>
+            @if ($quiz !== [])
+                <div class="grid w-full max-w-md grid-cols-2 gap-2" role="radiogroup" aria-label="{{ __('Pilih mode') }}" data-test="game-modes">
+                    @foreach ([['mitos', __('Benar atau Mitos?'), __('Tips persiapan')], ['kuis', __('Kuis Beasiswa'), __('Seberapa kenal kamu sama beasiswanya?')]] as [$mode_key, $mode_title, $mode_sub])
+                        <button type="button" role="radio" x-on:click="pick('{{ $mode_key }}')" x-bind:aria-checked="mode === '{{ $mode_key }}'" data-sfx="none" data-test="game-mode-{{ $mode_key }}"
+                            class="rounded-2xl border-2 p-3 text-left transition"
+                            x-bind:class="mode === '{{ $mode_key }}' ? 'border-brand-teal bg-brand-teal-soft/60' : 'border-brand-line bg-white'">
+                            <span class="block font-display text-sm font-black text-brand-ink">{{ $mode_title }}</span>
+                            <span class="block text-xs text-zinc-500">{{ $mode_sub }}</span>
+                            @if ($mode_key === 'kuis')
+                                <span class="mt-1 inline-block rounded-full bg-tangerine-soft px-2 py-0.5 font-display text-[0.6875rem] font-black text-tangerine-ink">{{ __('Baru! Update otomatis') }}</span>
+                            @endif
+                        </button>
+                    @endforeach
+                </div>
+            @endif
             <p class="max-w-sm text-[0.9375rem] text-zinc-600">{{ __('Baca kalimatnya, lalu pilih Benar atau Mitos sebelum waktunya habis. Kamu punya tiga nyawa.') }}</p>
             <p class="font-display text-sm font-bold text-zinc-500" x-show="best > 0" x-cloak>{{ __('Rekor kamu:') }} <span class="num font-black text-brand-ink" x-text="best"></span></p>
             <x-actions.button type="button" x-on:click="start()" class="min-w-48 justify-center" data-sfx="none" data-test="game-play">{{ __('Main sekarang') }}</x-actions.button>
