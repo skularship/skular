@@ -18,7 +18,7 @@ final readonly class JourneySnapshot
      * @param  int  $complete_count  Experiences with S, T and A filled.
      * @param  Collection<int, JourneyExperience>  $champions  Jagoan in chosen order.
      * @param  array<string, string>  $answers  Question key => saved answer.
-     * @param  array{l1: bool, jagoan: bool, l2: bool, l3a: bool, l3b: bool}  $unlocked  Which steps are open.
+     * @param  array{l1: bool, jagoan: bool, l2: bool, l3a: bool, l3b: bool, l5: bool}  $unlocked  Which steps are open.
      * @param  array<string, array{done: int, total: int}>  $step_progress  Answers per step.
      * @param  bool  $l1_done  5 complete experiences and 3-6 Jagoan.
      * @param  bool  $l2_done  Peta diri answered.
@@ -30,8 +30,8 @@ final readonly class JourneySnapshot
      * @param  int  $xp  Total XP.
      * @param  string  $badge  Badge for the XP.
      * @param  int  $streak  Days in a row with progress.
-     * @param  array<int, array{key: string, title: string, progress: int, url: string, icon: string}>  $legs  The 5-step lane.
-     * @param  int  $current_leg  Index of the first unfinished leg.
+     * @param  array<int, array{key: string, number: int, title: string, subtitle: string, progress: int, url: string, icon: string, state: string}>  $legs  The five Langkah of the Daftar path (state: done | current | open | locked).
+     * @param  int  $current_leg  Index of the leg in focus ("current"), or the last leg when every leg is done.
      * @param  array{title: string, note: string, url: string, label: string, icon: string}  $next_action  The one next step.
      */
     public function __construct(

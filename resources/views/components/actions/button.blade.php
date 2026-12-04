@@ -57,7 +57,7 @@
 
 <button
     {{ $attributes->class([
-        'relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-display font-bold',
+        'relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-display font-extrabold',
         'disabled:pointer-events-none disabled:cursor-default disabled:opacity-50 disabled:shadow-none',
         $sizeClasses,
         $variantClasses,

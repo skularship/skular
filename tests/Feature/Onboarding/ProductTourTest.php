@@ -70,15 +70,22 @@ test('each journey page embeds its tour', function (string $route, string $tour)
     'profiling' => ['profiling', 'profiling'],
     'recommendation' => ['profiling.recommendation', 'recommendation'],
     'dashboard' => ['dashboard', 'dashboard'],
-    'roadmap' => ['roadmap.show', 'roadmap'],
     'tracker' => ['scholarships.tracker', 'tracker'],
     'kenali diri' => ['journey.index', 'kenali_diri'],
 ]);
 
-test('the sidebar navigation is a tour target and links to the guide', function () {
+test('the sidebar navigation is a tour target and links to the three main menus', function () {
     $this->actingAs($this->mentee)
         ->get(route('dashboard'))
         ->assertSee('data-tour="main-nav"', false)
+        ->assertSee(route('scholarships.index'))
+        ->assertSee(route('settings.hub'));
+});
+
+test('the settings hub links to the guide', function () {
+    $this->actingAs($this->mentee)
+        ->get(route('settings.hub'))
+        ->assertOk()
         ->assertSee(route('guide.index'));
 });
 
@@ -97,31 +104,34 @@ test('the guide lists every stage of the journey in order', function () {
     $this->actingAs($this->mentee)
         ->get(route('guide.index'))
         ->assertOk()
-        ->assertSeeInOrder(array_map(fn (ProductTour $tour): string => $tour->label(), ProductTour::cases()))
+        ->assertSeeInOrder(array_map(
+            fn (ProductTour $tour): string => $tour->label(),
+            array_values(array_filter(ProductTour::cases(), fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module], true))),
+        ))
+        ->assertDontSee(ProductTour::Roadmap->label())
         ->assertSee('Hal penting yang perlu kamu tahu');
 });
 
 test('replaying a tour forgets it and opens its page', function () {
     $service = app(ProductTourServiceInterface::class);
-    $service->markCompleted($this->mentee, ProductTour::Roadmap);
+    $service->markCompleted($this->mentee, ProductTour::KenaliDiri);
 
     Livewire::actingAs($this->mentee)
         ->test(Guide::class)
         ->assertSee('Tur sudah dilihat')
-        ->call('replay', ProductTour::Roadmap->value)
-        ->assertRedirect(route('roadmap.show', ['tour' => 'roadmap']));
+        ->call('replay', ProductTour::KenaliDiri->value)
+        ->assertRedirect(route('journey.index', ['tour' => 'kenali_diri']));
 
-    expect($service->isCompleted($this->mentee->refresh(), ProductTour::Roadmap))->toBeFalse();
+    expect($service->isCompleted($this->mentee->refresh(), ProductTour::KenaliDiri))->toBeFalse();
 });
 
-test('replaying the module tour waits for the next module', function () {
+test('replaying a retired module tour goes back to Daftar', function () {
     app(ProductTourServiceInterface::class)->markCompleted($this->mentee, ProductTour::Module);
 
     Livewire::actingAs($this->mentee)
         ->test(Guide::class)
         ->call('replay', ProductTour::Module->value)
-        ->assertRedirect(route('roadmap.show'))
-        ->assertDispatched('toast');
+        ->assertRedirect(route('dashboard'));
 
     expect($this->mentee->refresh()->onboarding_tours)->toBeNull();
 });

@@ -2,7 +2,7 @@
 <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 py-6">
     <div>
         <a href="{{ route('vault.index') }}" wire:navigate class="text-sm font-semibold text-brand-teal hover:underline">{{ __('Kembali ke Vault') }}</a>
-        <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Checklist berkas') }}</h1>
+        <h1 class="mt-1 text-2xl font-black text-zinc-900">{{ __('Checklist berkas') }}</h1>
         <p class="text-zinc-600">{{ $application->scholarship->scholarship_name }}</p>
     </div>
 
@@ -20,7 +20,7 @@
             @foreach ($items as $item)
                 <div class="flex flex-wrap items-center gap-3 border-b border-zinc-100 px-5 py-4 last:border-b-0" wire:key="item-{{ $item->id }}">
                     <input type="checkbox" @checked($item->is_done) wire:click="toggle({{ $item->id }})" class="size-5 rounded" aria-label="{{ $item->label }}" />
-                    <span @class(['flex-1 font-semibold', 'text-zinc-400 line-through' => $item->is_done, 'text-zinc-900' => ! $item->is_done])>{{ $item->label }}</span>
+                    <span @class(['flex-1 font-display font-bold', 'text-zinc-400 line-through' => $item->is_done, 'text-zinc-900' => ! $item->is_done])>{{ $item->label }}</span>
                     <select wire:change="attach({{ $item->id }}, $event.target.value === '' ? null : Number($event.target.value))" class="rounded-xl border border-zinc-200 px-3 py-1.5 text-sm" aria-label="{{ __('Dokumen untuk :label', ['label' => $item->label]) }}">
                         <option value="">{{ __('Tanpa dokumen') }}</option>
                         @foreach ($documents as $document)

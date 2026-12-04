@@ -55,8 +55,8 @@
             <h2 class="border-b border-zinc-100 px-5 py-4 text-sm font-bold text-zinc-500">{{ __('Checklist berkas per beasiswa') }}</h2>
             @foreach ($applications as $application)
                 <a href="{{ route('checklist.show', $application) }}" wire:navigate class="flex items-center justify-between gap-3 border-b border-zinc-100 px-5 py-4 last:border-b-0 hover:bg-brand-cream">
-                    <span class="font-semibold text-zinc-900">{{ $application->scholarship->scholarship_name }}</span>
-                    <span class="text-sm font-semibold text-brand-teal">{{ __('Buka checklist') }}</span>
+                    <span class="font-display font-extrabold text-zinc-900">{{ $application->scholarship->scholarship_name }}</span>
+                    <span class="shrink-0 font-display text-sm font-bold text-brand-teal">{{ __('Buka checklist') }}</span>
                 </a>
             @endforeach
         </x-ui.card>

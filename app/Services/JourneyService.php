@@ -10,6 +10,7 @@ use App\Contracts\XpServiceInterface;
 use App\Data\JourneySnapshot;
 use App\Enums\ApplicationStatus;
 use App\Enums\EducationLevel;
+use App\Models\EssayBlock;
 use App\Models\JourneyAiDraft;
 use App\Models\JourneyAnswer;
 use App\Models\JourneyExperience;
@@ -22,7 +23,8 @@ use Illuminate\Validation\ValidationException;
 /**
  * Kenali Diri, the ESTAFET learning flow: Langkah 1 (Jejak Pengalaman with
  * STAR+L and Jagoan), Langkah 2 (Peta diri), 3A (Arah) and 3B (Rencana
- * kontribusi), with gradual unlocking and one next step.
+ * kontribusi), Langkah 4 (esai of the main scholarship, via Jalur) and
+ * Langkah 5 (Wawancara), with gradual unlocking and one next step.
  *
  * Mentee data is an asset: experiences and answers are only updated, never
  * deleted here. AI text is never saved as an answer by itself; when the
@@ -111,16 +113,20 @@ class JourneyService implements JourneyServiceInterface
 
         $primary = $applications->firstWhere('is_primary', true) ?? $applications->sortBy('id')->first();
 
-        $legs = $this->legs($user, $applications, $primary, $kenali_percent, $profile_complete);
-        $current_leg = 0;
+        $legs = $this->legs($step_progress, $complete->count(), $champions->count(), $answers, $primary, [
+            'l1' => $l1_done,
+            'l2' => $l2_done,
+            'l3' => $l3a_done && ($l3b_done || ! $needs_3b),
+            'l3a' => $l3a_done,
+            'needs_3b' => $needs_3b,
+        ]);
+        $current_leg = count($legs) - 1;
 
         foreach ($legs as $index => $leg) {
-            if ($leg['progress'] < 100) {
+            if ($leg['state'] === 'current') {
                 $current_leg = $index;
                 break;
             }
-
-            $current_leg = $index;
         }
 
         $snapshot = new JourneySnapshot(
@@ -134,6 +140,7 @@ class JourneyService implements JourneyServiceInterface
                 'l2' => $l1_done,
                 'l3a' => $l2_done,
                 'l3b' => $l3a_done,
+                'l5' => $l3a_done,
             ],
             step_progress: $step_progress,
             l1_done: $l1_done,
@@ -486,56 +493,130 @@ class JourneyService implements JourneyServiceInterface
     }
 
     /**
-     * The 5-step lane on the Beranda hero.
+     * The five Langkah of the Daftar path (revisi Aqilah 2026-12-04): Jejak pengalaman & jagoan, SWOT & Ikigai,
+     * Merancang kontribusi, Menyusun esai (Jalur of the main scholarship) and Wawancara.
      *
-     * @param  Collection<int, ScholarshipApplication>  $applications
-     * @return array<int, array{key: string, title: string, progress: int, url: string, icon: string}>
+     * A leg is "done" at 100%, "current" when it is the first open leg that is not done, "open" when it is
+     * unlocked but not the focus, and "locked" until the Langkah before it is done.
+     *
+     * @param  array<string, array{done: int, total: int}>  $step_progress  Answers per Kenali diri step.
+     * @param  int  $complete  Complete experiences.
+     * @param  int  $champions  Chosen Jagoan.
+     * @param  array<string, string>  $answers  Saved answers by question key.
+     * @param  ScholarshipApplication|null  $primary  The main scholarship, if any.
+     * @param  array{l1: bool, l2: bool, l3: bool, l3a: bool, needs_3b: bool}  $done  Which steps are finished.
+     * @return array<int, array{key: string, number: int, title: string, subtitle: string, progress: int, url: string, icon: string, state: string}>
      */
-    private function legs(User $user, Collection $applications, ?ScholarshipApplication $primary, int $kenali_percent, bool $profile_complete): array
+    private function legs(array $step_progress, int $complete, int $champions, array $answers, ?ScholarshipApplication $primary, array $done): array
     {
-        $submitted = $primary instanceof ScholarshipApplication
-            && in_array($primary->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true);
-        $reported = $primary instanceof ScholarshipApplication && $primary->status === ApplicationStatus::ResultReported;
+        $min = max(1, (int) config('journey.min_experiences', 5));
+        $jagoan_min = max(1, (int) config('journey.jagoan_min', 3));
+        $steps = $this->content->steps();
 
-        $track_url = $primary instanceof ScholarshipApplication ? route('jalur.show', $primary) : route('profiling.recommendation');
+        $percent = function (array $step_keys) use ($step_progress): int {
+            $answered = 0;
+            $total = 0;
 
-        return [
+            foreach ($step_keys as $step_key) {
+                $answered += $step_progress[$step_key]['done'] ?? 0;
+                $total += $step_progress[$step_key]['total'] ?? 0;
+            }
+
+            return $total > 0 ? (int) floor($answered / $total * 100) : 0;
+        };
+
+        // First unanswered question of the given steps, so a tap on the leg resumes where the mentee stopped.
+        $resume = function (array $step_keys, string $fallback) use ($steps, $answers): string {
+            foreach ($step_keys as $step_key) {
+                foreach (array_keys($steps[$step_key]['questions'] ?? []) as $key) {
+                    if (trim($answers[$key] ?? '') === '') {
+                        return route('journey.question', ['key' => $key]);
+                    }
+                }
+            }
+
+            return $fallback;
+        };
+
+        $l1_progress = (int) floor((min($complete, $min) / $min * 0.7 + min($champions, $jagoan_min) / $jagoan_min * 0.3) * 100);
+
+        $kontribusi_steps = $done['needs_3b'] ? ['l3a', 'l3b'] : ['l3a'];
+
+        $essay_progress = 0;
+
+        if ($primary instanceof ScholarshipApplication) {
+            $blocks = $this->tracks->essayBlocks($primary);
+            $total = count((array) config('journey.essay.blocks', []));
+            $finished = count(array_filter($blocks, fn (EssayBlock $block): bool => $block->is_done));
+            $essay_progress = $total > 0 ? (int) floor(min($finished, $total) / $total * 100) : 0;
+        }
+
+        $legs = [
             [
-                'key' => 'profiling',
-                'title' => 'Profiling',
-                'progress' => $user->hasCompletedProfile() ? 100 : 0,
-                'url' => route('profiling'),
-                'icon' => 'user',
-            ],
-            [
-                'key' => 'beasiswa',
-                'title' => 'Pilih beasiswa',
-                'progress' => $applications->isNotEmpty() ? 100 : 0,
-                'url' => route('profiling.recommendation'),
-                'icon' => 'magnifying-glass',
-            ],
-            [
-                'key' => 'kenali',
-                'title' => 'Kenali diri',
-                'progress' => $profile_complete ? 100 : min(99, $kenali_percent),
-                'url' => route('journey.index'),
+                'key' => 'jejak',
+                'title' => 'Jejak pengalaman & capaian terkuatmu',
+                'subtitle' => 'Tulis 5 pengalaman, lalu pilih jagoanmu',
+                'progress' => $done['l1'] ? 100 : min(99, $l1_progress),
+                'url' => $complete >= $min ? route('journey.jagoan') : route('journey.index'),
                 'icon' => 'map',
+                'open' => true,
             ],
             [
-                'key' => 'jalur',
-                'title' => 'Siapkan jalur',
-                'progress' => $submitted ? 100 : ($primary instanceof ScholarshipApplication ? min(99, $this->tracks->progressFor($user, collect([$primary]), $profile_complete)[$primary->id] ?? 0) : 0),
-                'url' => $track_url,
-                'icon' => 'squares-2x2',
+                'key' => 'peta',
+                'title' => 'SWOT dirimu & Ikigai-mu',
+                'subtitle' => 'Kenali kekuatan dan arahmu',
+                'progress' => $done['l2'] ? 100 : min(99, $percent(['l2'])),
+                'url' => $resume(['l2'], route('journey.map')),
+                'icon' => 'light-bulb',
+                'open' => $done['l1'],
             ],
             [
-                'key' => 'lapor',
-                'title' => 'Daftar & lapor',
-                'progress' => $reported ? 100 : ($submitted ? 50 : 0),
-                'url' => $track_url,
-                'icon' => 'paper-airplane',
+                'key' => 'kontribusi',
+                'title' => 'Merancang kontribusi',
+                'subtitle' => 'Arah dan rencana nyatamu',
+                'progress' => $done['l3'] ? 100 : min(99, $percent($kontribusi_steps)),
+                'url' => $resume($kontribusi_steps, route('profile.self')),
+                'icon' => 'flag',
+                'open' => $done['l2'],
+            ],
+            [
+                'key' => 'esai',
+                'title' => 'Menyusun esai',
+                'subtitle' => 'Ikuti panduan struktur, blok demi blok',
+                'progress' => $essay_progress,
+                'url' => $primary instanceof ScholarshipApplication ? route('jalur.esai', $primary) : route('profiling.recommendation'),
+                'icon' => 'pencil',
+                'open' => $done['l3a'],
+            ],
+            [
+                'key' => 'wawancara',
+                'title' => 'Latihan wawancara',
+                'subtitle' => 'Jawab pertanyaan yang paling sering keluar',
+                'progress' => min(100, $percent(['l5'])),
+                'url' => $resume(['l5'], route('profile.self')),
+                'icon' => 'chat-bubble-left-right',
+                'open' => $done['l3a'],
             ],
         ];
+
+        $has_current = false;
+        $result = [];
+
+        foreach ($legs as $index => $leg) {
+            $state = match (true) {
+                $leg['progress'] >= 100 => 'done',
+                ! $leg['open'] => 'locked',
+                ! $has_current => 'current',
+                default => 'open',
+            };
+
+            $has_current = $has_current || $state === 'current';
+
+            unset($leg['open']);
+            $result[] = [...$leg, 'number' => $index + 1, 'state' => $state];
+        }
+
+        return $result;
     }
 
     /**
@@ -575,7 +656,7 @@ class JourneyService implements JourneyServiceInterface
             return ['title' => 'Pilih 3-6 jagoanmu', 'note' => 'Pengalaman yang paling ingin kamu ceritakan.', 'url' => route('journey.jagoan'), 'label' => 'Lanjutkan', 'icon' => 'trophy'];
         }
 
-        foreach (['l2' => 'Lanjutkan peta diri', 'l3a' => 'Temukan arahmu', 'l3b' => 'Susun rencana kontribusi'] as $step_key => $title) {
+        foreach (['l2' => 'Lanjutkan SWOT & Ikigai', 'l3a' => 'Temukan arahmu', 'l3b' => 'Susun rencana kontribusi'] as $step_key => $title) {
             $done = match ($step_key) {
                 'l2' => $snapshot->l2_done,
                 'l3a' => $snapshot->l3a_done,

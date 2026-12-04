@@ -35,9 +35,9 @@ class Guide extends Component
 
         $tour_service->reset($this->user(), $product_tour);
 
-        if ($product_tour === ProductTour::Module) {
-            $this->dispatch('toast', variant: 'info', text: __('Panduan modul akan muncul lagi saat kamu membuka modul berikutnya.'));
-            $this->redirect(route('roadmap.show'), navigate: true);
+        // The old module tours (Daftar modul, modul) are no longer part of the mentee flow (revisi 2026-12-04).
+        if (! in_array($product_tour, $this->listedTours(), true)) {
+            $this->redirect(route('dashboard'), navigate: true);
 
             return;
         }
@@ -58,12 +58,25 @@ class Guide extends Component
             'tour' => $tour,
             // The landing tour is remembered in the browser, not on the account.
             'seen' => $tour !== ProductTour::Landing && $tour_service->isCompleted($user, $tour),
-        ], ProductTour::cases());
+        ], $this->listedTours());
 
         return view('livewire.onboarding.guide', [
             'stages' => $stages,
             'mentor_limit' => (int) config('ai.module_chat.limit', 5),
         ]);
+    }
+
+    /**
+     * Tours listed on the Panduan page: every tour except those of the retired module curriculum.
+     *
+     * @return array<int, ProductTour>
+     */
+    private function listedTours(): array
+    {
+        return array_values(array_filter(
+            ProductTour::cases(),
+            fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module], true),
+        ));
     }
 
     /**

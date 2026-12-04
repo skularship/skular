@@ -48,7 +48,7 @@
                             <x-actions.link-button :href="route($tour->routeName())" variant="outline" size="sm">
                                 {{ __('Buka halaman') }}
                             </x-actions.link-button>
-                        @elseif ($tour !== \App\Enums\ProductTour::Module)
+                        @else
                             <x-actions.link-button :href="route($tour->routeName())" wire:navigate variant="outline" size="sm">
                                 {{ __('Buka halaman') }}
                             </x-actions.link-button>
@@ -72,11 +72,10 @@
         <ul class="grid gap-3 sm:grid-cols-2">
             @foreach ([
                 ['academic-cap', __('Kamu bisa menyiapkan maksimal 5 beasiswa sekaligus, dengan satu beasiswa utama.')],
-                ['sparkles', __('Hasil latihan ditampilkan sebagai label (Sangat baik, Baik, Cukup, Perlu diperbaiki), bukan angka.')],
-                ['pencil-square', __('AI membantu menjelaskan, menilai, dan memberi kerangka. Jawaban akhirmu tetap kamu tulis sendiri.')],
-                ['chat-bubble-left-right', __('AI Mentor bisa menjawab maksimal :count pertanyaan per modul. Saran pertanyaan dari tim tidak memakai kuota.', ['count' => $mentor_limit])],
-                ['lock-closed', __('Checkpoint terbuka setelah semua latihan tersimpan dan selesai dinilai.')],
-                ['shield-check', __('Jawaban dan progres belajarmu tersimpan aman dan tidak hilang saat kamu pindah beasiswa.')],
+                ['map', __('Lima langkah di menu Daftar terbuka berurutan: jejak pengalaman, SWOT & Ikigai, kontribusi, esai, lalu wawancara.')],
+                ['pencil-square', __('AI boleh kasih draf dari jawabanmu sendiri. Jawaban akhirnya tetap kamu tulis ulang pakai gayamu.')],
+                ['paper-airplane', __('Skular nggak pernah mendaftarkanmu. Kamu submit sendiri di situs resmi beasiswa, lalu catat hasilnya di sini.')],
+                ['shield-check', __('Jawaban dan progresmu tersimpan aman dan tetap ada saat kamu ganti beasiswa utama.')],
             ] as [$icon, $text])
                 <li class="flex items-start gap-2.5 rounded-2xl bg-white/80 px-4 py-3 text-sm text-zinc-700">
                     <x-icons.app-icon :name="$icon" class="mt-0.5 size-4 shrink-0 text-brand-orange" />

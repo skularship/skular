@@ -64,21 +64,16 @@ test('the Premium page shows the Skular logo and a plain Pro check for the docum
         ->assertDontSee('Sampai 50 dokumen');
 });
 
-test('the landing page shows the same prices as the Premium page when Premium is on', function () {
+test('the landing page never shows prices, even while Premium is on', function () {
     config(['pricing.enabled' => true, 'pricing.launching_until' => null]);
 
+    // Revision 2026-12-04 (Aqilah): prices live on /premium only, not on the landing page.
     $this->get(route('home'))->assertOk()
-        ->assertSee('id="harga"', false)
-        ->assertSee('href="#harga"', false)
-        ->assertSee('Rp12.417')
-        ->assertSee('Mulai gratis')
-        ->assertSee('Live class khusus Pro dan semua rekamannya')
-        ->assertSee('Pembahasan, mentor AI, dan teori Try Out IELTS')
-        ->assertSee('Hasil lengkap Tes IQ Latihan')
-        ->assertDontSee('Review esai')
-        ->assertDontSee('wawancara AI')
-        ->assertDontSee('Template dokumen')
-        ->assertDontSee('Tiap fitur Pro bisa dicoba sedikit');
+        ->assertDontSee('id="harga"', false)
+        ->assertDontSee('href="#harga"', false)
+        ->assertDontSee('landing-pricing', false)
+        ->assertDontSee('Rp12.417')
+        ->assertDontSee('Rp0');
 });
 
 test('the dashboard card offers Pro to Gratis mentees and shows the end date to Pro mentees', function () {

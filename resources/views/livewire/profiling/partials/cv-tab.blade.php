@@ -46,9 +46,9 @@
         <x-ui.empty-state
             icon="document-text"
             :title="__('Belum ada isi CV')"
-            :description="__('Kerjain latihan praktik di modul, kayak pengalaman organisasi atau prestasi. Nanti jawabanmu otomatis tersusun rapi jadi CV di sini.')"
-            :action-label="__('Buka Daftar Modul')"
-            :action-url="route('roadmap.show')"
+            :description="__('Sambil nunggu, kumpulin dulu pengalamanmu di Langkah 1. Bahannya kepakai lagi buat esai dan wawancara.')"
+            :action-label="__('Ke Daftar')"
+            :action-url="route('dashboard')"
             action-icon-trailing="arrow-right"
             data-test="cv-empty"
         />

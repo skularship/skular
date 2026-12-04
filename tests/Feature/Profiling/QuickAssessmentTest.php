@@ -25,7 +25,7 @@ function readyQuickAnswers(): array
 test('the landing page renders the profiling kilat section', function () {
     $this->get(route('home'))
         ->assertOk()
-        ->assertSee('Seberapa Siap Kamu Mengejar Beasiswa?')
+        ->assertSee('Seberapa siap kamu kejar beasiswa?')
         ->assertSee('Pertanyaan')
         ->assertSee('dari 5')
         ->assertSee('Lihat Hasil Kesiapan');

@@ -292,12 +292,62 @@ dan copy dibersihkan dari em-dash, emoji, serta tanda seru berlebihan.
 
 ---
 
+## 7. Revisi landing 2026-12-04 (Farhan + Aqilah)
+
+Landing ditulis ulang supaya sesimpel Duolingo, dengan satu pesan kuat: *Satu persiapan, banyak beasiswa.* Pesan
+tersiratnya: daftar lebih banyak beasiswa, lebih cepat. Tidak ada klaim "peluang lolos" (dijaga `LandingPageTest`).
+
+- **Bar pengumuman** (`partials/landing-ticker`, pola pelajarin.ai): sticky 40px, pesan dari admin (Filament > Konten
+  Publik > Pengumuman landing, tabel `landing_announcements`) berganti tiap 5 detik dengan crossfade, berhenti saat
+  di-hover, bisa ditutup (sessionStorage). Tanpa pesan aktif, bar tidak dirender.
+- **Navbar `.sk-nav`**: bar statis lebar penuh, berubah jadi pil kaca (`.is-pill`, blur + saturate, rim specular) saat
+  scroll >24px, transisi 0,5 dtk `cubic-bezier(.25,.8,.25,1)`. Indikator link aktif bergeser mengikuti section.
+- **Urutan:** hero (ilustrasi SVG `partials/landing-art`, satu h1, dua tombol bertumpuk) → strip jenis beasiswa → 3
+  langkah (Temukan beberapa beasiswa / Siapkan berkasnya bareng kami / Latihan sampai pede wawancara) → band "pintu"
+  → Profiling Kilat → Cara kerja (5 langkah) → Bedanya → FAQ → CTA akhir. Bagian harga, masalah, pinned stage, jalan
+  berkelok, dan prinsip dihapus (`partials/landing-stage-screen` ikut dihapus).
+- **Font lebih tebal:** h1–h4 default 800, tombol `font-extrabold`, preload Nunito 800/900.
+- **Gradasi kembali** lewat utilitas `.sk-grad-sunrise|ocean|coral|leaf|dawn|mist` dan `.sk-grad-text`; tombol
+  primary/teal memakai gradasi lembut. Semua stop dari token brand (keputusan 2 di bawah diganti).
+- **Copy** lebih santai ala Pintarly ("nggak", "aja", "bareng"), tanpa emoji; ikon diganti ilustrasi.
+- **Perbaikan bug lama:** Lightning CSS membuang `backdrop-filter` tanpa prefix bila ditulis bersama `-webkit-`,
+  sehingga `.sk-glass`/`.sk-glass-dark` tidak pernah blur di Chrome. Sekarang hanya ditulis tanpa prefix.
+- **Mobile:** hero, langkah, dan band diuji di 375px; tombol penuh lebar, ilustrasi di atas teks.
+
+Test yang diubah: `LandingPageTest` (ditulis ulang), `PremiumPagesTest` (landing tanpa harga), `FaqLandingTest`,
+`QuickAssessmentTest` (judul baru), baru `Content/LandingAnnouncementTest`.
+
+## 8. Revisi aplikasi 2026-12-04 sore (Farhan + Aqilah): alur ESTAFET penuh, gaya Duolingo
+
+- **Kurikulum modul lama tidak dipakai mentee.** Halaman Daftar modul (`/roadmap`) dan Latihan (`/library`) dihapus;
+  kedua route mengalihkan ke Daftar. Kode module player, data modul, dan jawaban praktik tetap ada (aturan 9) untuk
+  riwayat dan teori Try Out. Tur produk Roadmap/Modul disembunyikan dari Panduan.
+- **Daftar (= Beranda, `/dashboard`)**: banner gradasi beasiswa utama + satu jalan 5 langkah ala Duolingo (node bulat 3D,
+  garis berkelok yang tergambar saat selesai, gelembung Mulai/Lanjut, label di samping node), kolom samping ringkas
+  (streak, XP, level, beasiswa pilihan, event, Pro). Langkah dari `JourneyService::legs()`:
+  1 Jejak pengalaman & capaian terkuat, 2 SWOT & Ikigai, 3 Merancang kontribusi (Arah + 3B), 4 Menyusun esai (Jalur
+  beasiswa utama), 5 Latihan wawancara (langkah baru `l5` di `config/journey.php`, terbuka setelah Arah). Kata "fase"
+  tidak dipakai lagi.
+- **Navigasi tiga menu** (sidebar + bottom bar HP, `App\Support\MainNavigation`): Daftar, Beasiswa (tab Rekomendasi /
+  Semua beasiswa / Pilihanku, `<x-scholarships.tabs>`), Pengaturan (`/pengaturan`, `Settings\Hub`).
+- **Copy Kenali diri lebih santai** ("Kenalin dulu kegiatannya", "Waktu itu lagi ada apa?", ...), layar "tersimpan"
+  bergradasi, "Lencanamu" diganti "Levelmu sekarang" + penjelasan.
+- **Tiga peran huruf**: judul Nunito 800-900, subjudul/label/tombol Nunito 700, isi dan jawaban Inter (aturan dasar di
+  `app.css`, berlaku juga untuk label filter, checklist, dan daftar Vault).
+- **Landing**: garis estafet yang terisi saat scroll menghubungkan tiga langkah (`.sk-rail`, `x-scrub:pass`), Cara kerja
+  memakai 5 langkah yang sama dengan aplikasi.
+- **Admin Product**: banner Daftar, judul 5 langkah, dan judul grup Pengaturan bisa diedit langsung (`<x-edit.text>`).
+
+Test: `DashboardRedesignTest` ditulis ulang, `RoadmapTest` dan `LibraryPageTest` dihapus bersama halamannya,
+`ProductTourTest`, `SharedCurriculumTest`, `QueryBudgetTest`, `TryoutPagesTest`, `SmokeTest`, `ProgressTest`,
+`LandingPageTest` disesuaikan. Belum dijalankan di lingkungan pengerjaan (PHP 8.5 tidak tersedia).
+
 ## Keputusan
 
 1. CTA utama = `brand-gold` solid + edge `brand-gold-edge`, teks `brand-ink` (paling dekat dengan gradasi amber→oranye
    yang lama, kontras tinggi). `--color-accent` (oranye) tetap untuk aksen kecil (ikon aktif sidebar).
-2. **Gradasi → solid (keputusan tim, 2026-12-04).** Semua gradasi brand diganti warna solid. Utilitas `brand-gradient*`
-   dihapus di tahap 6 setelah semua halaman pindah.
+2. ~~**Gradasi → solid (2026-12-04).**~~ Diganti revisi Aqilah (2026-12-04): gradasi kembali, hanya lewat utilitas
+   `.sk-grad-*` dari token brand (bagian 7). Utilitas lama `brand-gradient*` tetap dihapus.
 3. Rubik dipertahankan hanya sebagai font materi opsional (lihat bagian 1).
 4. Avatar di gelembung chat profiling = ikon logo Skular, bukan maskot (disetujui bersama storyboard).
 5. Kerangka landing (bagian 3) dan storyboard profiling (bagian 4) disetujui 2026-12-04.
@@ -308,7 +358,9 @@ dan copy dibersihkan dari em-dash, emoji, serta tanda seru berlebihan.
 
 ## Tertunda
 
-- Tidak ada.
+- Fase/Modul lama di admin masih ada (dipakai teori Try Out dan riwayat). Bila tim ingin, fase lama bisa dijadikan
+  draf lewat Filament; mentee sudah tidak melihatnya.
+- CV Saya masih tersusun dari jawaban praktik modul lama; perlu diputuskan apakah CV diambil dari Jejak pengalaman.
 
 ## Hasil test
 
@@ -334,3 +386,7 @@ Dua yang gagal sama dengan tahap 0-2 (`EventTest` tanggal hardcode, `SmokeTest` 
 
 **Perbaikan test lama** (2026-12-04): `EventTest` memakai tanggal relatif (`now()->addWeek()`), `SmokeTest` mengikuti
 judul halaman sekarang ("Profil Diri", "Daftar modul belajar"). Pest 1035/1035 lulus.
+
+**Revisi landing 2026-12-04:** test belum dijalankan di lingkungan pengerjaan (PHP 8.5 tidak tersedia). Pint lulus,
+semua view lolos kompilasi Blade + `php -l`, tampilan dicek dengan Playwright di 1440px dan 375px. Jalankan
+`composer test` sebelum merge.

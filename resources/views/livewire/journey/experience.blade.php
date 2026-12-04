@@ -89,16 +89,16 @@
             $can_pick = (bool) $snapshot->unlocked['jagoan'];
             $category_label = collect($categories)->firstWhere('key', $experience->category)['label'] ?? '';
         @endphp
-        <section class="relative overflow-hidden rounded-[32px] bg-gold px-6 pt-10 pb-8 text-center" data-test="experience-done">
+        <section class="sk-grad-sunrise relative overflow-hidden rounded-[32px] px-6 pt-10 pb-8 text-center" data-test="experience-done">
             <x-ui.confetti />
             <span class="sk-pop relative mx-auto grid size-24 place-items-center rounded-full bg-white text-leaf shadow-[0_6px_0_0_var(--color-brand-gold-edge)]">
                 <x-icons.app-icon name="check" variant="m" class="size-12" />
             </span>
             <h1 class="sk-rise sk-rise-1 relative mt-6 text-[28px] leading-tight font-bold text-ink">
-                {{ $experience->isComplete() ? __('Pengalaman ke-:count tersimpan', ['count' => $complete_count]) : __('Tersimpan') }}
+                {{ $experience->isComplete() ? __('Yes! Pengalaman ke-:count aman tersimpan', ['count' => $complete_count]) : __('Aman, sudah tersimpan') }}
             </h1>
             <p class="sk-rise sk-rise-2 relative mt-1 font-display text-[15px] font-bold text-honey-ink">
-                {{ $can_pick ? __('Kamu bisa memilih jagoan') : __(':left lagi, kamu bisa memilih jagoan', ['left' => max(0, $min - $complete_count)]) }}
+                {{ $can_pick ? __('Sekarang kamu udah bisa pilih jagoan') : __('Tinggal :left lagi, terus kamu bisa pilih jagoan', ['left' => max(0, $min - $complete_count)]) }}
             </p>
             <div class="sk-rise sk-rise-3 relative mt-4 flex justify-center gap-2">
                 <x-ui.pill variant="white" icon="arrow-trending-up">{{ __(':xp XP', ['xp' => $snapshot->xp]) }}</x-ui.pill>
@@ -109,11 +109,12 @@
         </section>
 
         <div class="mt-5 grid gap-3 sm:grid-cols-[1fr_1.4fr]">
-            <div class="sk-rise sk-rise-2 flex items-center gap-3 rounded-[24px] bg-navy p-5 text-white">
-                <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-gold text-ink"><x-icons.app-icon name="trophy" class="size-6" /></span>
+            <div class="sk-rise sk-rise-2 sk-grad-ocean flex items-center gap-3 rounded-[24px] p-5 text-white">
+                <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/90 text-brand-teal-deep"><x-icons.app-icon name="trophy" class="size-6" /></span>
                 <div>
-                    <p class="text-xs font-semibold text-white/65">{{ __('Lencanamu') }}</p>
-                    <p class="font-display text-lg font-bold">{{ $snapshot->badge }}</p>
+                    <p class="text-xs font-semibold text-white/80">{{ __('Levelmu sekarang') }}</p>
+                    <p class="font-display text-lg font-black">{{ $snapshot->badge }}</p>
+                    <p class="mt-0.5 text-xs leading-snug text-white/80">{{ __('Naik otomatis tiap XP-mu nambah.') }}</p>
                 </div>
             </div>
             <div class="sk-rise sk-rise-3 rounded-[24px] border border-line bg-white p-5">

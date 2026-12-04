@@ -203,19 +203,13 @@ test('the try out list renders for a mentee with a completed attempt', function 
     Livewire::actingAs($this->user)->test(Index::class)->assertSee('Lihat hasil');
 });
 
-test('a theory module is hidden from the library and the module player', function () {
+test('a theory module is hidden from the module player', function () {
     $theory = Module::factory()->create([
         'title' => 'Teori TFNG Rahasia',
         'category' => ModuleCategory::Perpustakaan,
         'is_tryout_theory' => true,
     ]);
-    Module::factory()->create(['title' => 'Modul Perpustakaan Biasa', 'category' => ModuleCategory::Perpustakaan]);
     ContentCache::bump();
-
-    $this->actingAs($this->user)->get(route('library.index'))
-        ->assertOk()
-        ->assertSee('Modul Perpustakaan Biasa')
-        ->assertDontSee('Teori TFNG Rahasia');
 
     $this->actingAs($this->user)->get(route('modules.show', $theory))->assertNotFound();
 });

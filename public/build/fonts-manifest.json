@@ -23,9 +23,9 @@
     {
       "alias": "nunito",
       "family": "Nunito",
-      "weight": 700,
+      "weight": 800,
       "style": "normal",
-      "file": "assets/nunito-700-normal-Dort48En.woff2",
+      "file": "assets/nunito-800-normal-Dz8SOQK_.woff2",
       "as": "font",
       "type": "font/woff2",
       "crossorigin": "anonymous"
@@ -33,9 +33,9 @@
     {
       "alias": "nunito",
       "family": "Nunito",
-      "weight": 800,
+      "weight": 900,
       "style": "normal",
-      "file": "assets/nunito-800-normal-Dz8SOQK_.woff2",
+      "file": "assets/nunito-900-normal-BVB1fGs6.woff2",
       "as": "font",
       "type": "font/woff2",
       "crossorigin": "anonymous"

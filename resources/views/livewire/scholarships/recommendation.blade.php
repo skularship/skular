@@ -24,9 +24,11 @@
             <x-ui.confetti />
         </template>
 
+        <x-scholarships.tabs active="recommendation" />
+
         <x-ui.page-hero
             tone="sky"
-            :eyebrow="__('Langkah 2 · Pilih beasiswa')"
+            :eyebrow="__('Pilih beasiswa')"
             :title="__('Beasiswa yang cocok untukmu')"
             :sub="__('Dicocokin dari Profil Diri, IPK, usia, dan target studimu. Pilih sampai :count, satu persiapan untuk semuanya.', ['count' => $max_selections])"
         >

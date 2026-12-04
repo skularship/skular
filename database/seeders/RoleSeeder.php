@@ -60,6 +60,7 @@ class RoleSeeder extends Seeder
             'SupportTicket' => self::MANAGE,
             'Faq' => self::MANAGE,
             'FaqCategory' => self::MANAGE,
+            'LandingAnnouncement' => self::MANAGE,
             'UserPracticeResponse' => self::READ,
             'Checkpoint' => self::READ,
             'ModuleFeedback' => self::READ,
@@ -89,6 +90,7 @@ class RoleSeeder extends Seeder
             'TwibbonTemplate' => self::WRITE,
             'Faq' => self::WRITE,
             'FaqCategory' => self::READ,
+            'LandingAnnouncement' => self::WRITE,
             'Scholarship' => self::READ,
             'ScholarshipApplication' => self::READ,
             // Staff may review reports (change status) but never delete them.
