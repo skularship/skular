@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Contracts\PaymentGatewayInterface;
 use App\Contracts\PaymentWebhookServiceInterface;
 use App\Contracts\SubscriptionServiceInterface;
+use App\Contracts\VoucherServiceInterface;
 use App\Enums\OrderStatus;
 use App\Exceptions\PaymentException;
 use App\Jobs\ProcessMidtransNotification;
@@ -271,6 +272,7 @@ class PaymentWebhookService implements PaymentWebhookServiceInterface
             $order->save();
 
             $this->subscriptions->activate($order->user, $order->product, $order->paid_at);
+            app(VoucherServiceInterface::class)->markUsed($order);
 
             return;
         }

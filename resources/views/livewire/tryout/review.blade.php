@@ -9,6 +9,10 @@
 
     <x-ui.section-heading :eyebrow="__('Pembahasan')" eyebrow-icon="light-bulb" level="1" :title="$attempt->tryout->title" :description="__('Lihat kunci, pembahasan, dan tanya mentor AI untuk soal yang masih bikin bingung.')" />
 
+    @unless ($locked)
+        <x-premium.unlocked key="tryout-review" :title="__('Pembahasan + mentor AI Try Out')" class="-mt-3" />
+    @endunless
+
     @if ($locked)
         <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center" data-test="review-locked">
             <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card">

@@ -8,7 +8,11 @@
      price card (plan picker, referral code, checkout, WhatsApp, consent), sticky on tall desktop screens. On phones the same DOM
      stacks as headline → logo → price card → feature list. Below: journey timeline, how-it-works example, Free vs Pro, FAQ,
      closing call, and a bottom bar that appears once the price card has scrolled away.
-     Only Pro features that exist in the code are listed; a future one may carry a "Coming Soon" badge ('soon' => true) and is never sold as available. --}}
+     Only Pro features that exist in the code are listed; a future one may carry a "Coming Soon" badge ('soon' => true) and is never sold as available.
+     Revisi 2026-12-06: plan badge (Gratis vs Pro, the padlock breaks for Pro), "Isi sekali, daftar banyak" as the
+     featured card with a "FITUR UNGGULAN" corner ribbon, the voucher wallet with claim + gacha / tebak kotak (3 chances a
+     day, result drawn on the server), Max (12 beasiswa) coming soon, "Apa yang sudah kamu kerjakan di Skular?" from real
+     progress, and testimonials in two rows sliding in opposite directions. --}}
 @use('App\Support\Rupiah')
 
 @php
@@ -22,7 +26,6 @@
     $whatsapp_url = 'https://wa.me/'.config('services.support.whatsapp').'?text='.rawurlencode('Halo Skular, saya mau tanya soal paket Pro.');
 
     $benefits = [
-        ['image' => 'isi-sekali', 'title' => __('Isi sekali, daftar banyak'), 'text' => __('Satu profil dan satu tempat dokumen untuk semua beasiswa pilihanmu. Kamu tetap mengirim aplikasi di situs penyelenggara.'), 'soon' => false],
         ['image' => 'tracker', 'title' => __('Tracker dan pengingat deadline'), 'text' => __('Checklist berkas tiap beasiswa, plus pengingat email H-7, H-3, dan H-1.'), 'soon' => false],
         ['image' => 'video-live', 'title' => __('Live class dan rekaman'), 'text' => __('Ikut live class khusus Pro dan tonton semua rekamannya. Live class diadakan sesekali, jadwal diumumkan di halaman Event.'), 'soon' => false],
         ['image' => 'tryout-ielts', 'title' => __('Try Out IELTS lengkap'), 'text' => __('Kunci jawaban dan pembahasan tiap soal, mentor AI, teori IELTS yang dibaca di website, dan bisa mengulang Try Out. Skor dan band estimasi tetap gratis.'), 'soon' => false],
@@ -40,6 +43,7 @@
     // Only features that exist in the code are listed (each row is enforced on the server).
     $compare = [
         [__('Info semua beasiswa'), true, true, false],
+        [__('Beasiswa yang bisa dipilih sekaligus'), __(':n beasiswa', ['n' => $limits['free']]), __(':n beasiswa', ['n' => $limits['pro']]), false],
         [__('Profiling, rekomendasi, dan roadmap belajar'), true, true, false],
         [__('Setoran Berkas'), false, true, false],
         [__('Checklist berkas per beasiswa'), false, true, false],
@@ -135,6 +139,22 @@
                 <h1 class="text-[2rem] leading-[1.12] font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-[3.5rem]">
                     {{ __('Daftar banyak beasiswa,') }} <span class="rounded-xl bg-brand-teal-soft px-2 box-decoration-clone">{{ __('sekali isi.') }}</span>
                 </h1>
+
+                @auth
+                    {{-- Distinct plan badge: Gratis vs Pro (Pro gets the breakable padlock). --}}
+                    <div class="mt-4 flex flex-wrap items-center gap-2" data-test="plan-badge">
+                        @if ($has_pro)
+                            <span class="inline-flex items-center gap-1.5 rounded-full sk-grad-sunrise px-3.5 py-1.5 font-display text-sm font-black text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]">
+                                <x-icons.app-icon name="star" variant="s" class="size-4" />{{ __('Akunmu: PRO') }}
+                            </span>
+                            <x-premium.unlocked key="pro-account" :title="__('Skular Pro')" />
+                        @else
+                            <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-zinc-300 bg-white px-3.5 py-1.5 font-display text-sm font-extrabold text-zinc-600">
+                                <x-icons.app-icon name="user" class="size-4" />{{ __('Akunmu: Gratis · maks :n beasiswa', ['n' => $limits['free']]) }}
+                            </span>
+                        @endif
+                    </div>
+                @endauth
 
                 @if ($mentee_count)
                     <p class="mt-4 flex items-center gap-2 text-sm text-zinc-600" data-test="premium-social-proof">
@@ -321,10 +341,19 @@
                                 @endif
                             </button>
                         @endforeach
+
+                        {{-- Max: more scholarships at once, not for sale yet (coming soon behind thick clouds). --}}
+                        <x-ui.coming-soon :title="__('Skular Max')" :text="__('Sampai :n beasiswa sekaligus. Lagi diracik, sabar ya.', ['n' => $limits['max']])" class="min-h-40" data-test="plan-max">
+                            <p class="font-display text-lg font-black text-brand-ink">{{ __('Max') }} · {{ __(':n beasiswa', ['n' => $limits['max']]) }}</p>
+                            <p class="mt-1 text-sm text-zinc-600">{{ __('Semua fitur Pro, slot beasiswa lebih banyak.') }}</p>
+                        </x-ui.coming-soon>
+                        <p class="-mt-2 text-center text-xs font-semibold text-zinc-500" data-test="plan-caps">{{ __('Gratis :free beasiswa · Pro :pro beasiswa · Max :max beasiswa (segera)', ['free' => $limits['free'], 'pro' => $limits['pro'], 'max' => $limits['max']]) }}</p>
                     </div>
 
                     @auth
-                        @if ($current?->code === 'pro_12bln' && $current->is_launching)
+                        @include('livewire.premium.partials.vouchers')
+
+                        @if ($current?->code === 'pro_12bln' && $current->is_launching && ! $picked_voucher)
                             <div class="mt-4 rounded-2xl border border-zinc-200 bg-warm-cream/60 p-3.5" data-test="premium-promo">
                                 <label for="promo" class="text-sm font-semibold text-zinc-700">{{ __('Punya kode referral?') }}</label>
                                 <input id="promo" type="text" wire:model.live.debounce.500ms="promo" maxlength="20" autocomplete="off" placeholder="{{ __('Contoh: K7M2QPX') }}" class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 focus:border-brand-teal focus:ring-brand-teal" />
@@ -384,6 +413,23 @@
 
             {{-- What Pro unlocks: one card, one row per feature with its illustration as a thumbnail --}}
             <div class="lg:col-start-1 lg:row-start-2">
+                {{-- The headline feature: its own card with a slanted "FITUR UNGGULAN" ribbon. --}}
+                <article class="relative mb-8 overflow-hidden rounded-[28px] border-2 border-brand-teal/30 bg-white p-5 shadow-[0_6px_0_var(--color-brand-teal-deep)] sm:p-6" x-tilt data-test="premium-featured">
+                    <span class="sk-ribbon">{{ __('FITUR UNGGULAN') }}</span>
+                    <div class="grid items-center gap-5 sm:grid-cols-[10rem_1fr]">
+                        <img src="{{ asset('images/pro/isi-sekali.webp') }}" alt="" width="600" height="380" loading="lazy" decoding="async" class="aspect-[600/380] w-full rounded-2xl object-cover" />
+                        <div class="pe-10">
+                            <p class="sk-grad-text font-display text-[1.75rem] leading-tight font-black tracking-tight sm:text-3xl">{{ __('ISI SEKALI, DAFTAR BANYAK') }}</p>
+                            <p class="mt-2 text-sm leading-relaxed text-zinc-700">{{ __('Satu profil dan satu Setoran Berkas untuk semua beasiswa pilihanmu. Esai, berkas, dan jagoanmu ikut kepakai ulang. Kamu tetap mengirim aplikasi di situs penyelenggara.') }}</p>
+                            <ul class="mt-3 flex flex-wrap gap-1.5">
+                                @foreach ([__('Profil sekali isi'), __('Berkas sekali setor'), __(':n beasiswa sekaligus', ['n' => $limits['pro']])] as $chip)
+                                    <li class="inline-flex items-center gap-1 rounded-full bg-brand-teal-soft px-2.5 py-1 font-display text-xs font-extrabold text-brand-teal-deep"><x-icons.app-icon name="check" class="size-3.5" />{{ $chip }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
                 <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Yang kebuka di Pro') }}</h2>
                 @if ($has_coming_soon)
                     <p class="mt-1 text-sm text-zinc-600">{{ __('Fitur berlabel Coming Soon belum rilis, dan langsung terbuka saat rilis selama paketmu aktif.') }}</p>
@@ -431,25 +477,50 @@
         </div>
     </section>
 
-    {{-- Journey with Pro --}}
-    <section class="mx-auto w-full max-w-5xl px-4 pb-12 sm:px-6">
-        <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Perjalananmu bareng Pro') }}</h2>
+    {{-- Revisi 2026-12-06: "Apa yang sudah kamu kerjakan di Skular?" with the mentee's real progress (loss aversion),
+         a generic path for guests. --}}
+    <section class="mx-auto w-full max-w-5xl px-4 pb-12 sm:px-6" data-test="premium-effort" x-reveal:up>
+        <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ $effort ? __('Apa yang sudah kamu kerjakan di Skular?') : __('Apa yang bakal kamu kerjakan di Skular?') }}</h2>
 
-        <ol class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
-            <span class="absolute top-6 bottom-6 start-6 w-0.5 bg-brand-teal-light/60 md:top-6 md:start-12 md:end-12 md:bottom-auto md:h-0.5 md:w-auto" aria-hidden="true"></span>
+        @if ($effort)
+            <p class="mt-1 text-sm text-zinc-600">{{ __('Selama :days hari ini, ini usahamu. Sayang banget kalau berhenti di tengah jalan.', ['days' => $effort['days']]) }}</p>
+            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+                @foreach ($effort['items'] as $item)
+                    <div class="sk-card flex flex-col items-center gap-2 border-2 border-brand-line bg-white px-3 py-4 text-center" style="animation-delay: {{ $loop->index * 80 }}ms">
+                        <span @class(['grid size-11 place-items-center rounded-2xl text-white', ['sk-grad-ocean', 'sk-grad-coral', 'sk-grad-leaf', 'sk-grad-berry', 'sk-grad-night'][$loop->index % 5]])><x-icons.app-icon :name="$item['icon']" class="size-6" /></span>
+                        <span class="num font-display text-3xl font-black text-brand-ink">{{ $item['value'] }}</span>
+                        <span class="font-display text-xs font-bold text-zinc-500">{{ $item['label'] }}</span>
+                    </div>
+                @endforeach
+            </div>
+            <div class="mt-4 flex flex-col gap-3 rounded-[24px] bg-brand-ink px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
+                <p class="font-display text-base font-extrabold">
+                    @if ($effort['open'] > 0)
+                        {{ __('Tinggal :n langkah lagi buat beasiswa pilihanmu.', ['n' => $effort['open']]) }}
+                        <span class="block text-sm font-semibold text-white/70">{{ $has_pro ? __('Gas terus, semua fitur Pro udah kebuka.') : __('Pro bikin sisa langkahnya lebih cepat: berkas sekali setor, checklist, dan pengingat.') }}</span>
+                    @else
+                        {{ __('Mantap, langkahmu udah rapi. Tambah beasiswa biar peluangmu makin gede.') }}
+                    @endif
+                </p>
+                <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline" iconTrailing="arrow-right" class="shrink-0">{{ __('Lanjut langkahku') }}</x-actions.link-button>
+            </div>
+        @else
+            <ol class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
+                <span class="absolute top-6 bottom-6 start-6 w-0.5 bg-brand-teal-light/60 md:top-6 md:start-12 md:end-12 md:bottom-auto md:h-0.5 md:w-auto" aria-hidden="true"></span>
 
-            @foreach ($journey as $step)
-                <li class="relative flex gap-4 md:flex-col md:gap-0">
-                    <span class="flex size-12 shrink-0 items-center justify-center rounded-full border-4 border-warm-cream {{ $step['tone'] }}">
-                        <x-icons.app-icon :name="$step['icon']" class="size-5" />
-                    </span>
-                    <span class="md:mt-4">
-                        <span class="block text-xs font-bold text-zinc-500">{{ $step['when'] }}</span>
-                        <span class="mt-1 block text-lg leading-snug font-extrabold text-zinc-900 sm:text-xl">{{ $step['text'] }}</span>
-                    </span>
-                </li>
-            @endforeach
-        </ol>
+                @foreach ($journey as $step)
+                    <li class="relative flex gap-4 md:flex-col md:gap-0">
+                        <span class="flex size-12 shrink-0 items-center justify-center rounded-full border-4 border-warm-cream {{ $step['tone'] }}">
+                            <x-icons.app-icon :name="$step['icon']" class="size-5" />
+                        </span>
+                        <span class="md:mt-4">
+                            <span class="block text-xs font-bold text-zinc-500">{{ $step['when'] }}</span>
+                            <span class="mt-1 block text-lg leading-snug font-extrabold text-zinc-900 sm:text-xl">{{ $step['text'] }}</span>
+                        </span>
+                    </li>
+                @endforeach
+            </ol>
+        @endif
     </section>
 
     {{-- How it works: an illustrative example, not real data --}}
@@ -539,25 +610,36 @@
     {{-- Testimonials: only real quotes posted with permission in Filament (Testimoni); hidden while the table is empty.
          Two copies of the list scroll as a marquee (transform only); under reduced motion it becomes a plain scroll row. --}}
     @if ($testimonials !== [])
+        @php
+            $rows = count($testimonials) >= 6 ? array_chunk($testimonials, (int) ceil(count($testimonials) / 2)) : [$testimonials];
+            $tones = ['sk-grad-ocean', 'sk-grad-coral', 'sk-grad-leaf', 'sk-grad-berry', 'sk-grad-sunrise', 'sk-grad-night'];
+        @endphp
         <section class="w-full pb-12" data-test="premium-testimonials">
             <h2 class="mx-auto w-full max-w-5xl px-4 text-2xl font-extrabold tracking-tight text-zinc-900 sm:px-6 sm:text-3xl">{{ __('Kata mereka yang udah pakai') }}</h2>
 
-            <div class="sk-marquee mt-6">
-                <div class="sk-marquee__track">
-                    @foreach ([false, true] as $is_copy)
-                        @foreach ($testimonials as $testimonial)
-                            <figure class="sk-marquee__item flex w-72 shrink-0 flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-5 sm:w-80" @if ($is_copy) aria-hidden="true" @endif>
-                                <blockquote class="text-sm leading-relaxed text-zinc-700">{{ $testimonial['quote'] }}</blockquote>
-                                <figcaption class="text-sm">
-                                    <span class="block font-bold text-zinc-900">{{ $testimonial['name'] }}</span>
-                                    @if ($testimonial['context'] || $testimonial['source'])
-                                        <span class="block text-xs text-zinc-500">{{ collect([$testimonial['context'], $testimonial['source']])->filter()->implode(', ') }}</span>
-                                    @endif
-                                </figcaption>
-                            </figure>
-                        @endforeach
-                    @endforeach
-                </div>
+            <div class="mt-6 flex flex-col gap-4">
+                @foreach ($rows as $row_index => $row)
+                    <div @class(['sk-marquee', 'sk-marquee--reverse' => $row_index % 2 === 1])>
+                        <div class="sk-marquee__track">
+                            @foreach ([false, true] as $is_copy)
+                                @foreach ($row as $testimonial)
+                                    <figure class="sk-marquee__item sk-testi flex w-72 shrink-0 flex-col justify-between gap-4 rounded-3xl border-2 border-brand-line bg-white p-5 shadow-[0_5px_0_var(--color-brand-line)] sm:w-80" @if ($is_copy) aria-hidden="true" @endif>
+                                        <blockquote class="text-sm leading-relaxed text-zinc-700"><span class="font-display text-2xl leading-none font-black text-brand-orange">&ldquo;</span>{{ $testimonial['quote'] }}</blockquote>
+                                        <figcaption class="flex items-center gap-3 text-sm">
+                                            <span class="grid size-10 shrink-0 place-items-center rounded-full font-display text-sm font-black text-white {{ $tones[($loop->index + $row_index) % count($tones)] }}" aria-hidden="true">{{ mb_strtoupper(mb_substr($testimonial['name'], 0, 1)) }}</span>
+                                            <span class="min-w-0">
+                                                <span class="block truncate font-bold text-zinc-900">{{ $testimonial['name'] }}</span>
+                                                @if ($testimonial['context'] || $testimonial['source'])
+                                                    <span class="block truncate text-xs text-zinc-500">{{ collect([$testimonial['context'], $testimonial['source']])->filter()->implode(', ') }}</span>
+                                                @endif
+                                            </span>
+                                        </figcaption>
+                                    </figure>
+                                @endforeach
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </section>
     @endif

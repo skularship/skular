@@ -22,17 +22,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $amount Whole rupiah.
  * @property string|null $promo_code
  * @property int|null $referrer_user_id Owner of the referral code used, for future rewards.
- * @property int $discount_amount Rupiah taken off by a referral code.
+ * @property int $discount_amount Rupiah taken off by a referral code or a voucher.
  * @property OrderStatus $status
  * @property string|null $snap_token
  * @property string|null $midtrans_transaction_id
  * @property string|null $payment_type
  * @property CarbonImmutable|null $paid_at
+ * @property int|null $user_voucher_id Voucher used for this order (revisi 2026-12-06); its discount is in discount_amount.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user
  * @property-read Product $product
  * @property-read User|null $referrer
+ * @property-read UserVoucher|null $voucher
  */
 #[Fillable([
     'order_id',
@@ -47,6 +49,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'midtrans_transaction_id',
     'payment_type',
     'paid_at',
+    'user_voucher_id',
 ])]
 class Order extends Model
 {
@@ -103,5 +106,15 @@ class Order extends Model
     public function referrer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'referrer_user_id');
+    }
+
+    /**
+     * Get the voucher used on this order, if any.
+     *
+     * @return BelongsTo<UserVoucher, $this>
+     */
+    public function voucher(): BelongsTo
+    {
+        return $this->belongsTo(UserVoucher::class, 'user_voucher_id');
     }
 }

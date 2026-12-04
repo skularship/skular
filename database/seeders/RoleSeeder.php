@@ -70,6 +70,7 @@ class RoleSeeder extends Seeder
             'User' => self::READ,
             // Money: co-admin reads orders and notifications and can retry one, edits prices, and may give Pro by hand.
             'Product' => self::REVIEW,
+            'VoucherCode' => self::MANAGE,
             'Order' => self::READ,
             'Subscription' => self::WRITE,
             'PaymentEvent' => self::REVIEW,

@@ -10,6 +10,10 @@
 
     <x-ui.section-heading :eyebrow="__('Teori IELTS')" eyebrow-icon="book-open" level="1" :title="__('Pelajari teori sebelum mencoba lagi')" :description="__('Strategi per tipe soal: TRUE/FALSE/NOT GIVEN, completion, Task 1, Part 2, dan lainnya.')" />
 
+    @if ($can_theory)
+        <x-premium.unlocked key="tryout-theory" :title="__('Teori IELTS')" class="-mt-3" />
+    @endif
+
     @if ($has_pdf)
         <section id="pdf-teori" class="scroll-mt-6 overflow-hidden rounded-[28px] border border-brand-teal/10 bg-white shadow-lift" data-test="theory-pdf">
             <header class="flex flex-wrap items-center gap-3 bg-brand-teal-deep px-5 py-4 text-white">

@@ -7,6 +7,7 @@ use App\Contracts\CheckoutServiceInterface;
 use App\Contracts\PaymentGatewayInterface;
 use App\Contracts\PricingServiceInterface;
 use App\Contracts\ReferralServiceInterface;
+use App\Contracts\VoucherServiceInterface;
 use App\Enums\ActivityName;
 use App\Enums\OrderStatus;
 use App\Exceptions\PaymentException;
@@ -32,6 +33,7 @@ class CheckoutService implements CheckoutServiceInterface
         private readonly PaymentGatewayInterface $gateway,
         private readonly ReferralServiceInterface $referrals,
         private readonly ActivityTrackerInterface $tracker,
+        private readonly VoucherServiceInterface $vouchers,
     ) {}
 
     /**
@@ -43,7 +45,7 @@ class CheckoutService implements CheckoutServiceInterface
      *
      * @throws PaymentException When the plan is not for sale or Midtrans cannot start the payment.
      */
-    public function start(User $user, string $product_code, ?string $promo_code = null, bool $reuse_pending = true): Order
+    public function start(User $user, string $product_code, ?string $promo_code = null, bool $reuse_pending = true, ?int $voucher_id = null): Order
     {
         $product = $this->pricing->product($product_code);
         $quote = $this->pricing->quote($product_code);
@@ -58,9 +60,24 @@ class CheckoutService implements CheckoutServiceInterface
         $discount = 0;
         $referral = null;
 
-        if ($promo_code !== null && trim($promo_code) !== '') {
-            ['code' => $referral, 'discount' => $discount] = $this->referrals->apply($user, $promo_code, $quote);
+        $has_promo = $promo_code !== null && trim($promo_code) !== '';
+        $voucher = null;
+
+        if ($has_promo && $voucher_id !== null && ! (bool) config('voucher.stack_with_referral', false)) {
+            throw PaymentException::promoInvalid(__('Pilih salah satu ya: kode referral atau voucher.'));
+        }
+
+        if ($has_promo) {
+            ['code' => $referral, 'discount' => $discount] = $this->referrals->apply($user, (string) $promo_code, $quote);
             $amount -= $discount;
+        }
+
+        // Revisi 2026-12-06: a voucher (claimed code or gacha) takes its percent off, computed here on the server.
+        if ($voucher_id !== null) {
+            $voucher = $this->vouchers->forCheckout($user, $voucher_id);
+            $voucher_discount = $this->vouchers->discount($voucher, $amount);
+            $amount -= $voucher_discount;
+            $discount += $voucher_discount;
         }
 
         $reusable = ! $reuse_pending ? null : Order::query()
@@ -68,6 +85,7 @@ class CheckoutService implements CheckoutServiceInterface
             ->where('product_id', $product->id)
             ->where('amount', $amount)
             ->where('promo_code', $referral?->code)
+            ->where('user_voucher_id', $voucher?->id)
             ->where('status', OrderStatus::Pending)
             ->whereNotNull('snap_token')
             ->where('created_at', '>=', now()->subMinutes(self::REUSE_MINUTES))
@@ -86,6 +104,7 @@ class CheckoutService implements CheckoutServiceInterface
             'promo_code' => $referral?->code,
             'referrer_user_id' => $referral?->user_id,
             'discount_amount' => $discount,
+            'user_voucher_id' => $voucher?->id,
             'status' => OrderStatus::Pending,
         ]);
 

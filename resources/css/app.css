@@ -2483,3 +2483,19 @@ html[data-density='large'] {
     transform-box: fill-box;
     transform-origin: center;
 }
+
+/* Toko testimonials (revisi 2026-12-06): the second row slides the other way; cards lift a little on hover. */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-marquee--reverse .sk-marquee__track {
+        animation-direction: reverse;
+        animation-duration: 75s;
+    }
+
+    .sk-testi {
+        transition: transform 0.25s ease;
+    }
+
+    .sk-testi:hover {
+        transform: translate3d(0, -4px, 0) rotate(-1deg);
+    }
+}

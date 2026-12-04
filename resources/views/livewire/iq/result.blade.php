@@ -40,6 +40,7 @@
             @endif
         </section>
     @else
+        <x-premium.unlocked key="iq-premium" :title="__('Hasil lengkap Tes IQ Latihan')" />
         <section class="relative overflow-hidden rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-lift sm:p-8" data-test="iq-score">
             <div class="relative flex flex-col items-center gap-6 sm:flex-row">
                 <div class="relative flex size-36 shrink-0 items-center justify-center">

@@ -9,19 +9,30 @@ use App\Contracts\PaymentGatewayInterface;
 use App\Contracts\PremiumShowcaseServiceInterface;
 use App\Contracts\PricingServiceInterface;
 use App\Contracts\ReferralServiceInterface;
+use App\Contracts\VoucherServiceInterface;
 use App\Enums\ActivityName;
 use App\Enums\ConsentSource;
 use App\Enums\LegalDocument;
 use App\Exceptions\PaymentException;
+use App\Livewire\Concerns\CelebratesSmallWins;
+use App\Models\ChecklistItem;
+use App\Models\EssayBlock;
+use App\Models\JourneyExperience;
+use App\Models\User;
+use App\Models\UserVoucher;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
 /**
  * The Toko page (/premium): price card, what Pro gives, Free vs Pro, real testimonials and FAQ.
+ * Revisi 2026-12-06: vouchers (claim a code, or 3 gacha / mini game chances a day for a random 5-15% voucher that
+ * lasts 3 hours; the draw happens on the server), "Apa yang sudah kamu kerjakan di Skular?" from the mentee's own
+ * progress, and the plan caps (Gratis 2, Pro 7, Max 12 coming soon).
  *
  * Guests see it in the public layout; signed-in mentees see it inside the app shell (menu Toko), so buying never
  * leaves the app.
@@ -32,6 +43,8 @@ use Livewire\Component;
 #[Title('Harga Pro Skular')]
 class Index extends Component
 {
+    use CelebratesSmallWins;
+
     #[Url(as: 'paket', except: 'pro_12bln')]
     public string $selected = 'pro_12bln';
 
@@ -39,6 +52,21 @@ class Index extends Component
 
     #[Url(as: 'kode', except: '')]
     public string $promo = '';
+
+    /**
+     * Code typed in "Klaim voucher".
+     */
+    public string $voucher_code = '';
+
+    /**
+     * The voucher picked for this checkout (re-checked on the server at checkout).
+     */
+    public ?int $voucher_id = null;
+
+    /**
+     * Last spin result for the animation: null = not spun, 0 = zonk, otherwise the won percent.
+     */
+    public ?int $spin_result = null;
 
     /**
      * True after Snap reported an error: the next checkout starts a fresh order instead of reusing the failed session.
@@ -96,7 +124,7 @@ class Index extends Component
         }
 
         try {
-            $order = $checkout->start($user, $this->selected, $this->promo, reuse_pending: ! $this->needs_fresh_order);
+            $order = $checkout->start($user, $this->selected, $this->promo, reuse_pending: ! $this->needs_fresh_order, voucher_id: $this->voucher_id);
         } catch (PaymentException $exception) {
             $this->error = $exception->getMessage();
 
@@ -111,6 +139,75 @@ class Index extends Component
             token: $order->snap_token,
             finish_url: route('payment.status', $order),
         );
+    }
+
+    /**
+     * A referral code and a voucher are not combined: typing a code drops the picked voucher.
+     */
+    public function updatedPromo(): void
+    {
+        if (trim($this->promo) !== '') {
+            $this->voucher_id = null;
+        }
+    }
+
+    /**
+     * Claim a published voucher code; the new voucher is picked right away.
+     */
+    public function claimVoucher(VoucherServiceInterface $vouchers): void
+    {
+        $user = $this->signedIn();
+
+        try {
+            $voucher = $vouchers->claim($user, $this->voucher_code);
+        } catch (ValidationException $exception) {
+            $this->addError('voucher', (string) collect($exception->errors())->flatten()->first());
+
+            return;
+        }
+
+        $this->voucher_code = '';
+        $this->voucher_id = $voucher->id;
+        $this->promo = '';
+        $this->dispatch('sfx', name: 'unlock');
+        $this->smallWin(__('Voucher :percent% masuk dompetmu!', ['percent' => $voucher->percent]));
+    }
+
+    /**
+     * One gacha / mini game chance. The browser only plays the animation; the result comes from the server.
+     *
+     * @param  string  $game  gacha | tebak
+     */
+    public function spin(VoucherServiceInterface $vouchers, string $game = 'gacha'): void
+    {
+        $user = $this->signedIn();
+
+        try {
+            ['voucher' => $voucher] = $vouchers->spin($user, $game);
+        } catch (ValidationException $exception) {
+            $this->addError('spin', (string) collect($exception->errors())->flatten()->first());
+
+            return;
+        }
+
+        $this->spin_result = $voucher?->percent ?? 0;
+
+        if ($voucher instanceof UserVoucher) {
+            $this->voucher_id = $voucher->id;
+            $this->promo = '';
+        }
+    }
+
+    /**
+     * Pick a voucher for this checkout, or none.
+     */
+    public function useVoucher(?int $voucher_id = null): void
+    {
+        $this->voucher_id = $voucher_id;
+
+        if ($voucher_id !== null) {
+            $this->promo = '';
+        }
     }
 
     /**
@@ -139,9 +236,19 @@ class Index extends Component
      *
      * @return View The livewire.premium.index view.
      */
-    public function render(PricingServiceInterface $pricing, PaymentGatewayInterface $gateway, ReferralServiceInterface $referrals, PremiumShowcaseServiceInterface $showcase): View
+    public function render(PricingServiceInterface $pricing, PaymentGatewayInterface $gateway, ReferralServiceInterface $referrals, PremiumShowcaseServiceInterface $showcase, VoucherServiceInterface $vouchers): View
     {
         $user = Auth::user();
+        $wallet = $user instanceof User ? $vouchers->usable($user) : collect();
+        $picked = $wallet->firstWhere('id', $this->voucher_id);
+
+        if ($this->voucher_id !== null && $picked === null) {
+            $this->voucher_id = null;
+        }
+
+        $voucher_discount = $picked instanceof UserVoucher && ($quote_for_voucher = $pricing->quote($this->selected)) !== null
+            ? $vouchers->discount($picked, $quote_for_voucher->amount)
+            : 0;
         $promo_discount = 0;
         $promo_error = null;
 
@@ -164,10 +271,61 @@ class Index extends Component
             'promo_discount' => $promo_discount,
             'promo_error' => $promo_error,
             'has_pro' => $user?->hasPro() ?? false,
+            'wallet' => $wallet,
+            'picked_voucher' => $picked,
+            'voucher_discount' => $voucher_discount,
+            'spins_left' => $user instanceof User ? $vouchers->spinsLeft($user) : 0,
+            'effort' => $user instanceof User ? $this->effort($user) : null,
+            'limits' => [
+                'free' => (int) config('plans.free.max_scholarships', 2),
+                'pro' => (int) config('plans.pro.max_scholarships', 7),
+                'max' => (int) config('plans.max.max_scholarships', 12),
+            ],
             'pro_until' => $user?->proSubscription?->active_until,
         ]);
 
         // Picked here, not with #[Layout]: the attribute would override the choice made in render().
         return $view->layout($user !== null ? 'layouts::app' : 'layouts.public');
+    }
+
+    /**
+     * What the mentee already did in Skular and what is still open (loss aversion, always real numbers).
+     *
+     * @return array{items: array<int, array{icon: string, label: string, value: int}>, open: int, days: int}
+     */
+    private function effort(User $user): array
+    {
+        $application_ids = $user->scholarshipApplications()->pluck('id');
+        $essay_needed = $user->scholarshipApplications()->whereHas('scholarship', fn ($query) => $query->where('requires_essay', true))->count()
+            * count((array) config('journey.essay.blocks', []));
+        $essay_done = EssayBlock::query()->whereIn('scholarship_application_id', $application_ids)->where('is_done', true)->count();
+        $berkas_done = ChecklistItem::query()->whereIn('scholarship_application_id', $application_ids)->where(fn ($query) => $query->where('is_done', true)->orWhereNotNull('vault_document_id'))->count();
+        $berkas_open = ChecklistItem::query()->whereIn('scholarship_application_id', $application_ids)->where('is_done', false)->whereNull('vault_document_id')->count();
+
+        return [
+            'items' => [
+                ['icon' => 'academic-cap', 'label' => __('beasiswa dipilih'), 'value' => $application_ids->count()],
+                ['icon' => 'trophy', 'label' => __('pengalaman ditulis'), 'value' => JourneyExperience::query()->where('user_id', $user->id)->count()],
+                ['icon' => 'pencil-square', 'label' => __('blok esai beres'), 'value' => $essay_done],
+                ['icon' => 'clipboard-document-check', 'label' => __('berkas siap'), 'value' => $berkas_done],
+                ['icon' => 'bolt', 'label' => __('Try Out dikerjakan'), 'value' => $user->tryoutAttempts()->count()],
+            ],
+            'open' => $berkas_open + max(0, $essay_needed - $essay_done),
+            'days' => max(1, (int) $user->created_at?->diffInDays(now())),
+        ];
+    }
+
+    /**
+     * The signed-in mentee (voucher actions need an account).
+     */
+    private function signedIn(): User
+    {
+        $user = Auth::user();
+
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        return $user;
     }
 }

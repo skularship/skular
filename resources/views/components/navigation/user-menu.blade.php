@@ -21,9 +21,12 @@
             aria-haspopup="true"
             x-bind:aria-expanded="open"
             aria-label="{{ __('Menu profil') }}"
-            class="group flex size-10 items-center justify-center rounded-xl transition hover:bg-white/60"
+            class="group relative flex size-10 items-center justify-center rounded-xl transition hover:bg-white/60"
         >
             <x-display.avatar :initials="$user->initials()" :name="$user->name" />
+            @if (config('pricing.enabled') && $user->hasPro())
+                <span class="absolute -top-0.5 -end-0.5 grid size-4 place-items-center rounded-full sk-grad-sunrise text-brand-ink ring-2 ring-white" title="{{ __('Pro') }}"><x-icons.app-icon name="star" variant="s" class="size-2.5" /></span>
+            @endif
         </button>
 
         <div
@@ -56,8 +59,9 @@
         >
             <x-display.avatar :initials="$user->initials()" :name="$user->name" />
 
-            <span class="mx-2 min-w-0 flex-1 truncate text-start font-display text-sm font-bold text-zinc-700 group-hover:text-brand-ink">
-                {{ $user->name }}
+            <span class="mx-2 flex min-w-0 flex-1 items-center gap-1.5 text-start font-display text-sm font-bold text-zinc-700 group-hover:text-brand-ink">
+                <span class="truncate">{{ $user->name }}</span>
+                <x-premium.plan-badge :user="$user" />
             </span>
 
             <span class="flex size-8 shrink-0 items-center justify-center text-zinc-400 transition group-hover:text-zinc-800">
