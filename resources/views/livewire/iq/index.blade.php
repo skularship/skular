@@ -48,6 +48,8 @@
     @if (! $test || $question_count === 0)
         <x-ui.empty-state icon="light-bulb" :title="__('Tes IQ sedang disiapkan')" :description="__('Soalnya belum siap. Cek lagi nanti ya.')" data-test="iq-empty" />
     @else
+        <x-practice.sample-quiz :questions="(array) config('iq.samples', [])" :sub="__('Tiga soal contoh: deret angka, analogi, dan logika. Cuma pemanasan, nggak dihitung.')" />
+
         <x-ui.card padding="md" class="flex flex-col gap-4">
             <h2 class="text-lg font-extrabold text-zinc-900">{{ __('Sebelum mulai') }}</h2>
             <ul class="flex flex-col gap-2 text-sm text-zinc-700">

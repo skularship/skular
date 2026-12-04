@@ -46,6 +46,8 @@
             @endforeach
         </ol>
 
+        <x-practice.sample-quiz :questions="(array) config('tryout.samples', [])" :sub="__('Tiga soal contoh dengan format asli Reading dan Writing. Cuma pemanasan, nggak dihitung.')" />
+
         @if (filled($tryout->instructions))
             <x-ui.card padding="md">
                 <h2 class="text-base font-bold text-zinc-900">{{ __('Aturan umum') }}</h2>

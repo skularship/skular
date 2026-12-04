@@ -61,5 +61,28 @@ return [
         'max_kb' => 20480,
     ],
 
+    // Sample questions on the start page (<x-practice.sample-quiz>). Written by the team in the real format; never
+    // questions of the live test, so their answers may be shown to every account.
+    'samples' => [
+        [
+            'question' => 'Lanjutkan deretnya: 2, 6, 12, 20, 30, ...',
+            'options' => ['36', '40', '42', '44'],
+            'answer' => 2,
+            'why' => 'Selisihnya naik terus: +4, +6, +8, +10, lalu +12. Jadi 30 + 12 = 42.',
+        ],
+        [
+            'question' => 'BUKU : PERPUSTAKAAN = LUKISAN : ...',
+            'options' => ['Pelukis', 'Galeri', 'Kanvas', 'Warna'],
+            'answer' => 1,
+            'why' => 'Buku disimpan dan dipamerkan di perpustakaan, lukisan disimpan dan dipamerkan di galeri. Cari hubungan yang sama, bukan sekadar kata yang mirip.',
+        ],
+        [
+            'question' => 'Semua peserta yang lolos wawancara menulis esai. Dina menulis esai. Kesimpulan yang pasti benar adalah ...',
+            'options' => ['Dina lolos wawancara', 'Dina tidak lolos wawancara', 'Belum tentu Dina lolos wawancara', 'Semua penulis esai lolos'],
+            'answer' => 2,
+            'why' => 'Yang lolos pasti menulis esai, tapi yang menulis esai belum tentu lolos. Jadi soal Dina belum bisa dipastikan.',
+        ],
+    ],
+
     'disclaimer' => 'Ini skor latihan, bukan skor IQ resmi. Hasil ini tidak dapat dipakai sebagai syarat beasiswa.',
 ];

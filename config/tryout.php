@@ -76,5 +76,35 @@ return [
         'max_kb' => 20480,
     ],
 
+    // Sample questions on the start page ("Coba soal contoh dulu", <x-practice.sample-quiz>). Written by the team in
+    // the real format; never questions of the live test, so their answers may be shown to every account.
+    'samples' => [
+        [
+            'context' => 'Reading. Many cities now plant trees along busy roads. Researchers found that streets with trees were up to 2°C cooler in summer, although the trees did little to reduce noise.',
+            'question' => 'Street trees help reduce traffic noise. TRUE, FALSE, or NOT GIVEN?',
+            'options' => ['TRUE', 'FALSE', 'NOT GIVEN'],
+            'answer' => 1,
+            'why' => 'Teksnya bilang pohon "did little to reduce noise", jadi pernyataannya bertentangan dengan teks: FALSE. NOT GIVEN dipakai kalau teks sama sekali tidak membahasnya.',
+        ],
+        [
+            'context' => 'Reading. The library opens at 8 a.m. on weekdays. On Saturdays it opens two hours later, and it is closed on Sundays.',
+            'question' => 'On Saturdays, the library opens at ____ a.m. (ONE NUMBER ONLY)',
+            'options' => ['8', '10', '12'],
+            'answer' => 1,
+            'why' => 'Hari kerja buka jam 8, Sabtu "two hours later" berarti jam 10. Soal completion sering menyembunyikan jawabannya dalam hitungan kecil seperti ini.',
+        ],
+        [
+            'context' => 'Writing Task 2. "Some people think students should study abroad, while others believe studying in their home country is better. Discuss both views and give your opinion."',
+            'question' => 'Kalimat pembuka mana yang paling cocok buat esai ini?',
+            'options' => [
+                'Studying abroad is very good and everyone should do it.',
+                'While studying abroad offers global exposure, many argue that local universities provide equally strong education; this essay discusses both views before explaining why I lean towards studying abroad.',
+                'In this essay I will write about studying.',
+            ],
+            'answer' => 1,
+            'why' => 'Pembuka yang kuat menyebut dua sisi (sesuai perintah "discuss both views") dan langsung memberi posisimu. Dua pilihan lain terlalu umum dan tidak menjawab perintah soal.',
+        ],
+    ],
+
     'disclaimer' => 'Latihan tidak resmi, tidak berafiliasi dengan IELTS, IDP, British Council, atau Cambridge. Skor adalah estimasi latihan.',
 ];
