@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {{-- Header-style variant of the app layout from the starter kit. Not referenced at the time of writing. --}}
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-density="{{ \App\Enums\UiDensity::forUser(auth()->user()) }}">
     <head>
         @include('partials.head', ['robots' => 'noindex, follow'])
     </head>

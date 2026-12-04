@@ -81,6 +81,15 @@
                         <x-icons.app-icon name="check" class="size-4" x-show="isLast" />
                     </button>
                 </div>
+
+                @if ($persist === 'server')
+                    {{-- Small on/off switch (revisi 2026-12-05): off = no tour opens by itself; back on in Pengaturan. --}}
+                    <label class="mt-3 flex cursor-pointer items-center justify-between gap-2 border-t border-brand-line pt-2.5 text-xs text-zinc-500">
+                        <span>{{ __('Tur otomatis di halaman baru') }}</span>
+                        <input type="checkbox" checked class="peer sr-only" x-on:change="if (! $event.target.checked) { $wire.disableTours(); skip(); }" data-sfx="toggle" data-test="tour-auto-toggle" />
+                        <span class="relative h-5 w-9 shrink-0 rounded-full bg-zinc-300 transition-colors peer-checked:bg-brand-teal after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4" aria-hidden="true"></span>
+                    </label>
+                @endif
             </div>
         </div>
     </template>

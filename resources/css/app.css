@@ -1878,12 +1878,13 @@
 }
 
 /* Display size preference (users.ui_density): "compact" makes the mentee UI smaller as a whole. */
+/* Text size preference (App\Enums\UiDensity): clearly small or clearly big, nothing in between. */
 html[data-density='compact'] {
-    font-size: 93.75%;
+    font-size: 87.5%;
 }
 
 html[data-density='large'] {
-    font-size: 106.25%;
+    font-size: 115%;
 }
 
 /* Full-screen celebration (resources/js/celebrate.js). */

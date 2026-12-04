@@ -132,6 +132,11 @@ class ProductTourService implements ProductTourServiceInterface
      */
     public function shouldAutoStart(User $user, ProductTour $tour): bool
     {
+        // Pengaturan > "Tur otomatis" off (users.tours_enabled): tours open only through "Ulangi tur".
+        if ($user->tours_enabled === false) {
+            return false;
+        }
+
         return ! $this->isCompleted($user, $tour);
     }
 

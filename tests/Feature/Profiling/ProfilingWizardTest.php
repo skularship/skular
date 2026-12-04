@@ -105,8 +105,15 @@ test('finishing the wizard shows matching scholarships on the recommendation pag
 
     expect($user->refresh()->desired_location)->toBe(LocationScope::DalamNegeri);
 
+    // The catalogue opens with the profile filters on (revisi 2026-12-05); "Tampilkan semua" lifts them.
     $this->actingAs($user)
         ->get(route('scholarships.index'))
+        ->assertOk()
+        ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Domestik Pasca Wizard', 'Semua beasiswa'])
+        ->assertDontSee('Beasiswa Internasional Pasca Wizard');
+
+    $this->actingAs($user)
+        ->get(route('scholarships.index', ['semua' => 1]))
         ->assertOk()
         ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Domestik Pasca Wizard', 'Semua beasiswa', 'Beasiswa Internasional Pasca Wizard']);
 });

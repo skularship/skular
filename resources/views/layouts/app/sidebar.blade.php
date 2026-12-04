@@ -2,7 +2,7 @@
 {{-- Main mentee layout: floating glass sidebar on desktop with a slim top row (notification bell), glass top bar
      + drawer and a floating bottom navigation (Daftar, Beasiswa, Latihan, Game, Pengaturan) on phones, blob backdrop, page transition root (data-page-root) with auto-reveal, toast area.
      Data: optional $title. --}}
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-density="{{ \App\Enums\UiDensity::forUser(auth()->user()) }}">
     <head>
         {{-- Every page behind this shell requires a session: crawling is
              allowed so the noindex directive is readable, indexing is not. --}}
