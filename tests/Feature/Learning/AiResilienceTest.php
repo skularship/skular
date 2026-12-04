@@ -1,5 +1,6 @@
 <?php
 
+use App\Ai\Agents\EssayDraftAgent;
 use App\Ai\Agents\IqMentorAgent;
 use App\Ai\Agents\ModuleBrainstormingAgent;
 use App\Ai\Agents\ModuleMentorAgent;
@@ -52,6 +53,7 @@ test('no ai agent pins its own provider or model', function (string $agent) {
     TryoutMentorAgent::class,
     IqMentorAgent::class,
     ScholarshipAnalysisAgent::class,
+    EssayDraftAgent::class,
 ]);
 
 test('provider failures are classified for friendly messages', function (Throwable $exception, AiFailureReason $reason) {

@@ -83,4 +83,25 @@ interface JourneyAiServiceInterface
      * @throws JourneyAiException
      */
     public function tidyEssayBlock(User $user, ScholarshipApplication $application, string $block, string $text): JourneyAiDraft;
+
+    /**
+     * Whether "Isi dengan AI" for the whole essay is open: every experience written, jagoan picked, benang merah
+     * filled.
+     *
+     * @param  User  $user  The mentee.
+     * @return array{ok: bool, missing: array<int, string>}
+     */
+    public function fullEssayReadiness(User $user): array;
+
+    /**
+     * Draft the whole essay from the mentee's own facts, following the essay research rules. Stored as a draft
+     * with a paraphrase checklist; never as the mentee's essay.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The mentee's Jalur.
+     * @return JourneyAiDraft The draft.
+     *
+     * @throws JourneyAiException When it is not open yet, the quota is used up or the model fails.
+     */
+    public function draftFullEssay(User $user, ScholarshipApplication $application): JourneyAiDraft;
 }

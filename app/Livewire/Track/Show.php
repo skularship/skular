@@ -134,6 +134,7 @@ class Show extends Component
         $blocks = $tracks->essayBlocks($application);
         $essay_total = count((array) config('journey.essay.blocks', []));
         $essay_done = count(array_filter($blocks, fn ($block): bool => $block->is_done));
+        $essay_done = $application->essay_canvas_done_at !== null ? $essay_total : $essay_done;
         $stages = $tracks->stages($application);
         $results = $tracks->stageResults($application);
         $submitted = in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true);

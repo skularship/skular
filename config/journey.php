@@ -660,6 +660,50 @@ return [
                 'color' => 'navy',
             ],
         ],
+
+        // Real excerpts from essays that passed Beasiswa Unggulan 2023-2025 (from the team's RnD corpus, names
+        // removed, shortened with "..."), one or two per block, with why each one works (revisi 2026-12-05).
+        'real_examples' => [
+            'hook' => [
+                ['from' => 'Esai lolos 2025, S1 Keperawatan', 'text' => '"Anak-anak kita tidak hanya lahir di zaman digital. Mereka sedang dibesarkan oleh algoritma." (Sherry Turkle). Tahun 2025 menjadi saksi bagaimana dunia bergerak semakin cepat, sementara manusia justru makin kesulitan untuk berhenti sejenak dan merenung.', 'why' => 'Kutipannya jelas sumbernya, lalu langsung masuk ke isu yang ia angkat.'],
+                ['from' => 'Esai lolos 2024, S1 Akuntansi', 'text' => 'Investasi kian naik daun di kalangan milenial dan Gen Z ... Namun, saya menyadari bahwa tantangan yang dihadapi investor muda masa kini salah satunya adalah sifat kepribadian mereka sendiri yang terkadang membuat keputusan investasi menjadi tidak optimal dan impulsif.', 'why' => 'Kata "saya" dan isu spesifiknya sudah muncul di paragraf pertama.'],
+            ],
+            'perkenalan' => [
+                ['from' => 'Esai lolos 2025, S1 Keperawatan', 'text' => 'Saya memiliki pengalaman dalam merawat keluarga, yakni ayah saya yang merupakan pasien gagal ginjal kronis. Saya menyaksikan langsung bagaimana proses medis yang canggih tidak selalu cukup untuk menguatkan seseorang secara batin.', 'why' => 'Akar personalnya nyata, jadi pembaca paham kenapa ia peduli.'],
+            ],
+            'masalah' => [
+                ['from' => 'Esai lolos 2025, S1 Keperawatan', 'text' => 'Sebuah studi dari American Psychological Association (2021) menemukan bahwa tingkat empati mahasiswa keperawatan menurun hingga 30% setelah tahun kedua pendidikan klinis, terutama karena dominasi teknologi dalam praktik.', 'why' => 'Satu data bersumber jelas, lalu dipanggil lagi di tengah esai sebagai penguat solusinya.'],
+            ],
+            'bukti' => [
+                ['from' => 'Esai lolos 2025, S1 Bisnis Digital', 'text' => 'Dalam uji validitas, saya melakukan survei langsung kepada beberapa UMKM ... Penyebab permasalahan mereka: tidak adanya sistem keuangan yang mudah dipahami ... Melihat celah itu, kami menawarkan aplikasi keuangan interaktif ... Hasilnya, 8 dari 10 UMKM merasa aplikasi ini membantu usaha mereka.', 'why' => 'Polanya STAR+L lengkap dan hasilnya terukur, bukan sekadar daftar juara.'],
+                ['from' => 'Esai lolos 2023, S2 Pendidikan Kimia', 'text' => 'Saat kuliah S1, saya mendapatkan amanah untuk menjadi ketua KKN dan ketua Departemen Pemberdayaan Perempuan ... Dari amanah tersebut saya belajar bagaimana caranya memimpin, bekerja sama dalam tim, dan mengajak teman-teman perempuan untuk peduli pada keilmuan dan kesehatannya.', 'why' => 'Peran dan pelajarannya disebut jelas, lalu diikat ke tema kebermanfaatan.'],
+            ],
+            'kontribusi' => [
+                ['from' => 'Esai lolos 2025, S1 Bisnis Digital', 'text' => 'Hingga pertengahan 2025 ini, KOLlab sedang memasuki tahap pre-launch ... Dalam tahun pertama, target kami: membina 100 anggota aktif, melibatkan 10 brand UMKM lokal, dan menciptakan minimal 50 portofolio digital bagi para anggota.', 'why' => 'Tiap rencana menjawab berapa, kapan, dan apa namanya, plus bukti sudah berjalan.'],
+                ['from' => 'Esai lolos 2023, S2 Pendidikan Kimia', 'text' => 'Peningkatan literasi kimia bisa dilakukan dengan banyak cara, di antaranya: menjadi guru atau dosen kimia yang kreatif dan suportif; meningkatkan kualitas pembelajaran lewat penelitian dan forum guru; berbagi informasi sains lewat media sosial ...', 'why' => 'Rencananya dirinci satu per satu dan sesuai latar belakang studinya.'],
+            ],
+            'penutup' => [
+                ['from' => 'Esai lolos 2025, S1 Bisnis Digital', 'text' => 'Di sinilah Beasiswa Unggulan hadir sebagai jembatan antara potensi dan realisasi kontribusi saya ... Dari keterbatasan keluarga, saya belajar tentang daya juang; dari organisasi, tanggung jawab kolektif; dan dari dunia digital, bahwa perubahan bisa dimulai dari ruang sekecil komunitas.', 'why' => 'Beasiswa diposisikan sebagai pemercepat, dan penutupnya merangkum perjalanan di awal.'],
+            ],
+        ],
+
+        // What the essays that did not pass had in common (same RnD corpus, paraphrased, no names).
+        'pitfalls' => [
+            'Membuka dengan tumpukan statistik umum, dan kata "saya" baru muncul di paragraf kelima.',
+            'Rencana kontribusi tanpa angka, waktu, atau nama program, misalnya "membentuk komunitas" saja.',
+            'Lima paragraf berturut-turut berisi daftar lomba tanpa kalimat yang mengikatnya ke tema.',
+            'Data di pembuka tidak pernah dipakai lagi, jadi hanya menghabiskan kuota kata.',
+        ],
+
+        // "Isi dengan AI": the checklist the mentee ticks while rewriting the AI draft in their own words.
+        'paraphrase_checklist' => [
+            'Ganti kalimat pembuka dengan kejadian versimu sendiri.',
+            'Isi semua [penanda] dengan data dan angka milikmu.',
+            'Cek tiap kalimat rencana: berapa, kapan, apa namanya?',
+            'Pastikan data di pembuka muncul lagi di kontribusi atau penutup.',
+            'Tambah satu detail yang cuma kamu yang tahu di tiap cerita jagoan.',
+            'Baca keras-keras, lalu ganti kata yang bukan gayamu.',
+        ],
     ],
 
     'test_plan' => [

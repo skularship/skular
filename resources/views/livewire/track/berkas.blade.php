@@ -110,7 +110,19 @@
     @foreach ($groups as $group)
         <section class="sk-rise mt-6">
             <p class="mb-2 font-display text-[13px] font-bold {{ $tones[$group['type']][0] ?? 'text-muted' }}">{{ $group['title'] }} · {{ count($group['items']) }}</p>
-            @if ($group['type'] === 'unggah' && $group['items'] === [])
+            @if ($group['type'] === 'unggah' && $group['items'] === [] && ! $is_pro)
+                <x-premium.cloud-lock class="min-h-64" :title="__('Checklist unggah per beasiswa')" :text="__('Tandai berkas yang siap dan tempel dokumen dari Vault, khusus beasiswa ini.')">
+                    <ul class="space-y-2">
+                        @foreach ([__('Transkrip nilai terakhir'), __('Surat rekomendasi'), __('Sertifikat bahasa'), __('Esai atau motivation letter')] as $sample)
+                            <li class="flex items-center gap-3 rounded-[16px] border border-line p-3">
+                                <span class="grid size-9 place-items-center rounded-xl border-2 border-dashed border-tangerine/50 text-tangerine"><x-icons.app-icon name="document-text" class="size-4" /></span>
+                                <span class="flex-1 font-display text-sm font-bold text-ink">{{ $sample }}</span>
+                                <span class="size-5 rounded-md border-2 border-line"></span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </x-premium.cloud-lock>
+            @elseif ($group['type'] === 'unggah' && $group['items'] === [])
                 <div class="flex flex-wrap items-center gap-3 rounded-[20px] border-2 border-dashed border-sand bg-white p-4">
                     <p class="min-w-0 flex-1 text-sm text-body">
                         {{ $is_pro ? __('Belum ada dokumen yang perlu diunggah untuk jalur ini.') : __('Daftar dokumen yang perlu diunggah per beasiswa ada di checklist Pro.') }}

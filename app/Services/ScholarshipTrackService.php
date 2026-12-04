@@ -118,9 +118,15 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
                 $percent = min($percent, 50);
             }
 
+            $blocks_done = count(array_filter($row['blocks'], fn (EssayBlock $block): bool => $block->is_done));
+            $application = $applications->firstWhere('id', $id);
+
             $summaries[$id] = [
                 'berkas_percent' => $percent,
-                'essay_done' => count(array_filter($row['blocks'], fn (EssayBlock $block): bool => $block->is_done)),
+                // A finished canvas essay counts as every block done (revisi 2026-12-05).
+                'essay_done' => $application instanceof ScholarshipApplication && $application->essay_canvas_done_at !== null
+                    ? count((array) config('journey.essay.blocks', []))
+                    : $blocks_done,
             ];
         }
 
@@ -260,7 +266,6 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             ];
         }
 
-        $essay_total = count((array) config('journey.essay.blocks', []));
         $essay_done = count(array_filter($blocks, fn (EssayBlock $block): bool => $block->is_done));
 
         foreach ($config as $row) {
@@ -275,7 +280,7 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             }
 
             $ready = match ($row['step'] ?? null) {
-                'esai' => $essay_total > 0 && $essay_done >= $essay_total,
+                'esai' => $application->essayFinished($essay_done),
                 'tes' => filled($application->test_score),
                 default => false,
             };
@@ -375,6 +380,70 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
         }
 
         return $block;
+    }
+
+    /**
+     * Switch the essay editor between the six blocks and the free canvas. The other mode's text stays as it is;
+     * the first time the canvas opens empty it starts from the blocks written so far.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  string  $mode  blocks | canvas.
+     *
+     * @throws AuthorizationException When the Jalur is not the mentee's.
+     */
+    public function setEssayMode(User $user, ScholarshipApplication $application, string $mode): void
+    {
+        $this->authorize($user, $application);
+
+        $mode = $mode === 'canvas' ? 'canvas' : 'blocks';
+        $changes = ['essay_mode' => $mode];
+
+        if ($mode === 'canvas' && trim((string) $application->essay_canvas) === '') {
+            $changes['essay_canvas'] = collect(array_keys((array) config('journey.essay.blocks', [])))
+                ->map(fn (int|string $key): string => trim((string) ($this->essayBlocks($application)[(string) $key] ?? null)?->body))
+                ->filter()
+                ->implode("\n\n") ?: null;
+        }
+
+        $application->forceFill($changes)->save();
+    }
+
+    /**
+     * Save the whole essay written on the free canvas.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  string  $body  The mentee's text.
+     * @param  bool  $done  Mark the essay as finished (counts as every block done).
+     * @param  int|null  $draft_id  The "Isi dengan AI" draft the mentee started from, if any.
+     *
+     * @throws AuthorizationException When the Jalur is not the mentee's.
+     * @throws ValidationException When a finished essay is empty.
+     */
+    public function saveEssayCanvas(User $user, ScholarshipApplication $application, string $body, bool $done, ?int $draft_id): void
+    {
+        $this->authorize($user, $application);
+
+        $body = trim(mb_substr($body, 0, 30000));
+
+        if ($done && $body === '') {
+            throw ValidationException::withMessages(['body' => 'Tulis dulu esaimu sebelum ditandai selesai.']);
+        }
+
+        $draft = $this->ownedDraft($user, $draft_id);
+
+        $application->forceFill([
+            'essay_mode' => 'canvas',
+            'essay_canvas' => $body === '' ? null : $body,
+            'essay_canvas_draft_id' => $draft?->id,
+            'essay_canvas_originality' => $draft instanceof JourneyAiDraft ? $this->originality->percent($body, $draft->body, $draft->ownText()) : null,
+            'essay_canvas_done_at' => $done ? ($application->essay_canvas_done_at ?? now()) : null,
+        ])->save();
+
+        if ($done) {
+            $this->xp->award($user, 'essay:'.$application->id.':canvas', (int) config('journey.xp.essay_block', 20) * 3);
+        }
     }
 
     /**

@@ -6,6 +6,7 @@ use App\Models\EssayBlock;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 
 /**
  * The per-scholarship steps of a Jalur: berkas, esai per blok, tes, submit and stage results.
@@ -105,4 +106,26 @@ interface ScholarshipTrackServiceInterface
      * @param  string  $outcome  lolos | tidak.
      */
     public function reportStage(User $user, ScholarshipApplication $application, string $stage, string $outcome): void;
+
+    /**
+     * Switch the essay editor between the six blocks and the free canvas (the other mode's text is kept).
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  string  $mode  blocks | canvas.
+     */
+    public function setEssayMode(User $user, ScholarshipApplication $application, string $mode): void;
+
+    /**
+     * Save the whole essay written on the free canvas.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  string  $body  The mentee's text.
+     * @param  bool  $done  Mark the essay as finished.
+     * @param  int|null  $draft_id  The AI draft the mentee started from, if any.
+     *
+     * @throws ValidationException When a finished essay is empty.
+     */
+    public function saveEssayCanvas(User $user, ScholarshipApplication $application, string $body, bool $done, ?int $draft_id): void;
 }

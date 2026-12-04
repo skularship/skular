@@ -7,14 +7,19 @@
     </div>
 
     @if (! $unlocked)
-        <x-ui.card class="flex flex-col gap-3" data-test="checklist-locked">
-            <div class="flex items-center gap-2">
-                <x-ui.pill variant="peach">{{ __('Pro') }}</x-ui.pill>
-                <p class="font-bold text-zinc-900">{{ __('Pantau kelengkapan berkas tiap beasiswa') }}</p>
-            </div>
-            <p class="text-zinc-600">{{ __('Tandai berkas yang sudah siap, tempel dokumen dari vault, dan tambah berkas sesuai persyaratan beasiswanya.') }}</p>
-            <x-actions.link-button :href="route('premium')" wire:navigate class="w-fit">{{ __('Lihat paket Pro') }}</x-actions.link-button>
-        </x-ui.card>
+        <div data-test="checklist-locked">
+            <x-premium.cloud-lock class="min-h-72" :title="__('Pantau kelengkapan berkas tiap beasiswa')" :text="__('Tandai berkas yang sudah siap, tempel dokumen dari vault, dan tambah berkas sesuai persyaratan beasiswanya.')" :cta="__('Lihat paket Pro')">
+                <div class="divide-y divide-zinc-100">
+                    @foreach ([[__('KTP'), true], [__('Ijazah dan transkrip'), true], [__('LoA kampus tujuan'), false], [__('Surat rekomendasi'), false], [__('Esai'), false]] as [$sample, $done])
+                        <div class="flex items-center gap-3 py-3">
+                            <span @class(['grid size-5 place-items-center rounded', 'bg-brand-teal text-white' => $done, 'border-2 border-zinc-300' => ! $done])>@if ($done)<x-icons.app-icon name="check" class="size-3.5" />@endif</span>
+                            <span @class(['flex-1 font-display font-bold', 'text-zinc-400 line-through' => $done, 'text-zinc-900' => ! $done])>{{ $sample }}</span>
+                            <span class="rounded-xl border border-zinc-200 px-3 py-1 text-sm text-zinc-500">{{ $done ? __('Dari vault') : __('Tanpa dokumen') }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            </x-premium.cloud-lock>
+        </div>
     @else
         <x-ui.card padding="none" class="overflow-hidden" data-test="checklist-items">
             @foreach ($items as $item)

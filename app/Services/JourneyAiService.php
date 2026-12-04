@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Ai\Agents\EssayDraftAgent;
 use App\Ai\Agents\JourneyWritingAgent;
 use App\Ai\AiConfiguration;
 use App\Concerns\ExtractsStructuredResponse;
@@ -252,6 +253,69 @@ class JourneyAiService implements JourneyAiServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function fullEssayReadiness(User $user): array
+    {
+        $snapshot = $this->journey->snapshot($user);
+        $min = (int) config('journey.min_experiences', 5);
+        $missing = [];
+
+        if ($snapshot->complete_count < $min) {
+            $missing[] = __('Tulis :left pengalaman lagi (minimal :min)', ['left' => $min - $snapshot->complete_count, 'min' => $min]);
+        }
+
+        if ($snapshot->champions->isEmpty()) {
+            $missing[] = __('Pilih jagoanmu');
+        }
+
+        if (trim($snapshot->answer('benang_merah')) === '') {
+            $missing[] = __('Isi benang merah ceritamu');
+        }
+
+        return ['ok' => $missing === [], 'missing' => $missing];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function draftFullEssay(User $user, ScholarshipApplication $application): JourneyAiDraft
+    {
+        if ($application->user_id !== $user->id) {
+            throw new JourneyAiException('Jalur beasiswa tidak ditemukan.');
+        }
+
+        $readiness = $this->fullEssayReadiness($user);
+
+        if (! $readiness['ok']) {
+            throw new JourneyAiException('Isi dengan AI terbuka setelah semua pengalaman dan benang merahmu selesai.');
+        }
+
+        $snapshot = $this->journey->snapshot($user);
+        $facts = $this->facts($user, $snapshot, ['profile', 'jagoan', 'answers'], [], null);
+        $essay = $this->content->essay();
+        $blocks = [];
+
+        foreach ($essay['blocks'] as $config) {
+            $share = $config['share'] ?? [10, 15];
+            $blocks[] = [
+                'title' => (string) $config['title'],
+                'words' => (int) round($essay['target'] * ((($share[0] ?? 10) + ($share[1] ?? 15)) / 2) / 100),
+                'tip' => (string) ($config['tip'] ?? ''),
+            ];
+        }
+
+        $agent = new EssayDraftAgent(
+            scholarship: (string) ($application->scholarship->scholarship_name ?? 'beasiswa'),
+            facts: $facts,
+            target_words_total: (int) $essay['target'],
+            blocks: $blocks,
+        );
+
+        return $this->run($user, $agent, 'essay', $application->id.'.full', 'draft', $facts);
+    }
+
+    /**
      * Tidy an essay block the mentee wrote.
      *
      * @param  User  $user  The mentee.
@@ -453,6 +517,14 @@ class JourneyAiService implements JourneyAiServiceInterface
             'duration_ms' => (int) round((microtime(true) - $started_at) * 1000),
         ]);
 
+        $suggestions = [];
+
+        foreach ((array) ($payload['suggestions'] ?? []) as $suggestion) {
+            if (is_string($suggestion) && trim($suggestion) !== '' && count($suggestions) < 6) {
+                $suggestions[] = mb_substr($this->clean($suggestion, false), 0, 240);
+            }
+        }
+
         $labels = array_values(array_map(
             fn (mixed $fact): string => is_array($fact) ? (string) ($fact['label'] ?? '') : (string) $fact,
             $facts,
@@ -467,6 +539,7 @@ class JourneyAiService implements JourneyAiServiceInterface
             'facts' => array_filter([
                 'sources' => array_slice($labels, 0, 20),
                 'notes' => $notes,
+                'suggestions' => $suggestions,
                 'original' => mb_substr(trim($original), 0, 6000),
             ], fn (mixed $value): bool => $value !== '' && $value !== []),
         ]);

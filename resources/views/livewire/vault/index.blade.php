@@ -22,14 +22,18 @@
             </form>
         </x-ui.card>
     @else
-        <x-ui.card class="flex flex-col gap-3" data-test="vault-locked">
-            <div class="flex items-center gap-2">
-                <x-ui.pill variant="peach">{{ __('Pro') }}</x-ui.pill>
-                <p class="font-bold text-zinc-900">{{ __('Simpan semua berkasmu di satu tempat') }}</p>
-            </div>
-            <p class="text-zinc-600">{{ __('Dengan Pro, kamu bisa menyimpan transkrip, CV, esai, dan surat rekomendasi di sini, lalu menempelkannya ke checklist tiap beasiswa.') }}</p>
-            <x-actions.link-button :href="route('premium')" wire:navigate class="w-fit">{{ __('Lihat paket Pro') }}</x-actions.link-button>
-        </x-ui.card>
+        <div data-test="vault-locked">
+            <x-premium.cloud-lock class="min-h-72" :title="__('Simpan semua berkasmu di satu tempat')" :text="__('Dengan Pro, transkrip, CV, esai, dan surat rekomendasi tersimpan di sini, lalu tinggal ditempel ke checklist tiap beasiswa.')" :cta="__('Lihat paket Pro')">
+                <div class="grid gap-2 sm:grid-cols-2">
+                    @foreach ([[__('Transkrip semester 7'), 'PDF'], [__('CV terbaru'), 'PDF'], [__('Sertifikat IELTS'), 'JPG'], [__('Surat rekomendasi dosen'), 'DOCX']] as [$sample, $type])
+                        <div class="flex items-center gap-3 rounded-2xl border border-zinc-100 p-3">
+                            <span class="grid size-10 place-items-center rounded-xl bg-brand-rose-soft font-display text-[10px] font-black text-brand-ink">{{ $type }}</span>
+                            <span class="font-display text-sm font-bold text-zinc-800">{{ $sample }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            </x-premium.cloud-lock>
+        </div>
     @endif
 
     <x-ui.card padding="none" class="overflow-hidden" data-test="vault-list">
