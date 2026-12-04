@@ -29,6 +29,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $reviewed_by Admin who decided; null when undecided or the admin was deleted.
  * @property CarbonImmutable|null $reviewed_at
  * @property string|null $admin_note
+ * @property CarbonImmutable|null $ai_read_at When an AI refresh read this report.
+ * @property CarbonImmutable|null $escalated_at When the report went to Admin Product (still wrong after a refresh).
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User|null $user
@@ -46,6 +48,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'reviewed_by',
     'reviewed_at',
     'admin_note',
+    'ai_read_at',
+    'escalated_at',
 ])]
 class ScholarshipInfoReport extends Model
 {
@@ -63,6 +67,8 @@ class ScholarshipInfoReport extends Model
             'field' => ReportedField::class,
             'status' => ReportStatus::class,
             'reviewed_at' => 'datetime',
+            'ai_read_at' => 'immutable_datetime',
+            'escalated_at' => 'immutable_datetime',
         ];
     }
 

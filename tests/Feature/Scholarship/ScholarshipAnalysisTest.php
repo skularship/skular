@@ -55,7 +55,7 @@ test('a picked "Hanya informasi" scholarship shows the waiting card, then the AI
 
     Livewire::actingAs($mentee)->test(Dashboard::class)
         ->assertSeeHtml('data-test="analysis-waiting"')
-        ->assertSee('Lagi mempelajari beasiswa ini')
+        ->assertSee('Lagi kepoin')
         ->call('analyzeScholarship')
         ->assertDispatched('small-win')
         ->assertDontSeeHtml('data-test="analysis-waiting"');

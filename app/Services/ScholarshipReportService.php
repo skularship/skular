@@ -68,7 +68,16 @@ class ScholarshipReportService implements ScholarshipReportServiceInterface
                 ]);
             }
 
+            // Revisi 2026-12-06: the AI already read an earlier report of this mentee and refreshed the page, yet they
+            // still report it wrong. Then it goes straight to the product team (Admin Product).
+            $escalate = ScholarshipInfoReport::query()
+                ->where('user_id', $user->id)
+                ->where('scholarship_id', $scholarship->id)
+                ->whereNotNull('ai_read_at')
+                ->exists();
+
             return ScholarshipInfoReport::query()->create([
+                'escalated_at' => $escalate ? now() : null,
                 'user_id' => $user->id,
                 'scholarship_id' => $scholarship->id,
                 'field' => $field,

@@ -59,6 +59,31 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Scholarship Research (revisi 2026-12-06)
+    |--------------------------------------------------------------------------
+    |
+    | When a mentee opens a scholarship, the AI reads the official page
+    | (scholarships.link) and lists the berkas checklist, the sources and the
+    | official files (guidebook, juknis). Any mentee may refresh it once a week
+    | per scholarship; a mentee who reported wrong info gets one extra refresh
+    | that reads their report. A closed tab does not stop a run (ignore_user_abort).
+    |
+    */
+
+    'scholarship_research' => [
+        'enabled' => (bool) env('AI_SCHOLARSHIP_RESEARCH', true),
+        'refresh_days' => 7,
+        'lock_seconds' => 150,
+        'retry_after_minutes' => 10,
+        // Page fetch + agent timeout (40s) must stay under the 60s request limit.
+        'page_timeout_seconds' => 8,
+        'page_chars' => 12000,
+        'max_documents' => 16,
+        'max_files' => 6,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Caching
     |--------------------------------------------------------------------------
     |

@@ -38,7 +38,7 @@ class ScholarshipInfoReportsTable
         return $table
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->with(['scholarship', 'user', 'reviewer']))
             ->emptyStateHeading('Belum ada laporan')
-            ->emptyStateDescription('Laporan "Informasi Tidak Akurat?" dari mentee akan muncul di sini.')
+            ->emptyStateDescription('Laporan "Informasi Tidak Akurat?" dari mentee akan muncul di sini. AI membacanya saat beasiswa di-refresh; yang masih salah setelah itu ditandai "Perlu tim".')
             ->emptyStateIcon('heroicon-o-flag')
             ->columns([
                 TextColumn::make('scholarship.scholarship_name')
@@ -56,6 +56,16 @@ class ScholarshipInfoReportsTable
                     ->label('Status')
                     ->badge()
                     ->sortable(),
+                // Revisi 2026-12-06: the AI read the report and refreshed, yet the mentee still says it is wrong.
+                TextColumn::make('escalation')
+                    ->label('Jalur')
+                    ->badge()
+                    ->state(fn (ScholarshipInfoReport $record): string => $record->escalated_at !== null
+                        ? 'Perlu tim'
+                        : ($record->ai_read_at !== null ? 'Sudah dibaca AI' : 'Menunggu refresh AI'))
+                    ->color(fn (ScholarshipInfoReport $record): string => $record->escalated_at !== null
+                        ? 'danger'
+                        : ($record->ai_read_at !== null ? 'success' : 'gray')),
                 TextColumn::make('user.name')
                     ->label('Pelapor')
                     ->placeholder('Akun dihapus')
@@ -79,6 +89,14 @@ class ScholarshipInfoReportsTable
                 SelectFilter::make('field')
                     ->label('Bagian')
                     ->options(ReportedField::options()),
+                SelectFilter::make('escalated')
+                    ->label('Jalur')
+                    ->options(['team' => 'Perlu tim (masih salah setelah refresh AI)', 'ai' => 'Sudah dibaca AI'])
+                    ->query(fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
+                        'team' => $query->whereNotNull('escalated_at'),
+                        'ai' => $query->whereNotNull('ai_read_at'),
+                        default => $query,
+                    }),
             ])
             ->recordActions([
                 ViewAction::make()

@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $essay_canvas_draft_id AI draft the canvas started from ("Isi dengan AI"), for the Kata-katamu meter.
  * @property int|null $essay_canvas_originality Kata-katamu percent of the canvas against that draft.
  * @property CarbonImmutable|null $essay_canvas_done_at When the mentee marked the canvas essay as finished.
+ * @property CarbonImmutable|null $documents_confirmed_at When the mentee saved the AI berkas checklist (revisi 2026-12-06).
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Scholarship $scholarship
@@ -47,6 +48,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'status',
     'is_primary',
     'selected_at',
+    'documents_confirmed_at',
     'submitted_at',
     'submission_proof',
     'submission_note',
@@ -74,6 +76,7 @@ class ScholarshipApplication extends Model
             'is_primary' => 'boolean',
             'metadata' => 'array',
             'selected_at' => 'datetime',
+            'documents_confirmed_at' => 'immutable_datetime',
             'submitted_at' => 'datetime',
             'submission_confirmed_at' => 'datetime',
             'result_reported_at' => 'datetime',

@@ -58,6 +58,12 @@ use Illuminate\Support\Facades\Storage;
  * @property string|null $analysis_status AI analysis: processing | done | failed, null = not started.
  * @property CarbonImmutable|null $analyzed_at
  * @property CarbonImmutable|null $learned_at
+ * @property array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null}>|null $research_documents Berkas checklist found by the AI.
+ * @property array<int, array{label: string, url: string|null, note: string}>|null $research_sources What the AI read ("Cek sumber").
+ * @property array<int, array{title: string, url: string, kind: string}>|null $research_files Official files (guidebook, juknis).
+ * @property string|null $research_status processing | done | failed, null = never researched.
+ * @property CarbonImmutable|null $research_started_at
+ * @property CarbonImmutable|null $researched_at "Last updated" of the AI research.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read string|null $image_url Public URL of the card image, or null for the placeholder.
@@ -100,6 +106,12 @@ use Illuminate\Support\Facades\Storage;
     'analysis_status',
     'analyzed_at',
     'learned_at',
+    'research_documents',
+    'research_sources',
+    'research_files',
+    'research_status',
+    'research_started_at',
+    'researched_at',
 ])]
 class Scholarship extends Model
 {
@@ -184,6 +196,11 @@ class Scholarship extends Model
             'knowledge_status' => ScholarshipKnowledge::class,
             'analyzed_at' => 'immutable_datetime',
             'learned_at' => 'immutable_datetime',
+            'research_documents' => 'array',
+            'research_sources' => 'array',
+            'research_files' => 'array',
+            'research_started_at' => 'immutable_datetime',
+            'researched_at' => 'immutable_datetime',
         ];
     }
 

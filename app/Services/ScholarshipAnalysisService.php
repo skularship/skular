@@ -57,6 +57,9 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
             return $scholarship->steps()->exists();
         }
 
+        // Revisi 2026-12-06: the mentee may open another tab or close this one; the analysis still finishes.
+        ignore_user_abort(true);
+
         $lock = Cache::lock('scholarship-analysis:'.$scholarship->id, (int) config('ai.scholarship_analysis.lock_seconds', 90));
 
         if (! $lock->get()) {

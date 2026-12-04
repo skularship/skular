@@ -47,7 +47,7 @@ test('a mentee can send a report from the scholarship detail page', function () 
         ->assertHasNoErrors()
         ->assertSet('show_report_modal', false)
         ->assertSet('report_suggested_value', '')
-        ->assertDispatched('toast', variant: 'success', text: 'Terima kasih, laporanmu kami cek.');
+        ->assertDispatched('toast', variant: 'success', text: 'Makasih! Sekarang tekan "Refresh info" biar AI baca laporanmu.');
 
     $report = ScholarshipInfoReport::query()->sole();
 

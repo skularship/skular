@@ -255,24 +255,11 @@
                     class="absolute inset-x-0 mx-auto w-[min(340px,100%)]"
                     style="top: {{ $first_special_y - $node_size / 2 }}px"
                     wire:init="analyzeScholarship"
-                    wire:poll.8s
+                    wire:poll.8s.keep-alive
                     data-test="analysis-waiting"
                 >
-                    <div class="sk-card relative overflow-hidden border-2 border-brand-line bg-white p-5 text-center shadow-[0_6px_0_var(--color-brand-line)]">
-                        <div class="relative mx-auto grid size-24 place-items-center">
-                            <span class="sk-orbit absolute inset-0 rounded-full border-4 border-dashed border-brand-teal/40" aria-hidden="true"></span>
-                            <span class="sk-grad-ocean grid size-16 place-items-center overflow-hidden rounded-[20px] text-white">
-                                <x-icons.app-icon name="document-magnifying-glass" class="relative size-8" />
-                                <span class="sk-scan absolute inset-x-3 top-1/2 h-1 rounded-full bg-white/80" aria-hidden="true"></span>
-                            </span>
-                        </div>
-                        <p class="mt-4 font-display text-lg font-black text-brand-ink">{{ __('Lagi mempelajari beasiswa ini') }}</p>
-                        <p class="mt-1 text-sm text-zinc-600">{{ __('Skular lagi nyusun langkah khusus buat :name. Biasanya kurang dari semenit.', ['name' => $scholarship?->scholarship_name]) }}</p>
-                        <p class="sk-dot-wave mt-3 flex justify-center gap-1.5" aria-hidden="true">
-                            <span class="size-2 rounded-full bg-brand-teal"></span><span class="size-2 rounded-full bg-brand-orange"></span><span class="size-2 rounded-full bg-brand-gold"></span>
-                        </p>
-                        <p class="mt-3 text-xs text-zinc-500">{{ __('Sambil nunggu, kamu bisa lanjut langkah di atas.') }}</p>
-                    </div>
+                    {{-- Revisi 2026-12-06: fun slang lines; the analysis keeps running when the mentee leaves the tab. --}}
+                    <x-ui.thinking lines="scholarship" :title="__('Lagi kepoin :name…', ['name' => $scholarship?->scholarship_name])" :note="__('Sambil nunggu, lanjut langkah di atas atau buka tab lain. Prosesnya jalan terus.')" />
                 </div>
             @endif
 
