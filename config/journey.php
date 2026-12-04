@@ -1,0 +1,481 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Kenali Diri journey (ESTAFET learning flow)
+|--------------------------------------------------------------------------
+|
+| Default content and limits for the Kenali Diri journey: Langkah 1 (Jejak
+| Pengalaman with STAR+L, Jagoan), Langkah 2 (Peta diri: Ikigai, SWOT,
+| Benang merah), Langkah 3A (Arah, required) and 3B (Rencana kontribusi,
+| optional), plus the per-scholarship steps (berkas, esai per blok, tes).
+|
+| Every visible text here is the DEFAULT. Admin Product can override any of
+| it in place on the mentee pages (content_overrides, see
+| App\Services\ContentOverrideService); code always reads it through
+| JourneyContentServiceInterface so overrides apply everywhere.
+|
+| Answer modes:
+|  M1  the mentee writes it alone (facts or feelings only they know), no AI.
+|  M2  the mentee writes first, AI can tidy it without adding facts.
+|  M3  "Jawab sendiri" or "Minta bantuan AI": AI drafts ONLY from facts the
+|      mentee already saved, after the prerequisites are met.
+|  M4  AI prepares non-personal material (sources, options), the mentee still
+|      writes the answer.
+|
+| AI output is never saved as an answer by itself: drafts are stored apart
+| (journey_ai_drafts) and the mentee rewrites them in their own words. The
+| "Kata-katamu" meter only informs; it never blocks saving
+| (originality.blocking = false, Farhan's decision 4 Dec 2026).
+|
+*/
+
+return [
+
+    'min_experiences' => 5,
+    'jagoan_min' => 3,
+    'jagoan_max' => 6,
+
+    'ai' => [
+        // Draft/tidy requests per mentee per day (AI_JOURNEY_DAILY_LIMIT).
+        'daily_limit' => (int) env('AI_JOURNEY_DAILY_LIMIT', 20),
+        // Minimum characters before "Rapikan dengan AI" is offered (M2).
+        'tidy_min_chars' => 40,
+        // Essay blocks need this many sentences before tidying.
+        'essay_tidy_min_sentences' => 3,
+    ],
+
+    'originality' => [
+        // Share of the answer (word 3-grams) that is NOT copied from the AI
+        // text; below the target the meter turns amber with tips.
+        'target_percent' => 60,
+        'short_target_percent' => 40,
+        // Farhan chose option C: the meter is a warning only.
+        'blocking' => false,
+    ],
+
+    'xp' => [
+        'category' => 5,
+        'info' => 5,
+        'starl_required' => 10,
+        'starl_optional' => 15,
+        'experience_complete' => 20,
+        'jagoan' => 30,
+        'answer' => 10,
+        'answer_detail_bonus' => 5,
+        'step_3a' => 50,
+        'step_3b' => 80,
+        'profile_complete' => 100,
+        'berkas' => 5,
+        'essay_block' => 20,
+        'test_score' => 10,
+        'submitted' => 50,
+        'stage_result' => 50,
+    ],
+
+    // XP thresholds for the badge shown in the hero (highest reached wins).
+    'badges' => [
+        0 => 'Pemula',
+        60 => 'Penjelajah',
+        200 => 'Pencerita',
+        400 => 'Fondasi kuat',
+        700 => 'Siap daftar',
+        1000 => 'Pejuang beasiswa',
+    ],
+
+    'categories' => [
+        ['key' => 'organisasi', 'label' => 'Organisasi', 'icon' => 'user-group'],
+        ['key' => 'kepanitiaan', 'label' => 'Kepanitiaan', 'icon' => 'calendar-days'],
+        ['key' => 'volunteer', 'label' => 'Volunteer', 'icon' => 'map-pin'],
+        ['key' => 'lomba', 'label' => 'Lomba', 'icon' => 'trophy'],
+        ['key' => 'akademik', 'label' => 'Akademik', 'icon' => 'academic-cap'],
+        ['key' => 'kerja', 'label' => 'Kerja dan magang', 'icon' => 'briefcase'],
+        ['key' => 'karya', 'label' => 'Karya', 'icon' => 'pencil'],
+        ['key' => 'sertifikasi', 'label' => 'Sertifikasi', 'icon' => 'document-text'],
+    ],
+
+    'levels' => ['Kampus', 'Kota/Kabupaten', 'Provinsi', 'Nasional', 'Internasional'],
+
+    'statuses' => ['Selesai', 'Masih berjalan'],
+
+    // Order of one experience: kategori, info, then S T A R L.
+    'experience_parts' => ['kategori', 'info', 'situasi', 'tugas', 'aksi', 'hasil', 'pelajaran'],
+
+    'experience_questions' => [
+        'kategori' => [
+            'title' => 'Pengalaman apa ini?',
+            'help' => 'Pilih satu. Bisa diubah nanti.',
+        ],
+        'info' => [
+            'title' => 'Ceritakan singkat',
+            'help' => 'Nama kegiatan, peran, tingkat, tahun.',
+        ],
+        'situasi' => [
+            'mode' => 'M1',
+            'name' => 'Situasi',
+            'title' => 'Saat itu kondisinya seperti apa?',
+            'help' => 'Ada masalah, kebutuhan, atau kesempatan apa? Ceritakan ke orang yang tidak ikut.',
+            'placeholder' => 'Tulis 1-2 kalimat',
+            'example' => 'Anak SD di desa tempatku KKN belum pernah belajar di luar kelas karena sekolahnya tidak punya kebun.',
+            'prompts' => ['Siapa yang terdampak?', 'Apa yang kurang saat itu?'],
+        ],
+        'tugas' => [
+            'mode' => 'M1',
+            'name' => 'Tugas',
+            'title' => 'Apa yang diminta atau diharapkan darimu?',
+            'help' => 'Tugas atau target yang kamu pegang.',
+            'placeholder' => 'Tulis 1 kalimat',
+            'example' => 'Aku diminta menyusun program belajar 6 minggu untuk 30 siswa kelas 4.',
+            'prompts' => ['Apa peranmu?', 'Apa target yang diminta?'],
+        ],
+        'aksi' => [
+            'mode' => 'M2',
+            'name' => 'Aksi',
+            'min_chars' => 60,
+            'title' => 'Apa yang kamu lakukan?',
+            'help' => 'Tulis aksimu sendiri, pakai kata kerja. 2-4 kalimat.',
+            'placeholder' => 'Mulai dengan kata kerja: merancang, mengajak, menghubungi',
+            'example' => 'Merancang 6 sesi kelas kebun dan menyusun materi lewat permainan. Mengajak 5 teman satu angkatan jadi fasilitator. Meminjam lahan kosong milik balai desa.',
+            'prompts' => ['Apa langkah pertamamu?', 'Siapa yang kamu ajak?'],
+        ],
+        'hasil' => [
+            'mode' => 'M2',
+            'name' => 'Hasil',
+            'optional' => true,
+            'min_chars' => 40,
+            'title' => 'Apa yang berubah karena aksimu?',
+            'help' => 'Untuk orang lain, tim, atau dirimu. Tidak harus angka.',
+            'placeholder' => 'Perubahan yang kamu lihat',
+            'example' => 'Siswa mulai merawat tanaman sendiri dan sekolah menjadikan kebun itu kegiatan rutin tiap Jumat.',
+            'prompts' => ['Apa yang berbeda setelahnya?', 'Siapa yang merasakan?'],
+        ],
+        'pelajaran' => [
+            'mode' => 'M2',
+            'name' => 'Pelajaran',
+            'optional' => true,
+            'min_chars' => 30,
+            'title' => 'Apa yang kamu tahu atau bisa sekarang, yang dulu belum?',
+            'help' => 'Satu atau dua kalimat cukup.',
+            'placeholder' => 'Aku belajar bahwa',
+            'example' => 'Aku belajar bahwa anak lebih cepat paham lewat praktik daripada ceramah.',
+            'prompts' => ['Apa yang mengejutkanmu?', 'Apa yang akan kamu ulang?'],
+        ],
+    ],
+
+    'steps' => [
+        'l2' => [
+            'number' => '2',
+            'title' => 'Peta diri',
+            'subtitle' => 'Ikigai dan SWOT',
+            'description' => 'Temukan titik temu antara yang kamu suka, kamu kuasai, dan dibutuhkan sekitarmu.',
+            'questions' => [
+                'ikigai.suka' => [
+                    'group' => 'Ikigai',
+                    'mode' => 'M3',
+                    'title' => 'Kegiatan apa yang bikin kamu lupa waktu?',
+                    'help' => 'Yang tetap mau kamu kerjakan walau tidak dinilai.',
+                    'placeholder' => 'Aku suka',
+                    'example' => 'Aku suka menjelaskan hal rumit jadi sederhana, terutama ke anak-anak.',
+                    'prompts' => ['Kapan terakhir kamu lupa makan karena asyik?', 'Kegiatan apa yang kamu tawarkan sendiri?'],
+                    'prereq' => ['aksi' => 3],
+                    'sources' => ['aksi'],
+                ],
+                'ikigai.kuasai' => [
+                    'group' => 'Ikigai',
+                    'mode' => 'M3',
+                    'title' => 'Hal apa yang sering orang minta bantuan darimu?',
+                    'help' => 'Bisa keahlian atau sifat. Lihat lagi aksi di jagoanmu.',
+                    'placeholder' => 'Orang sering minta aku',
+                    'example' => 'Teman sering minta aku merapikan rencana acara dan memimpin rapat.',
+                    'prompts' => ['Teman biasanya chat kamu soal apa?', 'Tugas apa yang sering dilempar ke kamu?'],
+                    'prereq' => ['aksi' => 3],
+                    'sources' => ['aksi'],
+                ],
+                'ikigai.butuh' => [
+                    'group' => 'Ikigai',
+                    'mode' => 'M3',
+                    'title' => 'Masalah apa di sekitarmu yang ingin kamu bantu?',
+                    'help' => 'Lihat lagi situasi di pengalamanmu. Masalah kecil juga boleh.',
+                    'placeholder' => 'Di sekitarku',
+                    'example' => 'Banyak anak di kampungku tidak tahu ada beasiswa untuk mereka.',
+                    'prompts' => ['Apa yang bikin kamu geregetan?', 'Siapa yang paling terdampak?'],
+                    'prereq' => ['situasi' => 2],
+                    'sources' => ['situasi'],
+                ],
+                'ikigai.titik_temu' => [
+                    'group' => 'Ikigai',
+                    'mode' => 'M3',
+                    'title' => 'Di mana ketiganya bertemu?',
+                    'help' => 'Satu kalimat yang menyatukan suka, kuasai, dan butuh.',
+                    'placeholder' => 'Aku ingin',
+                    'example' => 'Aku ingin memakai kemampuanku mengajar untuk membuka jalan kuliah bagi anak di daerahku.',
+                    'prompts' => [],
+                    'prereq' => ['answers' => ['ikigai.suka', 'ikigai.kuasai', 'ikigai.butuh']],
+                    'sources' => ['answers'],
+                ],
+                'swot.s' => [
+                    'group' => 'SWOT',
+                    'mode' => 'M3',
+                    'title' => 'Apa yang kamu bisa lebih baik dari kebanyakan orang?',
+                    'help' => 'Kekuatan yang terlihat di jagoanmu.',
+                    'placeholder' => 'Kekuatanku',
+                    'example' => 'Membuat materi jadi seru dan mengajak orang ikut bergerak.',
+                    'prompts' => [],
+                    'prereq' => ['jagoan' => 3],
+                    'sources' => ['jagoan'],
+                ],
+                'swot.w' => [
+                    'group' => 'SWOT',
+                    'mode' => 'M1',
+                    'title' => 'Apa yang masih sering menyulitkanmu?',
+                    'help' => 'Jujur saja. Ini hanya untukmu.',
+                    'placeholder' => 'Aku masih',
+                    'example' => 'Sering ambil terlalu banyak tugas sekaligus, jadi beberapa selesai mepet.',
+                    'prompts' => [],
+                ],
+                'swot.o' => [
+                    'group' => 'SWOT',
+                    'mode' => 'M4',
+                    'title' => 'Kesempatan apa yang ada di sekitarmu?',
+                    'help' => 'Program, komunitas, atau beasiswa yang bisa kamu pakai.',
+                    'placeholder' => 'Kesempatanku',
+                    'example' => 'Kampus membuka hibah pengabdian mahasiswa, dan desa punya lahan kosong.',
+                    'prompts' => [],
+                    'sources' => ['profile', 'scholarships'],
+                ],
+                'swot.t' => [
+                    'group' => 'SWOT',
+                    'mode' => 'M1',
+                    'title' => 'Apa yang bisa menghambat rencanamu?',
+                    'help' => 'Hal di luar kendalimu.',
+                    'placeholder' => 'Hambatanku',
+                    'example' => 'Harus membantu ekonomi keluarga, jadi waktu belajar terbatas.',
+                    'prompts' => [],
+                ],
+                'benang_merah' => [
+                    'group' => 'Benang merah',
+                    'mode' => 'M3',
+                    'rows' => 6,
+                    'title' => 'Apa benang merah ceritamu?',
+                    'help' => 'Tiga kalimat: dari mana kamu tumbuh, siapa kamu sekarang, dan ke mana kamu mau.',
+                    'placeholder' => 'Akar: ... Sekarang: ... Arah: ...',
+                    'example' => 'Akar: aku tumbuh di daerah yang jauh dari informasi kuliah. Sekarang: aku pengajar yang membuat sains terasa dekat. Arah: aku ingin membuka jalan kuliah bagi anak di daerahku.',
+                    'prompts' => [],
+                    'prereq' => ['answers' => ['ikigai.titik_temu', 'swot.s']],
+                    'sources' => ['answers', 'jagoan'],
+                ],
+            ],
+        ],
+        'l3a' => [
+            'number' => '3A',
+            'title' => 'Arah',
+            'subtitle' => 'Wajib',
+            'description' => 'Masa depan yang personal dan peduli pada sekitarmu.',
+            'questions' => [
+                'arah.keresahan' => [
+                    'group' => 'Arah',
+                    'mode' => 'M1',
+                    'title' => 'Hal apa yang paling bikin kamu resah?',
+                    'help' => 'Kejadian nyata yang kamu lihat sendiri.',
+                    'placeholder' => 'Aku resah karena',
+                    'example' => 'Teman-teman SMA-ku berhenti sekolah karena tidak tahu ada beasiswa untuk mereka.',
+                    'prompts' => ['Kapan terakhir kamu kesal melihat temanmu menyerah?'],
+                ],
+                'arah.alasan' => [
+                    'group' => 'Arah',
+                    'mode' => 'M1',
+                    'title' => 'Kenapa ini penting buatmu?',
+                    'help' => 'Hubungan masalah ini dengan hidupmu.',
+                    'placeholder' => 'Ini penting karena',
+                    'example' => 'Aku sendiri bisa kuliah karena beasiswa. Kalau tidak tahu jalannya, aku juga mungkin berhenti.',
+                    'prompts' => [],
+                ],
+                'arah.masa_depan' => [
+                    'group' => 'Arah',
+                    'mode' => 'M3',
+                    'title' => '10 tahun lagi, kamu ingin jadi siapa dan berkontribusi apa?',
+                    'help' => 'Personal dan peduli. Boleh besar, asal jujur.',
+                    'placeholder' => 'Aku ingin',
+                    'example' => 'Aku ingin memimpin sekolah yang membuat setiap lulusannya tahu jalan kuliahnya.',
+                    'prompts' => [],
+                    'prereq' => ['answers' => ['arah.keresahan', 'ikigai.titik_temu']],
+                    'sources' => ['answers'],
+                ],
+                'arah.langkah' => [
+                    'group' => 'Arah',
+                    'mode' => 'M1',
+                    'title' => 'Langkah kecil apa yang bisa kamu mulai tahun ini?',
+                    'help' => 'Satu langkah nyata, sekecil apa pun.',
+                    'placeholder' => 'Tahun ini aku',
+                    'example' => 'Membuka kelas info kuliah sebulan sekali di SMA asalku.',
+                    'prompts' => [],
+                ],
+                'arah.kalimat' => [
+                    'group' => 'Arah',
+                    'mode' => 'M3',
+                    'title' => 'Kalimat arahmu',
+                    'help' => 'Satu kalimat yang akan kamu pakai di esai dan wawancara.',
+                    'placeholder' => 'Aku',
+                    'example' => 'Aku ingin memastikan anak di daerahku tidak berhenti di SMA karena tidak tahu jalannya.',
+                    'prompts' => [],
+                    'prereq' => ['answers' => ['arah.masa_depan']],
+                    'sources' => ['answers'],
+                ],
+            ],
+        ],
+        'l3b' => [
+            'number' => '3B',
+            'title' => 'Rencana kontribusi',
+            'subtitle' => 'Opsional',
+            'description' => 'Disarankan untuk beasiswa yang meminta rencana kontribusi.',
+            'questions' => [
+                'kontribusi.masalah' => [
+                    'group' => 'Masalah',
+                    'mode' => 'M2',
+                    'min_chars' => 40,
+                    'title' => 'Masalah apa yang mau kamu selesaikan?',
+                    'help' => 'Spesifik: siapa dan di mana.',
+                    'placeholder' => 'Masalahnya',
+                    'example' => 'Siswa SMA di kabupatenku banyak yang tidak melanjutkan kuliah karena tidak mendapat info beasiswa.',
+                    'prompts' => [],
+                ],
+                'kontribusi.ukuran' => [
+                    'group' => 'Masalah',
+                    'mode' => 'M4',
+                    'no_numbers' => true,
+                    'title' => 'Seberapa besar masalahnya?',
+                    'help' => 'Data primer (survei atau wawancaramu) atau sekunder (BPS, jurnal). AI hanya menyarankan sumber. Angkanya dari kamu.',
+                    'placeholder' => 'Angka dan sumbernya',
+                    'example' => '[angka] lulusan SMA di kabupatenku melanjutkan kuliah, menurut [sumber], [tahun]',
+                    'prompts' => [],
+                    'sources' => ['answers'],
+                ],
+                'kontribusi.akar' => [
+                    'group' => 'Masalah',
+                    'mode' => 'M3',
+                    'title' => 'Kenapa masalah ini terjadi?',
+                    'help' => 'Akar masalah, bukan gejala. Tanya "kenapa" beberapa kali.',
+                    'placeholder' => 'Karena',
+                    'example' => 'Sekolah tidak punya pembimbing beasiswa dan alumni yang berhasil jarang kembali berbagi.',
+                    'prompts' => [],
+                    'prereq' => ['answers' => ['kontribusi.masalah']],
+                    'sources' => ['answers'],
+                ],
+                'kontribusi.solusi_ada' => [
+                    'group' => 'Solusi',
+                    'mode' => 'M4',
+                    'title' => 'Solusi apa yang sudah ada?',
+                    'help' => 'Program pemerintah, komunitas, atau aplikasi.',
+                    'placeholder' => 'Yang sudah ada',
+                    'example' => 'Pameran beasiswa di kota besar dan akun info beasiswa di media sosial.',
+                    'prompts' => [],
+                    'sources' => ['answers'],
+                ],
+                'kontribusi.solusi' => [
+                    'group' => 'Solusi',
+                    'mode' => 'M3',
+                    'title' => 'Apa solusimu untuk celahnya?',
+                    'help' => 'Bagian yang belum dijawab solusi yang sudah ada.',
+                    'placeholder' => 'Solusiku',
+                    'example' => 'Kelas keliling info beasiswa yang dibawakan alumni dari sekolah itu sendiri.',
+                    'prompts' => [],
+                    'prereq' => ['answers' => ['kontribusi.akar']],
+                    'sources' => ['answers'],
+                ],
+                'kontribusi.smart' => [
+                    'group' => 'Solusi',
+                    'mode' => 'M4',
+                    'rows' => 6,
+                    'no_numbers' => true,
+                    'title' => 'Rencanakan dengan SMART',
+                    'help' => 'Spesifik, terukur, bisa dicapai, relevan, dan ada waktunya. Bagian [jumlah] kamu isi sendiri.',
+                    'placeholder' => 'S: ... M: ... A: ... R: ... T: ...',
+                    'example' => 'S: kelas info beasiswa. M: [jumlah] siswa dari 3 SMA. A: bersama 5 teman fasilitator. R: menjawab keresahanku soal akses informasi. T: semester pertama setelah diterima.',
+                    'prompts' => [],
+                    'sources' => ['answers'],
+                ],
+            ],
+        ],
+    ],
+
+    'berkas' => [
+        ['id' => 'data_diri', 'label' => 'KTP dan data diri', 'type' => 'otomatis', 'source' => 'Profiling'],
+        ['id' => 'prestasi', 'label' => 'Bukti prestasi', 'type' => 'otomatis', 'source' => 'Bukti di jagoanmu'],
+        ['id' => 'esai', 'label' => 'Esai', 'type' => 'khusus', 'source' => 'Profil Diri', 'step' => 'esai'],
+        ['id' => 'tes', 'label' => 'Sertifikat tes bahasa', 'type' => 'khusus', 'source' => 'Rencana tes', 'step' => 'tes'],
+    ],
+
+    'berkas_groups' => [
+        'otomatis' => ['title' => 'Siap otomatis', 'note' => 'Diambil dari data yang sudah kamu isi'],
+        'unggah' => ['title' => 'Perlu kamu unggah', 'note' => 'Sekali unggah di Vault, dipakai di semua jalur'],
+        'khusus' => ['title' => 'Berkas khusus', 'note' => 'Disiapkan lewat langkah tersendiri'],
+    ],
+
+    'essay' => [
+        'target' => 1750,
+        'min' => 1500,
+        'max' => 2000,
+        'insight' => 'Dari esai awardee: rencana kontribusinya punya nama, angka, dan waktu, dan setiap prestasi dikaitkan ke tema. Referensi, bukan rumus.',
+        'blocks' => [
+            'hook' => [
+                'title' => 'Hook',
+                'share' => [5, 8],
+                'sources' => ['Pilihanmu sendiri'],
+                'source_keys' => [],
+                'tip' => 'Kutipan, kejadian, atau pertanyaan yang membuat pembaca ingin lanjut.',
+                'color' => 'tangerine',
+            ],
+            'perkenalan' => [
+                'title' => 'Perkenalan',
+                'share' => [10, 15],
+                'sources' => ['Arah · keresahan', 'Arah · alasan'],
+                'source_keys' => ['arah.keresahan', 'arah.alasan'],
+                'tip' => 'Siapa kamu dan kenapa kamu peduli pada masalah ini.',
+                'color' => 'coral',
+            ],
+            'masalah' => [
+                'title' => 'Masalah',
+                'share' => [20, 25],
+                'sources' => ['Kontribusi · ukuran masalah', 'Kontribusi · akar masalah'],
+                'source_keys' => ['kontribusi.ukuran', 'kontribusi.akar', 'kontribusi.masalah'],
+                'tip' => 'Kalau kamu memakai data di sini, pakai lagi di bagian kontribusi atau penutup.',
+                'color' => 'honey',
+            ],
+            'bukti' => [
+                'title' => 'Bukti kapasitas',
+                'share' => [20, 25],
+                'sources' => ['Jagoan · STAR+L'],
+                'source_keys' => ['jagoan'],
+                'tip' => 'Tutup setiap cerita jagoan dengan satu kalimat: apa hubungannya dengan tema?',
+                'color' => 'leaf',
+            ],
+            'kontribusi' => [
+                'title' => 'Kontribusi',
+                'share' => [25, 30],
+                'sources' => ['Kontribusi · solusi', 'Kontribusi · SMART'],
+                'source_keys' => ['kontribusi.solusi', 'kontribusi.smart'],
+                'tip' => 'Cek tiap kalimat rencana: berapa, kapan, apa namanya?',
+                'color' => 'sky',
+            ],
+            'penutup' => [
+                'title' => 'Penutup',
+                'share' => [5, 10],
+                'sources' => ['Arah · kalimat arah', 'Benang merah'],
+                'source_keys' => ['arah.kalimat', 'benang_merah'],
+                'tip' => 'Sambungkan penutup ke cerita atau kutipan di pembukamu.',
+                'color' => 'navy',
+            ],
+        ],
+    ],
+
+    'test_plan' => [
+        ['week' => 'Minggu 1-2', 'task' => 'Tes diagnostik dan kenali tipe soal'],
+        ['week' => 'Minggu 3-6', 'task' => 'Latihan listening dan structure, 45 menit per hari'],
+        ['week' => 'Minggu 7-8', 'task' => 'Dua kali simulasi penuh'],
+        ['week' => 'Minggu 9', 'task' => 'Tes resmi, sisakan 4 minggu sampai hasil keluar'],
+    ],
+
+    // Selection stages shown on the ticket when a scholarship has none set.
+    'default_stages' => ['Administrasi', 'Wawancara', 'Pengumuman'],
+
+];

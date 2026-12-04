@@ -107,6 +107,9 @@ class RoleSeeder extends Seeder
             'IqTest' => self::WRITE,
             'IqQuestion' => self::WRITE,
         ],
+        // Admin Product edits mentee-facing texts in place on the mentee site
+        // (ContentOverrideService); it has no access to the Filament panel.
+        AdminRole::AdminProduct->value => [],
     ];
 
     /**
