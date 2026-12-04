@@ -2,7 +2,8 @@
     Answer area of one Kenali Diri / essay screen (port of the ESTAFET QuestionScreen body), used by the
     components that use App\Livewire\Concerns\WritesWithAiHelp.
 
-    Variables: $mode (M1/M2/M3/M4), $placeholder, $example, $prompts (array), $rows, $prereq (['ok', 'missing']),
+    Variables: $mode (M1/M2/M3/M4), $placeholder, $example, $examples (optional list, shown one at a time),
+    $voice (default true: "Curhat pakai suara" button), $prompts (array), $rows, $prereq (['ok', 'missing']),
     $min_chars (tidy threshold), $no_numbers, $draft_action (wire method for "Minta bantuan AI"),
     $tidy_action (wire method for "Rapikan dengan AI"), $ai_remaining, $label, $input_id.
 
@@ -15,6 +16,8 @@
     $input_id ??= 'journey-answer';
     $prompts ??= [];
     $prereq ??= ['ok' => true, 'missing' => []];
+    $examples = array_values(array_filter((array) ($examples ?? []), 'filled'));
+    $voice ??= true;
     $target = (int) config('journey.originality.target_percent', 60);
 @endphp
 
@@ -124,8 +127,37 @@
     @endif
 
     @if (! $uses_toggle || $answer_mode === 'self')
-        <div class="sk-rise sk-rise-1 rounded-[24px] border border-line bg-white p-5" data-tour="answer">
-            <label for="{{ $input_id }}" class="font-display text-sm font-bold text-ink">{{ $label }}</label>
+        <div
+            class="sk-rise sk-rise-1 rounded-[24px] border border-line bg-white p-5"
+            data-tour="answer"
+            x-on:voice-text="value = ((value || '').trim() !== '' ? value.trimEnd() + ' ' : '') + $event.detail"
+        >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="{{ $input_id }}" class="font-display text-sm font-bold text-ink">{{ $label }}</label>
+
+                @if ($voice)
+                    {{-- "Curhat pakai suara" (revisi 2026-12-05): browser speech-to-text, free, no AI and no audio upload. --}}
+                    <div x-data="voiceDictation({ lang: 'id-ID' })" class="contents">
+                        <button
+                            type="button"
+                            x-on:click="toggle()"
+                            data-sfx="none"
+                            x-bind:aria-pressed="listening ? 'true' : 'false'"
+                            x-bind:class="listening ? 'sk-grad-coral text-white' : 'bg-coral-soft text-coral-ink hover:bg-coral-soft/70'"
+                            class="inline-flex min-h-10 items-center gap-2 rounded-full px-4 font-display text-sm font-extrabold transition-colors"
+                            data-test="voice-button"
+                        >
+                            <span class="relative grid size-6 place-items-center">
+                                <span x-show="listening" x-cloak class="absolute inset-0 animate-ping rounded-full bg-white/50 motion-reduce:animate-none" aria-hidden="true"></span>
+                                <x-icons.app-icon name="microphone" variant="s" class="relative size-4" />
+                            </span>
+                            <span x-text="listening ? @js(__('Selesai ngomong')) : @js(__('Curhat pakai suara'))"></span>
+                        </button>
+                        <p x-show="listening && interim !== ''" x-cloak class="w-full rounded-xl bg-coral-soft/60 px-3 py-2 text-[13px] text-coral-ink italic" x-text="interim" aria-live="polite"></p>
+                        <p x-show="error !== ''" x-cloak class="w-full text-[13px] font-semibold text-coral-ink" x-text="error" role="alert"></p>
+                    </div>
+                @endif
+            </div>
             <textarea
                 id="{{ $input_id }}"
                 x-model="value"
@@ -137,7 +169,37 @@
             @error('answer')
                 <p class="mt-1 text-[13px] font-semibold text-coral-ink" role="alert">{{ $message }}</p>
             @enderror
-            @if (filled($example))
+            @if ($voice)
+                <p class="mt-2 flex items-start gap-1.5 text-xs text-muted" data-test="voice-note">
+                    <x-icons.app-icon name="microphone" class="mt-px size-3.5" />
+                    {{ __('Ngomong aja kayak curhat ke teman, nanti teksnya kamu rapikan sendiri. Gratis: suara diubah jadi teks oleh browsermu, Skular cuma menerima teksnya dan tidak memakai kuota AI.') }}
+                </p>
+            @endif
+
+            @if ($examples !== [])
+                {{-- Three full examples, revealed one at a time only when asked (revisi 2026-12-05). --}}
+                <div class="mt-3" x-data="{ shown: 0, total: {{ count($examples) }} }" data-test="answer-examples">
+                    <div class="space-y-2">
+                        @foreach ($examples as $position => $item)
+                            <div x-show="shown > {{ $position }}" x-cloak class="sk-pop-in rounded-2xl bg-leaf-soft/60 px-4 py-3" data-test="answer-example-{{ $position + 1 }}">
+                                <p class="font-display text-xs font-extrabold text-leaf-ink">{{ __('Contoh :n', ['n' => $position + 1]) }}</p>
+                                <p class="mt-0.5 text-[0.9375rem] leading-relaxed text-ink">{{ $item }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                    <button
+                        type="button"
+                        x-show="shown < total"
+                        x-on:click="shown++"
+                        data-sfx="select"
+                        class="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 border-line px-3.5 font-display text-[13px] font-extrabold text-leaf-ink transition hover:border-leaf/50"
+                        data-test="answer-example-more"
+                    >
+                        <x-icons.app-icon name="light-bulb" class="size-4" />
+                        <span x-text="shown === 0 ? @js(__('Lihat contoh')) : @js(__('Contoh lain')) + ' (' + (shown + 1) + '/' + total + ')'"></span>
+                    </button>
+                </div>
+            @elseif (filled($example))
                 <p class="mt-2 text-[13px] text-muted">{{ __('Contoh:') }} {{ $example }}</p>
             @endif
 

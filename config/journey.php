@@ -84,18 +84,31 @@ return [
         1000 => 'Pejuang beasiswa',
     ],
 
+    // Each category carries a few example names, shown on hover or long-press (revisi 2026-12-05).
     'categories' => [
-        ['key' => 'organisasi', 'label' => 'Organisasi', 'icon' => 'user-group'],
-        ['key' => 'kepanitiaan', 'label' => 'Kepanitiaan', 'icon' => 'calendar-days'],
-        ['key' => 'volunteer', 'label' => 'Volunteer', 'icon' => 'map-pin'],
-        ['key' => 'lomba', 'label' => 'Lomba', 'icon' => 'trophy'],
-        ['key' => 'akademik', 'label' => 'Akademik', 'icon' => 'academic-cap'],
-        ['key' => 'kerja', 'label' => 'Kerja dan magang', 'icon' => 'briefcase'],
-        ['key' => 'karya', 'label' => 'Karya', 'icon' => 'pencil'],
-        ['key' => 'sertifikasi', 'label' => 'Sertifikasi', 'icon' => 'document-text'],
+        ['key' => 'organisasi', 'label' => 'Organisasi', 'icon' => 'user-group', 'examples' => ['Ketua divisi di BEM', 'Pengurus himpunan jurusan', 'Anggota UKM pecinta alam']],
+        ['key' => 'kepanitiaan', 'label' => 'Kepanitiaan', 'icon' => 'calendar-days', 'examples' => ['Sie acara ospek fakultas', 'Panitia seminar nasional', 'Koordinator konsumsi bazar amal']],
+        ['key' => 'volunteer', 'label' => 'Volunteer', 'icon' => 'map-pin', 'examples' => ['Mengajar di desa saat KKN', 'Relawan tanggap bencana', 'Pendamping komunitas baca anak']],
+        ['key' => 'lomba', 'label' => 'Lomba', 'icon' => 'trophy', 'examples' => ['Lomba karya tulis ilmiah', 'Hackathon tingkat nasional', 'Debat bahasa Inggris antarkampus']],
+        ['key' => 'akademik', 'label' => 'Akademik', 'icon' => 'academic-cap', 'examples' => ['Asisten dosen mata kuliah', 'Penelitian skripsi di lapangan', 'Pertukaran pelajar satu semester']],
+        ['key' => 'kerja', 'label' => 'Kerja dan magang', 'icon' => 'briefcase', 'examples' => ['Magang di startup', 'Kerja paruh waktu di kafe', 'Staf admin di kantor desa']],
+        ['key' => 'karya', 'label' => 'Karya', 'icon' => 'pencil', 'examples' => ['Bikin aplikasi untuk UMKM', 'Menulis artikel di media', 'Konten edukasi di media sosial']],
+        ['key' => 'sertifikasi', 'label' => 'Sertifikasi', 'icon' => 'document-text', 'examples' => ['Kursus data analisis daring', 'Sertifikat bahasa asing', 'Pelatihan kepemimpinan']],
     ],
 
-    'levels' => ['Kampus', 'Kota/Kabupaten', 'Provinsi', 'Nasional', 'Internasional'],
+    // "Lainnya" opens a small text box so the mentee can type the level (revisi 2026-12-05).
+    'levels' => ['Kampus', 'Kota/Kabupaten', 'Provinsi', 'Nasional', 'Internasional', 'Lainnya'],
+
+    // Short, playful lines for the small win after each STAR+L part and the big celebration (revisi 2026-12-05).
+    'cheers' => [
+        'Anjay, satu bagian beres!',
+        'Bhap, ceritamu makin hidup!',
+        'Asek, lanjut terus!',
+        'Jujur, ini bagus banget.',
+        'Gas, dikit lagi!',
+        'Mantul, kebayang banget ceritanya.',
+        'Nah gitu, makin jelas!',
+    ],
 
     'statuses' => ['Selesai', 'Masih berjalan'],
 
@@ -118,6 +131,11 @@ return [
             'help' => 'Ada masalah, kebutuhan, atau kesempatan apa? Ceritain kayak ke teman yang nggak ikut.',
             'placeholder' => 'Tulis 1-2 kalimat',
             'example' => 'Anak SD di desa tempatku KKN belum pernah belajar di luar kelas karena sekolahnya tidak punya kebun.',
+            'examples' => [
+                'Anak SD di desa tempatku KKN belum pernah belajar di luar kelas karena sekolahnya tidak punya kebun.',
+                'Bazar amal fakultas tahun lalu sepi pengunjung dan dananya cuma cukup untuk separuh target beasiswa adik tingkat.',
+                'UMKM keripik milik tetanggaku omzetnya turun karena pembeli beralih ke toko daring, sementara pencatatan penjualannya masih di buku tulis.',
+            ],
             'prompts' => ['Siapa yang terdampak?', 'Apa yang kurang saat itu?'],
         ],
         'tugas' => [
@@ -127,6 +145,11 @@ return [
             'help' => 'Tugas atau target yang kamu pegang waktu itu.',
             'placeholder' => 'Tulis 1 kalimat',
             'example' => 'Aku diminta menyusun program belajar 6 minggu untuk 30 siswa kelas 4.',
+            'examples' => [
+                'Aku diminta menyusun program belajar 6 minggu untuk 30 siswa kelas 4.',
+                'Sebagai koordinator acara, aku ditargetkan menaikkan pengunjung dua kali lipat dalam 2 bulan persiapan.',
+                'Selama magang 3 bulan, aku ditugasi membantu 5 UMKM mencatat penjualan dan mulai jualan daring.',
+            ],
             'prompts' => ['Apa peranmu?', 'Apa target yang diminta?'],
         ],
         'aksi' => [
@@ -137,6 +160,11 @@ return [
             'help' => 'Ceritain aksimu sendiri, mulai dari kata kerja. 2-4 kalimat cukup.',
             'placeholder' => 'Mulai dengan kata kerja: merancang, mengajak, menghubungi',
             'example' => 'Merancang 6 sesi kelas kebun dan menyusun materi lewat permainan. Mengajak 5 teman satu angkatan jadi fasilitator. Meminjam lahan kosong milik balai desa.',
+            'examples' => [
+                'Merancang 6 sesi kelas kebun dan menyusun materi lewat permainan. Mengajak 5 teman satu angkatan jadi fasilitator. Meminjam lahan kosong milik balai desa.',
+                'Menyebar survei ke 120 mahasiswa soal acara yang mereka mau. Mengganti konsep jadi bazar plus panggung musik kampus. Menghubungi 8 tenant makanan lokal dan membagi tugas promosi ke 4 divisi.',
+                'Membuat templat pencatatan di spreadsheet yang bisa diisi lewat HP. Melatih pemilik UMKM tiap Sabtu selama 4 minggu. Memotret produk dan membuka toko di dua lokapasar.',
+            ],
             'prompts' => ['Apa langkah pertamamu?', 'Siapa yang kamu ajak?'],
         ],
         'hasil' => [
@@ -148,6 +176,11 @@ return [
             'help' => 'Apa yang berubah buat orang lain, timmu, atau dirimu. Nggak harus angka.',
             'placeholder' => 'Perubahan yang kamu lihat',
             'example' => 'Siswa mulai merawat tanaman sendiri dan sekolah menjadikan kebun itu kegiatan rutin tiap Jumat.',
+            'examples' => [
+                'Siswa mulai merawat tanaman sendiri dan sekolah menjadikan kebun itu kegiatan rutin tiap Jumat.',
+                'Pengunjung naik dari sekitar 300 jadi 750 orang dan dana yang terkumpul cukup untuk 6 beasiswa adik tingkat.',
+                'Tiga dari lima UMKM rutin mencatat penjualan, dan satu UMKM dapat pesanan dari luar kota untuk pertama kalinya.',
+            ],
             'prompts' => ['Apa yang berbeda setelahnya?', 'Siapa yang merasakan?'],
         ],
         'pelajaran' => [
@@ -159,6 +192,11 @@ return [
             'help' => 'Hal yang sekarang kamu tahu atau bisa, padahal dulu belum. Satu-dua kalimat aja.',
             'placeholder' => 'Aku belajar bahwa',
             'example' => 'Aku belajar bahwa anak lebih cepat paham lewat praktik daripada ceramah.',
+            'examples' => [
+                'Aku belajar bahwa anak lebih cepat paham lewat praktik daripada ceramah.',
+                'Aku belajar bahwa mendengar dulu apa yang orang mau itu lebih ampuh daripada menebak ide sendiri.',
+                'Aku belajar bahwa teknologi sederhana yang dipakai rutin lebih berguna daripada aplikasi canggih yang ditinggal.',
+            ],
             'prompts' => ['Apa yang mengejutkanmu?', 'Apa yang akan kamu ulang?'],
         ],
     ],

@@ -22,6 +22,9 @@ import './speech-recorder';
 // Kenali Diri: "Kata-katamu" meter (Alpine "journeyAnswer") and folded explanations, see resources/js/journey.js.
 import './journey';
 
+// "Curhat pakai suara": browser speech-to-text for answer boxes (Alpine "voiceDictation"), see resources/js/voice-dictation.js.
+import './voice-dictation';
+
 // Click sounds synthesised with Web Audio (window.skularSfx, Alpine $sfx), see resources/js/sfx.js.
 import './sfx';
 

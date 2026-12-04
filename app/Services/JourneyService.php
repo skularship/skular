@@ -219,8 +219,9 @@ class JourneyService implements JourneyServiceInterface
             $errors['info.role'] = 'Isi peranmu dulu.';
         }
 
-        if (! in_array($clean['level'], (array) config('journey.levels', []), true)) {
-            $errors['info.level'] = 'Pilih tingkat kegiatannya.';
+        // A listed level, or the mentee's own words after "Lainnya" (revisi 2026-12-05).
+        if (mb_strlen($clean['level']) < 2 || $clean['level'] === 'Lainnya') {
+            $errors['info.level'] = 'Pilih tingkat kegiatannya, atau tulis sendiri lewat Lainnya.';
         }
 
         if (! preg_match('/^\d{4}$/', $clean['year'])) {
