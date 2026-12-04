@@ -33,7 +33,7 @@
                             <x-actions.link-button :href="route('profiling', ['tab' => 'cv'])" wire:navigate variant="outline" size="sm" icon="document-text">
                                 {{ __('Lihat CV Saya') }}
                             </x-actions.link-button>
-                            <x-actions.link-button :href="route('profiling.recommendation')" wire:navigate size="sm" iconTrailing="sparkles">
+                            <x-actions.link-button :href="route('scholarships.index').'#rekomendasi'" wire:navigate size="sm" iconTrailing="sparkles">
                                 {{ __('Cek Rekomendasi') }}
                             </x-actions.link-button>
                         </div>

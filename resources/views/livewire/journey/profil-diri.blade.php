@@ -107,7 +107,7 @@
 
     <x-ui.cta-bar class="print:hidden">
         @if ($snapshot->profile_complete)
-            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="$primary ? route('jalur.show', $primary) : route('profiling.recommendation')" wire:navigate>{{ __('Lanjut ke jalur beasiswa') }}</x-actions.link-button>
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="$primary ? route('jalur.show', $primary) : route('scholarships.index').'#rekomendasi'" wire:navigate>{{ __('Lanjut ke jalur beasiswa') }}</x-actions.link-button>
         @else
             <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="$snapshot->next_action['url']" wire:navigate>{{ __('Lengkapi: :title', ['title' => $snapshot->next_action['title']]) }}</x-actions.link-button>
         @endif

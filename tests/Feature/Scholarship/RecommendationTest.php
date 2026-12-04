@@ -1,245 +1,169 @@
 <?php
 
+use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
-use App\Livewire\Scholarships\Recommendation;
+use App\Livewire\Scholarships\Index;
+use App\Models\EssayBlock;
 use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Livewire\Livewire;
 
-test('the recommendation page only lists scholarships that fit the mentee', function () {
-    $mentee = User::factory()->profiled()->create([
+/**
+ * Beasiswa (one page, revisi 2026-12-04 malam): "Pilihanku" on top, "Rekomendasi" with a special border, every
+ * other scholarship below; the round check moves a card in or out of "Pilihanku".
+ */
+beforeEach(function () {
+    $this->mentee = User::factory()->profiled()->create([
         'level' => EducationLevel::S1,
         'desired_location' => LocationScope::DalamNegeri,
     ]);
+});
 
-    Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scholarship_name' => 'Beasiswa Dalam Negeri Uji',
+/**
+ * An open S1 scholarship in Indonesia that fits the mentee.
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function fittingScholarship(array $attributes = []): Scholarship
+{
+    return Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
         'scope' => LocationScope::DalamNegeri,
+        ...$attributes,
     ]);
+}
 
+test('the old recommendation page leads to the recommendations on Beasiswa', function () {
+    $this->actingAs($this->mentee)
+        ->get('/profiling/recommendation')
+        ->assertRedirect('/scholarships#rekomendasi');
+});
+
+test('recommendations only list scholarships that fit the mentee, above the rest', function () {
+    fittingScholarship(['scholarship_name' => 'Beasiswa Dalam Negeri Uji']);
     Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
         'scholarship_name' => 'Beasiswa Luar Negeri Uji',
         'scope' => LocationScope::LuarNegeri,
     ]);
 
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->assertSee('Beasiswa Dalam Negeri Uji')
-        ->assertDontSee('Beasiswa Luar Negeri Uji');
+    $component = Livewire::actingAs($this->mentee)->test(Index::class)
+        ->assertSeeHtml('data-test="recommendation-section"')
+        ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Dalam Negeri Uji', 'Semua beasiswa', 'Beasiswa Luar Negeri Uji']);
+
+    expect($component->viewData('recommended')->pluck('scholarship.scholarship_name')->all())->toBe(['Beasiswa Dalam Negeri Uji'])
+        ->and($component->viewData('recommended')->first()['tier'])->toBeString();
 });
 
-test('the empty state appears when nothing matches the profile', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S2,
-        'desired_location' => LocationScope::LuarNegeri,
-    ]);
+test('recommendations are hidden while searching or filtering', function () {
+    fittingScholarship(['scholarship_name' => 'Beasiswa Saat Filter']);
 
-    Scholarship::factory()->forLevel(EducationLevel::SMA)->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
-
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->assertSee('Belum menemukan beasiswa yang cocok')
-        ->assertSee('Perbarui profil');
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->set('level', EducationLevel::S1->value)
+        ->assertDontSeeHtml('data-test="recommendation-section"')
+        ->assertSee('Hasil pencarian')
+        ->assertSee('Beasiswa Saat Filter');
 });
 
-test('a mentee must select at least one scholarship', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
+test('checking a scholarship moves it into Pilihanku and the first one becomes primary', function () {
+    $first = fittingScholarship(['scholarship_name' => 'Beasiswa Centang Pertama']);
+    $second = fittingScholarship(['scholarship_name' => 'Beasiswa Centang Kedua']);
 
-    Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
+    $component = Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('toggle', $first->id)
+        ->call('toggle', $second->id)
+        ->assertDispatched('small-win')
+        ->assertSet('just_moved', $second->id)
+        ->assertSeeInOrder(['Pilihanku', 'Beasiswa Centang', 'Beasiswa Centang', 'Rekomendasi']);
 
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', [])
-        ->call('confirmSelection')
-        ->assertHasErrors('selected');
-
-    expect($mentee->scholarshipApplications()->count())->toBe(0);
+    expect($component->viewData('mine')->pluck('scholarship_id')->map(fn ($id): int => (int) $id)->all())->toEqualCanonicalizing([$first->id, $second->id])
+        ->and($component->viewData('recommended'))->toBeEmpty()
+        ->and($this->mentee->scholarshipApplications()->where('is_primary', true)->value('scholarship_id'))->toBe($first->id);
 });
 
-test('confirming a selection stores the applications with a primary choice', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
+test('the same scholarship is never stored twice', function () {
+    $scholarship = fittingScholarship();
 
-    $first = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
+    Livewire::actingAs($this->mentee)->test(Index::class)->call('toggle', $scholarship->id);
 
-    $second = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
+    app(ScholarshipApplicationServiceInterface::class)->select($this->mentee, [$scholarship->id]);
 
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', [$first->id, $second->id])
+    expect($this->mentee->scholarshipApplications()->count())->toBe(1);
+});
+
+test('unchecking a scholarship without preparation moves it out and keeps a primary', function () {
+    $first = fittingScholarship();
+    $second = fittingScholarship();
+
+    $component = Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('toggle', $first->id)
+        ->call('toggle', $second->id)
+        ->call('toggle', $first->id)
+        ->assertSet('just_moved', $first->id);
+
+    expect($this->mentee->scholarshipApplications()->pluck('scholarship_id')->map(fn ($id): int => (int) $id)->all())->toBe([$second->id])
+        ->and($this->mentee->scholarshipApplications()->where('is_primary', true)->value('scholarship_id'))->toBe($second->id)
+        ->and($component->viewData('recommended')->pluck('scholarship.id')->all())->toContain($first->id);
+});
+
+test('a scholarship with preparation cannot be unchecked, so the mentee data stays safe', function () {
+    $scholarship = fittingScholarship();
+
+    Livewire::actingAs($this->mentee)->test(Index::class)->call('toggle', $scholarship->id);
+
+    $application = $this->mentee->scholarshipApplications()->firstOrFail();
+    EssayBlock::query()->create(['scholarship_application_id' => $application->id, 'block_key' => 'hook', 'body' => 'Kalimat pembuka milikku sendiri.', 'is_done' => false]);
+
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('toggle', $scholarship->id)
+        ->assertDispatched('toast', variant: 'info', text: 'Persiapanmu di beasiswa ini sudah jalan, jadi nggak bisa dilepas biar datamu aman.');
+
+    expect(ScholarshipApplication::query()->whereKey($application->id)->exists())->toBeTrue()
+        ->and(EssayBlock::query()->where('scholarship_application_id', $application->id)->exists())->toBeTrue();
+});
+
+test('a mentee can change which chosen scholarship is primary', function () {
+    $first = fittingScholarship();
+    $second = fittingScholarship();
+
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('toggle', $first->id)
+        ->call('toggle', $second->id)
         ->call('makePrimary', $second->id)
-        ->call('confirmSelection')
-        ->assertRedirect(route('dashboard'));
+        ->assertSeeHtml('data-test="make-primary"');
 
-    expect($mentee->scholarshipApplications()->count())->toBe(2)
-        ->and($mentee->scholarshipApplications()->where('is_primary', true)->value('scholarship_id'))->toBe($second->id);
+    expect($this->mentee->scholarshipApplications()->where('is_primary', true)->value('scholarship_id'))->toBe($second->id)
+        ->and($this->mentee->scholarshipApplications()->where('is_primary', true)->count())->toBe(1);
 });
 
-test('the same scholarship cannot be selected twice', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
+test('closed and draft scholarships cannot be checked', function () {
+    $expired = fittingScholarship(['closing_date' => now()->subDay()]);
+    $draft = Scholarship::factory()->forLevel(EducationLevel::S1)->draft()->create(['scope' => LocationScope::DalamNegeri]);
 
-    $scholarship = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('toggle', $expired->id)
+        ->assertDispatched('toast', variant: 'warning')
+        ->call('toggle', $draft->id);
 
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', [$scholarship->id])
-        ->call('confirmSelection');
-
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', [$scholarship->id])
-        ->call('confirmSelection');
-
-    expect($mentee->scholarshipApplications()->count())->toBe(1);
+    expect($this->mentee->scholarshipApplications()->count())->toBe(0);
 });
 
-test('a mentee can change which scholarship is primary', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
-
-    $first = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
-
-    $second = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
-
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', [$first->id, $second->id])
-        ->call('makePrimary', $first->id)
-        ->call('confirmSelection');
-
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->call('makePrimary', $second->id)
-        ->call('confirmSelection');
-
-    $mentee->refresh();
-
-    expect($mentee->scholarshipApplications()->where('is_primary', true)->value('scholarship_id'))->toBe($second->id)
-        ->and($mentee->scholarshipApplications()->where('is_primary', true)->count())->toBe(1);
-});
-
-test('a scholarship whose registration window has closed cannot be selected', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
-
-    $expired = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-        'closing_date' => now()->subDay(),
-    ]);
-
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', [$expired->id])
-        ->call('confirmSelection')
-        ->assertHasErrors('selected');
-
-    expect($mentee->scholarshipApplications()->count())->toBe(0);
-});
-
-test('only active scholarships can be selected', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
-
-    $draft = Scholarship::factory()->forLevel(EducationLevel::S1)->draft()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
-
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', [$draft->id])
-        ->call('confirmSelection')
-        ->assertHasErrors('selected');
-});
-
-test('recommendations are paginated six per page', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
-
+test('recommendations show at most six cards and the rest stay in the catalog', function () {
     Scholarship::factory()->count(8)->forLevel(EducationLevel::S1)->withoutRequirements()->create([
         'scope' => LocationScope::DalamNegeri,
     ]);
 
-    $component = Livewire::actingAs($mentee)->test(Recommendation::class);
+    $component = Livewire::actingAs($this->mentee)->test(Index::class);
 
-    $first_page = $component->viewData('matches');
-
-    expect($first_page->count())->toBe(6)
-        ->and($first_page->total())->toBe(8);
-
-    $component->assertSeeHtml('data-test="recommendation-pagination"');
-
-    $second_page = $component->call('nextPage')->viewData('matches');
-
-    expect($second_page->count())->toBe(2)
-        ->and($second_page->currentPage())->toBe(2);
+    expect($component->viewData('recommended'))->toHaveCount(Index::RECOMMENDATIONS)
+        ->and($component->viewData('scholarships')->total())->toBe(2);
 });
 
-test('pagination is hidden when every recommendation fits on one page', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
+test('a mentee without a profile is invited to find matches instead of seeing recommendations', function () {
+    $fresh = User::factory()->create();
+    fittingScholarship();
 
-    Scholarship::factory()->count(3)->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
-
-    Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->assertDontSeeHtml('data-test="recommendation-pagination"');
-});
-
-test('selections made on another page are kept when confirming', function () {
-    $mentee = User::factory()->profiled()->create([
-        'level' => EducationLevel::S1,
-        'desired_location' => LocationScope::DalamNegeri,
-    ]);
-
-    Scholarship::factory()->count(8)->forLevel(EducationLevel::S1)->withoutRequirements()->create([
-        'scope' => LocationScope::DalamNegeri,
-    ]);
-
-    $component = Livewire::actingAs($mentee)->test(Recommendation::class);
-    $first_id = $component->viewData('matches')->first()->scholarship->id;
-
-    $component->set('selected', [$first_id])->call('nextPage');
-    $second_id = $component->viewData('matches')->first()->scholarship->id;
-
-    $component->set('selected', [$first_id, $second_id])
-        ->call('confirmSelection')
-        ->assertRedirect(route('dashboard'));
-
-    expect($mentee->scholarshipApplications()->pluck('scholarship_id')->map(fn ($id) => (int) $id)->sort()->values()->all())
-        ->toBe(collect([$first_id, $second_id])->sort()->values()->all());
+    Livewire::actingAs($fresh)->test(Index::class)
+        ->assertSeeHtml('data-test="match-cta"')
+        ->assertDontSeeHtml('data-test="recommendation-section"');
 });

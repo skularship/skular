@@ -8,7 +8,6 @@ use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
 use App\Filament\Resources\Scholarships\Pages\EditScholarship;
 use App\Livewire\Scholarships\Index;
-use App\Livewire\Scholarships\Recommendation;
 use App\Livewire\Scholarships\Show;
 use App\Models\Scholarship;
 use App\Models\User;
@@ -46,7 +45,7 @@ test('a scholarship card shows its lazy loaded image', function () {
     $scholarship->forceFill(['image_path' => 'scholarships/kartu.webp'])->saveQuietly();
 
     Livewire::actingAs(cardMentee())
-        ->test(Recommendation::class)
+        ->test(Index::class)
         ->assertSee('Beasiswa Bergambar')
         ->assertSeeHtml('src="'.Storage::disk('public')->url('scholarships/kartu.webp').'"')
         ->assertSeeHtml('loading="lazy"')
@@ -57,7 +56,7 @@ test('a scholarship card without an image shows the branded placeholder', functi
     cardScholarship(['scholarship_name' => 'Beasiswa Tanpa Gambar']);
 
     Livewire::actingAs(cardMentee())
-        ->test(Recommendation::class)
+        ->test(Index::class)
         ->assertSee('Beasiswa Tanpa Gambar')
         ->assertSeeHtml('data-test="scholarship-image-placeholder"');
 });
@@ -96,7 +95,8 @@ test('the recommendation card shows the match label but never the numeric score'
     expect($match->score)->toBeGreaterThan(5)->toBeLessThan(100);
 
     Livewire::actingAs($mentee->fresh())
-        ->test(Recommendation::class)
+        ->test(Index::class)
+        ->assertSeeHtml('data-test="match-tier"')
         ->assertSeeText($match->tier->label())
         ->assertDontSeeText($match->tier->label().' · ')
         ->assertDontSeeText((string) $match->score);
@@ -105,25 +105,27 @@ test('the recommendation card shows the match label but never the numeric score'
 test('a closed scholarship card cannot be selected or made primary', function () {
     cardScholarship(['scholarship_name' => 'Beasiswa Tutup', 'closing_date' => now()->subDay()]);
 
-    Livewire::actingAs(cardMentee())
-        ->test(Recommendation::class)
-        ->assertSeeText('Ditutup')
-        ->assertSeeHtml('disabled')
-        ->assertDontSeeHtml('data-test="make-primary"');
-});
-
-test('making a sixth scholarship primary is refused', function () {
+    $closed = Scholarship::query()->where('scholarship_name', 'Beasiswa Tutup')->firstOrFail();
     $mentee = cardMentee();
-    $scholarships = collect(range(1, 6))->map(fn (): Scholarship => cardScholarship());
-    $selected = $scholarships->take(5)->pluck('id')->all();
 
     Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', $selected)
-        ->call('makePrimary', $scholarships->last()->id)
-        ->assertHasErrors('selected')
-        ->assertSet('primary', null)
-        ->assertSet('selected', $selected);
+        ->test(Index::class)
+        ->set('include_closed', true)
+        ->assertSeeText('Ditutup')
+        ->assertSeeHtml('disabled')
+        ->assertDontSeeHtml('data-test="make-primary"')
+        ->call('toggle', $closed->id);
+
+    expect($mentee->scholarshipApplications()->count())->toBe(0);
+});
+
+test('only a chosen scholarship can be made primary', function () {
+    $mentee = cardMentee();
+    $outsider = cardScholarship();
+
+    Livewire::actingAs($mentee)->test(Index::class)->call('makePrimary', $outsider->id)->assertStatus(404);
+
+    expect($mentee->scholarshipApplications()->count())->toBe(0);
 });
 
 test('the detail page shows the match label and reasons for a profiled mentee', function () {

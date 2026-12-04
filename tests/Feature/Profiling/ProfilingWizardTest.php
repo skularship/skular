@@ -101,16 +101,14 @@ test('finishing the wizard shows matching scholarships on the recommendation pag
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'desired_location' => 'dalam_negeri'])
         ->assertHasNoErrors()
-        ->assertRedirect(route('profiling.recommendation'));
+        ->assertRedirect(route('scholarships.index').'#rekomendasi');
 
     expect($user->refresh()->desired_location)->toBe(LocationScope::DalamNegeri);
 
     $this->actingAs($user)
-        ->get(route('profiling.recommendation'))
+        ->get(route('scholarships.index'))
         ->assertOk()
-        ->assertSee('Beasiswa Domestik Pasca Wizard')
-        ->assertDontSee('Beasiswa Internasional Pasca Wizard')
-        ->assertSee('Lihat detail');
+        ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Domestik Pasca Wizard', 'Semua beasiswa', 'Beasiswa Internasional Pasca Wizard']);
 });
 
 test('every single choice question renders one radio group bound to frontend state', function () {
@@ -149,7 +147,7 @@ test('finishing the wizard persists the whole batch and opens the recommendation
         ->test(Wizard::class)
         ->call('submit', validProfilingAnswers($cluster->id))
         ->assertHasNoErrors()
-        ->assertRedirect(route('profiling.recommendation'));
+        ->assertRedirect(route('scholarships.index').'#rekomendasi');
 
     $user->refresh();
 
@@ -322,7 +320,7 @@ test('a rejected batch writes nothing and can be retried without losing the prof
     $component
         ->call('submit', validProfilingAnswers($cluster->id))
         ->assertHasNoErrors()
-        ->assertRedirect(route('profiling.recommendation'));
+        ->assertRedirect(route('scholarships.index').'#rekomendasi');
 
     expect($user->refresh()->hasCompletedProfile())->toBeTrue();
 });
@@ -341,7 +339,7 @@ test('the unified profil diri page exposes both profile and cv tabs and updates 
         ->assertSeeHtml('data-test="tab-self"')
         ->assertSee('CV Saya')
         ->assertSee('Daftar')
-        ->assertSee('Latihan')
+        ->assertSee('Pengaturan')
         ->assertDontSee('Roadmap Belajar')
         ->assertSeeHtml('data-test="profile-summary-card"')
         ->assertSee('Alya Mentee');

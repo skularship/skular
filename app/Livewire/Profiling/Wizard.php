@@ -144,7 +144,7 @@ class Wizard extends Component
         // The free-access commitment is the last step of profiling for mentees
         // who have not agreed yet; it continues to the recommendations.
         $this->redirect(
-            $this->user()->hasFeedbackCommitment() ? route('profiling.recommendation') : route('feedback.commitment'),
+            $this->user()->hasFeedbackCommitment() ? route('scholarships.index').'#rekomendasi' : route('feedback.commitment'),
             navigate: true,
         );
 

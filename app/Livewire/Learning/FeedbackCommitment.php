@@ -57,7 +57,7 @@ class FeedbackCommitment extends Component
 
         return $module instanceof Module
             ? route('modules.show', $module)
-            : route('profiling.recommendation');
+            : route('scholarships.index').'#rekomendasi';
     }
 
     /**
@@ -65,7 +65,7 @@ class FeedbackCommitment extends Component
      */
     private function laterUrl(): string
     {
-        return $this->module_id === null ? route('profiling.recommendation') : route('dashboard');
+        return $this->module_id === null ? route('scholarships.index').'#rekomendasi' : route('dashboard');
     }
 
     /**

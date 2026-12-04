@@ -7,7 +7,7 @@ use Filament\Support\Contracts\HasLabel;
 
 /**
  * The guided product tours of the mentee journey, in journey order:
- * landing → Info Beasiswa → profiling → recommendation → dashboard → Kenali diri → roadmap → module → Jalur → Beasiswa Saya, plus Event, Try Out and Tes IQ.
+ * landing → Beasiswa → profiling → (recommendation, retired: now part of Beasiswa) → dashboard → Kenali diri → roadmap → module → Jalur → Beasiswa Saya, plus Event, Try Out and Tes IQ.
  */
 enum ProductTour: string implements HasLabel
 {
@@ -22,6 +22,7 @@ enum ProductTour: string implements HasLabel
     case Roadmap = 'roadmap';
     case Module = 'module';
     case Jalur = 'jalur';
+    case Berkas = 'berkas';
     case Tracker = 'tracker';
     case Events = 'events';
     case Tryout = 'tryout';
@@ -36,7 +37,7 @@ enum ProductTour: string implements HasLabel
     {
         return match ($this) {
             self::Landing => 'Kenalan sama Skular',
-            self::Scholarships => 'Kepoin info beasiswa',
+            self::Scholarships => 'Pilih beasiswamu',
             self::Profiling => 'Lengkapi Profil Diri',
             self::Recommendation => 'Pilih beasiswa yang pas',
             self::Dashboard => 'Kenali menu Daftar',
@@ -44,6 +45,7 @@ enum ProductTour: string implements HasLabel
             self::Roadmap => 'Ikuti Daftar modul',
             self::Module => 'Gas praktik sampai Checkpoint',
             self::Jalur => 'Siapkan jalur beasiswamu',
+            self::Berkas => 'Persiapkan berkasnya',
             self::Tracker => 'Daftar & update hasilmu',
             self::Events => 'Ikutan event Skular',
             self::Tryout => 'Simulasi Try Out IELTS',
@@ -58,14 +60,15 @@ enum ProductTour: string implements HasLabel
     {
         return match ($this) {
             self::Landing => 'Intip apa aja yang ada di Skular dan cek kesiapanmu lewat Profiling Kilat sebelum daftar akun.',
-            self::Scholarships => 'Cek semua beasiswa yang lagi buka, filter sesukamu, atau minta Skular carikan yang paling cocok.',
+            self::Scholarships => 'Satu halaman: Pilihanku di atas, rekomendasi buatmu, lalu semua beasiswa. Centang sampai 5.',
             self::Profiling => 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan rencana studimu di halaman Profil Diri.',
             self::Recommendation => 'Pilih maksimal 5 beasiswa yang paling pas, lalu tandai satu sebagai fokus utamamu.',
-            self::Dashboard => 'Lima langkah persiapanmu dalam satu jalan: jejak pengalaman, SWOT & Ikigai, kontribusi, esai, dan wawancara.',
+            self::Dashboard => 'Satu jalan per beasiswa: tiga langkah cerita yang dipakai ulang, lalu langkah khusus beasiswa itu mulai dari berkas.',
             self::KenaliDiri => 'Tulis 5 pengalaman dengan pola STAR+L, pilih jagoanmu, lalu temukan peta diri dan arahmu.',
             self::Roadmap => 'Cicil modul di fase aktif secara berurutan. Fase berikutnya auto kebuka begitu fase ini kelar.',
             self::Module => 'Pembukaan singkat, langsung Praktik ditemani contekan materi & feedback AI, Quick Question, lalu Checkpoint.',
             self::Jalur => 'Cek berkas, tulis esai per blok dengan kata-katamu sendiri, siapkan tes, lalu submit di situs resmi.',
+            self::Berkas => 'Kenali dulu beasiswanya (info umum dan video materi kalau ada), lalu centang berkas yang sudah siap.',
             self::Tracker => 'Simpan bukti submit pendaftaran, catat hasil pengumuman, dan bikin twibbon keren kalau lolos!',
             self::Events => 'Daftar webinar, kelas intensif, atau sesi mentoring sekali klik. Link acara muncul H-1 plus pengingat email.',
             self::Tryout => 'Ukur kemampuan bahasa Inggrismu lewat Listening, Reading, Writing, dan Speaking. Band estimasi bisa dicek gratis.',
@@ -88,6 +91,7 @@ enum ProductTour: string implements HasLabel
             self::Roadmap => 'map',
             self::Module => 'book-open',
             self::Jalur => 'flag',
+            self::Berkas => 'folder-open',
             self::Tracker => 'document-arrow-up',
             self::Events => 'video-camera',
             self::Tryout => 'academic-cap',
@@ -108,8 +112,8 @@ enum ProductTour: string implements HasLabel
             self::Landing => 'home',
             self::Scholarships => 'scholarships.index',
             self::Profiling => 'profiling',
-            self::Recommendation => 'profiling.recommendation',
-            self::Dashboard => 'dashboard',
+            self::Recommendation => 'scholarships.index',
+            self::Dashboard, self::Berkas => 'dashboard',
             self::KenaliDiri => 'journey.index',
             self::Roadmap, self::Module => 'dashboard',
             self::Tracker, self::Jalur => 'scholarships.tracker',

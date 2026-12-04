@@ -7,6 +7,7 @@ use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Manages the scholarships a mentee selects, including the five scholarship cap
@@ -20,6 +21,16 @@ interface ScholarshipApplicationServiceInterface
      * @param  array<int, int>  $scholarship_ids
      */
     public function select(User $user, array $scholarship_ids, ?int $primary_id = null): int;
+
+    /**
+     * Take a scholarship out of the selection, only while nothing was prepared for it yet.
+     *
+     * @param  User  $user  The mentee.
+     * @param  int  $scholarship_id  The scholarship to remove.
+     *
+     * @throws ValidationException When the selection already holds preparation.
+     */
+    public function deselect(User $user, int $scholarship_id): void;
 
     /**
      * Get the given scholarship ids that are no longer open for application.
