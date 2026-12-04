@@ -19,16 +19,17 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 | `/kenali-diri/pengalaman/{experience}/{part?}` | Editor STAR+L, `part` = `kategori\|info\|situasi\|tugas\|aksi\|hasil\|pelajaran\|selesai`; pengalaman orang lain → 404 | auth + verified, pemilik |
 | `/kenali-diri/jagoan` | Pilih 3-6 jagoan (terbuka setelah 5 pengalaman lengkap) | auth + verified |
 | `/kenali-diri/peta-diri` | Ringkasan Ikigai + SWOT | auth + verified |
-| `/kenali-diri/tanya/{key}` | Satu pertanyaan Langkah 2/3 (`key` dari `config/journey.php`); terkunci bila langkah sebelumnya belum selesai | auth + verified |
+| `/kenali-diri/tanya/{key}` | Satu pertanyaan Langkah 2/3/5 (`key` dari `config/journey.php`, mis. `wawancara.perkenalan`); terkunci bila langkah sebelumnya belum selesai | auth + verified |
 | `/profil-diri` | Tab **Profil diri** (`?untuk={application}` untuk konteks satu jalur) | auth + verified |
 | `/jalur/{application}` (+ `/berkas`, `/esai`, `/tes`) | **Jalur** satu beasiswa pilihan: tiket, berkas, esai per blok, tes, submit, laporan hasil tahap | auth + verified, pemilik (lainnya 404) |
-| `/roadmap` | Menu **Daftar**: fase selesai, fase aktif + modulnya, fase berikutnya (nama saja), fase lain tertutup awan | auth + verified |
+| `/roadmap` | Dialihkan ke `/dashboard` (kurikulum modul lama tidak dipakai mentee sejak revisi 2026-12-04) | auth + verified |
+| `/pengaturan` | Menu **Pengaturan**: Profil Diri, ringkasan cerita, CV, Try Out, Tes IQ, Event, Vault + paket (bila Premium aktif), Panduan, Bantuan, akun, efek suara, keluar | auth + verified |
 | `/modules/{module}` | Module player (`?section=opening\|praktik\|quick\|checkpoint`; `?section=pahami` dipetakan ke `praktik`); draf → 404, modul terkunci → 403, checkpoint dialihkan ke praktik bila gate belum terpenuhi | auth + verified |
 | `/akses-gratis` | Komitmen akses gratis ("Oke, aku setuju!" memberi masukan jujur di akhir setiap modul). `?modul={id}` = lanjut ke modul itu setelah setuju; tanpa parameter lanjut ke rekomendasi | auth + verified |
 | `/event` | Daftar event (`?tab=rekaman` untuk rekaman) | auth + verified |
 | `/event/{event:slug}` | Detail event, daftar (+ pertanyaan singkat), batal, link acara H-1 untuk peserta, masukan 1-5 setelah acara; draf/batal/di luar audiens → 404 | auth + verified |
 | `/event/{event:slug}/kalender` | Unduh file .ics (tanpa link acara) | auth + verified |
-| `/library` | Menu **Latihan** (modul latihan opsional lintas beasiswa) | auth + verified |
+| `/library` | Dialihkan ke `/dashboard` (menu Latihan lama sudah dihapus) | auth + verified |
 | `/scholarships` | Katalog beasiswa (`?q`, `?jenjang`, `?cakupan`, `?lokasi`, `?ditutup`, `?urut`, `?page`) | auth + verified |
 | `/scholarships/saya` | Tracker "Beasiswa Saya" | auth + verified |
 | `/scholarships/{scholarship}` | Detail beasiswa (draf/arsip → 404) | auth + verified |
@@ -78,10 +79,11 @@ Saat `UNDER_CONSTRUCTION=true` (`config('app.under_construction')`, berlaku sete
 | GET | `/kebijakan-cookie` | legal.cookies | `view legal.cookies` | — |
 | GET | `/kebijakan-pengembalian-dana` | legal.refund | `view legal.refund` | — |
 | GET | `/persetujuan` | legal.consent | `Livewire\Legal\Consent (Livewire page)` | `auth` (tanpa `legal.consent`) |
-| GET | `/roadmap` | roadmap.show | `Livewire\Roadmap (Livewire page)` | `auth`, `verified`, `legal.consent` |
+| GET | `/roadmap` | roadmap.show | `Route::redirect` → `/dashboard` | `auth`, `verified`, `legal.consent` |
+| GET | `/pengaturan` | settings.hub | `Livewire\Settings\Hub (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/panduan` | guide.index | `Livewire\Onboarding\Guide (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/bantuan` | support.index | `Livewire\Support\Help (Livewire page)` | `auth`, `verified`, `legal.consent` |
-| GET | `/library` | library.index | `Livewire\Learning\Library (Livewire page)` | `auth`, `verified`, `legal.consent` |
+| GET | `/library` | library.index | `Route::redirect` → `/dashboard` | `auth`, `verified`, `legal.consent` |
 | GET | `/modules/{module}` | modules.show | `Livewire\Learning\ModulePlayer (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/akses-gratis` | feedback.commitment | `Livewire\Learning\FeedbackCommitment (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/event` | events.index | `Livewire\Events\Index (Livewire page)` | `auth`, `verified`, `legal.consent` |

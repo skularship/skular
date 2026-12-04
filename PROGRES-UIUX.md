@@ -317,6 +317,31 @@ tersiratnya: daftar lebih banyak beasiswa, lebih cepat. Tidak ada klaim "peluang
 Test yang diubah: `LandingPageTest` (ditulis ulang), `PremiumPagesTest` (landing tanpa harga), `FaqLandingTest`,
 `QuickAssessmentTest` (judul baru), baru `Content/LandingAnnouncementTest`.
 
+## 8. Revisi aplikasi 2026-12-04 sore (Farhan + Aqilah): alur ESTAFET penuh, gaya Duolingo
+
+- **Kurikulum modul lama tidak dipakai mentee.** Halaman Daftar modul (`/roadmap`) dan Latihan (`/library`) dihapus;
+  kedua route mengalihkan ke Daftar. Kode module player, data modul, dan jawaban praktik tetap ada (aturan 9) untuk
+  riwayat dan teori Try Out. Tur produk Roadmap/Modul disembunyikan dari Panduan.
+- **Daftar (= Beranda, `/dashboard`)**: banner gradasi beasiswa utama + satu jalan 5 langkah ala Duolingo (node bulat 3D,
+  garis berkelok yang tergambar saat selesai, gelembung Mulai/Lanjut, label di samping node), kolom samping ringkas
+  (streak, XP, level, beasiswa pilihan, event, Pro). Langkah dari `JourneyService::legs()`:
+  1 Jejak pengalaman & capaian terkuat, 2 SWOT & Ikigai, 3 Merancang kontribusi (Arah + 3B), 4 Menyusun esai (Jalur
+  beasiswa utama), 5 Latihan wawancara (langkah baru `l5` di `config/journey.php`, terbuka setelah Arah). Kata "fase"
+  tidak dipakai lagi.
+- **Navigasi tiga menu** (sidebar + bottom bar HP, `App\Support\MainNavigation`): Daftar, Beasiswa (tab Rekomendasi /
+  Semua beasiswa / Pilihanku, `<x-scholarships.tabs>`), Pengaturan (`/pengaturan`, `Settings\Hub`).
+- **Copy Kenali diri lebih santai** ("Kenalin dulu kegiatannya", "Waktu itu lagi ada apa?", ...), layar "tersimpan"
+  bergradasi, "Lencanamu" diganti "Levelmu sekarang" + penjelasan.
+- **Tiga peran huruf**: judul Nunito 800-900, subjudul/label/tombol Nunito 700, isi dan jawaban Inter (aturan dasar di
+  `app.css`, berlaku juga untuk label filter, checklist, dan daftar Vault).
+- **Landing**: garis estafet yang terisi saat scroll menghubungkan tiga langkah (`.sk-rail`, `x-scrub:pass`), Cara kerja
+  memakai 5 langkah yang sama dengan aplikasi.
+- **Admin Product**: banner Daftar, judul 5 langkah, dan judul grup Pengaturan bisa diedit langsung (`<x-edit.text>`).
+
+Test: `DashboardRedesignTest` ditulis ulang, `RoadmapTest` dan `LibraryPageTest` dihapus bersama halamannya,
+`ProductTourTest`, `SharedCurriculumTest`, `QueryBudgetTest`, `TryoutPagesTest`, `SmokeTest`, `ProgressTest`,
+`LandingPageTest` disesuaikan. Belum dijalankan di lingkungan pengerjaan (PHP 8.5 tidak tersedia).
+
 ## Keputusan
 
 1. CTA utama = `brand-gold` solid + edge `brand-gold-edge`, teks `brand-ink` (paling dekat dengan gradasi amber→oranye
@@ -333,9 +358,9 @@ Test yang diubah: `LandingPageTest` (ditulis ulang), `PremiumPagesTest` (landing
 
 ## Tertunda
 
-- **Struktur fase (revisi Aqilah):** Fase 0 "Mulai di Skular" dan Fase 1 "Kenali beasiswamu" dijadikan draf, Fondasi
-  diri jadi Fase 1 (3 langkah), Esai jadi Fase 2, Wawancara jadi Fase 3. Data fase ada di database produksi, jadi
-  diubah lewat Filament, bukan kode.
+- Fase/Modul lama di admin masih ada (dipakai teori Try Out dan riwayat). Bila tim ingin, fase lama bisa dijadikan
+  draf lewat Filament; mentee sudah tidak melihatnya.
+- CV Saya masih tersusun dari jawaban praktik modul lama; perlu diputuskan apakah CV diambil dari Jejak pengalaman.
 
 ## Hasil test
 
