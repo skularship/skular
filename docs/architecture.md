@@ -32,9 +32,9 @@ flowchart LR
 - Panel admin melewati middleware Filament (`Authenticate`, `SetUpPanel:admin`) dan Shield policy di `app/Policies`.
 - Bacaan kurikulum di-cache per versi dengan `ContentCache` (hanya scalar/array). Model Fase, Module, Scholarship, dan ModuleCoreSection memanggil `ContentCache::bump()` saat disimpan/dihapus.
 
-## 3. Alur Info Beasiswa → profiling → rekomendasi → roadmap
+## 3. Alur Beasiswa → profiling → rekomendasi → Daftar
 
-Mentee baru tidak langsung diarahkan ke profiling. Setelah daftar (dan login bila profil belum lengkap) mentee mendarat di Info Beasiswa (`/scholarships`), yang bisa dipakai penuh tanpa profiling. Kartu "Bingung pilih yang mana?" dengan tombol **Cari beasiswa yang cocok untukku** (`Scholarships\Index::findMatches()`, dicatat `match_cta_clicked`) membuka profiling; mentee yang sudah profiling melihat tombol **Lihat rekomendasiku**.
+Mentee baru tidak langsung diarahkan ke profiling. Setelah daftar (dan login bila profil belum lengkap) mentee mendarat di **Beasiswa** (`/scholarships`, satu halaman: Pilihanku, Rekomendasi, semua beasiswa), yang bisa dipakai penuh tanpa profiling. Kartu "Bingung pilih yang mana?" dengan tombol **Cari beasiswa yang cocok untukku** (`Scholarships\Index::findMatches()`, dicatat `match_cta_clicked`) membuka profiling; setelah profiling, bagian Rekomendasi (berbingkai, maks 6 kartu) muncul di halaman yang sama.
 
 ```mermaid
 sequenceDiagram
@@ -43,29 +43,28 @@ sequenceDiagram
     participant I as Scholarships\Index
     participant W as Profiling\Wizard
     participant PS as ProfilingService
-    participant R as Scholarships\Recommendation
     participant SM as ScholarshipMatchingService
     participant SA as ScholarshipApplicationService
-    participant D as Dashboard
+    participant D as Dashboard (Daftar)
+    participant J as JourneyService
 
     M->>F: daftar / login
     F-->>M: RegisterResponse / LoginResponse → /scholarships<br/>(atau /dashboard bila profil lengkap)
-    M->>I: lihat & filter beasiswa (tanpa profiling)
+    M->>I: lihat, cari & filter beasiswa (tanpa profiling)
     M->>I: "Cari beasiswa yang cocok untukku" → /profiling
     M->>W: isi 8 langkah (state Alpine + sessionStorage, tanpa request)
     M->>W: submit(answers) sekali di langkah terakhir
     W->>PS: complete(user, payload)
     PS->>PS: validasi ulang (ProfilingRules) + simpan dalam 1 transaksi
-    W-->>M: redirect /profiling/recommendation
-    M->>R: buka rekomendasi
-    R->>SM: match(UserProfileData)
-    SM-->>R: kandidat + alasan (MatchReasonData, MatchTier)
-    M->>R: pilih ≤ 5 beasiswa + 1 utama
-    R->>SA: select(user, ids, primary)
-    SA->>SA: lockForUpdate baris user, cek MAX_SELECTIONS = 5
-    R-->>M: redirect /dashboard
-    M->>D: ringkasan + kartu roadmap (fase aktif)
-    M->>D: /roadmap = modul Inti + Template beasiswa aktif,<br/>difokuskan oleh ProgressService::focusRoadmap()
+    W-->>M: redirect /scholarships#rekomendasi
+    I->>SM: match(UserProfileData)
+    SM-->>I: kandidat + MatchTier (label, tanpa skor)
+    M->>I: centang kartu → toggle(id)
+    I->>SA: select(user, [id], primary tetap) / deselect(user, id)
+    SA->>SA: lockForUpdate baris user, cek MAX_SELECTIONS = 5;<br/>deselect ditolak bila sudah ada persiapan
+    M->>D: kartu pengganti beasiswa + jalan per beasiswa
+    D->>J: paths(user, snapshot, antrean)
+    J-->>D: langkah bersama (cerita, nyambung, mimpi) + langkah khusus sesuai requires_*
 ```
 
 ## 4. Alur modul pembelajaran

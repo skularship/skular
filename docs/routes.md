@@ -12,8 +12,8 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 | `/faq` | FAQ publik | Publik (layout `layouts.public`) |
 | `/auth/google/redirect`, `/auth/google/callback` | Login/daftar dengan Google | Publik, throttle 30/menit |
 | `/profiling` | Halaman terpadu **Profil Diri** (`?tab=profil\|cv`, `?step=1..8`): Tab Profil & Target Beasiswa (ringkasan + wizard 8 langkah) dan Tab CV Saya | auth + verified |
-| `/profiling/recommendation` | Rekomendasi beasiswa, pilih ≤ 5 + 1 utama | auth + verified |
-| `/dashboard` | Ringkasan progres, beasiswa aktif, kartu ringkas Daftar modul (fase aktif) | auth + verified |
+| `/profiling/recommendation` | Redirect ke `/scholarships#rekomendasi` (rekomendasi kini bagian halaman Beasiswa) | auth + verified |
+| `/dashboard` | **Daftar**: kartu pengganti beasiswa + jalan per beasiswa (langkah cerita bersama, awan, langkah khusus sesuai syarat) | auth + verified |
 | `/kenali-diri` | **Kenali diri**: peta pengalaman, koleksi kategori, langkah 1-3 | auth + verified |
 | `/kenali-diri/pengalaman/baru` | Membuat pengalaman kosong (memakai ulang yang masih kosong) lalu mengalihkan ke editornya | auth + verified |
 | `/kenali-diri/pengalaman/{experience}/{part?}` | Editor STAR+L, `part` = `kategori\|info\|situasi\|tugas\|aksi\|hasil\|pelajaran\|selesai`; pengalaman orang lain → 404 | auth + verified, pemilik |
@@ -101,7 +101,7 @@ Saat `UNDER_CONSTRUCTION=true` (`config('app.under_construction')`, berlaku sete
 | GET | `/tes-iq/hasil/{attempt}` | iq.result | `Livewire\Iq\Result` (hanya pemilik; tanpa akses berbayar hanya jumlah soal dikerjakan) | `auth`, `verified`, `legal.consent` |
 | GET | `/tes-iq/materi` | iq.material | `Livewire\Iq\Material` (PDF materi di viewer, akses berbayar) | `auth`, `verified`, `legal.consent` |
 | GET | `/tes-iq/materi/berkas` | iq.material.pdf | `IqMaterialPdfController`: byte PDF ter-masking untuk viewer saja (header `X-Skular-Viewer`, akses berbayar, `no-store`) | `auth`, `verified`, `legal.consent`, `throttle:30,1` |
-| GET | `/profiling/recommendation` | profiling.recommendation | `Livewire\Scholarships\Recommendation (Livewire page)` | `auth`, `verified`, `legal.consent` |
+| GET | `/profiling/recommendation` | profiling.recommendation | `Route::redirect` → `/scholarships#rekomendasi` | `auth`, `verified`, `legal.consent` |
 | GET | `/profiling` | profiling | `Livewire\Profiling\Wizard (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/scholarships/saya` | scholarships.tracker | `Livewire\Scholarships\Tracker (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/scholarships/{application}/proof` | applications.proof | `Http\Controllers\SubmissionProofController@show` | `auth`, `verified`, `legal.consent` |
