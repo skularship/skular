@@ -53,19 +53,19 @@
             'art' => 'practice',
             'eyebrow' => 'Langkah 3',
             'title' => 'Latihan sampai pede wawancara',
-            'text' => 'Latihan esai, Try Out IELTS, dan simulasi wawancara pelan-pelan. Tiap latihan dapat masukan yang jelas, jadi kamu tahu apa yang perlu dibenahi sebelum hari H.',
+            'text' => 'Susun esai blok demi blok, lalu latihan jawab pertanyaan wawancara pakai ceritamu sendiri. Mau lebih? Ada Try Out IELTS juga.',
             'ink' => 'text-leaf-ink',
             'wash' => 'sk-grad-mist',
         ],
     ];
 
-    // "Cara kerja": the five legs of the mentee lane, kept short.
+    // "Cara kerja": the five Langkah of the Daftar path (same as the app), kept short.
     $fiveSteps = [
-        ['title' => 'Isi Profil Diri', 'line' => '8 pertanyaan singkat, cukup sekali.', 'grad' => 'sk-grad-coral'],
-        ['title' => 'Pilih beasiswa', 'line' => 'Sampai 5, lalu tentukan satu yang utama.', 'grad' => 'sk-grad-ocean'],
-        ['title' => 'Kenali diri', 'line' => 'Kumpulkan ceritamu dengan pola STAR+L, dipakai ulang di semua esai.', 'grad' => 'sk-grad-sunrise'],
-        ['title' => 'Siapkan jalur', 'line' => 'Berkas, esai per blok, dan tes untuk tiap beasiswa.', 'grad' => 'sk-grad-leaf'],
-        ['title' => 'Daftar & lapor', 'line' => 'Submit sendiri di situs resmi, lalu catat hasilnya di Skular.', 'grad' => 'sk-grad-ocean'],
+        ['title' => 'Jejak pengalaman', 'line' => 'Tulis 5 pengalaman, lalu pilih yang paling kuat.', 'grad' => 'sk-grad-coral'],
+        ['title' => 'SWOT & Ikigai', 'line' => 'Kenali kekuatan dan arahmu dari ceritamu sendiri.', 'grad' => 'sk-grad-ocean'],
+        ['title' => 'Rancang kontribusi', 'line' => 'Rencana nyata yang bikin esaimu beda.', 'grad' => 'sk-grad-sunrise'],
+        ['title' => 'Susun esai', 'line' => 'Blok demi blok, ikut panduan struktur.', 'grad' => 'sk-grad-leaf'],
+        ['title' => 'Latihan wawancara', 'line' => 'Jawab pertanyaan yang paling sering keluar.', 'grad' => 'sk-grad-ocean'],
     ];
 
     // Before/after rows of "Bedanya"; every "after" is a feature that exists today.
@@ -346,12 +346,16 @@
             </div>
 
             {{-- 3. The three steps, alternating text and illustration like Duolingo's "gratis. seru. efektif." --}}
+            {{-- A relay line (ESTAFET) runs down the three steps and fills as you scroll (x-scrub, transform only). --}}
             <section id="manfaat" class="scroll-mt-28 py-16 sm:py-24" aria-labelledby="manfaat-heading">
                 <h2 id="manfaat-heading" class="sr-only">{{ __('Tiga langkah bersama Skular') }}</h2>
 
-                <div class="mx-auto flex w-full max-w-6xl flex-col gap-16 px-5 sm:gap-24 sm:px-6">
+                <div class="relative mx-auto flex w-full max-w-6xl flex-col gap-16 px-5 sm:gap-24 sm:px-6" x-data x-scrub:pass>
+                    <span class="sk-rail start-[2.375rem] sm:start-[2.625rem] md:start-1/2" aria-hidden="true"><span class="sk-rail__fill"></span></span>
+
                     @foreach ($features as $index => $feature)
-                        <article class="grid items-center gap-8 md:grid-cols-2 md:gap-14" data-test="landing-step">
+                        <article class="relative grid items-center gap-8 ps-12 md:grid-cols-2 md:gap-24 md:ps-0" data-test="landing-step">
+                            <span class="sk-grad-sunrise absolute start-0 top-1 z-10 grid size-9 place-items-center rounded-full font-display text-sm font-black text-brand-ink shadow-[0_4px_0_var(--color-brand-gold-edge)] ring-4 ring-white md:start-1/2 md:top-1/2 md:size-12 md:-translate-x-1/2 md:-translate-y-1/2 md:text-lg" x-data x-reveal:scale aria-hidden="true">{{ $index + 1 }}</span>
                             <div @class(['md:order-last' => $index % 2 === 1]) x-data x-reveal:{{ $index % 2 === 1 ? 'left' : 'right' }}>
                                 <p class="font-display text-sm font-black {{ $feature['ink'] }}">{{ __($feature['eyebrow']) }}</p>
                                 <h3 class="mt-2 text-[2rem] leading-[1.08] font-black tracking-[-0.02em] text-balance text-ink sm:text-5xl">{{ __($feature['title']) }}</h3>
@@ -393,13 +397,13 @@
             {{-- 4. Profiling Kilat: login-free readiness mini assessment (id cek-kesiapan) --}}
             <livewire:profiling.quick-assessment />
 
-            {{-- 5. Cara kerja, compact and near the bottom (Farhan): the five legs of the Beranda lane. --}}
+            {{-- 5. Cara kerja, compact and near the bottom (Farhan): the five Langkah of the Daftar path. --}}
             <section id="cara-kerja" class="scroll-mt-28 py-16 sm:py-24" aria-labelledby="cara-kerja-heading">
                 <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
                     <div class="max-w-2xl" x-data x-reveal>
                         <p class="font-display text-sm font-black text-tangerine-ink">{{ __('Cara kerja') }}</p>
                         <h2 id="cara-kerja-heading" class="mt-2 text-3xl leading-tight font-black text-ink sm:text-5xl">{{ __('Lima langkah, satu lintasan') }}</h2>
-                        <p class="mt-3 text-base leading-relaxed font-medium text-zinc-700 sm:text-lg">{{ __('Kamu cukup fokus ke satu langkah tiap kali. Sisanya kami urutkan.') }}</p>
+                        <p class="mt-3 text-base leading-relaxed font-medium text-zinc-700 sm:text-lg">{{ __('Isi Profil Diri, pilih beasiswamu, lalu cicil lima langkah ini. Ceritamu dipakai ulang buat semua beasiswa.') }}</p>
                     </div>
 
                     <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
