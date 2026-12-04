@@ -105,7 +105,7 @@
         </section>
     </div>
 
-    <section class="grid gap-3 md:grid-cols-3" data-tour="steps">
+    <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-tour="steps">
         @foreach ($steps as $position => $step)
             @php $tag = $step['open'] ? 'a' : 'div'; @endphp
             <{{ $tag }}

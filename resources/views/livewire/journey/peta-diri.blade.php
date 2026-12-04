@@ -14,7 +14,7 @@
 @endphp
 
 <div class="mx-auto w-full max-w-[920px] space-y-5">
-    <x-ui.page-hero tone="navy" :back="route('journey.index')" :center="__('Hasil langkah 2')" :badge="__('Lencana kompas')" data-tour="ikigai">
+    <x-ui.page-hero tone="navy" :back="route('journey.index')" :center="__('Hasil langkah 2')" :badge="__('Kompas diri terbuka')" data-tour="ikigai">
         <div class="grid items-center gap-4 pt-2 sm:grid-cols-[minmax(0,340px)_1fr]">
             <svg viewBox="0 0 320 280" class="w-full" role="img" aria-label="{{ __('Ikigai: suka, kuasai, dibutuhkan') }}">
                 <circle cx="118" cy="110" r="88" fill="var(--color-tangerine)" fill-opacity="0.9" />

@@ -86,7 +86,7 @@ class Question extends Component
     }
 
     /**
-     * URL after saving: next question of the step, then Peta diri, 3B or Profil Diri.
+     * URL after saving: next question of the step, then Peta diri, 3B, the Daftar path (after Wawancara) or Profil Diri.
      */
     private function nextUrl(): string
     {
@@ -108,6 +108,11 @@ class Question extends Component
 
         if ($question['step'] === 'l2') {
             return route('journey.map');
+        }
+
+        // Langkah 5 is the last stop of the Daftar path.
+        if ($question['step'] === 'l5') {
+            return route('dashboard');
         }
 
         if ($question['step'] === 'l3a') {
@@ -141,6 +146,7 @@ class Question extends Component
             'SWOT', 'Solusi' => 'leaf',
             'Benang merah' => 'honey',
             'Arah' => 'coral',
+            'Wawancara' => 'navy',
             'Masalah' => 'tangerine',
             default => 'sky',
         };

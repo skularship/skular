@@ -40,6 +40,7 @@ class Index extends Component
             'l2' => ['bg' => 'bg-sky-soft', 'ink' => 'text-sky-ink', 'ring' => 'teal', 'icon' => 'map'],
             'l3a' => ['bg' => 'bg-coral-soft', 'ink' => 'text-coral-ink', 'ring' => 'brand', 'icon' => 'flag'],
             'l3b' => ['bg' => 'bg-leaf-soft', 'ink' => 'text-leaf-ink', 'ring' => 'leaf', 'icon' => 'arrow-trending-up'],
+            'l5' => ['bg' => 'bg-honey-soft', 'ink' => 'text-honey-ink', 'ring' => 'brand', 'icon' => 'chat-bubble-left-right'],
         ];
 
         $steps = [];
