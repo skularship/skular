@@ -152,6 +152,7 @@
     h2,
     h3,
     h4 {
+        font-weight: 800;
         letter-spacing: -0.015em;
     }
 
@@ -228,8 +229,8 @@
         background:
             radial-gradient(120% 60% at 20% 0%, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0) 60%),
             linear-gradient(165deg, rgb(255 255 255 / 0.9) 0%, color-mix(in oklab, var(--color-brand-cream) 84%, transparent) 55%, rgb(255 255 255 / 0.88) 100%);
+        /* Unprefixed only: Lightning CSS adds -webkit- itself; writing both made it keep only the prefixed one. */
         backdrop-filter: blur(34px) saturate(1.9) brightness(1.04);
-        -webkit-backdrop-filter: blur(34px) saturate(1.9) brightness(1.04);
         border: 1px solid rgb(255 255 255 / 0.9);
         box-shadow:
             inset 0 1.5px 0 rgb(255 255 255 / 1),
@@ -292,8 +293,8 @@
     /* Dark glass for cards sitting on a teal-deep panel. */
     .sk-glass-dark {
         background: linear-gradient(165deg, color-mix(in oklab, var(--color-brand-teal) 82%, transparent), color-mix(in oklab, var(--color-brand-teal-deep) 92%, transparent));
+        /* Unprefixed only: Lightning CSS adds -webkit- itself; writing both made it keep only the prefixed one. */
         backdrop-filter: blur(28px) saturate(1.5);
-        -webkit-backdrop-filter: blur(28px) saturate(1.5);
         border: 1px solid rgb(255 255 255 / 0.14);
         box-shadow:
             inset 0 1px 0 rgb(255 255 255 / 0.22),
@@ -316,24 +317,28 @@
         box-shadow: 0 1px 0 0 var(--btn-edge, var(--color-brand-gold-edge));
     }
 
+    /* Primary and teal buttons carry a soft top-to-bottom brand gradient
+       (team decision 2026-12-04, revision Aqilah); the solid colour stays as fallback. */
     .sk-btn--primary {
         --btn-edge: var(--color-brand-gold-edge);
         background-color: var(--color-brand-gold);
+        background-image: linear-gradient(180deg, var(--color-brand-amber), var(--color-brand-gold) 55%, color-mix(in oklab, var(--color-brand-gold), var(--color-brand-orange) 45%));
         color: var(--color-brand-ink);
     }
 
     .sk-btn--primary:hover:not(:disabled) {
-        background-color: color-mix(in oklab, var(--color-brand-gold), var(--color-brand-amber) 40%);
+        filter: brightness(1.04) saturate(1.08);
     }
 
     .sk-btn--teal {
         --btn-edge: var(--color-brand-teal-edge);
         background-color: var(--color-brand-teal);
+        background-image: linear-gradient(180deg, var(--color-brand-teal-light), var(--color-brand-teal) 60%);
         color: white;
     }
 
     .sk-btn--teal:hover:not(:disabled) {
-        background-color: color-mix(in oklab, var(--color-brand-teal), var(--color-brand-teal-light) 25%);
+        filter: brightness(1.06);
     }
 
     .sk-btn--dark {
@@ -362,6 +367,52 @@
 
     .sk-btn--danger:hover:not(:disabled) {
         background-color: var(--color-red-700);
+    }
+
+    /* Brand gradients (team decision 2026-12-04, revision Aqilah: "warna harusnya
+       gradasi"). Every stop is a brand token, so no new hex values. Use these
+       utilities instead of ad-hoc gradients. */
+    .sk-grad-sunrise {
+        background-color: var(--color-brand-gold);
+        background-image: linear-gradient(135deg, var(--color-brand-amber) 0%, var(--color-brand-gold) 48%, var(--color-brand-orange) 100%);
+    }
+
+    .sk-grad-ocean {
+        background-color: var(--color-brand-teal-deep);
+        background-image: linear-gradient(135deg, var(--color-brand-teal-light) 0%, var(--color-brand-teal) 42%, var(--color-brand-teal-deep) 100%);
+    }
+
+    .sk-grad-coral {
+        background-color: var(--color-coral);
+        background-image: linear-gradient(135deg, var(--color-brand-orange) 0%, var(--color-coral) 100%);
+    }
+
+    .sk-grad-leaf {
+        background-color: var(--color-leaf);
+        background-image: linear-gradient(135deg, var(--color-brand-teal-light) 0%, var(--color-leaf) 100%);
+    }
+
+    /* Soft page washes behind light sections. */
+    .sk-grad-dawn {
+        background-color: var(--color-brand-cream);
+        background-image: linear-gradient(180deg, var(--color-brand-cream) 0%, var(--color-brand-amber-soft) 55%, var(--color-brand-peach-soft) 100%);
+    }
+
+    .sk-grad-mist {
+        background-color: var(--color-brand-teal-soft);
+        background-image: linear-gradient(160deg, var(--color-brand-teal-soft) 0%, var(--color-brand-mint-soft) 100%);
+    }
+
+    /* Gradient text for one highlighted phrase. */
+    .sk-grad-text {
+        background-image: linear-gradient(100deg, var(--color-brand-orange), var(--color-brand-gold) 55%, var(--color-brand-amber));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .sk-grad-text--ocean {
+        background-image: linear-gradient(100deg, var(--color-brand-teal-deep), var(--color-brand-teal) 60%, var(--color-brand-teal-light));
     }
 
     /* Form field: radius 12px, warm border, soft teal focus ring. */
@@ -1102,19 +1153,135 @@
     }
 }
 
-/* Landing hero cards: on desktop they drift apart while the hero scrolls away (--p from x-scrub,
-   offsets and end rotation per card in --sk-card-x/-y/-r). x-parallax adds the mouse offset through `translate`. */
+/* ==========================================================================
+   Landing navbar (2026-12 revision): a full-width static bar at the top of the
+   page that morphs into a floating "liquid glass" pill once the visitor
+   scrolls (Alpine toggles .is-pill). Only this small bar uses backdrop-filter;
+   the page itself has no fixed glass layers (see PROGRES-UIUX.md, Lighthouse).
+   ========================================================================== */
+.sk-nav {
+    --sk-nav-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    isolation: isolate;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 90rem;
+    min-height: 4rem;
+    padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background-color: transparent;
+    transition:
+        max-width 0.5s var(--sk-nav-ease),
+        min-height 0.5s var(--sk-nav-ease),
+        padding 0.5s var(--sk-nav-ease),
+        border-radius 0.5s var(--sk-nav-ease),
+        transform 0.5s var(--sk-nav-ease),
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
 @media (width >= 64rem) {
-    .sk-hero-card {
-        transform: translate3d(calc(var(--p, 0) * var(--sk-card-x, 0px)), calc(var(--p, 0) * var(--sk-card-y, 0px)), 0) rotate(calc(var(--p, 0) * var(--sk-card-r, 0deg)));
-        transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    .sk-nav {
+        padding-inline: 2.5rem;
     }
 }
 
+/* Specular rim and top highlight of the glass; invisible on the static bar. */
+.sk-nav::before,
+.sk-nav::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.sk-nav::before {
+    inset: 0;
+    z-index: 1;
+    padding: 1.2px;
+    background: linear-gradient(140deg, rgb(255 255 255 / 1), rgb(255 255 255 / 0.15) 35%, color-mix(in oklab, var(--color-brand-teal) 18%, transparent) 70%, color-mix(in oklab, var(--color-brand-gold) 60%, transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.sk-nav::after {
+    top: 1px;
+    right: 8%;
+    left: 8%;
+    z-index: -1;
+    height: 55%;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0));
+}
+
+.sk-nav.is-pill {
+    max-width: 62.5rem;
+    min-height: 3.5rem;
+    padding: 0.375rem 0.375rem 0.375rem 1rem;
+    border-radius: 999px;
+    transform: translate3d(0, 10px, 0);
+    background-color: color-mix(in oklab, white 80%, transparent);
+    border-color: rgb(255 255 255 / 0.85);
+    /* Unprefixed only: Lightning CSS adds -webkit- itself; writing both made it keep only the prefixed one. */
+    backdrop-filter: blur(20px) saturate(1.7);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.95),
+        inset 0 -8px 18px -14px color-mix(in oklab, var(--color-brand-teal-deep) 28%, transparent),
+        0 14px 40px -16px color-mix(in oklab, var(--color-brand-teal-deep) 42%, transparent);
+}
+
+.sk-nav.is-pill::before,
+.sk-nav.is-pill::after {
+    opacity: 1;
+}
+
+/* Browsers without backdrop-filter get a near-opaque pill so the text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .sk-nav.is-pill {
+        background-color: color-mix(in oklab, white 94%, var(--color-brand-cream));
+    }
+}
+
+/* The sliding highlight behind the active quick link. */
+.sk-nav-indicator {
+    transition:
+        transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
+        width 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
+        opacity 0.3s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .sk-hero-card {
-        transform: none !important;
-        translate: none !important;
+    .sk-nav,
+    .sk-nav::before,
+    .sk-nav::after,
+    .sk-nav-indicator {
+        transition: none;
+    }
+}
+
+/* Landing illustrations float gently (transform only, off with reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-bob {
+        animation: sk-bob 5s ease-in-out infinite;
+    }
+
+    .sk-bob--slow {
+        animation-duration: 7s;
+        animation-delay: -2s;
+    }
+}
+
+@keyframes sk-bob {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -8px, 0);
     }
 }
 

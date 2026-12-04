@@ -20,7 +20,7 @@ export default defineConfig({
                 // because Nunito is also an optional Inti Materi font (config/content.php).
                 bunny('Nunito', {
                     weights: [400, 600, 700, 800, 900],
-                    preload: [{ weight: 700 }, { weight: 800 }],
+                    preload: [{ weight: 800 }, { weight: 900 }],
                 }),
                 // Optional Inti Materi fonts (config/content.php). Self-hosted and
                 // not preloaded: the browser only downloads them when material uses them.

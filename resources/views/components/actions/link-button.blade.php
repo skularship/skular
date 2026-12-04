@@ -25,7 +25,7 @@
 @endphp
 
 <a {{ $attributes->class([
-    'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-display font-bold',
+    'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-display font-extrabold',
     $sizeClasses,
     $variantClasses,
 ]) }}>
