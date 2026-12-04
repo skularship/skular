@@ -1,9 +1,11 @@
 {{-- Voucher wallet inside the Toko price card (revisi 2026-12-06), signed-in mentees only.
      1. "Voucher kamu": usable vouchers as radio chips (best first) with their expiry; picking one drops a referral code.
      2. "Klaim kode": a code published by the team.
-     3. "Main buat diskon": gacha capsule or "tebak kotak" (pick one of three boxes), config('voucher.spins_per_day')
-        chances a day. The browser only plays the animation; the outcome is drawn on the server (VoucherService::spin).
-     Data: $wallet, $picked_voucher, $voucher_discount, $spins_left, $spin_result, $current (PriceQuote). --}}
+     3. "Lucky Draw Skular" (revisi 2026-12-06): an extra discount that stacks with the voucher and the referral code.
+        Orb or "Tebak Peti", config('voucher.spins_per_day') tickets a day, full-screen stage (charge, flash, rarity card,
+        sparks). The browser only plays the show; the outcome is drawn on the server (VoucherService::spin) and the
+        odds are listed. Data: $wallet, $picked_voucher, $voucher_discount, $boost, $boost_discount, $final_total,
+        $spins_left, $current (PriceQuote). --}}
 @use('App\Support\Rupiah')
 
 <div class="mt-4 flex flex-col gap-3 rounded-2xl border-2 border-dashed border-brand-orange/40 bg-brand-peach-soft/40 p-3.5" data-test="premium-vouchers">
@@ -48,65 +50,142 @@
     </form>
     @error('voucher') <p class="text-xs font-semibold text-red-600" data-test="voucher-error">{{ $message }}</p> @enderror
 
-    {{-- Gacha / tebak kotak --}}
+    {{-- Gacha: an extra discount ("diskon tambahan") that stacks with the voucher and the referral code. --}}
+    @php
+        $weights = (array) config('voucher.spin_weights', []);
+        $weight_total = max(1, array_sum($weights));
+        $tier_of = fn (int $percent): string => $percent <= 0 ? 'zonk' : ($percent >= 12 ? 'legend' : ($percent >= 10 ? 'epic' : 'rare'));
+        $tier_names = ['zonk' => __('Zonk'), 'rare' => __('Rare'), 'epic' => __('Epic'), 'legend' => __('LEGENDARY')];
+    @endphp
     <div
         x-data="{
+            open: false,
+            phase: 'idle',
             game: 'gacha',
-            rolling: false,
             box: null,
+            result: null,
+            tier: 'rare',
+            sparks: [],
+            reduce: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            tierOf(p) { return p <= 0 ? 'zonk' : (p >= 12 ? 'legend' : (p >= 10 ? 'epic' : 'rare')) },
+            sleep(ms) { return new Promise((r) => setTimeout(r, this.reduce ? Math.min(ms, 150) : ms)) },
             async play(box = null) {
-                if (this.rolling) return;
-                this.box = box;
-                this.rolling = true;
+                if (this.phase !== 'idle' && this.phase !== 'done') return;
+                this.box = box; this.result = null; this.tier = 'rare'; this.open = true; this.phase = 'charge';
+                document.documentElement.classList.add('overflow-hidden');
                 window.skularSfx?.play?.('ai');
-                const wait = new Promise((resolve) => setTimeout(resolve, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 1500));
-                await Promise.all([wait, $wire.spin(this.game)]);
-                this.rolling = false;
-                window.skularSfx?.play?.($wire.spin_result > 0 ? 'unlock' : 'back');
+                navigator.vibrate?.([30, 60, 30, 60, 30]);
+                const call = $wire.spin(this.game);
+                await this.sleep(900);
+                await call;
+                this.result = $wire.spin_result ?? 0;
+                this.tier = this.tierOf(this.result);
+                // The orb hints the rarity before the burst, like a lucky draw.
+                window.skularSfx?.play?.(this.tier === 'zonk' ? 'tap' : 'select');
+                await this.sleep(this.tier === 'legend' ? 1700 : 1200);
+                this.phase = 'flash';
+                navigator.vibrate?.(this.tier === 'zonk' ? 20 : [80, 40, 160]);
+                await this.sleep(260);
+                this.sparks = this.tier === 'zonk' || this.reduce ? [] : Array.from({ length: this.tier === 'legend' ? 42 : 26 }, (_, i) => ({
+                    id: i + '-' + Date.now(),
+                    dx: (Math.cos(i * 2.4) * (140 + Math.random() * 180)).toFixed(0) + 'px',
+                    dy: (Math.sin(i * 2.4) * (140 + Math.random() * 180)).toFixed(0) + 'px',
+                    hue: ['var(--color-brand-amber)', 'var(--color-coral)', 'var(--color-brand-teal)', '#fff'][i % 4],
+                    delay: (Math.random() * 0.25).toFixed(2) + 's',
+                }));
+                this.phase = 'reveal';
+                window.skularSfx?.play?.(this.tier === 'zonk' ? 'back' : (this.tier === 'legend' ? 'success' : 'unlock'));
+            },
+            close() {
+                this.open = false; this.phase = 'idle'; this.sparks = [];
+                document.documentElement.classList.remove('overflow-hidden');
             },
         }"
-        class="rounded-2xl bg-white p-3 ring-1 ring-brand-line"
+        x-on:keydown.escape.window="open && phase === 'reveal' && close()"
+        class="relative overflow-hidden rounded-2xl bg-brand-ink p-4 text-white"
         data-test="voucher-game"
     >
-        <div class="flex items-center justify-between gap-2">
-            <p class="font-display text-sm font-black text-brand-ink">{{ __('Main buat diskon tambahan') }}</p>
-            <span class="num rounded-full bg-brand-ink px-2 py-0.5 font-display text-[0.6875rem] font-black text-white" data-test="spins-left">{{ __(':n/:max kesempatan', ['n' => $spins_left, 'max' => (int) config('voucher.spins_per_day', 3)]) }}</span>
-        </div>
-
-        <div class="mt-2 flex gap-1.5 text-xs font-display font-extrabold">
-            <button type="button" x-on:click="game = 'gacha'" :class="game === 'gacha' ? 'bg-brand-teal text-white' : 'bg-zinc-100 text-zinc-600'" class="rounded-full px-3 py-1">{{ __('Gacha') }}</button>
-            <button type="button" x-on:click="game = 'tebak'" :class="game === 'tebak' ? 'bg-brand-teal text-white' : 'bg-zinc-100 text-zinc-600'" class="rounded-full px-3 py-1">{{ __('Tebak kotak') }}</button>
-        </div>
-
-        <div class="mt-3 flex min-h-28 items-center justify-center">
-            {{-- Gacha capsule --}}
-            <button type="button" x-show="game === 'gacha'" x-on:click="play()" :disabled="rolling || {{ $spins_left > 0 ? 'false' : 'true' }}" data-sfx="none" class="group flex flex-col items-center gap-1.5 disabled:opacity-50" data-test="spin-gacha">
-                <span class="grid size-20 place-items-center rounded-full sk-grad-sunrise text-brand-ink shadow-[0_5px_0_var(--color-brand-gold-edge)]" :class="rolling && 'sk-gacha-shake'">
-                    <x-icons.app-icon name="gift" variant="s" class="size-9" />
-                </span>
-                <span class="font-display text-xs font-black text-brand-ink" x-text="rolling ? @js(__('Lagi dikocok…')) : @js(__('Kocok!'))"></span>
-            </button>
-
-            {{-- Tebak kotak: pick one of three --}}
-            <div x-cloak x-show="game === 'tebak'" class="flex gap-3">
-                @foreach ([0, 1, 2] as $index)
-                    <button type="button" x-on:click="play({{ $index }})" :disabled="rolling || {{ $spins_left > 0 ? 'false' : 'true' }}" data-sfx="none" class="grid size-16 place-items-center rounded-2xl sk-grad-ocean text-white shadow-[0_5px_0_var(--color-brand-teal-deep)] transition hover:-translate-y-1 disabled:opacity-50" :class="rolling && box === {{ $index }} && 'sk-gacha-shake'" data-test="spin-box">
-                        <x-icons.app-icon name="cube" variant="s" class="size-8" />
-                    </button>
-                @endforeach
+        <div class="sk-gacha-rays pointer-events-none absolute -inset-1/2 opacity-60" aria-hidden="true"></div>
+        <div class="relative flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <p class="font-display text-[0.6875rem] font-black tracking-wide text-brand-amber">{{ __('DISKON TAMBAHAN') }}</p>
+                    <p class="font-display text-base font-black">{{ __('Lucky Draw Skular') }}</p>
+                </div>
+                <span class="num rounded-full bg-white/15 px-2.5 py-1 font-display text-xs font-black" data-test="spins-left">{{ __(':n/:max tiket', ['n' => $spins_left, 'max' => (int) config('voucher.spins_per_day', 3)]) }}</span>
             </div>
+            <p class="text-xs text-white/75">{{ __('Bisa digabung sama voucher dan kode referral. Hasil terbaik otomatis kepasang, berlaku :hours jam.', ['hours' => (int) config('voucher.spin_valid_hours', 3)]) }}</p>
+
+            <div class="flex gap-1.5 font-display text-xs font-extrabold">
+                <button type="button" x-on:click="game = 'gacha'" :class="game === 'gacha' ? 'bg-brand-amber text-brand-ink' : 'bg-white/10 text-white/80'" class="rounded-full px-3 py-1" data-sfx="select">{{ __('Orb Hoki') }}</button>
+                <button type="button" x-on:click="game = 'tebak'" :class="game === 'tebak' ? 'bg-brand-amber text-brand-ink' : 'bg-white/10 text-white/80'" class="rounded-full px-3 py-1" data-sfx="select">{{ __('Tebak Peti') }}</button>
+            </div>
+
+            <div class="flex min-h-32 items-center justify-center">
+                <button type="button" x-show="game === 'gacha'" x-on:click="play()" @disabled($spins_left <= 0) data-sfx="none" class="sk-gacha-btn flex flex-col items-center rounded-[22px] px-8 py-4 text-brand-ink disabled:opacity-40 disabled:[animation:none]" data-test="spin-gacha">
+                    <span class="font-display text-2xl font-black">{{ __('TARIK!') }}</span>
+                    <span class="font-display text-[0.6875rem] font-extrabold">{{ __('1 tiket') }}</span>
+                </button>
+                <div x-cloak x-show="game === 'tebak'" class="flex gap-3">
+                    @foreach ([0, 1, 2] as $index)
+                        <button type="button" x-on:click="play({{ $index }})" @disabled($spins_left <= 0) data-sfx="none" class="sk-gacha-btn grid size-20 place-items-center rounded-2xl text-brand-ink transition hover:-translate-y-1 disabled:opacity-40" data-test="spin-box">
+                            <x-icons.app-icon name="gift" variant="s" class="size-9" />
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            @if ($boost)
+                <p class="rounded-xl bg-white/10 px-3 py-2 text-center text-sm font-semibold" data-test="boost-active">
+                    {{ __('Diskon tambahan :percent% aktif sampai :time.', ['percent' => $boost->percent, 'time' => $boost->expires_at?->locale('id')->translatedFormat('H:i')]) }}
+                    @if ($boost_discount > 0)
+                        <span class="block font-display text-base font-black text-brand-amber">{{ __('Hemat :amount, total jadi :total', ['amount' => Rupiah::format($boost_discount), 'total' => Rupiah::format($final_total)]) }}</span>
+                    @endif
+                </p>
+            @endif
+            @error('spin') <p class="text-center text-xs font-semibold text-coral">{{ $message }}</p> @enderror
+
+            <details class="text-xs text-white/70">
+                <summary class="cursor-pointer font-display font-bold">{{ __('Lihat peluang') }}</summary>
+                <ul class="mt-1.5 grid grid-cols-2 gap-1" data-test="gacha-odds">
+                    @foreach ($weights as $percent => $weight)
+                        <li class="flex justify-between rounded-lg bg-white/10 px-2 py-1"><span>{{ (int) $percent === 0 ? __('Zonk') : $tier_names[$tier_of((int) $percent)].' '.$percent.'%' }}</span><span class="num">{{ round($weight / $weight_total * 100) }}%</span></li>
+                    @endforeach
+                </ul>
+            </details>
         </div>
 
-        @if ($spin_result !== null)
-            <div x-show="! rolling" wire:key="spin-result-{{ $spins_left }}" class="sk-gacha-pop mt-1 rounded-xl px-3 py-2 text-center" data-test="spin-result">
-                @if ($spin_result > 0)
-                    <p class="font-display text-lg font-black text-brand-orange">{{ __('HOKI! Voucher :percent%', ['percent' => $spin_result]) }}</p>
-                    <p class="text-xs text-zinc-600">{{ __('Udah kepasang. Berlaku :hours jam, gas checkout sebelum hangus.', ['hours' => (int) config('voucher.spin_valid_hours', 3)]) }}</p>
-                @else
-                    <p class="font-display text-base font-black text-zinc-600">{{ __('Zonk, belum hoki. Coba lagi!') }}</p>
-                @endif
+        {{-- Full-screen stage --}}
+        <template x-teleport="body">
+            <div x-cloak x-show="open" class="sk-gacha-stage fixed inset-0 z-[90] flex flex-col items-center justify-center overflow-hidden text-white" :data-phase="phase" :data-tier="phase === 'reveal' || phase === 'flash' ? tier : (result !== null ? tier : 'rare')" role="dialog" aria-modal="true" aria-label="{{ __('Lucky Draw Skular') }}" data-test="gacha-stage">
+                <div class="sk-gacha-rays pointer-events-none absolute -inset-1/2" aria-hidden="true"></div>
+
+                <div x-show="phase === 'charge'" class="relative flex flex-col items-center gap-6">
+                    <p class="font-display text-sm font-black tracking-[0.3em] text-brand-amber" x-text="result === null ? 'MENGISI ENERGI…' : (tier === 'legend' ? 'AURA EMAS?!' : 'HAMPIR…')"></p>
+                    <div class="sk-gacha-orb size-36 rounded-full" :data-tier="result === null ? 'rare' : tier" aria-hidden="true"></div>
+                    <p class="font-display text-xs font-bold text-white/60">{{ __('Tahan napas…') }}</p>
+                </div>
+
+                <div x-show="phase === 'flash'" class="sk-gacha-flash pointer-events-none absolute inset-0 bg-white" aria-hidden="true"></div>
+
+                <div x-show="phase === 'reveal'" class="relative flex flex-col items-center gap-5 px-6 text-center">
+                    <template x-for="spark in sparks" :key="spark.id">
+                        <span class="sk-gacha-spark" :style="`--dx:${spark.dx};--dy:${spark.dy};background:${spark.hue};animation-delay:${spark.delay}`" aria-hidden="true"></span>
+                    </template>
+                    <p class="sk-gacha-title font-display text-3xl font-black tracking-wide sm:text-4xl" :class="tier === 'legend' ? 'text-brand-amber' : (tier === 'epic' ? 'text-coral' : (tier === 'rare' ? 'text-white' : 'text-white/70'))" x-text="({ zonk: 'Zonk!', rare: 'RARE!', epic: 'EPIC!!', legend: 'LEGENDARY!!!' })[tier]"></p>
+                    <div class="sk-gacha-card relative flex h-52 w-40 flex-col items-center justify-center gap-1 overflow-hidden rounded-[22px]" :data-tier="tier" :class="tier === 'zonk' ? 'text-brand-ink' : 'text-white'">
+                        <span class="sk-gacha-shine pointer-events-none absolute inset-0" x-show="tier !== 'zonk'" aria-hidden="true"></span>
+                        <span class="font-display text-xs font-black tracking-widest opacity-80" x-text="tier === 'zonk' ? 'COBA LAGI' : 'DISKON'"></span>
+                        <span class="num font-display text-6xl font-black drop-shadow" x-text="tier === 'zonk' ? ':(' : result + '%'"></span>
+                        <span class="font-display text-[0.6875rem] font-black" x-show="tier !== 'zonk'">{{ __('TAMBAHAN') }}</span>
+                    </div>
+                    <p class="max-w-xs text-sm text-white/80" x-text="tier === 'zonk' ? 'Belum hoki kali ini. Tiketmu masih ada? Gas lagi!' : 'Kepasang otomatis dan bisa digabung sama voucher. Berlaku {{ (int) config('voucher.spin_valid_hours', 3) }} jam, jangan sampai hangus!'"></p>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <x-actions.button type="button" x-on:click="close(); $nextTick(() => document.querySelector('[data-test=premium-checkout]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }))" x-show="tier !== 'zonk'" data-sfx="next">{{ __('Pakai sekarang') }}</x-actions.button>
+                        <x-actions.button type="button" variant="outline" x-on:click="close()" data-sfx="back">{{ __('Tutup') }}</x-actions.button>
+                    </div>
+                </div>
             </div>
-        @endif
-        @error('spin') <p class="mt-1 text-center text-xs font-semibold text-red-600">{{ $message }}</p> @enderror
+        </template>
     </div>
 </div>

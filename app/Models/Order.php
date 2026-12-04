@@ -29,12 +29,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $payment_type
  * @property CarbonImmutable|null $paid_at
  * @property int|null $user_voucher_id Voucher used for this order (revisi 2026-12-06); its discount is in discount_amount.
+ * @property int|null $gacha_voucher_id Gacha discount ("diskon tambahan") stacked on this order; also in discount_amount.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user
  * @property-read Product $product
  * @property-read User|null $referrer
  * @property-read UserVoucher|null $voucher
+ * @property-read UserVoucher|null $gachaVoucher
  */
 #[Fillable([
     'order_id',
@@ -50,6 +52,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'payment_type',
     'paid_at',
     'user_voucher_id',
+    'gacha_voucher_id',
 ])]
 class Order extends Model
 {
@@ -116,5 +119,15 @@ class Order extends Model
     public function voucher(): BelongsTo
     {
         return $this->belongsTo(UserVoucher::class, 'user_voucher_id');
+    }
+
+    /**
+     * Get the gacha discount stacked on this order, if any.
+     *
+     * @return BelongsTo<UserVoucher, $this>
+     */
+    public function gachaVoucher(): BelongsTo
+    {
+        return $this->belongsTo(UserVoucher::class, 'gacha_voucher_id');
     }
 }

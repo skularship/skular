@@ -23,6 +23,13 @@ use Illuminate\Validation\ValidationException;
 class VoucherService implements VoucherServiceInterface
 {
     /**
+     * Sources of a gacha / mini game win (an extra discount that stacks).
+     *
+     * @var array<int, string>
+     */
+    public const GACHA_SOURCES = ['gacha', 'tebak'];
+
+    /**
      * {@inheritDoc}
      */
     public function claim(User $user, string $code): UserVoucher
@@ -106,10 +113,39 @@ class VoucherService implements VoucherServiceInterface
     {
         return UserVoucher::query()
             ->where('user_id', $user->id)
+            ->whereNotIn('source', self::GACHA_SOURCES)
             ->usable()
             ->orderByDesc('percent')
             ->orderBy('expires_at')
             ->get();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function bestBoost(User $user): ?UserVoucher
+    {
+        return UserVoucher::query()
+            ->where('user_id', $user->id)
+            ->whereIn('source', self::GACHA_SOURCES)
+            ->usable()
+            ->orderByDesc('percent')
+            ->orderBy('expires_at')
+            ->first();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function forBoost(User $user, int $boost_id): UserVoucher
+    {
+        $boost = UserVoucher::query()->where('user_id', $user->id)->whereIn('source', self::GACHA_SOURCES)->find($boost_id);
+
+        if (! $boost instanceof UserVoucher || ! $boost->isUsable()) {
+            throw PaymentException::promoInvalid(__('Diskon gacha-mu udah hangus. Main lagi buat dapet yang baru ya.'));
+        }
+
+        return $boost;
     }
 
     /**
@@ -125,7 +161,7 @@ class VoucherService implements VoucherServiceInterface
      */
     public function forCheckout(User $user, int $voucher_id): UserVoucher
     {
-        $voucher = UserVoucher::query()->where('user_id', $user->id)->find($voucher_id);
+        $voucher = UserVoucher::query()->where('user_id', $user->id)->whereNotIn('source', self::GACHA_SOURCES)->find($voucher_id);
 
         if (! $voucher instanceof UserVoucher || ! $voucher->isUsable()) {
             throw PaymentException::promoInvalid(__('Voucher ini udah nggak berlaku. Pilih voucher lain ya.'));
@@ -139,11 +175,13 @@ class VoucherService implements VoucherServiceInterface
      */
     public function markUsed(Order $order): void
     {
-        if ($order->user_voucher_id === null) {
+        $ids = array_values(array_filter([$order->user_voucher_id, $order->gacha_voucher_id]));
+
+        if ($ids === []) {
             return;
         }
 
-        UserVoucher::query()->whereKey($order->user_voucher_id)->whereNull('used_at')->update(['used_at' => CarbonImmutable::now()]);
+        UserVoucher::query()->whereKey($ids)->whereNull('used_at')->update(['used_at' => CarbonImmutable::now()]);
     }
 
     /**

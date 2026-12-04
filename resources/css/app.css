@@ -2499,3 +2499,163 @@ html[data-density='large'] {
         transform: translate3d(0, -4px, 0) rotate(-1deg);
     }
 }
+
+/* Gacha stage (Toko, revisi 2026-12-06): full-screen draw in the spirit of mobile game lucky draws. Rarity colors
+   come from brand tokens only: rare = teal, epic = coral, legend = gold, zonk = sand. Motion is off under
+   prefers-reduced-motion (the result still shows, without the show). */
+.sk-gacha-stage {
+    background: radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--color-brand-teal) 55%, var(--color-brand-ink)) 0%, var(--color-brand-ink) 62%);
+}
+
+.sk-gacha-stage[data-tier='legend'] {
+    background: radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--color-brand-gold) 60%, var(--color-brand-ink)) 0%, var(--color-brand-ink) 66%);
+}
+
+.sk-gacha-stage[data-tier='epic'] {
+    background: radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--color-coral) 58%, var(--color-brand-ink)) 0%, var(--color-brand-ink) 64%);
+}
+
+.sk-gacha-rays {
+    background: repeating-conic-gradient(from 0deg, color-mix(in oklab, var(--color-brand-amber) 38%, transparent) 0deg 7deg, transparent 7deg 22deg);
+    mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+}
+
+.sk-gacha-orb {
+    background: radial-gradient(circle at 35% 30%, #fff 0%, var(--color-brand-amber) 22%, var(--color-brand-gold) 52%, var(--color-brand-gold-edge) 100%);
+    box-shadow: 0 0 40px 8px color-mix(in oklab, var(--color-brand-amber) 70%, transparent), inset 0 -10px 24px color-mix(in oklab, var(--color-brand-ink) 35%, transparent);
+}
+
+.sk-gacha-orb[data-tier='rare'] {
+    background: radial-gradient(circle at 35% 30%, #fff 0%, color-mix(in oklab, var(--color-brand-teal) 45%, #fff) 24%, var(--color-brand-teal) 60%, color-mix(in oklab, var(--color-brand-teal) 60%, var(--color-brand-ink)) 100%);
+    box-shadow: 0 0 40px 8px color-mix(in oklab, var(--color-brand-teal) 70%, transparent);
+}
+
+.sk-gacha-orb[data-tier='epic'] {
+    background: radial-gradient(circle at 35% 30%, #fff 0%, color-mix(in oklab, var(--color-coral) 45%, #fff) 24%, var(--color-coral) 60%, color-mix(in oklab, var(--color-coral) 60%, var(--color-brand-ink)) 100%);
+    box-shadow: 0 0 46px 10px color-mix(in oklab, var(--color-coral) 70%, transparent);
+}
+
+.sk-gacha-card {
+    background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--color-brand-amber) 55%, #fff) 0%, var(--color-brand-gold) 58%, var(--color-brand-gold-edge) 100%);
+    box-shadow: 0 0 60px 6px color-mix(in oklab, var(--color-brand-amber) 65%, transparent), 0 8px 0 var(--color-brand-gold-edge);
+}
+
+.sk-gacha-card[data-tier='rare'] {
+    background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--color-brand-teal) 35%, #fff) 0%, var(--color-brand-teal) 70%);
+    box-shadow: 0 0 50px 4px color-mix(in oklab, var(--color-brand-teal) 60%, transparent), 0 8px 0 color-mix(in oklab, var(--color-brand-teal) 60%, var(--color-brand-ink));
+}
+
+.sk-gacha-card[data-tier='epic'] {
+    background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--color-coral) 35%, #fff) 0%, var(--color-coral) 70%);
+    box-shadow: 0 0 56px 6px color-mix(in oklab, var(--color-coral) 60%, transparent), 0 8px 0 color-mix(in oklab, var(--color-coral) 60%, var(--color-brand-ink));
+}
+
+.sk-gacha-card[data-tier='zonk'] {
+    background: var(--color-brand-sand, #efe6d8);
+    box-shadow: 0 8px 0 color-mix(in oklab, var(--color-brand-ink) 25%, transparent);
+}
+
+.sk-gacha-shine {
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.75) 48%, transparent 66%);
+}
+
+.sk-gacha-spark {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-brand-amber);
+}
+
+.sk-gacha-btn {
+    background: radial-gradient(circle at 50% 20%, color-mix(in oklab, var(--color-brand-amber) 60%, #fff) 0%, var(--color-brand-gold) 55%, var(--color-brand-gold-edge) 100%);
+    box-shadow: 0 6px 0 var(--color-brand-gold-edge), 0 0 26px color-mix(in oklab, var(--color-brand-amber) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-gacha-rays {
+        animation: sk-gacha-spin 9s linear infinite;
+    }
+
+    .sk-gacha-stage[data-phase='charge'] .sk-gacha-rays {
+        animation-duration: 1.4s;
+    }
+
+    .sk-gacha-stage[data-phase='charge'] .sk-gacha-orb {
+        animation: sk-gacha-charge 0.18s ease-in-out infinite alternate, sk-gacha-grow 2.2s ease-in forwards;
+    }
+
+    .sk-gacha-orb {
+        animation: sk-gacha-float 2.4s ease-in-out infinite;
+    }
+
+    .sk-gacha-flash {
+        animation: sk-gacha-flash 0.7s ease-out forwards;
+    }
+
+    .sk-gacha-card {
+        animation: sk-gacha-flip 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
+    }
+
+    .sk-gacha-shine {
+        animation: sk-gacha-sweep 1.6s ease-in-out 0.6s infinite;
+    }
+
+    .sk-gacha-spark {
+        animation: sk-gacha-burst 1.2s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+    }
+
+    .sk-gacha-btn {
+        animation: sk-gacha-breathe 1.6s ease-in-out infinite;
+    }
+
+    .sk-gacha-title {
+        animation: sk-gacha-slam 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.4) 0.35s backwards;
+    }
+}
+
+@keyframes sk-gacha-spin {
+    to { rotate: 360deg; }
+}
+
+@keyframes sk-gacha-float {
+    50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes sk-gacha-charge {
+    from { translate: -3px 1px; }
+    to { translate: 3px -1px; }
+}
+
+@keyframes sk-gacha-grow {
+    to { scale: 1.35; }
+}
+
+@keyframes sk-gacha-flash {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes sk-gacha-flip {
+    from { opacity: 0; transform: perspective(700px) rotateY(180deg) scale(0.3); }
+}
+
+@keyframes sk-gacha-sweep {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(120%); }
+}
+
+@keyframes sk-gacha-burst {
+    from { opacity: 1; transform: translate3d(-50%, -50%, 0) rotate(0deg); }
+    to { opacity: 0; transform: translate3d(calc(-50% + var(--dx)), calc(-50% + var(--dy)), 0) rotate(540deg); }
+}
+
+@keyframes sk-gacha-breathe {
+    50% { transform: scale(1.06); }
+}
+
+@keyframes sk-gacha-slam {
+    from { opacity: 0; transform: scale(2.4); }
+}

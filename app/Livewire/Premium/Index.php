@@ -124,7 +124,14 @@ class Index extends Component
         }
 
         try {
-            $order = $checkout->start($user, $this->selected, $this->promo, reuse_pending: ! $this->needs_fresh_order, voucher_id: $this->voucher_id);
+            $order = $checkout->start(
+                $user,
+                $this->selected,
+                $this->promo,
+                reuse_pending: ! $this->needs_fresh_order,
+                voucher_id: $this->voucher_id,
+                boost_id: app(VoucherServiceInterface::class)->bestBoost($user)?->id,
+            );
         } catch (PaymentException $exception) {
             $this->error = $exception->getMessage();
 
@@ -190,12 +197,9 @@ class Index extends Component
             return;
         }
 
+        // A gacha win is an extra discount: it stacks with the voucher and the referral code and the best one
+        // still valid is applied by itself, so nothing else is unpicked here.
         $this->spin_result = $voucher?->percent ?? 0;
-
-        if ($voucher instanceof UserVoucher) {
-            $this->voucher_id = $voucher->id;
-            $this->promo = '';
-        }
     }
 
     /**
@@ -251,6 +255,7 @@ class Index extends Component
             : 0;
         $promo_discount = 0;
         $promo_error = null;
+        $boost = $user instanceof User ? $vouchers->bestBoost($user) : null;
 
         if ($user !== null && trim($this->promo) !== '') {
             $quote = $pricing->quote($this->selected);
@@ -261,6 +266,11 @@ class Index extends Component
                 $promo_error = $exception->getMessage();
             }
         }
+
+        // Discounts in the same order as CheckoutService::start(): referral or voucher first, then the gacha boost.
+        $base_amount = $pricing->quote($this->selected)?->amount ?? 0;
+        $after_first = max(0, $base_amount - ($promo_discount > 0 ? $promo_discount : $voucher_discount));
+        $boost_discount = $boost instanceof UserVoucher ? $vouchers->discount($boost, $after_first) : 0;
 
         $view = view('livewire.premium.index', [
             'in_app' => $user !== null,
@@ -274,6 +284,9 @@ class Index extends Component
             'wallet' => $wallet,
             'picked_voucher' => $picked,
             'voucher_discount' => $voucher_discount,
+            'boost' => $boost,
+            'boost_discount' => $boost_discount,
+            'final_total' => $after_first - $boost_discount,
             'spins_left' => $user instanceof User ? $vouchers->spinsLeft($user) : 0,
             'effort' => $user instanceof User ? $this->effort($user) : null,
             'limits' => [

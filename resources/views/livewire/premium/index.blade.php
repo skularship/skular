@@ -366,6 +366,18 @@
                         @endif
                     @endauth
 
+                    @auth
+                        @if ($current && $final_total < $current->amount)
+                            <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-brand-ink px-4 py-3 text-white" data-test="final-total">
+                                <span class="font-display text-sm font-bold">{{ __('Total bayar') }}</span>
+                                <span class="text-end">
+                                    <s class="num block text-xs text-white/60">{{ Rupiah::format($current->amount) }}</s>
+                                    <span class="num font-display text-xl font-black text-brand-amber">{{ Rupiah::format($final_total) }}</span>
+                                </span>
+                            </div>
+                        @endif
+                    @endauth
+
                     @if ($error)
                         <p class="mt-4 rounded-2xl bg-red-50 px-4 py-2 text-sm text-red-700" role="alert">{{ $error }}</p>
                     @endif

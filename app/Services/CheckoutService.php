@@ -45,7 +45,7 @@ class CheckoutService implements CheckoutServiceInterface
      *
      * @throws PaymentException When the plan is not for sale or Midtrans cannot start the payment.
      */
-    public function start(User $user, string $product_code, ?string $promo_code = null, bool $reuse_pending = true, ?int $voucher_id = null): Order
+    public function start(User $user, string $product_code, ?string $promo_code = null, bool $reuse_pending = true, ?int $voucher_id = null, ?int $boost_id = null): Order
     {
         $product = $this->pricing->product($product_code);
         $quote = $this->pricing->quote($product_code);
@@ -80,12 +80,23 @@ class CheckoutService implements CheckoutServiceInterface
             $discount += $voucher_discount;
         }
 
+        // The gacha win is an extra discount on what is left, stacking with the voucher and the referral code.
+        $boost = null;
+
+        if ($boost_id !== null) {
+            $boost = $this->vouchers->forBoost($user, $boost_id);
+            $boost_discount = $this->vouchers->discount($boost, $amount);
+            $amount -= $boost_discount;
+            $discount += $boost_discount;
+        }
+
         $reusable = ! $reuse_pending ? null : Order::query()
             ->where('user_id', $user->id)
             ->where('product_id', $product->id)
             ->where('amount', $amount)
             ->where('promo_code', $referral?->code)
             ->where('user_voucher_id', $voucher?->id)
+            ->where('gacha_voucher_id', $boost?->id)
             ->where('status', OrderStatus::Pending)
             ->whereNotNull('snap_token')
             ->where('created_at', '>=', now()->subMinutes(self::REUSE_MINUTES))
@@ -105,6 +116,7 @@ class CheckoutService implements CheckoutServiceInterface
             'referrer_user_id' => $referral?->user_id,
             'discount_amount' => $discount,
             'user_voucher_id' => $voucher?->id,
+            'gacha_voucher_id' => $boost?->id,
             'status' => OrderStatus::Pending,
         ]);
 

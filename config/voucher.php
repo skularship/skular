@@ -9,7 +9,10 @@ return [
     'min_percent' => 5,
     'max_percent' => 15,
 
-    // Gacha / mini game at checkout: chances per day per account, and how long a won voucher lasts.
+    // Lucky Draw at checkout (revisi 2026-12-06): an extra discount ("diskon tambahan") that stacks with a claimed
+    // voucher and a referral code, meant to replace the launching campaign (leave PRICING_LAUNCHING_UNTIL empty).
+    // Worst case per order = voucher max_percent, then this on what is left: check the plan margins.
+    // Chances per day per account, and how long a win lasts.
     'spins_per_day' => 3,
     'spin_valid_hours' => 3,
 
@@ -23,6 +26,6 @@ return [
         15 => 3,
     ],
 
-    // A voucher and a referral code cannot be combined in one order.
+    // A claimed voucher and a referral code cannot be combined in one order (the gacha discount always stacks).
     'stack_with_referral' => false,
 ];
