@@ -36,7 +36,23 @@ class ScholarshipFactory extends Factory
             'verification_date' => now()->addDays(fake()->numberBetween(130, 220)),
             'note' => fake()->sentence(),
             'status' => ScholarshipStatus::Active,
+            'requires_essay' => true,
+            'requires_interview' => true,
+            'requires_language_test' => true,
+            'video_url' => null,
         ];
+    }
+
+    /**
+     * Indicate a document-only selection: no essay, no interview, no language test.
+     */
+    public function berkasOnly(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'requires_essay' => false,
+            'requires_interview' => false,
+            'requires_language_test' => false,
+        ]);
     }
 
     /**

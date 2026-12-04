@@ -1,6 +1,8 @@
 {{-- "Beasiswa Saya" tracker (App\Livewire\Scholarships\Tracker): status, proof upload and result per selected scholarship. --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
-    <x-scholarships.tabs active="mine" />
+    <a href="{{ route('scholarships.index') }}" wire:navigate class="inline-flex w-fit items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-sfx="back">
+        <x-icons.app-icon name="arrow-left" class="size-4" />{{ __('Kembali ke Beasiswa') }}
+    </a>
 
     <x-ui.page-hero
         tone="amber"
@@ -9,7 +11,7 @@
         :sub="__('Udah daftar di situs penyelenggara? Upload bukti submit-nya di sini, terus update hasilnya pas pengumuman keluar ya.')"
     >
         <x-slot:actions>
-            <x-actions.link-button :href="route('profiling.recommendation')" wire:navigate variant="outline" icon="magnifying-glass">
+            <x-actions.link-button :href="route('scholarships.index').'#rekomendasi'" wire:navigate variant="outline" icon="magnifying-glass">
                 {{ __('Tambah beasiswa') }}
             </x-actions.link-button>
         </x-slot:actions>
@@ -21,7 +23,7 @@
             :title="__('Belum ada beasiswa yang kamu pilih')"
             :description="__('Pilih beasiswa dari rekomendasi dulu supaya kamu bisa mencatat pendaftaran dan hasilnya di sini.')"
             :action-label="__('Lihat rekomendasi')"
-            :action-url="route('profiling.recommendation')"
+            :action-url="route('scholarships.index').'#rekomendasi'"
             action-icon-trailing="arrow-right"
             data-test="tracker-empty"
         />

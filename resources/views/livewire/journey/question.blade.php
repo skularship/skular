@@ -14,6 +14,11 @@
             <p class="mt-3 text-[15px] text-body">{{ __('Selesaikan langkah sebelumnya dulu. Jawabanmu di sana jadi bahan langkah ini.') }}</p>
             <x-actions.link-button class="mt-6" :href="route('journey.index')" wire:navigate variant="outline">{{ __('Ke Kenali diri') }}</x-actions.link-button>
         </div>
+
+        {{-- A locked step can still be peeked at: what it is for and what the mentee gets. --}}
+        @if ($path_step !== null)
+            <x-journey.why :step="$path_step" :open="true" class="text-left" />
+        @endif
     @else
         <x-ui.page-hero
             :tone="$tone"
@@ -52,6 +57,10 @@
                 @endforeach
             </div>
         </x-ui.page-hero>
+
+        @if ($index === 0 && $path_step !== null)
+            <x-journey.why :step="$path_step" class="mt-4" />
+        @endif
 
         <div class="mt-5">
             @include('livewire.journey.partials.answer-card', [

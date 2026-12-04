@@ -9,7 +9,7 @@
 | Pengalaman with STAR+L, Jagoan), Langkah 2 (Peta diri: Ikigai, SWOT,
 | Benang merah), Langkah 3A (Arah, required) and 3B (Rencana kontribusi,
 | optional), Langkah 5 (Wawancara), plus the per-scholarship steps (berkas,
-| esai per blok = Langkah 4, tes).
+| esai per blok, tes) and the Daftar path texts ('path').
 |
 | Every visible text here is the DEFAULT. Admin Product can override any of
 | it in place on the mentee pages (content_overrides, see
@@ -459,6 +459,88 @@ return [
                     'prompts' => [],
                 ],
             ],
+        ],
+    ],
+
+    /*
+    | The Daftar path (revisi 2026-12-04 malam). Langkah 1-3 ("cerita", "nyambung", "mimpi") are shared by every
+    | scholarship that asks for an essay/motlet or an interview; the rest is per scholarship and only shown when the
+    | scholarship needs it (scholarships.requires_*). "why" explains in plain words why the step is worth doing,
+    | "inside" what the mentee will do, "result" what they get; all three stay folded until tapped. Admin Product can
+    | override every text in place (ui:langkah.{key}.{field}).
+    */
+    'path' => [
+        'cerita' => [
+            'title' => 'Ceritain Pengalaman Kamu',
+            'subtitle' => 'Kumpulin 5 pengalaman, lalu pilih 3 jagoanmu',
+            'why' => 'Juri nggak bisa kenal kamu dari IPK. Mereka kenal kamu dari cerita. Kumpulin ceritanya sekarang, nanti esai dan wawancara tinggal ambil dari sini, jadi kamu nggak mulai dari kertas kosong.',
+            'inside' => '5 pengalaman dengan pola Situasi, Tugas, Aksi, Hasil, Pelajaran. Sekitar 5 menit per pengalaman, lalu pilih 3 sampai 6 jagoan.',
+            'result' => 'Bank cerita yang siap dipakai ulang di esai, CV, dan wawancara semua beasiswamu.',
+            'icon' => 'map',
+        ],
+        'nyambung' => [
+            'title' => 'Jadikan Cerita yang Nyambung',
+            'subtitle' => 'Temukan benang merahmu lewat Ikigai dan SWOT',
+            'why' => 'Pengalaman yang banyak tapi tercecer bikin juri bingung kamu itu siapa. Di sini kamu cari benang merahnya, biar semua ceritamu mengarah ke satu sosok yang jelas dan gampang diingat.',
+            'inside' => '9 pertanyaan singkat: apa yang kamu suka, apa yang kamu jago, kekuatan dan tantanganmu, lalu benang merahnya.',
+            'result' => 'Satu benang merah: dari mana kamu, sekarang di mana, dan mau ke mana.',
+            'icon' => 'light-bulb',
+        ],
+        'mimpi' => [
+            'title' => 'Kamu, Mau Jadi Apa?',
+            'subtitle' => 'Arah 10 tahun dan kontribusi nyatamu',
+            'why' => 'Pemberi beasiswa itu lagi investasi. Mereka pengin tahu uangnya bakal jadi apa. Jawaban yang jelas di sini jadi bagian paling kuat di esai dan wawancaramu.',
+            'inside' => '5 pertanyaan tentang arahmu. Untuk beasiswa S2/S3 ditambah rencana kontribusi yang terukur.',
+            'result' => 'Kalimat arah dan rencana kontribusi yang punya nama, angka, dan waktu.',
+            'icon' => 'flag',
+        ],
+        'berkas' => [
+            'title' => 'Persiapkan Berkasnya',
+            'subtitle' => 'Kenali beasiswanya, lalu siapkan berkas satu per satu',
+            'why' => 'Banyak pendaftar gugur bukan karena kurang hebat, tapi karena berkasnya kurang atau telat. Beresin ini dulu, sisanya jadi jauh lebih tenang.',
+            'inside' => 'Info umum beasiswa, video materi (kalau ada), dan checklist berkas. Dokumen yang sudah ada di Vault langsung tercentang.',
+            'result' => 'Semua berkas siap sebelum tenggat.',
+            'icon' => 'document-text',
+        ],
+        'esai' => [
+            'title' => 'Tulis Esai / Motlet-mu',
+            'subtitle' => 'Ikuti panduan struktur, blok demi blok',
+            'why' => 'Esai itu satu-satunya tempat juri dengar suaramu sebelum ketemu kamu. Bahannya sudah kamu kumpulkan di langkah sebelumnya, jadi di sini kamu tinggal merangkai.',
+            'inside' => '6 blok: hook, perkenalan, masalah, bukti, kontribusi, dan penutup. Tiap blok ada contoh dan bahannya.',
+            'result' => 'Draf esai utuh dengan kata-katamu sendiri.',
+            'icon' => 'pencil',
+        ],
+        'tes' => [
+            'title' => 'Siapkan Skor Bahasamu',
+            'subtitle' => 'Jadwal latihan mundur dari tenggat',
+            'why' => 'Hasil tes bahasa butuh waktu buat keluar. Kalau telat ikut tes, berkas lain yang sudah siap jadi sia-sia.',
+            'inside' => 'Rencana latihan sekitar 9 minggu dan tempat mencatat skormu.',
+            'result' => 'Skor tes tercatat dan siap dilampirkan.',
+            'icon' => 'language',
+        ],
+        'wawancara' => [
+            'title' => 'Latihan Wawancara',
+            'subtitle' => 'Jawab pertanyaan yang paling sering keluar',
+            'why' => 'Wawancara itu ngecek apakah kamu sama dengan yang ada di berkasmu. Latihan pakai ceritamu sendiri bikin jawabanmu konsisten dan kamu nggak gampang gugup.',
+            'inside' => '5 pertanyaan yang hampir selalu keluar, dijawab pakai ceritamu sendiri.',
+            'result' => 'Jawaban siap pakai yang nyambung dengan esaimu.',
+            'icon' => 'chat-bubble-left-right',
+        ],
+        'kirim' => [
+            'title' => 'Kirim & Catat Hasilnya',
+            'subtitle' => 'Daftar di situs resminya, lalu catat di sini',
+            'why' => 'Skular nggak pernah daftar atas namamu. Kamu kirim sendiri di situs resminya, lalu catat di sini biar tiap tahap seleksi kepantau.',
+            'inside' => 'Tandai sudah kirim, lalu lapor hasil tiap tahap seleksi.',
+            'result' => 'Riwayat seleksi yang rapi, plus twibbon kalau kamu lolos.',
+            'icon' => 'paper-airplane',
+        ],
+        'pilih' => [
+            'title' => 'Pilih Beasiswamu',
+            'subtitle' => 'Simpan sampai 5 beasiswa sekaligus',
+            'why' => 'Tiap beasiswa minta langkah yang beda. Begitu kamu pilih, jalan ini menyesuaikan: cuma langkah yang beneran dibutuhkan yang muncul.',
+            'inside' => 'Rekomendasi sesuai profilmu dan semua beasiswa yang masih buka.',
+            'result' => 'Jalan persiapan khusus untuk tiap beasiswa pilihanmu.',
+            'icon' => 'academic-cap',
         ],
     ],
 

@@ -23,7 +23,7 @@ class MainNavigation
                 'label' => __('Daftar'),
                 'icon' => 'map',
                 'grad' => 'sk-grad-sunrise',
-                'pattern' => ['dashboard', 'journey.*', 'jalur.esai'],
+                'pattern' => ['dashboard', 'journey.*', 'jalur.*', 'checklist.*'],
             ],
             [
                 'key' => 'beasiswa',
@@ -31,7 +31,7 @@ class MainNavigation
                 'label' => __('Beasiswa'),
                 'icon' => 'academic-cap',
                 'grad' => 'sk-grad-ocean',
-                'pattern' => ['scholarships.*', 'profiling.recommendation', 'jalur.show', 'jalur.berkas', 'jalur.tes', 'checklist.*', 'twibbon.*'],
+                'pattern' => ['scholarships.*', 'profiling.recommendation', 'twibbon.*'],
             ],
             [
                 'key' => 'pengaturan',

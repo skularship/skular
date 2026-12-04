@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Enums\ApplicationResult;
 use App\Enums\ApplicationStatus;
+use App\Models\ApplicationStageResult;
+use App\Models\EssayBlock;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
@@ -106,6 +108,62 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
         $this->applyPrimary($user, $primary_id);
 
         return $added;
+    }
+
+    /**
+     * Take a scholarship out of the mentee's selection ("uncheck" on the Beasiswa page).
+     *
+     * Mentee data is an asset: only a selection without any preparation yet is removed (status Dipilih or
+     * Persiapan, no essay block, no test score, no checked or uploaded document, no reported stage). Untouched
+     * template checklist rows go with it. When the removed one was the primary scholarship, the next one by
+     * deadline becomes primary.
+     *
+     * @param  User  $user  The mentee.
+     * @param  int  $scholarship_id  The scholarship to remove.
+     *
+     * @throws ValidationException When the selection already holds preparation.
+     */
+    public function deselect(User $user, int $scholarship_id): void
+    {
+        DB::transaction(function () use ($user, $scholarship_id): void {
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+
+            $application = $user->scholarshipApplications()->where('scholarship_id', $scholarship_id)->lockForUpdate()->first();
+
+            if (! $application instanceof ScholarshipApplication) {
+                return;
+            }
+
+            if ($this->hasPreparation($application)) {
+                throw ValidationException::withMessages([
+                    'scholarship' => __('Persiapanmu di beasiswa ini sudah jalan, jadi nggak bisa dilepas biar datamu aman.'),
+                ]);
+            }
+
+            $was_primary = $application->is_primary;
+            $application->delete();
+
+            if ($was_primary) {
+                $next = $this->defaultPrimary($user);
+
+                if ($next instanceof ScholarshipApplication) {
+                    $next->forceFill(['is_primary' => true])->save();
+                }
+            }
+        });
+    }
+
+    /**
+     * Whether the mentee already prepared anything for this scholarship.
+     */
+    private function hasPreparation(ScholarshipApplication $application): bool
+    {
+        return ! in_array($application->status, [ApplicationStatus::Selected, ApplicationStatus::InProgress], true)
+            || filled($application->test_score)
+            || $application->submission_proof !== null
+            || $application->checklistItems()->where(fn ($query) => $query->where('is_done', true)->orWhereNotNull('vault_document_id'))->exists()
+            || EssayBlock::query()->where('scholarship_application_id', $application->id)->exists()
+            || ApplicationStageResult::query()->where('scholarship_application_id', $application->id)->exists();
     }
 
     /**
@@ -249,7 +307,9 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
         $this->authorizeOwnership($user, $application);
 
         DB::transaction(function () use ($user, $application): void {
-            $user->scholarshipApplications()->update(['is_primary' => false]);
+            // Clear the others only: clearing every row and then saving a model that was already primary in memory
+            // would write nothing and leave the mentee without a primary scholarship.
+            $user->scholarshipApplications()->whereKeyNot($application->id)->update(['is_primary' => false]);
             $application->forceFill(['is_primary' => true])->save();
         });
     }

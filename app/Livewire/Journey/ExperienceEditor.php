@@ -6,6 +6,7 @@ use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\XpServiceInterface;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Concerns\WritesWithAiHelp;
 use App\Models\JourneyExperience;
 use App\Models\User;
@@ -25,6 +26,7 @@ use Livewire\Component;
 #[Title('Kenali diri')]
 class ExperienceEditor extends Component
 {
+    use CelebratesSmallWins;
     use WritesWithAiHelp;
 
     /**
@@ -186,6 +188,7 @@ class ExperienceEditor extends Component
         }
 
         $this->dispatch('sfx', name: 'success');
+        $this->smallWin(__('Ceritamu makin lengkap!'));
         $this->goNext();
     }
 

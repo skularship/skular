@@ -34,6 +34,8 @@
         </div>
     </x-ui.page-hero>
 
+    <x-journey.why step="esai" />
+
     <div class="grid gap-5 lg:grid-cols-[300px_1fr]">
         <ol class="sk-rise space-y-2">
             @foreach ($essay['blocks'] as $key => $item)

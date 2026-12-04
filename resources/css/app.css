@@ -1404,6 +1404,227 @@
     }
 }
 
+/* Daftar path, revisi 2026-12-04 malam: nodes pop in one after another (also after a scholarship switch, because
+   the path is re-keyed), progress bars grow from the left, and the cloud band between the shared steps and the
+   scholarship steps drifts slowly and fades out at the top and bottom. Transform/opacity only. */
+.sk-clouds {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    /* Fade on all four sides: top/bottom for the elegant band, left/right so drifting clouds never show a cut edge. */
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent, black 30%, black 70%, transparent),
+        linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, transparent, black 30%, black 70%, transparent),
+        linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+    mask-composite: intersect;
+}
+
+.sk-clouds__layer {
+    position: absolute;
+    inset: 0 -20%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+}
+
+.sk-clouds__layer--back {
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-clouds__layer--back {
+        animation: sk-cloud-drift 26s ease-in-out infinite alternate;
+    }
+
+    .sk-clouds__layer--front {
+        animation: sk-cloud-drift 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .sk-clouds__label {
+        animation: sk-fade-up 0.6s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .sk-node-in {
+        animation: sk-node-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .sk-fade-up {
+        animation: sk-fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .sk-bar-fill {
+        animation: sk-bar-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+}
+
+@keyframes sk-cloud-drift {
+    from {
+        transform: translateX(-5%);
+    }
+    to {
+        transform: translateX(5%);
+    }
+}
+
+@keyframes sk-node-in {
+    from {
+        opacity: 0;
+        transform: scale(0.6) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes sk-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* The fill's final scale comes from its inline transform; the animation starts from zero. */
+@keyframes sk-bar-grow {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+/* Scholarship cards (livewire/scholarships/index): a checked card flies out of its list and pops into "Pilihanku";
+   an unchecked one leaves "Pilihanku" the same way. The classes are only added by Alpine/JS. */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-card-out {
+        transition:
+            transform 0.24s ease-in,
+            opacity 0.24s ease-in;
+        transform: translateY(-14px) scale(0.94);
+        opacity: 0;
+    }
+
+    .sk-card-in {
+        animation: sk-card-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .sk-sheet-up {
+        animation: sk-fade-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    /* Every tap gets a small press: buttons, button-like links and clickable cards. The individual "scale" property
+       keeps Tailwind's translate utilities intact. */
+    :where(button, [role='button'], a.sk-card, a.sk-btn-3d, label.sk-pressable, .sk-pressable):not(:disabled):active {
+        scale: 0.97;
+    }
+}
+
+@keyframes sk-card-in {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.9);
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Small win (resources/js/small-win.js): a pill that pops in under the header with a short sparkle burst after
+   every save, check or finished step. */
+.sk-win {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    left: 50%;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px 10px 12px;
+    border: 2px solid var(--color-brand-line);
+    border-radius: 999px;
+    background-color: white;
+    box-shadow: 0 4px 0 var(--color-brand-line);
+    color: var(--color-brand-ink);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 800;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.sk-win__icon {
+    position: relative;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 999px;
+    color: white;
+}
+
+.sk-win__spark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 999px;
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-win {
+        animation: sk-win-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .sk-win.is-leaving {
+        animation: sk-win-out 0.3s ease-in both;
+    }
+
+    .sk-win__spark {
+        animation: sk-win-spark 0.7s 0.15s ease-out both;
+    }
+}
+
+@keyframes sk-win-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -18px) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+@keyframes sk-win-out {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -14px) scale(0.92);
+    }
+}
+
+@keyframes sk-win-spark {
+    0% {
+        opacity: 1;
+        transform: rotate(var(--a)) translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(var(--a)) translateX(26px);
+    }
+}
+
 /* Onboarding product tour (x-onboarding.tour-overlay). The spotlight is a
    transparent box whose huge box-shadow dims everything around the target. */
 .sk-tour {

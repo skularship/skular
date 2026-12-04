@@ -6,6 +6,7 @@ use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Concerns\WritesWithAiHelp;
 use App\Livewire\Track\Concerns\LoadsOwnApplication;
 use App\Models\EssayBlock;
@@ -30,6 +31,7 @@ use Livewire\Component;
 #[Title('Esai')]
 class Essay extends Component
 {
+    use CelebratesSmallWins;
     use LoadsOwnApplication;
     use WritesWithAiHelp;
 
@@ -111,6 +113,10 @@ class Essay extends Component
         }
 
         $this->dispatch('sfx', name: $done ? 'check' : 'tap');
+
+        if ($done) {
+            $this->smallWin(__('Satu blok esai beres!'));
+        }
 
         if ($done) {
             $blocks = app(ScholarshipTrackServiceInterface::class)->essayBlocks($this->application());

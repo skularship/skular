@@ -35,10 +35,11 @@ class ProductTourService implements ProductTourServiceInterface
                 ['#mulai', 'Siap mulai?', 'Daftar gratis, isi Profil Diri, dan biar Skular yang urutin langkah persiapanmu.'],
             ],
             ProductTour::Scholarships => [
-                [null, 'Eksplor info beasiswa', 'Semua beasiswa yang bisa kamu kejar ngumpul di sini. Santai, lihat-lihat dulu aja.'],
+                [null, 'Semua beasiswa di satu halaman', 'Pilihanmu di paling atas, lalu rekomendasi buatmu, lalu semua beasiswa lain. Santai, lihat-lihat dulu aja.'],
                 ['[data-tour="match-cta"]', 'Biar Skular yang pilihin', 'Klik tombol ini, jawab 8 pertanyaan singkat, dan Skular bakal nyariin beasiswa yang paling klop sama profilmu.'],
-                ['[data-tour="scholarship-filters"]', 'Filter sesukamu', 'Saring berdasarkan jenjang, cakupan, atau lokasi studi. Klik "Hapus filter" buat balik lihat semuanya.'],
-                ['[data-test="scholarship-grid"]', 'Intip detailnya', 'Klik kartu beasiswa buat ngecek syarat lengkap, deadline, dan link ke situs resminya.'],
+                ['[data-tour="list"]', 'Rekomendasi buatmu', 'Kartu berbingkai ini paling cocok sama Profil Dirimu. Labelnya Sangat Cocok, Cocok, atau Kurang Cocok.'],
+                ['[data-tour="mine"]', 'Centang, langsung naik ke Pilihanku', 'Tekan tombol bulat di kartu buat masukin beasiswa ke Pilihanku (maksimal 5). Tiap beasiswa langsung dapat jalannya sendiri di Daftar.'],
+                ['[data-tour="scholarship-filters"]', 'Cari dan filter', 'Ketik nama beasiswa, atau buka Filter buat saring jenjang, cakupan, dan lokasi. Filternya rapi terlipat biar halamannya tetap lega.'],
             ],
             ProductTour::Profiling => [
                 [null, 'Lengkapi Profil Diri', 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan target studimu. Di halaman ini kamu juga bisa buka tab CV Saya kapan aja.'],
@@ -52,9 +53,10 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-test="confirm-selection"]', 'Simpan & gas', 'Begitu disimpan, lima langkah persiapanmu langsung siap di menu Daftar.'],
             ],
             ProductTour::Dashboard => [
-                ['[data-tour="dashboard-hero"]', 'Beasiswa utamamu', 'Banner ini nunjukin beasiswa yang lagi kamu kejar dan sisa waktunya. Berkas dan submit ada di tombol kanan.'],
-                ['[data-tour="lane"]', 'Lima langkah, satu jalan', 'Jejak pengalaman, SWOT & Ikigai, kontribusi, esai, lalu wawancara. Lingkaran yang menyala adalah langkahmu sekarang.'],
-                ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sampai 5. Ceritamu di lima langkah tadi dipakai ulang buat semuanya.'],
+                ['[data-tour="dashboard-hero"]', 'Ganti beasiswa di sini', 'Tiap kartu adalah beasiswa pilihanmu. Ketuk salah satu, jalannya langsung berganti. Langkah bertanda rantai progresnya sama di semua beasiswa.'],
+                ['[data-tour="lane"]', 'Satu jalan, langkah demi langkah', 'Tiga langkah pertama soal ceritamu, dipakai ulang buat semua beasiswa. Setelah awan, langkah khusus beasiswa ini, mulai dari Persiapkan Berkasnya.'],
+                [null, 'Yang terkunci boleh diintip', 'Ketuk langkah mana pun buat lihat isinya, gunanya, dan cara membukanya. Begitu langkah sebelumnya beres, langkah itu langsung terbuka.'],
+                ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sampai 5 di menu Beasiswa. Nggak semua beasiswa minta esai atau wawancara, jadi jalannya menyesuaikan.'],
                 ['[data-tour="main-nav"]', 'Cuma tiga menu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari dan kelola target, Pengaturan buat sisanya.'],
             ],
             ProductTour::KenaliDiri => [
@@ -67,6 +69,11 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-tour="ticket"]', 'Satu jalur, satu beasiswa', 'Setiap beasiswa pilihanmu punya jalurnya sendiri lengkap dengan tenggat dan tahap seleksi.'],
                 ['[data-tour="steps"]', 'Berkas, esai, dan tes', 'Kerjakan langkahnya satu per satu. Esai ditulis per blok, dan meter "Kata-katamu" membantu memastikan tulisannya tetap milikmu.'],
                 ['[data-tour="submit"]', 'Submit di situs resmi', 'Skular tidak mendaftarkanmu. Setelah submit di situs resmi beasiswa, tandai di sini lalu laporkan hasil tiap tahap.'],
+            ],
+            ProductTour::Berkas => [
+                ['[data-tour="why"]', 'Kenapa berkas duluan?', 'Buka lipatan ini buat tahu gunanya langkah ini. Berkas yang beres lebih awal bikin kamu nggak panik dekat tenggat.'],
+                ['[data-test="berkas-info"]', 'Kenali beasiswanya', 'Jenjang, tanggal, kuota, yang ditanggung, dan nilai yang dicari. Tetap cek syarat terbaru di situs resminya ya.'],
+                ['[data-tour="ring"]', 'Centang yang sudah siap', 'Dokumen yang sama dipakai lagi untuk beasiswa lain, jadi sekali siap, jalur lain ikut maju.'],
             ],
             ProductTour::Roadmap => [
                 ['[data-test="roadmap-active-fase"]', 'Fase yang lagi kamu garap', 'Kerjain modulnya berurutan ya. Begitu satu modul kelar, modul di bawahnya langsung kebuka.'],

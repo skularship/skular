@@ -81,10 +81,11 @@ test('the level and location filters narrow the list', function () {
 });
 
 test('the deadline sort puts the closest deadline first', function () {
+    // A mentee without Profil Diri sees no recommendations, so every scholarship stays in the catalog grid.
     catalogScholarship('Beasiswa Lambat', ['closing_date' => now()->addDays(40)->toDateString()]);
     catalogScholarship('Beasiswa Cepat', ['closing_date' => now()->addDays(3)->toDateString()]);
 
-    $component = Livewire::actingAs($this->mentee)->test(Index::class)->set('sort', 'deadline');
+    $component = Livewire::actingAs(User::factory()->create())->test(Index::class)->set('sort', 'deadline');
 
     $names = $component->viewData('scholarships')->pluck('scholarship_name')->all();
 
@@ -108,7 +109,7 @@ test('the catalog distinguishes initial, search, and filtered empty states', fun
 test('the catalog paginates nine scholarships per page', function () {
     collect(range(1, 12))->each(fn (int $i) => catalogScholarship('Beasiswa Halaman '.$i));
 
-    $component = Livewire::actingAs($this->mentee)->test(Index::class);
+    $component = Livewire::actingAs(User::factory()->create())->test(Index::class);
 
     $page = $component->viewData('scholarships');
 
@@ -204,18 +205,17 @@ test('a mentee without a profile sees the match card that opens profiling', func
         ->test(Index::class)
         ->assertSee('Bingung pilih yang mana?')
         ->assertSee('Cari beasiswa yang cocok untukku')
-        ->assertDontSee('Lihat rekomendasiku')
+        ->assertDontSeeHtml('data-test="recommendation-section"')
         ->call('findMatches')
         ->assertRedirect(route('profiling'));
 });
 
-test('a profiled mentee gets "Lihat rekomendasiku" instead of the match card', function () {
+test('a profiled mentee gets the recommendations instead of the match card', function () {
     Livewire::actingAs($this->mentee)
         ->test(Index::class)
         ->assertDontSee('Bingung pilih yang mana?')
-        ->assertSee('Lihat rekomendasiku')
         ->call('findMatches')
-        ->assertRedirect(route('profiling.recommendation'));
+        ->assertRedirect(route('scholarships.index').'#rekomendasi');
 });
 
 test('the catalog works without profiling and offers a visible clear-filter button', function () {

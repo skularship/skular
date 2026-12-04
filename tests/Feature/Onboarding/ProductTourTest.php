@@ -68,7 +68,7 @@ test('each journey page embeds its tour', function (string $route, string $tour)
         ->assertSee('data-tour-overlay="'.$tour.'"', false);
 })->with([
     'profiling' => ['profiling', 'profiling'],
-    'recommendation' => ['profiling.recommendation', 'recommendation'],
+    'scholarships' => ['scholarships.index', 'scholarships'],
     'dashboard' => ['dashboard', 'dashboard'],
     'tracker' => ['scholarships.tracker', 'tracker'],
     'kenali diri' => ['journey.index', 'kenali_diri'],
@@ -106,9 +106,10 @@ test('the guide lists every stage of the journey in order', function () {
         ->assertOk()
         ->assertSeeInOrder(array_map(
             fn (ProductTour $tour): string => $tour->label(),
-            array_values(array_filter(ProductTour::cases(), fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module], true))),
+            array_values(array_filter(ProductTour::cases(), fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module, ProductTour::Recommendation], true))),
         ))
         ->assertDontSee(ProductTour::Roadmap->label())
+        ->assertDontSee(ProductTour::Recommendation->label())
         ->assertSee('Hal penting yang perlu kamu tahu');
 });
 

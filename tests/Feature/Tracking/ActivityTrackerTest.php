@@ -8,7 +8,6 @@ use App\Enums\LocationScope;
 use App\Filament\Widgets\MenteeFunnel;
 use App\Livewire\Profiling\Wizard;
 use App\Livewire\Scholarships\Index;
-use App\Livewire\Scholarships\Recommendation;
 use App\Livewire\Scholarships\Show;
 use App\Models\ActivityLog;
 use App\Models\Cluster;
@@ -108,14 +107,13 @@ test('profiling records start and completion once', function () {
         ->and(trackedCount(ActivityName::ProfilingCompleted))->toBe(1);
 });
 
-test('saving the recommendation selection records it once', function () {
+test('checking a scholarship on Beasiswa records the selection once', function () {
     $mentee = User::factory()->profiled()->create(['level' => EducationLevel::S1, 'desired_location' => LocationScope::DalamNegeri]);
     $scholarship = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create(['scope' => LocationScope::DalamNegeri]);
 
     Livewire::actingAs($mentee)
-        ->test(Recommendation::class)
-        ->set('selected', [$scholarship->id])
-        ->call('confirmSelection');
+        ->test(Index::class)
+        ->call('toggle', $scholarship->id);
 
     expect(trackedCount(ActivityName::ScholarshipsSelected))->toBe(1);
 });

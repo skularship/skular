@@ -34,7 +34,6 @@ use App\Livewire\Premium\Index as PremiumIndex;
 use App\Livewire\Premium\Status as PremiumStatus;
 use App\Livewire\Profiling\Wizard;
 use App\Livewire\Scholarships\Index as ScholarshipsIndex;
-use App\Livewire\Scholarships\Recommendation;
 use App\Livewire\Scholarships\Show as ScholarshipShow;
 use App\Livewire\Scholarships\Tracker;
 use App\Livewire\Settings\Hub as SettingsHub;
@@ -95,7 +94,8 @@ Route::middleware($under_construction_middleware)->group(function () {
 
     Route::middleware(['auth', 'verified', 'legal.consent'])->group(function () {
         Route::livewire('profiling', Wizard::class)->name('profiling');
-        Route::livewire('profiling/recommendation', Recommendation::class)->name('profiling.recommendation');
+        // Recommendations live on the Beasiswa page now (revisi 2026-12-04 malam); old links land on its section.
+        Route::redirect('profiling/recommendation', '/scholarships#rekomendasi')->name('profiling.recommendation');
         Route::livewire('dashboard', Dashboard::class)->name('dashboard');
 
         // Kenali diri (ESTAFET flow): experiences with STAR+L, Jagoan, Langkah 2/3, Profil diri.

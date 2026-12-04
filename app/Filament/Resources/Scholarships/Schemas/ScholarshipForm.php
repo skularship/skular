@@ -7,6 +7,8 @@ use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
 use App\Enums\ScholarshipStatus;
 use App\Filament\Schemas\ListRepeater;
+use App\Models\Module;
+use Closure;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -118,6 +120,32 @@ class ScholarshipForm
                             ->maxValue(4294967295),
                     ])
                     ->columns(2),
+
+                Section::make('Tahap seleksi')
+                    ->description('Langkah yang muncul di jalan Daftar mentee untuk beasiswa ini. Tanpa esai/motlet dan wawancara, mentee langsung mulai dari "Persiapkan Berkasnya".')
+                    ->schema([
+                        Toggle::make('requires_essay')
+                            ->label('Ada esai / motivation letter')
+                            ->default(true),
+                        Toggle::make('requires_interview')
+                            ->label('Ada wawancara')
+                            ->default(true),
+                        Toggle::make('requires_language_test')
+                            ->label('Butuh skor tes bahasa')
+                            ->default(true),
+                        TextInput::make('video_url')
+                            ->label('Video materi beasiswa (opsional)')
+                            ->url()
+                            ->maxLength(500)
+                            ->rule(fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
+                                if (filled($value) && Module::youtubeVideoId((string) $value) === null) {
+                                    $fail('Gunakan link video YouTube, misalnya https://youtu.be/xxxxxxxxxxx.');
+                                }
+                            })
+                            ->helperText('Link YouTube. Tampil di bagian "Video materi beasiswa" saat mentee mulai Persiapkan Berkasnya.')
+                            ->columnSpanFull(),
+                    ])
+                    ->columns(3),
 
                 Section::make('Jadwal')
                     ->schema([

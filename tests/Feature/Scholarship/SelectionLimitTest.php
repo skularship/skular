@@ -3,7 +3,7 @@
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
-use App\Livewire\Scholarships\Recommendation;
+use App\Livewire\Scholarships\Index;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
@@ -72,18 +72,21 @@ test('duplicate selections are never stored twice', function () {
     expect($this->mentee->scholarshipApplications()->count())->toBe(1);
 });
 
-test('the recommendation page blocks a sixth pick with a clear message', function () {
+test('the Beasiswa page blocks a sixth pick with a clear message', function () {
     collect(range(1, 6))->each(fn (int $i) => openScholarship('Beasiswa '.$i));
 
-    $ids = Scholarship::query()->pluck('id')->all();
+    $ids = Scholarship::query()->orderBy('id')->pluck('id')->all();
+    $component = Livewire::actingAs($this->mentee)->test(Index::class);
 
-    Livewire::actingAs($this->mentee)
-        ->test(Recommendation::class)
-        ->set('selected', $ids)
-        ->call('confirmSelection')
-        ->assertHasErrors('selected');
+    foreach (array_slice($ids, 0, 5) as $id) {
+        $component->call('toggle', $id);
+    }
 
-    expect($this->mentee->scholarshipApplications()->count())->toBe(0);
+    $component->call('toggle', $ids[5])
+        ->assertDispatched('toast', variant: 'warning', text: 'Pilihanmu sudah 5. Lepas salah satu dulu ya.')
+        ->assertSeeHtml('data-test="limit-callout"');
+
+    expect($this->mentee->scholarshipApplications()->count())->toBe(5);
 });
 
 test('applications are ordered by the closest deadline with nulls last', function () {

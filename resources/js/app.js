@@ -25,6 +25,9 @@ import './journey';
 // Click sounds synthesised with Web Audio (window.skularSfx, Alpine $sfx), see resources/js/sfx.js.
 import './sfx';
 
+// Small wins after every save, check or finished step (window.skularSmallWin, Livewire "small-win"), see resources/js/small-win.js.
+import './small-win';
+
 // Two-way scroll reveal, page transition and pointer effects (x-reveal, x-scrub, ...), see resources/js/motion.js.
 import { prefersReducedMotion } from './motion';
 

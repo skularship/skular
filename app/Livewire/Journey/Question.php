@@ -5,6 +5,7 @@ namespace App\Livewire\Journey;
 use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Concerns\WritesWithAiHelp;
 use App\Models\JourneyAnswer;
 use App\Models\User;
@@ -24,6 +25,7 @@ use Livewire\Component;
 #[Title('Kenali diri')]
 class Question extends Component
 {
+    use CelebratesSmallWins;
     use WritesWithAiHelp;
 
     /**
@@ -82,6 +84,7 @@ class Question extends Component
         }
 
         $this->dispatch('sfx', name: 'success');
+        $this->smallWin(__('Satu jawaban lagi beres!'));
         $this->redirect($this->nextUrl(), navigate: true);
     }
 
@@ -160,6 +163,13 @@ class Question extends Component
             'open' => (bool) ($snapshot->unlocked[$question['step']] ?? false),
             'prereq' => $journey->prerequisites($snapshot, $this->key),
             'tone' => $tone,
+            // The Daftar step this question belongs to, for the "Kenapa langkah ini penting?" fold.
+            'path_step' => match ($question['step'] ?? '') {
+                'l2' => 'nyambung',
+                'l3a', 'l3b' => 'mimpi',
+                'l5' => 'wawancara',
+                default => null,
+            },
             'back' => $index > 0 ? route('journey.question', ['key' => $keys[$index - 1]]) : route('journey.index'),
             'save_label' => $index + 1 < count($keys) ? __('Lanjut') : __('Selesai langkah ini'),
             'ai_remaining' => $this->aiRemaining(),

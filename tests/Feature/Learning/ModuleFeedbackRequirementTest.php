@@ -178,5 +178,5 @@ test('the commitment is the last step of profiling for a mentee who has not agre
     Livewire::actingAs($newcomer)
         ->test(FeedbackCommitment::class)
         ->call('accept')
-        ->assertRedirect(route('profiling.recommendation'));
+        ->assertRedirect(route('scholarships.index').'#rekomendasi');
 });

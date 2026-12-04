@@ -342,6 +342,31 @@ Test: `DashboardRedesignTest` ditulis ulang, `RoadmapTest` dan `LibraryPageTest`
 `ProductTourTest`, `SharedCurriculumTest`, `QueryBudgetTest`, `TryoutPagesTest`, `SmokeTest`, `ProgressTest`,
 `LandingPageTest` disesuaikan. Belum dijalankan di lingkungan pengerjaan (PHP 8.5 tidak tersedia).
 
+## 9. Revisi 2026-12-04 malam: jalan per beasiswa, Beasiswa satu halaman, small win
+
+- **Nama langkah** (`config/journey.php` → `path`): Ceritain Pengalaman Kamu, Jadikan Cerita yang Nyambung, Kamu, Mau
+  Jadi Apa?, lalu langkah khusus: Persiapkan Berkasnya, Tulis Esai / Motlet-mu, Siapkan Skor Bahasamu, Latihan
+  Wawancara, Kirim & Catat Hasilnya. Tiap langkah punya "kenapa", "isinya", "yang kamu dapat" (bisa diedit Admin Product).
+- **Daftar**: kartu pengganti beasiswa (chip per beasiswa dengan sisa hari dan bar progres), jalan per beasiswa dari
+  `JourneyService::path()`. Langkah bersama ditandai ikon rantai dan progresnya sama di semua kartu. Pembatas awan
+  (`<x-journey.cloud-divider>`, mask fade atas-bawah, drift pelan) memisahkan langkah khusus. Node dibuka sebagai sheet;
+  langkah terkunci bisa diintip ("Intip isinya") lengkap dengan cara membukanya.
+- **Syarat per beasiswa** (Filament, *Tahap seleksi*): esai/motlet, wawancara, tes bahasa (default aktif) + video materi.
+  Beasiswa tanpa esai dan wawancara langsung mulai dari Persiapkan Berkasnya.
+- **Lipatan tertutup**: `<x-ui.fold>` dan `<x-journey.why>` di awal Kenali diri, Jagoan, Peta diri, pertanyaan pertama
+  Langkah 2/3/wawancara, Berkas (plus *Informasi umum beasiswa* dan *Video materi beasiswa*), Esai, Tes, Ringkasan jalur.
+- **Beasiswa satu halaman**: Pilihanku di atas, Rekomendasi berbingkai `sk-grad-sunrise`, lalu semua beasiswa. Centang
+  bulat = animasi keluar (`sk-card-out`) lalu kartu muncul di tempat baru (`sk-card-in`). Cari + tombol Filter (bottom
+  sheet di HP, drop-down di desktop) + chip filter aktif. Halaman Rekomendasi lama dan `<x-scholarships.tabs>` dihapus.
+- **Animasi & small win**: tekan = `scale: 0.97` global, bar progres tumbuh, node muncul bertahap, pil small win setelah
+  simpan jawaban, pengalaman, jagoan, skor tes, blok esai, berkas dicentang, dan beasiswa masuk Pilihanku. Semua mati di
+  `prefers-reduced-motion`.
+- **Perbaikan bug**: `setPrimary()` dulu bisa membuat mentee tanpa beasiswa utama bila model yang dipilih sudah utama di
+  memori (semua baris dikosongkan lalu `save()` tidak menulis apa pun). Sekarang hanya baris lain yang dikosongkan.
+
+Ditunda: pertanyaan wawancara "Kenapa beasiswa ini?" per beasiswa (5 pertanyaan `l5` masih bersama) dan "Pakai esai dari
+beasiswa lain".
+
 ## Keputusan
 
 1. CTA utama = `brand-gold` solid + edge `brand-gold-edge`, teks `brand-ink` (paling dekat dengan gradasi amber→oranye

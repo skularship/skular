@@ -1,4 +1,6 @@
-{{-- Berkas checklist of one track (App\Livewire\Track\Berkas), port of the ESTAFET BerkasView. --}}
+{{-- "Persiapkan Berkasnya" (App\Livewire\Track\Berkas), the first scholarship-specific step of Daftar (revisi
+     2026-12-04 malam): the "Kenapa langkah ini penting?" fold, two closed folds about the scholarship itself
+     (general information, and the material video when admin set one), then the berkas checklist. --}}
 @php
     $tones = [
         'otomatis' => ['text-leaf-ink', 'bg-leaf-soft text-leaf'],
@@ -6,6 +8,16 @@
         'khusus' => ['text-sky-ink', 'bg-sky-soft text-sky'],
     ];
     $total = max(1, count($items));
+    $scholarship = $application->scholarship;
+    $video = $scholarship->videoEmbedUrl();
+    $facts = array_filter([
+        __('Jenjang') => $scholarship->level->getLabel(),
+        __('Cakupan') => $scholarship->scope?->label(),
+        __('Lokasi studi') => $scholarship->location,
+        __('Pendaftaran dibuka') => $scholarship->opening_date?->locale('id')->translatedFormat('j F Y'),
+        __('Pendaftaran ditutup') => $scholarship->closing_date?->locale('id')->translatedFormat('j F Y'),
+        __('Perkiraan kuota') => $scholarship->estimated_quota ? number_format($scholarship->estimated_quota, 0, ',', '.') : null,
+    ], fn ($value): bool => filled($value));
 @endphp
 
 <div class="mx-auto w-full max-w-[760px]">
@@ -17,6 +29,56 @@
             </p>
         </div>
     </x-ui.page-hero>
+
+    <div class="mt-5 space-y-2.5" data-tour="berkas-intro">
+        <x-journey.why step="berkas" />
+
+        <x-ui.fold :title="__('Informasi umum beasiswa')" icon="information-circle" tone="ocean" data-test="berkas-info">
+            @if ($facts !== [])
+                <dl class="grid gap-2 sm:grid-cols-2">
+                    @foreach ($facts as $label => $value)
+                        <div class="rounded-2xl bg-brand-cream/70 px-3 py-2">
+                            <dt class="font-display text-xs font-bold text-zinc-500">{{ $label }}</dt>
+                            <dd class="text-sm font-semibold text-brand-ink">{{ $value }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
+            @endif
+
+            @if (filled($scholarship->key_benefits))
+                <p class="mt-3 font-display text-sm font-bold text-brand-ink">{{ __('Yang ditanggung') }}</p>
+                <ul class="mt-1 list-disc space-y-0.5 ps-5 text-sm">
+                    @foreach ($scholarship->key_benefits as $benefit)
+                        <li>{{ $benefit }}</li>
+                    @endforeach
+                </ul>
+            @endif
+
+            @if (filled($scholarship->values_sought))
+                <p class="mt-3 font-display text-sm font-bold text-brand-ink">{{ __('Nilai yang dicari') }}</p>
+                <div class="mt-1 flex flex-wrap gap-1.5">
+                    @foreach ($scholarship->values_sought as $value)
+                        <x-ui.pill variant="sky">{{ $value }}</x-ui.pill>
+                    @endforeach
+                </div>
+            @endif
+
+            <p class="mt-3 text-xs text-zinc-500">
+                {{ __('Ringkasan ini bisa berubah. Selalu cek syarat terbaru di sumbernya. Skular tidak berafiliasi dengan penyelenggara beasiswa.') }}
+                @if (filled($scholarship->link))
+                    <a href="{{ $scholarship->link }}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-brand-teal-deep hover:underline">{{ __('Situs resmi') }}</a>
+                @endif
+            </p>
+        </x-ui.fold>
+
+        @if ($video !== null)
+            <x-ui.fold :title="__('Video materi beasiswa')" icon="play-circle" tone="coral" data-test="berkas-video">
+                <div class="aspect-video overflow-hidden rounded-2xl bg-brand-ink/5">
+                    <iframe src="{{ $video }}" title="{{ __('Video materi :name', ['name' => $scholarship->scholarship_name]) }}" class="size-full" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </x-ui.fold>
+        @endif
+    </div>
 
     @foreach ($groups as $group)
         <section class="sk-rise mt-6">
@@ -64,6 +126,12 @@
     @endforeach
 
     <x-ui.cta-bar>
-        <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.esai', $application)" wire:navigate>{{ __('Lanjut ke esai') }}</x-actions.link-button>
+        @if ($scholarship->requires_essay)
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.esai', $application)" wire:navigate>{{ __('Lanjut ke esai') }}</x-actions.link-button>
+        @else
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('dashboard')" wire:navigate>{{ __('Kembali ke Daftar') }}</x-actions.link-button>
+        @endif
     </x-ui.cta-bar>
+
+    <livewire:onboarding.product-tour tour="berkas" />
 </div>

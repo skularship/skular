@@ -85,6 +85,58 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
      */
     public function progressFor(User $user, Collection $applications, bool $profile_complete): array
     {
+        $progress = [];
+
+        foreach ($this->berkasFor($user, $applications, $profile_complete) as $id => $row) {
+            $progress[$id] = $this->percentReady($row['items']);
+        }
+
+        return $progress;
+    }
+
+    /**
+     * Get what the Daftar path needs per Jalur, with a fixed number of queries: the share of berkas ready
+     * (Siap otomatis and Perlu kamu unggah; esai and tes are steps of their own; at most half while no document
+     * to upload is listed yet) and the finished essay blocks.
+     *
+     * @param  User  $user  The mentee who owns every Jalur.
+     * @param  Collection<int, ScholarshipApplication>  $applications  The mentee's Jalur with scholarship.
+     * @param  bool  $profile_complete  Whether Profil Diri is complete.
+     * @return array<int, array{berkas_percent: int, essay_done: int}> Application id => summary.
+     */
+    public function pathSummaries(User $user, Collection $applications, bool $profile_complete): array
+    {
+        $summaries = [];
+
+        foreach ($this->berkasFor($user, $applications, $profile_complete) as $id => $row) {
+            $documents = array_filter($row['items'], fn (array $item): bool => $item['type'] !== 'khusus');
+            $ready = count(array_filter($documents, fn (array $item): bool => $item['status'] === 'siap'));
+            $percent = $documents === [] ? 0 : (int) floor($ready / count($documents) * 100);
+
+            // Without a list of documents to upload the berkas are never really ready, only started.
+            if (! in_array('unggah', array_column($documents, 'type'), true)) {
+                $percent = min($percent, 50);
+            }
+
+            $summaries[$id] = [
+                'berkas_percent' => $percent,
+                'essay_done' => count(array_filter($row['blocks'], fn (EssayBlock $block): bool => $block->is_done)),
+            ];
+        }
+
+        return $summaries;
+    }
+
+    /**
+     * Build the berkas rows of many Jalur of one mentee with three queries.
+     *
+     * @param  User  $user  The mentee who owns every Jalur.
+     * @param  Collection<int, ScholarshipApplication>  $applications  The mentee's Jalur.
+     * @param  bool  $profile_complete  Whether Profil Diri is complete.
+     * @return array<int, array{items: array<int, array{id: string, label: string, type: string, source: string, status: string, step: string|null, item_id: int|null}>, blocks: array<string, EssayBlock>}>
+     */
+    private function berkasFor(User $user, Collection $applications, bool $profile_complete): array
+    {
         $ids = $applications->pluck('id')->all();
 
         if ($ids === []) {
@@ -111,23 +163,21 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             ->get()
             ->groupBy('scholarship_application_id');
 
-        $progress = [];
+        $rows = [];
 
         foreach ($applications as $application) {
             /** @var Collection<int, ChecklistItem> $items */
             $items = $checklists->get($application->id, collect());
+            /** @var array<string, EssayBlock> $application_blocks */
+            $application_blocks = $blocks->get($application->id, collect())->keyBy('block_key')->all();
 
-            $progress[$application->id] = $this->percentReady($this->buildBerkas(
-                $application,
-                $user,
-                $profile_complete,
-                $items,
-                $ready_labels,
-                $blocks->get($application->id, collect())->keyBy('block_key')->all(),
-            ));
+            $rows[$application->id] = [
+                'items' => $this->buildBerkas($application, $user, $profile_complete, $items, $ready_labels, $application_blocks),
+                'blocks' => $application_blocks,
+            ];
         }
 
-        return $progress;
+        return $rows;
     }
 
     /**
@@ -176,8 +226,15 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
         /** @var array<int, array{id: string, label: string, type: string, source: string, step?: string}> $config */
         $config = config('journey.berkas', []);
 
+        $scholarship = $application->scholarship;
+
         foreach ($config as $row) {
             if ($row['type'] !== 'otomatis') {
+                continue;
+            }
+
+            // Proof of achievement comes from the Jagoan, which a document-only scholarship never asks for.
+            if ($row['id'] === 'prestasi' && $scholarship !== null && ! $scholarship->needsStory()) {
                 continue;
             }
 
@@ -208,6 +265,12 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
 
         foreach ($config as $row) {
             if ($row['type'] !== 'khusus') {
+                continue;
+            }
+
+            // Only the special documents this scholarship asks for.
+            if ($scholarship !== null && (($row['step'] ?? null) === 'esai' && ! $scholarship->requires_essay
+                || ($row['step'] ?? null) === 'tes' && ! $scholarship->requires_language_test)) {
                 continue;
             }
 

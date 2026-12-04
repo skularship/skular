@@ -40,6 +40,8 @@
         </div>
     </x-ui.page-hero>
 
+    <x-journey.why step="nyambung" />
+
     <section class="sk-rise sk-rise-1 rounded-[28px] border-2 border-gold bg-white p-6">
         <p class="font-display text-[13px] font-bold text-gold-deep">{{ __('Titik temu') }}</p>
         <p class="mt-1 text-[22px] leading-snug font-bold text-ink">{{ $snapshot->answer('ikigai.titik_temu') ?: __('Belum diisi') }}</p>

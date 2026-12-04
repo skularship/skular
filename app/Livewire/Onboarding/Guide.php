@@ -67,7 +67,8 @@ class Guide extends Component
     }
 
     /**
-     * Tours listed on the Panduan page: every tour except those of the retired module curriculum.
+     * Tours listed on the Panduan page: every tour except those of the retired module curriculum and the old
+     * recommendation page (now part of Beasiswa).
      *
      * @return array<int, ProductTour>
      */
@@ -75,7 +76,7 @@ class Guide extends Component
     {
         return array_values(array_filter(
             ProductTour::cases(),
-            fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module], true),
+            fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module, ProductTour::Recommendation], true),
         ));
     }
 

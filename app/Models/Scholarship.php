@@ -42,6 +42,10 @@ use Illuminate\Support\Facades\Storage;
  * @property array<int, string>|null $key_benefits
  * @property array<int, string>|null $values_sought
  * @property ScholarshipStatus $status
+ * @property bool $requires_essay Whether the selection asks for an essay or motivation letter.
+ * @property bool $requires_interview Whether the selection has an interview.
+ * @property bool $requires_language_test Whether the selection asks for a language test score.
+ * @property string|null $video_url Optional material video (YouTube link) shown on "Persiapkan Berkasnya".
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read string|null $image_url Public URL of the card image, or null for the placeholder.
@@ -71,6 +75,10 @@ use Illuminate\Support\Facades\Storage;
     'key_benefits',
     'values_sought',
     'status',
+    'requires_essay',
+    'requires_interview',
+    'requires_language_test',
+    'video_url',
 ])]
 class Scholarship extends Model
 {
@@ -122,6 +130,9 @@ class Scholarship extends Model
             'scope' => LocationScope::class,
             'status' => ScholarshipStatus::class,
             'sktm_require' => 'boolean',
+            'requires_essay' => 'boolean',
+            'requires_interview' => 'boolean',
+            'requires_language_test' => 'boolean',
             'minimum_value' => 'decimal:2',
             'maximum_age' => 'integer',
             'estimated_quota' => 'integer',
@@ -325,5 +336,26 @@ class Scholarship extends Model
         return $this->belongsToMany(User::class, 'scholarship_applications')
             ->withPivot(['id', 'status', 'is_primary', 'selected_at', 'submitted_at', 'result'])
             ->withTimestamps();
+    }
+
+    /**
+     * Whether this scholarship needs the Kenali diri story (Langkah 1-3): only an essay, motivation letter or
+     * interview uses it.
+     */
+    public function needsStory(): bool
+    {
+        return $this->requires_essay !== false || $this->requires_interview !== false;
+    }
+
+    /**
+     * Get the iframe-ready URL of the material video (privacy-enhanced YouTube player), or null.
+     *
+     * @return string|null Null when no usable YouTube link is set.
+     */
+    public function videoEmbedUrl(): ?string
+    {
+        $youtube_id = Module::youtubeVideoId($this->video_url);
+
+        return $youtube_id === null ? null : 'https://www.youtube-nocookie.com/embed/'.$youtube_id.'?rel=0';
     }
 }
