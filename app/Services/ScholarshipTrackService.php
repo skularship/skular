@@ -1,0 +1,425 @@
+<?php
+
+namespace App\Services;
+
+use App\Contracts\OriginalityCheckerInterface;
+use App\Contracts\ScholarshipApplicationServiceInterface;
+use App\Contracts\ScholarshipTrackServiceInterface;
+use App\Contracts\XpServiceInterface;
+use App\Enums\ApplicationResult;
+use App\Enums\ApplicationStatus;
+use App\Models\ApplicationStageResult;
+use App\Models\ChecklistItem;
+use App\Models\EssayBlock;
+use App\Models\JourneyAiDraft;
+use App\Models\ScholarshipApplication;
+use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * The per-scholarship steps of a Jalur (ESTAFET "Langkah dinamis").
+ *
+ * Berkas reuse checklist items across Jalur (one upload, every Jalur),
+ * essays are written per block with the "Kata-katamu" meter, and stage
+ * results feed the existing ScholarshipApplicationService result flow.
+ * Skular never submits for the mentee: they submit on the official site.
+ */
+class ScholarshipTrackService implements ScholarshipTrackServiceInterface
+{
+    /**
+     * @param  ScholarshipApplicationServiceInterface  $applications  Submission and result flow.
+     * @param  OriginalityCheckerInterface  $originality  "Kata-katamu" meter.
+     * @param  XpServiceInterface  $xp  Small wins.
+     */
+    public function __construct(
+        private readonly ScholarshipApplicationServiceInterface $applications,
+        private readonly OriginalityCheckerInterface $originality,
+        private readonly XpServiceInterface $xp,
+    ) {}
+
+    /**
+     * Get the selection stages shown on the ticket.
+     *
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @return array<int, string>
+     */
+    public function stages(ScholarshipApplication $application): array
+    {
+        /** @var array<int, string> $stages */
+        $stages = config('journey.default_stages', ['Administrasi', 'Wawancara', 'Pengumuman']);
+
+        return $stages;
+    }
+
+    /**
+     * Get the berkas checklist grouped as otomatis, unggah and khusus.
+     *
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  bool  $profile_complete  Whether Profil Diri is complete.
+     * @return array<int, array{id: string, label: string, type: string, source: string, status: string, step: string|null, item_id: int|null}>
+     */
+    public function berkas(ScholarshipApplication $application, bool $profile_complete): array
+    {
+        $user = $application->user;
+
+        return $this->buildBerkas(
+            $application,
+            $user,
+            $profile_complete,
+            $application->checklistItems()->orderBy('position')->get(),
+            $this->readyLabels($user),
+            $this->essayBlocks($application),
+        );
+    }
+
+    /**
+     * Get the berkas progress of many Jalur of one mentee with a fixed number of queries.
+     *
+     * @param  User  $user  The mentee who owns every Jalur.
+     * @param  Collection<int, ScholarshipApplication>  $applications  The mentee's Jalur.
+     * @param  bool  $profile_complete  Whether Profil Diri is complete.
+     * @return array<int, int> Application id => 0-100.
+     */
+    public function progressFor(User $user, Collection $applications, bool $profile_complete): array
+    {
+        $ids = $applications->pluck('id')->all();
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $checklists = ChecklistItem::query()
+            ->whereIn('scholarship_application_id', $ids)
+            ->orderBy('position')
+            ->get()
+            ->groupBy('scholarship_application_id');
+
+        // Same rule as readyLabels(), from the rows already loaded.
+        $ready_labels = [];
+
+        foreach ($checklists->flatten(1) as $item) {
+            if ($item->is_done || $item->vault_document_id !== null) {
+                $ready_labels[mb_strtolower(trim($item->label))] = true;
+            }
+        }
+
+        $blocks = EssayBlock::query()
+            ->whereIn('scholarship_application_id', $ids)
+            ->get()
+            ->groupBy('scholarship_application_id');
+
+        $progress = [];
+
+        foreach ($applications as $application) {
+            /** @var Collection<int, ChecklistItem> $items */
+            $items = $checklists->get($application->id, collect());
+
+            $progress[$application->id] = $this->percentReady($this->buildBerkas(
+                $application,
+                $user,
+                $profile_complete,
+                $items,
+                $ready_labels,
+                $blocks->get($application->id, collect())->keyBy('block_key')->all(),
+            ));
+        }
+
+        return $progress;
+    }
+
+    /**
+     * Labels already prepared in any of the mentee's Jalur: one upload is reused across scholarships.
+     *
+     * @param  User  $user  The mentee.
+     * @return array<string, true> Lower-case label => true.
+     */
+    private function readyLabels(User $user): array
+    {
+        $labels = [];
+
+        $rows = ChecklistItem::query()
+            ->whereIn('scholarship_application_id', $user->scholarshipApplications()->select('id'))
+            ->where(fn ($query) => $query->where('is_done', true)->orWhereNotNull('vault_document_id'))
+            ->pluck('label');
+
+        foreach ($rows as $label) {
+            $labels[mb_strtolower(trim((string) $label))] = true;
+        }
+
+        return $labels;
+    }
+
+    /**
+     * Build the berkas rows of one Jalur from already loaded data.
+     *
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  User  $user  Its owner.
+     * @param  bool  $profile_complete  Whether Profil Diri is complete.
+     * @param  Collection<int, ChecklistItem>  $checklist_items  The Jalur's checklist, by position.
+     * @param  array<string, true>  $ready_labels  Lower-case labels ready in any Jalur.
+     * @param  array<string, EssayBlock>  $blocks  Essay blocks by key.
+     * @return array<int, array{id: string, label: string, type: string, source: string, status: string, step: string|null, item_id: int|null}>
+     */
+    private function buildBerkas(
+        ScholarshipApplication $application,
+        User $user,
+        bool $profile_complete,
+        Collection $checklist_items,
+        array $ready_labels,
+        array $blocks,
+    ): array {
+        $items = [];
+
+        /** @var array<int, array{id: string, label: string, type: string, source: string, step?: string}> $config */
+        $config = config('journey.berkas', []);
+
+        foreach ($config as $row) {
+            if ($row['type'] !== 'otomatis') {
+                continue;
+            }
+
+            $ready = match ($row['id']) {
+                'data_diri' => $user->hasCompletedProfile(),
+                default => $profile_complete,
+            };
+
+            $items[] = [...$row, 'status' => $ready ? 'siap' : 'menunggu', 'step' => null, 'item_id' => null];
+        }
+
+        foreach ($checklist_items as $item) {
+            $ready = $item->is_done || $item->vault_document_id !== null || isset($ready_labels[mb_strtolower(trim($item->label))]);
+
+            $items[] = [
+                'id' => 'item-'.$item->id,
+                'label' => $item->label,
+                'type' => 'unggah',
+                'source' => 'Vault dokumen',
+                'status' => $ready ? 'siap' : 'belum',
+                'step' => null,
+                'item_id' => $item->id,
+            ];
+        }
+
+        $essay_total = count((array) config('journey.essay.blocks', []));
+        $essay_done = count(array_filter($blocks, fn (EssayBlock $block): bool => $block->is_done));
+
+        foreach ($config as $row) {
+            if ($row['type'] !== 'khusus') {
+                continue;
+            }
+
+            $ready = match ($row['step'] ?? null) {
+                'esai' => $essay_total > 0 && $essay_done >= $essay_total,
+                'tes' => filled($application->test_score),
+                default => false,
+            };
+
+            $items[] = [...$row, 'status' => $ready ? 'siap' : 'proses', 'step' => $row['step'] ?? null, 'item_id' => null];
+        }
+
+        return $items;
+    }
+
+    /**
+     * Get the percent of berkas that is ready.
+     *
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  bool  $profile_complete  Whether Profil Diri is complete.
+     * @return int 0-100.
+     */
+    public function progress(ScholarshipApplication $application, bool $profile_complete): int
+    {
+        return $this->percentReady($this->berkas($application, $profile_complete));
+    }
+
+    /**
+     * Percent of berkas rows that are ready.
+     *
+     * @param  array<int, array{status: string}>  $items  Berkas rows.
+     * @return int 0-100.
+     */
+    private function percentReady(array $items): int
+    {
+        if ($items === []) {
+            return 0;
+        }
+
+        $ready = count(array_filter($items, fn (array $item): bool => $item['status'] === 'siap'));
+
+        return (int) round($ready / count($items) * 100);
+    }
+
+    /**
+     * Get the saved essay blocks keyed by block key.
+     *
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @return array<string, EssayBlock>
+     */
+    public function essayBlocks(ScholarshipApplication $application): array
+    {
+        return EssayBlock::query()
+            ->where('scholarship_application_id', $application->id)
+            ->get()
+            ->keyBy('block_key')
+            ->all();
+    }
+
+    /**
+     * Save one essay block written by the mentee.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  string  $block_key  Block key.
+     * @param  string  $body  The mentee's text.
+     * @param  bool  $done  Mark the block as finished.
+     * @param  int|null  $draft_id  AI tidy suggestion the mentee started from.
+     * @return EssayBlock The saved block.
+     *
+     * @throws AuthorizationException When the Jalur is not the mentee's.
+     * @throws ValidationException When the block key is unknown or a finished block is empty.
+     */
+    public function saveEssayBlock(User $user, ScholarshipApplication $application, string $block_key, string $body, bool $done, ?int $draft_id): EssayBlock
+    {
+        $this->authorize($user, $application);
+
+        if (! array_key_exists($block_key, (array) config('journey.essay.blocks', []))) {
+            throw ValidationException::withMessages(['body' => 'Blok esai tidak dikenal.']);
+        }
+
+        $body = trim(mb_substr($body, 0, 12000));
+
+        if ($done && $body === '') {
+            throw ValidationException::withMessages(['body' => 'Tulis dulu isi bloknya sebelum ditandai selesai.']);
+        }
+
+        $draft = $this->ownedDraft($user, $draft_id);
+
+        $block = EssayBlock::query()->updateOrCreate(
+            ['scholarship_application_id' => $application->id, 'block_key' => $block_key],
+            [
+                'body' => $body,
+                'is_done' => $done,
+                'journey_ai_draft_id' => $draft?->id,
+                'originality' => $draft instanceof JourneyAiDraft ? $this->originality->percent($body, $draft->body, $draft->ownText()) : null,
+            ],
+        );
+
+        if ($done) {
+            $this->xp->award($user, 'essay:'.$application->id.':'.$block_key, (int) config('journey.xp.essay_block', 20));
+        }
+
+        return $block;
+    }
+
+    /**
+     * Save the mentee's language test score for this Jalur.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  string  $score  Score as typed.
+     *
+     * @throws AuthorizationException When the Jalur is not the mentee's.
+     */
+    public function saveTestScore(User $user, ScholarshipApplication $application, string $score): void
+    {
+        $this->authorize($user, $application);
+
+        $score = trim(mb_substr($score, 0, 40));
+
+        $application->forceFill(['test_score' => $score === '' ? null : $score])->save();
+
+        if ($score !== '') {
+            $this->xp->award($user, 'test:'.$application->id, (int) config('journey.xp.test_score', 10));
+        }
+    }
+
+    /**
+     * Get the reported result per stage.
+     *
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @return array<string, string>
+     */
+    public function stageResults(ScholarshipApplication $application): array
+    {
+        /** @var array<string, string> $results */
+        $results = ApplicationStageResult::query()
+            ->where('scholarship_application_id', $application->id)
+            ->pluck('outcome', 'stage')
+            ->all();
+
+        return $results;
+    }
+
+    /**
+     * Report the result of one selection stage.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  string  $stage  One of stages().
+     * @param  string  $outcome  lolos | tidak.
+     *
+     * @throws AuthorizationException When the Jalur is not the mentee's.
+     * @throws ValidationException When not submitted yet or the input is unknown.
+     */
+    public function reportStage(User $user, ScholarshipApplication $application, string $stage, string $outcome): void
+    {
+        $this->authorize($user, $application);
+
+        $stages = $this->stages($application);
+
+        if (! in_array($stage, $stages, true) || ! in_array($outcome, ['lolos', 'tidak'], true)) {
+            throw ValidationException::withMessages(['result' => 'Tahap atau hasil tidak dikenal.']);
+        }
+
+        if (! in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true)) {
+            throw ValidationException::withMessages([
+                'result' => 'Konfirmasi dulu bahwa kamu sudah mendaftar di situs resmi sebelum melaporkan hasilnya.',
+            ]);
+        }
+
+        DB::transaction(function () use ($user, $application, $stage, $outcome, $stages): void {
+            ApplicationStageResult::query()->updateOrCreate(
+                ['scholarship_application_id' => $application->id, 'stage' => $stage],
+                ['outcome' => $outcome],
+            );
+
+            $is_final = $stage === end($stages);
+
+            // A failed stage ends the cycle; passing the last stage is acceptance.
+            if ($outcome === 'tidak') {
+                $this->applications->reportResult($user, $application, ApplicationResult::Rejected);
+            } elseif ($is_final) {
+                $this->applications->reportResult($user, $application, ApplicationResult::Accepted);
+            }
+        });
+
+        $this->xp->award($user, 'stage:'.$application->id.':'.$stage, (int) config('journey.xp.stage_result', 50));
+    }
+
+    /**
+     * Refuse applications that belong to another mentee.
+     *
+     * @throws AuthorizationException
+     */
+    private function authorize(User $user, ScholarshipApplication $application): void
+    {
+        if ($application->user_id !== $user->id) {
+            throw new AuthorizationException('Anda tidak berhak mengubah data ini.');
+        }
+    }
+
+    /**
+     * Load an AI draft only when it belongs to the mentee.
+     */
+    private function ownedDraft(User $user, ?int $draft_id): ?JourneyAiDraft
+    {
+        if ($draft_id === null) {
+            return null;
+        }
+
+        return JourneyAiDraft::query()->where('user_id', $user->id)->find($draft_id);
+    }
+}
