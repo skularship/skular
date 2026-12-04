@@ -18,6 +18,31 @@ terhadap kode per 2026-12-04; bila kode berubah, perbarui dokumen ini di commit 
 
 ---
 
+## 0. Benchmark (acuan desain awal)
+
+**Aturan:** sampai iterasi-iterasi awal selesai, setiap arahan dan rancangan wajib menyebut benchmark mana yang
+diikuti dan pola apa yang diambil. Versi orisinal Skular baru dirancang setelah pola benchmark terbukti jalan di data
+retensi (bagian 3).
+
+**Batas:** yang diambil adalah **pola** (alur, mekanik, struktur harga, ritme animasi). Yang tidak diambil: logo, maskot,
+ilustrasi, teks, nama fitur bermerek, atau aset milik mereka. Klaim pihak lain tidak ditulis di copy Skular.
+
+| Benchmark | Untuk lapis | Pola yang diambil (arah) |
+|---|---|---|
+| **Duolingo** (acuan utama) | Atmosfer belajar, kurikulum, gamifikasi, animasi | Unit kecil 3-5 menit; jalur bertahap yang terbuka satu per satu; XP, streak + pembeku streak, target harian, liga/peringkat mingguan; umpan balik instan benar/salah + bunyi; perayaan saat selesai; pengingat yang ramah; Gratis berbatas + langganan; mata uang dalam aplikasi untuk item tambahan (cocok untuk koin) |
+| **Pintarly** | Konteks Indonesia | Bahasa, contoh, dan harga yang terasa lokal; pola belajar bergamifikasi untuk pelajar Indonesia *(detail fitur perlu dicek langsung sebelum dirujuk)* |
+| **Pelajarin.AI** | Animasi bersih dan halus | Transisi halus, ruang kosong lega, gerak sedikit tapi bermakna; tutor AI yang terasa ringan *(detail perlu dicek langsung)* |
+| **Schoters & Kobi Education** | Sistem high ticket | Tangga dari konten gratis → kelas/program bimbingan bernilai tinggi; konsultasi awal sebagai pintu penjualan; bukti sosial yang terverifikasi; paket per tujuan/beasiswa *(struktur harga dan funnel perlu dicek langsung; hanya pakai bukti sosial milik Skular sendiri)* |
+| **Luarkampus** | Kompetitor serupa | Dipantau untuk paritas fitur dan posisi harga; Skular membedakan diri lewat "sekali siap untuk banyak beasiswa" + profil diri AI *(perlu riset fitur terbaru)* |
+
+**Kartu fitur (bagian 5) bertambah satu baris:** `0. Benchmark : siapa yang diikuti + pola yang diambil`.
+
+**Tugas riset yang masih terbuka:** satu dokumen ringkas per benchmark (alur onboarding, tangga harga, mekanik retensi,
+tangkapan layar milik sendiri untuk referensi internal saja) disimpan di `docs/benchmarks/`. Isi bagian bertanda
+*perlu dicek* diperbarui setelah riset itu.
+
+---
+
 ## 1. Dashboard Admin: sistem yang tetap hidup tanpa Farhan
 
 **Prinsip:** Farhan mendesain sistem. Pekerjaan operasional (isi konten, harga, kuota, kampanye, moderasi, membaca
@@ -154,6 +179,7 @@ setiap fitur atau revisi, isi kartu ini sebelum menulis kode:
 
 ```
 Fitur/revisi:
+0. Benchmark: siapa yang diikuti + pola yang diambil
 1. Mentee  : alur, layout, animasi, copy
 2. Admin   : apa yang bisa diubah tim + permission
 3. Tangga  : Publik / Gratis / Pro / Koin, dan kenapa
