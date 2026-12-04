@@ -1253,22 +1253,26 @@
 }
 
 .sk-path__node--done {
-    background-image: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-orange));
-    color: var(--color-brand-ink);
+    border-color: var(--color-navy);
+    background-color: var(--color-navy);
+    color: white;
+    box-shadow: 0 3px 0 var(--color-navy-dark);
 }
 
+/* ESTAFET: the current step is the gold node with a soft gold halo. */
 .sk-path__node--current {
-    background-color: var(--color-brand-orange);
+    border-color: var(--color-gold);
+    background-color: var(--color-gold);
     color: var(--color-brand-ink);
     box-shadow:
-        0 0 0 6px color-mix(in oklab, var(--color-brand-orange) 22%, transparent),
-        0 4px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+        0 0 0 6px color-mix(in oklab, var(--color-gold) 25%, transparent),
+        0 4px 0 var(--color-brand-gold-edge);
 }
 
 .sk-path__node--open {
-    border-color: var(--color-brand-teal);
+    border-color: var(--color-navy-light);
     background-color: white;
-    color: var(--color-brand-teal);
+    color: var(--color-navy);
 }
 
 .sk-path__node--locked {
@@ -1293,7 +1297,7 @@
     box-shadow: 0 1px 3px rgb(27 27 24 / 0.15);
 }
 
-/* Straight connector (mobile + compact). Finished stretches use the brand gradient. */
+/* Straight connector (mobile + compact). Finished stretches are solid navy. */
 .sk-path__rail {
     position: absolute;
     top: var(--sk-path-node-center);
@@ -1306,7 +1310,7 @@
 }
 
 .sk-path__rail--done {
-    background-image: linear-gradient(180deg, var(--color-brand-amber), var(--color-brand-orange));
+    background-color: var(--color-navy);
 }
 
 .sk-path__rail--locked {
@@ -1336,6 +1340,10 @@
     stroke-linecap: round;
 }
 
+.sk-path__curve-line--done {
+    stroke: var(--color-navy);
+}
+
 .sk-path__curve-line--locked {
     stroke: var(--color-zinc-300);
     stroke-dasharray: 6 8;
@@ -1353,10 +1361,10 @@
 }
 
 .sk-path__card--current {
-    border-color: color-mix(in oklab, var(--color-brand-orange) 55%, transparent);
-    background-image: linear-gradient(150deg, color-mix(in oklab, var(--color-brand-amber) 14%, white 86%), white 55%, color-mix(in oklab, var(--color-brand-teal) 7%, white 93%));
+    border-color: color-mix(in oklab, var(--color-gold) 60%, transparent);
+    background-color: white;
     box-shadow:
-        0 0 0 3px color-mix(in oklab, var(--color-brand-orange) 14%, transparent),
+        0 0 0 3px color-mix(in oklab, var(--color-gold) 18%, transparent),
         var(--shadow-soft);
 }
 
@@ -1400,9 +1408,9 @@
 }
 
 .sk-path-btn--primary {
-    background-image: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-orange));
+    background-color: var(--color-gold);
     color: var(--color-brand-ink);
-    box-shadow: 0 4px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+    box-shadow: 0 4px 0 var(--color-brand-gold-edge);
 }
 
 .sk-path-btn--primary:hover {
@@ -1410,10 +1418,9 @@
 }
 
 .sk-path-btn--done {
-    border: 2px solid color-mix(in oklab, var(--color-brand-teal) 30%, white);
-    background-color: white;
-    color: var(--color-brand-teal-deep);
-    box-shadow: 0 4px 0 color-mix(in oklab, var(--color-brand-teal) 30%, white);
+    background-color: var(--color-navy-soft);
+    color: var(--color-navy);
+    box-shadow: 0 4px 0 color-mix(in oklab, var(--color-navy-soft) 75%, var(--color-navy));
 }
 
 .sk-path-btn--primary:active,
@@ -1422,11 +1429,11 @@
 }
 
 .sk-path-btn--primary:active {
-    box-shadow: 0 2px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+    box-shadow: 0 2px 0 var(--color-brand-gold-edge);
 }
 
 .sk-path-btn--done:active {
-    box-shadow: 0 2px 0 color-mix(in oklab, var(--color-brand-teal) 30%, white);
+    box-shadow: 0 2px 0 color-mix(in oklab, var(--color-navy-soft) 75%, var(--color-navy));
 }
 
 .sk-path-btn--locked {
@@ -1478,14 +1485,14 @@
     0%,
     100% {
         box-shadow:
-            0 0 0 6px color-mix(in oklab, var(--color-brand-orange) 22%, transparent),
-            0 4px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+            0 0 0 6px color-mix(in oklab, var(--color-gold) 25%, transparent),
+            0 4px 0 var(--color-brand-gold-edge);
     }
 
     50% {
         box-shadow:
-            0 0 0 11px color-mix(in oklab, var(--color-brand-orange) 10%, transparent),
-            0 4px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+            0 0 0 11px color-mix(in oklab, var(--color-gold) 12%, transparent),
+            0 4px 0 var(--color-brand-gold-edge);
     }
 }
 
