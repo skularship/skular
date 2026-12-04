@@ -142,21 +142,27 @@ emoji dan em-dash dihapus ("Hai, :name", "Yuk cicil lagi hari ini.", "... hari i
 - Dicek di Edge headless (DB SQLite terpisah, bukan DB `.env`): Beranda di 1440, 768, 375 dan drawer 375, tanpa error
   konsol. Screenshot ada di scratchpad sesi (tidak di-commit).
 
-## 3. Landing page (selesai, kerangka disetujui)
+## 3. Landing page (selesai; ditulis ulang mengikuti mockup ESTAFET 2026-12-04)
 
-Prinsip: satu pesan, sedikit elemen, gerak dari scroll. 6 bagian + footer. Yang dihapus: marquee fakta, dekorasi clay,
-ajakan ganda, kartu fitur berlapis, bagian "Manfaat" dua panel besar (isinya pindah ke tahap 2 dan 3 Cara kerja).
+Prinsip: satu pesan, sedikit elemen, gerak dari scroll. Desain mengikuti `LandingView.vue` mockup ESTAFET, isi tetap
+fakta Skular: tanpa angka/statistik, tanpa program bimbingan alumni, tanpa nama "ESTAFET" dan "Coba prototype".
 
 | # | Bagian | Anchor | Isi dan copy |
 |---|---|---|---|
-| 1 | Navbar melayang `sk-glass` | – | Logo · Cara kerja · Cek kesiapan · FAQ (· Harga jika `pricing.enabled`) · sound toggle · "Masuk" (outline) · "Daftar gratis" (3D). Menu HP `id="landing-mobile-menu"` tetap. |
-| 2 | Hero | `manfaat` | Pill: "Untuk pelajar Indonesia yang mau daftar beasiswa". H1 (satu-satunya): "Banyak Beasiswa. Dalam Satu Website." + baris berputar "Lebih Banyak. / Lebih Cepat. / Lebih Pede." (sr-only: "Lebih banyak, lebih cepat, lebih pede."). Pendukung: "Dari bingung sampai submit, untuk beberapa beasiswa sekaligus. Isi profil sekali, sisanya kami bantu urutkan." Tombol: "Daftar gratis" (3D, magnet) + "Lihat cara kerjanya" (outline). Baris kecil: "Daftar akun Skular gratis. Pendaftaran beasiswanya sendiri selalu gratis di situs resmi penyelenggara." (kalimat lama yang sudah benar; usulan "Tidak perlu kartu kredit" **tidak** dipakai karena tidak tercatat di kebijakan). Kanan: 4 kartu ilustrasi (Profil Diri, rekomendasi label "Sangat cocok", langkah modul Pembukaan/Praktik/Quick Question/Checkpoint, Beasiswa Saya "Sudah submit") dengan `x-parallax` + menyebar saat scroll (`x-scrub`), label "Ilustrasi tampilan". |
-| 3 | Cara kerja | `cara-kerja` | Judul: "Satu kali persiapan untuk banyak beasiswa." Panggung sticky ±320vh, 4 tahap, teks kiri + layar ilustrasi kanan berganti mengikuti scroll (dua arah): (1) "Isi Profil Diri sekali" · "8 pertanyaan singkat. Mau ubah kapan aja juga bisa." (2) **"Informasi Beasiswa"** · "Lihat beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Pilih sampai 5. Fokus ke satu dulu juga boleh." (3) **"Step-by-step Daftar"** · "Pembukaan, Praktik, Quick Question, Checkpoint. AI kasih masukan berupa label: Sangat baik, Baik, Cukup, Perlu diperbaiki." (4) "Submit di situs resmi" · "Daftar langsung di situs penyelenggara, lalu catat hasilnya di Beasiswa Saya." HP: 4 kartu vertikal dengan `x-reveal`. |
-| 4 | Cek kesiapan | `cek-kesiapan` | Profiling Kilat gaya baru (lihat 4.5). |
-| 5 | Prinsip | `persiapan` | Judul: "Yang kami pegang". 3 kartu: "Jawabanmu tetap tulisanmu" (AI menjelaskan dan menilai, tidak menulis jawaban akhir) · "Label, bukan angka" (4 label `AiScoreLabel`) · "Daftar selalu di situs resmi" (Skular tidak menentukan hasil seleksi, tanpa janji lolos). |
-| 6 | Harga + FAQ | `harga` (jika aktif) | Harga tetap dari `PricingService` (hanya jika `pricing.enabled`), lalu FAQ admin (accordion ringkas). |
-| 7 | CTA akhir | `mulai` | Panel teal-deep radius besar: "Mulai dari profil, sisanya pelan-pelan." + satu tombol 3D "Daftar gratis" (atau "Buka Dashboard" jika login). |
-| 8 | Footer | – | Disclaimer `data-test="landing-disclaimer"` dengan kalimat lama ("tidak berafiliasi dengan penyelenggara beasiswa mana pun", "selalu gratis dan dilakukan di situs resmi penyelenggaranya"), link legal, link Masuk / Daftar. |
+| 1 | Navbar melayang `sk-glass-lite` | – | Logo · 5 langkah · Bedanya · Cek kesiapan · FAQ (· Harga jika `pricing.enabled`) · sound toggle · "Masuk" · "Daftar gratis". Menu HP `id="landing-mobile-menu"` tetap. |
+| 2 | Hero | `manfaat` | Pill navysoft "Untuk pelajar Indonesia yang mau daftar beasiswa". H1 tunggal "Sekali siap untuk **banyak beasiswa.**" dengan garis gelombang emas (`.sk-draw`) + baris kecil "Mulai gratis, langkah demi langkah." Pendukung lama tetap. Tombol "Daftar gratis" (atau "Buka Beranda") + "Lihat 5 langkah". Kanan: komposisi produk (kartu navy lintasan 5 langkah, kartu emas "Langkah berikutnya", kartu STAR+L, tiket tangerine dengan cincin 6/8), `x-parallax` + menyebar saat scroll, label "Ilustrasi tampilan". |
+| 2b | Masalah (navy) | `masalah` | "Banyak yang sebenarnya mampu. Mereka cuma kalah waktu dan kalah akses." + 4 kartu masalah. Statistik poster mockup **tidak** dipakai (tidak ada sumber milik Skular). |
+| 3 | Cara kerja | `cara-kerja` | Panggung sticky 4 tahap (tetap), warna kartu ke coral/sky/leaf/honey-soft. |
+| 3b | Lima langkah, satu lintasan | `langkah` | Jalan berkelok (SVG) yang tergambar mengikuti scroll (`x-scrub:pass`), node menyala saat dicapai; HP/reduced motion = daftar vertikal. Lima langkah = lima kaki lintasan Beranda (Isi Profil Diri, Pilih beasiswa, Kenali diri, Siapkan jalur, Daftar & lapor). |
+| 3c | Kenapa Skular berbeda | `beda` | 4 baris sebelum (dicoret) → sesudah (leaf-soft), tiap "sesudah" fitur yang ada, + banner navy "AI boleh bantu merapikan. Ceritanya tetap kamu yang tulis." |
+| 4 | Cek kesiapan | `cek-kesiapan` | Profiling Kilat (lihat 4.5). |
+| 5 | Prinsip | `persiapan` | 3 kartu (navy/honey/leaf-soft) + 4 label `AiScoreLabel`. |
+| 6 | Harga + FAQ | `harga` (jika aktif) | Tidak berubah. |
+| 7 | CTA akhir | `mulai` | Panel navy dengan tongkat emas. |
+| 8 | Footer | – | `bg-navy-dark`, tagline emas, disclaimer `data-test="landing-disclaimer"` tetap. |
+
+Perubahan test (2026-12-04): copy H1 diganti, test frasa berputar diganti `the hero keeps one message and never claims
+a higher pass rate` (tetap menjaga larangan "peluang lolos"), ditambah test lima langkah + perbandingan.
 
 Perubahan test: test `the fact strip repeats its content so the loop is seamless` diganti (bukan sekadar dihapus)
 dengan `the how-it-works stage shows all four steps with labels instead of scores`, karena marquee sudah tidak ada.

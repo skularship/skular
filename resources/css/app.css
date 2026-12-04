@@ -1075,44 +1075,8 @@
     }
 }
 
-/* Each phrase holds for ~2s inside a 7.5s cycle of three phrases. */
-@keyframes skular-rotate-word {
-    0% {
-        opacity: 0;
-        transform: translate3d(0, 60%, 0) scale(0.92);
-    }
-    5%,
-    29% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-    33.33%,
-    100% {
-        opacity: 0;
-        transform: translate3d(0, -60%, 0) scale(0.92);
-    }
-}
-
 .sk-word-in {
     display: inline-block;
-}
-
-/* All phrases share one grid cell, so the clay pill always fits the longest
-   phrase and never jumps in width. Without motion only the first one shows. */
-.sk-rotator {
-    display: inline-grid;
-    overflow: hidden;
-    justify-items: center;
-    vertical-align: bottom;
-}
-
-.sk-rotator__word {
-    grid-area: 1 / 1;
-    white-space: nowrap;
-}
-
-.sk-rotator__word:not(:first-child) {
-    opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1128,19 +1092,6 @@
     .sk-fade-up--late {
         animation-delay: 0.75s;
     }
-
-    .sk-rotator__word {
-        opacity: 0;
-        animation: skular-rotate-word 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
-    }
-
-    .sk-rotator__word:nth-child(2) {
-        animation-delay: 2.5s;
-    }
-
-    .sk-rotator__word:nth-child(3) {
-        animation-delay: 5s;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1152,10 +1103,10 @@
 }
 
 /* Landing hero cards: on desktop they drift apart while the hero scrolls away (--p from x-scrub,
-   offsets per card in --sk-card-x/-y/-r). x-parallax adds the mouse offset through `translate`. */
+   offsets and end rotation per card in --sk-card-x/-y/-r). x-parallax adds the mouse offset through `translate`. */
 @media (width >= 64rem) {
     .sk-hero-card {
-        transform: translate3d(calc(var(--p, 0) * var(--sk-card-x, 0px)), calc(var(--p, 0) * var(--sk-card-y, 0px)), 0) rotate(var(--sk-card-r, 0deg));
+        transform: translate3d(calc(var(--p, 0) * var(--sk-card-x, 0px)), calc(var(--p, 0) * var(--sk-card-y, 0px)), 0) rotate(calc(var(--p, 0) * var(--sk-card-r, 0deg)));
         transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
@@ -1164,6 +1115,26 @@
     .sk-hero-card {
         transform: none !important;
         translate: none !important;
+    }
+}
+
+/* Landing hero: the gold wavy underline under "banyak beasiswa." draws in once. */
+.sk-draw {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    animation: sk-draw 1.2s 0.5s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+@keyframes sk-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-draw {
+        animation: none;
+        stroke-dashoffset: 0;
     }
 }
 
