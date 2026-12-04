@@ -11,53 +11,170 @@
 @endphp
 
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
-    {{-- A. Welcome hero: teal page hero (Beranda tint), next step + progress ring. --}}
-    <x-ui.page-hero tone="teal" :eyebrow="__('Ruang belajar')" :title="__('Hai, :name', ['name' => $first_name])">
-        <div class="mt-2 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div class="max-w-xl">
-                <p class="text-[0.9375rem] leading-relaxed text-zinc-700">
-                    @if ($path_completed && $next_application)
-                        {{ __('Jalur :done udah beres! Fondasi Inti-mu tetap aman tersimpan, sekarang yuk gas ke :next.', ['done' => $active_application->scholarship?->scholarship_name ?? __('beasiswa ini'), 'next' => $next_application->scholarship?->scholarship_name ?? __('beasiswa berikutnya')]) }}
-                    @elseif ($path_completed || ($completed_paths->isNotEmpty() && ! $active_application))
-                        {{ __('Semua jalur beasiswa pilihanmu udah tuntas! Seluruh progres dan draf jawabanmu tetap aman tersimpan.') }}
-                    @elseif ($active_application)
-                        {{ __('Sekarang kamu lagi fokus nyiapin :name. Yuk cicil lagi hari ini.', ['name' => $active_application->scholarship?->scholarship_name ?? __('sebuah beasiswa')]) }}
-                    @else
-                        {{ __('Yuk mulai cicil persiapan beasiswa impianmu hari ini. Pelan-pelan asal konsisten.') }}
-                    @endif
-                </p>
+    {{-- A. ESTAFET hero: navy "Lintasan" panel with XP, badge and the 5-step relay lane. --}}
+    <x-ui.page-hero tone="navy" :eyebrow="now()->translatedFormat('l, j F')" :title="__('Lintasan :name', ['name' => $first_name])" data-tour="dashboard-hero">
+        <x-slot:decor>
+            <span class="absolute -top-16 -right-10 size-56 rounded-full bg-white/5" aria-hidden="true"></span>
+            <span class="absolute -right-4 -bottom-24 size-48 rounded-full bg-gold/15" aria-hidden="true"></span>
+        </x-slot:decor>
 
-                <div class="mt-5 flex flex-wrap gap-3">
-                    @if ($next_action['url'])
-                        <x-actions.link-button :href="$next_action['url']" wire:navigate iconTrailing="arrow-right" x-magnet>
-                            {{ $next_action['label'] }}
-                        </x-actions.link-button>
-                    @endif
+        <p class="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-white/80">
+            @if ($path_completed && $next_application)
+                {{ __('Jalur :done udah beres! Fondasi Inti-mu tetap aman tersimpan, sekarang yuk gas ke :next.', ['done' => $active_application->scholarship?->scholarship_name ?? __('beasiswa ini'), 'next' => $next_application->scholarship?->scholarship_name ?? __('beasiswa berikutnya')]) }}
+            @elseif ($path_completed || ($completed_paths->isNotEmpty() && ! $active_application))
+                {{ __('Semua jalur beasiswa pilihanmu udah tuntas! Seluruh progres dan draf jawabanmu tetap aman tersimpan.') }}
+            @elseif ($active_application)
+                {{ __('Sekarang kamu lagi fokus nyiapin :name. Yuk cicil lagi hari ini.', ['name' => $active_application->scholarship?->scholarship_name ?? __('sebuah beasiswa')]) }}
+            @else
+                {{ __('Yuk mulai cicil persiapan beasiswa impianmu hari ini. Pelan-pelan asal konsisten.') }}
+            @endif
+        </p>
 
-                    <x-actions.link-button :href="route('scholarships.index')" wire:navigate variant="outline" icon="magnifying-glass">
-                        {{ __('Jelajahi beasiswa') }}
-                    </x-actions.link-button>
-                </div>
-            </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+            <x-ui.pill variant="gold" icon="arrow-trending-up"><span class="num">{{ $journey->xp }}</span> XP</x-ui.pill>
+            <x-ui.pill variant="white" icon="trophy">{{ $journey->badge }}</x-ui.pill>
+            @if ($journey->streak > 0)
+                <x-ui.pill variant="white" icon="fire">{{ __(':count hari beruntun', ['count' => $journey->streak]) }}</x-ui.pill>
+            @endif
+        </div>
 
-            <div class="flex items-center gap-4 rounded-[22px] bg-white/80 p-4 sm:gap-5">
-                <x-ui.ring-progress :value="$summary->percentage" :size="104" :caption="__('Belajar')" />
-
-                <div class="min-w-0">
-                    <p class="sk-label">{{ __('Progress belajar') }}</p>
-                    <p class="num mt-0.5 font-display text-lg font-extrabold text-zinc-900">
-                        {{ __(':done / :total modul', ['done' => $summary->completed_modules, 'total' => $summary->total_modules]) }}
-                    </p>
-
-                    @if ($summary->current_module_title)
-                        <p class="mt-1 text-xs leading-snug text-zinc-500">
-                            {{ __('Sedang di: :module', ['module' => $summary->current_module_title]) }}
-                        </p>
-                    @endif
-                </div>
-            </div>
+        <div class="mt-6 overflow-x-auto rounded-[22px] bg-white/8 px-3 py-4 sm:px-5" data-tour="lane" data-test="relay-lane">
+            <x-journey.relay-lane :legs="$journey->legs" :current="$journey->current_leg" dark />
         </div>
     </x-ui.page-hero>
+
+    {{-- A2. One next step (gold) + four tiles. --}}
+    <div class="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+        <section class="relative overflow-hidden rounded-[28px] bg-gold p-6 sm:p-7" x-reveal:up data-tour="next" data-test="journey-next">
+            <span class="absolute -right-10 -bottom-10 size-44 rounded-full bg-white/25" aria-hidden="true"></span>
+            <span class="absolute right-10 bottom-10 size-16 rounded-full bg-white/30" aria-hidden="true"></span>
+
+            <div class="relative flex items-start gap-4">
+                <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-navy text-gold">
+                    <x-icons.app-icon :name="$journey->next_action['icon'] ?: 'arrow-right'" class="size-6" />
+                </span>
+                <div class="min-w-0">
+                    <p class="font-display text-[0.8125rem] font-bold text-honey-ink">{{ __('Langkah berikutnya') }}</p>
+                    <h2 class="mt-1 font-display text-2xl leading-tight font-extrabold text-ink">{{ $journey->next_action['title'] }}</h2>
+                    @if (filled($journey->next_action['note']))
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink/75">{{ $journey->next_action['note'] }}</p>
+                    @endif
+                </div>
+            </div>
+
+            <x-actions.link-button :href="$journey->next_action['url']" wire:navigate variant="dark" iconTrailing="arrow-right" class="relative mt-6" data-sfx="next">
+                {{ $journey->next_action['label'] ?: __('Lanjutkan') }}
+            </x-actions.link-button>
+        </section>
+
+        @php
+            $tiles = [
+                ['label' => __('Pengalaman'), 'value' => $journey->complete_count, 'icon' => 'book-open', 'surface' => 'bg-sky-soft text-sky-ink', 'chip' => 'bg-sky', 'url' => route('journey.index')],
+                ['label' => __('Jagoan'), 'value' => $journey->champions->count(), 'icon' => 'star', 'surface' => 'bg-coral-soft text-coral-ink', 'chip' => 'bg-coral', 'url' => route('journey.jagoan')],
+                ['label' => __('Jalur beasiswa'), 'value' => $queue->count(), 'icon' => 'flag', 'surface' => 'bg-leaf-soft text-leaf-ink', 'chip' => 'bg-leaf', 'url' => route('scholarships.tracker')],
+                ['label' => __('Kenali diri'), 'value' => $journey->kenali_diri_percent.'%', 'icon' => 'light-bulb', 'surface' => 'bg-honey-soft text-honey-ink', 'chip' => 'bg-honey', 'url' => route('journey.index')],
+            ];
+        @endphp
+
+        <section class="grid grid-cols-2 gap-3" data-test="journey-tiles">
+            @foreach ($tiles as $tile)
+                <a href="{{ $tile['url'] }}" wire:navigate class="flex flex-col justify-between rounded-[22px] p-4 transition hover:-translate-y-0.5 motion-reduce:transition-none {{ $tile['surface'] }}" x-reveal:up="{{ $loop->iteration }}">
+                    <span class="grid size-9 place-items-center rounded-xl text-white {{ $tile['chip'] }}">
+                        <x-icons.app-icon :name="$tile['icon']" class="size-[1.125rem]" />
+                    </span>
+                    <span class="mt-4 block">
+                        <span class="num block font-display text-[1.875rem] leading-none font-extrabold">{{ $tile['value'] }}</span>
+                        <span class="mt-1 block text-[0.8125rem] font-semibold opacity-80">{{ $tile['label'] }}</span>
+                    </span>
+                </a>
+            @endforeach
+        </section>
+    </div>
+
+    {{-- A3. Scholarship tickets: one card per chosen scholarship, opening its Jalur. --}}
+    @if ($queue->isNotEmpty())
+        <section data-tour="tracks" data-test="track-tickets">
+            <div class="mb-3 flex items-center justify-between">
+                <h2 class="font-display text-lg font-extrabold text-ink">{{ __('Jalur beasiswa') }}</h2>
+                <a href="{{ route('scholarships.tracker') }}" wire:navigate class="font-display text-sm font-bold text-navy-light hover:text-navy">{{ __('Kelola') }}</a>
+            </div>
+
+            <div class="grid gap-3 md:grid-cols-2">
+                @foreach ($queue as $application)
+                    @php
+                        $ticket_scholarship = $application->scholarship;
+                        $ticket_days = $ticket_scholarship?->daysRemaining();
+                        $ticket_progress = $track_progress[$application->id] ?? 0;
+                        $ticket_submitted = in_array($application->status, [\App\Enums\ApplicationStatus::Submitted, \App\Enums\ApplicationStatus::ResultReported], true);
+                    @endphp
+
+                    <a href="{{ route('jalur.show', $application) }}" wire:navigate class="group overflow-hidden rounded-[24px] border border-brand-line bg-white" x-reveal:up="{{ $loop->iteration }}">
+                        <div @class(['flex items-start justify-between gap-3 px-5 py-4', 'bg-tangerine' => $application->is_primary, 'bg-sky-soft' => ! $application->is_primary])>
+                            <div class="min-w-0">
+                                <p @class(['font-display text-xs font-bold', 'text-tangerine-ink' => $application->is_primary, 'text-sky-ink' => ! $application->is_primary])>
+                                    {{ $application->is_primary ? __('Jalur utama') : __('Jalur antre') }}
+                                </p>
+                                <p class="mt-0.5 truncate font-display text-[1.1875rem] font-extrabold text-ink">{{ $ticket_scholarship?->scholarship_name }}</p>
+                            </div>
+                            <x-ui.pill :variant="$application->is_primary ? 'navy' : 'white'">{{ $application->status->label() }}</x-ui.pill>
+                        </div>
+
+                        <div class="relative border-t-2 border-dashed border-brand-line px-5 py-4">
+                            <span class="absolute -top-2.5 -left-2.5 size-5 rounded-full bg-brand-cream" aria-hidden="true"></span>
+                            <span class="absolute -top-2.5 -right-2.5 size-5 rounded-full bg-brand-cream" aria-hidden="true"></span>
+
+                            <div class="flex items-center gap-4">
+                                <x-ui.ring-progress :value="$ticket_submitted ? 100 : $ticket_progress" :size="52" :tone="$ticket_submitted ? 'leaf' : 'brand'">{{ $ticket_submitted ? __('OK') : $ticket_progress.'%' }}</x-ui.ring-progress>
+
+                                <div class="min-w-0 flex-1">
+                                    @if ($ticket_days !== null)
+                                        <p class="num font-display text-[0.9375rem] font-bold text-ink">
+                                            {{ $ticket_days > 0 ? __(':count hari lagi', ['count' => $ticket_days]) : __('Tutup hari ini atau sudah lewat') }}
+                                        </p>
+                                    @endif
+                                    @if ($ticket_scholarship?->closing_date)
+                                        <p class="num text-[0.8125rem] text-zinc-500">{{ __('Tutup :date', ['date' => $ticket_scholarship->closing_date->translatedFormat('j M Y')]) }}</p>
+                                    @endif
+                                </div>
+
+                                <span class="grid size-10 place-items-center rounded-xl bg-brand-cream text-ink transition-colors group-hover:bg-gold">
+                                    <x-icons.app-icon name="arrow-right" class="size-[1.125rem]" />
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    {{-- Learning progress (old modules) stays below the ESTAFET part. --}}
+    <section class="sk-card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-4">
+            <x-ui.ring-progress :value="$summary->percentage" :size="88" :caption="__('Belajar')" />
+            <div class="min-w-0">
+                <p class="sk-label">{{ __('Progress belajar') }}</p>
+                <p class="num mt-0.5 font-display text-lg font-extrabold text-zinc-900">
+                    {{ __(':done / :total modul', ['done' => $summary->completed_modules, 'total' => $summary->total_modules]) }}
+                </p>
+                @if ($summary->current_module_title)
+                    <p class="mt-1 text-xs leading-snug text-zinc-500">{{ __('Sedang di: :module', ['module' => $summary->current_module_title]) }}</p>
+                @endif
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+            @if ($next_action['url'])
+                <x-actions.link-button :href="$next_action['url']" wire:navigate iconTrailing="arrow-right">
+                    {{ $next_action['label'] }}
+                </x-actions.link-button>
+            @endif
+
+            <x-actions.link-button :href="route('scholarships.index')" wire:navigate variant="outline" icon="magnifying-glass">
+                {{ __('Jelajahi beasiswa') }}
+            </x-actions.link-button>
+        </div>
+    </section>
 
     @if (! $user->hasCompletedProfile())
         <x-ui.empty-state

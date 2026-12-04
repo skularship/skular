@@ -85,9 +85,10 @@
         @php
             $bottom_links = [
                 ['route' => 'dashboard', 'label' => __('Beranda'), 'icon' => 'home', 'pattern' => 'dashboard'],
-                ['route' => 'scholarships.index', 'label' => __('Beasiswa'), 'icon' => 'magnifying-glass', 'pattern' => 'scholarships.index'],
+                ['route' => 'journey.index', 'label' => __('Kenali diri'), 'icon' => 'light-bulb', 'pattern' => 'journey.*'],
                 ['route' => 'roadmap.show', 'label' => __('Daftar'), 'icon' => 'map', 'pattern' => 'roadmap.show'],
-                ['route' => 'profiling', 'label' => __('Profil Diri'), 'icon' => 'user-circle', 'pattern' => ['profiling', 'cv.show']],
+                ['route' => 'scholarships.index', 'label' => __('Beasiswa'), 'icon' => 'magnifying-glass', 'pattern' => ['scholarships.*', 'jalur.*', 'profiling.recommendation']],
+                ['route' => 'profile.self', 'label' => __('Profil'), 'icon' => 'user-circle', 'pattern' => ['profile.self', 'profiling', 'cv.show']],
             ];
         @endphp
 
@@ -95,7 +96,7 @@
             class="sk-glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-[24px] lg:hidden"
             aria-label="{{ __('Navigasi cepat') }}"
         >
-            <ul class="mx-auto grid h-16 max-w-md grid-cols-4">
+            <ul class="mx-auto grid h-16 max-w-md grid-cols-5">
                 @foreach ($bottom_links as $link)
                     @php $is_active = request()->routeIs($link['pattern']); @endphp
 
@@ -122,6 +123,11 @@
                 @endforeach
             </ul>
         </nav>
+
+        {{-- Admin Product: in-place copy editor (pencils + side panel). Only for accounts that may edit. --}}
+        @if (app(\App\Contracts\ContentOverrideServiceInterface::class)->canEdit(auth()->user()))
+            <livewire:admin-product.content-editor />
+        @endif
 
         @persist('toast')
             @include('partials.toast', ['above_mobile_nav' => true])

@@ -1,21 +1,19 @@
-{{-- Content of the glass sidebar panel (desktop and phone drawer): logo, grouped links (Ruang Belajar, Beasiswa,
-     Akun), profile reminder card, admin link, user menu, sound toggle and legal links. Data: optional $mobile. --}}
+{{-- Content of the glass sidebar panel (desktop and phone drawer): logo, grouped links (Lintasan, Beasiswa,
+     Lainnya), profile reminder card, admin link, user menu, sound toggle and legal links. Data: optional $mobile. --}}
 @php
     $mobile = $mobile ?? false;
 
     $user = auth()->user();
 
-    // Grouped by intent so the rail reads as a learning journey, not a flat list.
+    // Grouped the ESTAFET way: the relay (Lintasan) first, then scholarships, then everything else.
     $groups = [
         [
-            'label' => __('Ruang Belajar'),
+            'label' => __('Lintasan'),
             'links' => [
                 ['route' => 'dashboard', 'label' => __('Beranda'), 'icon' => 'home', 'pattern' => 'dashboard'],
+                ['route' => 'journey.index', 'label' => __('Kenali diri'), 'icon' => 'light-bulb', 'pattern' => 'journey.*'],
+                ['route' => 'profile.self', 'label' => __('Profil diri'), 'icon' => 'user-circle', 'pattern' => ['profile.self', 'profiling', 'cv.show']],
                 ['route' => 'roadmap.show', 'label' => __('Daftar'), 'icon' => 'map', 'pattern' => 'roadmap.show'],
-                ['route' => 'library.index', 'label' => __('Latihan'), 'icon' => 'book-open', 'pattern' => 'library.*'],
-                ['route' => 'events.index', 'label' => __('Event'), 'icon' => 'video-camera', 'pattern' => 'events.*'],
-                ['route' => 'tryout.index', 'label' => __('Try Out IELTS'), 'icon' => 'academic-cap', 'pattern' => 'tryout.*'],
-                ['route' => 'iq.index', 'label' => __('Tes IQ Latihan'), 'icon' => 'light-bulb', 'pattern' => 'iq.*'],
             ],
         ],
         [
@@ -23,13 +21,16 @@
             'links' => [
                 ['route' => 'profiling.recommendation', 'label' => __('Rekomendasi'), 'icon' => 'sparkles', 'pattern' => 'profiling.recommendation'],
                 ['route' => 'scholarships.index', 'label' => __('Semua Beasiswa'), 'icon' => 'magnifying-glass', 'pattern' => 'scholarships.index'],
-                ['route' => 'scholarships.tracker', 'label' => __('Beasiswa Saya'), 'icon' => 'document-arrow-up', 'pattern' => 'scholarships.tracker'],
+                ['route' => 'scholarships.tracker', 'label' => __('Beasiswa Saya'), 'icon' => 'document-arrow-up', 'pattern' => ['scholarships.tracker', 'jalur.*']],
             ],
         ],
         [
-            'label' => __('Akun'),
+            'label' => __('Lainnya'),
             'links' => [
-                ['route' => 'profiling', 'label' => __('Profil Diri'), 'icon' => 'user-circle', 'pattern' => ['profiling', 'cv.show']],
+                ['route' => 'library.index', 'label' => __('Latihan'), 'icon' => 'book-open', 'pattern' => 'library.*'],
+                ['route' => 'events.index', 'label' => __('Event'), 'icon' => 'video-camera', 'pattern' => 'events.*'],
+                ['route' => 'tryout.index', 'label' => __('Try Out IELTS'), 'icon' => 'academic-cap', 'pattern' => 'tryout.*'],
+                ['route' => 'iq.index', 'label' => __('Tes IQ Latihan'), 'icon' => 'puzzle-piece', 'pattern' => 'iq.*'],
                 ['route' => 'guide.index', 'label' => __('Panduan'), 'icon' => 'question-mark-circle', 'pattern' => 'guide.index'],
                 ['route' => 'support.index', 'label' => __('Bantuan'), 'icon' => 'lifebuoy', 'pattern' => 'support.index'],
             ],
@@ -38,7 +39,7 @@
 
     // Premium entry only while Premium is switched on (config/pricing.php).
     if (config('pricing.enabled')) {
-        array_splice($groups[2]['links'], 2, 0, [
+        array_splice($groups[2]['links'], 4, 0, [
             ['route' => 'vault.index', 'label' => __('Vault Dokumen'), 'icon' => 'document-text', 'pattern' => ['vault.*', 'checklist.*']],
             ['route' => 'payment.index', 'label' => __('Paket dan Tagihan'), 'icon' => 'star', 'pattern' => 'payment.*'],
         ]);
@@ -63,7 +64,12 @@
 <nav class="sk-no-scrollbar mt-6 flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain pb-4" aria-label="{{ __('Navigasi utama') }}" data-tour="main-nav">
     @foreach ($groups as $group)
         <div>
-            <p class="sk-label mb-2 px-3">{{ $group['label'] }}</p>
+            <p class="sk-label mb-2 flex items-center gap-2 px-3">
+                @if ($loop->first)
+                    <span class="sk-mark" aria-hidden="true"></span>
+                @endif
+                {{ $group['label'] }}
+            </p>
 
             <ul class="flex min-w-0 flex-col gap-0.5">
                 @foreach ($group['links'] as $link)
