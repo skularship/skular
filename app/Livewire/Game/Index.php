@@ -2,13 +2,14 @@
 
 namespace App\Livewire\Game;
 
+use App\Contracts\GameServiceInterface;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
  * "Game" (route game.index, revisi 2026-12-05): the original quiz game "Benar atau Mitos?" about scholarship prep.
- * The round runs in the browser (Alpine, view livewire.game.index) from config('game.statements'); nothing is
+ * The round runs in the browser (Alpine, view livewire.game.index) from GameServiceInterface (admin statements in Filament, config/game.php as fallback); nothing is
  * stored on the server and no score is ever shown as a judgement of the mentee, only a playful round score and the
  * mentee's own best round, kept in localStorage.
  */
@@ -20,10 +21,9 @@ class Index extends Component
      *
      * @return View The livewire.game.index view.
      */
-    public function render(): View
+    public function render(GameServiceInterface $game): View
     {
-        /** @var array<int, array{text: string, answer: bool, why: string}> $statements */
-        $statements = (array) config('game.statements', []);
+        $statements = $game->statements();
 
         return view('livewire.game.index', [
             'statements' => array_values($statements),

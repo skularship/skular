@@ -63,6 +63,7 @@ class RoleSeeder extends Seeder
             'LandingAnnouncement' => self::MANAGE,
             'Notice' => self::MANAGE,
             'Testimonial' => self::MANAGE,
+            'GameStatement' => self::MANAGE,
             'UserPracticeResponse' => self::READ,
             'Checkpoint' => self::READ,
             'ModuleFeedback' => self::READ,
@@ -95,6 +96,7 @@ class RoleSeeder extends Seeder
             'LandingAnnouncement' => self::WRITE,
             'Notice' => self::WRITE,
             'Testimonial' => self::WRITE,
+            'GameStatement' => self::WRITE,
             'Scholarship' => self::READ,
             'ScholarshipApplication' => self::READ,
             // Staff may review reports (change status) but never delete them.

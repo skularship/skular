@@ -22,6 +22,10 @@ return [
 
     'round_size' => 15,
 
+    // The game switches from the built-in list below to the admin's statements (Filament, Materi & Latihan > Soal Game)
+    // once at least this many are active.
+    'min_statements' => 10,
+
     'statements' => [
         ['text' => 'Skor IELTS umumnya dianggap berlaku dua tahun sejak tanggal tes.', 'answer' => true, 'why' => 'Kebanyakan kampus dan beasiswa memakai batas dua tahun. Cek lagi syarat tiap beasiswa ya.'],
         ['text' => 'IPK tinggi pasti bikin kamu lolos beasiswa.', 'answer' => false, 'why' => 'IPK biasanya cuma syarat minimal. Esai, wawancara, dan rekam jejakmu yang membedakan.'],
