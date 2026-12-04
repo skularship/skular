@@ -367,6 +367,20 @@ Test: `DashboardRedesignTest` ditulis ulang, `RoadmapTest` dan `LibraryPageTest`
 Ditunda: pertanyaan wawancara "Kenapa beasiswa ini?" per beasiswa (5 pertanyaan `l5` masih bersama) dan "Pakai esai dari
 beasiswa lain".
 
+## 10. Revisi 2026-12-05 (Lanjut Revisi): menu baru, esai, Toko, admin
+
+- **Navigasi:** Daftar, Beasiswa, Latihan, Game, Toko, Pengaturan; lonceng notifikasi kanan atas (Event, Promo, Coba fitur baru, Info) dari admin.
+- **Daftar:** kartu beasiswa bertumpuk dengan panah atas/bawah, copy ringkas + contoh terisi, "lihat lebih" bertahap, langkah terkunci tidak dijejer panjang.
+- **Tampilan:** slider ukuran kecil/normal/besar (`data-density`) di Pengaturan dan profiling; tur otomatis default aktif dengan sakelar kecil di kartu tur.
+- **Pengalaman:** tombol suara curhat (dikte gratis di browser), contoh per kategori saat hover/tekan lama, grid kategori seragam, tingkat "Lainnya", 3 contoh STAR+L dibuka satu per satu, ucapan slang acak, perayaan layar penuh.
+- **Esai:** contoh asli dari esai yang lolos + jebakan dari esai yang gagal, "Isi dengan AI" + checklist parafrase, Kanvas bebas vs Per blok, tanpa persen.
+- **Pro:** konten terkunci tampil sebagai contoh yang memudar di balik awan (`<x-premium.cloud-lock>`).
+- **Toko:** gaya toko game (Paling hemat, harga per hari, hitung mundur promo asli, angka harga naik saat dipilih, manfaat bertahap, testimoni berjalan), perayaan setelah bayar.
+- **Perayaan layar penuh** (`.sk-celebrate`): pengalaman, esai, profiling pertama, Try Out penuh, Tes IQ, pembayaran. Tidak pernah memuat skor.
+- **Admin:** Notifikasi mentee, Testimoni (wajib izin pemilik), Soal Game (dengan "Salin soal bawaan"), widget Progres Daftar mentee, Tahapan khusus beasiswa dengan animasi menunggu.
+
+Hasil test revisi ini: seluruh `tests/Feature` dijalankan, 1111 lulus; 3 error `ScholarshipCardTest` (jpeg tidak ada di image PHP lingkungan pengerjaan) dan 1 kegagalan anggaran query yang sudah diperbaiki di commit `perf(notifikasi)`. PHPStan belum dijalankan di lingkungan ini.
+
 ## Keputusan
 
 1. CTA utama = `brand-gold` solid + edge `brand-gold-edge`, teks `brand-ink` (paling dekat dengan gradasi amber→oranye

@@ -1,4 +1,4 @@
-{{-- Payment status (App\Livewire\Premium\Status). Pro is activated by the Midtrans webhook; while waiting, "Cek status pembayaran" asks Midtrans directly. --}}
+{{-- Payment status (App\Livewire\Premium\Status). A fresh paid order opens the full-screen celebration once. Pro is activated by the Midtrans webhook; while waiting, "Cek status pembayaran" asks Midtrans directly. --}}
 @use('App\Support\Rupiah')
 @use('App\Enums\OrderStatus')
 
@@ -9,12 +9,39 @@
             <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Pembayaran berhasil') }}</h1>
             <p class="text-zinc-600">
                 @if ($pro_until)
-                    {{ __('Pro aktif sampai :date.', ['date' => $pro_until->translatedFormat('j F Y')]) }}
+                    {{ __('Pro aktif sampai :date.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) }}
                 @else
                     {{ __('Pro kamu sedang diaktifkan.') }}
                 @endif
             </p>
             <x-actions.link-button :href="route('dashboard')" wire:navigate iconTrailing="arrow-right">{{ __('Lanjut ke dashboard') }}</x-actions.link-button>
+
+            {{-- Festive full-screen celebration once per order in this browser, only for a payment that landed in the
+                 last hour (also when the waiting page turns paid through wire:poll). --}}
+            @if ($order->paid_at === null || $order->paid_at->gt(now()->subHour()))
+                <div
+                    hidden
+                    data-test="payment-celebrate"
+                    x-data
+                    x-init="
+                        const key = 'skular.paid.' + @js($order->order_id);
+                        let seen = false;
+                        try { seen = window.localStorage.getItem(key) === '1'; window.localStorage.setItem(key, '1'); } catch (error) {}
+                        if (! seen) {
+                            window.skularCelebrate?.({
+                                eyebrow: @js(__('Pembayaran berhasil')),
+                                title: @js(__('Yeay, kamu udah Pro!')),
+                                lines: [
+                                    @js($pro_until ? __('Semua fitur Pro kebuka sampai :date.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) : __('Semua fitur Pro langsung kebuka.')),
+                                    @js(__('Mulai dari Vault: simpan berkasmu sekali, pakai buat semua beasiswa.')),
+                                ],
+                                badge: 'gift',
+                                cta: @js(__('Gas pakai Pro!')),
+                            });
+                        }
+                    "
+                ></div>
+            @endif
         @elseif ($is_pending)
             <x-ui.icon-badge icon="clock" tone="amber" size="lg" solid />
             <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Menunggu pembayaran') }}</h1>

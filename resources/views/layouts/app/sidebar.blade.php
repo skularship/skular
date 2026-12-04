@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-{{-- Main mentee layout: floating glass sidebar on desktop, glass top bar + drawer and a floating bottom
-     navigation (Daftar, Beasiswa, Pengaturan) on phones, blob backdrop, page transition root (data-page-root) with auto-reveal, toast area.
+{{-- Main mentee layout: floating glass sidebar on desktop with a slim top row (notification bell), glass top bar
+     + drawer and a floating bottom navigation (Daftar, Beasiswa, Latihan, Game, Pengaturan) on phones, blob backdrop, page transition root (data-page-root) with auto-reveal, toast area.
      Data: optional $title. --}}
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-density="{{ \App\Enums\UiDensity::forUser(auth()->user()) }}">
     <head>
         {{-- Every page behind this shell requires a session: crawling is
              allowed so the noindex directive is readable, indexing is not. --}}
@@ -13,6 +13,7 @@
          that sit inside an Alpine scope. --}}
     <body x-data class="min-h-screen bg-brand-cream text-zinc-800 antialiased">
         @include('partials.cookie-consent')
+        @include('partials.celebrate-flash')
 
         @include('partials.backdrop')
 
@@ -67,12 +68,17 @@
                         <x-brand.app-logo href="{{ route('dashboard') }}" wire:navigate />
                     </div>
 
-                    <x-ui.sound-toggle compact />
+                    <livewire:notifications.bell />
 
                     <x-navigation.user-menu :show-name="false" />
                 </header>
 
-                <main data-page-root data-auto-reveal class="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:p-8">
+                <main data-page-root data-auto-reveal class="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:p-8 lg:pt-5">
+                    {{-- Desktop top row (revisi 2026-12-05): notifications at the top right, like a small inbox. --}}
+                    <div class="mb-4 hidden items-center justify-end gap-2 lg:flex" data-no-reveal>
+                        <livewire:notifications.bell />
+                    </div>
+
                     {{ $slot }}
 
                     {{-- The desktop sidebar carries these links; phones get them under the page. --}}
@@ -81,14 +87,14 @@
             </div>
         </div>
 
-        <!-- Mobile primary navigation: floating glass bar with the three main menus (App\Support\MainNavigation) -->
+        <!-- Mobile primary navigation: floating glass bar with five main menus (App\Support\MainNavigation::phoneLinks) -->
         <nav
             class="sk-glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-[24px] lg:hidden"
             aria-label="{{ __('Navigasi cepat') }}"
             data-test="bottom-nav"
         >
-            <ul class="mx-auto grid h-[4.25rem] max-w-md grid-cols-3 gap-1 px-2">
-                @foreach (\App\Support\MainNavigation::links() as $link)
+            <ul class="mx-auto grid h-[4.25rem] max-w-md grid-cols-5 gap-0.5 px-1.5">
+                @foreach (\App\Support\MainNavigation::phoneLinks() as $link)
                     @php $is_active = request()->routeIs($link['pattern']); @endphp
 
                     <li class="py-1.5">
@@ -97,7 +103,7 @@
                             wire:navigate
                             @if ($is_active) aria-current="page" @endif
                             @class([
-                                'flex h-full flex-col items-center justify-center gap-0.5 rounded-[18px] border-2 font-display text-xs transition-colors',
+                                'flex h-full flex-col items-center justify-center gap-0.5 rounded-[18px] border-2 font-display text-[0.6875rem] transition-colors',
                                 'border-brand-teal/30 bg-brand-teal-soft/70 font-black text-brand-teal-deep' => $is_active,
                                 'border-transparent font-extrabold text-zinc-500 hover:text-zinc-800' => ! $is_active,
                             ])
@@ -105,7 +111,7 @@
                             <span @class(['grid size-7 place-items-center rounded-lg text-white', $link['grad'], 'opacity-60' => ! $is_active])>
                                 <x-icons.app-icon :name="$link['icon']" variant="s" class="size-4" />
                             </span>
-                            {{ $link['label'] }}
+                            <span class="max-w-full truncate px-0.5">{{ $link['label'] }}</span>
                         </a>
                     </li>
                 @endforeach

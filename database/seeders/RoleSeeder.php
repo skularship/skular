@@ -61,6 +61,9 @@ class RoleSeeder extends Seeder
             'Faq' => self::MANAGE,
             'FaqCategory' => self::MANAGE,
             'LandingAnnouncement' => self::MANAGE,
+            'Notice' => self::MANAGE,
+            'Testimonial' => self::MANAGE,
+            'GameStatement' => self::MANAGE,
             'UserPracticeResponse' => self::READ,
             'Checkpoint' => self::READ,
             'ModuleFeedback' => self::READ,
@@ -91,6 +94,9 @@ class RoleSeeder extends Seeder
             'Faq' => self::WRITE,
             'FaqCategory' => self::READ,
             'LandingAnnouncement' => self::WRITE,
+            'Notice' => self::WRITE,
+            'Testimonial' => self::WRITE,
+            'GameStatement' => self::WRITE,
             'Scholarship' => self::READ,
             'ScholarshipApplication' => self::READ,
             // Staff may review reports (change status) but never delete them.
@@ -110,8 +116,16 @@ class RoleSeeder extends Seeder
             'IqQuestion' => self::WRITE,
         ],
         // Admin Product edits mentee-facing texts in place on the mentee site
-        // (ContentOverrideService); it has no access to the Filament panel.
-        AdminRole::AdminProduct->value => [],
+        // (ContentOverrideService) and manages the scholarship catalog in /admin:
+        // info, benefit, syarat, Tahapan khusus and "Tandai sudah dipelajari".
+        // Deleting a scholarship stays with Co-Admin and Super Admin.
+        AdminRole::AdminProduct->value => [
+            'Scholarship' => self::WRITE,
+            'ScholarshipInfoReport' => self::REVIEW,
+            'LandingAnnouncement' => self::MANAGE,
+            'Notice' => self::MANAGE,
+            'Testimonial' => self::MANAGE,
+        ],
     ];
 
     /**

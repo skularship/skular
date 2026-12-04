@@ -1,5 +1,5 @@
-{{-- Content of the glass sidebar panel (desktop and phone drawer), Duolingo style (revisi 2026-12-04): logo, the
-     three main menus (Daftar, Beasiswa, Pengaturan; same list as the phone bottom bar, App\Support\MainNavigation),
+{{-- Content of the glass sidebar panel (desktop and phone drawer), Duolingo style: logo, the main menus (revisi
+     2026-12-05: Daftar, Beasiswa, Latihan, Game, Toko, Pengaturan; App\Support\MainNavigation),
      profile reminder card, admin link, user menu and sound toggle. Data: optional $mobile. --}}
 @php
     $mobile = $mobile ?? false;

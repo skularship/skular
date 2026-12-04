@@ -1698,3 +1698,380 @@
         opacity: 1;
     }
 }
+
+/* ==========================================================================
+   Revisi 2026-12-05: stacked scholarship card, AI waiting card, teaser cloud,
+   hover previews and the full-screen celebration. Transform/opacity only;
+   everything is still under prefers-reduced-motion: reduce.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-stack-down {
+        animation: skular-stack-down 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sk-stack-up {
+        animation: skular-stack-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sk-scan {
+        animation: skular-scan 1.8s ease-in-out infinite;
+    }
+
+    .sk-orbit {
+        animation: skular-orbit 3.2s linear infinite;
+    }
+
+    .sk-dot-wave > * {
+        animation: skular-dot-wave 1.2s ease-in-out infinite;
+    }
+
+    .sk-dot-wave > *:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .sk-dot-wave > *:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .sk-pop-in {
+        animation: skular-pop-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sk-celebrate__burst {
+        animation: skular-burst 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sk-celebrate__rays {
+        animation: skular-orbit 14s linear infinite;
+    }
+
+    .sk-celebrate__badge {
+        animation: skular-badge-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+    }
+
+    .sk-celebrate__line {
+        animation: skular-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(0.45s + var(--i, 0) * 0.12s);
+    }
+
+    .sk-float {
+        animation: skular-float 3s ease-in-out infinite;
+    }
+}
+
+@keyframes skular-stack-down {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 1.75rem, 0) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes skular-stack-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -1.75rem, 0) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes skular-scan {
+    0%,
+    100% {
+        transform: translate3d(0, -40%, 0);
+        opacity: 0.2;
+    }
+    50% {
+        transform: translate3d(0, 140%, 0);
+        opacity: 0.9;
+    }
+}
+
+@keyframes skular-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes skular-dot-wave {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translate3d(0, -0.35rem, 0);
+        opacity: 1;
+    }
+}
+
+@keyframes skular-pop-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 0.4rem, 0) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes skular-burst {
+    from {
+        opacity: 1;
+        transform: scale(0.2);
+    }
+    to {
+        opacity: 0;
+        transform: scale(2.4);
+    }
+}
+
+@keyframes skular-badge-in {
+    from {
+        opacity: 0;
+        transform: scale(0.3) rotate(-12deg);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes skular-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -0.5rem, 0);
+    }
+}
+
+/* Teaser: content stays visible but sinks under a soft cloud fade (Pro and locked steps). */
+.sk-teaser {
+    position: relative;
+    overflow: hidden;
+}
+
+.sk-teaser__body {
+    -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 92%);
+    mask-image: linear-gradient(to bottom, black 30%, transparent 92%);
+}
+
+.sk-teaser__cloud {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 62%;
+    background:
+        radial-gradient(60% 70% at 20% 100%, white 40%, transparent 72%),
+        radial-gradient(55% 65% at 75% 100%, white 38%, transparent 70%),
+        linear-gradient(to bottom, transparent, color-mix(in oklab, white 85%, transparent) 60%, white);
+    pointer-events: none;
+}
+
+/* Display size preference (users.ui_density): "compact" makes the mentee UI smaller as a whole. */
+/* Text size preference (App\Enums\UiDensity): clearly small or clearly big, nothing in between. */
+html[data-density='compact'] {
+    font-size: 87.5%;
+}
+
+html[data-density='large'] {
+    font-size: 115%;
+}
+
+/* Full-screen celebration (resources/js/celebrate.js). */
+.sk-celebrate {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 1.5rem;
+    background-color: color-mix(in oklab, var(--color-brand-ink) 82%, transparent);
+}
+
+.sk-celebrate.is-leaving {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.sk-celebrate__rays {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160vmax;
+    height: 160vmax;
+    margin: -80vmax 0 0 -80vmax;
+    background: repeating-conic-gradient(
+        color-mix(in oklab, var(--color-brand-gold) 22%, transparent) 0deg 9deg,
+        transparent 9deg 22deg
+    );
+    -webkit-mask-image: radial-gradient(circle, black 0%, transparent 55%);
+    mask-image: radial-gradient(circle, black 0%, transparent 55%);
+    pointer-events: none;
+}
+
+.sk-celebrate__burst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18rem;
+    height: 18rem;
+    margin: -9rem 0 0 -9rem;
+    border-radius: 999px;
+    border: 6px solid var(--color-brand-gold);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sk-celebrate__bit {
+    position: absolute;
+    top: -12px;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sk-celebrate__card {
+    position: relative;
+    display: flex;
+    width: min(26rem, 100%);
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    color: white;
+}
+
+.sk-celebrate__badge {
+    display: grid;
+    width: 8.5rem;
+    height: 8.5rem;
+    margin-bottom: 0.75rem;
+    place-items: center;
+    border: 6px solid white;
+    border-radius: 999px;
+    color: var(--color-brand-ink);
+    box-shadow:
+        0 10px 0 var(--color-brand-gold-edge),
+        0 0 0 14px color-mix(in oklab, var(--color-brand-gold) 25%, transparent);
+}
+
+.sk-celebrate__eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--color-brand-gold);
+    letter-spacing: 0.02em;
+}
+
+.sk-celebrate__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: white;
+}
+
+.sk-celebrate__text {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: color-mix(in oklab, white 88%, transparent);
+}
+
+.sk-celebrate__cta {
+    margin-top: 1rem;
+    min-height: 3rem;
+    padding: 0 2rem;
+    border-radius: 1rem;
+    font-family: var(--font-display);
+    font-weight: 900;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-celebrate {
+        animation: skular-tour-in 0.2s ease-out both;
+    }
+
+    .sk-celebrate__bit {
+        animation: skular-celebrate-fall 2.6s cubic-bezier(0.25, 0.6, 0.4, 1) var(--d, 0s) both;
+    }
+}
+
+@keyframes skular-celebrate-fall {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--x, 0), 105vh, 0) rotate(var(--r, 360deg));
+    }
+}
+
+/* Toko page (revisi 2026-12-05): picked plan pops, testimonials scroll as a marquee. Transform/opacity only. */
+.sk-marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.sk-marquee__track {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    padding-inline: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-plan-pop {
+        animation: skular-plan-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .sk-marquee__track {
+        animation: skular-marquee 60s linear infinite;
+    }
+
+    .sk-marquee:hover .sk-marquee__track,
+    .sk-marquee:focus-within .sk-marquee__track {
+        animation-play-state: paused;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-marquee {
+        overflow-x: auto;
+    }
+
+    .sk-marquee__item[aria-hidden='true'] {
+        display: none;
+    }
+}
+
+@keyframes skular-plan-pop {
+    from {
+        opacity: 0.6;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes skular-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}

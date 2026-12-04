@@ -2,12 +2,13 @@
 {{-- Focus layout of the Try Out runner (#[Layout('layouts.tryout')]): no sidebar or bottom navigation so the
      mentee only sees the test. The runner renders its own teal header with timer. Cookie banner and legal links
      are kept (AGENTS: every layout). Data: optional $title. --}}
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-density="{{ \App\Enums\UiDensity::forUser(auth()->user()) }}">
     <head>
         @include('partials.head', ['robots' => 'noindex, nofollow', 'title' => $title ?? null])
     </head>
     <body x-data class="min-h-screen bg-brand-cream text-zinc-800 antialiased">
         @include('partials.cookie-consent')
+        @include('partials.celebrate-flash')
 
         {{ $slot }}
 

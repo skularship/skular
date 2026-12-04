@@ -10,6 +10,7 @@ use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Concerns\WritesWithAiHelp;
 use App\Livewire\Track\Concerns\LoadsOwnApplication;
 use App\Models\EssayBlock;
+use App\Models\JourneyAiDraft;
 use App\Models\JourneyExperience;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
@@ -22,6 +23,11 @@ use Livewire\Component;
 /**
  * Essay per block (/jalur/{application}/esai), ESTAFET EsaiView: six blocks
  * with word ranges, material from Profil Diri, quick checks, and AI help.
+ * Revisi 2026-12-05: a free canvas mode (the whole essay in one box, the six
+ * blocks only as optional guide), real excerpts of passed essays per block,
+ * and "Isi dengan AI": once every experience and the benang merah are done,
+ * the AI drafts the whole essay from the mentee's facts (stored as a draft
+ * with a paraphrase checklist, never as the essay).
  *
  * Blocks with sources can be drafted by AI from the mentee's own Profil Diri
  * answers; the Hook is written alone and can be tidied. Either way the mentee
@@ -48,6 +54,26 @@ class Essay extends Component
     public string $active = 'hook';
 
     /**
+     * Editor mode: blocks (six blocks) or canvas (one free box). Stored on the Jalur.
+     */
+    #[Locked]
+    public string $essay_mode = 'blocks';
+
+    /**
+     * Whether the AI panel shows a whole-essay draft ("Isi dengan AI").
+     */
+    #[Locked]
+    public bool $full_draft = false;
+
+    /**
+     * Paraphrase suggestions of the whole-essay draft.
+     *
+     * @var array<int, string>
+     */
+    #[Locked]
+    public array $ai_suggestions = [];
+
+    /**
      * Open the essay at the first unfinished block.
      *
      * @param  ScholarshipApplication  $application  Route model.
@@ -57,6 +83,14 @@ class Essay extends Component
         abort_unless($application->user_id === $this->mentee()->id, 404);
 
         $this->application_id = $application->id;
+        $this->essay_mode = $application->essay_mode === 'canvas' ? 'canvas' : 'blocks';
+
+        if ($this->essay_mode === 'canvas') {
+            $this->loadCanvas($application);
+
+            return;
+        }
+
         $blocks = app(ScholarshipTrackServiceInterface::class)->essayBlocks($application);
         $keys = array_keys((array) config('journey.essay.blocks', []));
         $this->active = collect($keys)->first(fn (string $key): bool => ! (($blocks[$key] ?? null)?->is_done)) ?? ($keys[0] ?? 'hook');
@@ -70,7 +104,7 @@ class Essay extends Component
      */
     public function selectBlock(string $key): void
     {
-        if (! array_key_exists($key, (array) config('journey.essay.blocks', [])) || $key === $this->active) {
+        if ($this->essay_mode !== 'blocks' || ! array_key_exists($key, (array) config('journey.essay.blocks', [])) || $key === $this->active) {
             return;
         }
 
@@ -86,10 +120,136 @@ class Essay extends Component
     }
 
     /**
+     * Switch between "Per blok" and "Kanvas bebas"; the current text is kept first, the other mode's text is never
+     * overwritten.
+     *
+     * @param  string  $mode  blocks | canvas.
+     */
+    public function setMode(string $mode): void
+    {
+        $mode = $mode === 'canvas' ? 'canvas' : 'blocks';
+
+        if ($mode === $this->essay_mode) {
+            return;
+        }
+
+        $tracks = app(ScholarshipTrackServiceInterface::class);
+        $application = $this->application();
+
+        if ($this->essay_mode === 'canvas') {
+            if (trim($this->answer) !== trim((string) $application->essay_canvas)) {
+                $tracks->saveEssayCanvas($this->mentee(), $application, $this->answer, $application->essay_canvas_done_at !== null && trim($this->answer) !== '', $this->draft_id);
+            }
+        } else {
+            $saved = $tracks->essayBlocks($application)[$this->active] ?? null;
+
+            if (trim($this->answer) !== '' && trim($this->answer) !== trim((string) $saved?->body)) {
+                $this->persist(false);
+            }
+        }
+
+        $tracks->setEssayMode($this->mentee(), $application, $mode);
+        $this->essay_mode = $mode;
+        $this->closeFullDraft();
+        $application->refresh();
+
+        $mode === 'canvas' ? $this->loadCanvas($application) : $this->loadBlock();
+        $this->dispatch('sfx', name: 'select');
+    }
+
+    /**
+     * "Isi dengan AI": draft the whole essay from the mentee's own facts.
+     */
+    public function requestFullDraft(): void
+    {
+        $this->full_draft = false;
+        $this->ai_suggestions = [];
+
+        $this->askAi(fn (JourneyAiServiceInterface $ai, User $user) => $ai->draftFullEssay($user, $this->application()));
+
+        if ($this->ai_draft_id !== null) {
+            $this->full_draft = true;
+            $this->ai_suggestions = (array) (JourneyAiDraft::query()->where('user_id', $this->mentee()->id)->find($this->ai_draft_id)?->facts['suggestions'] ?? []);
+        }
+    }
+
+    /**
+     * Move the whole-essay draft to the canvas so the mentee rewrites it there (it is saved only when the mentee
+     * saves, and the Kata-katamu meter follows it).
+     */
+    public function useFullDraft(): void
+    {
+        if (! $this->full_draft || $this->ai_draft_id === null) {
+            return;
+        }
+
+        $draft = JourneyAiDraft::query()->where('user_id', $this->mentee()->id)->find($this->ai_draft_id);
+
+        if (! $draft instanceof JourneyAiDraft) {
+            return;
+        }
+
+        if ($this->essay_mode !== 'canvas') {
+            $this->setMode('canvas');
+        }
+
+        $this->answer = $draft->body;
+        $this->draft_id = $draft->id;
+        $this->meter_source = $draft->body;
+        $this->meter_own = $draft->ownText();
+        $this->closeFullDraft();
+        $this->dispatch('sfx', name: 'next');
+    }
+
+    /**
+     * Hide the whole-essay draft panel.
+     */
+    public function closeFullDraft(): void
+    {
+        if ($this->full_draft) {
+            $this->closeAiPanel();
+        }
+
+        $this->full_draft = false;
+        $this->ai_suggestions = [];
+    }
+
+    /**
+     * Save the canvas essay (done = the whole essay counts as finished).
+     *
+     * @param  bool  $done  Mark as finished.
+     */
+    public function saveCanvas(bool $done = false): void
+    {
+        try {
+            app(ScholarshipTrackServiceInterface::class)->saveEssayCanvas($this->mentee(), $this->application(), $this->answer, $done, $this->draft_id);
+        } catch (ValidationException $exception) {
+            $this->addError('answer', (string) collect($exception->errors())->flatten()->first());
+
+            return;
+        }
+
+        $this->resetErrorBag();
+        $this->dispatch('sfx', name: $done ? 'success' : 'tap');
+
+        if ($done) {
+            $this->celebrate(
+                title: __('Esaimu jadi utuh!'),
+                lines: [__('Jujur, ini langkah paling berat dan kamu beresin. Baca sekali lagi besok pagi dengan mata segar, ya.')],
+                badge: 'trophy',
+            );
+        } else {
+            $this->smallWin(__('Tersimpan aman.'));
+        }
+    }
+
+    /**
      * Ask AI to draft the block from Profil Diri.
      */
     public function requestDraft(): void
     {
+        $this->full_draft = false;
+
         $this->askAi(fn (JourneyAiServiceInterface $ai, User $user) => $ai->draftEssayBlock($user, $this->application(), $this->active));
     }
 
@@ -98,6 +258,12 @@ class Essay extends Component
      */
     public function requestTidy(): void
     {
+        if ($this->essay_mode === 'canvas') {
+            $this->ai_error = __('Di kanvas bebas, rapikan per bagian sendiri dulu ya. Rapikan AI tersedia di mode Per blok.');
+
+            return;
+        }
+
         $this->askAi(fn (JourneyAiServiceInterface $ai, User $user) => $ai->tidyEssayBlock($user, $this->application(), $this->active, $this->answer));
     }
 
@@ -115,7 +281,17 @@ class Essay extends Component
         $this->dispatch('sfx', name: $done ? 'check' : 'tap');
 
         if ($done) {
-            $this->smallWin(__('Satu blok esai beres!'));
+            $blocks_done = count(array_filter(app(ScholarshipTrackServiceInterface::class)->essayBlocks($this->application()), fn (EssayBlock $block): bool => $block->is_done));
+
+            if ($this->application()->essayFinished($blocks_done)) {
+                $this->celebrate(
+                    title: __('Enam blok esai beres!'),
+                    lines: [__('Anjay, esaimu sudah utuh. Baca sekali lagi dari awal biar alurnya makin nyambung.')],
+                    badge: 'trophy',
+                );
+            } else {
+                $this->smallWin(__('Satu blok esai beres!'));
+            }
         }
 
         if ($done) {
@@ -146,6 +322,17 @@ class Essay extends Component
         }
 
         return true;
+    }
+
+    /**
+     * Load the canvas text into the editor.
+     */
+    private function loadCanvas(ScholarshipApplication $application): void
+    {
+        $this->answer = (string) $application->essay_canvas;
+        $this->restoreMeter($application->essay_canvas_draft_id);
+        $this->answer_mode = 'self';
+        $this->resetErrorBag();
     }
 
     /**
@@ -205,7 +392,7 @@ class Essay extends Component
         $words = fn (?string $text): int => count(preg_split('/\s+/u', trim((string) $text), -1, PREG_SPLIT_NO_EMPTY) ?: []);
         $other_words = 0;
 
-        foreach ($blocks as $key => $block) {
+        foreach ($this->essay_mode === 'blocks' ? $blocks : [] as $key => $block) {
             if ($key !== $this->active) {
                 $other_words += $words($block->body);
             }
@@ -230,6 +417,12 @@ class Essay extends Component
             'colors' => $colors,
             'ai_remaining' => app(JourneyAiServiceInterface::class)->remaining($user),
             'content' => $content,
+            'full_ready' => app(JourneyAiServiceInterface::class)->fullEssayReadiness($user),
+            'real_examples' => (array) config('journey.essay.real_examples.'.$this->active, []),
+            'all_examples' => (array) config('journey.essay.real_examples', []),
+            'pitfalls' => (array) config('journey.essay.pitfalls', []),
+            'paraphrase_checklist' => (array) config('journey.essay.paraphrase_checklist', []),
+            'canvas_done' => $application->essay_canvas_done_at !== null,
         ]);
     }
 }

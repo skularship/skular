@@ -39,6 +39,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Scholarship Analysis
+    |--------------------------------------------------------------------------
+    |
+    | A scholarship the team only entered facts for ("Hanya informasi") is
+    | studied by the AI the first time a mentee picks it: it proposes the
+    | special selection steps, saved at once and checked later by the team.
+    | One analysis per scholarship at a time (cache lock); a failed one may
+    | be retried after `retry_after_minutes`.
+    |
+    */
+
+    'scholarship_analysis' => [
+        'enabled' => (bool) env('AI_SCHOLARSHIP_ANALYSIS', true),
+        'max_steps' => 8,
+        'lock_seconds' => 90,
+        'retry_after_minutes' => 10,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Caching
     |--------------------------------------------------------------------------
     |
@@ -162,6 +182,8 @@ return [
             'models' => [
                 'text' => [
                     'default' => 'deepseek/deepseek-v4.1-flash',
+                    // Optional stronger model for the scholarship analysis ("Tahapan khusus"). Empty = default.
+                    'analysis' => env('AI_ANALYSIS_MODEL'),
                 ],
                 'embeddings' => [
                     'default' => 'nvidia/nemotron-3-embed-1b:free',

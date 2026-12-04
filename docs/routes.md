@@ -101,6 +101,8 @@ Saat `UNDER_CONSTRUCTION=true` (`config('app.under_construction')`, berlaku sete
 | GET | `/tes-iq/hasil/{attempt}` | iq.result | `Livewire\Iq\Result` (hanya pemilik; tanpa akses berbayar hanya jumlah soal dikerjakan) | `auth`, `verified`, `legal.consent` |
 | GET | `/tes-iq/materi` | iq.material | `Livewire\Iq\Material` (PDF materi di viewer, akses berbayar) | `auth`, `verified`, `legal.consent` |
 | GET | `/tes-iq/materi/berkas` | iq.material.pdf | `IqMaterialPdfController`: byte PDF ter-masking untuk viewer saja (header `X-Skular-Viewer`, akses berbayar, `no-store`) | `auth`, `verified`, `legal.consent`, `throttle:30,1` |
+| GET | `/latihan` | practice.index | `Livewire\Practice\Hub` (kartu Try Out, Tes IQ, Game, latihan khusus segera hadir) | `auth`, `verified`, `legal.consent` |
+| GET | `/game` | game.index | `Livewire\Game\Index` ("Benar atau Mitos?", soal dari `GameServiceInterface`, skor terbaik hanya di browser) | `auth`, `verified`, `legal.consent` |
 | GET | `/profiling/recommendation` | profiling.recommendation | `Route::redirect` → `/scholarships#rekomendasi` | `auth`, `verified`, `legal.consent` |
 | GET | `/profiling` | profiling | `Livewire\Profiling\Wizard (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/scholarships/saya` | scholarships.tracker | `Livewire\Scholarships\Tracker (Livewire page)` | `auth`, `verified`, `legal.consent` |

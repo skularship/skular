@@ -945,6 +945,11 @@
             </p>
         </div>
 
+        {{-- Text size slider and tour switch, also in Pengaturan (revisi 2026-12-05). --}}
+        <div class="mx-auto w-full max-w-[540px]">
+            <livewire:settings.display-preferences />
+        </div>
+
         {{-- Onboarding coach marks for this page (opens once; replay from /panduan). --}}
         <livewire:onboarding.product-tour tour="profiling" />
     @endif

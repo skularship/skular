@@ -10,6 +10,7 @@ use App\Data\CvSectionData;
 use App\Enums\ActivityName;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\Cluster;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -43,6 +44,7 @@ use Livewire\Component;
 #[Title('Profil Diri')]
 class Wizard extends Component
 {
+    use CelebratesSmallWins;
     use ProfilingRules;
 
     /**
@@ -139,6 +141,16 @@ class Wizard extends Component
 
         if (! $was_profiled) {
             app(ActivityTrackerInterface::class)->track(ActivityName::ProfilingCompleted, user: $this->user());
+
+            $this->celebrate(
+                title: __('Profilmu jadi, :name!', ['name' => (string) str($this->user()->name)->before(' ')]),
+                lines: [
+                    __('Delapan langkah beres. Sekarang Skular kenal kamu.'),
+                    __('Habis ini kamu langsung lihat beasiswa yang paling cocok buatmu.'),
+                ],
+                badge: 'sparkles',
+                cta: __('Lihat rekomendasiku'),
+            );
         }
 
         // The free-access commitment is the last step of profiling for mentees

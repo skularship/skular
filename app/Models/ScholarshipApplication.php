@@ -30,6 +30,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $result_reported_at
  * @property CarbonImmutable|null $learning_completed_at
  * @property array<string, mixed>|null $metadata
+ * @property string $essay_mode Essay editor mode: blocks (six blocks) or canvas (one free box), revisi 2026-12-05.
+ * @property string|null $essay_canvas The whole essay written in canvas mode (kept apart from the blocks).
+ * @property int|null $essay_canvas_draft_id AI draft the canvas started from ("Isi dengan AI"), for the Kata-katamu meter.
+ * @property int|null $essay_canvas_originality Kata-katamu percent of the canvas against that draft.
+ * @property CarbonImmutable|null $essay_canvas_done_at When the mentee marked the canvas essay as finished.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Scholarship $scholarship
@@ -73,7 +78,20 @@ class ScholarshipApplication extends Model
             'submission_confirmed_at' => 'datetime',
             'result_reported_at' => 'datetime',
             'learning_completed_at' => 'datetime',
+            'essay_canvas_done_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Whether the essay of this Jalur counts as finished: every block done, or the canvas marked done.
+     *
+     * @param  int  $blocks_done  Number of finished blocks.
+     */
+    public function essayFinished(int $blocks_done): bool
+    {
+        $total = count((array) config('journey.essay.blocks', []));
+
+        return $this->essay_canvas_done_at !== null || ($total > 0 && $blocks_done >= $total);
     }
 
     /**

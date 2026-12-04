@@ -1,4 +1,9 @@
-{{-- Public Premium page (App\Livewire\Premium\Index). Top section is a two-column grid on desktop: left = headline, the Skular
+{{-- Toko page (App\Livewire\Premium\Index), revisi 2026-12-05 in the style of a game-like store: guests see it in the public
+     layout with a "Masuk dulu" banner; signed-in mentees see it inside the app shell (menu Toko). Sales cues are always
+     true: plan order 12 → 1 → 6 with "Paling hemat", strike prices the PricingService can prove, price per day, a live
+     countdown only while the launching promo really runs, a mentee counter only above config('pricing.social_proof_min'),
+     and testimonials only from the Testimoni table (real quotes posted with permission). The selected price counts up
+     and the picked plan pops (transform/opacity only, off under reduced motion). Top section is a two-column grid on desktop: left = headline, the Skular
      logo in a halo with a speech bubble (no mascot), then "Yang kebuka di Pro" as a list with small illustrations; right = the
      price card (plan picker, referral code, checkout, WhatsApp, consent), sticky on tall desktop screens. On phones the same DOM
      stacks as headline → logo → price card → feature list. Below: journey timeline, how-it-works example, Free vs Pro, FAQ,
@@ -10,6 +15,9 @@
     $year = $quotes->get('pro_12bln');
     $month = $quotes->get('pro_1bln');
     $current = $quotes->get($selected) ?? $year ?? $month;
+    // Store order: the best-value plan first, then the others from short to long (12, 1, 6 like a game store).
+    $plans = $quotes->sortBy(fn ($quote) => $quote->code === 'pro_12bln' ? 0 : $quote->months)->values();
+    $launch_until = $year?->is_launching ? $year->launching_until : null;
     $normal_year = $year ? ($year->is_launching ? $year->strike_total : $year->amount) : null;
     $whatsapp_url = 'https://wa.me/'.config('services.support.whatsapp').'?text='.rawurlencode('Halo Skular, saya mau tanya soal paket Pro.');
 
@@ -101,16 +109,43 @@
             new IntersectionObserver(([entry]) => { stickyBar = ! entry.isIntersecting && entry.boundingClientRect.top < 0 }).observe(card);
         }
     "
-    class="bg-warm-cream pb-36"
+    @class(['pb-36', 'bg-warm-cream' => ! $in_app])
+    data-test="premium-page"
 >
     {{-- Top: two columns on desktop (hero + logo + feature list | price card); one column on phones in DOM order --}}
-    <section class="relative bg-brand-rose-soft pt-10 pb-12 sm:pt-14 lg:pb-16">
+    <section @class([
+        'relative bg-brand-rose-soft',
+        'rounded-[28px] py-8 sm:py-10' => $in_app,
+        'pt-10 pb-12 sm:pt-14 lg:pb-16' => ! $in_app,
+    ]) data-tour="premium-hero">
         <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-12">
             {{-- Hero: headline, promises and the logo illustration --}}
             <div class="lg:col-start-1 lg:row-start-1">
+                @guest
+                    <div class="mb-6 flex items-center justify-between gap-3 rounded-3xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-600 sm:px-5" data-test="premium-login-banner">
+                        <p>
+                            {{ __('Masuk dulu ke akunmu untuk berlangganan.') }}
+                            {{ __('Belum punya akun?') }}
+                            <a href="{{ route('register') }}" class="font-bold text-zinc-900 underline underline-offset-2">{{ __('Daftar gratis') }}</a>
+                        </p>
+                        <a href="{{ route('login') }}" class="shrink-0 rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-bold text-zinc-900 transition hover:border-brand-teal">{{ __('Masuk') }}</a>
+                    </div>
+                @endguest
+
                 <h1 class="text-[2rem] leading-[1.12] font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-[3.5rem]">
                     {{ __('Daftar banyak beasiswa,') }} <span class="rounded-xl bg-brand-teal-soft px-2 box-decoration-clone">{{ __('sekali isi.') }}</span>
                 </h1>
+
+                @if ($mentee_count)
+                    <p class="mt-4 flex items-center gap-2 text-sm text-zinc-600" data-test="premium-social-proof">
+                        <span class="flex -space-x-2" aria-hidden="true">
+                            <span class="size-6 rounded-full border-2 border-white sk-grad-sunrise"></span>
+                            <span class="size-6 rounded-full border-2 border-white sk-grad-ocean"></span>
+                            <span class="size-6 rounded-full border-2 border-white sk-grad-leaf"></span>
+                        </span>
+                        <strong class="num font-display text-zinc-900">{{ number_format($mentee_count, 0, ',', '.') }}+</strong> {{ __('pejuang beasiswa udah mulai di Skular') }}
+                    </p>
+                @endif
 
                 <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-zinc-600">
                     @foreach ([__('Info beasiswa tetap gratis'), __('Sekali bayar'), __('Tanpa auto-renew')] as $point)
@@ -122,7 +157,7 @@
                 </ul>
 
                 {{-- Logo in a halo with a speech bubble; the small bubbles around it are decoration only --}}
-                <div class="relative mx-auto mt-6 flex w-full max-w-md justify-center pt-16 pb-4 sm:pt-14 lg:mt-8">
+                <div class="relative mx-auto mt-6 hidden w-full max-w-md justify-center pt-16 pb-4 sm:flex sm:pt-14 lg:mt-8">
                     <div class="relative">
                         <span class="pointer-events-none absolute -inset-4 rounded-full border-2 border-dashed border-brand-teal-light/40 sm:-inset-5" aria-hidden="true"></span>
 
@@ -155,7 +190,7 @@
                 @if ($has_pro && $pro_until)
                     <p class="mb-5 flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
                         <x-icons.app-icon name="check" class="mt-0.5 size-4" />
-                        {{ __('Pro kamu aktif sampai :date. Membeli lagi menyambung dari tanggal itu.', ['date' => $pro_until->translatedFormat('j F Y')]) }}
+                        {{ __('Pro kamu aktif sampai :date. Membeli lagi menyambung dari tanggal itu.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) }}
                     </p>
                 @endif
 
@@ -163,9 +198,31 @@
                 <div class="rounded-[28px] border border-zinc-200 bg-white p-5 shadow-[0_28px_50px_-30px_rgb(27_27_24/0.45)]" x-ref="priceCard" data-test="premium-price-card">
                     <p class="text-sm font-bold text-zinc-500">{{ __('Paket Pro Skular') }}</p>
 
+                    @if ($launch_until)
+                        {{-- Live countdown: only while the launching promo really runs (config pricing.launching_until) --}}
+                        <div
+                            class="mt-3 flex items-center gap-2 rounded-2xl bg-brand-peach-soft px-3.5 py-2 text-xs font-bold text-brand-orange"
+                            x-data="{
+                                end: Date.parse(@js($launch_until->toIso8601String())),
+                                left: '',
+                                tick() {
+                                    const s = Math.max(0, Math.floor((this.end - Date.now()) / 1000));
+                                    const d = Math.floor(s / 86400);
+                                    const clock = [Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].map((v) => String(v).padStart(2, '0')).join(':');
+                                    this.left = (d > 0 ? d + ' hari ' : '') + clock;
+                                },
+                            }"
+                            x-init="tick(); setInterval(() => tick(), 1000)"
+                            data-test="premium-countdown"
+                        >
+                            <x-icons.app-icon name="clock" class="size-4" />
+                            {{ __('Harga promo tinggal') }}
+                            <span class="num font-display tabular-nums" x-text="left">{{ $launch_until->locale('id')->translatedFormat('j F Y') }}</span>
+                        </div>
+                    @endif
+
                     <div class="mt-6 flex flex-col gap-5" role="radiogroup" aria-label="{{ __('Pilih paket') }}">
-                        @foreach ([$year, $month] as $quote)
-                            @continue($quote === null)
+                        @foreach ($plans as $quote)
                             @php($is_year = $quote->months > 1)
                             @php($is_selected = $quote->code === $current?->code)
                             @php($has_ticket = $quote->is_launching && $quote->launching_until)
@@ -183,10 +240,10 @@
                                 ])
                             >
                                 @if ($is_year)
-                                    <span class="absolute -top-3 start-4 rounded-full bg-brand-ink px-3 py-1 text-[0.65rem] font-bold text-white">{{ __('PALING POPULER') }}</span>
+                                    <span class="absolute -top-3 start-4 rounded-full border border-brand-teal-light bg-white px-3 py-1 text-[0.7rem] font-bold text-brand-teal-deep">{{ __('Paling hemat') }}</span>
                                 @endif
 
-                                <span class="block px-4 pt-5 pb-4">
+                                <span @class(['block px-4 pt-5 pb-4', 'sk-plan-pop' => $is_selected]) wire:key="plan-body-{{ $quote->code }}-{{ $is_selected ? 'on' : 'off' }}">
                                     <span class="flex items-center justify-between gap-3">
                                         <span class="flex items-center gap-3 text-base font-bold text-zinc-900">
                                             <span @class(['flex size-5 items-center justify-center rounded-full border-2', 'border-brand-ink' => $is_selected, 'border-zinc-300' => ! $is_selected])>
@@ -204,7 +261,24 @@
 
                                     <span class="mt-2 block ps-8">
                                         <span class="block text-[2rem] leading-tight font-extrabold tracking-tight text-zinc-900">
-                                            {{ Rupiah::format($quote->monthly) }}<span class="text-sm font-semibold text-zinc-500">/bln</span>
+                                            {{-- The selected price counts up from a lower number when picked (text only, skipped under reduced motion) --}}
+                                            <span
+                                                class="num tabular-nums"
+                                                @if ($is_selected)
+                                                    x-data="{ target: {{ (int) $quote->monthly }} }"
+                                                    x-init="
+                                                        if (! window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                                                            const from = Math.round(target * 0.6), start = performance.now();
+                                                            const step = (now) => {
+                                                                const p = Math.min(1, (now - start) / 650);
+                                                                $el.textContent = 'Rp' + Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3))).toLocaleString('id-ID');
+                                                                if (p < 1) requestAnimationFrame(step);
+                                                            };
+                                                            requestAnimationFrame(step);
+                                                        }
+                                                    "
+                                                @endif
+                                            >{{ Rupiah::format($quote->monthly) }}</span><span class="text-sm font-semibold text-zinc-500">/bln</span>
                                         </span>
 
                                         @if ($quote->strike_monthly)
@@ -213,6 +287,13 @@
 
                                         <span class="mt-1 block text-sm text-zinc-600">
                                             {{ __('Sekali bayar') }} <strong class="font-bold text-zinc-900">{{ Rupiah::format($quote->amount) }}</strong> {{ __('untuk :months bulan', ['months' => $quote->months]) }}
+                                        </span>
+
+                                        <span class="mt-1 block text-xs font-semibold text-zinc-500" data-test="plan-per-day-{{ $quote->code }}">
+                                            @php($per_day = (int) ceil($quote->amount / ($quote->months * 30)))
+                                            {{ $per_day <= 3000
+                                                ? __('Cuma :price per hari, lebih murah dari segelas es teh.', ['price' => Rupiah::format($per_day)])
+                                                : __('Sekitar :price per hari.', ['price' => Rupiah::format($per_day)]) }}
                                         </span>
 
                                         @if ($is_year && ! $has_ticket)
@@ -233,7 +314,7 @@
                                             <x-icons.app-icon name="gift" class="mt-0.5 size-4 text-brand-orange" />
                                             <span>
                                                 <strong class="block text-xs leading-snug text-zinc-900">{{ __('Amankan semua fitur masa depan sebelum harga normal') }}</strong>
-                                                <span class="block text-xs text-zinc-600">{{ __('Promo berakhir :date', ['date' => $quote->launching_until->translatedFormat('j F Y')]) }}</span>
+                                                <span class="block text-xs text-zinc-600">{{ __('Promo berakhir :date', ['date' => $quote->launching_until->locale('id')->translatedFormat('j F Y')]) }}</span>
                                             </span>
                                         </span>
                                     </span>
@@ -308,9 +389,10 @@
                     <p class="mt-1 text-sm text-zinc-600">{{ __('Fitur berlabel Coming Soon belum rilis, dan langsung terbuka saat rilis selama paketmu aktif.') }}</p>
                 @endif
 
-                <ul class="mt-5 divide-y divide-zinc-100 rounded-3xl border border-zinc-200 bg-white">
+                <div x-data="{ more: false }">
+                <ul class="mt-5 divide-y divide-zinc-100 rounded-3xl border border-zinc-200 bg-white" data-test="premium-benefits">
                     @foreach ($benefits as $benefit)
-                        <li class="flex items-start gap-4 p-4 sm:items-center sm:gap-5 sm:px-5">
+                        <li class="flex items-start gap-4 p-4 sm:items-center sm:gap-5 sm:px-5" @if ($loop->index >= 3) x-show="more" x-cloak x-transition.opacity @endif>
                             @if (isset($benefit['image']))
                                 <img
                                     src="{{ asset('images/pro/'.$benefit['image'].'.webp') }}"
@@ -338,6 +420,13 @@
                         </li>
                     @endforeach
                 </ul>
+                @if (count($benefits) > 3)
+                    <button type="button" x-show="! more" x-on:click="more = true" data-sfx="next" data-test="premium-benefits-more" class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white px-5 text-sm font-bold text-zinc-800 transition hover:border-brand-teal hover:text-brand-teal">
+                        {{ __('Lihat semua manfaat') }}
+                        <x-icons.app-icon name="chevron-down" class="size-4" />
+                    </button>
+                @endif
+                </div>
             </div>
         </div>
     </section>
@@ -447,6 +536,32 @@
         </div>
     </section>
 
+    {{-- Testimonials: only real quotes posted with permission in Filament (Testimoni); hidden while the table is empty.
+         Two copies of the list scroll as a marquee (transform only); under reduced motion it becomes a plain scroll row. --}}
+    @if ($testimonials !== [])
+        <section class="w-full pb-12" data-test="premium-testimonials">
+            <h2 class="mx-auto w-full max-w-5xl px-4 text-2xl font-extrabold tracking-tight text-zinc-900 sm:px-6 sm:text-3xl">{{ __('Kata mereka yang udah pakai') }}</h2>
+
+            <div class="sk-marquee mt-6">
+                <div class="sk-marquee__track">
+                    @foreach ([false, true] as $is_copy)
+                        @foreach ($testimonials as $testimonial)
+                            <figure class="sk-marquee__item flex w-72 shrink-0 flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-5 sm:w-80" @if ($is_copy) aria-hidden="true" @endif>
+                                <blockquote class="text-sm leading-relaxed text-zinc-700">{{ $testimonial['quote'] }}</blockquote>
+                                <figcaption class="text-sm">
+                                    <span class="block font-bold text-zinc-900">{{ $testimonial['name'] }}</span>
+                                    @if ($testimonial['context'] || $testimonial['source'])
+                                        <span class="block text-xs text-zinc-500">{{ collect([$testimonial['context'], $testimonial['source']])->filter()->implode(', ') }}</span>
+                                    @endif
+                                </figcaption>
+                            </figure>
+                        @endforeach
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- FAQ --}}
     <section class="mx-auto w-full max-w-3xl px-4 pb-12 sm:px-6">
         <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Pertanyaan soal Pro') }}</h2>
@@ -468,8 +583,8 @@
     <section class="px-4 sm:px-6">
         <div class="shadow-card relative mx-auto flex w-full max-w-3xl flex-col items-start gap-5 overflow-hidden rounded-[2.5rem] bg-brand-teal-deep px-6 py-10 text-white sm:px-12">
             <span class="pointer-events-none absolute -top-10 -end-10 size-40 rounded-full bg-brand-teal" aria-hidden="true"></span>
-            <h2 class="relative text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{{ __('Musim beasiswa ini, kita daftar bareng.') }}</h2>
-            <p class="relative text-brand-teal-soft">{{ __('Amankan semua fitur masa depan sebelum harga normal.') }}</p>
+            <h2 class="relative text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{{ __('Deadline beasiswa nggak nunggu. Kamu siap?') }}</h2>
+            <p class="relative text-brand-teal-soft">{{ __('Paket yang kamu pilih ada di kartu harga. Lanjut dari sini juga bisa, ya.') }}</p>
             <button type="button" wire:click="checkout" class="shadow-card relative inline-flex min-h-13 items-center gap-2 rounded-full bg-brand-amber px-6 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold">
                 {{ __('Ambil :months bulan', ['months' => $current?->months]) }}
                 <x-icons.app-icon name="arrow-right" class="size-4" />
@@ -488,7 +603,11 @@
         x-cloak
         x-show="stickyBar"
         x-transition.opacity
-        class="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 px-4 pt-2 pb-3 backdrop-blur"
+        @class([
+            'fixed z-40 border-zinc-200 bg-white/95 px-4 pt-2 pb-3 backdrop-blur',
+            'inset-x-0 bottom-0 border-t' => ! $in_app,
+            'inset-x-3 bottom-24 rounded-3xl border shadow-lg lg:start-auto lg:end-8 lg:bottom-6 lg:w-[30rem]' => $in_app,
+        ])
     >
         <div class="mx-auto flex max-w-xl flex-col gap-2">
             <x-pricing.payment-methods class="justify-center" />

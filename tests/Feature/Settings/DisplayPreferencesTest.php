@@ -1,0 +1,52 @@
+<?php
+
+use App\Enums\ProductTour;
+use App\Livewire\Onboarding\ProductTour as ProductTourComponent;
+use App\Livewire\Settings\DisplayPreferences;
+use App\Models\User;
+use App\Services\ProductTourService;
+use Livewire\Livewire;
+
+beforeEach(function () {
+    $this->mentee = User::factory()->profiled()->create();
+});
+
+test('the text size slider is in Pengaturan and Profil Diri and lands on the html tag', function () {
+    $this->actingAs($this->mentee)->get(route('settings.hub'))->assertOk()->assertSeeHtml('data-test="density-slider"')->assertSeeHtml('data-density="normal"');
+    $this->actingAs($this->mentee)->get(route('profiling'))->assertOk()->assertSeeHtml('data-test="density-slider"');
+
+    Livewire::actingAs($this->mentee)->test(DisplayPreferences::class)->set('density', 'large');
+
+    expect($this->mentee->fresh()->ui_density)->toBe('large');
+
+    $this->actingAs($this->mentee->fresh())->get(route('dashboard'))->assertSeeHtml('data-density="large"');
+});
+
+test('an unknown size falls back to normal', function () {
+    Livewire::actingAs($this->mentee)->test(DisplayPreferences::class)->set('density', 'raksasa')->assertSet('density', 'normal');
+
+    expect($this->mentee->fresh()->ui_density)->toBe('normal');
+});
+
+test('tours open by default and stay closed once switched off', function () {
+    $tours = app(ProductTourService::class);
+
+    expect($tours->shouldAutoStart($this->mentee->fresh(), ProductTour::Dashboard))->toBeTrue();
+
+    Livewire::actingAs($this->mentee)->test(DisplayPreferences::class)->set('tours_enabled', false);
+
+    expect($tours->shouldAutoStart($this->mentee->fresh(), ProductTour::Dashboard))->toBeFalse();
+
+    Livewire::actingAs($this->mentee)->test(DisplayPreferences::class)->set('tours_enabled', true);
+
+    expect($tours->shouldAutoStart($this->mentee->fresh(), ProductTour::Dashboard))->toBeTrue();
+});
+
+test('the small switch on the tour card turns automatic tours off', function () {
+    Livewire::actingAs($this->mentee)
+        ->test(ProductTourComponent::class, ['tour' => 'dashboard'])
+        ->assertSeeHtml('data-test="tour-auto-toggle"')
+        ->call('disableTours');
+
+    expect($this->mentee->fresh()->tours_enabled)->toBeFalse();
+});

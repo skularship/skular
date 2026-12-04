@@ -1,6 +1,7 @@
 {{-- "Persiapkan Berkasnya" (App\Livewire\Track\Berkas), the first scholarship-specific step of Daftar (revisi
      2026-12-04 malam): the "Kenapa langkah ini penting?" fold, two closed folds about the scholarship itself
-     (general information, and the material video when admin set one), then the berkas checklist. --}}
+     (general information, and the material video when admin set one), the scholarship's own selection steps
+     ("Tahapan khusus", from the team or the AI analysis; mentees never see which), then the berkas checklist. --}}
 @php
     $tones = [
         'otomatis' => ['text-leaf-ink', 'bg-leaf-soft text-leaf'],
@@ -12,7 +13,8 @@
     $video = $scholarship->videoEmbedUrl();
     $facts = array_filter([
         __('Jenjang') => $scholarship->level->getLabel(),
-        __('Cakupan') => $scholarship->scope?->label(),
+        __('Cakupan') => $scholarship->scope?->isStudyDestination() ? $scholarship->scope->label() : null,
+        __('Pendanaan') => $scholarship->benefitLine(),
         __('Lokasi studi') => $scholarship->location,
         __('Pendaftaran dibuka') => $scholarship->opening_date?->locale('id')->translatedFormat('j F Y'),
         __('Pendaftaran ditutup') => $scholarship->closing_date?->locale('id')->translatedFormat('j F Y'),
@@ -78,12 +80,49 @@
                 </div>
             </x-ui.fold>
         @endif
+
+        @if ($scholarship->steps->isNotEmpty())
+            <x-ui.fold :title="__('Tahapan seleksi beasiswa ini')" icon="map" tone="leaf" data-test="berkas-steps">
+                <ol class="relative space-y-3 border-s-2 border-dashed border-brand-line ps-5">
+                    @foreach ($scholarship->steps as $step)
+                        <li class="relative">
+                            <span class="absolute top-0.5 -left-[31px] grid size-5 place-items-center rounded-full bg-white ring-2 ring-leaf"><span class="num font-display text-[0.6875rem] font-black text-leaf-ink">{{ $loop->iteration }}</span></span>
+                            <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ $step->title }}</p>
+                            @if ($step->timing)
+                                <p class="text-xs text-zinc-500">{{ $step->timing }}</p>
+                            @endif
+                            @if ($step->body)
+                                <x-ui.more :text="$step->body" class="mt-0.5 text-sm text-zinc-700" />
+                            @endif
+                            @if ($step->example)
+                                <div class="mt-1.5 rounded-xl bg-leaf-soft/60 px-3 py-2 text-sm text-brand-ink">
+                                    <span class="font-display text-xs font-extrabold text-leaf-ink">{{ __('Contoh:') }}</span>
+                                    <x-ui.more :text="$step->example" class="inline" />
+                                </div>
+                            @endif
+                        </li>
+                    @endforeach
+                </ol>
+            </x-ui.fold>
+        @endif
     </div>
 
     @foreach ($groups as $group)
         <section class="sk-rise mt-6">
             <p class="mb-2 font-display text-[13px] font-bold {{ $tones[$group['type']][0] ?? 'text-muted' }}">{{ $group['title'] }} · {{ count($group['items']) }}</p>
-            @if ($group['type'] === 'unggah' && $group['items'] === [])
+            @if ($group['type'] === 'unggah' && $group['items'] === [] && ! $is_pro)
+                <x-premium.cloud-lock class="min-h-64" :title="__('Checklist unggah per beasiswa')" :text="__('Tandai berkas yang siap dan tempel dokumen dari Vault, khusus beasiswa ini.')">
+                    <ul class="space-y-2">
+                        @foreach ([__('Transkrip nilai terakhir'), __('Surat rekomendasi'), __('Sertifikat bahasa'), __('Esai atau motivation letter')] as $sample)
+                            <li class="flex items-center gap-3 rounded-[16px] border border-line p-3">
+                                <span class="grid size-9 place-items-center rounded-xl border-2 border-dashed border-tangerine/50 text-tangerine"><x-icons.app-icon name="document-text" class="size-4" /></span>
+                                <span class="flex-1 font-display text-sm font-bold text-ink">{{ $sample }}</span>
+                                <span class="size-5 rounded-md border-2 border-line"></span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </x-premium.cloud-lock>
+            @elseif ($group['type'] === 'unggah' && $group['items'] === [])
                 <div class="flex flex-wrap items-center gap-3 rounded-[20px] border-2 border-dashed border-sand bg-white p-4">
                     <p class="min-w-0 flex-1 text-sm text-body">
                         {{ $is_pro ? __('Belum ada dokumen yang perlu diunggah untuk jalur ini.') : __('Daftar dokumen yang perlu diunggah per beasiswa ada di checklist Pro.') }}

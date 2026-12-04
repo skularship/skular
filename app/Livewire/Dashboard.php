@@ -5,8 +5,11 @@ namespace App\Livewire;
 use App\Contracts\EventServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\PricingServiceInterface;
+use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Data\PriceQuote;
+use App\Livewire\Concerns\CelebratesSmallWins;
+use App\Models\ScholarshipStep;
 use App\Models\User;
 use App\Services\ScholarshipApplicationService;
 use Carbon\CarbonInterface;
@@ -16,9 +19,13 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * "Daftar", the mentee home (route dashboard), Duolingo style (revisi 2026-12-04): a switcher card of the chosen
- * scholarships ("Lagi kamu kejar"), the path of the selected one (JourneyService::path(): shared story steps, a
- * cloud divider, then only the selection steps that scholarship asks for) and a few small side cards.
+ * "Daftar", the mentee home (route dashboard), Duolingo style: one stacked scholarship card (up/down or a swipe
+ * goes to the previous/next chosen scholarship, revisi 2026-12-05), the path of that scholarship
+ * (JourneyService::path(): shared story steps, a cloud divider, then only the selection steps it asks for) and a
+ * few small side cards. Far locked steps fold into one "+N langkah" stub until the mentee opens them.
+ *
+ * A "Hanya informasi" scholarship without special steps shows a waiting card while the AI studies it
+ * (ScholarshipAnalysisServiceInterface, started from the page with wire:init, one run per scholarship).
  *
  * The old module curriculum (Fase/Modul, /roadmap, /library) is no longer part of the mentee flow; every
  * state shown here comes from JourneyService (Kenali diri answers, essay blocks) and the mentee's own Jalur.
@@ -26,6 +33,18 @@ use Livewire\Component;
 #[Title('Daftar')]
 class Dashboard extends Component
 {
+    use CelebratesSmallWins;
+
+    /**
+     * Whether every locked step is shown instead of the folded "+N langkah" stub.
+     */
+    public bool $show_all = false;
+
+    /**
+     * Direction of the last card switch (up | down), so the stacked card slides the right way.
+     */
+    public string $switch_direction = 'down';
+
     /**
      * Render the Daftar path.
      *
@@ -46,6 +65,8 @@ class Dashboard extends Component
 
         // One path per chosen scholarship: the switcher shows each one's progress, the page draws the primary.
         $paths = $journey->paths($user, $snapshot, $queue);
+        $scholarship = $primary?->scholarship;
+        $index = $primary === null ? 0 : (int) $queue->search(fn ($application): bool => $application->id === $primary->id);
 
         return view('livewire.dashboard', [
             'user' => $user,
@@ -58,6 +79,11 @@ class Dashboard extends Component
             'max_selections' => ScholarshipApplicationService::MAX_SELECTIONS,
             'premium' => $this->premiumCard($user, $pricing),
             'next_event' => $events->nextFor($user),
+            'stack_index' => $index,
+            'analysis_pending' => $scholarship !== null && app(ScholarshipAnalysisServiceInterface::class)->isPending($scholarship),
+            'special_steps' => $scholarship === null
+                ? collect()
+                : $scholarship->steps()->get()->groupBy(fn (ScholarshipStep $step): string => $step->kind->value),
         ]);
     }
 
@@ -72,8 +98,51 @@ class Dashboard extends Component
         $application = $this->user()->scholarshipApplications()->findOrFail($application_id);
 
         $application_service->setPrimary($this->user(), $application);
+        $this->show_all = false;
 
         $this->dispatch('sfx', name: 'select');
+    }
+
+    /**
+     * Go to the previous (-1) or next (+1) chosen scholarship on the stacked card; it wraps around.
+     *
+     * @param  int  $delta  -1 (up) or 1 (down).
+     */
+    public function switchStep(int $delta, ScholarshipApplicationServiceInterface $application_service): void
+    {
+        $user = $this->user();
+        $queue = $application_service->orderedApplications($user)->values();
+
+        if ($queue->count() < 2) {
+            return;
+        }
+
+        $primary = $application_service->activeApplicationFrom($queue);
+        $index = $primary === null ? 0 : (int) $queue->search(fn ($application): bool => $application->id === $primary->id);
+        $target = $queue[($index + ($delta < 0 ? -1 : 1) + $queue->count()) % $queue->count()];
+
+        $application_service->setPrimary($user, $target);
+        $this->switch_direction = $delta < 0 ? 'up' : 'down';
+        $this->show_all = false;
+
+        $this->dispatch('sfx', name: 'select');
+    }
+
+    /**
+     * Let the AI study the main scholarship when it is still "Hanya informasi" (called by the waiting card).
+     */
+    public function analyzeScholarship(ScholarshipApplicationServiceInterface $application_service, ScholarshipAnalysisServiceInterface $analysis): void
+    {
+        $scholarship = $application_service->activeApplicationFrom($application_service->orderedApplications($this->user()))?->scholarship;
+
+        if ($scholarship === null || ! $analysis->isPending($scholarship)) {
+            return;
+        }
+
+        if ($analysis->analyze($scholarship)) {
+            $this->dispatch('sfx', name: 'unlock');
+            $this->smallWin(__('Tahapan khusus beasiswamu sudah siap!'));
+        }
     }
 
     /**

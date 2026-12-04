@@ -11,26 +11,52 @@
             <p class="mt-1.5 text-[15px] opacity-80"><x-edit.text :key="$content->key('experience', 'kategori', 'help')" :value="$content->experienceQuestion('kategori')['help'] ?? ''" :label="__('Penjelasan pilih kategori')" /></p>
         </x-ui.page-hero>
         @error('category') <p class="mt-3 text-sm font-semibold text-coral-ink" role="alert">{{ $message }}</p> @enderror
-        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" data-tour="answer">
+        {{-- Even 2x4 / 4x2 grid of same-size cards; hover or long-press shows example names (revisi 2026-12-05). --}}
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" data-tour="answer" data-test="category-grid">
             @php $chips = ['bg-coral-soft text-coral', 'bg-sky-soft text-sky', 'bg-leaf-soft text-leaf', 'bg-honey-soft text-honey', 'bg-tangerine-soft text-tangerine', 'bg-navy-soft text-navy', 'bg-coral-soft text-coral', 'bg-sky-soft text-sky']; @endphp
             @foreach ($categories as $position => $category)
                 <button
                     type="button"
                     wire:click="pickCategory('{{ $category['key'] }}')"
+                    x-data="{ tip: false, press: null }"
+                    x-on:mouseenter="tip = true"
+                    x-on:mouseleave="tip = false"
+                    x-on:focus="tip = true"
+                    x-on:blur="tip = false"
+                    x-on:touchstart.passive="press = setTimeout(() => { tip = true; $sfx('select') }, 450)"
+                    x-on:touchend="clearTimeout(press); if (tip) { $event.preventDefault(); setTimeout(() => tip = false, 1800) }"
+                    x-on:touchmove.passive="clearTimeout(press)"
+                    x-on:contextmenu.prevent
                     data-sfx="select"
                     data-test="category-{{ $category['key'] }}"
                     @class([
-                        'sk-rise sk-btn-3d flex aspect-[1/0.9] flex-col items-center justify-center gap-3 rounded-[24px] border-2 bg-white text-center',
+                        'sk-rise sk-btn-3d relative flex h-36 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[24px] border-2 bg-white px-2 text-center select-none sm:h-40',
                         'border-gold shadow-[0_4px_0_0_var(--color-brand-gold-edge)]' => $experience->category === $category['key'],
                         'border-line shadow-[0_4px_0_0_var(--color-line)] hover:border-sand' => $experience->category !== $category['key'],
                         'sk-rise-'.(($position % 4) + 1),
                     ])
                 >
-                    <span class="grid size-14 place-items-center rounded-2xl {{ $chips[$position % count($chips)] }}"><x-icons.app-icon :name="$category['icon']" class="size-[26px]" /></span>
-                    <span class="font-display text-sm font-bold text-ink">{{ $category['label'] }}</span>
+                    <span class="grid size-14 shrink-0 place-items-center rounded-2xl {{ $chips[$position % count($chips)] }}"><x-icons.app-icon :name="$category['icon']" class="size-[26px]" /></span>
+                    <span class="line-clamp-2 min-h-10 font-display text-sm leading-tight font-bold text-ink">{{ $category['label'] }}</span>
+
+                    @if (($category['examples'] ?? []) !== [])
+                        <span
+                            x-show="tip"
+                            x-cloak
+                            x-transition.opacity.duration.150ms
+                            class="absolute inset-0 flex flex-col justify-center gap-1 bg-white/97 px-3 text-start"
+                            data-test="category-examples-{{ $category['key'] }}"
+                        >
+                            <span class="font-display text-[11px] font-extrabold text-muted">{{ __('Misalnya') }}</span>
+                            @foreach (array_slice($category['examples'], 0, 3) as $sample)
+                                <span class="flex items-start gap-1.5 text-[12.5px] leading-snug text-ink"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-gold"></span>{{ $sample }}</span>
+                            @endforeach
+                        </span>
+                    @endif
                 </button>
             @endforeach
         </div>
+        <p class="mt-3 text-center text-xs text-muted">{{ __('Bingung pilih? Arahkan kursor atau tahan kartunya buat lihat contoh.') }}</p>
     @elseif ($part === 'info')
         <x-ui.page-hero tone="honey" :back="$back" :center="$center" :xp="5">
             <h1 class="mt-4 text-[26px] leading-[1.15] font-bold sm:text-[30px]">
@@ -60,13 +86,17 @@
             <p class="mt-4 font-display text-sm font-bold text-ink">{{ __('Tingkat') }}</p>
             <div class="mt-2 flex flex-wrap gap-2">
                 @foreach ($levels as $level)
-                    <button type="button" wire:click="setLevel('{{ $level }}')" data-sfx="select" @class([
+                    @php $is_on = $level === 'Lainnya' ? $level_other : (! $level_other && $info['level'] === $level); @endphp
+                    <button type="button" wire:click="setLevel('{{ $level }}')" data-sfx="select" data-test="level-{{ \Illuminate\Support\Str::slug($level) }}" @class([
                         'h-10 rounded-full border-2 px-4 font-display text-sm font-bold transition-colors',
-                        'border-navy bg-navy text-white' => $info['level'] === $level,
-                        'border-line bg-white text-body hover:border-sand' => $info['level'] !== $level,
+                        'border-navy bg-navy text-white' => $is_on,
+                        'border-line bg-white text-body hover:border-sand' => ! $is_on,
                     ])>{{ $level }}</button>
                 @endforeach
             </div>
+            @if ($level_other)
+                <input wire:model="info.level" maxlength="40" class="sk-pop-in mt-2 h-12 w-full rounded-2xl border-2 border-line px-4 text-base text-ink outline-none focus:border-gold sm:w-72" placeholder="{{ __('Tulis tingkatnya, misalnya Fakultas') }}" data-test="level-other" />
+            @endif
             @error('info.level') <span class="mt-1 block text-[13px] font-semibold text-coral-ink">{{ $message }}</span> @enderror
             <p class="mt-4 font-display text-sm font-bold text-ink">{{ __('Status') }}</p>
             <div class="mt-2 flex gap-2">
@@ -169,6 +199,7 @@
                 'mode' => $question['mode'] ?? 'M1',
                 'placeholder' => $question['placeholder'] ?? '',
                 'example' => $question['example'] ?? '',
+                'examples' => $question['examples'] ?? [],
                 'prompts' => $question['prompts'] ?? [],
                 'rows' => 4,
                 'prereq' => ['ok' => true, 'missing' => []],

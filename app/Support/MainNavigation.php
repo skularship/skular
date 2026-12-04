@@ -3,20 +3,22 @@
 namespace App\Support;
 
 /**
- * The three main menus of the mentee app (revisi 2026-12-04, Duolingo style), shared by the sidebar and the phone
- * bottom bar: Daftar (the five-Langkah path), Beasiswa (find, choose and track scholarships) and Pengaturan
- * (Profil Diri, CV, extra practice, account and help).
+ * The main menus of the mentee app, shared by the sidebar and the phone bottom bar. Revisi 2026-12-05: Daftar
+ * (the path per scholarship), Beasiswa (find, choose and track), Latihan (Try Out, Tes IQ and later tests per
+ * scholarship), Game (short learning games), Toko (Pro plans; only while Premium is switched on) and Pengaturan
+ * (Profil Diri, CV, account and help). Phones show the five links marked "phone" in the bottom bar; the rest
+ * stays in the drawer.
  */
 class MainNavigation
 {
     /**
      * Get the menus in display order; "pattern" lists the route names that light a menu up.
      *
-     * @return array<int, array{key: string, route: string, label: string, icon: string, grad: string, pattern: array<int, string>}>
+     * @return array<int, array{key: string, route: string, label: string, icon: string, grad: string, pattern: array<int, string>, phone: bool}>
      */
     public static function links(): array
     {
-        return [
+        $links = [
             [
                 'key' => 'daftar',
                 'route' => 'dashboard',
@@ -24,6 +26,7 @@ class MainNavigation
                 'icon' => 'map',
                 'grad' => 'sk-grad-sunrise',
                 'pattern' => ['dashboard', 'journey.*', 'jalur.*', 'checklist.*'],
+                'phone' => true,
             ],
             [
                 'key' => 'beasiswa',
@@ -32,15 +35,60 @@ class MainNavigation
                 'icon' => 'academic-cap',
                 'grad' => 'sk-grad-ocean',
                 'pattern' => ['scholarships.*', 'profiling.recommendation', 'twibbon.*'],
+                'phone' => true,
             ],
             [
-                'key' => 'pengaturan',
-                'route' => 'settings.hub',
-                'label' => __('Pengaturan'),
-                'icon' => 'cog-6-tooth',
-                'grad' => 'sk-grad-coral',
-                'pattern' => ['settings.hub', 'profile.self', 'profiling', 'cv.show', 'profile.edit', 'security.edit', 'tryout.*', 'iq.*', 'events.*', 'vault.*', 'payment.*', 'guide.index', 'support.index'],
+                'key' => 'latihan',
+                'route' => 'practice.index',
+                'label' => __('Latihan'),
+                'icon' => 'pencil-square',
+                'grad' => 'sk-grad-leaf',
+                'pattern' => ['practice.*', 'tryout.*', 'iq.*'],
+                'phone' => true,
+            ],
+            [
+                'key' => 'game',
+                'route' => 'game.index',
+                'label' => __('Game'),
+                'icon' => 'puzzle-piece',
+                'grad' => 'sk-grad-dawn',
+                'pattern' => ['game.*'],
+                'phone' => true,
             ],
         ];
+
+        if (config('pricing.enabled')) {
+            $links[] = [
+                'key' => 'toko',
+                'route' => 'premium',
+                'label' => __('Toko'),
+                'icon' => 'shopping-bag',
+                'grad' => 'sk-grad-coral',
+                'pattern' => ['premium', 'payment.*'],
+                'phone' => false,
+            ];
+        }
+
+        $links[] = [
+            'key' => 'pengaturan',
+            'route' => 'settings.hub',
+            'label' => __('Pengaturan'),
+            'icon' => 'cog-6-tooth',
+            'grad' => 'sk-grad-mist',
+            'pattern' => ['settings.hub', 'profile.self', 'profiling', 'cv.show', 'profile.edit', 'security.edit', 'events.*', 'vault.*', 'guide.index', 'support.index'],
+            'phone' => true,
+        ];
+
+        return $links;
+    }
+
+    /**
+     * Get the links of the phone bottom bar (at most five).
+     *
+     * @return array<int, array{key: string, route: string, label: string, icon: string, grad: string, pattern: array<int, string>, phone: bool}>
+     */
+    public static function phoneLinks(): array
+    {
+        return array_values(array_filter(self::links(), fn (array $link): bool => $link['phone']));
     }
 }

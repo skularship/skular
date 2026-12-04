@@ -84,18 +84,31 @@ return [
         1000 => 'Pejuang beasiswa',
     ],
 
+    // Each category carries a few example names, shown on hover or long-press (revisi 2026-12-05).
     'categories' => [
-        ['key' => 'organisasi', 'label' => 'Organisasi', 'icon' => 'user-group'],
-        ['key' => 'kepanitiaan', 'label' => 'Kepanitiaan', 'icon' => 'calendar-days'],
-        ['key' => 'volunteer', 'label' => 'Volunteer', 'icon' => 'map-pin'],
-        ['key' => 'lomba', 'label' => 'Lomba', 'icon' => 'trophy'],
-        ['key' => 'akademik', 'label' => 'Akademik', 'icon' => 'academic-cap'],
-        ['key' => 'kerja', 'label' => 'Kerja dan magang', 'icon' => 'briefcase'],
-        ['key' => 'karya', 'label' => 'Karya', 'icon' => 'pencil'],
-        ['key' => 'sertifikasi', 'label' => 'Sertifikasi', 'icon' => 'document-text'],
+        ['key' => 'organisasi', 'label' => 'Organisasi', 'icon' => 'user-group', 'examples' => ['Ketua divisi di BEM', 'Pengurus himpunan jurusan', 'Anggota UKM pecinta alam']],
+        ['key' => 'kepanitiaan', 'label' => 'Kepanitiaan', 'icon' => 'calendar-days', 'examples' => ['Sie acara ospek fakultas', 'Panitia seminar nasional', 'Koordinator konsumsi bazar amal']],
+        ['key' => 'volunteer', 'label' => 'Volunteer', 'icon' => 'map-pin', 'examples' => ['Mengajar di desa saat KKN', 'Relawan tanggap bencana', 'Pendamping komunitas baca anak']],
+        ['key' => 'lomba', 'label' => 'Lomba', 'icon' => 'trophy', 'examples' => ['Lomba karya tulis ilmiah', 'Hackathon tingkat nasional', 'Debat bahasa Inggris antarkampus']],
+        ['key' => 'akademik', 'label' => 'Akademik', 'icon' => 'academic-cap', 'examples' => ['Asisten dosen mata kuliah', 'Penelitian skripsi di lapangan', 'Pertukaran pelajar satu semester']],
+        ['key' => 'kerja', 'label' => 'Kerja dan magang', 'icon' => 'briefcase', 'examples' => ['Magang di startup', 'Kerja paruh waktu di kafe', 'Staf admin di kantor desa']],
+        ['key' => 'karya', 'label' => 'Karya', 'icon' => 'pencil', 'examples' => ['Bikin aplikasi untuk UMKM', 'Menulis artikel di media', 'Konten edukasi di media sosial']],
+        ['key' => 'sertifikasi', 'label' => 'Sertifikasi', 'icon' => 'document-text', 'examples' => ['Kursus data analisis daring', 'Sertifikat bahasa asing', 'Pelatihan kepemimpinan']],
     ],
 
-    'levels' => ['Kampus', 'Kota/Kabupaten', 'Provinsi', 'Nasional', 'Internasional'],
+    // "Lainnya" opens a small text box so the mentee can type the level (revisi 2026-12-05).
+    'levels' => ['Kampus', 'Kota/Kabupaten', 'Provinsi', 'Nasional', 'Internasional', 'Lainnya'],
+
+    // Short, playful lines for the small win after each STAR+L part and the big celebration (revisi 2026-12-05).
+    'cheers' => [
+        'Anjay, satu bagian beres!',
+        'Bhap, ceritamu makin hidup!',
+        'Asek, lanjut terus!',
+        'Jujur, ini bagus banget.',
+        'Gas, dikit lagi!',
+        'Mantul, kebayang banget ceritanya.',
+        'Nah gitu, makin jelas!',
+    ],
 
     'statuses' => ['Selesai', 'Masih berjalan'],
 
@@ -118,6 +131,11 @@ return [
             'help' => 'Ada masalah, kebutuhan, atau kesempatan apa? Ceritain kayak ke teman yang nggak ikut.',
             'placeholder' => 'Tulis 1-2 kalimat',
             'example' => 'Anak SD di desa tempatku KKN belum pernah belajar di luar kelas karena sekolahnya tidak punya kebun.',
+            'examples' => [
+                'Anak SD di desa tempatku KKN belum pernah belajar di luar kelas karena sekolahnya tidak punya kebun.',
+                'Bazar amal fakultas tahun lalu sepi pengunjung dan dananya cuma cukup untuk separuh target beasiswa adik tingkat.',
+                'UMKM keripik milik tetanggaku omzetnya turun karena pembeli beralih ke toko daring, sementara pencatatan penjualannya masih di buku tulis.',
+            ],
             'prompts' => ['Siapa yang terdampak?', 'Apa yang kurang saat itu?'],
         ],
         'tugas' => [
@@ -127,6 +145,11 @@ return [
             'help' => 'Tugas atau target yang kamu pegang waktu itu.',
             'placeholder' => 'Tulis 1 kalimat',
             'example' => 'Aku diminta menyusun program belajar 6 minggu untuk 30 siswa kelas 4.',
+            'examples' => [
+                'Aku diminta menyusun program belajar 6 minggu untuk 30 siswa kelas 4.',
+                'Sebagai koordinator acara, aku ditargetkan menaikkan pengunjung dua kali lipat dalam 2 bulan persiapan.',
+                'Selama magang 3 bulan, aku ditugasi membantu 5 UMKM mencatat penjualan dan mulai jualan daring.',
+            ],
             'prompts' => ['Apa peranmu?', 'Apa target yang diminta?'],
         ],
         'aksi' => [
@@ -137,6 +160,11 @@ return [
             'help' => 'Ceritain aksimu sendiri, mulai dari kata kerja. 2-4 kalimat cukup.',
             'placeholder' => 'Mulai dengan kata kerja: merancang, mengajak, menghubungi',
             'example' => 'Merancang 6 sesi kelas kebun dan menyusun materi lewat permainan. Mengajak 5 teman satu angkatan jadi fasilitator. Meminjam lahan kosong milik balai desa.',
+            'examples' => [
+                'Merancang 6 sesi kelas kebun dan menyusun materi lewat permainan. Mengajak 5 teman satu angkatan jadi fasilitator. Meminjam lahan kosong milik balai desa.',
+                'Menyebar survei ke 120 mahasiswa soal acara yang mereka mau. Mengganti konsep jadi bazar plus panggung musik kampus. Menghubungi 8 tenant makanan lokal dan membagi tugas promosi ke 4 divisi.',
+                'Membuat templat pencatatan di spreadsheet yang bisa diisi lewat HP. Melatih pemilik UMKM tiap Sabtu selama 4 minggu. Memotret produk dan membuka toko di dua lokapasar.',
+            ],
             'prompts' => ['Apa langkah pertamamu?', 'Siapa yang kamu ajak?'],
         ],
         'hasil' => [
@@ -148,6 +176,11 @@ return [
             'help' => 'Apa yang berubah buat orang lain, timmu, atau dirimu. Nggak harus angka.',
             'placeholder' => 'Perubahan yang kamu lihat',
             'example' => 'Siswa mulai merawat tanaman sendiri dan sekolah menjadikan kebun itu kegiatan rutin tiap Jumat.',
+            'examples' => [
+                'Siswa mulai merawat tanaman sendiri dan sekolah menjadikan kebun itu kegiatan rutin tiap Jumat.',
+                'Pengunjung naik dari sekitar 300 jadi 750 orang dan dana yang terkumpul cukup untuk 6 beasiswa adik tingkat.',
+                'Tiga dari lima UMKM rutin mencatat penjualan, dan satu UMKM dapat pesanan dari luar kota untuk pertama kalinya.',
+            ],
             'prompts' => ['Apa yang berbeda setelahnya?', 'Siapa yang merasakan?'],
         ],
         'pelajaran' => [
@@ -159,6 +192,11 @@ return [
             'help' => 'Hal yang sekarang kamu tahu atau bisa, padahal dulu belum. Satu-dua kalimat aja.',
             'placeholder' => 'Aku belajar bahwa',
             'example' => 'Aku belajar bahwa anak lebih cepat paham lewat praktik daripada ceramah.',
+            'examples' => [
+                'Aku belajar bahwa anak lebih cepat paham lewat praktik daripada ceramah.',
+                'Aku belajar bahwa mendengar dulu apa yang orang mau itu lebih ampuh daripada menebak ide sendiri.',
+                'Aku belajar bahwa teknologi sederhana yang dipakai rutin lebih berguna daripada aplikasi canggih yang ditinggal.',
+            ],
             'prompts' => ['Apa yang mengejutkanmu?', 'Apa yang akan kamu ulang?'],
         ],
     ],
@@ -465,81 +503,91 @@ return [
     /*
     | The Daftar path (revisi 2026-12-04 malam). Langkah 1-3 ("cerita", "nyambung", "mimpi") are shared by every
     | scholarship that asks for an essay/motlet or an interview; the rest is per scholarship and only shown when the
-    | scholarship needs it (scholarships.requires_*). "why" explains in plain words why the step is worth doing,
-    | "inside" what the mentee will do, "result" what they get; all three stay folded until tapped. Admin Product can
-    | override every text in place (ui:langkah.{key}.{field}).
+    | scholarship needs it (scholarships.requires_*). Revisi 2026-12-05: every text is short and casual; "example"
+    | is a filled, good result the mentee can copy the shape of (shown instead of long explanations), "why",
+    | "inside" and "result" stay folded until tapped. Admin Product can override every text in place
+    | (ui:langkah.{key}.{field}).
     */
     'path' => [
         'cerita' => [
             'title' => 'Ceritain Pengalaman Kamu',
-            'subtitle' => 'Kumpulin 5 pengalaman, lalu pilih 3 jagoanmu',
-            'why' => 'Juri nggak bisa kenal kamu dari IPK. Mereka kenal kamu dari cerita. Kumpulin ceritanya sekarang, nanti esai dan wawancara tinggal ambil dari sini, jadi kamu nggak mulai dari kertas kosong.',
-            'inside' => '5 pengalaman dengan pola Situasi, Tugas, Aksi, Hasil, Pelajaran. Sekitar 5 menit per pengalaman, lalu pilih 3 sampai 6 jagoan.',
-            'result' => 'Bank cerita yang siap dipakai ulang di esai, CV, dan wawancara semua beasiswamu.',
+            'subtitle' => 'Kumpulin 5 cerita, pilih 3 jagoan',
+            'why' => 'Juri kenal kamu dari cerita, bukan dari IPK. Kumpulin sekarang, nanti esai dan wawancara tinggal comot.',
+            'inside' => '5 pengalaman pakai pola STAR+L, sekitar 5 menit per cerita.',
+            'result' => 'Bank cerita yang bisa dipakai di semua beasiswamu.',
+            'example' => 'Ketua panitia donor darah kampus. Pendonor cuma 40 orang tiap tahun, jadi aku bikin jadwal jemput bola ke 6 fakultas. Hasilnya 132 pendonor. Pelajarannya: orang mau bantu kalau caranya dibikin gampang.',
             'icon' => 'map',
         ],
         'nyambung' => [
             'title' => 'Jadikan Cerita yang Nyambung',
-            'subtitle' => 'Temukan benang merahmu lewat Ikigai dan SWOT',
-            'why' => 'Pengalaman yang banyak tapi tercecer bikin juri bingung kamu itu siapa. Di sini kamu cari benang merahnya, biar semua ceritamu mengarah ke satu sosok yang jelas dan gampang diingat.',
-            'inside' => '9 pertanyaan singkat: apa yang kamu suka, apa yang kamu jago, kekuatan dan tantanganmu, lalu benang merahnya.',
-            'result' => 'Satu benang merah: dari mana kamu, sekarang di mana, dan mau ke mana.',
+            'subtitle' => 'Cari benang merahmu',
+            'why' => 'Cerita yang banyak tapi tercecer bikin juri bingung kamu siapa. Di sini kamu ikat jadi satu.',
+            'inside' => '9 pertanyaan singkat soal suka, jago, kekuatan, dan tantanganmu.',
+            'result' => 'Satu kalimat benang merah.',
+            'example' => 'Dari kecil aku lihat puskesmas di desaku sepi karena warga takut biaya. Sekarang aku kuliah keperawatan dan aktif di penyuluhan. Ke depan aku mau bikin layanan cek kesehatan keliling yang murah.',
             'icon' => 'light-bulb',
         ],
         'mimpi' => [
             'title' => 'Kamu, Mau Jadi Apa?',
-            'subtitle' => 'Arah 10 tahun dan kontribusi nyatamu',
-            'why' => 'Pemberi beasiswa itu lagi investasi. Mereka pengin tahu uangnya bakal jadi apa. Jawaban yang jelas di sini jadi bagian paling kuat di esai dan wawancaramu.',
-            'inside' => '5 pertanyaan tentang arahmu. Untuk beasiswa S2/S3 ditambah rencana kontribusi yang terukur.',
-            'result' => 'Kalimat arah dan rencana kontribusi yang punya nama, angka, dan waktu.',
+            'subtitle' => 'Arah 10 tahun dan kontribusimu',
+            'why' => 'Pemberi beasiswa itu investasi. Mereka pengin tahu uangnya jadi apa.',
+            'inside' => '5 pertanyaan soal arahmu. S2/S3 ditambah rencana kontribusi.',
+            'result' => 'Rencana yang punya nama, angka, dan waktu.',
+            'example' => 'Tahun 2030 aku mau jalanin program literasi keuangan untuk 500 UMKM di Lampung, mulai dari 20 UMKM binaan kampusku tahun depan.',
             'icon' => 'flag',
         ],
         'berkas' => [
             'title' => 'Persiapkan Berkasnya',
-            'subtitle' => 'Kenali beasiswanya, lalu siapkan berkas satu per satu',
-            'why' => 'Banyak pendaftar gugur bukan karena kurang hebat, tapi karena berkasnya kurang atau telat. Beresin ini dulu, sisanya jadi jauh lebih tenang.',
-            'inside' => 'Info umum beasiswa, video materi (kalau ada), dan checklist berkas. Dokumen yang sudah ada di Vault langsung tercentang.',
+            'subtitle' => 'Kenali beasiswanya, centang berkasnya',
+            'why' => 'Banyak yang gugur bukan karena kurang hebat, tapi berkasnya kurang atau telat.',
+            'inside' => 'Info beasiswa, video materi, dan checklist berkas.',
             'result' => 'Semua berkas siap sebelum tenggat.',
+            'example' => 'KTP sudah, transkrip legalisir sudah, surat rekomendasi dosen minta minggu ini, sertifikat TOEFL nunggu hasil tanggal 12.',
             'icon' => 'document-text',
         ],
         'esai' => [
             'title' => 'Tulis Esai / Motlet-mu',
-            'subtitle' => 'Ikuti panduan struktur, blok demi blok',
-            'why' => 'Esai itu satu-satunya tempat juri dengar suaramu sebelum ketemu kamu. Bahannya sudah kamu kumpulkan di langkah sebelumnya, jadi di sini kamu tinggal merangkai.',
-            'inside' => '6 blok: hook, perkenalan, masalah, bukti, kontribusi, dan penutup. Tiap blok ada contoh dan bahannya.',
+            'subtitle' => 'Blok demi blok, pakai ceritamu',
+            'why' => 'Esai itu tempat juri dengar suaramu sebelum ketemu kamu.',
+            'inside' => '6 blok: hook, perkenalan, masalah, bukti, kontribusi, penutup.',
             'result' => 'Draf esai utuh dengan kata-katamu sendiri.',
+            'example' => 'Hook: "Tiap musim hujan, jalan ke sekolahku berubah jadi sungai cokelat setinggi lutut. Di situ aku belajar kalau infrastruktur kecil bisa menentukan masa depan satu desa."',
             'icon' => 'pencil',
         ],
         'tes' => [
             'title' => 'Siapkan Skor Bahasamu',
             'subtitle' => 'Jadwal latihan mundur dari tenggat',
-            'why' => 'Hasil tes bahasa butuh waktu buat keluar. Kalau telat ikut tes, berkas lain yang sudah siap jadi sia-sia.',
-            'inside' => 'Rencana latihan sekitar 9 minggu dan tempat mencatat skormu.',
-            'result' => 'Skor tes tercatat dan siap dilampirkan.',
+            'why' => 'Hasil tes butuh waktu keluar. Telat tes, berkas lain jadi sia-sia.',
+            'inside' => 'Rencana latihan sekitar 9 minggu dan tempat catat skormu.',
+            'result' => 'Skor tercatat dan siap dilampirkan.',
+            'example' => 'Target IELTS 6.5. Minggu 1-3 listening dan reading, minggu 4-6 writing task 2, minggu 7-9 simulasi penuh. Tes tanggal 20 Januari.',
             'icon' => 'language',
         ],
         'wawancara' => [
             'title' => 'Latihan Wawancara',
-            'subtitle' => 'Jawab pertanyaan yang paling sering keluar',
-            'why' => 'Wawancara itu ngecek apakah kamu sama dengan yang ada di berkasmu. Latihan pakai ceritamu sendiri bikin jawabanmu konsisten dan kamu nggak gampang gugup.',
-            'inside' => '5 pertanyaan yang hampir selalu keluar, dijawab pakai ceritamu sendiri.',
+            'subtitle' => 'Pertanyaan yang paling sering keluar',
+            'why' => 'Wawancara ngecek kamu sama nggak dengan berkasmu. Latihan bikin kamu nggak gampang gugup.',
+            'inside' => '5 pertanyaan yang hampir selalu keluar.',
             'result' => 'Jawaban siap pakai yang nyambung dengan esaimu.',
+            'example' => '"Kenapa kami harus pilih kamu?" Karena aku sudah mulai: 2 tahun ngajar baca 30 anak di desaku. Beasiswa ini bikin programnya bisa jalan di 5 desa lagi.',
             'icon' => 'chat-bubble-left-right',
         ],
         'kirim' => [
             'title' => 'Kirim & Catat Hasilnya',
-            'subtitle' => 'Daftar di situs resminya, lalu catat di sini',
-            'why' => 'Skular nggak pernah daftar atas namamu. Kamu kirim sendiri di situs resminya, lalu catat di sini biar tiap tahap seleksi kepantau.',
-            'inside' => 'Tandai sudah kirim, lalu lapor hasil tiap tahap seleksi.',
-            'result' => 'Riwayat seleksi yang rapi, plus twibbon kalau kamu lolos.',
+            'subtitle' => 'Daftar di situs resminya, catat di sini',
+            'why' => 'Skular nggak pernah daftar atas namamu. Kamu kirim sendiri, lalu catat biar tiap tahap kepantau.',
+            'inside' => 'Tandai sudah kirim, lalu lapor hasil tiap tahap.',
+            'result' => 'Riwayat seleksi yang rapi, plus twibbon kalau lolos.',
+            'example' => 'Dikirim 3 Maret. Lolos administrasi 20 Maret. Wawancara 2 April. Pengumuman akhir 30 April.',
             'icon' => 'paper-airplane',
         ],
         'pilih' => [
             'title' => 'Pilih Beasiswamu',
-            'subtitle' => 'Simpan sampai 5 beasiswa sekaligus',
-            'why' => 'Tiap beasiswa minta langkah yang beda. Begitu kamu pilih, jalan ini menyesuaikan: cuma langkah yang beneran dibutuhkan yang muncul.',
+            'subtitle' => 'Simpan sampai 5 beasiswa',
+            'why' => 'Tiap beasiswa minta langkah beda. Begitu kamu pilih, jalannya langsung menyesuaikan.',
             'inside' => 'Rekomendasi sesuai profilmu dan semua beasiswa yang masih buka.',
-            'result' => 'Jalan persiapan khusus untuk tiap beasiswa pilihanmu.',
+            'result' => 'Jalan persiapan khusus untuk tiap beasiswa.',
+            'example' => 'Pilihanku: 1 beasiswa S1 dalam negeri pendanaan penuh, 2 beasiswa daerah, dan 1 beasiswa swasta tanpa tes bahasa.',
             'icon' => 'academic-cap',
         ],
     ],
@@ -611,6 +659,50 @@ return [
                 'tip' => 'Sambungkan penutup ke cerita atau kutipan di pembukamu.',
                 'color' => 'navy',
             ],
+        ],
+
+        // Real excerpts from essays that passed Beasiswa Unggulan 2023-2025 (from the team's RnD corpus, names
+        // removed, shortened with "..."), one or two per block, with why each one works (revisi 2026-12-05).
+        'real_examples' => [
+            'hook' => [
+                ['from' => 'Esai lolos 2025, S1 Keperawatan', 'text' => '"Anak-anak kita tidak hanya lahir di zaman digital. Mereka sedang dibesarkan oleh algoritma." (Sherry Turkle). Tahun 2025 menjadi saksi bagaimana dunia bergerak semakin cepat, sementara manusia justru makin kesulitan untuk berhenti sejenak dan merenung.', 'why' => 'Kutipannya jelas sumbernya, lalu langsung masuk ke isu yang ia angkat.'],
+                ['from' => 'Esai lolos 2024, S1 Akuntansi', 'text' => 'Investasi kian naik daun di kalangan milenial dan Gen Z ... Namun, saya menyadari bahwa tantangan yang dihadapi investor muda masa kini salah satunya adalah sifat kepribadian mereka sendiri yang terkadang membuat keputusan investasi menjadi tidak optimal dan impulsif.', 'why' => 'Kata "saya" dan isu spesifiknya sudah muncul di paragraf pertama.'],
+            ],
+            'perkenalan' => [
+                ['from' => 'Esai lolos 2025, S1 Keperawatan', 'text' => 'Saya memiliki pengalaman dalam merawat keluarga, yakni ayah saya yang merupakan pasien gagal ginjal kronis. Saya menyaksikan langsung bagaimana proses medis yang canggih tidak selalu cukup untuk menguatkan seseorang secara batin.', 'why' => 'Akar personalnya nyata, jadi pembaca paham kenapa ia peduli.'],
+            ],
+            'masalah' => [
+                ['from' => 'Esai lolos 2025, S1 Keperawatan', 'text' => 'Sebuah studi dari American Psychological Association (2021) menemukan bahwa tingkat empati mahasiswa keperawatan menurun hingga 30% setelah tahun kedua pendidikan klinis, terutama karena dominasi teknologi dalam praktik.', 'why' => 'Satu data bersumber jelas, lalu dipanggil lagi di tengah esai sebagai penguat solusinya.'],
+            ],
+            'bukti' => [
+                ['from' => 'Esai lolos 2025, S1 Bisnis Digital', 'text' => 'Dalam uji validitas, saya melakukan survei langsung kepada beberapa UMKM ... Penyebab permasalahan mereka: tidak adanya sistem keuangan yang mudah dipahami ... Melihat celah itu, kami menawarkan aplikasi keuangan interaktif ... Hasilnya, 8 dari 10 UMKM merasa aplikasi ini membantu usaha mereka.', 'why' => 'Polanya STAR+L lengkap dan hasilnya terukur, bukan sekadar daftar juara.'],
+                ['from' => 'Esai lolos 2023, S2 Pendidikan Kimia', 'text' => 'Saat kuliah S1, saya mendapatkan amanah untuk menjadi ketua KKN dan ketua Departemen Pemberdayaan Perempuan ... Dari amanah tersebut saya belajar bagaimana caranya memimpin, bekerja sama dalam tim, dan mengajak teman-teman perempuan untuk peduli pada keilmuan dan kesehatannya.', 'why' => 'Peran dan pelajarannya disebut jelas, lalu diikat ke tema kebermanfaatan.'],
+            ],
+            'kontribusi' => [
+                ['from' => 'Esai lolos 2025, S1 Bisnis Digital', 'text' => 'Hingga pertengahan 2025 ini, KOLlab sedang memasuki tahap pre-launch ... Dalam tahun pertama, target kami: membina 100 anggota aktif, melibatkan 10 brand UMKM lokal, dan menciptakan minimal 50 portofolio digital bagi para anggota.', 'why' => 'Tiap rencana menjawab berapa, kapan, dan apa namanya, plus bukti sudah berjalan.'],
+                ['from' => 'Esai lolos 2023, S2 Pendidikan Kimia', 'text' => 'Peningkatan literasi kimia bisa dilakukan dengan banyak cara, di antaranya: menjadi guru atau dosen kimia yang kreatif dan suportif; meningkatkan kualitas pembelajaran lewat penelitian dan forum guru; berbagi informasi sains lewat media sosial ...', 'why' => 'Rencananya dirinci satu per satu dan sesuai latar belakang studinya.'],
+            ],
+            'penutup' => [
+                ['from' => 'Esai lolos 2025, S1 Bisnis Digital', 'text' => 'Di sinilah Beasiswa Unggulan hadir sebagai jembatan antara potensi dan realisasi kontribusi saya ... Dari keterbatasan keluarga, saya belajar tentang daya juang; dari organisasi, tanggung jawab kolektif; dan dari dunia digital, bahwa perubahan bisa dimulai dari ruang sekecil komunitas.', 'why' => 'Beasiswa diposisikan sebagai pemercepat, dan penutupnya merangkum perjalanan di awal.'],
+            ],
+        ],
+
+        // What the essays that did not pass had in common (same RnD corpus, paraphrased, no names).
+        'pitfalls' => [
+            'Membuka dengan tumpukan statistik umum, dan kata "saya" baru muncul di paragraf kelima.',
+            'Rencana kontribusi tanpa angka, waktu, atau nama program, misalnya "membentuk komunitas" saja.',
+            'Lima paragraf berturut-turut berisi daftar lomba tanpa kalimat yang mengikatnya ke tema.',
+            'Data di pembuka tidak pernah dipakai lagi, jadi hanya menghabiskan kuota kata.',
+        ],
+
+        // "Isi dengan AI": the checklist the mentee ticks while rewriting the AI draft in their own words.
+        'paraphrase_checklist' => [
+            'Ganti kalimat pembuka dengan kejadian versimu sendiri.',
+            'Isi semua [penanda] dengan data dan angka milikmu.',
+            'Cek tiap kalimat rencana: berapa, kapan, apa namanya?',
+            'Pastikan data di pembuka muncul lagi di kontribusi atau penutup.',
+            'Tambah satu detail yang cuma kamu yang tahu di tiap cerita jagoan.',
+            'Baca keras-keras, lalu ganti kata yang bukan gayamu.',
         ],
     ],
 

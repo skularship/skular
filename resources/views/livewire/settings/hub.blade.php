@@ -34,6 +34,8 @@
         </section>
     @endforeach
 
+    <livewire:settings.display-preferences />
+
     <section class="sk-card flex items-center justify-between gap-3 border border-brand-line bg-white px-4 py-3">
         <span class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Efek suara') }}</span>
         <x-ui.sound-toggle />

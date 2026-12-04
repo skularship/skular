@@ -57,4 +57,17 @@ final class AiConfiguration
     {
         self::textModel();
     }
+
+    /**
+     * Get the model for the scholarship analysis: `models.text.analysis` when set, else the default text model.
+     *
+     * @throws AiConfigurationException
+     */
+    public static function analysisModel(?string $provider = null): string
+    {
+        $provider ??= self::provider();
+        $model = config('ai.providers.'.$provider.'.models.text.analysis');
+
+        return is_string($model) && trim($model) !== '' ? $model : self::textModel($provider);
+    }
 }

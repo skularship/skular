@@ -3,6 +3,7 @@
 namespace App\Livewire\Onboarding;
 
 use App\Contracts\ProductTourServiceInterface;
+use App\Contracts\UserPreferenceServiceInterface;
 use App\Data\TourStepData;
 use App\Enums\ProductTour as ProductTourEnum;
 use App\Models\User;
@@ -15,7 +16,8 @@ use Livewire\Component;
  * Embedded onboarding tour for one page of the mentee app
  * (<livewire:onboarding.product-tour tour="dashboard" />).
  *
- * Opens by itself until the mentee finishes or skips it once; afterwards it
+ * Opens by itself until the mentee finishes or skips it once (unless the mentee switched "Tur otomatis" off,
+ * users.tours_enabled); afterwards it
  * only opens through "Ulangi tur" on the Panduan page (?tour=<key>) or the
  * `product-tour:start` browser event. The coach marks run in Alpine
  * (resources/js/product-tour.js); only completion reaches the server.
@@ -47,6 +49,19 @@ class ProductTour extends Component
 
         if ($user instanceof User) {
             $tour_service->markCompleted($user, ProductTourEnum::from($this->tour));
+        }
+    }
+
+    /**
+     * Switch the automatic tours off from the tour card (the small "Tur otomatis" switch); Pengaturan turns them
+     * back on.
+     */
+    public function disableTours(UserPreferenceServiceInterface $preferences): void
+    {
+        $user = Auth::user();
+
+        if ($user instanceof User) {
+            $preferences->setToursEnabled($user, false);
         }
     }
 

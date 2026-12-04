@@ -106,7 +106,7 @@ test('the content history is for super admin only', function () {
 
     $this->actingAs($super)->get('/admin/content-change-logs')->assertOk()->assertSee('Versi baru');
     $this->actingAs($co_admin)->get('/admin/content-change-logs')->assertForbidden();
-    $this->actingAs($editor)->get('/admin')->assertForbidden();
+    $this->actingAs($editor)->get('/admin/content-change-logs')->assertForbidden();
 
     Livewire::actingAs($super)->test(ListContentChangeLogs::class)
         ->callTableAction('revert', $log);

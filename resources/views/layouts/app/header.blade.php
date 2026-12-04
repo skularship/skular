@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 {{-- Header-style variant of the app layout from the starter kit. Not referenced at the time of writing. --}}
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-density="{{ \App\Enums\UiDensity::forUser(auth()->user()) }}">
     <head>
         @include('partials.head', ['robots' => 'noindex, follow'])
     </head>
     <body x-data class="min-h-screen bg-white">
         @include('partials.cookie-consent')
+        @include('partials.celebrate-flash')
 
         <header class="sticky top-0 z-30 flex min-h-14 items-center border-b border-zinc-200 bg-zinc-50 px-6 lg:px-8">
             <button

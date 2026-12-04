@@ -105,8 +105,15 @@ test('finishing the wizard shows matching scholarships on the recommendation pag
 
     expect($user->refresh()->desired_location)->toBe(LocationScope::DalamNegeri);
 
+    // The catalogue opens with the profile filters on (revisi 2026-12-05); "Tampilkan semua" lifts them.
     $this->actingAs($user)
         ->get(route('scholarships.index'))
+        ->assertOk()
+        ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Domestik Pasca Wizard', 'Semua beasiswa'])
+        ->assertDontSee('Beasiswa Internasional Pasca Wizard');
+
+    $this->actingAs($user)
+        ->get(route('scholarships.index', ['semua' => 1]))
         ->assertOk()
         ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Domestik Pasca Wizard', 'Semua beasiswa', 'Beasiswa Internasional Pasca Wizard']);
 });
@@ -146,6 +153,7 @@ test('finishing the wizard persists the whole batch and opens the recommendation
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', validProfilingAnswers($cluster->id))
+        ->assertDispatched('celebrate', fn (string $name, array $params): bool => str_starts_with($params['title'], 'Profilmu jadi'))
         ->assertHasNoErrors()
         ->assertRedirect(route('scholarships.index').'#rekomendasi');
 

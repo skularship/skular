@@ -1,5 +1,7 @@
-{{-- Essay per block (App\Livewire\Track\Essay), port of the ESTAFET EsaiView: word bar, block list, block editor with
-     AI help ("Minta bantuan AI" drafts from Profil Diri, "Rapikan AI" after writing), Kata-katamu meter, sources. --}}
+{{-- Essay (App\Livewire\Track\Essay), port of the ESTAFET EsaiView: word bar, mode switch (Per blok | Kanvas bebas,
+     revisi 2026-12-05), "Isi dengan AI" (whole-essay draft + paraphrase checklist, opens after every experience and the
+     benang merah), block list with word ranges (no percentages), block editor with AI help, real excerpts of passed
+     essays per block, the pitfalls of essays that did not pass, Kata-katamu meter, sources. --}}
 @php
     $keys = array_keys($essay['blocks']);
     $color = $colors[$block['color'] ?? 'sky'] ?? 'var(--color-sky)';
@@ -36,6 +38,132 @@
 
     <x-journey.why step="esai" />
 
+    <div class="grid gap-3 sm:grid-cols-[auto_1fr] sm:items-stretch">
+        {{-- Mode switch: six guided blocks or one free canvas. --}}
+        <div class="grid grid-cols-2 gap-1.5 self-start rounded-[20px] bg-surface-alt p-1.5" role="radiogroup" aria-label="{{ __('Cara menulis esai') }}" data-test="essay-mode">
+            @foreach (['blocks' => [__('Per blok'), 'squares-2x2'], 'canvas' => [__('Kanvas bebas'), 'document-text']] as $option => [$option_label, $option_icon])
+                <button
+                    type="button"
+                    role="radio"
+                    aria-checked="{{ $essay_mode === $option ? 'true' : 'false' }}"
+                    wire:click="setMode('{{ $option }}')"
+                    data-sfx="none"
+                    data-test="essay-mode-{{ $option }}"
+                    @class([
+                        'inline-flex h-11 items-center justify-center gap-2 rounded-2xl px-4 font-display text-sm font-bold transition-[background-color,color,box-shadow] duration-200',
+                        'bg-white text-ink shadow-[0_3px_0_0_var(--color-sand)]' => $essay_mode === $option,
+                        'text-muted hover:text-ink' => $essay_mode !== $option,
+                    ])
+                >
+                    <x-icons.app-icon :name="$option_icon" class="size-4" /> {{ $option_label }}
+                </button>
+            @endforeach
+        </div>
+
+        {{-- "Isi dengan AI": opens once the story steps are done; the result is a draft, never the essay. --}}
+        <div @class(['flex flex-wrap items-center gap-3 rounded-[20px] p-3.5', 'sk-grad-ocean text-white' => $full_ready['ok'], 'border-2 border-dashed border-sand bg-white' => ! $full_ready['ok']]) data-test="essay-full-ai">
+            <span @class(['grid size-11 shrink-0 place-items-center rounded-2xl', 'bg-white/90 text-brand-teal-deep' => $full_ready['ok'], 'bg-surface-alt text-muted' => ! $full_ready['ok']])>
+                <x-icons.app-icon :name="$full_ready['ok'] ? 'sparkles' : 'lock-closed'" variant="s" class="size-5" />
+            </span>
+            <div class="min-w-0 flex-1">
+                <p @class(['font-display text-[15px] font-black', 'text-ink' => ! $full_ready['ok']])>{{ __('Isi dengan AI') }}</p>
+                @if ($full_ready['ok'])
+                    <p class="text-[13px] text-white/85">{{ __('AI menyusun draf esai utuh dari ceritamu sendiri, lalu kamu tulis ulang pakai gayamu.') }}</p>
+                @else
+                    <p class="text-[13px] text-body">{{ __('Terbuka setelah:') }} {{ implode(', ', $full_ready['missing']) }}.</p>
+                @endif
+            </div>
+            @if ($full_ready['ok'])
+                <x-actions.button size="sm" variant="outline" icon="sparkles" wire:click="requestFullDraft" loading="ai.draft" :disabled="$ai_remaining < 1" data-sfx="ai" data-test="request-full-draft">
+                    {{ __('Isi dengan AI') }}
+                </x-actions.button>
+            @endif
+        </div>
+    </div>
+
+    {{-- Waiting state while the whole essay is drafted (long request). --}}
+    <div wire:loading.flex wire:target="requestFullDraft" class="items-center gap-4 rounded-[24px] bg-sky-soft p-5 text-sky-ink">
+        <span class="sk-orbit grid size-12 shrink-0 place-items-center rounded-full bg-white" aria-hidden="true"><x-icons.app-icon name="sparkles" variant="s" class="size-6" /></span>
+        <div>
+            <p class="font-display text-[15px] font-black">{{ __('AI lagi menyusun draf esaimu...') }}</p>
+            <p class="text-[13px]">{{ __('Bisa sampai satu menit. Draf ini cuma bahan, nanti kamu yang tulis ulang.') }}</p>
+        </div>
+    </div>
+
+    @if ($full_draft && $ai_text !== '')
+        <section class="sk-pop-in overflow-hidden rounded-[26px] border-2 border-sky/40 bg-white" data-test="full-draft-panel">
+            <div class="flex flex-wrap items-center gap-2 bg-sky-soft px-5 py-3 text-sky-ink">
+                <x-icons.app-icon name="sparkles" class="size-4" />
+                <p class="font-display text-sm font-black">{{ __('Draf esai dari ceritamu') }}</p>
+                <span class="ml-auto font-display text-xs font-bold">{{ __('Bahan, bukan esaimu') }}</span>
+            </div>
+            <div class="grid gap-5 p-5 lg:grid-cols-[1fr_300px]">
+                <div class="max-h-[60vh] overflow-y-auto pe-2 text-[15px] leading-relaxed whitespace-pre-line text-ink" data-test="full-draft-text">{{ $ai_text }}</div>
+                <div class="space-y-3">
+                    <div class="rounded-2xl bg-gold-light p-4" x-data="{ done: [] }" data-test="paraphrase-checklist">
+                        <p class="font-display text-sm font-black text-honey-ink">{{ __('Checklist tulis ulang') }}</p>
+                        <p class="mt-0.5 text-xs text-honey-ink/80">{{ __('Centang sambil kamu ubah drafnya jadi gayamu.') }}</p>
+                        <ul class="mt-2 space-y-1.5">
+                            @foreach (array_values(array_unique([...$ai_suggestions, ...$paraphrase_checklist])) as $index => $item)
+                                <li>
+                                    <label class="flex cursor-pointer items-start gap-2 text-[13px] text-ink">
+                                        <input type="checkbox" value="{{ $index }}" x-model="done" class="mt-0.5 size-4 shrink-0 rounded accent-brand-teal" data-sfx="check" />
+                                        <span x-bind:class="done.includes('{{ $index }}') && 'text-muted line-through'">{{ $item }}</span>
+                                    </label>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    @foreach ($ai_notes as $note)
+                        <p class="flex items-start gap-2 text-[13px] text-body"><x-icons.app-icon name="light-bulb" class="mt-0.5 size-4 text-honey" />{{ $note }}</p>
+                    @endforeach
+                    <div class="flex flex-col gap-2">
+                        <x-actions.button size="sm" variant="teal" icon="pencil-square" wire:click="useFullDraft" data-test="use-full-draft">{{ __('Tulis ulang di kanvas') }}</x-actions.button>
+                        <x-actions.button size="sm" variant="ghost" wire:click="closeFullDraft">{{ __('Tutup draf') }}</x-actions.button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if ($essay_mode === 'canvas')
+        <div class="grid gap-5 lg:grid-cols-[1fr_300px]" data-test="essay-canvas">
+            <section class="sk-rise space-y-3">
+                @include('livewire.journey.partials.answer-card', [
+                    'mode' => 'M1',
+                    'placeholder' => __('Tulis esaimu dari awal sampai akhir di sini. Kerangka di samping cuma bantuan, boleh dipakai boleh tidak.'),
+                    'example' => '',
+                    'prompts' => [],
+                    'rows' => 22,
+                    'prereq' => ['ok' => true, 'missing' => []],
+                    'draft_action' => 'requestFullDraft',
+                    'tidy_action' => 'requestTidy',
+                    'ai_remaining' => $ai_remaining,
+                    'label' => __('Esaimu utuh'),
+                    'input_id' => 'essay-canvas',
+                    'voice' => true,
+                ])
+                @if ($canvas_done)
+                    <p class="flex items-center gap-2 rounded-2xl bg-leaf-soft px-4 py-2.5 font-display text-sm font-bold text-leaf-ink"><x-icons.app-icon name="check-badge" class="size-5" />{{ __('Esai ini sudah kamu tandai selesai. Masih bisa diubah kapan saja.') }}</p>
+                @endif
+            </section>
+
+            <aside class="sk-rise sk-rise-1 space-y-2" data-test="canvas-guide">
+                <p class="sk-label px-1">{{ __('Kerangka (opsional)') }}</p>
+                @foreach ($essay['blocks'] as $key => $item)
+                    <x-ui.fold :title="$loop->iteration.'. '.$item['title'].' · ±'.(int) round((($item['share'][0] ?? 0) + ($item['share'][1] ?? 0)) / 2 / 100 * $essay['target']).' kata'" icon="bookmark" tone="mist">
+                        <p class="text-[13px] text-body">{{ $item['tip'] ?? '' }}</p>
+                        @foreach (array_slice($all_examples[$key] ?? [], 0, 1) as $example)
+                            <blockquote class="mt-2 rounded-xl bg-leaf-soft/60 px-3 py-2 text-[13px] leading-relaxed text-ink">
+                                <x-ui.more :text="$example['text']" :chunk="2" />
+                                <span class="mt-1 block font-display text-[11px] font-bold text-leaf-ink">{{ $example['from'] }}</span>
+                            </blockquote>
+                        @endforeach
+                    </x-ui.fold>
+                @endforeach
+            </aside>
+        </div>
+    @else
     <div class="grid gap-5 lg:grid-cols-[300px_1fr]">
         <ol class="sk-rise space-y-2">
             @foreach ($essay['blocks'] as $key => $item)
@@ -50,7 +178,7 @@
                     >
                         <span class="size-3 shrink-0 rounded-full" style="background: {{ $colors[$item['color'] ?? 'sky'] ?? 'var(--color-sky)' }}"></span>
                         <span class="min-w-0 flex-1 truncate font-display text-sm font-bold text-ink">{{ $loop->iteration }}. {{ $item['title'] }}</span>
-                        <span class="num text-xs text-muted">{{ (int) round((($item['share'][0] ?? 0) + ($item['share'][1] ?? 0)) / 2) }}%</span>
+                        <span class="num text-xs text-muted">{{ __('±:n kata', ['n' => (int) round((($item['share'][0] ?? 0) + ($item['share'][1] ?? 0)) / 2 / 100 * $essay['target'])]) }}</span>
                         @if ($saved?->is_done)
                             <span class="grid size-5 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" variant="m" class="size-3" /></span>
                         @elseif (filled($saved?->body))
@@ -115,9 +243,42 @@
                     <p class="text-[13px] leading-relaxed font-semibold text-honey-ink"><x-edit.text :key="$content->key('essay', 'all', 'insight')" :value="$essay['insight']" :label="__('Insight esai')" multiline /></p>
                 </div>
             </div>
+
+            @if ($real_examples !== [])
+                {{-- Real excerpts of passed essays for this block (names removed). --}}
+                <x-ui.fold :title="__('Contoh asli dari esai yang lolos')" icon="check-badge" tone="leaf" data-test="essay-real-examples">
+                    <div class="space-y-3">
+                        @foreach ($real_examples as $example)
+                            <figure class="rounded-2xl bg-leaf-soft/50 p-4">
+                                <blockquote class="text-[14px] leading-relaxed text-ink">{{ $example['text'] }}</blockquote>
+                                <figcaption class="mt-2 font-display text-xs font-bold text-leaf-ink">{{ $example['from'] }}</figcaption>
+                                <p class="mt-1.5 flex items-start gap-1.5 text-[13px] text-body"><x-icons.app-icon name="check" class="mt-0.5 size-3.5 text-leaf" />{{ $example['why'] }}</p>
+                            </figure>
+                        @endforeach
+                        <p class="text-xs text-muted">{{ __('Cuplikan dari esai peserta yang lolos Beasiswa Unggulan 2023-2025, nama disamarkan. Pakai sebagai gambaran, bukan untuk disalin.') }}</p>
+                    </div>
+                </x-ui.fold>
+            @endif
+
+            @if ($pitfalls !== [])
+                <x-ui.fold :title="__('Yang bikin esai lain gagal')" icon="exclamation-triangle" tone="coral" data-test="essay-pitfalls">
+                    <ul class="space-y-1.5">
+                        @foreach ($pitfalls as $pitfall)
+                            <li class="flex items-start gap-2 text-[13px] text-body"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-coral"></span>{{ $pitfall }}</li>
+                        @endforeach
+                    </ul>
+                </x-ui.fold>
+            @endif
         </section>
     </div>
+    @endif
 
+    @if ($essay_mode === 'canvas')
+        <x-ui.cta-bar>
+            <x-actions.button variant="outline" size="lg" wire:click="saveCanvas(false)" loading="save" data-sfx="none" data-test="canvas-save">{{ __('Simpan') }}</x-actions.button>
+            <x-actions.button size="lg" class="flex-1" icon-trailing="check" wire:click="saveCanvas(true)" loading="save" data-sfx="none" data-test="canvas-done">{{ __('Esaiku selesai') }}</x-actions.button>
+        </x-ui.cta-bar>
+    @else
     <x-ui.cta-bar>
         <x-actions.button variant="outline" size="lg" icon="sparkles" wire:click="requestTidy" loading="ai.tidy" data-sfx="ai" data-test="request-tidy">
             <span class="hidden sm:inline">{{ __('Rapikan AI') }}</span><span class="sm:hidden">{{ __('AI') }}</span>
@@ -125,4 +286,5 @@
         <x-actions.button variant="outline" size="lg" wire:click="saveBlock(false)" loading="save" data-sfx="none" data-test="essay-save">{{ __('Simpan') }}</x-actions.button>
         <x-actions.button size="lg" class="flex-1" icon-trailing="check" wire:click="saveBlock(true)" loading="save" data-sfx="none" data-test="essay-done">{{ __('Blok :title selesai', ['title' => $block['title']]) }}</x-actions.button>
     </x-ui.cta-bar>
+    @endif
 </div>

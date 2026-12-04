@@ -56,6 +56,11 @@ class ExperienceEditor extends Component
     public array $info = ['name' => '', 'role' => '', 'level' => '', 'year' => '', 'status' => ''];
 
     /**
+     * Whether the level is typed by the mentee ("Lainnya").
+     */
+    public bool $level_other = false;
+
+    /**
      * Open an experience screen, or start a new experience.
      *
      * @param  JourneyExperience|null  $experience  Route model (null on "baru").
@@ -95,6 +100,7 @@ class ExperienceEditor extends Component
             'year' => (string) $experience->year,
             'status' => (string) $experience->status,
         ];
+        $this->level_other = filled($experience->level) && ! in_array($experience->level, (array) config('journey.levels', []), true);
 
         if (isset(JourneyExperience::PART_COLUMNS[$part])) {
             $this->answer = $experience->part($part);
@@ -123,11 +129,12 @@ class ExperienceEditor extends Component
     /**
      * Pick the level of the experience.
      *
-     * @param  string  $level  A config('journey.levels') value.
+     * @param  string  $level  A config('journey.levels') value; "Lainnya" opens a text box instead.
      */
     public function setLevel(string $level): void
     {
-        $this->info['level'] = in_array($level, (array) config('journey.levels', []), true) ? $level : '';
+        $this->level_other = $level === 'Lainnya';
+        $this->info['level'] = ! $this->level_other && in_array($level, (array) config('journey.levels', []), true) ? $level : '';
     }
 
     /**
@@ -145,6 +152,8 @@ class ExperienceEditor extends Component
      */
     public function saveInfo(): void
     {
+        $this->resetErrorBag();
+
         try {
             app(JourneyServiceInterface::class)->saveInfo($this->currentUser(), $this->experience(), $this->info);
         } catch (ValidationException $exception) {
@@ -188,7 +197,13 @@ class ExperienceEditor extends Component
         }
 
         $this->dispatch('sfx', name: 'success');
-        $this->smallWin(__('Ceritamu makin lengkap!'));
+
+        if ($this->part === self::PARTS[count(self::PARTS) - 1]) {
+            $this->celebrateExperience();
+        } else {
+            $this->smallWin($this->cheer());
+        }
+
         $this->goNext();
     }
 
@@ -200,8 +215,46 @@ class ExperienceEditor extends Component
         $question = app(JourneyContentServiceInterface::class)->experienceQuestion($this->part);
 
         if ($question['optional'] ?? false) {
+            if ($this->part === self::PARTS[count(self::PARTS) - 1]) {
+                $this->celebrateExperience();
+            }
+
             $this->goNext();
         }
+    }
+
+    /**
+     * A random playful line for the small win after a part (config('journey.cheers')).
+     */
+    private function cheer(): string
+    {
+        $cheers = array_values(array_filter((array) config('journey.cheers', []), 'is_string'));
+
+        return $cheers === [] ? __('Ceritamu makin lengkap!') : $cheers[array_rand($cheers)];
+    }
+
+    /**
+     * Open the full-screen celebration once the last STAR+L screen is done: personal, playful, no score.
+     */
+    private function celebrateExperience(): void
+    {
+        $user = $this->currentUser();
+        $experience = $this->experience();
+        $done = app(JourneyServiceInterface::class)->snapshot($user)->complete_count;
+        $min = (int) config('journey.min_experiences', 5);
+        $first_name = (string) str($user->name)->before(' ');
+
+        $this->celebrate(
+            title: __('Anjay, pengalaman ke-:count beres!', ['count' => max(1, $done)]),
+            lines: [
+                __('Jujur, cerita ":name" ini bahan esai yang kuat, :first.', ['name' => str((string) $experience->name)->limit(48), 'first' => $first_name]),
+                $done >= $min
+                    ? __('Bhap! Kamu udah bisa pilih jagoan sekarang.')
+                    : __('Asek, tinggal :left lagi buat buka pilih jagoan.', ['left' => $min - $done]),
+            ],
+            badge: 'star',
+            cta: __('Gas lanjut!'),
+        );
     }
 
     /**

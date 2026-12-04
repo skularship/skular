@@ -45,6 +45,9 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $subscription
  * @property Carbon|null $profile_completed_at
  * @property array<int, string>|null $tags Admin labels such as "alumni_akademi_unggulan" (invitation-only events, feedback segments).
+ * @property Carbon|null $notices_seen_at When the mentee last opened the notification bell.
+ * @property string $ui_density Text size of the app (App\Enums\UiDensity value: compact, normal, large).
+ * @property bool $tours_enabled Whether page tours open by themselves (default true).
  * @property Carbon|null $feedback_commitment_at When the mentee agreed to give honest feedback at the end of every module (required before opening modules).
  * @property array<array-key, mixed>|null $onboarding_tours Raw JSON of finished or skipped product tours, {tour key: ISO timestamp}; read through ProductTourService.
  * @property string $password
@@ -201,6 +204,8 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'age' => 'integer',
             'profile_completed_at' => 'datetime',
             'feedback_commitment_at' => 'datetime',
+            'notices_seen_at' => 'datetime',
+            'tours_enabled' => 'boolean',
             'tags' => 'array',
             'onboarding_tours' => 'array',
         ];
