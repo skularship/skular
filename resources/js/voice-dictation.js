@@ -37,13 +37,30 @@ const voiceDictation = (config = {}) => {
             this.listening ? this.stop() : this.start();
         },
 
-        start() {
+        /**
+         * Ask the browser for the microphone first, so Chrome shows its permission pop-up, then start listening.
+         * The stream is closed right away: recognition opens its own.
+         */
+        async start() {
             const Recognition = recognitionClass();
 
             if (Recognition === null) {
                 this.error = 'Browser ini belum bisa mengubah suara jadi teks. Coba Chrome atau Edge, ya.';
 
                 return;
+            }
+
+            if (navigator.mediaDevices?.getUserMedia) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    stream.getTracks().forEach((track) => track.stop());
+                } catch (problem) {
+                    this.error = problem?.name === 'NotFoundError'
+                        ? 'Mikrofonnya nggak kedetect. Colok atau nyalain dulu, ya.'
+                        : 'Mikrofon masih diblokir. Klik ikon gembok di sebelah alamat web, ubah Mikrofon jadi Izinkan, lalu tekan lagi.';
+
+                    return;
+                }
             }
 
             this.error = '';
@@ -74,7 +91,7 @@ const voiceDictation = (config = {}) => {
 
             recognition.onerror = (event) => {
                 if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                    this.error = 'Izinkan mikrofon dulu di browser, lalu tekan lagi.';
+                    this.error = 'Mikrofon masih diblokir. Klik ikon gembok di sebelah alamat web, ubah Mikrofon jadi Izinkan, lalu tekan lagi.';
                     wanted = false;
                 } else if (event.error === 'network') {
                     this.error = 'Pengenalan suara butuh koneksi internet. Cek koneksimu, ya.';

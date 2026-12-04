@@ -31,7 +31,9 @@ class SecurityHeaders
             'X-Content-Type-Options' => 'nosniff',
             'X-Frame-Options' => 'SAMEORIGIN',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
-            'Permissions-Policy' => 'camera=(), microphone=(), geolocation=()',
+            // The microphone is allowed for this site only: "Curhat pakai suara" and Try Out Speaking transcribe in the
+            // browser (no audio reaches the server). With microphone=() Chrome refused without ever asking.
+            'Permissions-Policy' => 'camera=(), microphone=(self), geolocation=()',
             'X-Permitted-Cross-Domain-Policies' => 'none',
         ];
 
