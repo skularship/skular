@@ -29,7 +29,7 @@
                     <x-icons.app-icon name="check-circle" variant="s" class="size-9" />
                 </span>
                 <div>
-                    <h1 class="text-2xl font-extrabold text-zinc-900 sm:text-3xl">{{ __(':skill selesai', ['skill' => $previous->skill->getLabel()]) }}</h1>
+                    <h1 class="text-2xl font-extrabold text-zinc-900 sm:text-3xl">{{ __(':skill selesai', ['skill' => $previous->skill->labelFor($attempt->tryout->exam_type)]) }}</h1>
                     <p class="mt-2 text-base text-zinc-600">
                         @if ($previous->skill->isObjective())
                             {{ __(':count soal terjawab. Jawabanmu sudah tersimpan.', ['count' => $previous_answered]) }}
@@ -47,7 +47,7 @@
                         <x-icons.app-icon :name="$current->skill->icon()" class="size-7" />
                     </span>
                     <div>
-                        <p class="text-xl font-extrabold text-zinc-900">{{ $current->skill->getLabel() }}</p>
+                        <p class="text-xl font-extrabold text-zinc-900">{{ $current->skill->labelFor($attempt->tryout->exam_type) }}</p>
                         <p class="text-sm text-zinc-600">{{ $next_section->summaryLabel() }} · {{ $next_section->durationLabel() }}</p>
                     </div>
                 </div>
@@ -66,7 +66,7 @@
                 class="flex h-14 w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-card transition hover:bg-brand-teal-deep"
                 data-test="start-next-section"
             >
-                <span wire:loading.remove wire:target="startNext">{{ __('Lanjut ke :skill', ['skill' => $current->skill->getLabel()]) }}</span>
+                <span wire:loading.remove wire:target="startNext">{{ __('Lanjut ke :skill', ['skill' => $current->skill->labelFor($attempt->tryout->exam_type)]) }}</span>
                 <span wire:loading wire:target="startNext">{{ __('Menyiapkan...') }}</span>
             </button>
         </div>

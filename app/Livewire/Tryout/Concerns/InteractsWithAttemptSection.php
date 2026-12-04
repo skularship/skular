@@ -76,7 +76,7 @@ trait InteractsWithAttemptSection
     protected function headerData(TryoutAttemptSection $section): array
     {
         $skills = $section->attempt->sections()->get()->map(fn (TryoutAttemptSection $row): array => [
-            'label' => $row->skill->getLabel(),
+            'label' => $row->skill->labelFor($section->attempt->tryout?->exam_type),
             'state' => $row->id === $section->id ? 'current' : ($row->status->isClosed() ? 'done' : 'next'),
         ])->all();
 

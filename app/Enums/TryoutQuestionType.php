@@ -79,7 +79,7 @@ enum TryoutQuestionType: string implements HasLabel
         $cases = match ($skill) {
             TryoutSkill::Writing => [self::Essay],
             TryoutSkill::Speaking => [self::AudioRecording],
-            TryoutSkill::Listening, TryoutSkill::Reading => [self::SingleChoice, self::ShortText, self::MatchingDropdown, self::MapLabel, self::HeadingDropdown],
+            TryoutSkill::Listening, TryoutSkill::Reading, TryoutSkill::Math => [self::SingleChoice, self::ShortText, self::MatchingDropdown, self::MapLabel, self::HeadingDropdown],
             null => self::cases(),
         };
 

@@ -6,6 +6,7 @@ use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\SpeakingAssessmentServiceInterface;
 use App\Contracts\TryoutResultServiceInterface;
+use App\Contracts\TryoutScoringServiceInterface;
 use App\Contracts\WritingAssessmentServiceInterface;
 use App\Enums\ActivityName;
 use App\Enums\TryoutAttemptStatus;
@@ -110,7 +111,7 @@ class Result extends Component
      *
      * @return View The livewire.tryout.result view.
      */
-    public function render(TryoutResultServiceInterface $results, EntitlementServiceInterface $entitlements): View
+    public function render(TryoutResultServiceInterface $results, EntitlementServiceInterface $entitlements, TryoutScoringServiceInterface $scoring): View
     {
         $attempt = $this->attempt()->load('tryout.theoryModule');
         $user = $this->user();
@@ -122,6 +123,8 @@ class Result extends Component
             'can_theory' => $entitlements->can($user, 'tryout_theory'),
             'can_mentor' => $entitlements->can($user, 'tryout_mentor'),
             'premium_enabled' => $entitlements->premiumEnabled(),
+            // Exam-aware display of scores (IELTS band 0-9, TOEFL band 1-6, SAT 200-800 / 400-1600).
+            'scorer' => $scoring->strategyFor($attempt->tryout->exam_type),
         ]);
     }
 

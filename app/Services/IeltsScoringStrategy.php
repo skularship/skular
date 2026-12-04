@@ -95,4 +95,46 @@ class IeltsScoringStrategy implements TryoutScoringStrategyInterface
 
         return max(0.0, min(9.0, floor($clean * 2 + 0.5) / 2));
     }
+
+    /**
+     * IELTS sections are graded on the band scale already.
+     */
+    public function fromAssessmentScale(float $value): float
+    {
+        return $this->roundScore($value);
+    }
+
+    /**
+     * One decimal with a comma ("6,5").
+     */
+    public function sectionDisplay(float $band): string
+    {
+        return number_format($band, 1, ',', '');
+    }
+
+    /**
+     * The overall band ("6,5").
+     *
+     * @param  array<int, float>  $section_bands
+     */
+    public function overallDisplay(float $overall, array $section_bands): string
+    {
+        return $this->sectionDisplay($overall);
+    }
+
+    /**
+     * Caption under the overall band.
+     */
+    public function overallLabel(): string
+    {
+        return 'band overall';
+    }
+
+    /**
+     * Ring fill on the 0-9 scale.
+     */
+    public function ringPercent(float $overall): int
+    {
+        return (int) round(max(0.0, min(9.0, $overall)) / 9 * 100);
+    }
 }

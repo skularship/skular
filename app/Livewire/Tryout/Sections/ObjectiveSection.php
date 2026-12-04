@@ -13,7 +13,7 @@ use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
- * Listening and Reading subtest (child of the Runner). One question at a
+ * Listening, Reading and SAT Math subtest (child of the Runner). One question at a
  * time; an answer is locked once sent because the next question depends
  * on it. Listening shows the audio card of the active block (plays counted
  * by the server), Reading the passage in a left panel (tabs on phones).
@@ -165,6 +165,7 @@ class ObjectiveSection extends Component
         return view('livewire.tryout.sections.objective', [
             'section' => $section,
             'skill' => $section->skill,
+            'skill_label' => $section->skill->labelFor($section->attempt->tryout?->exam_type),
             'type' => $type,
             'total' => $section->section->question_count,
             'mode' => $section->attempt->mode,

@@ -1,0 +1,1048 @@
+{
+ "tryout": {
+  "code": "TOEFL-SET1",
+  "exam_type": "toefl",
+  "title": "TOEFL iBT (format 2026) · Set 1",
+  "slug": "toefl-ibt-set-1",
+  "description": "Simulasi TOEFL iBT format baru 2026: Reading, Listening, Writing, Speaking. Skor estimasi skala 1-6 dengan pembahasan bahasa Indonesia.",
+  "instructions": "Format mengikuti TOEFL iBT sejak Januari 2026. Siapkan headset dan mikrofon.",
+  "ordering": 2
+ },
+ "sections": [
+  {
+   "skill": "reading",
+   "duration_seconds": 1800,
+   "question_count": 26,
+   "questions_per_unit": 10,
+   "units": [
+    "TF1-R1",
+    "TF1-R2",
+    "TF1-R3",
+    "TF1-R4",
+    "TF1-R5"
+   ],
+   "instructions": "Complete the Words, Read in Daily Life, Read an Academic Passage, lalu Build a Sentence."
+  },
+  {
+   "skill": "listening",
+   "duration_seconds": 1500,
+   "question_count": 16,
+   "questions_per_unit": 7,
+   "units": [
+    "TF1-L1",
+    "TF1-L2",
+    "TF1-L3",
+    "TF1-L4"
+   ],
+   "instructions": "Choose a Response, Conversation, Announcement, Academic Talk."
+  },
+  {
+   "skill": "writing",
+   "duration_seconds": 1380,
+   "question_count": 2,
+   "units": [
+    "TF1-W"
+   ],
+   "instructions": "Write an Email (7 menit) dan Academic Discussion (10 menit, min. 100 kata)."
+  },
+  {
+   "skill": "speaking",
+   "duration_seconds": 480,
+   "question_count": 2,
+   "units": [
+    "TF1-S"
+   ],
+   "instructions": "Listen and Repeat, lalu Take an Interview."
+  }
+ ],
+ "units": [
+  {
+   "code": "TF1-R1",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Complete the Words",
+   "status": "published",
+   "passage": "# Complete the Words\n\nHoneybees pla(1)__ an important role in farming. Around one third of the food we eat dep(2)____ on pollination by insects, and bees are the most effe(3)_____ pollinators. When a bee vis(4)___ a flower to collect nectar, pollen sticks to its body and is carr(5)___ to the next flower. In rec(6)___ years, however, bee numbers have fallen in many countries. Scientists bel(7)____ that several factors are responsible, including disease, the loss of wild flowers, and the use of certain pest(8)______. Some farmers now plant strips of flowers between their fields to give bees more fo(9)__. Early results sugg(10)___ that this simple step can help bee populations recover.",
+   "context": "Lengkapi huruf yang hilang. Tulis kata lengkapnya."
+  },
+  {
+   "code": "TF1-R2",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read in Daily Life · Email",
+   "status": "published",
+   "passage": "# Read in Daily Life · Email\n\n**From:** Campus Housing Office\n**To:** All residents of Maple Hall\n**Subject:** Water shut-off on Thursday\n\nDear residents,\n\nPlease note that the water supply in Maple Hall will be turned off on **Thursday from 9 a.m. to 1 p.m.** while engineers replace an old pipe on the ground floor.\n\nDuring this time, showers and kitchens in Maple Hall will not be available. You are welcome to use the showers in the Sports Centre, which will open one hour earlier than usual, at 6 a.m., on Thursday.\n\nIf the work finishes early, we will send a text message. Residents with medical needs who require water during these hours should contact the office **by Tuesday** so that we can make special arrangements.\n\nThank you for your patience,\nCampus Housing Office"
+  },
+  {
+   "code": "TF1-R3",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read in Daily Life · Notice",
+   "status": "published",
+   "passage": "# Read in Daily Life · Notice\n\n**CITY LIBRARY · SUMMER READING CHALLENGE**\n\nRead 6 books between **1 July and 31 August** and receive a free tote bag and a certificate.\n\n- Open to all ages. Children under 12 need a parent to sign them up.\n- Audiobooks count. Comics and magazines do not.\n- Record each book in your reading card or in the library app.\n- Bring your completed card to the front desk by **5 September**.\n\nFinish 12 books and your name will be entered in a prize draw for a tablet."
+  },
+  {
+   "code": "TF1-R4",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read an Academic Passage",
+   "status": "published",
+   "passage": "# Read an Academic Passage · Urban heat islands\n\nCities are often several degrees warmer than the surrounding countryside, a pattern known as the urban heat island effect. The main cause is the materials that cities are built from. Asphalt, concrete and brick absorb heat during the day and release it slowly at night, so city temperatures remain high long after sunset. In addition, cities have fewer trees and less soil, which means less water evaporates to cool the air. Heat from cars, air conditioners and factories adds further warmth.\n\nThe effect is not only uncomfortable. During heat waves, higher night-time temperatures prevent the body from recovering, which increases the risk of illness, especially for older people. Warmer cities also use more electricity for cooling, which can raise both costs and emissions.\n\nSeveral solutions have been tested. Painting roofs white reflects sunlight and can lower roof temperatures dramatically. Planting trees provides shade and cools the air through evaporation, although trees take years to grow. Some cities have also replaced dark car parks with lighter, permeable surfaces that allow rainwater to soak into the ground. Researchers argue that the most effective plans combine several of these measures rather than relying on just one."
+  },
+  {
+   "code": "TF1-R5",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Build a Sentence",
+   "status": "published",
+   "passage": "# Build a Sentence\n\nPilih urutan kata yang membentuk kalimat bahasa Inggris yang benar dan menjawab percakapan."
+  },
+  {
+   "code": "TF1-L1",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen and Choose a Response",
+   "status": "published",
+   "transcript": "NARRATOR: Listen and Choose a Response. You will hear a short question or statement. Choose the best response. Number 1.\nWOMAN: Excuse me, do you know when the next train to the airport leaves?\nNARRATOR: Number 2.\nMAN: I can't believe the exam was moved to Friday.\nNARRATOR: Number 3.\nWOMAN: Would you mind if I borrowed your notes from Tuesday?\nNARRATOR: Number 4.\nMAN: The printer on this floor is out of paper again.\nNARRATOR: Number 5.\nWOMAN: How long have you been working at the lab?"
+  },
+  {
+   "code": "TF1-L2",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to a Conversation",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to a conversation between a student and a university advisor.\nMAN: Hi, I wanted to ask about changing my major. I'm in biology, but I've been really enjoying my statistics class.\nWOMAN: That's not unusual. Have you thought about keeping biology and adding a minor in statistics instead?\nMAN: I didn't know that was possible.\nWOMAN: It is. A minor needs six courses, and the statistics class you're taking now already counts as one of them.\nMAN: That sounds better than starting a new major. I'd still graduate on time?\nWOMAN: Most likely, yes. If you changed majors completely, you'd probably need an extra semester.\nMAN: Then the minor makes more sense. What do I need to do?\nWOMAN: Fill out the minor declaration form online, and ask your statistics professor to sign it. The deadline is the end of this month.\nMAN: Great, I'll talk to her after class tomorrow."
+  },
+  {
+   "code": "TF1-L3",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to an Announcement",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to an announcement on a university campus.\nWOMAN: Good morning, students. This is a reminder that the main library will be closed this Saturday for electrical repairs. The science library will stay open with extended hours, from eight in the morning until midnight. Books that are due on Saturday can be returned on Monday without a late fee. Also, the online catalogue will be unavailable for about two hours on Saturday morning. We apologise for the inconvenience."
+  },
+  {
+   "code": "TF1-L4",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to an Academic Talk",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to part of a talk in an animal behaviour class.\nMAN: Today I want to talk about how some birds remember where they hide food. Take the Clark's nutcracker, a bird that lives in the mountains of North America. In autumn, a single nutcracker can hide more than thirty thousand pine seeds in thousands of different places.\nMAN: Months later, in winter, it finds a large proportion of them, even under snow. So how does it do it? Researchers found that the birds don't rely on the smell of the seeds. Instead, they remember landmarks, such as rocks and trees, around each hiding place.\nMAN: In one experiment, scientists moved the landmarks slightly. The birds then searched in the wrong place, but they missed by the same distance that the landmarks had been moved. This showed that they were using the landmarks as a kind of map.\nMAN: Interestingly, the part of the brain linked to spatial memory, the hippocampus, is larger in nutcrackers than in related birds that do not store food. So their environment may have shaped their brains."
+  },
+  {
+   "code": "TF1-W",
+   "exam_type": "toefl",
+   "skill": "writing",
+   "title": "Writing",
+   "status": "published"
+  },
+  {
+   "code": "TF1-S",
+   "exam_type": "toefl",
+   "skill": "speaking",
+   "title": "Speaking",
+   "status": "published"
+  }
+ ],
+ "questions": [
+  {
+   "id": "TF1-R01",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (1): pla__",
+   "pembahasan": "\"play an important role\" adalah kolokasi tetap: memainkan peran penting. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "play",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R02",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (2): dep____",
+   "pembahasan": "Subjek \"one third of the food\" tunggal, jadi kata kerja memakai -s: depends on. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "depends",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R03",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (3): effe_____",
+   "pembahasan": "Setelah \"the most\" butuh kata sifat: the most effective (paling efektif). Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "effective",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R04",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (4): vis___",
+   "pembahasan": "Subjek \"a bee\" tunggal, present tense: visits. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "visits",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R05",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (5): carr___",
+   "pembahasan": "Pola pasif \"is + V3\": is carried (dibawa). Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "carried",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R06",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (6): rec___",
+   "pembahasan": "\"In recent years\" = beberapa tahun terakhir. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "recent",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R07",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (7): bel____",
+   "pembahasan": "Subjek jamak \"Scientists\": believe (tanpa -s). Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "believe",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R08",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (8): pest______",
+   "pembahasan": "Daftar penyebab: disease, loss of flowers, use of certain pesticides (jamak karena \"certain\"). Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "pesticides",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R09",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (9): fo__",
+   "pembahasan": "\"give bees more food\": makanan untuk lebah. Hitung huruf yang hilang: 2 huruf. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "food",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R10",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (10): sugg___",
+   "pembahasan": "Subjek jamak \"Early results\": suggest. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "suggest",
+   "unit": "TF1-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TF1-R11",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the main purpose of the email?",
+   "pembahasan": "Subjek email \"Water shut-off on Thursday\" dan isinya menjelaskan air dimatikan sementara. Shower Sports Centre hanya solusi pendukung.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "To announce new showers in the Sports Centre",
+    "To inform residents about a temporary water shut-off",
+    "To ask residents to report broken pipes",
+    "To change the opening hours of the housing office"
+   ],
+   "unit": "TF1-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TF1-R12",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What time will the Sports Centre open on Thursday?",
+   "pembahasan": "\"will open one hour earlier than usual, at 6 a.m.\" 9-1 adalah jam air mati.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "6 a.m.",
+    "7 a.m.",
+    "9 a.m.",
+    "1 p.m."
+   ],
+   "unit": "TF1-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TF1-R13",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What should residents with medical needs do?",
+   "pembahasan": "\"should contact the office by Tuesday so that we can make special arrangements.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Move to another building",
+    "Wait for a text message",
+    "Use the Sports Centre",
+    "Contact the office by Tuesday"
+   ],
+   "unit": "TF1-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TF1-R14",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which of the following counts toward the challenge?",
+   "pembahasan": "\"Audiobooks count. Comics and magazines do not.\" Koran tidak disebut.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "A comic book",
+    "A magazine",
+    "An audiobook",
+    "A newspaper"
+   ],
+   "unit": "TF1-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TF1-R15",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What do participants receive for reading 12 books?",
+   "pembahasan": "12 buku = \"entered in a prize draw for a tablet\". Tablet tidak dijamin, hanya ikut undian.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "A free tablet",
+    "An entry into a prize draw",
+    "Two tote bags",
+    "A second certificate"
+   ],
+   "unit": "TF1-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TF1-R16",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the deadline to return a completed card?",
+   "pembahasan": "\"Bring your completed card ... by 5 September.\" 31 Agustus adalah batas membaca, bukan batas mengumpulkan.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "1 July",
+    "31 August",
+    "1 September",
+    "5 September"
+   ],
+   "unit": "TF1-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TF1-R17",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, what is the main cause of the urban heat island effect?",
+   "pembahasan": "Kalimat ke-2 paragraf 1: \"The main cause is the materials that cities are built from.\" Mobil dan pabrik hanya \"adds further warmth\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The materials used to build cities",
+    "Heat from cars",
+    "A lack of rain in cities",
+    "Air pollution from factories"
+   ],
+   "unit": "TF1-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TF1-R18",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why do city temperatures stay high at night?",
+   "pembahasan": "\"absorb heat during the day and release it slowly at night\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Air conditioners are switched off",
+    "There are more clouds over cities",
+    "Buildings and roads release heat slowly",
+    "Trees release warm air"
+   ],
+   "unit": "TF1-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TF1-R19",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"dramatically\" in paragraph 3 is closest in meaning to",
+   "pembahasan": "\"lower roof temperatures dramatically\" = menurunkan suhu sangat besar. Sinonim terdekat: greatly.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "slowly",
+    "greatly",
+    "slightly",
+    "safely"
+   ],
+   "unit": "TF1-R4",
+   "tipe": "Vocabulary"
+  },
+  {
+   "id": "TF1-R20",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What disadvantage of planting trees is mentioned?",
+   "pembahasan": "\"although trees take years to grow\". Kata \"although\" menandai kelemahan.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "They need too much water",
+    "They block sunlight from solar panels",
+    "They increase electricity use",
+    "They take years to grow"
+   ],
+   "unit": "TF1-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TF1-R21",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What do researchers recommend?",
+   "pembahasan": "\"the most effective plans combine several of these measures rather than relying on just one.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Combining several measures",
+    "Painting all roofs white",
+    "Removing all car parks",
+    "Planting trees only"
+   ],
+   "unit": "TF1-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TF1-R22",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Did you finish the report?\nB: ________ (yes / I / it / last / finished / night)",
+   "pembahasan": "Urutan dasar bahasa Inggris: Subjek (I) + Kata kerja (finished) + Objek (it) + Keterangan waktu (last night).",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Yes, I finished it last night.",
+    "Yes, I it finished last night.",
+    "Yes, last night I it finished.",
+    "Yes, finished I it last night."
+   ],
+   "unit": "TF1-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TF1-R23",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Where is the meeting?\nB: ________ (do / know / you / where / it / is)?",
+   "pembahasan": "Pertanyaan tidak langsung (embedded question) memakai urutan pernyataan: where it is, bukan where is it.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Do you know where is it?",
+    "Do you know where it is?",
+    "Where do you know it is?",
+    "Do you where know it is?"
+   ],
+   "unit": "TF1-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TF1-R24",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Why were you late?\nB: ________ (the bus / because / had / I / missed)",
+   "pembahasan": "Past perfect: had + V3 (had missed), subjek di depan kata kerja bantu.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Because I had missed the bus.",
+    "Because had I missed the bus.",
+    "Because I missed had the bus.",
+    "Because the bus I had missed."
+   ],
+   "unit": "TF1-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TF1-R25",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: What did the professor say?\nB: ________ (she / us / to / asked / submit / early)",
+   "pembahasan": "Pola ask + objek + to + kata kerja: asked us to submit.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "She asked us submit to early.",
+    "She asked to us submit early.",
+    "She asked us to submit early.",
+    "She us asked to submit early."
+   ],
+   "unit": "TF1-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TF1-R26",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Is the library open?\nB: ________ (been / it / since / has / closed / Monday)",
+   "pembahasan": "Present perfect pasif: has been + V3. \"Since Monday\" di akhir sebagai keterangan waktu.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "It has been closed since Monday.",
+    "It has closed been since Monday.",
+    "It been has closed since Monday.",
+    "Since Monday it closed has been."
+   ],
+   "unit": "TF1-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TF1-L01",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 1: Choose the best response.",
+   "pembahasan": "Pertanyaan \"when ... leaves\" menanyakan waktu. Jawaban yang cocok: \"In about ten minutes.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "At gate four.",
+    "In about ten minutes.",
+    "Yes, I took it yesterday.",
+    "It costs twelve dollars."
+   ],
+   "unit": "TF1-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TF1-L02",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 2: Choose the best response.",
+   "pembahasan": "Ini pernyataan kaget. Respons wajar: melihat sisi positifnya, \"At least we have more time to study.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Yes, it was on Friday.",
+    "I can't find it either.",
+    "At least we have more time to study.",
+    "He believes it too."
+   ],
+   "unit": "TF1-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TF1-L03",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 3: Choose the best response.",
+   "pembahasan": "\"Would you mind if I borrowed...\" adalah permintaan izin. \"Sure, here you go\" = mengizinkan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Sure, here you go.",
+    "No, I borrowed them.",
+    "Tuesday is fine for me.",
+    "I don't mind the noise."
+   ],
+   "unit": "TF1-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TF1-L04",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 4: Choose the best response.",
+   "pembahasan": "Keluhan kertas habis; respons membantu: \"I'll get some from the office.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "I'll print it tomorrow.",
+    "I'll get some from the office.",
+    "It's on the second floor.",
+    "No, I don't need paper."
+   ],
+   "unit": "TF1-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TF1-L05",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 5: Choose the best response.",
+   "pembahasan": "\"How long have you been ...\" menanyakan durasi sejak kapan: \"Since last March.\" B adalah durasi per hari, bukan lamanya bekerja.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Since last March.",
+    "About two hours a day.",
+    "Yes, I like it a lot.",
+    "In the science building."
+   ],
+   "unit": "TF1-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TF1-L06",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why does the student visit the advisor?",
+   "pembahasan": "Kalimat pembuka mahasiswa: \"I wanted to ask about changing my major.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "To complain about his statistics class",
+    "To ask about graduating early",
+    "To ask about changing his major",
+    "To get a form signed"
+   ],
+   "unit": "TF1-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TF1-L07",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the advisor suggest?",
+   "pembahasan": "\"Have you thought about keeping biology and adding a minor in statistics instead?\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Adding a minor in statistics",
+    "Taking an extra semester",
+    "Dropping biology",
+    "Talking to another advisor"
+   ],
+   "unit": "TF1-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TF1-L08",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How many more courses does the student need for the minor after his current class?",
+   "pembahasan": "Minor butuh 6 mata kuliah dan kelas statistik sekarang sudah dihitung 1, jadi sisa 5. Soal hitung sederhana seperti ini sering muncul.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Four",
+    "Five",
+    "Six",
+    "Seven"
+   ],
+   "unit": "TF1-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TF1-L09",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What will the student probably do next?",
+   "pembahasan": "\"I'll talk to her after class tomorrow\" (her = profesor statistik yang harus tanda tangan).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Change his major online",
+    "Meet the advisor again",
+    "Wait until next month",
+    "Speak to his statistics professor"
+   ],
+   "unit": "TF1-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TF1-L10",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why will the main library be closed?",
+   "pembahasan": "\"closed this Saturday for electrical repairs\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "For a holiday",
+    "For electrical repairs",
+    "For a staff meeting",
+    "Because of a power cut"
+   ],
+   "unit": "TF1-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TF1-L11",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is said about books due on Saturday?",
+   "pembahasan": "\"can be returned on Monday without a late fee.\" Katalog online justru mati sebentar, jadi C salah.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "They can be returned on Monday with no fee.",
+    "They must be returned on Friday.",
+    "They can be renewed online.",
+    "They should go to the science library."
+   ],
+   "unit": "TF1-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TF1-L12",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Until what time will the science library be open?",
+   "pembahasan": "\"from eight in the morning until midnight\". 8 adalah jam buka, pengecoh.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "6 p.m.",
+    "8 p.m.",
+    "10 p.m.",
+    "Midnight"
+   ],
+   "unit": "TF1-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TF1-L13",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the talk mainly about?",
+   "pembahasan": "\"Today I want to talk about how some birds remember where they hide food.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "How birds find mates",
+    "Why nutcrackers live in mountains",
+    "How a bird remembers where it hides food",
+    "How seeds survive under snow"
+   ],
+   "unit": "TF1-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TF1-L14",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How do nutcrackers find their hidden seeds?",
+   "pembahasan": "\"the birds don't rely on the smell ... they remember landmarks, such as rocks and trees\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "By remembering nearby landmarks",
+    "By the smell of the seeds",
+    "By following other birds",
+    "By hiding seeds in one place"
+   ],
+   "unit": "TF1-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TF1-L15",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What did the experiment with moved landmarks show?",
+   "pembahasan": "Burung salah tempat persis sejauh landmark dipindah: \"they were using the landmarks as a kind of map.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "The birds forgot all their hiding places.",
+    "The birds used landmarks like a map.",
+    "The birds preferred rocks to trees.",
+    "The birds searched using smell."
+   ],
+   "unit": "TF1-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TF1-L16",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the professor imply about the hippocampus?",
+   "pembahasan": "\"their environment may have shaped their brains\": hippocampus lebih besar pada burung penyimpan makanan, kemungkinan karena gaya hidupnya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "It is smaller in food-storing birds.",
+    "It controls the sense of smell.",
+    "It is the same size in all birds.",
+    "It may have grown larger because of the birds' lifestyle."
+   ],
+   "unit": "TF1-L4",
+   "tipe": "Academic Talk (inference)"
+  },
+  {
+   "id": "TF1-W1",
+   "exam_type": "toefl",
+   "subtes": "writing",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "Write an Email (about 7 minutes)\n\nYou are taking an online course. The instructor, Dr. Lee, has announced that the final project deadline is the same day as two of your other exams.\n\nWrite an email to Dr. Lee. In your email:\n- explain your situation\n- ask for a possible change\n- suggest a solution that would work for you",
+   "pembahasan": "Penilai melihat apakah ketiga poin terjawab, nada sopan (formal-ramah), dan kalimat jelas. Tidak perlu panjang: sekitar 100-150 kata cukup.",
+   "status": "published",
+   "unit": "TF1-W",
+   "part": 1,
+   "minimal_kata": 80,
+   "rubrik": "writing_v1",
+   "kerangka": [
+    "Salam sopan: \"Dear Dr. Lee,\"",
+    "Kalimat 1-2: siapa kamu dan masalahnya (deadline bentrok dengan dua ujian).",
+    "Permintaan sopan: \"Would it be possible to ...?\"",
+    "Usulan solusi konkret: misalnya mengumpulkan 3 hari lebih lambat atau mengumpulkan draf lebih awal.",
+    "Penutup + terima kasih + nama."
+   ]
+  },
+  {
+   "id": "TF1-W2",
+   "exam_type": "toefl",
+   "subtes": "writing",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "Write for an Academic Discussion (about 10 minutes)\n\nProfessor: This week we are discussing technology in education. Some universities now record every lecture and put it online. Do you think recording lectures helps students learn, or does it make them less likely to attend class? Why?\n\nSarah: I think recordings are great. Students can replay difficult parts and learn at their own speed, especially if English is not their first language.\n\nDaniel: I disagree. When lectures are online, many students stop coming to class and then miss the chance to ask questions and discuss ideas with classmates.\n\nWrite a response that contributes to the discussion. Write at least 100 words.",
+   "pembahasan": "Nilai tinggi didapat bila kamu menambah ide baru, bukan mengulang Sarah atau Daniel, dan memakai contoh spesifik.",
+   "status": "published",
+   "unit": "TF1-W",
+   "part": 2,
+   "minimal_kata": 100,
+   "rubrik": "writing_v1",
+   "kerangka": [
+    "Posisi jelas di kalimat pertama (setuju dengan Sarah, Daniel, atau jalan tengah).",
+    "Alasan utama + contoh nyata (pengalaman sendiri atau contoh umum).",
+    "Tanggapi pendapat teman: \"Although Daniel makes a good point about ..., I believe ...\"",
+    "Ide baru yang belum disebut Sarah/Daniel (misalnya rekaman hanya dibuka setelah kuliah).",
+    "Kalimat penutup singkat."
+   ]
+  },
+  {
+   "id": "TF1-S1",
+   "exam_type": "toefl",
+   "subtes": "speaking",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Listen and Repeat · Ucapkan ulang setiap kalimat dengan jelas, satu per satu.",
+   "pembahasan": "Bagian ini menilai pelafalan dan ketepatan. Ucapkan setiap kata, jangan menambah atau menghilangkan kata, dan jaga intonasi alami.",
+   "status": "published",
+   "unit": "TF1-S",
+   "part": 1,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "Welcome to the campus tour.",
+    "The library is on your left.",
+    "Students can borrow up to ten books at a time.",
+    "Please remember to bring your student card to every exam.",
+    "The science building was renovated last year and now has three new laboratories.",
+    "If you have any questions about your schedule, the information desk on the ground floor can help you."
+   ],
+   "waktu_bicara": 90
+  },
+  {
+   "id": "TF1-S2",
+   "exam_type": "toefl",
+   "subtes": "speaking",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Take an Interview · Jawab setiap pertanyaan sekitar 45 detik.",
+   "pembahasan": "Pola aman: jawaban langsung, 1-2 alasan, contoh pribadi, kalimat penutup. Bicara lancar lebih penting daripada kosakata sulit.",
+   "status": "published",
+   "unit": "TF1-S",
+   "part": 2,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "Tell me about a place in your town where people like to spend time.",
+    "Do you prefer studying alone or with other people? Why?",
+    "Some people say students should have part-time jobs. What do you think?",
+    "If you could improve one thing about your school or university, what would it be and why?"
+   ],
+   "waktu_bicara": 200
+  }
+ ],
+ "media": {
+  "units": {
+   "TF1-L1": {
+    "audio": "toefl1-listening-1.mp3",
+    "duration": 32
+   },
+   "TF1-L2": {
+    "audio": "toefl1-listening-2.mp3",
+    "duration": 55
+   },
+   "TF1-L3": {
+    "audio": "toefl1-listening-3.mp3",
+    "duration": 27
+   },
+   "TF1-L4": {
+    "audio": "toefl1-listening-4.mp3",
+    "duration": 61
+   }
+  },
+  "questions": {}
+ }
+}

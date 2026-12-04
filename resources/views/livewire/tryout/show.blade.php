@@ -39,7 +39,7 @@
                         <x-icons.app-icon :name="$section->skill->icon()" class="size-5" />
                     </span>
                     <p class="text-xs font-extrabold text-brand-teal">{{ $loop->iteration }}</p>
-                    <p class="mt-1 text-lg font-extrabold text-zinc-900">{{ $section->skill->getLabel() }}</p>
+                    <p class="mt-1 text-lg font-extrabold text-zinc-900">{{ $section->skill->labelFor($tryout->exam_type) }}</p>
                     <p class="mt-1 text-sm text-zinc-600">{{ $section->summaryLabel() }}</p>
                     <p class="text-sm text-zinc-600">{{ $section->durationLabel() }}</p>
                 </li>

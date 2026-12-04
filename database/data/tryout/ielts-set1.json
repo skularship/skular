@@ -1,0 +1,1830 @@
+{
+ "tryout": {
+  "code": "IELTS-SET1",
+  "exam_type": "ielts",
+  "title": "IELTS Academic · Set 1 (Full Test)",
+  "slug": "ielts-academic-set-1",
+  "description": "Simulasi lengkap IELTS Academic: Listening 40 soal, Reading 40 soal, Writing 2 task, Speaking 3 part. Pembahasan setiap soal dalam bahasa Indonesia.",
+  "instructions": "Kerjakan seperti ujian asli: siapkan headset, cari tempat tenang, dan jangan buka kamus.",
+  "ordering": 1
+ },
+ "sections": [
+  {
+   "skill": "listening",
+   "duration_seconds": 1800,
+   "transfer_seconds": 0,
+   "question_count": 40,
+   "questions_per_unit": 10,
+   "units": [
+    "IE1-L1",
+    "IE1-L2",
+    "IE1-L3",
+    "IE1-L4"
+   ],
+   "instructions": "4 part, masing-masing 10 soal. Baca soal sebelum audio diputar. Perhatikan batas kata."
+  },
+  {
+   "skill": "reading",
+   "duration_seconds": 3600,
+   "question_count": 40,
+   "questions_per_unit": 14,
+   "units": [
+    "IE1-R1",
+    "IE1-R2",
+    "IE1-R3"
+   ],
+   "instructions": "3 teks, 40 soal. Alokasikan sekitar 20 menit per teks."
+  },
+  {
+   "skill": "writing",
+   "duration_seconds": 3600,
+   "question_count": 2,
+   "units": [
+    "IE1-W"
+   ],
+   "instructions": "Task 1 minimal 150 kata (20 menit), Task 2 minimal 250 kata (40 menit)."
+  },
+  {
+   "skill": "speaking",
+   "duration_seconds": 840,
+   "question_count": 3,
+   "units": [
+    "IE1-S"
+   ],
+   "instructions": "Part 1 tanya jawab, Part 2 kartu topik, Part 3 diskusi."
+  }
+ ],
+ "units": [
+  {
+   "code": "IE1-L1",
+   "exam_type": "ielts",
+   "skill": "listening",
+   "title": "Part 1 · Riverside Community Centre",
+   "status": "published",
+   "transcript": "NARRATOR: Part 1. You will hear a man phoning a community centre about an evening course. First, you have some time to look at questions 1 to 10. Now listen carefully and answer questions 1 to 10.\nWOMAN: Good morning, Riverside Community Centre. How can I help you?\nMAN: Hi. I saw your leaflet about evening courses and I'd like to enrol in one.\nWOMAN: Of course. Which course are you interested in?\nMAN: The photography course. Is it the one for beginners?\nWOMAN: We actually have two. There's Film Photography on Mondays, and Digital Photography on Wednesdays. The digital one is for complete beginners.\nMAN: Then I'll take the digital one, please.\nWOMAN: Great. Can I take your full name?\nMAN: James Holloway.\nWOMAN: How do you spell your surname?\nMAN: H, O, double L, O, W, A, Y.\nWOMAN: Thank you. And your address?\nMAN: Flat 3, 27 Marston Road.\nWOMAN: Is that M, A, R, S, T, O, N?\nMAN: That's right.\nWOMAN: And a contact number?\nMAN: My mobile is 0 7 9 4 6, 3 8 1, 5 2 0.\nWOMAN: Was the last part 5 2 0 or 5 3 0?\nMAN: 5 2 0.\nWOMAN: Lovely. Now, the course starts on the twelfth of September. Oh, sorry, I'm looking at last year's dates. This year it begins on the ninth of September and runs for ten weeks.\nMAN: And what time are the classes?\nWOMAN: From seven o'clock until half past eight in the evening.\nMAN: How much is it?\nWOMAN: The full price is ninety-five pounds. Members of the centre pay seventy pounds.\nMAN: I'm not a member, although I might join later.\nWOMAN: Then it's ninety-five pounds for now.\nMAN: Do I need to bring my own camera?\nWOMAN: Yes, any digital camera is fine, even a basic one. You'll also need a memory card. We provide the editing software on our computers.\nMAN: And where are the classes held?\nWOMAN: In the Garden Room on the first floor. Not the Main Hall, that's for the dance classes.\nMAN: Perfect.\nWOMAN: Just one more thing. How did you hear about the course?\nMAN: My neighbour recommended it. I only saw the leaflet afterwards.\nWOMAN: Wonderful. I'll email you a confirmation today.\nNARRATOR: That is the end of Part 1.",
+   "context": "Percakapan telepon tentang pendaftaran kursus."
+  },
+  {
+   "code": "IE1-L2",
+   "exam_type": "ielts",
+   "skill": "listening",
+   "title": "Part 2 · Ashford Wildlife Park",
+   "status": "published",
+   "transcript": "NARRATOR: Part 2. You will hear a volunteer coordinator talking to new volunteers at a wildlife park. First, look at questions 11 to 20.\nWOMAN: Good morning everyone, and welcome to Ashford Wildlife Park. I'm Helen, the volunteer coordinator. Before we walk around, let me tell you a little about the park.\nWOMAN: Many visitors believe the park was once a royal hunting ground, because of the old stone gate. In fact, the land was a dairy farm until nineteen seventy-two, when the owners turned it into a home for injured animals.\nWOMAN: Now, every volunteer must complete a short safety course before doing anything else. You don't need to buy a uniform, we give you one for free, and you can choose your own hours, so weekends are not compulsory.\nWOMAN: People often ask which attraction is the most popular. Most guess the bird show, and it is very popular, but the otters actually bring in the most visitors. The butterfly house is lovely too, but it's mainly busy in summer.\nWOMAN: Please note our opening times. We're open every day, but we close early, at three o'clock, on the first Monday of each month for staff training. On public holidays we stay open as normal.\nWOMAN: Now, please look at the map. As you come through the entrance, the gift shop is immediately on your right, and first aid is on your left, next to the toilets.\nWOMAN: Walk straight up the main path until you reach the fountain. To the west of the fountain, so on your left, is the café.\nWOMAN: Opposite the café, on the other side of the fountain, is the Butterfly House.\nWOMAN: If you carry on past the fountain to the very top of the park, the lake viewpoint is straight ahead of you.\nWOMAN: And finally, the picnic area is in the top right-hand corner, close to the lake.\nNARRATOR: That is the end of Part 2.",
+   "context": "Penjelasan untuk relawan baru."
+  },
+  {
+   "code": "IE1-L3",
+   "exam_type": "ielts",
+   "skill": "listening",
+   "title": "Part 3 · Project on urban gardens",
+   "status": "published",
+   "transcript": "NARRATOR: Part 3. You will hear two students, Maya and Tom, discussing their project on urban gardens. First, look at questions 21 to 30.\nWOMAN: Tom, have you had a chance to look at the survey results yet?\nMAN: I have. I was surprised. I expected most people to say they grow vegetables to save money, but the main reason was actually to reduce stress.\nWOMAN: Yes, saving money came third, after spending time with neighbours.\nMAN: Exactly. So I think our presentation should start with the stress findings.\nWOMAN: Agreed. What about the sample size? Our tutor said forty responses was too small.\nMAN: Well, we have sixty-two now, after the second round in the library. I think that's enough for a student project.\nWOMAN: Me too. Now, the biggest problem the gardeners mentioned, was it the cost of tools?\nMAN: Not really. Tools were mentioned, but the most common complaint was the lack of water near the plots. Some of them carry water from home.\nWOMAN: That's a good point to include. And for our recommendation, should we suggest more land?\nMAN: Land would be great, but it's unrealistic. I'd rather recommend shared rainwater tanks, which are cheap and solve the main complaint.\nWOMAN: Good idea. And the format of the final report? The tutor said we could choose.\nMAN: A short video would be fun, but I think a written report with photos is safer for marking.\nWOMAN: Fine, a written report with photos then. Now, let's divide the remaining tasks.\nWOMAN: I'm happy to contact the city council about land data.\nMAN: OK. I'll edit the photos, since I took most of them.\nWOMAN: What about the interviews with the gardeners? Shall we both transcribe them?\nMAN: Yes, there are eight of them, so let's do four each.\nWOMAN: And the bibliography? I've already started a list, so I'll finish it.\nMAN: Great. Then I'll design the slides for the presentation.\nNARRATOR: That is the end of Part 3.",
+   "context": "Diskusi dua mahasiswa."
+  },
+  {
+   "code": "IE1-L4",
+   "exam_type": "ielts",
+   "skill": "listening",
+   "title": "Part 4 · Lecture: the history of salt",
+   "status": "published",
+   "transcript": "NARRATOR: Part 4. You will hear a lecture about the history of salt. First, look at questions 31 to 40.\nMAN: Good afternoon. Today we're looking at a substance so common that we rarely think about it: salt.\nMAN: For most of human history, salt was valuable mainly because it preserves food. Before refrigeration, meat and fish were packed in salt so that they could be stored through the winter.\nMAN: The oldest known salt works were found in China, near a lake in the north of the country, and are around eight thousand years old.\nMAN: In ancient Rome, salt was so important that the main road into the city was called the Via Salaria, which simply means the salt road.\nMAN: It is often said that Roman soldiers were paid in salt. Historians now think this is a myth. However, the soldiers did receive an allowance to buy salt, and our modern word salary probably comes from this.\nMAN: In the Middle Ages, salt was taxed by many governments. In France, the salt tax, called the gabelle, was so unpopular that it became one of the causes of the revolution.\nMAN: There were two main ways to produce salt. Along the coast, people let seawater evaporate in shallow pools, using the heat of the sun and the wind. Inland, salt was mined from deep underground, where ancient seas had dried up.\nMAN: In the nineteenth century, new railways made it much cheaper to transport salt, and its price fell sharply.\nMAN: Today, only about six percent of the salt produced worldwide is eaten. The largest single use is in the chemical industry, and a large amount is spread on roads in winter to melt ice.\nMAN: Finally, a health note. Doctors recommend that adults eat less than five grams of salt a day, but most people eat almost twice that amount, mainly from bread and processed food rather than from the salt shaker.\nNARRATOR: That is the end of Part 4. You now have time to check your answers.",
+   "context": "Kuliah singkat."
+  },
+  {
+   "code": "IE1-R1",
+   "exam_type": "ielts",
+   "skill": "reading",
+   "title": "Passage 1 · The return of the night sky",
+   "status": "published",
+   "passage": "# The return of the night sky\n\nFor most of human history, a clear night revealed thousands of stars. Today, around **80 percent** of the world's population lives under skies so bright that the Milky Way is no longer visible. This change, known as light pollution, has happened in little more than a century, and scientists are only beginning to understand its effects.\n\nLight pollution is not simply a matter of too many lamps. Much of it comes from poorly designed lighting that sends light upwards or sideways instead of down onto the street. This wasted light is scattered by particles in the atmosphere, producing the orange glow, or \"skyglow\", that hangs over cities and can be seen from more than 100 kilometres away.\n\nThe effects on wildlife are now well documented. Many insects are drawn to artificial lights and die from exhaustion, which reduces the food available to birds and bats. Newly hatched sea turtles, which normally find the ocean by moving towards the brighter horizon over the water, often crawl inland towards roads and buildings instead. Migrating birds that travel at night can become disoriented by brightly lit towers.\n\nHumans may also be affected. Our bodies produce the hormone melatonin in darkness, and it helps regulate sleep. Several studies have linked exposure to bright light at night with poorer sleep, although researchers stress that screens inside the home probably play a larger role than street lighting.\n\nThe good news is that, unlike many forms of pollution, light pollution can be reversed almost immediately. When the town of Fulda in Germany replaced its street lamps with shielded, warmer lights in 2019, the visible stars returned within weeks, and the town also cut its energy bill. Shielding lamps so that they point downwards, using warmer colours, and dimming lights late at night are the three most effective measures.\n\nSome places have gone further and become official \"dark sky\" reserves. These areas follow strict lighting rules and attract tourists who want to see the stars. In several rural regions, astronomy tourism now brings in more income in winter than any other activity, giving local businesses a reason to protect the darkness."
+  },
+  {
+   "code": "IE1-R2",
+   "exam_type": "ielts",
+   "skill": "reading",
+   "title": "Passage 2 · The science of learning a second language",
+   "status": "published",
+   "passage": "# The science of learning a second language\n\n**A** For decades, it was widely believed that children learn languages more easily than adults because their brains are more flexible. Recent research suggests the picture is more complicated. In controlled classroom studies, adults often make faster progress than children in the first months, particularly in grammar and vocabulary, because they can use strategies and compare the new language with their own.\n\n**B** Where children clearly have an advantage is pronunciation. People who begin learning a language before roughly the age of ten are far more likely to sound like native speakers. A large online study of almost 670,000 people also suggested that the ability to learn grammar to a native-like level stays strong until about seventeen and then slowly declines.\n\n**C** However, age is only one factor. The amount and quality of exposure matter at least as much. A child who hears a language for only two hours a week at school may learn less than an adult who lives and works in a country where it is spoken. Researchers increasingly talk about \"contact hours\" rather than starting age.\n\n**D** Motivation also plays a key role. Learners who want to join a community, make friends or understand a culture tend to keep studying longer than those who study only to pass a test. This kind of motivation, called integrative motivation, is linked to better long-term results, although exam goals can be powerful in the short term.\n\n**E** Memory research offers practical advice. Information is remembered far better when study sessions are spread out over time instead of being crammed into one long session, a pattern known as the spacing effect. Testing yourself, for example with flashcards, is also more effective than simply rereading notes.\n\n**F** Finally, technology has changed how people learn. Apps make daily practice easy, but studies suggest that they work best for vocabulary and are less effective for speaking. Conversation with real people, whether face to face or online, remains the most reliable way to become fluent."
+  },
+  {
+   "code": "IE1-R3",
+   "exam_type": "ielts",
+   "skill": "reading",
+   "title": "Passage 3 · Should cities give up on cars?",
+   "status": "published",
+   "passage": "# Should cities give up on cars?\n\nIn the past twenty years, many European cities have tried to reduce the number of cars in their centres. Some have introduced charges for driving into the city, while others have simply removed parking spaces and turned roads into cycle lanes and pedestrian areas. Supporters argue that these changes make cities healthier and more pleasant; critics say they hurt businesses and make life difficult for people who cannot easily walk or cycle.\n\nThe evidence on health is fairly clear. Air pollution from traffic is linked to asthma and heart disease, and cities that reduced traffic have generally recorded cleaner air within a few years. In my view, this alone justifies bold action, because the costs of poor air quality fall most heavily on children and older people.\n\nThe argument about businesses is less straightforward. Shop owners often believe that most of their customers arrive by car. Yet surveys in several cities have found that shopkeepers greatly overestimate this figure. People who walk or cycle tend to visit more often, and although they spend less per visit, they frequently spend more in total over a month. When Madrid restricted traffic in its centre, retail spending in the area rose rather than fell.\n\nThat said, I do not believe cars should be banned completely. Delivery vehicles, emergency services and people with disabilities will always need access, and a policy that ignores them will quickly lose public support. The most successful schemes, such as the one in Ghent, did not ban cars but redesigned traffic so that driving across the centre was slower than going around it.\n\nPublic transport is the other half of the solution. Removing cars without offering frequent, affordable buses and trains simply moves the problem elsewhere. Cities that invested in transport before restricting cars faced far less opposition than those that did the opposite.\n\nUltimately, the question is not whether cities should give up on cars, but how to make other options so convenient that fewer people need them. This will take time, money and careful planning, but the cities that have tried it suggest the result is worth the effort."
+  },
+  {
+   "code": "IE1-W",
+   "exam_type": "ielts",
+   "skill": "writing",
+   "title": "Writing",
+   "status": "published"
+  },
+  {
+   "code": "IE1-S",
+   "exam_type": "ielts",
+   "skill": "speaking",
+   "title": "Speaking",
+   "status": "published"
+  }
+ ],
+ "questions": [
+  {
+   "id": "IE1-L01",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Course chosen: ________ Photography (ONE WORD)",
+   "pembahasan": "Ada dua kursus: Film (Senin) dan Digital (Rabu). James bilang \"I'll take the digital one\". Film adalah pengecoh yang disebut lebih dulu.",
+   "status": "published",
+   "kunci": "Digital",
+   "unit": "IE1-L1",
+   "batas_kata": 1,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L02",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Surname: James ________",
+   "pembahasan": "Ejaannya disebut huruf per huruf: H-O-double L-O-W-A-Y. \"Double L\" artinya dua huruf L. Ejaan salah = jawaban salah di IELTS.",
+   "status": "published",
+   "kunci": "Holloway",
+   "unit": "IE1-L1",
+   "batas_kata": 1,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L03",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Address: Flat 3, 27 ________ Road",
+   "pembahasan": "Resepsionis mengonfirmasi ejaan M-A-R-S-T-O-N. Nomor 27 sudah ada di soal, jadi yang ditulis hanya nama jalannya.",
+   "status": "published",
+   "kunci": "Marston",
+   "unit": "IE1-L1",
+   "batas_kata": 1,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L04",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Mobile number: 07946 381 ________",
+   "pembahasan": "Resepsionis ragu \"520 atau 530?\", lalu James menegaskan \"5 2 0\". Jawaban yang dikoreksi pembicara selalu yang terakhir.",
+   "status": "published",
+   "kunci": "520",
+   "unit": "IE1-L1",
+   "batas_kata": 1,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L05",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Start date: ________ September (ONE NUMBER)",
+   "pembahasan": "Tanggal 12 adalah jadwal tahun lalu (pengecoh). Yang benar: \"This year it begins on the ninth of September\".",
+   "status": "published",
+   "kunci": "9",
+   "jawaban_alternatif": [
+    "9th",
+    "ninth",
+    "nine"
+   ],
+   "unit": "IE1-L1",
+   "batas_kata": 1,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L06",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Classes finish at ________ p.m.",
+   "pembahasan": "\"From seven o'clock until half past eight\". Soal menanyakan jam selesai, jadi jawabannya 8.30, bukan 7.",
+   "status": "published",
+   "kunci": "8.30",
+   "jawaban_alternatif": [
+    "8:30",
+    "half past eight",
+    "830",
+    "8.30pm",
+    "8:30pm"
+   ],
+   "unit": "IE1-L1",
+   "batas_kata": 3,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L07",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Fee James will pay: £ ________",
+   "pembahasan": "Harga anggota £70, tapi James bukan anggota, jadi bayar harga penuh £95.",
+   "status": "published",
+   "kunci": "95",
+   "jawaban_alternatif": [
+    "ninety-five",
+    "95.00"
+   ],
+   "unit": "IE1-L1",
+   "batas_kata": 1,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L08",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Students must bring a digital camera and a ________ (TWO WORDS)",
+   "pembahasan": "\"You'll also need a memory card.\" Software disediakan oleh centre, jadi bukan barang yang dibawa.",
+   "status": "published",
+   "kunci": "memory card",
+   "unit": "IE1-L1",
+   "batas_kata": 2,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L09",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Room: the ________ Room (first floor)",
+   "pembahasan": "\"In the Garden Room on the first floor. Not the Main Hall\". Main Hall adalah pengecoh.",
+   "status": "published",
+   "kunci": "Garden",
+   "unit": "IE1-L1",
+   "batas_kata": 1,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L10",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Heard about the course from a ________",
+   "pembahasan": "\"My neighbour recommended it. I only saw the leaflet afterwards.\" Leaflet dilihat setelahnya, jadi sumber pertama adalah tetangga. Ejaan Amerika \"neighbor\" juga diterima.",
+   "status": "published",
+   "kunci": "neighbour",
+   "jawaban_alternatif": [
+    "neighbor"
+   ],
+   "unit": "IE1-L1",
+   "batas_kata": 1,
+   "tipe": "Form completion"
+  },
+  {
+   "id": "IE1-L11",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Originally, the land of the park was",
+   "pembahasan": "\"Many visitors believe ... royal hunting ground\" adalah anggapan orang. Faktanya: \"the land was a dairy farm until 1972\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "a royal hunting ground.",
+    "a dairy farm.",
+    "a private garden."
+   ],
+   "unit": "IE1-L2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L12",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Before starting work, every volunteer must",
+   "pembahasan": "\"Every volunteer must complete a short safety course\". Seragam gratis dan akhir pekan tidak wajib, jadi B dan C salah.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "complete a safety course.",
+    "buy a uniform.",
+    "agree to work at weekends."
+   ],
+   "unit": "IE1-L2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L13",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which attraction brings in the most visitors?",
+   "pembahasan": "\"Most guess the bird show ... but the otters actually bring in the most visitors.\" Kata \"but\" dan \"actually\" menandai jawaban yang benar.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "the bird show",
+    "the otters",
+    "the butterfly house"
+   ],
+   "unit": "IE1-L2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L14",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The park closes early",
+   "pembahasan": "\"We close early ... on the first Monday of each month for staff training. On public holidays we stay open as normal.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "every Friday.",
+    "on public holidays.",
+    "on the first Monday of each month."
+   ],
+   "unit": "IE1-L2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L15",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the map: Café",
+   "pembahasan": "\"To the west of the fountain, so on your left, is the café.\" Kotak di kiri air mancur adalah C.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IE1-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IE1-L16",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the map: First aid",
+   "pembahasan": "\"First aid is on your left (saat masuk), next to the toilets.\" Kiri pintu masuk adalah A.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IE1-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IE1-L17",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the map: Butterfly House",
+   "pembahasan": "\"Opposite the café, on the other side of the fountain\" berarti di kanan air mancur: D.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IE1-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IE1-L18",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the map: Picnic area",
+   "pembahasan": "\"In the top right-hand corner, close to the lake\": pojok kanan atas, G.",
+   "status": "published",
+   "kunci": "G",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IE1-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IE1-L19",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the map: Gift shop",
+   "pembahasan": "\"As you come through the entrance, the gift shop is immediately on your right\": B.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IE1-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IE1-L20",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the map: Lake viewpoint",
+   "pembahasan": "\"Carry on past the fountain to the very top ... straight ahead\": lurus di atas air mancur, dekat danau, F.",
+   "status": "published",
+   "kunci": "F",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IE1-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IE1-L21",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the survey, the main reason people grow vegetables is to",
+   "pembahasan": "Tom berharap alasannya hemat uang, \"but the main reason was actually to reduce stress\". Hemat uang justru urutan ketiga.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "save money.",
+    "meet neighbours.",
+    "reduce stress."
+   ],
+   "unit": "IE1-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L22",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How many survey responses do the students have now?",
+   "pembahasan": "40 adalah jumlah lama yang dikritik tutor. \"We have sixty-two now, after the second round in the library.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "40",
+    "62",
+    "80"
+   ],
+   "unit": "IE1-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L23",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The gardeners' most common complaint was",
+   "pembahasan": "\"Tools were mentioned, but the most common complaint was the lack of water near the plots.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "the lack of water near the plots.",
+    "the cost of tools.",
+    "the size of the plots."
+   ],
+   "unit": "IE1-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L24",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What will the students recommend?",
+   "pembahasan": "Tambahan lahan dianggap \"unrealistic\". Tom memilih \"shared rainwater tanks, which are cheap and solve the main complaint\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "more land for gardens",
+    "shared rainwater tanks",
+    "free tools for gardeners"
+   ],
+   "unit": "IE1-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L25",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The final report will be",
+   "pembahasan": "Video \"would be fun\" tapi berisiko. Mereka sepakat: \"a written report with photos\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "a short video.",
+    "a slide presentation only.",
+    "a written report with photos."
+   ],
+   "unit": "IE1-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-L26",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will be responsible for contacting the city council?",
+   "pembahasan": "Maya: \"I'm happy to contact the city council about land data.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "Maya",
+    "B": "Tom",
+    "C": "both Maya and Tom"
+   },
+   "unit": "IE1-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IE1-L27",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will be responsible for editing the photos?",
+   "pembahasan": "Tom: \"I'll edit the photos, since I took most of them.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Maya",
+    "B": "Tom",
+    "C": "both Maya and Tom"
+   },
+   "unit": "IE1-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IE1-L28",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will be responsible for transcribing the interviews?",
+   "pembahasan": "\"Let's do four each\" berarti dikerjakan berdua.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "Maya",
+    "B": "Tom",
+    "C": "both Maya and Tom"
+   },
+   "unit": "IE1-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IE1-L29",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will be responsible for finishing the bibliography?",
+   "pembahasan": "Maya sudah memulai daftar dan bilang \"I'll finish it\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "Maya",
+    "B": "Tom",
+    "C": "both Maya and Tom"
+   },
+   "unit": "IE1-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IE1-L30",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will be responsible for designing the slides?",
+   "pembahasan": "Tom: \"Then I'll design the slides for the presentation.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Maya",
+    "B": "Tom",
+    "C": "both Maya and Tom"
+   },
+   "unit": "IE1-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IE1-L31",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Before refrigeration, salt was mainly used to ________ food. (ONE WORD ONLY)",
+   "pembahasan": "\"Salt was valuable mainly because it preserves food.\" Kata kerja dasarnya: preserve.",
+   "status": "published",
+   "kunci": "preserve",
+   "jawaban_alternatif": [
+    "keep"
+   ],
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L32",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The oldest known salt works were found near a ________ in northern China. (ONE WORD ONLY)",
+   "pembahasan": "\"Found in China, near a lake in the north of the country\".",
+   "status": "published",
+   "kunci": "lake",
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L33",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Via Salaria means \"the salt ________\". (ONE WORD ONLY)",
+   "pembahasan": "\"Via Salaria, which simply means the salt road.\"",
+   "status": "published",
+   "kunci": "road",
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L34",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The idea that soldiers were paid in salt is probably a ________. (ONE WORD ONLY)",
+   "pembahasan": "\"Historians now think this is a myth.\"",
+   "status": "published",
+   "kunci": "myth",
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L35",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The English word ________ probably comes from the soldiers' salt allowance. (ONE WORD ONLY)",
+   "pembahasan": "\"Our modern word salary probably comes from this.\"",
+   "status": "published",
+   "kunci": "salary",
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L36",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "In France, the salt tax was one of the causes of the ________. (ONE WORD ONLY)",
+   "pembahasan": "\"The gabelle ... became one of the causes of the revolution.\"",
+   "status": "published",
+   "kunci": "revolution",
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L37",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "On the coast, salt was made by letting seawater ________ in shallow pools. (ONE WORD ONLY)",
+   "pembahasan": "\"People let seawater evaporate in shallow pools\".",
+   "status": "published",
+   "kunci": "evaporate",
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L38",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "In the 19th century, ________ made salt cheaper to transport. (ONE WORD ONLY)",
+   "pembahasan": "\"New railways made it much cheaper to transport salt\".",
+   "status": "published",
+   "kunci": "railways",
+   "jawaban_alternatif": [
+    "railway",
+    "trains"
+   ],
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L39",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The largest single use of salt today is in the ________ industry. (ONE WORD ONLY)",
+   "pembahasan": "Hanya 6% dimakan; \"the largest single use is in the chemical industry\".",
+   "status": "published",
+   "kunci": "chemical",
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-L40",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Most salt people eat comes from bread and ________ food. (ONE WORD ONLY)",
+   "pembahasan": "\"Mainly from bread and processed food rather than from the salt shaker.\"",
+   "status": "published",
+   "kunci": "processed",
+   "unit": "IE1-L4",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-R01",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Most people in the world can no longer see the Milky Way from where they live.",
+   "pembahasan": "Teks: \"around 80 percent of the world's population lives under skies so bright that the Milky Way is no longer visible\". 80% = sebagian besar.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IE1-R02",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Light pollution has existed for several thousand years.",
+   "pembahasan": "Teks: \"has happened in little more than a century\" (sedikit lebih dari 100 tahun). Bertentangan, jadi FALSE.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IE1-R03",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Skyglow is mainly caused by lamps that are too powerful.",
+   "pembahasan": "Teks: \"Light pollution is not simply a matter of too many lamps. Much of it comes from poorly designed lighting\". Penyebab utamanya desain, bukan daya lampu.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IE1-R04",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Skyglow from large cities can be seen more than 100 km away.",
+   "pembahasan": "\"can be seen from more than 100 kilometres away\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IE1-R05",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bats are more affected by artificial light than birds.",
+   "pembahasan": "Teks menyebut serangga berkurang sehingga makanan burung DAN kelelawar berkurang, tapi tidak membandingkan mana yang lebih terdampak.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IE1-R06",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Screens at home probably affect sleep more than street lights do.",
+   "pembahasan": "\"screens inside the home probably play a larger role than street lighting\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IE1-R07",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Fulda spent more money on energy after changing its street lamps.",
+   "pembahasan": "Teks: \"the town also cut its energy bill\" (tagihan energi turun).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IE1-R08",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Newly hatched sea turtles normally move towards the brighter ________ over the water. (ONE WORD ONLY)",
+   "pembahasan": "\"by moving towards the brighter horizon over the water\".",
+   "status": "published",
+   "kunci": "horizon",
+   "unit": "IE1-R1",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-R09",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Night-migrating birds may become ________ by brightly lit towers. (ONE WORD ONLY)",
+   "pembahasan": "\"can become disoriented by brightly lit towers\".",
+   "status": "published",
+   "kunci": "disoriented",
+   "jawaban_alternatif": [
+    "disorientated"
+   ],
+   "unit": "IE1-R1",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-R10",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The body produces the hormone ________ in darkness. (ONE WORD ONLY)",
+   "pembahasan": "\"Our bodies produce the hormone melatonin in darkness\".",
+   "status": "published",
+   "kunci": "melatonin",
+   "unit": "IE1-R1",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-R11",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Effective measure 1: ________ lamps so they point downwards. (ONE WORD ONLY)",
+   "pembahasan": "\"Shielding lamps so that they point downwards\".",
+   "status": "published",
+   "kunci": "shielding",
+   "jawaban_alternatif": [
+    "shield",
+    "shielded"
+   ],
+   "unit": "IE1-R1",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-R12",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Effective measure 2: using ________ colours. (ONE WORD ONLY)",
+   "pembahasan": "\"using warmer colours\".",
+   "status": "published",
+   "kunci": "warmer",
+   "jawaban_alternatif": [
+    "warm"
+   ],
+   "unit": "IE1-R1",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-R13",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "In some rural regions, ________ tourism is the main winter income. (ONE WORD ONLY)",
+   "pembahasan": "\"astronomy tourism now brings in more income in winter than any other activity\".",
+   "status": "published",
+   "kunci": "astronomy",
+   "unit": "IE1-R1",
+   "batas_kata": 1,
+   "tipe": "Note completion"
+  },
+  {
+   "id": "IE1-R14",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph A.",
+   "pembahasan": "Paragraf A: orang dewasa sering lebih cepat di awal karena bisa memakai strategi. Heading ii.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "i  Pronunciation: where an early start helps",
+    "ii  Why adults sometimes learn faster",
+    "iii  Studying smarter, not longer",
+    "iv  The best age to start school",
+    "v  Why people want to learn matters",
+    "vi  Time spent with a language counts",
+    "vii  What apps can and cannot do",
+    "viii  Learning without any teacher"
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IE1-R15",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph B.",
+   "pembahasan": "Paragraf B fokus pada pelafalan: mulai sebelum usia sekitar 10 lebih mungkin terdengar seperti penutur asli. Heading i.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "i  Pronunciation: where an early start helps",
+    "ii  Why adults sometimes learn faster",
+    "iii  Studying smarter, not longer",
+    "iv  The best age to start school",
+    "v  Why people want to learn matters",
+    "vi  Time spent with a language counts",
+    "vii  What apps can and cannot do",
+    "viii  Learning without any teacher"
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IE1-R16",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph C.",
+   "pembahasan": "Paragraf C: jumlah dan kualitas paparan, \"contact hours\". Heading vi.",
+   "status": "published",
+   "kunci": "F",
+   "pilihan": [
+    "i  Pronunciation: where an early start helps",
+    "ii  Why adults sometimes learn faster",
+    "iii  Studying smarter, not longer",
+    "iv  The best age to start school",
+    "v  Why people want to learn matters",
+    "vi  Time spent with a language counts",
+    "vii  What apps can and cannot do",
+    "viii  Learning without any teacher"
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IE1-R17",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph D.",
+   "pembahasan": "Paragraf D: motivasi (integrative motivation). Heading v.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "i  Pronunciation: where an early start helps",
+    "ii  Why adults sometimes learn faster",
+    "iii  Studying smarter, not longer",
+    "iv  The best age to start school",
+    "v  Why people want to learn matters",
+    "vi  Time spent with a language counts",
+    "vii  What apps can and cannot do",
+    "viii  Learning without any teacher"
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IE1-R18",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph E.",
+   "pembahasan": "Paragraf E: spacing effect dan menguji diri sendiri, cara belajar lebih efektif. Heading iii.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "i  Pronunciation: where an early start helps",
+    "ii  Why adults sometimes learn faster",
+    "iii  Studying smarter, not longer",
+    "iv  The best age to start school",
+    "v  Why people want to learn matters",
+    "vi  Time spent with a language counts",
+    "vii  What apps can and cannot do",
+    "viii  Learning without any teacher"
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IE1-R19",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph F.",
+   "pembahasan": "Paragraf F: aplikasi bagus untuk kosakata, kurang untuk speaking. Heading vii. Heading iv dan viii tidak dipakai.",
+   "status": "published",
+   "kunci": "G",
+   "pilihan": [
+    "i  Pronunciation: where an early start helps",
+    "ii  Why adults sometimes learn faster",
+    "iii  Studying smarter, not longer",
+    "iv  The best age to start school",
+    "v  Why people want to learn matters",
+    "vi  Time spent with a language counts",
+    "vii  What apps can and cannot do",
+    "viii  Learning without any teacher"
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IE1-R20",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the writer, in classroom studies adults",
+   "pembahasan": "Paragraf A: \"adults often make faster progress than children in the first months\". \"Always\" di A terlalu mutlak.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "always learn more than children.",
+    "learn pronunciation better than children.",
+    "often progress faster at first.",
+    "cannot learn grammar to a high level."
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R21",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The large online study suggested that grammar learning",
+   "pembahasan": "Paragraf B: kemampuan grammar \"stays strong until about seventeen and then slowly declines\". Usia 10 adalah untuk pelafalan.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "is easiest before the age of ten.",
+    "remains strong until around seventeen.",
+    "stops completely after childhood.",
+    "depends mainly on motivation."
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R22",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the writer say about exam goals?",
+   "pembahasan": "Paragraf D: \"although exam goals can be powerful in the short term\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "They are useless for learners.",
+    "They lead to the best long-term results.",
+    "They are a kind of integrative motivation.",
+    "They can be strong motivators for a short time."
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R23",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which method is described as most reliable for becoming fluent?",
+   "pembahasan": "Paragraf F: \"Conversation with real people ... remains the most reliable way to become fluent.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "talking with real people",
+    "using apps every day",
+    "rereading notes",
+    "studying in long sessions"
+   ],
+   "unit": "IE1-R2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R24",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Summary: Spreading study sessions over time is called the ________ effect. (ONE WORD)",
+   "pembahasan": "Paragraf E: \"a pattern known as the spacing effect\".",
+   "status": "published",
+   "kunci": "spacing",
+   "unit": "IE1-R2",
+   "batas_kata": 1,
+   "tipe": "Summary completion"
+  },
+  {
+   "id": "IE1-R25",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Summary: Testing yourself, for example with ________, works better than rereading. (ONE WORD)",
+   "pembahasan": "Paragraf E: \"Testing yourself, for example with flashcards\".",
+   "status": "published",
+   "kunci": "flashcards",
+   "jawaban_alternatif": [
+    "flashcard",
+    "flash cards"
+   ],
+   "unit": "IE1-R2",
+   "batas_kata": 2,
+   "tipe": "Summary completion"
+  },
+  {
+   "id": "IE1-R26",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Summary: Apps work best for learning ________. (ONE WORD)",
+   "pembahasan": "Paragraf F: apps \"work best for vocabulary and are less effective for speaking\".",
+   "status": "published",
+   "kunci": "vocabulary",
+   "jawaban_alternatif": [
+    "words"
+   ],
+   "unit": "IE1-R2",
+   "batas_kata": 1,
+   "tipe": "Summary completion"
+  },
+  {
+   "id": "IE1-R27",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Reducing traffic improves air quality in cities.",
+   "pembahasan": "Penulis: \"The evidence on health is fairly clear ... cities that reduced traffic have generally recorded cleaner air\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IE1-R28",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Health benefits alone are enough reason for strong action.",
+   "pembahasan": "Opini penulis: \"In my view, this alone justifies bold action\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IE1-R29",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Shop owners usually know exactly how their customers travel.",
+   "pembahasan": "Penulis: \"shopkeepers greatly overestimate this figure\" (pemilik toko salah menebak).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IE1-R30",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Cars should be completely banned from city centres.",
+   "pembahasan": "Penulis: \"I do not believe cars should be banned completely.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IE1-R31",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Ghent's scheme was cheaper than Madrid's.",
+   "pembahasan": "Biaya kedua skema tidak dibandingkan sama sekali.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IE1-R32",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, people who walk or cycle to shops",
+   "pembahasan": "\"Although they spend less per visit, they frequently spend more in total over a month.\" A kebalikan dari teks.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "spend more on each visit.",
+    "rarely visit city centres.",
+    "may spend more in total over a month.",
+    "prefer large shopping centres."
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R33",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What happened when Madrid restricted traffic?",
+   "pembahasan": "\"Retail spending in the area rose rather than fell.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Many shops closed.",
+    "Retail spending increased.",
+    "Traffic moved to the suburbs.",
+    "Public transport became cheaper."
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R34",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How did the Ghent scheme work?",
+   "pembahasan": "\"Redesigned traffic so that driving across the centre was slower than going around it.\" Ghent tidak melarang mobil.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "It charged drivers to enter the centre.",
+    "It removed all parking spaces.",
+    "It banned private cars.",
+    "It made crossing the centre by car slower than going around."
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R35",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Cities that faced less opposition",
+   "pembahasan": "\"Cities that invested in transport before restricting cars faced far less opposition\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "improved public transport first.",
+    "restricted cars very quickly.",
+    "reduced bus fares later.",
+    "asked residents to vote."
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R36",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the writer's main conclusion?",
+   "pembahasan": "Paragraf terakhir: \"how to make other options so convenient that fewer people need them\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Cars will disappear from cities soon.",
+    "Businesses should decide traffic rules.",
+    "Other options must become convenient enough that fewer people need cars.",
+    "Car-free schemes are too expensive."
+   ],
+   "unit": "IE1-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IE1-R37",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Complete the sentence: The costs of poor air quality ...",
+   "pembahasan": "\"the costs of poor air quality fall most heavily on children and older people\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "will always need access to city centres.",
+    "B": "moves the problem to other areas.",
+    "C": "fall mostly on children and older people.",
+    "D": "were introduced by every European city.",
+    "E": "spend less each time they visit.",
+    "F": "is the only solution to traffic."
+   },
+   "unit": "IE1-R3",
+   "tipe": "Matching sentence endings"
+  },
+  {
+   "id": "IE1-R38",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Complete the sentence: Delivery vehicles and emergency services ...",
+   "pembahasan": "\"Delivery vehicles, emergency services and people with disabilities will always need access\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "will always need access to city centres.",
+    "B": "moves the problem to other areas.",
+    "C": "fall mostly on children and older people.",
+    "D": "were introduced by every European city.",
+    "E": "spend less each time they visit.",
+    "F": "is the only solution to traffic."
+   },
+   "unit": "IE1-R3",
+   "tipe": "Matching sentence endings"
+  },
+  {
+   "id": "IE1-R39",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Complete the sentence: Removing cars without good public transport ...",
+   "pembahasan": "\"simply moves the problem elsewhere\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "will always need access to city centres.",
+    "B": "moves the problem to other areas.",
+    "C": "fall mostly on children and older people.",
+    "D": "were introduced by every European city.",
+    "E": "spend less each time they visit.",
+    "F": "is the only solution to traffic."
+   },
+   "unit": "IE1-R3",
+   "tipe": "Matching sentence endings"
+  },
+  {
+   "id": "IE1-R40",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Complete the sentence: People who walk or cycle ...",
+   "pembahasan": "\"although they spend less per visit\". D dan F tidak didukung teks.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": {
+    "A": "will always need access to city centres.",
+    "B": "moves the problem to other areas.",
+    "C": "fall mostly on children and older people.",
+    "D": "were introduced by every European city.",
+    "E": "spend less each time they visit.",
+    "F": "is the only solution to traffic."
+   },
+   "unit": "IE1-R3",
+   "tipe": "Matching sentence endings"
+  },
+  {
+   "id": "IE1-W1",
+   "exam_type": "ielts",
+   "subtes": "writing",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "You should spend about 20 minutes on this task.\nThe bar chart shows the percentage of households with internet access in three countries between 2005 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\nWrite at least 150 words.",
+   "pembahasan": "Task 1 dinilai dari overview yang jelas (tren utama), pemilihan data penting (bukan semua angka), perbandingan, dan variasi kalimat seperti \"rose sharply\", \"more than doubled\", \"remained the highest\".",
+   "status": "published",
+   "unit": "IE1-W",
+   "part": 1,
+   "minimal_kata": 150,
+   "rubrik": "writing_v1",
+   "prompt_table": {
+    "columns": [
+     "Year",
+     "Country A",
+     "Country B",
+     "Country C"
+    ],
+    "rows": [
+     [
+      "2005",
+      "62",
+      "25",
+      "8"
+     ],
+     [
+      "2010",
+      "78",
+      "48",
+      "15"
+     ],
+     [
+      "2015",
+      "88",
+      "70",
+      "34"
+     ],
+     [
+      "2020",
+      "95",
+      "86",
+      "61"
+     ]
+    ]
+   },
+   "kerangka": [
+    "Overview: akses internet naik di ketiga negara; A selalu tertinggi, C terendah tapi naik paling cepat.",
+    "Country A: 62% (2005) ke 95% (2020), kenaikan melambat.",
+    "Country B: 25% ke 86%, hampir menyamai A pada 2020.",
+    "Country C: 8% ke 61%, lonjakan terbesar setelah 2010.",
+    "Tidak ada opini pribadi; bandingkan angka penting saja."
+   ]
+  },
+  {
+   "id": "IE1-W2",
+   "exam_type": "ielts",
+   "subtes": "writing",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "You should spend about 40 minutes on this task.\nSome people believe that university education should be free for all students. Others think students should pay for their own studies.\nDiscuss both views and give your own opinion.\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\nWrite at least 250 words.",
+   "pembahasan": "Task 2 wajib membahas DUA pandangan dan memberi opini sendiri. Bobotnya dua kali Task 1, jadi alokasikan waktu 40 menit.",
+   "status": "published",
+   "unit": "IE1-W",
+   "part": 2,
+   "minimal_kata": 250,
+   "rubrik": "writing_v1",
+   "kerangka": [
+    "Intro: parafrase topik + posisi jelas (misalnya: gratis untuk yang membutuhkan).",
+    "Body 1: alasan kuliah gratis (kesempatan setara, manfaat ekonomi negara) + contoh.",
+    "Body 2: alasan mahasiswa membayar (beban pajak, kampus butuh dana, mahasiswa lebih serius) + contoh.",
+    "Body 3 / bagian opini: posisi pribadi dengan alasan, misalnya beasiswa berbasis kebutuhan.",
+    "Kesimpulan: ringkas kedua sisi dan ulangi opini."
+   ]
+  },
+  {
+   "id": "IE1-S1",
+   "exam_type": "ielts",
+   "subtes": "speaking",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Part 1 · Let's talk about your hometown and your studies.",
+   "pembahasan": "Part 1 menilai kelancaran menjawab hal sehari-hari. Jawab 2-3 kalimat: jawaban langsung + alasan + contoh singkat.",
+   "status": "published",
+   "unit": "IE1-S",
+   "part": 1,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "Where is your hometown?",
+    "What do you like most about it?",
+    "Do you work or are you a student?",
+    "What do you enjoy about your studies or work?"
+   ],
+   "waktu_bicara": 240
+  },
+  {
+   "id": "IE1-S2",
+   "exam_type": "ielts",
+   "subtes": "speaking",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Part 2 · Describe a skill you learned that you think is useful.",
+   "pembahasan": "Kamu punya 1 menit persiapan lalu bicara 1-2 menit. Pakai keempat poin di kartu sebagai urutan cerita agar tidak kehabisan ide.",
+   "status": "published",
+   "unit": "IE1-S",
+   "part": 2,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "what the skill is",
+    "when and how you learned it",
+    "how often you use it",
+    "and explain why you think it is useful"
+   ],
+   "waktu_persiapan": 60,
+   "waktu_bicara": 120
+  },
+  {
+   "id": "IE1-S3",
+   "exam_type": "ielts",
+   "subtes": "speaking",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Part 3 · Let's discuss learning skills in general.",
+   "pembahasan": "Part 3 menguji kemampuan berdiskusi abstrak: beri pendapat, alasan, contoh, dan bandingkan dua sisi.",
+   "status": "published",
+   "unit": "IE1-S",
+   "part": 3,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "Which skills do you think schools should teach that they don't teach now?",
+    "Is it better to learn a skill from a teacher or online?",
+    "Do you think older people find it harder to learn new skills? Why?"
+   ],
+   "waktu_bicara": 300
+  }
+ ],
+ "media": {
+  "units": {
+   "IE1-L1": {
+    "audio": "ielts1-listening-1.mp3",
+    "duration": 141
+   },
+   "IE1-L2": {
+    "audio": "ielts1-listening-2.mp3",
+    "duration": 104,
+    "image": "ielts1-map.png"
+   },
+   "IE1-L3": {
+    "audio": "ielts1-listening-3.mp3",
+    "duration": 120
+   },
+   "IE1-L4": {
+    "audio": "ielts1-listening-4.mp3",
+    "duration": 112
+   }
+  },
+  "questions": {
+   "IE1-W1": {
+    "image": "ielts1-task1-chart.png"
+   }
+  }
+ }
+}

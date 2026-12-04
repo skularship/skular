@@ -6,8 +6,8 @@ use App\Enums\TryoutExamType;
 use App\Enums\TryoutSkill;
 
 /**
- * Score formulas of one exam type (IELTS in v1, SAT later). Adding an exam
- * means adding a strategy, never editing the IELTS one (PRD 2.3).
+ * Score formulas of one exam type (IELTS, TOEFL iBT, SAT). Adding an exam
+ * means adding a strategy, never editing another exam's formulas (PRD 2.3).
  */
 interface TryoutScoringStrategyInterface
 {
@@ -47,4 +47,32 @@ interface TryoutScoringStrategyInterface
      * Round a score the way this exam reports it.
      */
     public function roundScore(float $value): float;
+
+    /**
+     * Section band of a Writing/Speaking subtest from the AI assessment, which always grades on the 0-9 criteria
+     * scale (IELTS: the same band rounded; TOEFL: converted to 1-6).
+     */
+    public function fromAssessmentScale(float $value): float;
+
+    /**
+     * How a stored section score is shown ("6,5", "4,5", "630").
+     */
+    public function sectionDisplay(float $band): string;
+
+    /**
+     * How the overall score is shown, from the stored overall and the section scores (SAT shows the sum).
+     *
+     * @param  array<int, float>  $section_bands
+     */
+    public function overallDisplay(float $overall, array $section_bands): string;
+
+    /**
+     * Caption under the overall score ("band overall", "skor total").
+     */
+    public function overallLabel(): string;
+
+    /**
+     * How full the result ring is (0-100) for an overall score.
+     */
+    public function ringPercent(float $overall): int;
 }

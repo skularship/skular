@@ -24,7 +24,7 @@ class TryoutScoringService implements TryoutScoringServiceInterface
      * @param  array<int, TryoutScoringStrategyInterface>  $strategies  Every registered strategy.
      */
     public function __construct(
-        private readonly array $strategies = [new IeltsScoringStrategy],
+        private readonly array $strategies = [new IeltsScoringStrategy, new ToeflScoringStrategy, new SatScoringStrategy],
     ) {}
 
     /**
@@ -85,7 +85,7 @@ class TryoutScoringService implements TryoutScoringServiceInterface
             }
 
             $attempt_section->forceFill([
-                'band' => $strategy->roundScore($assessment->band),
+                'band' => $strategy->fromAssessmentScale($assessment->band),
                 'status' => TryoutSectionStatus::Scored,
             ])->save();
         }

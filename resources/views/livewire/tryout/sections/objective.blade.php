@@ -4,6 +4,8 @@
      Data: question (view array, no key), answered, total, skill, type, mode, show_block_intro + header data. --}}
 @php
     $is_reading = $skill === \App\Enums\TryoutSkill::Reading;
+    $is_listening = $skill === \App\Enums\TryoutSkill::Listening;
+    $skill_label ??= $skill->getLabel();
     $unit = $question['unit'] ?? null;
     $sequence = $question['sequence'] ?? ($answered + 1);
     $progress = $total > 0 ? (int) round($answered / $total * 100) : 0;
@@ -12,8 +14,8 @@
 
 <div x-data="{ tab: 'soal' }" x-on:tryout-question-changed.window="if ($event.detail.new_block) { tab = 'teks'; $refs.passage?.scrollTo({ top: 0, behavior: 'smooth' }) }">
     <x-tryout.header
-        :title="$tryout_code.' · '.$skill->getLabel()"
-        :mobile-title="$skill->getLabel().' · '.min($sequence, $total).'/'.$total"
+        :title="$tryout_code.' · '.$skill_label"
+        :mobile-title="$skill_label.' · '.min($sequence, $total).'/'.$total"
         :progress-label="__('Soal :n dari :total', ['n' => min($sequence, $total), 'total' => $total])"
         :progress="$progress"
         :deadline="$deadline"
@@ -81,9 +83,17 @@
 
             <div @if ($is_reading) :class="tab === 'teks' ? 'hidden lg:flex' : 'flex'" @endif class="flex flex-col gap-5">
                 @if (! $is_reading && $unit)
-                    <div class="sticky top-29 z-20">
-                        <x-tryout.audio-player :unit="$unit" :label="__('Bagian :n · Audio', ['n' => $unit['block_number']])" />
-                    </div>
+                    @if ($is_listening)
+                        <div class="sticky top-29 z-20">
+                            <x-tryout.audio-player :unit="$unit" :label="__('Bagian :n · Audio', ['n' => $unit['block_number']])" />
+                        </div>
+                    @elseif (filled($unit['passage'] ?? null))
+                        {{-- SAT Math: the reference sheet of the module, folded like in the real app. --}}
+                        <details class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card" data-test="math-reference">
+                            <summary class="cursor-pointer font-display text-sm font-extrabold text-brand-teal">{{ $unit['title'] }}</summary>
+                            <div class="mt-3 text-[15px] leading-[1.7] text-zinc-800"><x-learning.rich-content :content="$unit['passage']" /></div>
+                        </details>
+                    @endif
 
                     @if (! empty($unit['attachment']))
                         <x-tryout.data-table :table="$unit['attachment']" class="shadow-card" />
@@ -102,7 +112,7 @@
                         </span>
                     </div>
 
-                    <h3 class="mt-3 text-lg leading-snug font-extrabold text-zinc-900 sm:text-xl">{{ $question['prompt'] }}</h3>
+                    <h3 class="mt-3 text-lg leading-snug font-extrabold whitespace-pre-line text-zinc-900 sm:text-xl">{{ $question['prompt'] }}</h3>
 
                     <div class="mt-5">
                         @if ($type?->hasOptions())

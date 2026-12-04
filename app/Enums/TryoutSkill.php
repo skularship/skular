@@ -18,6 +18,7 @@ enum TryoutSkill: string implements HasColor, HasLabel
     case Reading = 'reading';
     case Writing = 'writing';
     case Speaking = 'speaking';
+    case Math = 'math';
 
     /**
      * Get the label shown to mentees and admins.
@@ -29,6 +30,7 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Reading => 'Reading',
             self::Writing => 'Writing',
             self::Speaking => 'Speaking',
+            self::Math => 'Math',
         };
     }
 
@@ -42,6 +44,7 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Reading => 'success',
             self::Writing => 'warning',
             self::Speaking => 'danger',
+            self::Math => 'gray',
         };
     }
 
@@ -50,7 +53,7 @@ enum TryoutSkill: string implements HasColor, HasLabel
      */
     public function isObjective(): bool
     {
-        return in_array($this, [self::Listening, self::Reading], true);
+        return in_array($this, [self::Listening, self::Reading, self::Math], true);
     }
 
     /**
@@ -63,6 +66,7 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Reading => 'book-open',
             self::Writing => 'pencil-square',
             self::Speaking => 'microphone',
+            self::Math => 'calculator',
         };
     }
 
@@ -75,6 +79,7 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Listening, self::Reading => 40,
             self::Writing => 2,
             self::Speaking => 3,
+            self::Math => 44,
         };
     }
 
@@ -87,7 +92,16 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Listening => 30,
             self::Reading, self::Writing => 60,
             self::Speaking => 14,
+            self::Math => 70,
         };
+    }
+
+    /**
+     * Label of this skill in one exam: the SAT Reading section is "Reading and Writing".
+     */
+    public function labelFor(?TryoutExamType $exam_type): string
+    {
+        return $this === self::Reading && $exam_type === TryoutExamType::Sat ? 'Reading and Writing' : $this->getLabel();
     }
 
     /**

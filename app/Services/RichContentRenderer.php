@@ -6,6 +6,7 @@ use App\Contracts\RichContentRendererInterface;
 use App\Enums\MaterialFormat;
 use App\Support\MaterialStyles;
 use League\CommonMark\Environment\Environment;
+use League\CommonMark\Extension\Table\TableExtension;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
 use League\CommonMark\MarkdownConverter;
@@ -359,6 +360,8 @@ class RichContentRenderer implements RichContentRendererInterface
 
         $environment->addExtension(new CommonMarkCoreExtension);
         $environment->addExtension(new ExternalLinkExtension);
+        // Pipe tables (Try Out data tables such as SAT quantitative evidence questions).
+        $environment->addExtension(new TableExtension);
 
         return $this->converter = new MarkdownConverter($environment);
     }

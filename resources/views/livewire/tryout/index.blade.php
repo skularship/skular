@@ -1,4 +1,4 @@
-{{-- Try Out list (App\Livewire\Tryout\Index): hero, then one card per published Try Out with its four subtests,
+{{-- Try Out list (App\Livewire\Tryout\Index): hero (IELTS, TOEFL iBT, SAT), then one card per published Try Out with its subtests,
      total duration, labels (Versi uji / Pro) and the mentee's attempt status. Data: cards (tryout, attempt, in_progress). --}}
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-8">
     <section class="relative overflow-hidden rounded-[28px] bg-brand-teal-deep px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10" data-tour="tryout-hero">
@@ -8,17 +8,19 @@
                 <x-icons.app-icon name="academic-cap" class="size-3.5" />
                 {{ __('Simulasi tes bahasa') }}
             </span>
-            <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ __('Try Out IELTS') }}</h1>
+            <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ __('Try Out IELTS, TOEFL & SAT') }}</h1>
             <p class="mt-3 text-base text-white/85">
-                {{ __('Ukur kemampuan bahasa Inggrismu lewat empat subtes. Soal Listening dan Reading menyesuaikan jawabanmu, Writing dan Speaking dinilai AI. Skor dan level bisa kamu lihat gratis.') }}
+                {{ __('Simulasi lengkap dengan format mirip aslinya. Listening dan Reading langsung dikoreksi, Writing dan Speaking dinilai AI, dan tiap soal punya pembahasan berbahasa Indonesia. Skor estimasi bisa kamu lihat gratis.') }}
             </p>
 
             <div class="mt-6 flex flex-wrap gap-2">
-                @foreach (\App\Enums\TryoutSkill::cases() as $skill)
-                    <span class="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-3 py-2 text-sm font-semibold ring-1 ring-white/15">
-                        <x-icons.app-icon :name="$skill->icon()" class="size-4 text-brand-amber" />
-                        {{ $skill->getLabel() }}
-                    </span>
+                @foreach (\App\Enums\TryoutExamType::cases() as $exam)
+                    @if ($exam->isEnabled())
+                        <span class="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-3 py-2 text-sm font-semibold ring-1 ring-white/15">
+                            <x-icons.app-icon name="check-badge" class="size-4 text-brand-amber" />
+                            {{ $exam->getLabel() }}
+                        </span>
+                    @endif
                 @endforeach
             </div>
         </div>
@@ -68,7 +70,7 @@
                             @foreach ($tryout->sections as $section)
                                 <div class="rounded-2xl bg-brand-cream px-3 py-2.5">
                                     <x-icons.app-icon :name="$section->skill->icon()" class="size-4 text-brand-teal" />
-                                    <p class="mt-1 text-sm font-bold text-zinc-800">{{ $section->skill->getLabel() }}</p>
+                                    <p class="mt-1 text-sm font-bold text-zinc-800">{{ $section->skill->labelFor($tryout->exam_type) }}</p>
                                     <p class="text-xs text-zinc-500">{{ $section->durationLabel() }}</p>
                                 </div>
                             @endforeach
@@ -76,7 +78,8 @@
 
                         @if ($attempt?->isCompleted() && $attempt->overall_band !== null)
                             <p class="rounded-2xl bg-brand-mint-soft px-4 py-3 text-sm text-emerald-800">
-                                {{ __('Hasil terakhirmu: band') }} <strong class="text-base">{{ number_format($attempt->overall_band, 1, ',', '') }}</strong>
+                                @php($scorer = app(\App\Contracts\TryoutScoringServiceInterface::class)->strategyFor($tryout->exam_type))
+                                {{ __('Hasil terakhirmu: :name', ['name' => $tryout->exam_type->scoreName()]) }} <strong class="text-base">{{ $scorer->overallDisplay((float) $attempt->overall_band, $attempt->sections->pluck('band')->filter()->map(fn ($value) => (float) $value)->values()->all()) }}</strong>
                                 <span class="text-emerald-700/80">({{ __('estimasi latihan') }})</span>
                             </p>
                         @endif

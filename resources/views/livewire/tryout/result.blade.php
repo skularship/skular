@@ -4,9 +4,12 @@
      purpose (D5): the Try Out shows estimate scores, unlike the module labels.
      Data: attempt, tryout, result (TryoutResultData), can_theory, can_mentor, premium_enabled. --}}
 @php
+    // Criteria bands stay on the 0-9 assessment scale; section/overall scores follow the exam ($scorer strategy).
     $band = fn (?float $value): string => $value === null ? '–' : number_format($value, 1, ',', '');
+    $score = fn (?float $value): string => $value === null ? '–' : $scorer->sectionDisplay($value);
     $overall = $result->overall_band;
-    $ring = $overall === null ? 0 : (int) round($overall / 9 * 100);
+    $section_bands = collect($result->sections)->pluck('band')->filter(fn ($value) => $value !== null)->map(fn ($value) => (float) $value)->values()->all();
+    $ring = $overall === null ? 0 : $scorer->ringPercent($overall);
     $writing = collect($result->sections)->firstWhere('skill', 'writing');
     $speaking = collect($result->sections)->firstWhere('skill', 'speaking');
 @endphp
@@ -35,8 +38,8 @@
                         <x-icons.app-icon name="spinner" class="size-8 animate-spin text-brand-teal" />
                         <span class="mt-1 text-xs font-semibold text-zinc-500">{{ __('menunggu AI') }}</span>
                     @else
-                        <span class="text-5xl font-black text-brand-teal-deep">{{ $band($overall) }}</span>
-                        <span class="text-xs font-semibold text-zinc-500">{{ __('band overall') }}</span>
+                        <span class="text-5xl font-black text-brand-teal-deep">{{ $scorer->overallDisplay($overall, $section_bands) }}</span>
+                        <span class="text-xs font-semibold text-zinc-500">{{ __($scorer->overallLabel()) }}</span>
                     @endif
                 </div>
             </div>
@@ -67,7 +70,7 @@
                 </div>
 
                 @if ($section->band !== null)
-                    <p class="text-4xl font-black text-brand-teal-deep">{{ $band($section->band) }}</p>
+                    <p class="text-4xl font-black text-brand-teal-deep">{{ $score($section->band) }}</p>
                 @elseif ($section->ai_status === 'failed')
                     <p class="text-sm font-semibold text-red-600">{{ __('Penilaian gagal') }}</p>
                 @else
@@ -82,7 +85,7 @@
                     <p class="text-xs text-zinc-500">{{ __('Level akhir :n dari 5', ['n' => $section->final_level ?? '–']) }}</p>
                 @else
                     <p class="text-sm text-zinc-600">
-                        {{ collect($section->items)->map(fn ($item) => $item['label'].($item['band'] !== null ? ': '.$band($item['band']) : ''))->implode(' · ') }}
+                        {{ collect($section->items)->map(fn ($item) => $item['label'].($item['band'] !== null ? ': '.$scorer->sectionDisplay($scorer->fromAssessmentScale((float) $item['band'])) : ''))->implode(' · ') }}
                     </p>
                     @if ($section->skill === 'speaking')
                         <p class="text-xs text-zinc-500">{{ __('Pronunciation estimasi dari transkrip') }}</p>

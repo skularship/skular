@@ -12,8 +12,8 @@
 */
 
 return [
-    // D1: SAT stays hidden from admins until its phase starts.
-    'enabled_exam_types' => ['ielts'],
+    // Exams offered to admins and mentees (revisi 2026-12-06: TOEFL iBT format 2026 and the digital SAT open).
+    'enabled_exam_types' => ['ielts', 'toefl', 'sat'],
 
     // D2: admins choose the number of options freely; A to D is ideal.
     'options' => ['recommended' => 4, 'min' => 2],
@@ -45,6 +45,24 @@ return [
     'band_tables' => [
         'listening' => [39 => 9.0, 37 => 8.5, 35 => 8.0, 32 => 7.5, 30 => 7.0, 26 => 6.5, 23 => 6.0, 18 => 5.5, 16 => 5.0, 13 => 4.5, 10 => 4.0, 8 => 3.5, 6 => 3.0, 4 => 2.5, 2 => 2.0, 1 => 1.0, 0 => 0.0],
         'reading' => [39 => 9.0, 37 => 8.5, 35 => 8.0, 33 => 7.5, 30 => 7.0, 27 => 6.5, 23 => 6.0, 19 => 5.5, 15 => 5.0, 13 => 4.5, 10 => 4.0, 8 => 3.5, 6 => 3.0, 4 => 2.5, 2 => 2.0, 1 => 1.0, 0 => 0.0],
+    ],
+
+    /*
+    | TOEFL iBT (format sejak Januari 2026, ToeflScoringStrategy). Estimasi latihan, bukan tabel resmi ETS.
+    | percent_bands: persen benar Reading/Listening => band 1-6. from_assessment: band kriteria AI (0-9) => band 1-6,
+    | diselaraskan lewat level CEFR (6 = C2, 5 = C1, 4 = B2, 3 = B1, 2 = A2).
+    */
+    'toefl' => [
+        'percent_bands' => [95 => 6.0, 88 => 5.5, 80 => 5.0, 70 => 4.5, 60 => 4.0, 50 => 3.5, 40 => 3.0, 30 => 2.5, 20 => 2.0, 10 => 1.5, 0 => 1.0],
+        'from_assessment' => ['8.5' => 6.0, '8' => 5.5, '7.5' => 5.5, '7' => 5.0, '6.5' => 4.5, '6' => 4.5, '5.5' => 4.0, '5' => 3.5, '4.5' => 3.0, '4' => 3.0, '3.5' => 2.5, '3' => 2.0, '2.5' => 2.0, '2' => 1.5, '0' => 1.0],
+    ],
+
+    /*
+    | Digital SAT (SatScoringStrategy). Persen benar per bagian => skor 200-800. Estimasi kasar untuk set linear
+    | (tanpa modul adaptif); bukan tabel resmi College Board.
+    */
+    'sat' => [
+        'percent_scores' => [98 => 800, 95 => 770, 92 => 740, 88 => 710, 84 => 680, 80 => 650, 75 => 620, 70 => 590, 65 => 560, 60 => 530, 55 => 500, 50 => 480, 45 => 460, 40 => 440, 35 => 410, 30 => 390, 25 => 360, 20 => 330, 15 => 300, 10 => 270, 5 => 240, 0 => 200],
     ],
 
     'writing' => [
@@ -106,5 +124,5 @@ return [
         ],
     ],
 
-    'disclaimer' => 'Latihan tidak resmi, tidak berafiliasi dengan IELTS, IDP, British Council, atau Cambridge. Skor adalah estimasi latihan.',
+    'disclaimer' => 'Latihan tidak resmi, tidak berafiliasi dengan IELTS, IDP, British Council, Cambridge, ETS (TOEFL), atau College Board (SAT). Skor adalah estimasi latihan.',
 ];
