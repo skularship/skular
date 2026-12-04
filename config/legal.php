@@ -48,8 +48,9 @@ return [
             'effective_at' => '2026-11-26',
         ],
         'terms' => [
-            'version' => '1.0',
-            'effective_at' => '2026-11-16',
+            // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).
+            'version' => '1.1',
+            'effective_at' => '2026-12-06',
         ],
         'cookies' => [
             'version' => '1.0',

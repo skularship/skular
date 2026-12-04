@@ -7,8 +7,9 @@
 |
 | One place for every limit that depends on the plan, so a rule changes here
 | and nowhere else. Read them only through EntitlementServiceInterface.
-| The scholarship cap (max 5) is not a plan rule and stays in
-| ScholarshipApplicationService::MAX_SELECTIONS.
+| Revisi 2026-12-06: the scholarship cap is a plan rule too (Gratis 2, Pro 7,
+| Max 12 coming soon); ScholarshipApplicationService::MAX_SELECTIONS is only the
+| absolute ceiling. Read it through EntitlementServiceInterface::scholarshipLimit().
 |
 */
 
@@ -24,6 +25,7 @@ return [
         'tryout_free_attempts' => 1,
         // Tes IQ: questions are free; score, key, explanation, material and mentor need one paid access.
         'iq_premium' => false,
+        'max_scholarships' => 2,
     ],
 
     'pro' => [
@@ -35,6 +37,13 @@ return [
         'tryout_theory' => true,
         'tryout_free_attempts' => null,
         'iq_premium' => true,
+        'max_scholarships' => 7,
+    ],
+
+    // Max plan: shown as "Coming soon" in Toko, not sold yet.
+    'max' => [
+        'available' => false,
+        'max_scholarships' => 12,
     ],
 
     'vault' => [

@@ -33,4 +33,10 @@ interface EntitlementServiceInterface
      * How many attempts per Try Out the mentee may start, or null for unlimited.
      */
     public function tryoutAttemptLimit(User $user): ?int;
+
+    /**
+     * How many scholarships the mentee may keep in "Pilihanku" (Gratis 2, Pro 7). Without paid features every
+     * mentee gets the Pro number, so nobody is capped by a plan they cannot buy.
+     */
+    public function scholarshipLimit(User $user): int;
 }

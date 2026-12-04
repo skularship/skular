@@ -11,7 +11,6 @@ use App\Data\PriceQuote;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\ScholarshipStep;
 use App\Models\User;
-use App\Services\ScholarshipApplicationService;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -76,7 +75,7 @@ class Dashboard extends Component
             'queue' => $queue,
             'primary' => $primary,
             'selected_count' => $queue->count(),
-            'max_selections' => ScholarshipApplicationService::MAX_SELECTIONS,
+            'max_selections' => $application_service->maxSelections($user),
             'premium' => $this->premiumCard($user, $pricing),
             'next_event' => $events->nextFor($user),
             'stack_index' => $index,

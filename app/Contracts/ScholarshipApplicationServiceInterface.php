@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Manages the scholarships a mentee selects, including the five scholarship cap
- * (ScholarshipApplicationService::MAX_SELECTIONS).
+ * (the plan cap, ScholarshipApplicationService::maxSelections()).
  */
 interface ScholarshipApplicationServiceInterface
 {
@@ -115,4 +115,9 @@ interface ScholarshipApplicationServiceInterface
         ScholarshipApplication $application,
         ApplicationResult $result,
     ): ScholarshipApplication;
+
+    /**
+     * How many scholarships this mentee may keep in "Pilihanku" (Gratis 2, Pro 7).
+     */
+    public function maxSelections(User $user): int;
 }

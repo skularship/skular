@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Enums\ApplicationResult;
 use App\Enums\ApplicationStatus;
@@ -18,15 +19,16 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Manages a mentee's scholarship selections. Enforces MAX_SELECTIONS (5) with
- * lockForUpdate inside select() so parallel requests cannot exceed the cap.
+ * Manages a mentee's scholarship selections. Enforces the plan cap (maxSelections(): Gratis 2, Pro 7, never more
+ * than MAX_SELECTIONS) with lockForUpdate inside select() so parallel requests cannot exceed it.
  */
 class ScholarshipApplicationService implements ScholarshipApplicationServiceInterface
 {
     /**
-     * Maximum number of scholarships a single mentee may prepare.
+     * Absolute ceiling of scholarships a single mentee may prepare (the Max plan); the real cap comes from the
+     * plan, see maxSelections().
      */
-    public const MAX_SELECTIONS = 5;
+    public const MAX_SELECTIONS = 12;
 
     /**
      * Private disk folder holding submission screenshots.
@@ -78,7 +80,7 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
                 ->lockForUpdate()
                 ->pluck('scholarship_id');
 
-            $slots = self::MAX_SELECTIONS - $existing->count();
+            $slots = $this->maxSelections($user) - $existing->count();
             $added = 0;
 
             foreach ($scholarships as $scholarship) {
@@ -203,11 +205,19 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
      */
     public function remainingSlots(User $user): int
     {
-        return max(0, self::MAX_SELECTIONS - $this->selectedCount($user));
+        return max(0, $this->maxSelections($user) - $this->selectedCount($user));
     }
 
     /**
-     * Determine whether the mentee reached the five scholarship cap.
+     * How many scholarships this mentee may keep (plan rule, capped at MAX_SELECTIONS).
+     */
+    public function maxSelections(User $user): int
+    {
+        return min(self::MAX_SELECTIONS, app(EntitlementServiceInterface::class)->scholarshipLimit($user));
+    }
+
+    /**
+     * Determine whether the mentee reached the scholarship cap of their plan.
      */
     public function hasReachedLimit(User $user): bool
     {

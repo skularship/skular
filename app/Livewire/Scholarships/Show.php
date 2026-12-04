@@ -13,7 +13,6 @@ use App\Enums\ScholarshipStatus;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
-use App\Services\ScholarshipApplicationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
@@ -131,7 +130,7 @@ class Show extends Component
 
         if ($application_service->hasReachedLimit($user)) {
             $this->addError('selection', __('Kamu hanya boleh memilih maksimal :count beasiswa.', [
-                'count' => ScholarshipApplicationService::MAX_SELECTIONS,
+                'count' => $application_service->maxSelections($user),
             ]));
 
             return;
@@ -177,7 +176,7 @@ class Show extends Component
             'application' => $this->application($user),
             'at_limit' => $application_service->hasReachedLimit($user),
             'remaining_slots' => $application_service->remainingSlots($user),
-            'max_selections' => ScholarshipApplicationService::MAX_SELECTIONS,
+            'max_selections' => $application_service->maxSelections($user),
             'active_application_id' => $application_service->activeApplication($user)?->scholarship_id,
         ]);
     }

@@ -11,7 +11,8 @@
     $company = config('legal.company.name');
     $contactEmail = config('legal.contact.email');
     $chatLimit = (int) config('ai.module_chat.limit');
-    $maxScholarships = \App\Services\ScholarshipApplicationService::MAX_SELECTIONS;
+    $maxScholarships = (int) config('plans.free.max_scholarships', 2);
+    $maxScholarshipsPro = (int) config('plans.pro.max_scholarships', 7);
     $referralPercent = \App\Services\ReferralService::PERCENT;
     $showAppreciation = (bool) config('legal.features.success_appreciation');
 
@@ -89,7 +90,7 @@
             <ul>
                 <li>{{ __('Skular tidak menyeleksi penerima beasiswa dan tidak menjamin kamu lolos. Keputusan seleksi sepenuhnya ada di penyelenggara.') }}</li>
                 <li>{{ __('Info beasiswa di Skular (syarat, tanggal, tautan) kami rangkum dari sumber publik dan bisa berubah sewaktu-waktu. Selalu cek ke situs resmi penyelenggara sebelum mendaftar. Kamu bisa melaporkan info yang keliru lewat fitur laporan di halaman beasiswa.') }}</li>
-                <li>{{ __('Rekomendasi beasiswa dihitung dari profil yang kamu isi. Kamu bisa memilih sampai :max beasiswa.', ['max' => $maxScholarships]) }}</li>
+                <li>{{ __('Rekomendasi beasiswa dihitung dari profil yang kamu isi. Jumlah beasiswa yang bisa kamu pilih mengikuti paketmu: sampai :max beasiswa di paket Gratis dan sampai :pro beasiswa di paket Pro.', ['max' => $maxScholarships, 'pro' => $maxScholarshipsPro]) }}</li>
                 <li>{{ __('Kami bisa menambah, mengubah, atau menghentikan fitur. Untuk perubahan yang mengurangi fitur Pro yang sudah kamu bayar, berlaku Kebijakan Pengembalian Dana.') }}</li>
             </ul>
         </x-legal.section>

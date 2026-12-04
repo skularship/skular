@@ -55,6 +55,16 @@ class EntitlementService implements EntitlementServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function scholarshipLimit(User $user): int
+    {
+        $plan = $this->premiumEnabled() ? $this->plan($user) : 'pro';
+
+        return max(1, (int) config('plans.'.$plan.'.max_scholarships', 7));
+    }
+
+    /**
      * Name of the plan the mentee is on right now.
      */
     private function plan(User $user): string
