@@ -109,12 +109,21 @@ interface JourneyServiceInterface
     public function setChampions(User $user, array $experience_ids): void;
 
     /**
-     * Suggest Jagoan: complete experiences with the most STAR+L parts filled.
+     * Suggest Jagoan (revisi 2026-12-06): complete experiences ranked by prestige, completeness and how well they
+     * connect with the other stories. Rule-based, no AI call.
      *
      * @param  User  $user  The mentee.
      * @return array<int, int> Up to four experience ids.
      */
     public function suggestedChampions(User $user): array;
+
+    /**
+     * Why an experience stands out: "Paling bergengsi", "Ceritanya paling lengkap", "Paling nyambung".
+     *
+     * @param  User  $user  The mentee.
+     * @return array<int, array<int, string>> Experience id => labels.
+     */
+    public function championReasons(User $user): array;
 
     /**
      * Check what is missing before AI may help with a question.

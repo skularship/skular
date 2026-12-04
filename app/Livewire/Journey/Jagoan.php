@@ -15,8 +15,8 @@ use Livewire\Component;
 
 /**
  * Pick 3-6 Jagoan (/kenali-diri/jagoan), ESTAFET JagoanView. "Bantu pilih"
- * suggests the most complete experiences by rule (no AI call); the mentee
- * decides and locks the choice.
+ * suggests by rule (no AI call): the most prestigious, the most complete and the
+ * best connected stories, each with its reason; the mentee decides and locks.
  */
 #[Title('Pilih jagoan')]
 class Jagoan extends Component
@@ -36,6 +36,13 @@ class Jagoan extends Component
      * @var array<int, int>
      */
     public array $suggested = [];
+
+    /**
+     * Reasons shown on suggested cards (experience id => labels).
+     *
+     * @var array<int, array<int, string>>
+     */
+    public array $reasons = [];
 
     /**
      * Load the current Jagoan; send the mentee back when fewer than 5 experiences are complete.
@@ -82,8 +89,11 @@ class Jagoan extends Component
      */
     public function suggest(): void
     {
-        $this->suggested = app(JourneyServiceInterface::class)->suggestedChampions($this->user());
+        $journey = app(JourneyServiceInterface::class);
+        $this->suggested = $journey->suggestedChampions($this->user());
+        $this->reasons = $journey->championReasons($this->user());
         $this->selected = $this->suggested;
+        $this->dispatch('sfx', name: 'ai');
     }
 
     /**

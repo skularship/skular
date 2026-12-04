@@ -36,11 +36,14 @@
                     <div class="min-w-0 flex-1">
                         <p class="truncate font-display text-base font-bold text-ink">{{ $experience->name }}</p>
                         <p class="mt-0.5 truncate text-[13px] text-muted">{{ $labels[$experience->category] ?? '' }} · {{ $experience->role }}</p>
-                        <div class="mt-2 flex items-center gap-2">
+                        <div class="mt-2 flex flex-wrap items-center gap-2">
                             <x-journey.starl-strip :experience="$experience" size="sm" />
                             @if (in_array($experience->id, $suggested, true))
                                 <span class="inline-flex h-6 items-center gap-1 rounded-full bg-sky-soft px-2 font-display text-[11px] font-bold text-sky-ink"><x-icons.app-icon name="sparkles" class="size-3" /> {{ __('Saran') }}</span>
                             @endif
+                            @foreach ($reasons[$experience->id] ?? [] as $reason)
+                                <span class="inline-flex h-6 items-center gap-1 rounded-full bg-honey-soft px-2 font-display text-[11px] font-bold text-honey-ink" data-test="jagoan-reason"><x-icons.app-icon name="star" class="size-3" /> {{ $reason }}</span>
+                            @endforeach
                         </div>
                     </div>
                     <span @class(['grid size-12 shrink-0 place-items-center rounded-2xl transition-[background-color,transform] duration-200', 'sk-pop bg-tangerine text-white' => $is_on, 'border-2 border-dashed border-sand text-muted' => ! $is_on])>

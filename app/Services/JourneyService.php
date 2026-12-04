@@ -343,15 +343,86 @@ class JourneyService implements JourneyServiceInterface
      */
     public function suggestedChampions(User $user): array
     {
-        return JourneyExperience::query()
+        $scores = $this->championScores($user);
+
+        uasort($scores, fn (array $a, array $b): int => $b['total'] <=> $a['total']);
+
+        return array_slice(array_keys($scores), 0, 4);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function championReasons(User $user): array
+    {
+        $scores = $this->championScores($user);
+        $reasons = [];
+
+        foreach (['prestige' => __('Paling bergengsi'), 'complete' => __('Ceritanya paling lengkap'), 'link' => __('Paling nyambung')] as $key => $label) {
+            $best = collect($scores)->filter(fn (array $score): bool => $score[$key] > 0)->sortByDesc($key)->keys()->first();
+
+            if ($best !== null) {
+                $reasons[(int) $best][] = $label;
+            }
+        }
+
+        return $reasons;
+    }
+
+    /**
+     * Score every complete experience by rule (revisi 2026-12-06, no AI call): prestige (level of the event and a
+     * winning result), completeness (STAR+L parts, depth, evidence) and how it connects with the other stories
+     * (shared words and category).
+     *
+     * @return array<int, array{prestige: float, complete: float, link: float, total: float}>
+     */
+    private function championScores(User $user): array
+    {
+        $experiences = JourneyExperience::query()
             ->where('user_id', $user->id)
             ->get()
             ->filter(fn (JourneyExperience $experience): bool => $experience->isComplete())
-            ->sortByDesc(fn (JourneyExperience $experience): int => $experience->completeness() * 1000 - $experience->id)
-            ->take(4)
-            ->pluck('id')
-            ->values()
-            ->all();
+            ->values();
+
+        $levels = ['Kampus' => 1, 'Kota/Kabupaten' => 2, 'Provinsi' => 3, 'Nasional' => 4, 'Internasional' => 5];
+        $tokens = [];
+
+        foreach ($experiences as $experience) {
+            $text = mb_strtolower(implode(' ', array_map(fn (string $part): string => $experience->part($part), array_keys(JourneyExperience::PART_COLUMNS))).' '.$experience->name);
+            preg_match_all('/\p{L}{5,}/u', $text, $words);
+            $tokens[$experience->id] = array_unique($words[0]);
+        }
+
+        $scores = [];
+
+        foreach ($experiences as $experience) {
+            $result = mb_strtolower($experience->part('hasil').' '.$experience->name.' '.(string) $experience->role);
+            $wins = preg_match_all('/juara|winner|medali|emas|terbaik|finalis|award|penghargaan|terpilih|lolos|ketua|founder|pendiri|delegasi/u', $result);
+            $prestige = ($levels[$experience->level ?? ''] ?? 1) + min(2, (int) $wins);
+
+            $depth = array_sum(array_map(fn (string $part): int => mb_strlen($experience->part($part)), array_keys(JourneyExperience::PART_COLUMNS)));
+            $complete = $experience->completeness() + min(2.0, $depth / 600) + (filled($experience->evidence) ? 1 : 0);
+
+            $link = 0.0;
+
+            foreach ($experiences as $other) {
+                if ($other->id === $experience->id) {
+                    continue;
+                }
+
+                $shared = count(array_intersect($tokens[$experience->id], $tokens[$other->id]));
+                $link += min(1.0, $shared / 4) + ($other->category === $experience->category ? 0.3 : 0);
+            }
+
+            $scores[$experience->id] = [
+                'prestige' => (float) $prestige,
+                'complete' => round($complete, 2),
+                'link' => round($link, 2),
+                'total' => $prestige * 2 + $complete * 1.5 + $link * 1.5 - $experience->id / 1_000_000,
+            ];
+        }
+
+        return $scores;
     }
 
     /**
