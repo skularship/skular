@@ -178,12 +178,33 @@ class Show extends Component
             'stage_index' => $stage_index,
             'submitted' => $submitted,
             'ready_to_submit' => $berkas !== [] && $ready === count($berkas),
+            // Revisi 2026-12-06: "Aku sudah submit" is always open; missing berkas is only a suggestion.
+            'berkas_left' => max(0, count($berkas) - $ready),
             'passed' => ($results[end($stages) ?: ''] ?? '') === 'lolos',
             'failed' => in_array('tidak', $results, true),
-            'next_url' => $ready < count($berkas) || ! $scholarship->requires_essay ? route('jalur.berkas', $application) : route('jalur.esai', $application),
-            'next_label' => $ready < count($berkas) || ! $scholarship->requires_essay ? __('Lanjutkan checklist') : __('Tulis esai'),
+            ...$this->nextStep($application, $berkas === [] || $ready < count($berkas), $essay_done < $essay_total, $snapshot->l3a_done, $this->interviewPercent($snapshot)),
             'is_pro' => app(EntitlementServiceInterface::class)->can($user, 'checklist'),
         ]);
+    }
+
+    /**
+     * The primary button: always the first step that is not done yet, in path order (revisi 2026-12-06), so the
+     * mentee never has to go back to Daftar to find out what is next. When everything is done it points at submit.
+     *
+     * @return array{next_url: string|null, next_label: string}
+     */
+    private function nextStep(ScholarshipApplication $application, bool $berkas_open, bool $essay_open, bool $l3a_done, int $interview_percent): array
+    {
+        $scholarship = $application->scholarship;
+
+        return match (true) {
+            $berkas_open => ['next_url' => route('jalur.berkas', $application), 'next_label' => __('Lanjut: beresin berkas')],
+            $scholarship->requires_essay && $essay_open => ['next_url' => route('jalur.esai', $application), 'next_label' => __('Lanjut: tulis esai')],
+            $scholarship->requires_language_test && blank($application->test_score) => ['next_url' => route('jalur.tes', $application), 'next_label' => __('Lanjut: siapkan skor bahasa')],
+            $scholarship->requires_interview && $l3a_done && $interview_percent < 100 => ['next_url' => route('journey.question', ['key' => 'wawancara.perkenalan']), 'next_label' => __('Lanjut: latihan wawancara')],
+            $scholarship->requires_interview && ! $l3a_done => ['next_url' => route('journey.index'), 'next_label' => __('Lanjut: isi Arah dulu')],
+            default => ['next_url' => null, 'next_label' => __('Semua siap, gas submit!')],
+        };
     }
 
     /**

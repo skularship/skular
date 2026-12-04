@@ -1,7 +1,10 @@
 {{-- "Persiapkan Berkasnya" (App\Livewire\Track\Berkas), the first scholarship-specific step of Daftar (revisi
      2026-12-04 malam): the "Kenapa langkah ini penting?" fold, two closed folds about the scholarship itself
      (general information, and the material video when admin set one), the scholarship's own selection steps
-     ("Tahapan khusus", from the team or the AI analysis; mentees never see which), then the berkas checklist. --}}
+     ("Tahapan khusus", from the team or the AI analysis; mentees never see which), then the berkas checklist.
+     Revisi 2026-12-06: the checklist comes first with the administrative berkas on top (tick right here, a sample of
+     a good document per item, "Setor" to Setoran Berkas); the info folds sit below. The primary button always points
+     at the next berkas still open, then at the next step. --}}
 @php
     $tones = [
         'otomatis' => ['text-leaf-ink', 'bg-leaf-soft text-leaf'],
@@ -9,6 +12,9 @@
         'khusus' => ['text-sky-ink', 'bg-sky-soft text-sky'],
     ];
     $total = max(1, count($items));
+    $order = ['unggah' => 0, 'otomatis' => 1, 'khusus' => 2];
+    usort($groups, fn (array $a, array $b): int => ($order[$a['type']] ?? 9) <=> ($order[$b['type']] ?? 9));
+    $next_open = collect($items)->first(fn (array $item): bool => $item['status'] !== 'siap' && $item['type'] === 'unggah');
     $scholarship = $application->scholarship;
     $video = $scholarship->videoEmbedUrl();
     $facts = array_filter([
@@ -32,7 +38,88 @@
         </div>
     </x-ui.page-hero>
 
-    <div class="mt-5 space-y-2.5" data-tour="berkas-intro">
+    @foreach ($groups as $group)
+        @php
+            $group_ready = count(array_filter($group['items'], fn (array $item): bool => $item['status'] === 'siap'));
+            $group_total = count($group['items']);
+        @endphp
+        <section @class(['sk-rise', 'mt-5' => $loop->first, 'mt-7' => ! $loop->first]) data-test="berkas-group-{{ $group['type'] }}">
+            <div class="mb-2 flex items-end justify-between gap-3">
+                <div>
+                    <p class="font-display text-[15px] font-black {{ $tones[$group['type']][0] ?? 'text-muted' }}">{{ $group['title'] }}</p>
+                    <p class="text-xs text-muted">{{ $group['note'] ?? '' }}</p>
+                </div>
+                @if ($group_total > 0)
+                    <span class="num shrink-0 rounded-full bg-white px-2.5 py-1 font-display text-xs font-extrabold text-ink ring-1 ring-line">{{ $group_ready }}/{{ $group_total }}</span>
+                @endif
+            </div>
+            @if ($group_total > 0)
+                <div class="mb-3 h-2 overflow-hidden rounded-full bg-white ring-1 ring-line" aria-hidden="true">
+                    <div class="h-full rounded-full bg-leaf transition-[width] duration-500" style="width: {{ (int) round($group_ready / $group_total * 100) }}%"></div>
+                </div>
+            @endif
+            @if ($group['type'] === 'unggah' && $group['items'] === [])
+                <div class="flex flex-wrap items-center gap-3 rounded-[20px] border-2 border-dashed border-sand bg-white p-4">
+                    <p class="min-w-0 flex-1 text-sm text-body">
+                        {{ __('Daftar berkas administrasinya disusun dari halaman beasiswa. Buka dulu, centang yang udah kamu punya, lalu simpan.') }}
+                    </p>
+                    <x-actions.link-button size="sm" :href="route('scholarships.show', $application->scholarship).'#checklist-berkas'" wire:navigate>{{ __('Susun daftar berkas') }}</x-actions.link-button>
+                </div>
+            @else
+                <ul class="space-y-2">
+                    @foreach ($group['items'] as $item)
+                        @php
+                            $sample = $research[mb_strtolower(trim($item['label']))] ?? null;
+                            $is_ready = $item['status'] === 'siap';
+                        @endphp
+                        <li wire:key="berkas-{{ $item['id'] }}" id="berkas-{{ $item['id'] }}" x-data="{ sample: false }" @class(['scroll-mt-28 rounded-[20px] border-2 bg-white p-3.5 transition', 'border-leaf/40' => $is_ready, 'border-line' => ! $is_ready]) data-test="berkas-item">
+                            <div class="flex items-center gap-3">
+                                @if ($item['item_id'] !== null)
+                                    {{-- Administrative item: tick right here. --}}
+                                    <button type="button" wire:click="toggleItem({{ $item['item_id'] }})" data-sfx="none" aria-pressed="{{ $is_ready ? 'true' : 'false' }}" aria-label="{{ $is_ready ? __('Tandai belum siap') : __('Tandai siap') }}" @class(['grid size-11 shrink-0 place-items-center rounded-xl transition', 'sk-pop bg-leaf text-white' => $is_ready, 'border-2 border-dashed border-tangerine/50 text-tangerine hover:bg-tangerine-soft' => ! $is_ready]) data-test="berkas-toggle">
+                                        <x-icons.app-icon :name="$is_ready ? 'check' : 'document-text'" class="size-5" />
+                                    </button>
+                                @else
+                                    <span @class(['grid size-11 shrink-0 place-items-center rounded-xl', $tones[$group['type']][1] ?? ''])>
+                                        <x-icons.app-icon name="document-text" class="size-5" />
+                                    </span>
+                                @endif
+                                <div class="min-w-0 flex-1">
+                                    <p @class(['font-display text-[15px] font-bold text-ink', 'line-through decoration-leaf/60' => $is_ready && $item['item_id'] !== null])>{{ $item['label'] }}</p>
+                                    <p class="truncate text-xs text-muted">{{ $sample['detail'] ?? $item['source'] }}</p>
+                                </div>
+                                @if ($sample !== null && filled($sample['example']))
+                                    <button type="button" x-on:click="sample = ! sample" data-sfx="select" class="shrink-0 rounded-full bg-honey-soft px-2.5 py-1 font-display text-[11px] font-extrabold text-honey-ink" data-test="berkas-sample">{{ __('Contoh') }}</button>
+                                @endif
+                                @if ($item['item_id'] !== null && ! $is_ready)
+                                    <x-actions.link-button size="sm" variant="outline" :href="route($is_pro ? 'checklist.show' : 'vault.index', $is_pro ? $application : [])" wire:navigate data-sfx="upload">{{ __('Setor') }}</x-actions.link-button>
+                                @elseif ($is_ready && $item['item_id'] === null)
+                                    <span class="sk-pop grid size-9 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" variant="m" class="size-[18px]" /><span class="sr-only">{{ __('Siap') }}</span></span>
+                                @elseif ($item['step'])
+                                    <a href="{{ route('jalur.'.$item['step'], $application) }}" wire:navigate class="grid size-9 place-items-center rounded-xl bg-background text-ink hover:bg-gold" aria-label="{{ __('Siapkan :label', ['label' => $item['label']]) }}"><x-icons.app-icon name="arrow-right" class="size-[18px]" /></a>
+                                @elseif (! $is_ready)
+                                    <x-ui.pill variant="honey">{{ __('Menunggu') }}</x-ui.pill>
+                                @endif
+                            </div>
+                            @if ($sample !== null && filled($sample['example']))
+                                {{-- A sample of a good document (from the scholarship research), so the mentee knows what "done" looks like. --}}
+                                <div x-cloak x-show="sample" x-transition.opacity class="mt-3 flex gap-3 rounded-2xl bg-honey-soft/50 p-3">
+                                    <span class="grid h-14 w-11 shrink-0 place-items-center rounded-md border border-line bg-white shadow-sm" aria-hidden="true"><x-icons.app-icon name="document-text" class="size-5 text-honey-ink" /></span>
+                                    <div class="min-w-0 text-sm text-body">
+                                        <p class="font-display text-xs font-extrabold text-honey-ink">{{ __('Contoh berkas yang oke') }}</p>
+                                        <p class="mt-0.5">{{ $sample['example'] }}</p>
+                                    </div>
+                                </div>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
+    @endforeach
+
+    <div class="mt-8 space-y-2.5" data-tour="berkas-intro">
+        <p class="font-display text-[13px] font-bold text-muted">{{ __('Kenalan dulu sama beasiswanya') }}</p>
         <x-journey.why step="berkas" />
 
         <x-ui.fold :title="__('Informasi umum beasiswa')" icon="information-circle" tone="ocean" data-test="berkas-info">
@@ -107,68 +194,19 @@
         @endif
     </div>
 
-    @foreach ($groups as $group)
-        <section class="sk-rise mt-6">
-            <p class="mb-2 font-display text-[13px] font-bold {{ $tones[$group['type']][0] ?? 'text-muted' }}">{{ $group['title'] }} · {{ count($group['items']) }}</p>
-            @if ($group['type'] === 'unggah' && $group['items'] === [] && ! $is_pro)
-                <x-premium.cloud-lock class="min-h-64" :title="__('Checklist unggah per beasiswa')" :text="__('Tandai berkas yang siap dan tempel dokumen dari Vault, khusus beasiswa ini.')">
-                    <ul class="space-y-2">
-                        @foreach ([__('Transkrip nilai terakhir'), __('Surat rekomendasi'), __('Sertifikat bahasa'), __('Esai atau motivation letter')] as $sample)
-                            <li class="flex items-center gap-3 rounded-[16px] border border-line p-3">
-                                <span class="grid size-9 place-items-center rounded-xl border-2 border-dashed border-tangerine/50 text-tangerine"><x-icons.app-icon name="document-text" class="size-4" /></span>
-                                <span class="flex-1 font-display text-sm font-bold text-ink">{{ $sample }}</span>
-                                <span class="size-5 rounded-md border-2 border-line"></span>
-                            </li>
-                        @endforeach
-                    </ul>
-                </x-premium.cloud-lock>
-            @elseif ($group['type'] === 'unggah' && $group['items'] === [])
-                <div class="flex flex-wrap items-center gap-3 rounded-[20px] border-2 border-dashed border-sand bg-white p-4">
-                    <p class="min-w-0 flex-1 text-sm text-body">
-                        {{ $is_pro ? __('Belum ada dokumen yang perlu diunggah untuk jalur ini.') : __('Daftar dokumen yang perlu diunggah per beasiswa ada di checklist Pro.') }}
-                    </p>
-                    @if ($is_pro)
-                        <x-actions.link-button size="sm" variant="outline" :href="route('checklist.show', $application)" wire:navigate>{{ __('Buka checklist') }}</x-actions.link-button>
-                    @else
-                        <x-actions.link-button size="sm" variant="outline" :href="route('premium')" wire:navigate>{{ __('Lihat Pro') }}</x-actions.link-button>
-                    @endif
-                </div>
-            @else
-                <ul class="space-y-2">
-                    @foreach ($group['items'] as $item)
-                        <li class="flex items-center gap-3 rounded-[20px] border border-line bg-white p-3.5" data-test="berkas-item">
-                            <span @class([
-                                'grid size-11 shrink-0 place-items-center rounded-xl',
-                                'border-2 border-dashed border-tangerine/50 text-tangerine' => $item['type'] === 'unggah' && $item['status'] !== 'siap',
-                                $tones[$group['type']][1] ?? '' => ! ($item['type'] === 'unggah' && $item['status'] !== 'siap'),
-                            ])>
-                                <x-icons.app-icon name="document-text" class="size-5" />
-                            </span>
-                            <div class="min-w-0 flex-1">
-                                <p class="truncate font-display text-[15px] font-bold text-ink">{{ $item['label'] }}</p>
-                                <p class="truncate text-xs text-muted">{{ $item['source'] }}</p>
-                            </div>
-                            @if ($item['status'] === 'siap')
-                                <span class="sk-pop grid size-9 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" variant="m" class="size-[18px]" /><span class="sr-only">{{ __('Siap') }}</span></span>
-                            @elseif ($item['type'] === 'unggah')
-                                <x-actions.link-button size="sm" :href="route('checklist.show', $application)" wire:navigate data-sfx="upload">{{ __('Unggah') }}</x-actions.link-button>
-                            @elseif ($item['step'])
-                                <a href="{{ route('jalur.'.$item['step'], $application) }}" wire:navigate class="grid size-9 place-items-center rounded-xl bg-background text-ink hover:bg-gold" aria-label="{{ __('Siapkan :label', ['label' => $item['label']]) }}"><x-icons.app-icon name="arrow-right" class="size-[18px]" /></a>
-                            @else
-                                <x-ui.pill variant="honey">{{ __('Menunggu') }}</x-ui.pill>
-                            @endif
-                        </li>
-                    @endforeach
-                </ul>
-            @endif
-        </section>
-    @endforeach
-
     <x-ui.cta-bar>
-        @if ($scholarship->requires_essay)
+        {{-- The primary button always points at the next thing to finish. --}}
+        @if ($next_open !== null)
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-down" href="#berkas-{{ $next_open['id'] }}" data-test="berkas-next-open">{{ __('Beresin: :label', ['label' => \Illuminate\Support\Str::limit($next_open['label'], 28)]) }}</x-actions.link-button>
+            @if ($scholarship->requires_essay)
+                <x-actions.link-button size="lg" variant="outline" :href="route('jalur.esai', $application)" wire:navigate>{{ __('Esai') }}</x-actions.link-button>
+            @endif
+        @elseif ($scholarship->requires_essay)
             <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.esai', $application)" wire:navigate>{{ __('Lanjut ke esai') }}</x-actions.link-button>
+        @elseif ($scholarship->requires_language_test)
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.tes', $application)" wire:navigate>{{ __('Lanjut ke tes bahasa') }}</x-actions.link-button>
         @else
-            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('dashboard')" wire:navigate>{{ __('Kembali ke Daftar') }}</x-actions.link-button>
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate>{{ __('Lanjut: submit & catat hasil') }}</x-actions.link-button>
         @endif
     </x-ui.cta-bar>
 

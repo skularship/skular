@@ -7,6 +7,8 @@ use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Livewire\Track\Concerns\LoadsOwnApplication;
 use App\Models\ScholarshipApplication;
+use App\Livewire\Concerns\CelebratesSmallWins;
+use App\Models\ChecklistItem;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
@@ -14,13 +16,17 @@ use Livewire\Component;
 
 /**
  * Berkas checklist of one track (/jalur/{application}/berkas), ESTAFET
- * BerkasView: "Siap otomatis" from Profiling and Profil Diri, "Perlu kamu
- * unggah" from the Pro checklist and Vault (one upload reused across tracks),
- * and "Berkas khusus" (esai, tes) prepared on their own pages.
+ * BerkasView: "Siap otomatis" from Profiling and Profil Diri, "Berkas
+ * administrasi" (the list the AI found on the scholarship page plus the Pro
+ * checklist, one upload in Setoran Berkas reused across tracks) and "Berkas
+ * khusus" (esai, tes) prepared on their own pages. Revisi 2026-12-06: the
+ * administrative list comes first, each item can be ticked here and shows an
+ * example of a good document.
  */
 #[Title('Checklist berkas')]
 class Berkas extends Component
 {
+    use CelebratesSmallWins;
     use LoadsOwnApplication;
 
     /**
@@ -42,6 +48,29 @@ class Berkas extends Component
     }
 
     /**
+     * Tick or untick one administrative item of this application (only the mentee's own items). An item with a
+     * document from Setoran Berkas stays ready.
+     *
+     * @param  int  $item_id  Checklist item id.
+     */
+    public function toggleItem(int $item_id): void
+    {
+        $item = ChecklistItem::query()
+            ->where('scholarship_application_id', $this->application()->id)
+            ->whereKey($item_id)
+            ->firstOrFail();
+
+        $item->forceFill(['is_done' => ! $item->is_done])->save();
+
+        if ($item->is_done) {
+            $this->dispatch('sfx', name: 'check');
+            $this->smallWin(__('Satu berkas beres, mantap!'));
+        } else {
+            $this->dispatch('sfx', name: 'back');
+        }
+    }
+
+    /**
      * Render the checklist.
      *
      * @return View The livewire.track.berkas view.
@@ -58,8 +87,14 @@ class Berkas extends Component
             $groups[] = [...$group, 'type' => $type, 'items' => array_values(array_filter($items, fn (array $item): bool => $item['type'] === $type))];
         }
 
+        // Examples and details from the AI research of the scholarship, matched by label.
+        $research = collect($application->scholarship->research_documents ?? [])
+            ->keyBy(fn (array $document): string => mb_strtolower(trim($document['name'])))
+            ->all();
+
         return view('livewire.track.berkas', [
             'application' => $application,
+            'research' => $research,
             'items' => $items,
             'groups' => $groups,
             'ready' => count(array_filter($items, fn (array $item): bool => $item['status'] === 'siap')),

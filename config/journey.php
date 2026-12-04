@@ -601,7 +601,7 @@ return [
 
     'berkas_groups' => [
         'otomatis' => ['title' => 'Siap otomatis', 'note' => 'Diambil dari data yang sudah kamu isi'],
-        'unggah' => ['title' => 'Perlu kamu unggah', 'note' => 'Sekali unggah di Vault, dipakai di semua jalur'],
+        'unggah' => ['title' => 'Berkas administrasi', 'note' => 'Sekali setor di Setoran Berkas, dipakai di semua jalur'],
         'khusus' => ['title' => 'Berkas khusus', 'note' => 'Disiapkan lewat langkah tersendiri'],
     ],
 

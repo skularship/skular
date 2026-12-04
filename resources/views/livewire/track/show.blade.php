@@ -105,15 +105,18 @@
                             <x-actions.link-button class="w-full" variant="outline" icon-trailing="arrow-top-right-on-square" :href="$scholarship->link" target="_blank" rel="noopener">{{ __('Situs resmi') }}</x-actions.link-button>
                         @endif
                         @if (! $confirming)
-                            <x-actions.button class="w-full" wire:click="$set('confirming', true)" :disabled="! $ready_to_submit" data-test="submit-start">{{ __('Aku sudah submit') }}</x-actions.button>
+                            <x-actions.button class="w-full" wire:click="$set('confirming', true)" data-test="submit-start">{{ __('Aku sudah submit') }}</x-actions.button>
                         @else
+                            @if (! $ready_to_submit)
+                                <p class="rounded-xl bg-white/12 px-3 py-2 text-[13px]" data-test="submit-berkas-hint">{{ __('Masih ada :count berkas yang belum kamu centang. Kalau memang udah submit, tetap catat ya.', ['count' => $berkas_left]) }}</p>
+                            @endif
                             <div class="flex gap-2">
                                 <x-actions.button class="flex-1" wire:click="submit" loading="scholarship.confirm" data-test="submit-confirm">{{ __('Ya, sudah') }}</x-actions.button>
                                 <x-actions.button variant="outline" wire:click="$set('confirming', false)">{{ __('Belum') }}</x-actions.button>
                             </div>
                         @endif
                         @if (! $ready_to_submit)
-                            <p class="text-center text-xs text-white/55">{{ __('Aktif setelah semua berkas siap') }}</p>
+                            <a href="{{ route('jalur.berkas', $application) }}" wire:navigate class="block text-center text-xs text-white/75 underline-offset-2 hover:underline">{{ __('Saran: beresin :count berkas lagi biar makin aman', ['count' => $berkas_left]) }}</a>
                         @endif
                     </div>
                 @else
@@ -145,8 +148,13 @@
     </div>
 
     @if (! $submitted)
+        {{-- Revisi 2026-12-06: the primary button is always the next unfinished step; when all is done, submit. --}}
         <x-ui.cta-bar>
-            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="$next_url" wire:navigate>{{ $next_label }}</x-actions.link-button>
+            @if ($next_url)
+                <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="$next_url" wire:navigate data-test="track-next">{{ $next_label }}</x-actions.link-button>
+            @else
+                <x-actions.button size="lg" class="flex-1" icon="paper-airplane" wire:click="$set('confirming', true)" data-test="track-next">{{ $next_label }}</x-actions.button>
+            @endif
         </x-ui.cta-bar>
     @endif
 

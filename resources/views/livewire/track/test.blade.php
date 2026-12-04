@@ -40,4 +40,13 @@
             <p class="sk-pop mt-3 inline-flex items-center gap-1.5 font-display text-[13px] font-bold text-gold"><x-icons.app-icon name="check-circle" class="size-4" /> {{ __('Masuk ke checklist berkas') }}</p>
         @endif
     </section>
+
+    {{-- Revisi 2026-12-06: the primary button guides. No score yet → practise in Latihan; score saved → next step. --}}
+    <x-ui.cta-bar>
+        @if ($saved)
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate data-test="test-next">{{ __('Lanjut ke langkah berikutnya') }}</x-actions.link-button>
+        @else
+            <x-actions.link-button size="lg" class="flex-1" icon="pencil-square" :href="route('practice.index')" wire:navigate data-test="test-practice">{{ __('Belum punya skor? Latihan dulu') }}</x-actions.link-button>
+        @endif
+    </x-ui.cta-bar>
 </div>

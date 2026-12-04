@@ -322,13 +322,13 @@ test('Persiapkan Berkasnya explains the scholarship and shows the video only whe
         ->assertSeeHtml('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
 });
 
-test('a document-only scholarship sends Persiapkan Berkasnya back to Daftar instead of the essay', function () {
+test('a document-only scholarship sends Persiapkan Berkasnya on to submit instead of the essay', function () {
     $application = ScholarshipApplication::factory()->primary()->create([
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->berkasOnly()->create()->id,
     ]);
 
     $this->actingAs($this->mentee)->get(route('jalur.berkas', $application))->assertOk()
-        ->assertSee('Kembali ke Daftar')
+        ->assertSee('Lanjut: submit &amp; catat hasil', false)
         ->assertDontSee('Lanjut ke esai');
 });

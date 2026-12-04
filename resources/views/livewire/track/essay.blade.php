@@ -276,7 +276,11 @@
     @if ($essay_mode === 'canvas')
         <x-ui.cta-bar>
             <x-actions.button variant="outline" size="lg" wire:click="saveCanvas(false)" loading="save" data-sfx="none" data-test="canvas-save">{{ __('Simpan') }}</x-actions.button>
-            <x-actions.button size="lg" class="flex-1" icon-trailing="check" wire:click="saveCanvas(true)" loading="save" data-sfx="none" data-test="canvas-done">{{ __('Esaiku selesai') }}</x-actions.button>
+            @if ($canvas_done)
+                <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate data-test="essay-next">{{ __('Lanjut ke langkah berikutnya') }}</x-actions.link-button>
+            @else
+                <x-actions.button size="lg" class="flex-1" icon-trailing="check" wire:click="saveCanvas(true)" loading="save" data-sfx="none" data-test="canvas-done">{{ __('Esaiku selesai') }}</x-actions.button>
+            @endif
         </x-ui.cta-bar>
     @else
     <x-ui.cta-bar>
@@ -284,7 +288,13 @@
             <span class="hidden sm:inline">{{ __('Rapikan AI') }}</span><span class="sm:hidden">{{ __('AI') }}</span>
         </x-actions.button>
         <x-actions.button variant="outline" size="lg" wire:click="saveBlock(false)" loading="save" data-sfx="none" data-test="essay-save">{{ __('Simpan') }}</x-actions.button>
-        <x-actions.button size="lg" class="flex-1" icon-trailing="check" wire:click="saveBlock(true)" loading="save" data-sfx="none" data-test="essay-done">{{ __('Blok :title selesai', ['title' => $block['title']]) }}</x-actions.button>
+        @if (collect($blocks)->every(fn ($saved_block): bool => (bool) $saved_block?->is_done) && count($blocks) >= count($essay['blocks']))
+            {{-- Revisi 2026-12-06: every block is done, so the primary button moves on to the next step. --}}
+            <x-actions.button variant="outline" size="lg" icon="check" wire:click="saveBlock(true)" loading="save" data-sfx="none" data-test="essay-done">{{ __('Simpan blok') }}</x-actions.button>
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate data-test="essay-next">{{ __('Lanjut ke langkah berikutnya') }}</x-actions.link-button>
+        @else
+            <x-actions.button size="lg" class="flex-1" icon-trailing="check" wire:click="saveBlock(true)" loading="save" data-sfx="none" data-test="essay-done">{{ __('Blok :title selesai', ['title' => $block['title']]) }}</x-actions.button>
+        @endif
     </x-ui.cta-bar>
     @endif
 </div>
