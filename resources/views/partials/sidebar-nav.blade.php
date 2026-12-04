@@ -1,49 +1,11 @@
-{{-- Content of the glass sidebar panel (desktop and phone drawer): logo, grouped links (Lintasan, Beasiswa,
-     Lainnya), profile reminder card, admin link, user menu, sound toggle and legal links. Data: optional $mobile. --}}
+{{-- Content of the glass sidebar panel (desktop and phone drawer), Duolingo style (revisi 2026-12-04): logo, the
+     three main menus (Daftar, Beasiswa, Pengaturan; same list as the phone bottom bar, App\Support\MainNavigation),
+     profile reminder card, admin link, user menu and sound toggle. Data: optional $mobile. --}}
 @php
     $mobile = $mobile ?? false;
 
     $user = auth()->user();
-
-    // Grouped the ESTAFET way: the relay (Lintasan) first, then scholarships, then everything else.
-    $groups = [
-        [
-            'label' => __('Lintasan'),
-            'links' => [
-                ['route' => 'dashboard', 'label' => __('Beranda'), 'icon' => 'home', 'pattern' => 'dashboard'],
-                ['route' => 'journey.index', 'label' => __('Kenali diri'), 'icon' => 'light-bulb', 'pattern' => 'journey.*'],
-                ['route' => 'profile.self', 'label' => __('Profil diri'), 'icon' => 'user-circle', 'pattern' => ['profile.self', 'profiling', 'cv.show']],
-                ['route' => 'roadmap.show', 'label' => __('Daftar'), 'icon' => 'map', 'pattern' => 'roadmap.show'],
-            ],
-        ],
-        [
-            'label' => __('Beasiswa'),
-            'links' => [
-                ['route' => 'profiling.recommendation', 'label' => __('Rekomendasi'), 'icon' => 'sparkles', 'pattern' => 'profiling.recommendation'],
-                ['route' => 'scholarships.index', 'label' => __('Semua Beasiswa'), 'icon' => 'magnifying-glass', 'pattern' => 'scholarships.index'],
-                ['route' => 'scholarships.tracker', 'label' => __('Beasiswa Saya'), 'icon' => 'document-arrow-up', 'pattern' => ['scholarships.tracker', 'jalur.*']],
-            ],
-        ],
-        [
-            'label' => __('Lainnya'),
-            'links' => [
-                ['route' => 'library.index', 'label' => __('Latihan'), 'icon' => 'book-open', 'pattern' => 'library.*'],
-                ['route' => 'events.index', 'label' => __('Event'), 'icon' => 'video-camera', 'pattern' => 'events.*'],
-                ['route' => 'tryout.index', 'label' => __('Try Out IELTS'), 'icon' => 'academic-cap', 'pattern' => 'tryout.*'],
-                ['route' => 'iq.index', 'label' => __('Tes IQ Latihan'), 'icon' => 'puzzle-piece', 'pattern' => 'iq.*'],
-                ['route' => 'guide.index', 'label' => __('Panduan'), 'icon' => 'question-mark-circle', 'pattern' => 'guide.index'],
-                ['route' => 'support.index', 'label' => __('Bantuan'), 'icon' => 'lifebuoy', 'pattern' => 'support.index'],
-            ],
-        ],
-    ];
-
-    // Premium entry only while Premium is switched on (config/pricing.php).
-    if (config('pricing.enabled')) {
-        array_splice($groups[2]['links'], 4, 0, [
-            ['route' => 'vault.index', 'label' => __('Vault Dokumen'), 'icon' => 'document-text', 'pattern' => ['vault.*', 'checklist.*']],
-            ['route' => 'payment.index', 'label' => __('Paket dan Tagihan'), 'icon' => 'star', 'pattern' => 'payment.*'],
-        ]);
-    }
+    $groups = [['links' => \App\Support\MainNavigation::links()]];
 @endphp
 
 <div class="flex min-h-10 items-center justify-between gap-2 px-2">
@@ -61,17 +23,10 @@
     @endif
 </div>
 
-<nav class="sk-no-scrollbar mt-6 flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain pb-4" aria-label="{{ __('Navigasi utama') }}" data-tour="main-nav">
+<nav class="sk-no-scrollbar mt-8 flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain pb-4" aria-label="{{ __('Navigasi utama') }}" data-tour="main-nav">
     @foreach ($groups as $group)
         <div>
-            <p class="sk-label mb-2 flex items-center gap-2 px-3">
-                @if ($loop->first)
-                    <span class="sk-mark" aria-hidden="true"></span>
-                @endif
-                {{ $group['label'] }}
-            </p>
-
-            <ul class="flex min-w-0 flex-col gap-0.5">
+            <ul class="flex min-w-0 flex-col gap-1.5">
                 @foreach ($group['links'] as $link)
                     @php $is_active = request()->routeIs($link['pattern']); @endphp
 
@@ -82,23 +37,21 @@
                             x-on:click="$store.sidebar.open = false"
                             @if ($is_active) aria-current="page" @endif
                             @class([
-                                'flex h-10 w-full items-center gap-2.5 rounded-xl px-3 font-display text-[0.875rem] transition-colors',
-                                'sk-glass-pill font-extrabold text-brand-ink' => $is_active,
-                                'font-semibold text-zinc-600 hover:bg-white/45 hover:text-brand-ink' => ! $is_active,
+                                'flex h-14 w-full items-center gap-3.5 rounded-2xl border-2 px-3 font-display text-[1rem] transition-colors',
+                                'border-brand-teal/35 bg-brand-teal-soft/70 font-black text-brand-teal-deep' => $is_active,
+                                'border-transparent font-extrabold text-zinc-600 hover:bg-white/55 hover:text-brand-ink' => ! $is_active,
                             ])
+                            data-test="main-nav-{{ $link['key'] }}"
                         >
-                            <x-icons.app-icon :name="$link['icon']" @class([
-                                'size-4',
-                                'text-brand-orange' => $is_active,
-                                'text-zinc-400' => ! $is_active,
-                            ]) />
+                            <span @class([
+                                'grid size-9 shrink-0 place-items-center rounded-xl text-white',
+                                $link['grad'],
+                                'opacity-70' => ! $is_active,
+                            ])>
+                                <x-icons.app-icon :name="$link['icon']" variant="s" class="size-[1.125rem]" />
+                            </span>
 
                             <span class="min-w-0 flex-1 truncate">{{ $link['label'] }}</span>
-
-                            @if ($is_active)
-                                {{-- Small gold marker for "you are here". --}}
-                                <span class="h-1.5 w-3 shrink-0 rounded-full bg-brand-gold" aria-hidden="true"></span>
-                            @endif
                         </a>
                     </li>
                 @endforeach

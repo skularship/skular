@@ -5,6 +5,8 @@
 @endphp
 
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
+    <x-scholarships.tabs active="all" />
+
     <x-ui.section-heading
         hero="amber"
         :eyebrow="__('Eksplor beasiswa')"

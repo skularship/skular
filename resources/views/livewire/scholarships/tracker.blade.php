@@ -1,5 +1,7 @@
 {{-- "Beasiswa Saya" tracker (App\Livewire\Scholarships\Tracker): status, proof upload and result per selected scholarship. --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
+    <x-scholarships.tabs active="mine" />
+
     <x-ui.page-hero
         tone="amber"
         :eyebrow="__('Tracker pendaftaran')"

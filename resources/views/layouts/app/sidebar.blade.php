@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {{-- Main mentee layout: floating glass sidebar on desktop, glass top bar + drawer and a floating bottom
-     navigation on phones, blob backdrop, page transition root (data-page-root) with auto-reveal, toast area.
+     navigation (Daftar, Beasiswa, Pengaturan) on phones, blob backdrop, page transition root (data-page-root) with auto-reveal, toast area.
      Data: optional $title. --}}
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -81,41 +81,29 @@
             </div>
         </div>
 
-        <!-- Mobile primary navigation: floating glass bar -->
-        @php
-            $bottom_links = [
-                ['route' => 'dashboard', 'label' => __('Beranda'), 'icon' => 'home', 'pattern' => 'dashboard'],
-                ['route' => 'journey.index', 'label' => __('Kenali diri'), 'icon' => 'light-bulb', 'pattern' => 'journey.*'],
-                ['route' => 'roadmap.show', 'label' => __('Daftar'), 'icon' => 'map', 'pattern' => 'roadmap.show'],
-                ['route' => 'scholarships.index', 'label' => __('Beasiswa'), 'icon' => 'magnifying-glass', 'pattern' => ['scholarships.*', 'jalur.*', 'profiling.recommendation']],
-                ['route' => 'profile.self', 'label' => __('Profil'), 'icon' => 'user-circle', 'pattern' => ['profile.self', 'profiling', 'cv.show']],
-            ];
-        @endphp
-
+        <!-- Mobile primary navigation: floating glass bar with the three main menus (App\Support\MainNavigation) -->
         <nav
             class="sk-glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-[24px] lg:hidden"
             aria-label="{{ __('Navigasi cepat') }}"
+            data-test="bottom-nav"
         >
-            <ul class="mx-auto grid h-16 max-w-md grid-cols-5">
-                @foreach ($bottom_links as $link)
+            <ul class="mx-auto grid h-[4.25rem] max-w-md grid-cols-3 gap-1 px-2">
+                @foreach (\App\Support\MainNavigation::links() as $link)
                     @php $is_active = request()->routeIs($link['pattern']); @endphp
 
-                    <li>
+                    <li class="py-1.5">
                         <a
                             href="{{ route($link['route']) }}"
                             wire:navigate
                             @if ($is_active) aria-current="page" @endif
                             @class([
-                                'flex h-full flex-col items-center justify-center gap-1 rounded-[20px] font-display text-[0.6875rem] font-bold transition-colors',
-                                'text-brand-ink' => $is_active,
-                                'text-zinc-500 hover:text-zinc-800' => ! $is_active,
+                                'flex h-full flex-col items-center justify-center gap-0.5 rounded-[18px] border-2 font-display text-xs transition-colors',
+                                'border-brand-teal/30 bg-brand-teal-soft/70 font-black text-brand-teal-deep' => $is_active,
+                                'border-transparent font-extrabold text-zinc-500 hover:text-zinc-800' => ! $is_active,
                             ])
                         >
-                            <span @class([
-                                'grid h-7 w-10 place-items-center rounded-xl transition-colors',
-                                'bg-brand-gold text-brand-ink' => $is_active,
-                            ])>
-                                <x-icons.app-icon :name="$link['icon']" class="size-[1.125rem]" />
+                            <span @class(['grid size-7 place-items-center rounded-lg text-white', $link['grad'], 'opacity-60' => ! $is_active])>
+                                <x-icons.app-icon :name="$link['icon']" variant="s" class="size-4" />
                             </span>
                             {{ $link['label'] }}
                         </a>
