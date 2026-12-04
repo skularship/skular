@@ -381,6 +381,9 @@
                         : __('Katalog akan bertambah begitu admin menambahkan beasiswa. Cek lagi nanti ya.'))"
                 data-test="scholarship-empty"
             >
+                @if ($lacking !== [])
+                    <x-actions.button type="button" variant="teal" icon="check" wire:click="checkAllRequirements" data-test="empty-check-all">{{ __('Centang lagi semua syarat') }}</x-actions.button>
+                @endif
                 @if ($filtering)
                     <x-actions.button type="button" variant="outline" icon="x-mark" wire:click="resetFilters">{{ __('Hapus filter') }}</x-actions.button>
                 @endif

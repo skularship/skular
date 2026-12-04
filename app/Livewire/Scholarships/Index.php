@@ -570,10 +570,14 @@ class Index extends Component
             ->when($this->scope !== '', fn (Builder $query) => $query->where('scope', $this->scope))
             ->when($this->location !== '', fn (Builder $query) => $query->where('location', $this->location))
             ->when($this->funding !== '', fn (Builder $query) => $query->where('funding_type', $this->funding))
-            // Unchecked requirements: hide every scholarship that asks for one of them.
+            // Unchecked requirements: hide every scholarship that asks for one of them. Matched as text on the
+            // stored JSON list (tags are plain slugs) instead of JSON_CONTAINS, which errors on rows whose value
+            // is not valid JSON and emptied the whole list (bug "filter dokumen", revisi 2026-12-06).
             ->when(ScholarshipRequirement::sanitize($this->lacking) !== [], function (Builder $query): void {
                 foreach (ScholarshipRequirement::sanitize($this->lacking) as $tag) {
-                    $query->where(fn (Builder $inner) => $inner->whereNull('requirement_tags')->orWhereJsonDoesntContain('requirement_tags', $tag));
+                    $query->where(fn (Builder $inner) => $inner
+                        ->whereNull('requirement_tags')
+                        ->orWhereRaw('cast(requirement_tags as char) not like ?', ['%"'.$tag.'"%']));
                 }
             })
             ->when($this->sort === 'benefit', fn (Builder $query) => $query
