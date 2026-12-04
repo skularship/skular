@@ -1,5 +1,5 @@
 {{-- Public Profiling Kilat readiness quiz (App\Livewire\Profiling\QuickAssessment); rule based, nothing is stored.
-     ESTAFET style: solid teal-deep band, one chat-bubble question per screen, single choices move on 420ms after a
+     ESTAFET style: teal brand-gradient band, one chat-bubble question per screen, single choices move on 420ms after a
      tap, and a short two-row processing screen (about 1.1s) before the answers are sent. --}}
 @php
     use App\Enums\QuickProfilingAsset;
@@ -14,7 +14,7 @@
 
 <section
     id="cek-kesiapan"
-    class="relative scroll-mt-24 overflow-hidden bg-brand-teal-deep py-20 text-white sm:py-28"
+    class="sk-grad-ocean relative scroll-mt-24 overflow-hidden py-16 text-white sm:py-28"
     aria-labelledby="quick-assessment-heading"
 >
 
@@ -25,18 +25,18 @@
                 {{ __('Profiling Kilat') }}
             </span>
 
-            <h2 id="quick-assessment-heading" class="mt-5 text-3xl leading-[1.08] font-extrabold text-balance text-white sm:text-5xl">
-                {{ __('Seberapa Siap Kamu Mengejar Beasiswa?') }}
+            <h2 id="quick-assessment-heading" class="mt-5 text-3xl leading-[1.08] font-black text-balance text-white sm:text-5xl">
+                {{ __('Seberapa siap kamu kejar beasiswa?') }}
             </h2>
 
             <p class="mt-5 max-w-lg text-sm leading-relaxed text-brand-cream/80 sm:text-base">
-                {{ __('Jawab beberapa pertanyaan singkat dan temukan aspek persiapan yang bisa kamu tingkatkan. Gratis, tanpa perlu mendaftar.') }}
+                {{ __('Jawab 5 pertanyaan santai, langsung kelihatan bagian mana yang perlu kamu kejar duluan. Gratis, nggak perlu daftar.') }}
             </p>
 
             <ul class="mt-6 flex flex-col gap-3 text-sm text-brand-cream/85">
                 @foreach ([
-                    '5 pertanyaan, selesai kurang dari satu menit',
-                    'Tanpa login, tanpa email, tanpa nomor telepon',
+                    '5 pertanyaan, kelar kurang dari semenit',
+                    'Tanpa login, tanpa email, tanpa nomor HP',
                     'Skor, hambatan, dan rekomendasi muncul langsung',
                 ] as $point)
                     <li class="flex items-start gap-2">

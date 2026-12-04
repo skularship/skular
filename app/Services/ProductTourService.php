@@ -28,11 +28,11 @@ class ProductTourService implements ProductTourServiceInterface
     {
         $rows = match ($tour) {
             ProductTour::Landing => [
-                [null, 'Selamat datang di Skular', 'Skular siap nemenin kamu nyiapin beasiswa dari nol: kenali profilmu, pilih beasiswa yang paling cocok, lalu gas latihan terarah sampai siap daftar.'],
-                ['#manfaat', 'Apa yang kamu dapat', 'Rekomendasi beasiswa sesuai profilmu, modul praktik langsung anti bosan, plus masukan buat tiap draf tulisanmu.'],
-                ['#cara-kerja', 'Empat tahap, satu perjalanan', 'Isi Profil Diri, pilih beasiswa, ikuti Daftar modul, lalu submit dan catat hasilnya. Panduan ini bakal nemenin kamu di tiap tahap.'],
-                ['#cek-kesiapan', 'Cek kesiapanmu dulu', 'Penasaran seberapa siap kamu sekarang? Cobain Profiling Kilat di sini tanpa perlu login dulu.'],
-                ['#mulai', 'Siap mulai?', 'Daftar gratis sekarang, kepoin info beasiswa, dan biarkan Skular bantu nyusun langkah persiapanmu sampai beres.'],
+                [null, 'Selamat datang di Skular', 'Di sini kamu nyiapin banyak beasiswa sekaligus: temukan yang cocok, siapkan berkasnya sekali, lalu latihan sampai pede.'],
+                ['#manfaat', 'Tiga langkah, itu aja', 'Temukan beberapa beasiswa yang pas, siapkan berkasnya bareng kami, lalu latihan sampai siap wawancara.'],
+                ['#cek-kesiapan', 'Cek kesiapanmu dulu', 'Penasaran seberapa siap kamu sekarang? Cobain Profiling Kilat di sini tanpa perlu login.'],
+                ['#cara-kerja', 'Lima langkah, satu lintasan', 'Isi Profil Diri, pilih beasiswa, kenali diri, siapkan jalur, lalu daftar di situs resmi dan catat hasilnya.'],
+                ['#mulai', 'Siap mulai?', 'Daftar gratis, isi Profil Diri, dan biar Skular yang urutin langkah persiapanmu.'],
             ],
             ProductTour::Scholarships => [
                 [null, 'Eksplor info beasiswa', 'Semua beasiswa yang bisa kamu kejar ngumpul di sini. Santai, lihat-lihat dulu aja.'],

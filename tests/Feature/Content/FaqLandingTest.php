@@ -59,6 +59,6 @@ test('draft and non-featured FAQs never fill the landing section', function () {
 test('the landing page still renders when no FAQ has been published', function () {
     $this->get(route('home'))
         ->assertOk()
-        ->assertDontSee('Pertanyaan yang sering muncul.')
+        ->assertDontSee('Masih ada yang bikin penasaran?')
         ->assertSee(route('faq.index'), false);
 });

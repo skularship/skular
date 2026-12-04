@@ -8,18 +8,20 @@ test('the landing page still answers on the home route', function () {
         ->assertSee('Skular');
 });
 
-test('every landing section keeps an anchor for the navigation', function () {
+test('every landing section keeps an anchor for the quick-link bar', function () {
     $response = $this->get(route('home'))->assertOk();
 
-    foreach (['manfaat', 'cara-kerja', 'cek-kesiapan', 'persiapan', 'mulai'] as $anchor) {
+    foreach (['beranda', 'manfaat', 'cara-kerja', 'beda', 'cek-kesiapan', 'mulai'] as $anchor) {
         $response->assertSee('id="'.$anchor.'"', false);
     }
 
     $response->assertSee('href="#cek-kesiapan"', false)
-        ->assertSee('id="landing-mobile-menu"', false);
+        ->assertSee('id="landing-mobile-menu"', false)
+        ->assertSee('data-test="landing-nav"', false)
+        ->assertSee('sk-nav', false);
 });
 
-test('the hero headline keeps a single h1 and the positioning line', function () {
+test('the hero keeps a single h1 with one message and two stacked actions', function () {
     $content = $this->get(route('home'))->assertOk()->content();
 
     // Heading lines are wrapped in spans for the entrance animation, so
@@ -27,36 +29,42 @@ test('the hero headline keeps a single h1 and the positioning line', function ()
     $text = preg_replace('/\s+/', ' ', strip_tags($content));
 
     expect(substr_count($content, '<h1'))->toBe(1)
-        ->and($text)->toContain('Sekali siap untuk banyak beasiswa.')
-        ->and($text)->toContain('Dari bingung sampai submit, untuk beberapa beasiswa sekaligus.')
-        ->and($content)->toContain('Satu kali persiapan untuk banyak beasiswa.')
-        ->and($content)->toContain('Informasi Beasiswa')
-        ->and($content)->toContain('Step-by-step Daftar');
+        ->and($text)->toContain('Satu persiapan, banyak beasiswa.')
+        ->and($text)->toContain('Cara seru dan terarah buat siap daftar lebih banyak beasiswa, lebih cepat.')
+        ->and($text)->toContain('Mulai sekarang')
+        ->and($text)->toContain('Aku sudah punya akun');
 });
 
-test('the hero keeps one message and never claims a higher pass rate', function () {
-    $content = $this->get(route('home'))->assertOk()->content();
+test('the three steps carry the message without claiming a higher pass rate', function () {
+    $response = $this->get(route('home'))->assertOk();
+    $content = $response->content();
 
-    expect($content)->toContain('sk-draw')
-        ->and($content)->toContain('Mulai gratis, langkah demi langkah.')
-        ->and($content)->not->toContain('sk-rotator');
+    foreach (['Temukan beberapa beasiswa yang pas buatmu', 'Siapkan berkasnya bareng kami', 'Latihan sampai pede wawancara'] as $step) {
+        $response->assertSee($step);
+    }
 
-    // Skular has no data behind a higher pass rate, so the hero never claims one.
+    expect(substr_count($content, 'data-test="landing-step"'))->toBe(3)
+        ->and($content)->toContain('Makin banyak pintu yang kamu ketuk, makin banyak yang bisa terbuka.');
+
+    // Skular has no data behind a higher pass rate, so the page never claims one.
     expect(strtolower($content))->not->toContain('peluang lolos');
 });
 
-test('the five steps follow the mentee lane and the comparison only names real features', function () {
+test('cara kerja and bedanya stay near the bottom and only name real features', function () {
     $response = $this->get(route('home'))->assertOk();
+    $content = $response->content();
 
-    $response->assertSee('id="langkah"', false)
-        ->assertSee('id="beda"', false)
-        ->assertSee('Lima langkah, satu lintasan')
-        ->assertSee('Kenapa Skular berbeda')
+    $response->assertSee('Lima langkah, satu lintasan')
+        ->assertSee('Kenapa Skular beda')
         ->assertSee('kamu tulis ulang dengan gayamu');
 
     foreach (['Isi Profil Diri', 'Pilih beasiswa', 'Kenali diri', 'Siapkan jalur', 'Daftar &amp; lapor'] as $step) {
         $response->assertSee($step, false);
     }
+
+    // The three steps come first, the how-it-works and the comparison after them.
+    expect(strpos($content, 'id="manfaat"'))->toBeLessThan(strpos($content, 'id="cara-kerja"'))
+        ->and(strpos($content, 'id="cara-kerja"'))->toBeLessThan(strpos($content, 'id="beda"'));
 
     // ESTAFET pitch claims that Skular does not offer are left out.
     foreach (['ESTAFET', 'membimbing angkatan', 'Coba prototype'] as $claim) {
@@ -64,17 +72,13 @@ test('the five steps follow the mentee lane and the comparison only names real f
     }
 });
 
-test('the how-it-works stage shows all four steps with labels instead of scores', function () {
-    $content = $this->get(route('home'))->content();
+test('the landing page has no price section and no numeric score', function () {
+    config(['pricing.enabled' => true]);
 
-    // The pinned desktop stage and the phone card list both render the four steps.
-    foreach (['Isi Profil Diri sekali', 'Informasi Beasiswa', 'Step-by-step Daftar', 'Submit di situs resmi'] as $title) {
-        expect(substr_count($content, $title))->toBeGreaterThanOrEqual(2);
-    }
+    $content = $this->get(route('home'))->assertOk()->content();
 
-    // The fact strip (marquee) was replaced by this stage.
-    expect($content)->not->toContain('sk-marquee')
-        ->and($content)->toContain('Kenapa cocok')
+    expect($content)->not->toContain('id="harga"')
+        ->and($content)->not->toContain('sk-marquee')
         ->and($content)->not->toMatch('/\b\d{2}\s*\/\s*100\b/');
 });
 
@@ -107,13 +111,6 @@ test('the calls to action point at the real authentication routes', function () 
         ->assertOk()
         ->assertSee(route('register'), false)
         ->assertSee(route('login'), false);
-});
-
-test('the preview panels are labelled as illustrations instead of real data', function () {
-    $response = $this->get(route('home'))->assertOk();
-
-    $response->assertSee('Ilustrasi tampilan')
-        ->assertSee('Ilustrasi');
 });
 
 test('the landing page makes no guarantee about winning a scholarship', function () {

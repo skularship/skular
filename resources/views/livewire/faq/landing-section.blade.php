@@ -1,18 +1,18 @@
 {{-- FAQ section embedded on the landing page (App\Livewire\Faq\LandingSection). --}}
 <div>
     @if ($faqs->isNotEmpty())
-        <section id="faq" class="relative scroll-mt-24 overflow-hidden bg-warm-sand py-20 sm:py-24" data-test="landing-faq-section">
+        <section id="faq" class="relative scroll-mt-24 overflow-hidden bg-warm-sand py-16 sm:py-24" data-test="landing-faq-section">
 
             <div class="relative mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-14">
                 <div class="lg:sticky lg:top-24">
                     <x-ui.pill variant="brand" icon="chat-bubble-left-right">{{ __('FAQ') }}</x-ui.pill>
 
-                    <h2 class="mt-5 text-3xl leading-[1.08] font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
-                        {{ __('Pertanyaan yang sering muncul.') }}
+                    <h2 class="mt-5 text-3xl leading-[1.08] font-black tracking-tight text-zinc-900 sm:text-5xl">
+                        {{ __('Masih ada yang bikin penasaran?') }}
                     </h2>
 
                     <p class="mt-4 max-w-md text-sm leading-relaxed text-zinc-600 sm:text-base">
-                        {{ __('Jawaban singkat untuk hal yang paling sering ditanyakan sebelum mulai persiapan beasiswa.') }}
+                        {{ __('Ini jawaban singkat buat hal yang paling sering ditanyain sebelum mulai persiapan.') }}
                     </p>
 
                     <div class="mt-6">
