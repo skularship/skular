@@ -100,6 +100,11 @@ Role & permission memakai tabel spatie/laravel-permission: `roles`, `permissions
 | `iq_attempts` | Satu percobaan: `question_ids` (soal aktif dibekukan saat mulai), `started_at`/`deadline_at` dari server, `status` = `IqAttemptStatus` (`in_progress`, `completed`, `expired` = waktu habis), `current_question_id`/`current_viewed_at` (pengukur waktu per soal), lalu saat ditutup: `answered_count`, `correct_count`, `score_percent`, `category`, `subtest_scores` (JSON `{subtes: {correct, total}}`). Tidak ada kolom angka IQ. Satu `in_progress` per akun (dijaga `lockForUpdate` di baris user). |
 | `iq_answers` | Satu baris per soal percobaan (dibuat saat mulai): `choice` (pilihan terakhir), `changes`, `answered_at`, `time_spent_seconds` (data internal), `is_correct` diisi saat percobaan ditutup dengan kunci saat itu. |
 | `iq_mentor_usages` | Kuota mentor AI Tes IQ per `(user_id, usage_date)` (unique, tanggal Asia/Jakarta). |
+| `notices` | Notifikasi lonceng mentee (`category` Event/Promo/Fitur baru/Info, `url` hanya path internal atau https, jendela `starts_at`/`ends_at`). `users.notices_seen_at` menandai kapan mentee terakhir membuka lonceng; badge memakai cache jendela tayang yang dihapus setiap notifikasi disimpan. |
+| `testimonials` | Kutipan asli pengguna untuk halaman Toko. Tampil hanya bila `is_active` **dan** `has_permission` (izin pemilik); form admin menolak simpan tanpa izin. |
+| `game_statements` | Soal game "Benar atau Mitos?" (`is_true`, `explanation`). Game memakainya bila minimal `game.min_statements` aktif, selain itu soal bawaan `config/game.php`. |
+| `users.ui_density`, `users.tours_enabled` | Preferensi tampilan (`compact`/`normal`/`large`) dan tur otomatis (default aktif). |
+| `scholarship_applications.essay_*` | `essay_mode` (`blocks`/`canvas`), `essay_canvas` (teks bebas, terpisah dari blok sehingga blok tidak pernah tertimpa), `essay_canvas_draft_id`, `essay_canvas_originality`, `essay_canvas_done_at` (kanvas selesai = esai selesai). |
 | `agent_conversations`, `agent_conversation_messages` | Dibuat oleh migration laravel/ai. **Tidak dipakai** kode aplikasi saat ini (riwayat chat AI Mentor hanya di state komponen). |
 
 ## 3. Kolom per tabel
