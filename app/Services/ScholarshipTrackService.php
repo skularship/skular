@@ -259,7 +259,7 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
                 'id' => 'item-'.$item->id,
                 'label' => $item->label,
                 'type' => 'unggah',
-                'source' => 'Vault dokumen',
+                'source' => 'Setoran Berkas',
                 'status' => $ready ? 'siap' : 'belum',
                 'step' => null,
                 'item_id' => $item->id,

@@ -15,11 +15,12 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 
 /**
- * "Vault Dokumen": private storage for application documents. Pro can add files;
- * Gratis sees the page locked with an upgrade button, and a mentee whose Pro ended
- * can still download and delete what is already there.
+ * "Setoran Berkas" (the Vault, renamed in revisi 2026-12-06): private storage for application documents, organised
+ * around what the mentee's scholarships still ask for ("Yang lagi ditagih"): deposit once, reuse in every checklist.
+ * Pro can add files; Gratis sees the page locked with an upgrade button, and a mentee whose Pro ended can still
+ * download and delete what is already there.
  */
-#[Title('Vault Dokumen')]
+#[Title('Setoran Berkas')]
 class Index extends Component
 {
     use WithFileUploads;
@@ -63,6 +64,8 @@ class Index extends Component
         }
 
         $this->reset('file', 'title');
+        $this->dispatch('sfx', name: 'upload');
+        $this->dispatch('small-win', text: __('Berkas tersetor! Tinggal tempel di checklist tiap beasiswa.'));
     }
 
     /**
@@ -83,11 +86,32 @@ class Index extends Component
     public function render(EntitlementServiceInterface $entitlements): View
     {
         $user = $this->user();
+        $applications = $user->scholarshipApplications()->with(['scholarship', 'checklistItems'])->orderByDesc('is_primary')->orderBy('id')->get();
+        $items = $applications->flatMap(fn ($application) => $application->checklistItems);
+
+        // What the scholarships still ask for: open items grouped by label, with the scholarships that need them.
+        $wanted = [];
+
+        foreach ($applications as $application) {
+            foreach ($application->checklistItems as $item) {
+                if ($item->is_done || $item->vault_document_id !== null) {
+                    continue;
+                }
+
+                $key = mb_strtolower(trim($item->label));
+                $wanted[$key] ??= ['label' => $item->label, 'scholarships' => []];
+                $wanted[$key]['scholarships'][] = $application->scholarship->scholarship_name;
+            }
+        }
+
+        uasort($wanted, fn (array $a, array $b): int => count($b['scholarships']) <=> count($a['scholarships']));
 
         return view('livewire.vault.index', [
             'can_upload' => $entitlements->can($user, 'vault'),
             'documents' => $user->vaultDocuments()->latest('id')->get(),
-            'applications' => $user->scholarshipApplications()->with('scholarship')->orderByDesc('is_primary')->orderBy('id')->get(),
+            'applications' => $applications,
+            'wanted' => array_slice(array_values($wanted), 0, 12),
+            'usage' => $items->whereNotNull('vault_document_id')->countBy('vault_document_id')->all(),
             'max_files' => (int) config('plans.vault.max_files'),
         ]);
     }

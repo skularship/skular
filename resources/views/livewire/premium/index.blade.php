@@ -41,7 +41,7 @@
     $compare = [
         [__('Info semua beasiswa'), true, true, false],
         [__('Profiling, rekomendasi, dan roadmap belajar'), true, true, false],
-        [__('Vault dokumen'), false, true, false],
+        [__('Setoran Berkas'), false, true, false],
         [__('Checklist berkas per beasiswa'), false, true, false],
         [__('Reminder deadline lewat email (H-7, H-3, H-1)'), __('1 beasiswa'), true, false],
         [__('Live class khusus Pro dan rekamannya'), __('1 rekaman pratinjau'), true, false],
@@ -55,7 +55,7 @@
 
     $faqs = [
         [__('Worth it nggak sih?'), $year ? __('Hitung per bulan: paket 12 bulan hanya :price per bulan. Satu beasiswa yang lolos bernilai jauh lebih besar dari itu.', ['price' => Rupiah::format($year->monthly)]) : __('Hitung per bulan: paket 12 bulan jauh lebih murah dari paket 1 bulan.')],
-        [__('Bedanya Pro sama gratis apa?'), __('Info beasiswa, profiling, rekomendasi, dan roadmap belajar tetap gratis. Pro membuka Vault dokumen, checklist berkas tiap beasiswa, pengingat deadline untuk semua beasiswa pilihanmu, live class khusus Pro dan rekamannya, pembahasan dan mentor AI Try Out IELTS, serta hasil lengkap Tes IQ Latihan.')],
+        [__('Bedanya Pro sama gratis apa?'), __('Info beasiswa, profiling, rekomendasi, dan roadmap belajar tetap gratis. Pro membuka Setoran Berkas, checklist berkas tiap beasiswa, pengingat deadline untuk semua beasiswa pilihanmu, live class khusus Pro dan rekamannya, pembahasan dan mentor AI Try Out IELTS, serta hasil lengkap Tes IQ Latihan.')],
         [__('Paket yang lebih lama, fiturnya lebih banyak?'), __('Fitur sama. Bedanya di lama aktif dan harga per bulan.')],
         [__('Try Out IELTS dan Tes IQ bisa dicoba gratis?'), __('Bisa. Try Out IELTS bisa kamu kerjakan gratis sekali per Try Out lengkap dengan skor dan band estimasinya, dan soal Tes IQ Latihan bisa dikerjakan gratis. Pro membuka pembahasan, mentor AI, teori, mengulang Try Out, dan hasil lengkap Tes IQ. Semua skor adalah estimasi latihan, bukan skor resmi.')],
         [__('Kalau aku nggak sempat ikut live class?'), __('Tenang, rekamannya bisa kamu tonton kapan saja di halaman Event selama Pro aktif.')],
@@ -478,7 +478,7 @@
                         </span>
                     </div>
                     <div class="rounded-2xl border border-zinc-200 bg-white px-4 py-3">
-                        <p class="flex items-center gap-2 text-sm text-zinc-600"><x-icons.app-icon name="folder-open" class="size-4" /> {{ __('Vault dokumen') }}</p>
+                        <p class="flex items-center gap-2 text-sm text-zinc-600"><x-icons.app-icon name="folder-open" class="size-4" /> {{ __('Setoran Berkas') }}</p>
                         <p class="mt-0.5 text-sm font-bold text-zinc-900">{{ __('CV, ijazah, transkrip') }}</p>
                         <p class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-emerald-700"><x-icons.app-icon name="check" class="size-3.5" /> {{ __('Dipakai ulang untuk beasiswa lain') }}</p>
                     </div>

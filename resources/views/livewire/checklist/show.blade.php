@@ -1,7 +1,7 @@
 {{-- "Checklist Berkas" (App\Livewire\Checklist\Show): per-scholarship document checklist, locked for Gratis. --}}
 <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 py-6">
     <div>
-        <a href="{{ route('vault.index') }}" wire:navigate class="text-sm font-semibold text-brand-teal hover:underline">{{ __('Kembali ke Vault') }}</a>
+        <a href="{{ route('vault.index') }}" wire:navigate class="text-sm font-semibold text-brand-teal hover:underline">{{ __('Kembali ke Setoran Berkas') }}</a>
         <h1 class="mt-1 text-2xl font-black text-zinc-900">{{ __('Checklist berkas') }}</h1>
         <p class="text-zinc-600">{{ $application->scholarship->scholarship_name }}</p>
     </div>

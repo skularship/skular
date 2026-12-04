@@ -33,7 +33,7 @@
                                 title: @js(__('Yeay, kamu udah Pro!')),
                                 lines: [
                                     @js($pro_until ? __('Semua fitur Pro kebuka sampai :date.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) : __('Semua fitur Pro langsung kebuka.')),
-                                    @js(__('Mulai dari Vault: simpan berkasmu sekali, pakai buat semua beasiswa.')),
+                                    @js(__('Mulai dari Setoran Berkas: setor sekali, pakai buat semua beasiswa.')),
                                 ],
                                 badge: 'gift',
                                 cta: @js(__('Gas pakai Pro!')),

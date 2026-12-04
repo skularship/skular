@@ -60,7 +60,7 @@ test('the Premium page shows the Skular logo and a plain Pro check for the docum
 
     $this->get(route('premium'))->assertOk()
         ->assertSee('skular-logo.png', false)
-        ->assertSee('Vault dokumen')
+        ->assertSee('Setoran Berkas')
         ->assertDontSee('Sampai 50 dokumen');
 });
 
