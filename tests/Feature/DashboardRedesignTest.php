@@ -80,20 +80,22 @@ test('the path shows the three shared steps, the clouds and the steps of the cho
         'scholarship_id' => Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Jalan Lengkap'])->id,
     ]);
 
-    $this->actingAs($this->mentee)
-        ->get(route('dashboard'))
-        ->assertOk()
+    // Far locked steps fold into a stub by default; opening it shows every step in order.
+    $this->actingAs($this->mentee)->get(route('dashboard'))->assertOk()->assertSeeHtml('data-test="langkah-stub"');
+
+    Livewire::actingAs($this->mentee)->test(Dashboard::class)
+        ->set('show_all', true)
         ->assertSeeInOrder([
             'Ceritain Pengalaman Kamu',
             'Jadikan Cerita yang Nyambung',
             'Kamu, Mau Jadi Apa?',
             'Khusus Beasiswa Jalan Lengkap',
             'Persiapkan Berkasnya',
-            'Tulis Esai / Motlet-mu',
+            'Tulis Esai',
             'Siapkan Skor Bahasamu',
             'Latihan Wawancara',
-            'Kirim &amp; Catat Hasilnya',
-        ], false)
+            'Catat Hasilnya',
+        ])
         ->assertSeeHtml('data-test="daftar-path"')
         ->assertSeeHtml('data-test="path-clouds"');
 });

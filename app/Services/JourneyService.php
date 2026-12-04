@@ -668,11 +668,11 @@ class JourneyService implements JourneyServiceInterface
      * @param  bool  $open  Whether the leg is unlocked.
      * @param  string|null  $after  The leg that unlocks this one.
      * @param  bool  $shared  Whether the progress is shared by every scholarship.
-     * @return array{key: string, title: string, subtitle: string, why: string, inside: string, result: string, icon: string, progress: int, url: string, open: bool, after: string|null, shared: bool}
+     * @return array{key: string, title: string, subtitle: string, why: string, inside: string, result: string, example: string, icon: string, progress: int, url: string, open: bool, after: string|null, shared: bool}
      */
     private function leg(string $key, int $progress, string $url, bool $open, ?string $after, bool $shared): array
     {
-        /** @var array{title?: string, subtitle?: string, why?: string, inside?: string, result?: string, icon?: string} $text */
+        /** @var array{title?: string, subtitle?: string, why?: string, inside?: string, result?: string, example?: string, icon?: string} $text */
         $text = (array) config("journey.path.{$key}", []);
 
         return [
@@ -682,6 +682,7 @@ class JourneyService implements JourneyServiceInterface
             'why' => (string) ($text['why'] ?? ''),
             'inside' => (string) ($text['inside'] ?? ''),
             'result' => (string) ($text['result'] ?? ''),
+            'example' => (string) ($text['example'] ?? ''),
             'icon' => (string) ($text['icon'] ?? 'sparkles'),
             'progress' => max(0, $progress),
             'url' => $url,
