@@ -26,6 +26,25 @@ interface JourneyServiceInterface
     public function snapshot(User $user, ?Collection $applications = null): JourneySnapshot;
 
     /**
+     * Build the Daftar path for one scholarship (or none yet): shared story steps, then its own selection steps.
+     *
+     * @param  JourneySnapshot  $snapshot  The mentee's state.
+     * @param  ScholarshipApplication|null  $application  The scholarship the path is for, or null.
+     * @return array{needs_story: bool, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
+     */
+    public function path(JourneySnapshot $snapshot, ?ScholarshipApplication $application): array;
+
+    /**
+     * Build the Daftar path of every chosen scholarship with a fixed number of queries.
+     *
+     * @param  User  $user  The mentee.
+     * @param  JourneySnapshot  $snapshot  The mentee's state.
+     * @param  Collection<int, ScholarshipApplication>  $applications  The mentee's applications with scholarship.
+     * @return array<int, array{needs_story: bool, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}> Application id => path.
+     */
+    public function paths(User $user, JourneySnapshot $snapshot, Collection $applications): array;
+
+    /**
      * Start a new, empty experience.
      *
      * @param  User  $user  The mentee.

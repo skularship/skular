@@ -17,6 +17,8 @@
         </div>
     </x-ui.page-hero>
 
+    <x-journey.why step="cerita" class="mt-4" />
+
     @error('jagoan') <p class="mt-4 rounded-xl bg-coral-soft px-3 py-2 text-sm font-semibold text-coral-ink" role="alert">{{ $message }}</p> @enderror
 
     <ul class="mt-5 space-y-3">

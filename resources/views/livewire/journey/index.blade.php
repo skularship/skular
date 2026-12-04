@@ -40,6 +40,8 @@
         </div>
     </x-ui.page-hero>
 
+    <x-journey.why step="cerita" />
+
     <div class="grid gap-5 lg:grid-cols-[1fr_1.35fr]">
         <section class="sk-rise sk-rise-1 space-y-3" data-tour="collection">
             <div class="flex items-baseline justify-between">

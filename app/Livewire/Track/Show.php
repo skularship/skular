@@ -7,7 +7,9 @@ use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Contracts\XpServiceInterface;
+use App\Data\JourneySnapshot;
 use App\Enums\ApplicationStatus;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -26,6 +28,8 @@ use Livewire\Component;
 #[Title('Jalur beasiswa')]
 class Show extends Component
 {
+    use CelebratesSmallWins;
+
     /**
      * The mentee's application.
      */
@@ -67,6 +71,7 @@ class Show extends Component
         app(XpServiceInterface::class)->award($this->user(), 'submitted:'.$application->id, (int) config('journey.xp.submitted', 50));
         $this->confirming = false;
         $this->dispatch('sfx', name: 'success');
+        $this->smallWin(__('Pendaftaranmu tercatat. Semoga lolos!'));
     }
 
     /**
@@ -150,8 +155,17 @@ class Show extends Component
             ['key' => 'berkas', 'title' => __('Checklist berkas'), 'note' => __('Sebagian terisi otomatis'), 'value' => $berkas === [] ? 0 : (int) round($ready / count($berkas) * 100), 'label' => $ready.'/'.count($berkas), 'tone' => 'brand', 'url' => route('jalur.berkas', $application), 'icon' => null],
             ['key' => 'esai', 'title' => __('Esai'), 'note' => __('Bahan dari Profil Diri'), 'value' => $essay_total === 0 ? 0 : (int) round($essay_done / $essay_total * 100), 'label' => $essay_done.'/'.$essay_total, 'tone' => 'teal', 'url' => route('jalur.esai', $application), 'icon' => null],
             ['key' => 'tes', 'title' => __('Tes bahasa'), 'note' => __('Jadwal mundur dari tenggat'), 'value' => filled($application->test_score) ? 100 : 15, 'label' => filled($application->test_score) ? 'OK' : '', 'tone' => 'leaf', 'url' => route('jalur.tes', $application), 'icon' => 'clock'],
-            ['key' => 'wawancara', 'title' => __('Latihan wawancara'), 'note' => $essay_done >= $essay_total ? __('Pakai cerita jagoanmu') : __('Terbuka setelah esai'), 'value' => 0, 'label' => '', 'tone' => 'brand', 'url' => null, 'icon' => 'lock-closed'],
+            ['key' => 'wawancara', 'title' => __('Latihan wawancara'), 'note' => $snapshot->l3a_done ? __('Pakai cerita jagoanmu') : __('Terbuka setelah Arah'), 'value' => $this->interviewPercent($snapshot), 'label' => $snapshot->l3a_done ? $this->interviewPercent($snapshot).'%' : '', 'tone' => 'brand', 'url' => $snapshot->l3a_done ? route('journey.question', ['key' => 'wawancara.perkenalan']) : null, 'icon' => $snapshot->l3a_done ? null : 'lock-closed'],
         ];
+
+        // Only the selection steps this scholarship asks for (scholarships.requires_*).
+        $scholarship = $application->scholarship;
+        $steps = array_values(array_filter($steps, fn (array $step): bool => match ($step['key']) {
+            'esai' => $scholarship->requires_essay,
+            'tes' => $scholarship->requires_language_test,
+            'wawancara' => $scholarship->requires_interview,
+            default => true,
+        }));
 
         return view('livewire.track.show', [
             'application' => $application,
@@ -165,9 +179,21 @@ class Show extends Component
             'ready_to_submit' => $berkas !== [] && $ready === count($berkas),
             'passed' => ($results[end($stages) ?: ''] ?? '') === 'lolos',
             'failed' => in_array('tidak', $results, true),
-            'next_url' => $ready < count($berkas) ? route('jalur.berkas', $application) : route('jalur.esai', $application),
-            'next_label' => $ready < count($berkas) ? __('Lanjutkan checklist') : __('Tulis esai'),
+            'next_url' => $ready < count($berkas) || ! $scholarship->requires_essay ? route('jalur.berkas', $application) : route('jalur.esai', $application),
+            'next_label' => $ready < count($berkas) || ! $scholarship->requires_essay ? __('Lanjutkan checklist') : __('Tulis esai'),
             'is_pro' => app(EntitlementServiceInterface::class)->can($user, 'checklist'),
         ]);
+    }
+
+    /**
+     * Share of the interview practice questions the mentee answered.
+     *
+     * @return int 0-100.
+     */
+    private function interviewPercent(JourneySnapshot $snapshot): int
+    {
+        $progress = $snapshot->step_progress['l5'] ?? ['done' => 0, 'total' => 0];
+
+        return $progress['total'] > 0 ? (int) floor($progress['done'] / $progress['total'] * 100) : 0;
     }
 }

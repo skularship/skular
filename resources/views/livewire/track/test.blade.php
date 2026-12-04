@@ -14,6 +14,8 @@
         :sub="$closing ? __('Mundur dari :date', ['date' => $closing->locale('id')->translatedFormat('j F Y')]) : __('Mulai sekitar 3 bulan sebelum tenggat')"
     />
 
+    <x-journey.why step="tes" />
+
     <ol class="relative space-y-3 pl-8">
         @foreach ($plan as $index => $row)
             <li class="sk-rise sk-rise-{{ min(4, $index + 1) }} relative">

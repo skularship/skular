@@ -4,6 +4,7 @@ namespace App\Livewire\Journey;
 
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\JourneyExperience;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -20,6 +21,8 @@ use Livewire\Component;
 #[Title('Pilih jagoan')]
 class Jagoan extends Component
 {
+    use CelebratesSmallWins;
+
     /**
      * Chosen experience ids in order.
      *
@@ -97,6 +100,7 @@ class Jagoan extends Component
         }
 
         $this->dispatch('sfx', name: 'success');
+        $this->smallWin(__('Jagoanmu sudah terpilih!'));
         $this->redirectRoute('journey.index', navigate: true);
     }
 

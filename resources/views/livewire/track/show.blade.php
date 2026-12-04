@@ -13,7 +13,7 @@
                 <a href="{{ route('dashboard') }}" wire:navigate data-sfx="back" class="grid size-10 place-items-center rounded-xl bg-white/80 text-ink hover:bg-white" aria-label="{{ __('Kembali') }}"><x-icons.app-icon name="chevron-left" variant="m" class="size-5" /></a>
                 <x-ui.pill variant="navy">{{ $application->is_primary ? __('Jalur utama') : __('Jalur antre') }}</x-ui.pill>
             </div>
-            <p class="relative mt-4 font-display text-[13px] font-bold text-tangerine-ink">{{ __('Langkah 4 · Pakai ulang, daftar lagi') }}</p>
+            <p class="relative mt-4 font-display text-[13px] font-bold text-tangerine-ink">{{ __('Ringkasan jalur · catat kirim & hasilnya') }}</p>
             <h1 class="relative mt-1 text-[30px] leading-tight font-bold text-ink">{{ $scholarship->scholarship_name }}</h1>
             <p class="num relative mt-1 text-sm font-semibold text-tangerine-ink">
                 {{ $scholarship->level->getLabel() }}
@@ -59,6 +59,8 @@
             <x-actions.link-button size="xs" variant="outline" :href="route('profile.self')" wire:navigate>{{ __('Cek') }}</x-actions.link-button>
         </div>
     @endif
+
+    <x-journey.why step="kirim" />
 
     <div class="grid gap-5 lg:grid-cols-[1fr_330px]">
         <section class="space-y-2.5" data-tour="steps">
@@ -134,7 +136,7 @@
                     @if ($passed && $application->qualifiesForTwibbon())
                         <x-actions.link-button class="relative mt-4 w-full" :href="route('twibbon.show', $application)" wire:navigate icon-trailing="arrow-right">{{ __('Bagikan kabar baik') }}</x-actions.link-button>
                     @elseif ($failed)
-                        <x-actions.link-button class="mt-4 w-full" variant="outline" :href="route('profiling.recommendation')" wire:navigate>{{ __('Jalur berikutnya') }}</x-actions.link-button>
+                        <x-actions.link-button class="mt-4 w-full" variant="outline" :href="route('scholarships.index').'#rekomendasi'" wire:navigate>{{ __('Jalur berikutnya') }}</x-actions.link-button>
                     @endif
                 @endif
             </section>

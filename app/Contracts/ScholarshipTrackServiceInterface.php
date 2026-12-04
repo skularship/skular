@@ -49,6 +49,16 @@ interface ScholarshipTrackServiceInterface
     public function progressFor(User $user, Collection $applications, bool $profile_complete): array;
 
     /**
+     * Get what the Daftar path needs per Jalur (berkas ready, finished essay blocks) with a fixed number of queries.
+     *
+     * @param  User  $user  The mentee who owns every Jalur.
+     * @param  Collection<int, ScholarshipApplication>  $applications  The mentee's Jalur with scholarship.
+     * @param  bool  $profile_complete  Whether Profil Diri is complete.
+     * @return array<int, array{berkas_percent: int, essay_done: int}> Application id => summary.
+     */
+    public function pathSummaries(User $user, Collection $applications, bool $profile_complete): array;
+
+    /**
      * Get the saved essay blocks keyed by block key.
      *
      * @param  ScholarshipApplication  $application  The Jalur.

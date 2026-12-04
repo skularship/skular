@@ -16,9 +16,9 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * "Daftar", the mentee home (route dashboard), Duolingo style (revisi 2026-12-04): one banner for the main
- * scholarship, the five-Langkah path (Jejak & jagoan, SWOT & Ikigai, Merancang kontribusi, Menyusun esai,
- * Wawancara) and a few small side cards (streak/XP, chosen scholarships, next event, Pro).
+ * "Daftar", the mentee home (route dashboard), Duolingo style (revisi 2026-12-04): a switcher card of the chosen
+ * scholarships ("Lagi kamu kejar"), the path of the selected one (JourneyService::path(): shared story steps, a
+ * cloud divider, then only the selection steps that scholarship asks for) and a few small side cards.
  *
  * The old module curriculum (Fase/Modul, /roadmap, /library) is no longer part of the mentee flow; every
  * state shown here comes from JourneyService (Kenali diri answers, essay blocks) and the mentee's own Jalur.
@@ -42,10 +42,16 @@ class Dashboard extends Component
         // Ordered by deadline; the main scholarship is the one the mentee marked as primary.
         $queue = $application_service->orderedApplications($user);
         $primary = $application_service->activeApplicationFrom($queue);
+        $snapshot = $journey->snapshot($user, $queue);
+
+        // One path per chosen scholarship: the switcher shows each one's progress, the page draws the primary.
+        $paths = $journey->paths($user, $snapshot, $queue);
 
         return view('livewire.dashboard', [
             'user' => $user,
-            'journey' => $journey->snapshot($user, $queue),
+            'journey' => $snapshot,
+            'path' => $primary !== null ? ($paths[$primary->id] ?? $journey->path($snapshot, $primary)) : $journey->path($snapshot, null),
+            'paths' => $paths,
             'queue' => $queue,
             'primary' => $primary,
             'selected_count' => $queue->count(),
@@ -53,6 +59,21 @@ class Dashboard extends Component
             'premium' => $this->premiumCard($user, $pricing),
             'next_event' => $events->nextFor($user),
         ]);
+    }
+
+    /**
+     * Switch the scholarship the path is drawn for ("Lagi kamu kejar"). The choice is kept as the primary
+     * scholarship, so Daftar always opens on the last one the mentee picked.
+     *
+     * @param  int  $application_id  One of the mentee's own applications.
+     */
+    public function switchTo(int $application_id, ScholarshipApplicationServiceInterface $application_service): void
+    {
+        $application = $this->user()->scholarshipApplications()->findOrFail($application_id);
+
+        $application_service->setPrimary($this->user(), $application);
+
+        $this->dispatch('sfx', name: 'select');
     }
 
     /**

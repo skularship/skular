@@ -4,6 +4,7 @@ namespace App\Livewire\Checklist;
 
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\VaultServiceInterface;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\ChecklistItem;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
@@ -18,6 +19,8 @@ use Livewire\Component;
 #[Title('Checklist Berkas')]
 class Show extends Component
 {
+    use CelebratesSmallWins;
+
     public ScholarshipApplication $application;
 
     public string $new_label = '';
@@ -40,6 +43,10 @@ class Show extends Component
     {
         $item = $this->item($item_id, $entitlements);
         $item->update(['is_done' => ! $item->is_done]);
+
+        if ($item->is_done) {
+            $this->smallWin(__('Satu berkas siap!'));
+        }
     }
 
     /**

@@ -4,6 +4,7 @@ namespace App\Livewire\Track;
 
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Track\Concerns\LoadsOwnApplication;
 use App\Models\ScholarshipApplication;
 use Illuminate\Contracts\View\View;
@@ -20,6 +21,7 @@ use Livewire\Component;
 #[Title('Tes bahasa')]
 class Test extends Component
 {
+    use CelebratesSmallWins;
     use LoadsOwnApplication;
 
     /**
@@ -60,6 +62,7 @@ class Test extends Component
         }
 
         $this->dispatch('sfx', name: 'success');
+        $this->smallWin(__('Skor tesmu tercatat!'));
     }
 
     /**

@@ -30,8 +30,6 @@ final readonly class JourneySnapshot
      * @param  int  $xp  Total XP.
      * @param  string  $badge  Badge for the XP.
      * @param  int  $streak  Days in a row with progress.
-     * @param  array<int, array{key: string, number: int, title: string, subtitle: string, progress: int, url: string, icon: string, state: string}>  $legs  The five Langkah of the Daftar path (state: done | current | open | locked).
-     * @param  int  $current_leg  Index of the leg in focus ("current"), or the last leg when every leg is done.
      * @param  array{title: string, note: string, url: string, label: string, icon: string}  $next_action  The one next step.
      */
     public function __construct(
@@ -51,8 +49,6 @@ final readonly class JourneySnapshot
         public int $xp,
         public string $badge,
         public int $streak,
-        public array $legs,
-        public int $current_leg,
         public array $next_action,
     ) {}
 
@@ -81,8 +77,6 @@ final readonly class JourneySnapshot
             xp: $this->xp,
             badge: $this->badge,
             streak: $this->streak,
-            legs: $this->legs,
-            current_leg: $this->current_leg,
             next_action: $next_action,
         );
     }
