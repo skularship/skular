@@ -48,6 +48,7 @@ test('recommendations only list scholarships that fit the mentee, above the rest
     ]);
 
     $component = Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('showEverything')
         ->assertSeeHtml('data-test="recommendation-section"')
         ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Dalam Negeri Uji', 'Semua beasiswa', 'Beasiswa Luar Negeri Uji']);
 
@@ -59,7 +60,7 @@ test('recommendations are hidden while searching or filtering', function () {
     fittingScholarship(['scholarship_name' => 'Beasiswa Saat Filter']);
 
     Livewire::actingAs($this->mentee)->test(Index::class)
-        ->set('level', EducationLevel::S1->value)
+        ->set('search', 'Saat Filter')
         ->assertDontSeeHtml('data-test="recommendation-section"')
         ->assertSee('Hasil pencarian')
         ->assertSee('Beasiswa Saat Filter');

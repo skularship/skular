@@ -222,7 +222,7 @@ class ScholarshipForm
                                     ->afterOrEqual(fn (Get $get): ?string => filled($get('opening_date')) ? 'opening_date' : null)
                                     ->validationMessages(['after_or_equal' => 'Tanggal verifikasi tidak boleh sebelum tanggal dibuka.']),
                                 Textarea::make('note')
-                                    ->label('Catatan tim (dibaca AI saat menyusun tahapan, tidak tampil ke mentee)')
+                                    ->label('Catatan (tampil di halaman detail beasiswa dan dibaca AI saat menyusun tahapan)')
                                     ->rows(3)
                                     ->columnSpanFull(),
                             ])

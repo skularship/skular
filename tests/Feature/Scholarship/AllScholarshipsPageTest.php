@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\EducationLevel;
+use App\Enums\FundingType;
 use App\Enums\LocationScope;
 use App\Livewire\Scholarships\Index;
 use App\Livewire\Scholarships\Show;
@@ -47,6 +48,7 @@ test('closed scholarships are hidden by default and revealed on request', functi
 
     Livewire::actingAs($this->mentee)
         ->test(Index::class)
+        ->call('showEverything')
         ->assertDontSee('Beasiswa Ditutup Uji')
         ->set('include_closed', true)
         ->assertSee('Beasiswa Ditutup Uji');
@@ -183,17 +185,15 @@ test('an already selected scholarship shows the continue call to action', functi
         ->assertSee('Lanjutkan Persiapan');
 });
 
-test('the catalog scope filter also offers funding categories and filters by them', function () {
-    $mentee = User::factory()->profiled()->create();
+test('funding has its own filter apart from the study destination', function () {
+    Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Dana Penuh', 'scope' => LocationScope::Penuh, 'funding_type' => FundingType::Penuh]);
+    Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Dana Parsial', 'scope' => LocationScope::Parsial, 'funding_type' => FundingType::Parsial]);
 
-    Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Dana Penuh', 'scope' => LocationScope::Penuh]);
-    Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Dana Parsial', 'scope' => LocationScope::Parsial]);
-
-    Livewire::actingAs($mentee)
+    Livewire::actingAs(User::factory()->create())
         ->test(Index::class)
-        ->assertSeeHtml('value="Penuh"')
-        ->assertSeeHtml('value="dalam_negeri"')
-        ->set('scope', LocationScope::Penuh->value)
+        ->assertSeeHtml('data-test="funding-penuh"')
+        ->assertDontSeeHtml('value="Penuh"')
+        ->set('funding', FundingType::Penuh->value)
         ->assertSee('Beasiswa Dana Penuh')
         ->assertDontSee('Beasiswa Dana Parsial');
 });
@@ -226,7 +226,7 @@ test('the catalog works without profiling and offers a visible clear-filter butt
         ->assertOk()
         ->assertSee('Beasiswa Tanpa Profil');
 
-    Livewire::actingAs($this->mentee)
+    Livewire::actingAs(User::factory()->create())
         ->test(Index::class)
         ->assertDontSeeHtml('data-test="clear-filters"')
         ->set('level', EducationLevel::S2->value)

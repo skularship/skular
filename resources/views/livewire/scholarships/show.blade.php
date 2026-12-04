@@ -1,6 +1,25 @@
+{{-- Scholarship detail (App\Livewire\Scholarships\Show), revisi 2026-12-05: a visual board instead of a text page.
+     1. Hero: card image, name, benefit line, deadline ring and the add/continue button.
+     2. "Sekilas": big tiles (pendanaan, jenjang, cakupan, kuota, dibuka/ditutup).
+     3. Syarat: requirement chips grouped (tes, dokumen, seleksi) plus IPK/usia/SKTM tiles.
+     4. Tahapan seleksi: the special steps (team or AI, shown the same) as a timeline.
+     Then the match reasons, benefits, values, note and "Informasi Tidak Akurat?". --}}
 @php
     $days = $scholarship->daysRemaining();
-    $urgent = $scholarship->isOpen() && $days !== null && $days <= 14;
+    $is_open = $scholarship->isOpen();
+    $urgent = $is_open && $days !== null && $days <= 14;
+    $benefit = $scholarship->benefitLine();
+    $total_days = ($scholarship->opening_date && $scholarship->closing_date) ? max(1, (int) $scholarship->opening_date->diffInDays($scholarship->closing_date)) : null;
+    $time_left = ($total_days !== null && $days !== null) ? (int) round(min(1, $days / $total_days) * 100) : null;
+    $tiles = array_filter([
+        ['icon' => 'banknotes', 'label' => __('Pendanaan'), 'value' => $scholarship->funding_type?->label(), 'tone' => 'leaf'],
+        ['icon' => 'academic-cap', 'label' => __('Jenjang'), 'value' => $scholarship->level->label(), 'tone' => 'ocean'],
+        ['icon' => 'globe-alt', 'label' => __('Cakupan'), 'value' => $scholarship->scope?->isStudyDestination() ? $scholarship->scope->label() : null, 'tone' => 'mist'],
+        ['icon' => 'map-pin', 'label' => __('Lokasi'), 'value' => $scholarship->location, 'tone' => 'dawn'],
+        ['icon' => 'users', 'label' => __('Perkiraan kuota'), 'value' => $scholarship->estimated_quota ? number_format($scholarship->estimated_quota, 0, ',', '.') : null, 'tone' => 'coral'],
+        ['icon' => 'calendar-days', 'label' => __('Dibuka'), 'value' => $scholarship->opening_date?->translatedFormat('d M Y'), 'tone' => 'sunrise'],
+    ], fn (array $tile): bool => filled($tile['value']));
+    $requirement_groups = collect($scholarship->requirements())->groupBy(fn ($tag): string => $tag->group());
 @endphp
 
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
@@ -10,94 +29,51 @@
         </x-actions.link-button>
 
         <x-actions.link-button :href="route('dashboard')" wire:navigate variant="ghost" iconTrailing="arrow-right">
-            {{ __('Dashboard') }}
+            {{ __('Daftar') }}
         </x-actions.link-button>
     </div>
 
-    <section class="sk-rise relative overflow-hidden rounded-[28px] bg-brand-teal-deep p-6 text-white sm:p-8" data-test="scholarship-detail">
-
-        <div class="relative z-10 flex flex-col gap-5">
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                    <x-icons.app-icon name="academic-cap" class="size-3.5" />
-                    {{ $scholarship->level->label() }}
-                </span>
-
-                <span @class([
-                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold',
-                    'bg-brand-amber text-brand-ink' => $scholarship->isOpen(),
-                    'bg-white/20 text-white' => ! $scholarship->isOpen(),
-                ])>
-                    {{ $scholarship->status->label() }}
-                </span>
-
-                @if ($scholarship->scope)
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                        <x-icons.app-icon :name="$scholarship->scope->isStudyDestination() ? 'globe-alt' : 'banknotes'" class="size-3.5" />
-                        {{ $scholarship->scope->label() }}
-                    </span>
-                @endif
-
+    <section class="sk-grad-ocean relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail">
+        <div class="relative h-36 overflow-hidden sm:h-44">
+            <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
+            <span class="absolute inset-0 bg-brand-teal-deep/30" aria-hidden="true"></span>
+            <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
+                <span @class(['rounded-full px-3 py-1 font-display text-xs font-extrabold', 'bg-brand-gold text-brand-ink' => $is_open, 'bg-white/85 text-brand-ink' => ! $is_open])>{{ $scholarship->status->label() }}</span>
                 @if ($urgent)
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-red-400/90 px-3 py-1 text-xs font-bold text-red-950">
-                        <x-icons.app-icon name="fire" class="size-3.5" />
-                        {{ trans_choice(':count hari lagi|:count hari lagi', $days, ['count' => $days]) }}
-                    </span>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-coral px-3 py-1 font-display text-xs font-extrabold text-white"><x-icons.app-icon name="fire" class="size-3.5" />{{ __(':count hari lagi', ['count' => $days]) }}</span>
+                @endif
+            </div>
+        </div>
+
+        <div class="relative flex flex-col gap-5 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+            <div class="min-w-0">
+                <h1 class="text-[1.75rem] leading-tight font-black break-words sm:text-4xl">{{ $scholarship->scholarship_name }}</h1>
+                @if (filled($scholarship->institution))
+                    <p class="mt-1 text-sm text-white/80">{{ $scholarship->institution }}</p>
+                @endif
+                @if ($benefit)
+                    <p class="mt-3 inline-flex items-center gap-2 rounded-2xl bg-white/15 px-3.5 py-2 font-display text-base font-extrabold text-brand-gold" data-test="detail-benefit">
+                        <x-icons.app-icon name="gift" class="size-5" />{{ $benefit }}
+                    </p>
                 @endif
             </div>
 
-            <div class="flex items-center gap-4 sm:gap-5">
-                <div class="size-20 shrink-0 overflow-hidden rounded-3xl bg-white/90 shadow-card ring-2 ring-white/30 sm:size-24">
-                    <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $scholarship->isOpen()" />
-                </div>
-
-                <div class="min-w-0">
-                    <h1 class="text-3xl font-extrabold break-words sm:text-4xl">{{ $scholarship->scholarship_name }}</h1>
-                    @if (filled($scholarship->institution))
-                        <p class="mt-1.5 text-sm text-white/80 sm:text-base">{{ $scholarship->institution }}</p>
-                    @endif
+            <div class="flex shrink-0 items-center gap-3 rounded-[22px] bg-white/12 px-4 py-3" data-test="deadline-ring">
+                <x-ui.ring-progress :value="$time_left ?? ($is_open ? 100 : 0)" :size="64" :stroke="7" tone="gold" :label="__('Sisa waktu pendaftaran')">
+                    <span class="num text-sm font-black text-white">{{ $days ?? '-' }}</span>
+                </x-ui.ring-progress>
+                <div>
+                    <p class="font-display text-xs font-bold text-white/75">{{ __('Ditutup') }}</p>
+                    <p class="font-display text-sm font-extrabold">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
+                    <p class="text-xs text-white/75">{{ $days === null ? __('tanpa tenggat') : __(':days hari lagi', ['days' => $days]) }}</p>
                 </div>
             </div>
+        </div>
 
-            <div class="flex flex-wrap gap-2">
-                @if ($scholarship->location)
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-xs font-medium text-white">
-                        <x-icons.app-icon name="map-pin" class="size-3.5" />
-                        {{ $scholarship->location }}
-                    </span>
-                @endif
-                @if ($scholarship->estimated_quota)
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-xs font-medium text-white">
-                        <x-icons.app-icon name="users" class="size-3.5" />
-                        {{ __('Kuota :quota', ['quota' => $scholarship->estimated_quota]) }}
-                    </span>
-                @endif
-                @if ($scholarship->cluster)
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-xs font-medium text-white">
-                        <x-icons.app-icon name="sparkles" class="size-3.5" />
-                        {{ $scholarship->cluster->label }}
-                    </span>
-                @endif
-            </div>
-
-            <div class="grid gap-3 sm:grid-cols-3">
-                <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                    <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Dibuka') }}</p>
-                    <p class="mt-0.5 text-sm font-bold text-white">{{ $scholarship->opening_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
-                </div>
-                <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                    <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Ditutup') }}</p>
-                    <p class="mt-0.5 text-sm font-bold text-white">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
-                </div>
-                <div class="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-                    <p class="text-[0.6875rem] font-semibold text-white/70">{{ __('Sisa hari') }}</p>
-                    <p class="mt-0.5 text-sm font-bold text-white">{{ $days === null ? '—' : __(':days hari', ['days' => $days]) }}</p>
-                </div>
-            </div>
-
+        <div class="relative flex flex-col gap-3 border-t border-white/15 px-6 py-5 sm:px-8">
             @if ($application)
-                <x-feedback.callout variant="success" :heading="__('Beasiswa ini sudah ada di daftarmu')" data-test="already-selected">
-                    {{ __('Status: :status. Lanjutkan persiapan dan kerjakan modulnya.', ['status' => $application->status->label()]) }}
+                <x-feedback.callout variant="success" :heading="__('Beasiswa ini sudah ada di Pilihanku')" data-test="already-selected">
+                    {{ __('Status: :status. Lanjutkan persiapannya di Daftar.', ['status' => $application->status->label()]) }}
                 </x-feedback.callout>
             @endif
 
@@ -112,7 +88,7 @@
                     <x-actions.link-button :href="route('dashboard')" wire:navigate iconTrailing="arrow-right" data-test="continue-preparation">
                         {{ __('Lanjutkan Persiapan') }}
                     </x-actions.link-button>
-                @elseif (! $scholarship->isOpen())
+                @elseif (! $is_open)
                     <x-actions.button type="button" disabled icon="lock-closed">
                         {{ __('Pendaftaran ditutup') }}
                     </x-actions.button>
@@ -121,27 +97,14 @@
                         {{ __('Kuota :count beasiswa penuh', ['count' => $max_selections]) }}
                     </x-actions.button>
                 @else
-                    <x-actions.button
-                        type="button"
-                        icon="plus"
-                        wire:click="addToSelection"
-                        loading="scholarship.save"
-                        data-test="add-selection"
-                    >
-                        {{ __('Tambah ke pilihan beasiswa') }}
+                    <x-actions.button type="button" icon="plus" wire:click="addToSelection" loading="scholarship.save" data-test="add-selection">
+                        {{ __('Masukkan ke Pilihanku') }}
                     </x-actions.button>
-                    <span class="text-xs text-white/80">
-                        {{ __('Sisa :count slot pilihan.', ['count' => $remaining_slots]) }}
-                    </span>
+                    <span class="text-xs text-white/80">{{ __('Sisa :count slot pilihan.', ['count' => $remaining_slots]) }}</span>
                 @endif
 
                 @if (filled($scholarship->link))
-                    <a
-                        href="{{ $scholarship->link }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
-                    >
+                    <a href="{{ $scholarship->link }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border-2 border-white/40 px-4 py-2 font-display text-sm font-extrabold text-white transition hover:bg-white/10">
                         <x-icons.app-icon name="arrow-up-right" class="size-4" />
                         {{ __('Situs resmi') }}
                     </a>
@@ -149,6 +112,90 @@
             </div>
         </div>
     </section>
+
+    {{-- Sekilas: the facts as big tiles. --}}
+    @if ($tiles !== [])
+        <section aria-label="{{ __('Sekilas') }}" class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-test="detail-tiles">
+            @foreach ($tiles as $tile)
+                <div class="sk-card flex items-center gap-3 border border-brand-line bg-white p-4">
+                    <span @class(['grid size-12 shrink-0 place-items-center rounded-2xl', 'sk-grad-'.$tile['tone'], 'text-white' => ! in_array($tile['tone'], ['sunrise', 'mist', 'dawn'], true), 'text-brand-ink' => in_array($tile['tone'], ['sunrise', 'mist', 'dawn'], true)])>
+                        <x-icons.app-icon :name="$tile['icon']" class="size-6" />
+                    </span>
+                    <div class="min-w-0">
+                        <p class="font-display text-xs font-bold text-zinc-500">{{ $tile['label'] }}</p>
+                        <p class="truncate font-display text-base font-extrabold text-brand-ink">{{ $tile['value'] }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </section>
+    @endif
+
+    {{-- Syarat --}}
+    <x-ui.card class="flex flex-col gap-4" data-test="requirements">
+        <div class="flex items-center gap-3">
+            <x-ui.icon-badge icon="clipboard-document-check" tone="peach" />
+            <h2 class="text-lg font-black text-brand-ink">{{ __('Persyaratan') }}</h2>
+        </div>
+
+        <dl class="grid grid-cols-3 gap-2.5">
+            <div class="rounded-2xl bg-brand-cream px-3 py-3 text-center">
+                <dt class="text-xs text-zinc-500">{{ __('IPK minimum') }}</dt>
+                <dd class="num mt-0.5 font-display text-lg font-black text-brand-ink">{{ $scholarship->minimumGpa() === null ? __('Tidak ada') : number_format($scholarship->minimumGpa(), 2) }}</dd>
+            </div>
+            <div class="rounded-2xl bg-brand-cream px-3 py-3 text-center">
+                <dt class="text-xs text-zinc-500">{{ __('Usia maksimal') }}</dt>
+                <dd class="num mt-0.5 font-display text-lg font-black text-brand-ink">{{ $scholarship->maximum_age === null ? __('Tidak ada') : __(':age th', ['age' => $scholarship->maximum_age]) }}</dd>
+            </div>
+            <div class="rounded-2xl bg-brand-cream px-3 py-3 text-center">
+                <dt class="text-xs text-zinc-500">{{ __('Wajib SKTM/KHI') }}</dt>
+                <dd class="mt-0.5 font-display text-lg font-black text-brand-ink">{{ $scholarship->sktm_require ? __('Ya') : __('Tidak') }}</dd>
+            </div>
+        </dl>
+
+        @foreach ($requirement_groups as $group => $tags)
+            <div>
+                <p class="font-display text-xs font-bold text-zinc-500">{{ $group }}</p>
+                <div class="mt-1.5 flex flex-wrap gap-1.5">
+                    @foreach ($tags as $tag)
+                        <span class="inline-flex items-center gap-1 rounded-full bg-sky-soft px-3 py-1 font-display text-[0.8125rem] font-bold text-sky-ink"><x-icons.app-icon name="check" class="size-3.5" />{{ $tag->label() }}</span>
+                    @endforeach
+                </div>
+            </div>
+        @endforeach
+
+        @if ($scholarship->verification_date)
+            <p class="text-xs text-zinc-500">{{ __('Tanggal verifikasi: :date', ['date' => $scholarship->verification_date->translatedFormat('d M Y')]) }}</p>
+        @endif
+    </x-ui.card>
+
+    {{-- Tahapan seleksi: special steps; a scholarship still being studied says when they appear. --}}
+    @if ($scholarship->steps->isNotEmpty())
+        <x-ui.card class="flex flex-col gap-4" data-test="detail-steps">
+            <div class="flex items-center gap-3">
+                <x-ui.icon-badge icon="map" tone="teal" />
+                <h2 class="text-lg font-black text-brand-ink">{{ __('Tahapan seleksi') }}</h2>
+            </div>
+            <ol class="relative space-y-4 border-s-2 border-dashed border-brand-line ps-6">
+                @foreach ($scholarship->steps as $step)
+                    <li class="relative">
+                        <span class="sk-grad-ocean absolute top-0 -left-[37px] grid size-6 place-items-center rounded-full text-white ring-4 ring-white"><span class="num font-display text-xs font-black">{{ $loop->iteration }}</span></span>
+                        <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ $step->title }}</p>
+                        @if ($step->timing)
+                            <p class="text-xs text-zinc-500">{{ $step->timing }}</p>
+                        @endif
+                        @if ($step->body)
+                            <x-ui.more :text="$step->body" class="mt-0.5 text-sm text-zinc-700" />
+                        @endif
+                    </li>
+                @endforeach
+            </ol>
+        </x-ui.card>
+    @elseif (! $scholarship->isLearned())
+        <div class="flex items-center gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4" data-test="detail-steps-soon">
+            <x-icons.app-icon name="sparkles" class="size-5 shrink-0 text-brand-orange" />
+            <p class="text-sm text-zinc-600">{{ __('Tahapan seleksi beasiswa ini disusun begitu kamu memasukkannya ke Pilihanku.') }}</p>
+        </div>
+    @endif
 
     {{-- Match label and reasons for the signed-in mentee (moved off the recommendation card). Label only, never the score. --}}
     @if ($match)
@@ -164,7 +211,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <x-ui.icon-badge icon="sparkles" tone="teal" />
-                    <h2 class="text-lg font-bold text-zinc-900">{{ __('Kecocokan dengan profilmu') }}</h2>
+                    <h2 class="text-lg font-black text-brand-ink">{{ __('Kecocokan dengan profilmu') }}</h2>
                 </div>
 
                 <x-ui.pill :variant="$tier_variant" icon="sparkles">{{ $match->tier->label() }}</x-ui.pill>
@@ -192,7 +239,7 @@
         <x-ui.card variant="amber" class="flex flex-col gap-4" data-test="key-benefits">
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="gift" tone="amber" />
-                <h2 class="text-lg font-bold text-zinc-900">{{ __('Benefit Utama') }}</h2>
+                <h2 class="text-lg font-black text-brand-ink">{{ __('Benefit Utama') }}</h2>
             </div>
 
             <ul class="grid gap-2 sm:grid-cols-2">
@@ -210,7 +257,7 @@
         <x-ui.card class="flex flex-col gap-3" data-test="values-sought">
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="sparkles" tone="teal" />
-                <h2 class="text-lg font-bold text-zinc-900">{{ __('Nilai yang Dicari') }}</h2>
+                <h2 class="text-lg font-black text-brand-ink">{{ __('Nilai yang Dicari') }}</h2>
             </div>
 
             <p class="text-sm text-zinc-500">
@@ -225,41 +272,9 @@
         </x-ui.card>
     @endif
 
-    <x-ui.card class="flex flex-col gap-4">
-        <div class="flex items-center gap-3">
-            <x-ui.icon-badge icon="clipboard-document-check" tone="peach" />
-            <h2 class="text-lg font-bold text-zinc-900">{{ __('Persyaratan') }}</h2>
-        </div>
-
-        <dl class="grid gap-3 sm:grid-cols-2">
-            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3">
-                <dt class="text-sm text-zinc-500">{{ __('IPK minimum') }}</dt>
-                <dd class="text-sm font-bold text-zinc-800">
-                    {{ $scholarship->minimumGpa() === null ? __('Tidak ada') : number_format($scholarship->minimumGpa(), 2) }}
-                </dd>
-            </div>
-            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3">
-                <dt class="text-sm text-zinc-500">{{ __('Usia maksimal') }}</dt>
-                <dd class="text-sm font-bold text-zinc-800">
-                    {{ $scholarship->maximum_age === null ? __('Tidak ada') : __(':age tahun', ['age' => $scholarship->maximum_age]) }}
-                </dd>
-            </div>
-            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3">
-                <dt class="text-sm text-zinc-500">{{ __('Wajib SKTM/KHI') }}</dt>
-                <dd class="text-sm font-bold text-zinc-800">{{ $scholarship->sktm_require ? __('Ya') : __('Tidak') }}</dd>
-            </div>
-            <div class="flex items-center justify-between rounded-2xl bg-zinc-50 px-4 py-3">
-                <dt class="text-sm text-zinc-500">{{ __('Tanggal verifikasi') }}</dt>
-                <dd class="text-sm font-bold text-zinc-800">
-                    {{ $scholarship->verification_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}
-                </dd>
-            </div>
-        </dl>
-    </x-ui.card>
-
     @if (filled($scholarship->note))
         <x-ui.card variant="teal" class="flex flex-col gap-2">
-            <h2 class="text-lg font-bold text-zinc-900">{{ __('Catatan') }}</h2>
+            <h2 class="text-lg font-black text-brand-ink">{{ __('Catatan') }}</h2>
             <p class="text-sm leading-relaxed whitespace-pre-line text-zinc-600">{{ $scholarship->note }}</p>
         </x-ui.card>
     @endif
@@ -282,7 +297,7 @@
     <x-overlay.modal name="report-info" model="show_report_modal" class="max-w-lg" focusable>
         <form wire:submit="submitReport" class="flex flex-col gap-4" data-test="report-form">
             <div class="pe-8">
-                <h2 class="text-lg font-bold text-zinc-900">{{ __('Laporkan informasi tidak akurat') }}</h2>
+                <h2 class="text-lg font-black text-brand-ink">{{ __('Laporkan informasi tidak akurat') }}</h2>
                 <p class="mt-1 text-sm text-zinc-600">
                     {{ __('Ceritakan bagian mana yang menurutmu salah di halaman :name. Tim Skular akan mengeceknya sebelum mengubah data.', ['name' => $scholarship->scholarship_name]) }}
                 </p>

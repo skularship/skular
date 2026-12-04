@@ -5,7 +5,9 @@
      3. "Rekomendasi": matches for Profil Diri with a gradient border (hidden while searching or filtering), or the
         "Cari beasiswa yang cocok untukku" card before profiling;
      4. every other scholarship, nine per page.
-     The round check on each card moves it in or out of Pilihanku with an out/in animation (x-scholarships.pick-card). --}}
+     The round check on each card moves it in or out of Pilihanku with an out/in animation (x-scholarships.pick-card).
+     Revisi 2026-12-05: the profile filters are on when the page opens ("Sesuai profilmu" chips, "Lihat semua"),
+     Pendanaan and Syarat filters, sorts by benefit and requirements, and "Sesuaikan ulang" (back to profiling). --}}
 @php
     $filter_count = count($active_filters) + ($sort !== 'deadline' ? 1 : 0);
 @endphp
@@ -37,9 +39,16 @@
                 <p class="mt-1 text-[0.9375rem] text-zinc-600"><x-edit.text key="ui:beasiswa.subtitle" :default="__('Centang sampai 5. Tiap beasiswa langsung dapat jalan persiapannya sendiri di Daftar.')" :label="__('Beasiswa: subjudul halaman')" /></p>
             </div>
 
-            <x-ui.pill :variant="$at_limit ? 'warning' : 'success'" icon="check-badge" data-test="selection-count">
-                {{ __(':count dari :max beasiswa dipilih', ['count' => $selected_count, 'max' => $max_selections]) }}
-            </x-ui.pill>
+            <div class="flex flex-wrap items-center gap-2">
+                <x-ui.pill :variant="$at_limit ? 'warning' : 'success'" icon="check-badge" data-test="selection-count">
+                    {{ __(':count dari :max beasiswa dipilih', ['count' => $selected_count, 'max' => $max_selections]) }}
+                </x-ui.pill>
+                @if ($has_profile)
+                    <a href="{{ route('profiling') }}" wire:navigate class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1 font-display text-[0.8125rem] font-extrabold text-brand-ink transition hover:border-brand-teal/50" data-test="reprofile">
+                        <x-icons.app-icon name="arrow-path" class="size-4 text-brand-teal" />{{ __('Sesuaikan ulang') }}
+                    </a>
+                @endif
+            </div>
         </div>
 
         <div class="relative flex items-center gap-2" data-tour="scholarship-filters">
@@ -108,15 +117,37 @@
                     </div>
                 </fieldset>
 
-                <label class="mt-4 block">
-                    <span class="sk-label">{{ __('Cakupan') }}</span>
-                    <select wire:model.live="scope" class="sk-field mt-2 block h-11 w-full font-sans font-normal">
-                        <option value="">{{ __('Semua cakupan') }}</option>
+                <fieldset class="mt-4">
+                    <legend class="sk-label">{{ __('Cakupan') }}</legend>
+                    <div class="mt-2 flex flex-wrap gap-2">
                         @foreach ($scopes as $option)
-                            <option value="{{ $option->value }}">{{ $option->label() }}</option>
+                            <button type="button" wire:click="$set('scope', '{{ $scope === $option->value ? '' : $option->value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-brand-teal bg-brand-teal text-white' => $scope === $option->value, 'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $scope !== $option->value]) data-sfx="select">{{ $option->label() }}</button>
                         @endforeach
-                    </select>
-                </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="mt-4">
+                    <legend class="sk-label">{{ __('Pendanaan') }}</legend>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        @foreach ($fundings as $option)
+                            <button type="button" wire:click="$set('funding', '{{ $funding === $option->value ? '' : $option->value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-leaf bg-leaf text-white' => $funding === $option->value, 'border-brand-line bg-white text-brand-ink hover:border-leaf/50' => $funding !== $option->value]) data-sfx="select" data-test="funding-{{ $option->value }}">{{ $option->label() }}</button>
+                        @endforeach
+                    </div>
+                </fieldset>
+
+                <fieldset class="mt-4" data-test="requirement-filter">
+                    <legend class="sk-label">{{ __('Syarat') }}</legend>
+                    <p class="text-xs text-zinc-500">{{ __('Tampilkan beasiswa yang meminta salah satu syarat ini.') }}</p>
+                    @foreach ($requirement_groups as $group => $tags)
+                        <p class="mt-2.5 font-display text-xs font-bold text-zinc-500">{{ $group }}</p>
+                        <div class="mt-1 flex flex-wrap gap-1.5">
+                            @foreach ($tags as $tag)
+                                @php $on = in_array($tag->value, $requirements, true); @endphp
+                                <button type="button" wire:click="toggleRequirement('{{ $tag->value }}')" @class(['rounded-full border-2 px-3 py-1 font-display text-[0.8125rem] font-bold transition', 'border-sky bg-sky text-white' => $on, 'border-brand-line bg-white text-brand-ink hover:border-sky/50' => ! $on]) data-sfx="select" data-test="req-{{ $tag->value }}">{{ $tag->label() }}</button>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </fieldset>
 
                 <label class="mt-4 block">
                     <span class="sk-label">{{ __('Lokasi') }}</span>
@@ -131,8 +162,8 @@
                 <fieldset class="mt-4">
                     <legend class="sk-label">{{ __('Urutkan') }}</legend>
                     <div class="mt-2 flex flex-wrap gap-2">
-                        @foreach (['deadline' => __('Deadline terdekat'), 'name' => __('Nama A-Z')] as $value => $label)
-                            <button type="button" wire:click="$set('sort', '{{ $value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-brand-teal bg-brand-teal text-white' => $sort === $value, 'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort !== $value]) data-sfx="select">{{ $label }}</button>
+                        @foreach ($sorts as $value => $label)
+                            <button type="button" wire:click="$set('sort', '{{ $value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-brand-teal bg-brand-teal text-white' => $sort === $value, 'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort !== $value]) data-sfx="select" data-test="sort-{{ $value }}">{{ __($label) }}</button>
                         @endforeach
                     </div>
                 </fieldset>
@@ -151,18 +182,29 @@
             </div>
         </div>
 
-        @if ($active_filters !== [])
+        @if ($active_filters !== [] || ($has_profile_filters && ! $on_profile))
             <div class="flex flex-wrap items-center gap-2" data-test="active-filters">
+                @if ($on_profile)
+                    <span class="inline-flex items-center gap-1 font-display text-[0.8125rem] font-bold text-zinc-500" data-test="profile-filters"><x-icons.app-icon name="user-circle" class="size-4 text-brand-teal" />{{ __('Sesuai profilmu:') }}</span>
+                @endif
                 @foreach ($active_filters as $chip)
                     <button type="button" wire:click="clearFilter('{{ $chip['property'] }}')" class="sk-fade-up inline-flex items-center gap-1.5 rounded-full bg-brand-teal-soft px-3 py-1 font-display text-[0.8125rem] font-bold text-brand-teal-deep hover:bg-brand-teal/20" data-sfx="back">
                         {{ $chip['label'] }}
                         <x-icons.app-icon name="x-mark" class="size-3.5" />
                     </button>
                 @endforeach
+                @if ($active_filters !== [])
+                    <button type="button" wire:click="showEverything" class="font-display text-[0.8125rem] font-extrabold text-brand-teal-deep hover:underline" data-test="show-everything">{{ __('Lihat semua beasiswa') }}</button>
+                @endif
+                @if ($has_profile_filters && ! $on_profile)
+                    <button type="button" wire:click="applyProfileFilters" class="inline-flex items-center gap-1 rounded-full border-2 border-dashed border-brand-teal/50 px-3 py-0.5 font-display text-[0.8125rem] font-extrabold text-brand-teal-deep hover:bg-brand-teal-soft" data-test="apply-profile">
+                        <x-icons.app-icon name="user-circle" class="size-4" />{{ __('Sesuai profilku') }}
+                    </button>
+                @endif
             </div>
         @endif
 
-        <x-loading.inline loading="scholarship.search" target="search,level,scope,location,sort,include_closed,resetFilters,clearFilter" />
+        <x-loading.inline loading="scholarship.search" target="search,level,scope,location,funding,toggleRequirement,sort,include_closed,resetFilters,clearFilter,showEverything,applyProfileFilters" />
     </header>
 
     {{-- Pilihanku: always on top. --}}
@@ -270,7 +312,7 @@
             <ul
                 class="mt-3 grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3"
                 wire:loading.class="opacity-60"
-                wire:target="search,level,scope,location,sort,include_closed,resetFilters,clearFilter"
+                wire:target="search,level,scope,location,funding,toggleRequirement,sort,include_closed,resetFilters,clearFilter,showEverything,applyProfileFilters"
                 data-test="scholarship-grid"
             >
                 @foreach ($scholarships as $scholarship)
