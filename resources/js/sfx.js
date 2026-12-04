@@ -391,7 +391,7 @@ function soundFor(element) {
     } else if (!explicit && !element.matches('a, label')) {
         const classes = typeof element.className === 'string' ? element.className : (element.className?.baseVal ?? '');
 
-        if (/\bsk-btn--primary\b|\bsk-path-btn--primary\b/.test(classes)) {
+        if (/\bsk-btn--primary\b/.test(classes)) {
             name = 'next';
         } else if (/\bsk-btn--teal\b|\bsk-btn--dark\b/.test(classes)) {
             name = 'select';

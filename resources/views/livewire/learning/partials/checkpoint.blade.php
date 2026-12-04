@@ -83,7 +83,7 @@
                         </x-actions.button>
                     @endif
 
-                    <x-actions.link-button :href="route('roadmap.show')" wire:navigate variant="outline" icon="map">
+                    <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline" icon="map">
                         {{ __('Buka Daftar') }}
                     </x-actions.link-button>
                 </div>

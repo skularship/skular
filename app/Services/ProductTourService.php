@@ -31,7 +31,7 @@ class ProductTourService implements ProductTourServiceInterface
                 [null, 'Selamat datang di Skular', 'Di sini kamu nyiapin banyak beasiswa sekaligus: temukan yang cocok, siapkan berkasnya sekali, lalu latihan sampai pede.'],
                 ['#manfaat', 'Tiga langkah, itu aja', 'Temukan beberapa beasiswa yang pas, siapkan berkasnya bareng kami, lalu latihan sampai siap wawancara.'],
                 ['#cek-kesiapan', 'Cek kesiapanmu dulu', 'Penasaran seberapa siap kamu sekarang? Cobain Profiling Kilat di sini tanpa perlu login.'],
-                ['#cara-kerja', 'Lima langkah, satu lintasan', 'Isi Profil Diri, pilih beasiswa, kenali diri, siapkan jalur, lalu daftar di situs resmi dan catat hasilnya.'],
+                ['#cara-kerja', 'Lima langkah, satu lintasan', 'Jejak pengalaman, SWOT & Ikigai, kontribusi, esai, lalu latihan wawancara. Ceritamu dipakai ulang buat semua beasiswa.'],
                 ['#mulai', 'Siap mulai?', 'Daftar gratis, isi Profil Diri, dan biar Skular yang urutin langkah persiapanmu.'],
             ],
             ProductTour::Scholarships => [
@@ -48,20 +48,19 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::Recommendation => [
                 ['[data-test="recommendation-grid"]', 'Beasiswa yang klop buat kamu', 'Tiap kartu punya label Sangat Cocok, Cocok, atau Kurang Cocok sesuai profilmu. Buka detailnya buat lihat alasannya.'],
                 ['[data-test="scholarship-card"] label', 'Pilih maksimal 5 beasiswa', 'Centang beasiswa yang pengen kamu kejar. Yang pendaftarannya udah tutup otomatis nggak bisa dipilih ya.'],
-                ['[data-test="make-primary"]', 'Tandai fokus utamamu', 'Klik "Jadikan utama" buat nentuin satu beasiswa utama yang bakal diprioritaskan duluan di Beranda dan Daftar modulmu.'],
-                ['[data-test="confirm-selection"]', 'Simpan & gas belajar', 'Begitu disimpan, urutan modul belajarmu langsung siap di Beranda dan menu Daftar.'],
+                ['[data-test="make-primary"]', 'Tandai fokus utamamu', 'Klik "Jadikan utama" buat nentuin satu beasiswa yang esainya kamu garap duluan di Daftar.'],
+                ['[data-test="confirm-selection"]', 'Simpan & gas', 'Begitu disimpan, lima langkah persiapanmu langsung siap di menu Daftar.'],
             ],
             ProductTour::Dashboard => [
-                ['[data-tour="lane"]', 'Lintasan 5 langkahmu', 'Profiling, pilih beasiswa, kenali diri, siapkan jalur, lalu daftar & lapor. Lingkaran emas menunjukkan seberapa jauh kamu di tiap langkah.'],
-                ['[data-tour="next"]', 'Fokus satu langkah dulu', 'Kartu emas ini selalu menunjukkan satu hal paling penting yang perlu kamu kerjakan sekarang.'],
-                ['[data-test="journey-tiles"]', 'Ringkasan perjalananmu', 'Jumlah pengalaman, jagoan, jalur beasiswa, dan seberapa jauh kamu mengenali dirimu.'],
-                ['[data-test="progress-overview"]', 'Modul belajar tetap ada', 'Progres modul dan hasil evaluasi AI dalam bentuk label, dari Perlu diperbaiki sampai Sangat baik.'],
-                ['[data-tour="main-nav"]', 'Navigasi cepat', 'Dari sini kamu bisa pindah ke Kenali diri, Profil diri, Daftar, Beasiswa Saya, Panduan, atau Bantuan.'],
+                ['[data-tour="dashboard-hero"]', 'Beasiswa utamamu', 'Banner ini nunjukin beasiswa yang lagi kamu kejar dan sisa waktunya. Berkas dan submit ada di tombol kanan.'],
+                ['[data-tour="lane"]', 'Lima langkah, satu jalan', 'Jejak pengalaman, SWOT & Ikigai, kontribusi, esai, lalu wawancara. Lingkaran yang menyala adalah langkahmu sekarang.'],
+                ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sampai 5. Ceritamu di lima langkah tadi dipakai ulang buat semuanya.'],
+                ['[data-tour="main-nav"]', 'Cuma tiga menu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari dan kelola target, Pengaturan buat sisanya.'],
             ],
             ProductTour::KenaliDiri => [
                 ['[data-tour="hero"]', 'Kenali dirimu lewat cerita', 'Bahan esai dan wawancara terbaik datang dari pengalamanmu sendiri. Di sini kamu mengumpulkannya pelan-pelan.'],
                 ['[data-tour="experiences"]', 'Tulis 5 pengalaman', 'Pakai pola STAR+L: situasi, tugas, aksi, hasil, pelajaran. Satu bagian satu layar, jadi tidak terasa berat.'],
-                ['[data-tour="steps"]', 'Langkah berikutnya terbuka bertahap', 'Pilih 3-6 jagoan, lalu isi Peta diri dan Arah. AI bisa bantu memberi draf dari jawabanmu sendiri, tapi kamu tetap menulis ulang dengan gayamu.'],
+                ['[data-tour="steps"]', 'Langkah berikutnya terbuka bertahap', 'Pilih 3-6 jagoan, lalu lanjut ke SWOT & Ikigai, kontribusi, dan latihan wawancara. AI bisa kasih draf dari jawabanmu sendiri, tapi kamu tetap nulis ulang pakai gayamu.'],
                 ['[data-tour="cta"]', 'Mulai dari satu cerita', 'Tidak harus sempurna. Tulis dulu, rapikan nanti.'],
             ],
             ProductTour::Jalur => [
