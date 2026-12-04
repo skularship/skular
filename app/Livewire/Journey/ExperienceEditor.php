@@ -1,0 +1,271 @@
+<?php
+
+namespace App\Livewire\Journey;
+
+use App\Contracts\JourneyAiServiceInterface;
+use App\Contracts\JourneyContentServiceInterface;
+use App\Contracts\JourneyServiceInterface;
+use App\Contracts\XpServiceInterface;
+use App\Livewire\Concerns\WritesWithAiHelp;
+use App\Models\JourneyExperience;
+use App\Models\User;
+use Illuminate\Contracts\View\View;
+use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
+use Livewire\Attributes\Title;
+use Livewire\Component;
+
+/**
+ * One experience, one screen at a time (/kenali-diri/pengalaman/{experience}/{part}),
+ * ESTAFET ExperienceView: kategori, info, then Situasi, Tugas (written
+ * alone), Aksi, Hasil, Pelajaran (AI may tidy after the mentee writes), then a
+ * small win screen. "/kenali-diri/pengalaman/baru" reuses an empty experience
+ * or starts a new one.
+ */
+#[Title('Kenali diri')]
+class ExperienceEditor extends Component
+{
+    use WritesWithAiHelp;
+
+    /**
+     * Screens in order.
+     *
+     * @var array<int, string>
+     */
+    public const PARTS = ['kategori', 'info', 'situasi', 'tugas', 'aksi', 'hasil', 'pelajaran'];
+
+    /**
+     * The experience being written.
+     */
+    #[Locked]
+    public int $experience_id = 0;
+
+    /**
+     * Current screen: a PARTS key or "selesai".
+     */
+    #[Locked]
+    public string $part = 'kategori';
+
+    /**
+     * Info form.
+     *
+     * @var array{name: string, role: string, level: string, year: string, status: string}
+     */
+    public array $info = ['name' => '', 'role' => '', 'level' => '', 'year' => '', 'status' => ''];
+
+    /**
+     * Open an experience screen, or start a new experience.
+     *
+     * @param  JourneyExperience|null  $experience  Route model (null on "baru").
+     * @param  string|null  $part  Screen key.
+     */
+    public function mount(?JourneyExperience $experience = null, ?string $part = null): void
+    {
+        $journey = app(JourneyServiceInterface::class);
+        $user = $this->currentUser();
+
+        if ($experience === null || ! $experience->exists) {
+            $empty = JourneyExperience::query()
+                ->where('user_id', $user->id)
+                ->whereNull('category')
+                ->whereNull('name')
+                ->whereNull('situation')
+                ->latest('id')
+                ->first();
+
+            $experience = $empty ?? $journey->createExperience($user);
+            $this->redirectRoute('journey.experience', ['experience' => $experience->id, 'part' => 'kategori'], navigate: true);
+
+            return;
+        }
+
+        abort_unless($experience->user_id === $user->id, 404);
+
+        $part ??= $experience->nextPart();
+        abort_unless(in_array($part, [...self::PARTS, 'selesai'], true), 404);
+
+        $this->experience_id = $experience->id;
+        $this->part = $part;
+        $this->info = [
+            'name' => (string) $experience->name,
+            'role' => (string) $experience->role,
+            'level' => (string) $experience->level,
+            'year' => (string) $experience->year,
+            'status' => (string) $experience->status,
+        ];
+
+        if (isset(JourneyExperience::PART_COLUMNS[$part])) {
+            $this->answer = $experience->part($part);
+            $this->restoreMeter($experience->assist[$part]['ai_draft_id'] ?? null);
+        }
+    }
+
+    /**
+     * Save the category and go to the info screen.
+     *
+     * @param  string  $category  Category key.
+     */
+    public function pickCategory(string $category): void
+    {
+        try {
+            app(JourneyServiceInterface::class)->saveCategory($this->currentUser(), $this->experience(), $category);
+        } catch (ValidationException $exception) {
+            $this->addError('category', (string) collect($exception->errors())->flatten()->first());
+
+            return;
+        }
+
+        $this->goNext();
+    }
+
+    /**
+     * Pick the level of the experience.
+     *
+     * @param  string  $level  A config('journey.levels') value.
+     */
+    public function setLevel(string $level): void
+    {
+        $this->info['level'] = in_array($level, (array) config('journey.levels', []), true) ? $level : '';
+    }
+
+    /**
+     * Pick the status of the experience.
+     *
+     * @param  string  $status  A config('journey.statuses') value.
+     */
+    public function setStatus(string $status): void
+    {
+        $this->info['status'] = in_array($status, (array) config('journey.statuses', []), true) ? $status : '';
+    }
+
+    /**
+     * Save name, role, level, year and status.
+     */
+    public function saveInfo(): void
+    {
+        try {
+            app(JourneyServiceInterface::class)->saveInfo($this->currentUser(), $this->experience(), $this->info);
+        } catch (ValidationException $exception) {
+            foreach ($exception->errors() as $field => $messages) {
+                $this->addError($field, (string) ($messages[0] ?? ''));
+            }
+
+            return;
+        }
+
+        $this->goNext();
+    }
+
+    /**
+     * Ask AI to tidy the mentee's own text (Aksi, Hasil, Pelajaran).
+     */
+    public function requestTidy(): void
+    {
+        $this->askAi(fn (JourneyAiServiceInterface $ai, User $user) => $ai->tidyExperiencePart($user, $this->experience(), $this->part, $this->answer));
+    }
+
+    /**
+     * Not used on experience screens (no M3), kept for the shared answer card.
+     */
+    public function requestDraft(): void
+    {
+        $this->ai_error = __('Bagian ini ditulis sendiri ya.');
+    }
+
+    /**
+     * Save the current STAR+L part and continue.
+     */
+    public function save(): void
+    {
+        try {
+            app(JourneyServiceInterface::class)->savePart($this->currentUser(), $this->experience(), $this->part, $this->answer, $this->draft_id);
+        } catch (ValidationException $exception) {
+            $this->addError('answer', (string) collect($exception->errors())->flatten()->first());
+
+            return;
+        }
+
+        $this->dispatch('sfx', name: 'success');
+        $this->goNext();
+    }
+
+    /**
+     * Skip an optional part ("Nanti").
+     */
+    public function skip(): void
+    {
+        $question = app(JourneyContentServiceInterface::class)->experienceQuestion($this->part);
+
+        if ($question['optional'] ?? false) {
+            $this->goNext();
+        }
+    }
+
+    /**
+     * Load the mentee's experience.
+     */
+    private function experience(): JourneyExperience
+    {
+        return app(JourneyServiceInterface::class)->experience($this->currentUser(), $this->experience_id);
+    }
+
+    /**
+     * Go to the next screen (or the win screen).
+     */
+    private function goNext(): void
+    {
+        $index = array_search($this->part, self::PARTS, true);
+        $next = is_int($index) ? (self::PARTS[$index + 1] ?? 'selesai') : 'selesai';
+
+        $this->redirectRoute('journey.experience', ['experience' => $this->experience_id, 'part' => $next], navigate: true);
+    }
+
+    /**
+     * Render the current screen.
+     *
+     * @return View The livewire.journey.experience view.
+     */
+    public function render(): View
+    {
+        $content = app(JourneyContentServiceInterface::class);
+        $user = $this->currentUser();
+
+        if ($this->experience_id === 0) {
+            return view('livewire.journey.experience', ['experience' => null]);
+        }
+
+        $experience = $this->experience();
+        $snapshot = app(JourneyServiceInterface::class)->snapshot($user);
+        $index = array_search($this->part, self::PARTS, true);
+        $index = is_int($index) ? $index : count(self::PARTS);
+        $question = isset(JourneyExperience::PART_COLUMNS[$this->part]) ? $content->experienceQuestion($this->part) : [];
+        $next_name = self::PARTS[$index + 1] ?? null;
+
+        return view('livewire.journey.experience', [
+            'experience' => $experience,
+            'snapshot' => $snapshot,
+            'question' => $question,
+            'categories' => $content->categories(),
+            'levels' => (array) config('journey.levels', []),
+            'statuses' => (array) config('journey.statuses', []),
+            'center' => __('Langkah :index dari :total', ['index' => min($index + 1, count(self::PARTS)), 'total' => count(self::PARTS)]),
+            'back' => $index > 0 && $index < count(self::PARTS)
+                ? route('journey.experience', ['experience' => $experience->id, 'part' => self::PARTS[$index - 1]])
+                : route('journey.index'),
+            'save_label' => $next_name !== null
+                ? __('Lanjut ke :part', ['part' => mb_strtolower((string) ($content->experienceQuestion($next_name)['name'] ?? $next_name))])
+                : __('Selesai'),
+            'tone' => match ($this->part) {
+                'situasi', 'tugas' => 'coral',
+                'aksi' => 'sky',
+                'hasil' => 'leaf',
+                'pelajaran' => 'honey',
+                default => 'sky',
+            },
+            'min' => (int) config('journey.min_experiences', 5),
+            'ai_remaining' => isset(JourneyExperience::PART_COLUMNS[$this->part]) ? app(JourneyAiServiceInterface::class)->remaining($user) : 0,
+            'xp_streak' => app(XpServiceInterface::class)->streak($user),
+            'content' => $content,
+        ]);
+    }
+}

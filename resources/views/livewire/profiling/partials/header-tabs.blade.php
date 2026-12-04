@@ -1,4 +1,5 @@
-{{-- Shared Profil Diri header and two-tab switcher (Profil & Target Beasiswa | CV Saya). Hidden when printing PDF. --}}
+{{-- Shared Profil Diri header and tab switcher (Profil diri from Kenali Diri | Profiling | CV Saya). Hidden when printing PDF.
+     activeTab: self | profil | cv. --}}
 @props([
     'activeTab' => 'profil',
 ])
@@ -14,7 +15,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-            @if ($activeTab === 'cv')
+            @if (in_array($activeTab, ['cv', 'self'], true))
                 <x-actions.button type="button" variant="outline" size="sm" icon="printer" x-on:click="window.print()">
                     {{ __('Cetak / simpan PDF') }}
                 </x-actions.button>
@@ -32,6 +33,21 @@
         data-test="profil-diri-tabs"
     >
         <a
+            href="{{ route('profile.self') }}"
+            wire:navigate
+            data-test="tab-self"
+            @if ($activeTab === 'self') aria-current="page" @endif
+            @class([
+                'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 font-display text-xs font-bold transition sm:flex-none sm:text-sm',
+                'bg-brand-gold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]' => $activeTab === 'self',
+                'text-zinc-600 hover:bg-brand-cream hover:text-brand-teal' => $activeTab !== 'self',
+            ])
+        >
+            <x-icons.app-icon name="user-circle" class="size-4" />
+            {{ __('Profil diri') }}
+        </a>
+
+        <a
             href="{{ route('profiling') }}"
             wire:navigate
             data-test="tab-profil"
@@ -43,7 +59,7 @@
             ])
         >
             <x-icons.app-icon name="identification" class="size-4" />
-            {{ __('Profil & Target Beasiswa') }}
+            {{ __('Profiling') }}
         </a>
 
         <a

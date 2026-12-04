@@ -1,4 +1,4 @@
-{{-- Unified Profil Diri page (App\Livewire\Profiling\Wizard): Tab 1 = Profil & Target Beasiswa (summary + 8-step wizard,
+{{-- Unified Profil Diri page (App\Livewire\Profiling\Wizard): Tab "Profiling" (summary + 8-step wizard,
      ESTAFET style: one question per screen in a 540px column, chat-bubble questions, "Menyusun rekomendasi" screen),
      Tab 2 = CV Saya. --}}
 @php

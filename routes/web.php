@@ -19,6 +19,12 @@ use App\Livewire\Iq\Index as IqIndex;
 use App\Livewire\Iq\Material as IqMaterial;
 use App\Livewire\Iq\Result as IqResult;
 use App\Livewire\Iq\Runner as IqRunner;
+use App\Livewire\Journey\ExperienceEditor as JourneyExperienceEditor;
+use App\Livewire\Journey\Index as JourneyIndex;
+use App\Livewire\Journey\Jagoan as JourneyJagoan;
+use App\Livewire\Journey\PetaDiri as JourneyPetaDiri;
+use App\Livewire\Journey\ProfilDiri as JourneyProfilDiri;
+use App\Livewire\Journey\Question as JourneyQuestion;
 use App\Livewire\Learning\FeedbackCommitment;
 use App\Livewire\Learning\Library;
 use App\Livewire\Learning\ModulePlayer;
@@ -34,6 +40,10 @@ use App\Livewire\Scholarships\Recommendation;
 use App\Livewire\Scholarships\Show as ScholarshipShow;
 use App\Livewire\Scholarships\Tracker;
 use App\Livewire\Support\Help;
+use App\Livewire\Track\Berkas as TrackBerkas;
+use App\Livewire\Track\Essay as TrackEssay;
+use App\Livewire\Track\Show as TrackShow;
+use App\Livewire\Track\Test as TrackTest;
 use App\Livewire\Tryout\Index as TryoutIndex;
 use App\Livewire\Tryout\Result as TryoutResult;
 use App\Livewire\Tryout\Review as TryoutReview;
@@ -88,6 +98,24 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('profiling', Wizard::class)->name('profiling');
         Route::livewire('profiling/recommendation', Recommendation::class)->name('profiling.recommendation');
         Route::livewire('dashboard', Dashboard::class)->name('dashboard');
+
+        // Kenali diri (ESTAFET flow): experiences with STAR+L, Jagoan, Langkah 2/3, Profil diri.
+        Route::livewire('kenali-diri', JourneyIndex::class)->name('journey.index');
+        Route::livewire('kenali-diri/pengalaman/baru', JourneyExperienceEditor::class)->name('journey.experience.new');
+        Route::livewire('kenali-diri/pengalaman/{experience}/{part?}', JourneyExperienceEditor::class)
+            ->whereNumber('experience')
+            ->whereIn('part', [...JourneyExperienceEditor::PARTS, 'selesai'])
+            ->name('journey.experience');
+        Route::livewire('kenali-diri/jagoan', JourneyJagoan::class)->name('journey.jagoan');
+        Route::livewire('kenali-diri/peta-diri', JourneyPetaDiri::class)->name('journey.map');
+        Route::livewire('kenali-diri/tanya/{key}', JourneyQuestion::class)->where('key', '[a-z_.]+')->name('journey.question');
+        Route::livewire('profil-diri', JourneyProfilDiri::class)->name('profile.self');
+
+        // Jalur beasiswa per chosen scholarship: ticket, berkas, esai per blok, tes bahasa.
+        Route::livewire('jalur/{application}', TrackShow::class)->name('jalur.show');
+        Route::livewire('jalur/{application}/berkas', TrackBerkas::class)->name('jalur.berkas');
+        Route::livewire('jalur/{application}/esai', TrackEssay::class)->name('jalur.esai');
+        Route::livewire('jalur/{application}/tes', TrackTest::class)->name('jalur.tes');
         Route::livewire('roadmap', Roadmap::class)->name('roadmap.show');
         Route::livewire('modules/{module}', ModulePlayer::class)->name('modules.show');
         Route::livewire('akses-gratis', FeedbackCommitment::class)->name('feedback.commitment');
