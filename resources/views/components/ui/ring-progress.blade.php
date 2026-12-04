@@ -1,4 +1,4 @@
-{{-- Circular progress ring (solid stroke on a warm track). Props: value (0-100), size, stroke, label, caption, tone (brand/teal/mint). --}}
+{{-- Circular progress ring (solid stroke on a warm track). Props: value (0-100), size, stroke, label, caption, tone (brand/teal/mint/leaf). The default slot replaces the centre percentage (small ESTAFET ring). --}}
 @props([
     'value' => 0,
     'size' => 96,
@@ -16,6 +16,7 @@
     $stroke_color = match ($tone) {
         'teal' => 'var(--color-brand-teal)',
         'mint' => 'var(--color-emerald-500)',
+        'leaf' => 'var(--color-leaf)',
         default => 'var(--color-brand-gold)',
     };
 @endphp
@@ -53,7 +54,11 @@
     </svg>
 
     <div class="absolute inset-0 flex flex-col items-center justify-center">
-        <span class="num font-display text-lg font-extrabold text-zinc-900">{{ $percentage }}%</span>
+        @if ($slot->isNotEmpty())
+            <span class="num font-display text-xs font-bold text-ink">{{ $slot }}</span>
+        @else
+            <span class="num font-display text-lg font-extrabold text-zinc-900">{{ $percentage }}%</span>
+        @endif
         @if (filled($caption))
             <span class="text-[0.6875rem] font-medium text-zinc-500">{{ $caption }}</span>
         @endif

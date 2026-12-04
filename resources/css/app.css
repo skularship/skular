@@ -49,6 +49,42 @@
     --color-brand-teal-edge: color-mix(in oklab, var(--color-brand-teal-deep) 72%, var(--color-brand-ink));
     --color-brand-ink-edge: color-mix(in oklab, var(--color-brand-ink) 80%, black);
 
+    /* ESTAFET names (knowledge v1.5 section 5.2) mapped onto the Skular palette,
+       so ported ESTAFET templates keep their class names (bg-navy, text-coral-ink,
+       bg-leaf-soft ...). Only coral, leaf and the four "-ink" text tones are new
+       colours, approved with the ESTAFET adoption; everything else is an alias. */
+    --color-navy: var(--color-brand-teal-deep);
+    --color-navy-dark: color-mix(in oklab, var(--color-brand-teal-deep) 78%, var(--color-brand-ink));
+    --color-navy-light: var(--color-brand-teal);
+    --color-navy-soft: var(--color-brand-teal-soft);
+    --color-gold: var(--color-brand-gold);
+    --color-gold-hover: color-mix(in oklab, var(--color-brand-gold) 88%, var(--color-brand-ink));
+    --color-gold-deep: color-mix(in oklab, var(--color-brand-gold) 55%, var(--color-brand-ink));
+    --color-gold-light: var(--color-brand-amber-soft);
+    --color-background: var(--color-brand-cream);
+    --color-surface: #fff;
+    --color-surface-alt: var(--color-brand-cream-deep);
+    --color-ink: var(--color-brand-charcoal);
+    --color-body: var(--color-zinc-600);
+    --color-muted: var(--color-zinc-500);
+    --color-line: var(--color-brand-line);
+    --color-sand: var(--color-brand-sand);
+    --color-coral: #e2725b;
+    --color-coral-soft: var(--color-brand-rose-soft);
+    --color-coral-ink: #7a2a16;
+    --color-sky: var(--color-brand-teal);
+    --color-sky-soft: var(--color-brand-teal-soft);
+    --color-sky-ink: var(--color-brand-teal-deep);
+    --color-leaf: #2f8f6b;
+    --color-leaf-soft: var(--color-brand-mint-soft);
+    --color-leaf-ink: #14513a;
+    --color-honey: color-mix(in oklab, var(--color-brand-amber) 80%, var(--color-brand-gold-edge));
+    --color-honey-soft: var(--color-brand-amber-soft);
+    --color-honey-ink: #5a3d00;
+    --color-tangerine: var(--color-brand-orange);
+    --color-tangerine-soft: var(--color-brand-peach-soft);
+    --color-tangerine-ink: #6b3305;
+
     /* Semantic surface tokens so pages share one warm base, not plain white. */
     --color-warm-cream: var(--color-brand-cream);
     --color-warm-sand: var(--color-brand-cream-deep);
@@ -369,7 +405,81 @@
         font-weight: 500;
         line-height: 16px;
     }
+
+    /* Skular step mark: a small amber pill under the active step of the lane
+       (stands in for the ESTAFET baton, which Skular does not use). */
+    .sk-mark {
+        display: inline-block;
+        width: 18px;
+        height: 6px;
+        border-radius: 3px;
+        background-color: var(--color-brand-gold);
+        box-shadow: inset 0 -1px 0 var(--color-brand-gold-edge);
+    }
 }
+
+/* Folded explanation: shows as a small "Lihat penjelasan" chip and opens on
+   click (resources/js/journey.js toggles data-fold). The text stays in the HTML,
+   so screen readers and search still read it. */
+[data-fold] {
+    cursor: pointer;
+    border-radius: 12px;
+}
+
+[data-fold='closed'] {
+    position: relative;
+    display: block;
+    height: 30px;
+    overflow: hidden;
+    color: transparent !important;
+}
+
+[data-fold='closed'] * {
+    visibility: hidden;
+}
+
+[data-fold='closed']::before {
+    content: 'Lihat penjelasan';
+    position: absolute;
+    top: 2px;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background-color: var(--color-brand-cream-deep);
+    color: var(--color-zinc-500);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 26px;
+    white-space: nowrap;
+    visibility: visible;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+[data-fold='closed']:hover::before {
+    background-color: var(--color-brand-amber-soft);
+    color: var(--color-brand-ink);
+}
+
+:is(.bg-navy, .bg-brand-teal-deep) [data-fold='closed']::before {
+    background-color: rgb(255 255 255 / 0.14);
+    color: rgb(255 255 255 / 0.85);
+}
+
+[data-fold='open']::after {
+    content: ' Tutup';
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.6;
+    text-decoration: underline;
+}
+
 
 /* Scrollable areas without a visible scrollbar (sidebar navigation). */
 @utility sk-no-scrollbar {
