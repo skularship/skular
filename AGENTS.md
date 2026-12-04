@@ -6,7 +6,7 @@ Baca file ini sebelum mengubah kode. Jika isi file ini berbeda dengan kode/confi
 
 Skular (skularship.com) adalah platform persiapan beasiswa: profiling 8 langkah (di halaman **Profil Diri** bersama tab **Profil diri** dan **CV Saya**) → rekomendasi beasiswa (maks 5) → **Kenali diri** (STAR+L, jagoan, Peta diri, Arah) dan **Jalur** per beasiswa (berkas, esai per blok, tes, submit, hasil) di Beranda gaya ESTAFET → daftar modul (**Daftar** di `/roadmap`: Pembukaan → Praktik [Video + Poin Penting + Contekan Materi lipat + Form] → Quick Question → Checkpoint) serta **Latihan** (`/library`), dengan opsi penilaian AI per modul (`modules.is_ai_evaluated`), AI Mentor, dan AI Brainstorming. Basis: `laravel/livewire-starter-kit` + panel Filament 5 di `/admin`. Stack: Laravel 13, PHP 8.5, Livewire 4 (`Route::livewire()`), Tailwind 4, Vite Plus, Pest 5, Larastan level 7, Pint. Copy UI dalam Bahasa Indonesia santai-profesional ramah Gen-Z; kode dan docblock dalam bahasa Inggris.
 
-Dokumentasi lengkap: `README.md` (setup, env, fitur, deploy) dan `docs/` (`architecture.md`, `database.md`, `ai-features.md`, `routes.md`).
+Dokumentasi lengkap: `README.md` (setup, env, fitur, deploy) dan `docs/` (`architecture.md`, `database.md`, `ai-features.md`, `routes.md`). **Arah produk dan template tiap iterasi: `docs/product-blueprint.md` (baca di awal setiap sesi).**
 
 | Folder | Isi |
 |---|---|
