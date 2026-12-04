@@ -39,7 +39,7 @@
     $is_dark = in_array($tone, ['navy', 'teal-deep'], true);
 @endphp
 
-<section {{ $attributes->class(['sk-rise relative overflow-hidden rounded-[28px] px-5 pt-4 pb-6 sm:px-7 sm:pt-5 sm:pb-7', $surface, $text]) }}>
+<section {{ $attributes->class(['sk-rise relative overflow-clip rounded-[28px] px-5 pt-4 pb-6 sm:px-7 sm:pt-5 sm:pb-7', $surface, $text]) }}>
     @isset($decor)
         <div class="pointer-events-none absolute inset-0" aria-hidden="true">{{ $decor }}</div>
     @endisset

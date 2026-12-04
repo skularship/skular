@@ -12,7 +12,7 @@
 
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
     {{-- A. ESTAFET hero: navy "Lintasan" panel with XP, badge and the 5-step relay lane. --}}
-    <x-ui.page-hero tone="navy" :eyebrow="now()->translatedFormat('l, j F')" :title="__('Lintasan :name', ['name' => $first_name])" data-tour="dashboard-hero">
+    <x-ui.page-hero tone="navy" :eyebrow="now()->locale('id')->translatedFormat('l, j F')" :title="__('Lintasan :name', ['name' => $first_name])" data-tour="dashboard-hero">
         <x-slot:decor>
             <span class="absolute -top-16 -right-10 size-56 rounded-full bg-white/5" aria-hidden="true"></span>
             <span class="absolute -right-4 -bottom-24 size-48 rounded-full bg-gold/15" aria-hidden="true"></span>
@@ -133,7 +133,7 @@
                                         </p>
                                     @endif
                                     @if ($ticket_scholarship?->closing_date)
-                                        <p class="num text-[0.8125rem] text-zinc-500">{{ __('Tutup :date', ['date' => $ticket_scholarship->closing_date->translatedFormat('j M Y')]) }}</p>
+                                        <p class="num text-[0.8125rem] text-zinc-500">{{ __('Tutup :date', ['date' => $ticket_scholarship->closing_date->locale('id')->translatedFormat('j M Y')]) }}</p>
                                     @endif
                                 </div>
 

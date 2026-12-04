@@ -11,7 +11,7 @@
         :center="$application->scholarship->scholarship_name"
         :xp="10"
         :title="__('Rencana tes bahasa')"
-        :sub="$closing ? __('Mundur dari :date', ['date' => $closing->translatedFormat('j F Y')]) : __('Mulai sekitar 3 bulan sebelum tenggat')"
+        :sub="$closing ? __('Mundur dari :date', ['date' => $closing->locale('id')->translatedFormat('j F Y')]) : __('Mulai sekitar 3 bulan sebelum tenggat')"
     />
 
     <ol class="relative space-y-3 pl-8">

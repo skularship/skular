@@ -148,7 +148,9 @@
         <x-ui.page-hero :tone="$tone" :back="$back" :center="$center" :xp="$optional ? 15 : 10">
             <div class="mt-4 flex flex-wrap items-center justify-between gap-3" data-tour="starl">
                 <x-journey.starl-strip :experience="$experience" :current="$part" />
-                <span class="inline-flex min-h-7 max-w-[60%] items-center truncate rounded-full bg-white/80 px-3 font-display text-xs font-bold">{{ $experience->name }}</span>
+                @if (filled($experience->name))
+                    <span class="inline-flex min-h-7 max-w-[60%] items-center truncate rounded-full bg-white/80 px-3 font-display text-xs font-bold">{{ $experience->name }}</span>
+                @endif
             </div>
             <h1 class="mt-4 text-[26px] leading-[1.15] font-bold text-balance sm:text-[30px]">
                 <x-edit.text :key="$content->key('experience', $part, 'title')" :value="$question['title'] ?? ''" :label="__('Judul :part', ['part' => $question['name'] ?? $part])" />

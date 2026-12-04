@@ -17,7 +17,7 @@
             <h1 class="relative mt-1 text-[30px] leading-tight font-bold text-ink">{{ $scholarship->scholarship_name }}</h1>
             <p class="num relative mt-1 text-sm font-semibold text-tangerine-ink">
                 {{ $scholarship->level->getLabel() }}
-                @if ($scholarship->closing_date) · {{ __('tutup :date', ['date' => $scholarship->closing_date->translatedFormat('j M Y')]) }}@endif
+                @if ($scholarship->closing_date) · {{ __('tutup :date', ['date' => $scholarship->closing_date->locale('id')->translatedFormat('j M Y')]) }}@endif
                 @if ($weeks !== null) · {{ __(':weeks minggu lagi', ['weeks' => $weeks]) }}@endif
             </p>
         </div>
