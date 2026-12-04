@@ -3,17 +3,17 @@
 namespace App\Livewire\Scholarships;
 
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
-use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipReportServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
-use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Data\UserProfileData;
 use App\Enums\ActivityName;
 use App\Enums\EducationLevel;
 use App\Enums\ReportedField;
 use App\Enums\ScholarshipStatus;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
