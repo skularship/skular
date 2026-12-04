@@ -49,6 +49,42 @@
     --color-brand-teal-edge: color-mix(in oklab, var(--color-brand-teal-deep) 72%, var(--color-brand-ink));
     --color-brand-ink-edge: color-mix(in oklab, var(--color-brand-ink) 80%, black);
 
+    /* ESTAFET names (knowledge v1.5 section 5.2) mapped onto the Skular palette,
+       so ported ESTAFET templates keep their class names (bg-navy, text-coral-ink,
+       bg-leaf-soft ...). Only coral, leaf and the four "-ink" text tones are new
+       colours, approved with the ESTAFET adoption; everything else is an alias. */
+    --color-navy: var(--color-brand-teal-deep);
+    --color-navy-dark: color-mix(in oklab, var(--color-brand-teal-deep) 78%, var(--color-brand-ink));
+    --color-navy-light: var(--color-brand-teal);
+    --color-navy-soft: var(--color-brand-teal-soft);
+    --color-gold: var(--color-brand-gold);
+    --color-gold-hover: color-mix(in oklab, var(--color-brand-gold) 88%, var(--color-brand-ink));
+    --color-gold-deep: color-mix(in oklab, var(--color-brand-gold) 55%, var(--color-brand-ink));
+    --color-gold-light: var(--color-brand-amber-soft);
+    --color-background: var(--color-brand-cream);
+    --color-surface: #fff;
+    --color-surface-alt: var(--color-brand-cream-deep);
+    --color-ink: var(--color-brand-charcoal);
+    --color-body: var(--color-zinc-600);
+    --color-muted: var(--color-zinc-500);
+    --color-line: var(--color-brand-line);
+    --color-sand: var(--color-brand-sand);
+    --color-coral: #e2725b;
+    --color-coral-soft: var(--color-brand-rose-soft);
+    --color-coral-ink: #7a2a16;
+    --color-sky: var(--color-brand-teal);
+    --color-sky-soft: var(--color-brand-teal-soft);
+    --color-sky-ink: var(--color-brand-teal-deep);
+    --color-leaf: #2f8f6b;
+    --color-leaf-soft: var(--color-brand-mint-soft);
+    --color-leaf-ink: #14513a;
+    --color-honey: color-mix(in oklab, var(--color-brand-amber) 80%, var(--color-brand-gold-edge));
+    --color-honey-soft: var(--color-brand-amber-soft);
+    --color-honey-ink: #5a3d00;
+    --color-tangerine: var(--color-brand-orange);
+    --color-tangerine-soft: var(--color-brand-peach-soft);
+    --color-tangerine-ink: #6b3305;
+
     /* Semantic surface tokens so pages share one warm base, not plain white. */
     --color-warm-cream: var(--color-brand-cream);
     --color-warm-sand: var(--color-brand-cream-deep);
@@ -369,7 +405,81 @@
         font-weight: 500;
         line-height: 16px;
     }
+
+    /* Skular step mark: a small amber pill under the active step of the lane
+       (stands in for the ESTAFET baton, which Skular does not use). */
+    .sk-mark {
+        display: inline-block;
+        width: 18px;
+        height: 6px;
+        border-radius: 3px;
+        background-color: var(--color-brand-gold);
+        box-shadow: inset 0 -1px 0 var(--color-brand-gold-edge);
+    }
 }
+
+/* Folded explanation: shows as a small "Lihat penjelasan" chip and opens on
+   click (resources/js/journey.js toggles data-fold). The text stays in the HTML,
+   so screen readers and search still read it. */
+[data-fold] {
+    cursor: pointer;
+    border-radius: 12px;
+}
+
+[data-fold='closed'] {
+    position: relative;
+    display: block;
+    height: 30px;
+    overflow: hidden;
+    color: transparent !important;
+}
+
+[data-fold='closed'] * {
+    visibility: hidden;
+}
+
+[data-fold='closed']::before {
+    content: 'Lihat penjelasan';
+    position: absolute;
+    top: 2px;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background-color: var(--color-brand-cream-deep);
+    color: var(--color-zinc-500);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 26px;
+    white-space: nowrap;
+    visibility: visible;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+[data-fold='closed']:hover::before {
+    background-color: var(--color-brand-amber-soft);
+    color: var(--color-brand-ink);
+}
+
+:is(.bg-navy, .bg-brand-teal-deep) [data-fold='closed']::before {
+    background-color: rgb(255 255 255 / 0.14);
+    color: rgb(255 255 255 / 0.85);
+}
+
+[data-fold='open']::after {
+    content: ' Tutup';
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.6;
+    text-decoration: underline;
+}
+
 
 /* Scrollable areas without a visible scrollbar (sidebar navigation). */
 @utility sk-no-scrollbar {
@@ -965,44 +1075,8 @@
     }
 }
 
-/* Each phrase holds for ~2s inside a 7.5s cycle of three phrases. */
-@keyframes skular-rotate-word {
-    0% {
-        opacity: 0;
-        transform: translate3d(0, 60%, 0) scale(0.92);
-    }
-    5%,
-    29% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-    33.33%,
-    100% {
-        opacity: 0;
-        transform: translate3d(0, -60%, 0) scale(0.92);
-    }
-}
-
 .sk-word-in {
     display: inline-block;
-}
-
-/* All phrases share one grid cell, so the clay pill always fits the longest
-   phrase and never jumps in width. Without motion only the first one shows. */
-.sk-rotator {
-    display: inline-grid;
-    overflow: hidden;
-    justify-items: center;
-    vertical-align: bottom;
-}
-
-.sk-rotator__word {
-    grid-area: 1 / 1;
-    white-space: nowrap;
-}
-
-.sk-rotator__word:not(:first-child) {
-    opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1018,19 +1092,6 @@
     .sk-fade-up--late {
         animation-delay: 0.75s;
     }
-
-    .sk-rotator__word {
-        opacity: 0;
-        animation: skular-rotate-word 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
-    }
-
-    .sk-rotator__word:nth-child(2) {
-        animation-delay: 2.5s;
-    }
-
-    .sk-rotator__word:nth-child(3) {
-        animation-delay: 5s;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1042,10 +1103,10 @@
 }
 
 /* Landing hero cards: on desktop they drift apart while the hero scrolls away (--p from x-scrub,
-   offsets per card in --sk-card-x/-y/-r). x-parallax adds the mouse offset through `translate`. */
+   offsets and end rotation per card in --sk-card-x/-y/-r). x-parallax adds the mouse offset through `translate`. */
 @media (width >= 64rem) {
     .sk-hero-card {
-        transform: translate3d(calc(var(--p, 0) * var(--sk-card-x, 0px)), calc(var(--p, 0) * var(--sk-card-y, 0px)), 0) rotate(var(--sk-card-r, 0deg));
+        transform: translate3d(calc(var(--p, 0) * var(--sk-card-x, 0px)), calc(var(--p, 0) * var(--sk-card-y, 0px)), 0) rotate(calc(var(--p, 0) * var(--sk-card-r, 0deg)));
         transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
@@ -1054,6 +1115,26 @@
     .sk-hero-card {
         transform: none !important;
         translate: none !important;
+    }
+}
+
+/* Landing hero: the gold wavy underline under "banyak beasiswa." draws in once. */
+.sk-draw {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    animation: sk-draw 1.2s 0.5s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+@keyframes sk-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-draw {
+        animation: none;
+        stroke-dashoffset: 0;
     }
 }
 
@@ -1143,22 +1224,26 @@
 }
 
 .sk-path__node--done {
-    background-image: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-orange));
-    color: var(--color-brand-ink);
+    border-color: var(--color-navy);
+    background-color: var(--color-navy);
+    color: white;
+    box-shadow: 0 3px 0 var(--color-navy-dark);
 }
 
+/* ESTAFET: the current step is the gold node with a soft gold halo. */
 .sk-path__node--current {
-    background-color: var(--color-brand-orange);
+    border-color: var(--color-gold);
+    background-color: var(--color-gold);
     color: var(--color-brand-ink);
     box-shadow:
-        0 0 0 6px color-mix(in oklab, var(--color-brand-orange) 22%, transparent),
-        0 4px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+        0 0 0 6px color-mix(in oklab, var(--color-gold) 25%, transparent),
+        0 4px 0 var(--color-brand-gold-edge);
 }
 
 .sk-path__node--open {
-    border-color: var(--color-brand-teal);
+    border-color: var(--color-navy-light);
     background-color: white;
-    color: var(--color-brand-teal);
+    color: var(--color-navy);
 }
 
 .sk-path__node--locked {
@@ -1183,7 +1268,7 @@
     box-shadow: 0 1px 3px rgb(27 27 24 / 0.15);
 }
 
-/* Straight connector (mobile + compact). Finished stretches use the brand gradient. */
+/* Straight connector (mobile + compact). Finished stretches are solid navy. */
 .sk-path__rail {
     position: absolute;
     top: var(--sk-path-node-center);
@@ -1196,7 +1281,7 @@
 }
 
 .sk-path__rail--done {
-    background-image: linear-gradient(180deg, var(--color-brand-amber), var(--color-brand-orange));
+    background-color: var(--color-navy);
 }
 
 .sk-path__rail--locked {
@@ -1226,6 +1311,10 @@
     stroke-linecap: round;
 }
 
+.sk-path__curve-line--done {
+    stroke: var(--color-navy);
+}
+
 .sk-path__curve-line--locked {
     stroke: var(--color-zinc-300);
     stroke-dasharray: 6 8;
@@ -1243,10 +1332,10 @@
 }
 
 .sk-path__card--current {
-    border-color: color-mix(in oklab, var(--color-brand-orange) 55%, transparent);
-    background-image: linear-gradient(150deg, color-mix(in oklab, var(--color-brand-amber) 14%, white 86%), white 55%, color-mix(in oklab, var(--color-brand-teal) 7%, white 93%));
+    border-color: color-mix(in oklab, var(--color-gold) 60%, transparent);
+    background-color: white;
     box-shadow:
-        0 0 0 3px color-mix(in oklab, var(--color-brand-orange) 14%, transparent),
+        0 0 0 3px color-mix(in oklab, var(--color-gold) 18%, transparent),
         var(--shadow-soft);
 }
 
@@ -1290,9 +1379,9 @@
 }
 
 .sk-path-btn--primary {
-    background-image: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-orange));
+    background-color: var(--color-gold);
     color: var(--color-brand-ink);
-    box-shadow: 0 4px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+    box-shadow: 0 4px 0 var(--color-brand-gold-edge);
 }
 
 .sk-path-btn--primary:hover {
@@ -1300,10 +1389,9 @@
 }
 
 .sk-path-btn--done {
-    border: 2px solid color-mix(in oklab, var(--color-brand-teal) 30%, white);
-    background-color: white;
-    color: var(--color-brand-teal-deep);
-    box-shadow: 0 4px 0 color-mix(in oklab, var(--color-brand-teal) 30%, white);
+    background-color: var(--color-navy-soft);
+    color: var(--color-navy);
+    box-shadow: 0 4px 0 color-mix(in oklab, var(--color-navy-soft) 75%, var(--color-navy));
 }
 
 .sk-path-btn--primary:active,
@@ -1312,11 +1400,11 @@
 }
 
 .sk-path-btn--primary:active {
-    box-shadow: 0 2px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+    box-shadow: 0 2px 0 var(--color-brand-gold-edge);
 }
 
 .sk-path-btn--done:active {
-    box-shadow: 0 2px 0 color-mix(in oklab, var(--color-brand-teal) 30%, white);
+    box-shadow: 0 2px 0 color-mix(in oklab, var(--color-navy-soft) 75%, var(--color-navy));
 }
 
 .sk-path-btn--locked {
@@ -1368,14 +1456,14 @@
     0%,
     100% {
         box-shadow:
-            0 0 0 6px color-mix(in oklab, var(--color-brand-orange) 22%, transparent),
-            0 4px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+            0 0 0 6px color-mix(in oklab, var(--color-gold) 25%, transparent),
+            0 4px 0 var(--color-brand-gold-edge);
     }
 
     50% {
         box-shadow:
-            0 0 0 11px color-mix(in oklab, var(--color-brand-orange) 10%, transparent),
-            0 4px 0 color-mix(in oklab, var(--color-brand-orange) 70%, black);
+            0 0 0 11px color-mix(in oklab, var(--color-gold) 12%, transparent),
+            0 4px 0 var(--color-brand-gold-edge);
     }
 }
 

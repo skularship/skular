@@ -1,7 +1,8 @@
-{{-- Public landing page (route home), ESTAFET style: floating glass navbar, hero with illustration cards that follow
-     the mouse and spread on scroll, a scroll-pinned "Cara kerja" stage (vertical cards on phones and with reduced
-     motion), Profiling Kilat, three principles, pricing (only while Premium is on), FAQ, final call to action and
-     the footer with the scholarship disclaimer. --}}
+{{-- Public landing page (route home), ESTAFET style: floating glass navbar, hero with one message and a product
+     composition (lane, next step, STAR+L, ticket) that follows the mouse and spreads on scroll, the navy problem
+     section, a scroll-pinned "Cara kerja" stage (vertical cards on phones and with reduced motion), the five-step
+     winding road, the before/after comparison, Profiling Kilat, three principles, pricing (only while Premium is
+     on), FAQ, final call to action and the footer with the scholarship disclaimer. --}}
 @php
     /**
      * Landing page copy.
@@ -12,7 +13,8 @@
      * user counts are invented, and mentees are only ever shown labels.
      */
     $navLinks = [
-        ['href' => '#cara-kerja', 'label' => 'Cara kerja'],
+        ['href' => '#langkah', 'label' => '5 langkah'],
+        ['href' => '#beda', 'label' => 'Bedanya'],
         ['href' => '#cek-kesiapan', 'label' => 'Cek kesiapan'],
         ['href' => route('faq.index'), 'label' => 'FAQ'],
     ];
@@ -22,16 +24,10 @@
         $navLinks[] = ['href' => '#harga', 'label' => 'Harga'];
     }
 
-    /*
-     * Rotating hero phrases. "Lebih besar peluang lolos" is deliberately left
-     * out: Skular has no data that proves it, and the landing page makes no
-     * claims about selection results.
-     */
-    $heroRotatingWords = ['Lebih Banyak.', 'Lebih Cepat.', 'Lebih Pede.'];
-
     $veryGood = \App\Enums\MatchTier::VeryGood->label();
     $good = \App\Enums\MatchTier::Good->label();
 
+    // Module steps shown in the third "Cara kerja" stage screen.
     $moduleSteps = [
         ['label' => 'Pembukaan', 'state' => 'done'],
         ['label' => 'Praktik', 'state' => 'current'],
@@ -39,12 +35,46 @@
         ['label' => 'Checkpoint', 'state' => 'locked'],
     ];
 
+    // Illustration lane in the hero: the same five legs as the Beranda lane, third one in progress.
+    $laneLegs = [
+        ['title' => 'Profiling', 'progress' => 100],
+        ['title' => 'Pilih beasiswa', 'progress' => 100],
+        ['title' => 'Kenali diri', 'progress' => 60],
+        ['title' => 'Siapkan jalur', 'progress' => 0],
+        ['title' => 'Daftar & lapor', 'progress' => 0],
+    ];
+
+    // Problems named without statistics: Skular has no sourced numbers of its own.
+    $problems = [
+        ['title' => 'Info tercecer', 'text' => 'Waktu habis buat nyari beasiswa yang cocok.', 'icon' => 'magnifying-glass', 'tint' => 'bg-coral-soft text-coral'],
+        ['title' => 'Mulai dari nol lagi', 'text' => 'Berkas dan esai diulang untuk tiap beasiswa.', 'icon' => 'arrow-path', 'tint' => 'bg-sky-soft text-sky'],
+        ['title' => 'Bimbingan mahal', 'text' => 'Tidak semua orang bisa bayar pendampingan.', 'icon' => 'wallet', 'tint' => 'bg-honey-soft text-honey-ink'],
+        ['title' => 'Gugur karena hal kecil', 'text' => 'Berkas kurang atau esai belum kuat, lalu gugur di tahap awal.', 'icon' => 'exclamation-triangle', 'tint' => 'bg-tangerine-soft text-tangerine-ink'],
+    ];
+
+    // "Lima langkah, satu lintasan": the five legs of the mentee lane, described as they work today.
+    $fiveSteps = [
+        ['title' => 'Isi Profil Diri', 'line' => '8 pertanyaan singkat. Skular mencarikan beasiswa yang cocok, lengkap dengan alasannya.', 'icon' => 'user', 'color' => 'bg-coral', 'ink' => 'text-coral-ink'],
+        ['title' => 'Pilih beasiswa', 'line' => 'Pilih sampai 5 beasiswa, lalu tentukan satu yang jadi utama.', 'icon' => 'magnifying-glass', 'color' => 'bg-sky', 'ink' => 'text-sky-ink'],
+        ['title' => 'Kenali diri', 'line' => 'Kumpulkan pengalamanmu dengan pola STAR+L, lalu temukan peta diri dan arahmu. Bahannya dipakai ulang di semua esai.', 'icon' => 'map', 'color' => 'bg-honey', 'ink' => 'text-honey-ink'],
+        ['title' => 'Siapkan jalur', 'line' => 'Berkas, esai per blok, dan tes untuk tiap beasiswa. AI bantu merapikan, kamu tulis ulang dengan gayamu.', 'icon' => 'squares-2x2', 'color' => 'bg-leaf', 'ink' => 'text-leaf-ink'],
+        ['title' => 'Daftar & lapor', 'line' => 'Kamu submit sendiri di situs resmi penyelenggara, lalu catat hasilnya di Skular.', 'icon' => 'paper-airplane', 'color' => 'bg-navy', 'ink' => 'text-navy'],
+    ];
+
+    // Before/after rows of "Kenapa Skular berbeda"; every "after" is a feature that exists today.
+    $compare = [
+        ['Belajar per beasiswa, mulai dari nol', 'Satu kali persiapan, dipakai ulang untuk banyak beasiswa'],
+        ['Info beasiswa tercecer di banyak tempat', 'Rekomendasi sesuai profilmu, lengkap dengan alasannya'],
+        ['Esai ditulis AI, terasa bukan kamu', 'AI bantu merapikan, kamu tulis ulang dengan gayamu'],
+        ['Tidak tahu sudah sampai mana', 'Lintasan dan persen siap untuk tiap beasiswa'],
+    ];
+
     // The four stages of "Cara kerja"; titles 2 and 3 name the two core features.
     $stages = [
-        ['title' => 'Isi Profil Diri sekali', 'text' => '8 pertanyaan singkat soal jenjang, usia, IPK, dan rencana studimu. Mau ubah kapan aja juga bisa.', 'tint' => 'bg-brand-peach-soft'],
-        ['title' => 'Informasi Beasiswa', 'text' => 'Lihat beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Pilih sampai 5. Fokus ke satu dulu juga boleh.', 'tint' => 'bg-brand-teal-soft'],
-        ['title' => 'Step-by-step Daftar', 'text' => 'Pembukaan, Praktik, Quick Question, Checkpoint. AI kasih masukan berupa label, bukan angka.', 'tint' => 'bg-brand-mint-soft'],
-        ['title' => 'Submit di situs resmi', 'text' => 'Daftar langsung di situs penyelenggara, lalu simpan bukti dan catat hasilnya di Beasiswa Saya.', 'tint' => 'bg-brand-amber-soft'],
+        ['title' => 'Isi Profil Diri sekali', 'text' => '8 pertanyaan singkat soal jenjang, usia, IPK, dan rencana studimu. Mau ubah kapan aja juga bisa.', 'tint' => 'bg-coral-soft'],
+        ['title' => 'Informasi Beasiswa', 'text' => 'Lihat beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Pilih sampai 5. Fokus ke satu dulu juga boleh.', 'tint' => 'bg-sky-soft'],
+        ['title' => 'Step-by-step Daftar', 'text' => 'Pembukaan, Praktik, Quick Question, Checkpoint. AI kasih masukan berupa label, bukan angka.', 'tint' => 'bg-leaf-soft'],
+        ['title' => 'Submit di situs resmi', 'text' => 'Daftar langsung di situs penyelenggara, lalu simpan bukti dan catat hasilnya di Beasiswa Saya.', 'tint' => 'bg-honey-soft'],
     ];
 
     $scoreLabels = collect(\App\Enums\AiScoreLabel::cases())
@@ -59,20 +89,20 @@
         [
             'icon' => 'pencil-square',
             'title' => 'Jawabanmu tetap tulisanmu',
-            'text' => 'AI di Skular menjelaskan materi, menilai latihan, dan kasih saran. AI tidak menuliskan jawaban akhir untukmu.',
-            'tint' => 'bg-brand-teal-soft',
+            'text' => 'AI di Skular menjelaskan materi, menilai latihan, dan kasih saran. Draf dari AI wajib kamu tulis ulang dengan gayamu sendiri.',
+            'tint' => 'bg-navy-soft',
         ],
         [
             'icon' => 'tag',
             'title' => 'Label, bukan angka',
             'text' => 'Setiap latihan dinilai pakai rubrik modul. Kamu lihat satu label plus saran perbaikan, supaya fokus ke langkah berikutnya.',
-            'tint' => 'bg-brand-amber-soft',
+            'tint' => 'bg-honey-soft',
         ],
         [
             'icon' => 'scale',
             'title' => 'Daftar selalu di situs resmi',
             'text' => 'Hasil seleksi ditentukan penyelenggara beasiswa. Skular bantu persiapanmu, bukan menentukan hasilnya.',
-            'tint' => 'bg-brand-mint-soft',
+            'tint' => 'bg-leaf-soft',
         ],
     ];
 
@@ -129,7 +159,7 @@
 
         @include('partials.cookie-consent')
 
-        {{-- No page-wide fixed backdrop here: on this long page it cost seconds of raster time on phones. The hero carries its own blobs. --}}
+        {{-- No page-wide fixed backdrop here: on this long page it cost seconds of raster time on phones. --}}
 
         {{-- 1. Navbar: a floating glass bar --}}
         <header
@@ -252,8 +282,7 @@
         </header>
 
         <main id="konten">
-            {{-- 2. Hero (anchor "manfaat"). x-scrub:top writes --p (0..1) while the hero scrolls away,
-                 which spreads the illustration cards apart on desktop. --}}
+            {{-- 2. Hero (anchor "manfaat"). x-scrub:top writes --p (0..1) while the hero scrolls away. --}}
             <section
                 id="manfaat"
                 data-nav-section="manfaat"
@@ -262,27 +291,22 @@
                 class="relative isolate scroll-mt-28 pt-12 pb-20 sm:pt-20 lg:pb-28"
                 aria-labelledby="hero-heading"
             >
-                @include('partials.backdrop', ['local' => true])
-                <div class="mx-auto grid w-full max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-10">
-                    <div class="lg:col-span-6">
-                        <p class="sk-fade-up inline-flex min-h-8 items-center gap-2 rounded-full bg-white/80 px-3.5 font-display text-xs font-bold text-brand-teal-deep sm:text-sm">
-                            <span class="size-2 rounded-full bg-brand-orange" aria-hidden="true"></span>
-                            {{ __('Untuk pelajar Indonesia yang mau daftar beasiswa') }}
+                <div class="mx-auto grid w-full max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                    <div>
+                        <p class="sk-fade-up">
+                            <x-ui.pill variant="navysoft" icon="academic-cap">{{ __('Untuk pelajar Indonesia yang mau daftar beasiswa') }}</x-ui.pill>
                         </p>
 
-                        {{-- The two lines rise in once; the third line cycles through the phrases.
-                             Screen readers get the full sentence once from the sr-only copy. --}}
-                        <h1 id="hero-heading" class="mt-6 text-[2.5rem] leading-[1.04] font-extrabold sm:text-6xl lg:text-[4rem]">
-                            <span class="block"><span class="sk-word-in" style="--i: 0">{{ __('Banyak Beasiswa.') }}</span></span>
-                            <span class="block"><span class="sk-word-in" style="--i: 2">{{ __('Dalam Satu Website.') }}</span></span>
-                            <span class="sr-only">{{ __('Lebih banyak, lebih cepat, lebih pede.') }}</span>
-                            <span class="mt-3 block" aria-hidden="true">
-                                <span class="sk-rotator rounded-[1.25rem] bg-brand-gold px-4 pt-1 pb-2 shadow-[0_5px_0_0_var(--color-brand-gold-edge)] sm:px-5">
-                                    @foreach ($heroRotatingWords as $word)
-                                        <span class="sk-rotator__word">{{ __($word) }}</span>
-                                    @endforeach
-                                </span>
+                        {{-- One message, ESTAFET style: the key phrase gets a gold wavy underline that draws in once. --}}
+                        <h1 id="hero-heading" class="mt-6 text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.02em] text-ink sm:text-[3.6rem]">
+                            <span class="sk-word-in" style="--i: 0">{{ __('Sekali siap untuk') }}</span>
+                            <span class="relative z-0 inline-block whitespace-nowrap">
+                                <span class="sk-word-in" style="--i: 2">{{ __('banyak beasiswa.') }}</span>
+                                <svg class="absolute -bottom-2 left-0 -z-10 h-5 w-full" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M2 12 C 40 2, 70 20, 100 10 S 160 2, 198 12" fill="none" stroke="var(--color-gold)" stroke-width="9" stroke-linecap="round" class="sk-draw" />
+                                </svg>
                             </span>
+                            <span class="mt-3 block text-[0.52em] text-navy-light">{{ __('Mulai gratis, langkah demi langkah.') }}</span>
                         </h1>
 
                         <p class="sk-fade-up mt-7 max-w-xl text-base leading-relaxed text-zinc-700 sm:text-lg">
@@ -293,7 +317,7 @@
                         <div class="sk-fade-up sk-fade-up--late mt-8 flex flex-wrap items-center gap-3">
                             @auth
                                 <x-actions.link-button :href="route('dashboard')" wire:navigate size="lg" iconTrailing="arrow-right" x-magnet>
-                                    {{ __('Buka Dashboard') }}
+                                    {{ __('Buka Beranda') }}
                                 </x-actions.link-button>
                             @else
                                 <x-actions.link-button :href="route('register')" size="lg" iconTrailing="arrow-right" x-magnet>
@@ -301,72 +325,105 @@
                                 </x-actions.link-button>
                             @endauth
 
-                            <x-actions.link-button href="#cara-kerja" size="lg" variant="outline">
-                                {{ __('Lihat cara kerjanya') }}
+                            <x-actions.link-button href="#langkah" size="lg" variant="outline">
+                                {{ __('Lihat 5 langkah') }}
                             </x-actions.link-button>
                         </div>
 
-                        <p class="mt-6 max-w-md text-sm leading-relaxed text-zinc-600">
+                        <p class="mt-5 max-w-md text-sm leading-relaxed text-zinc-600">
                             {{ __('Daftar akun Skular gratis. Pendaftaran beasiswanya sendiri selalu gratis di situs resmi penyelenggara.') }}
                         </p>
                     </div>
 
-                    {{-- Hero visual: four product cards, clearly marked as an illustration. On desktop they
-                         follow the mouse (x-parallax) and drift apart while scrolling (--p from x-scrub). --}}
-                    <figure class="lg:col-span-6" aria-label="{{ __('Ilustrasi tampilan Skular') }}">
-                        <div class="grid gap-4 sm:grid-cols-2 lg:relative lg:block lg:h-[30rem]">
-                            <div class="sk-hero-card sk-card hidden w-full p-4 lg:absolute lg:top-0 lg:left-0 lg:block lg:w-60" x-parallax="10" style="--sk-card-x: -46px; --sk-card-y: -40px; --sk-card-r: -3deg;">
-                                <p class="font-display text-sm font-extrabold">{{ __('Profil Diri') }}</p>
-                                <div class="mt-3 rounded-2xl bg-brand-cream px-3 py-2.5 text-sm">{{ __('Kamu sekarang di jenjang apa?') }}</div>
-                                <div class="mt-2 flex gap-2">
-                                    <span class="rounded-xl border-2 border-brand-gold bg-brand-amber-soft px-3 py-1.5 font-display text-xs font-bold">S1</span>
-                                    <span class="rounded-xl border-2 border-brand-line px-3 py-1.5 font-display text-xs font-bold text-zinc-500">SMA</span>
-                                </div>
-                                <div class="mt-3 h-2 overflow-hidden rounded-full bg-brand-cream-deep"><div class="h-full w-3/8 rounded-full bg-brand-gold"></div></div>
-                            </div>
-
-                            <div class="sk-hero-card sk-card w-full p-4 lg:absolute lg:top-16 lg:right-0 lg:w-72" x-parallax="18" style="--sk-card-x: 44px; --sk-card-y: -24px; --sk-card-r: 2deg;">
-                                <p class="sk-label">{{ __('Rekomendasi') }}</p>
-                                <div class="mt-2 flex items-start justify-between gap-3">
-                                    <p class="font-display text-[0.9375rem] leading-snug font-extrabold">{{ __('Beasiswa S1 dalam negeri') }}</p>
-                                    <span class="shrink-0 rounded-full bg-brand-mint-soft px-2.5 py-1 font-display text-xs font-bold text-emerald-800">{{ $veryGood }}</span>
-                                </div>
-                                <ul class="mt-3 flex flex-col gap-1.5 text-xs text-zinc-700">
-                                    <li class="flex gap-1.5"><x-icons.app-icon name="check-circle" class="size-4 text-emerald-700" />{{ __('Jenjang pendidikanmu sesuai syarat') }}</li>
-                                    <li class="flex gap-1.5"><x-icons.app-icon name="check-circle" class="size-4 text-emerald-700" />{{ __('Usiamu masih dalam batas pendaftaran') }}</li>
-                                </ul>
-                            </div>
-
-                            <div class="sk-hero-card sk-card w-full p-4 lg:absolute lg:bottom-8 lg:left-2 lg:w-64" x-parallax="14" style="--sk-card-x: -36px; --sk-card-y: 46px; --sk-card-r: 1.5deg;">
-                                <p class="sk-label">{{ __('Langkah di setiap modul') }}</p>
-                                <ol class="mt-2 flex flex-col gap-1.5">
-                                    @foreach ($moduleSteps as $step)
-                                        <li @class([
-                                            'flex items-center gap-2 rounded-xl px-2.5 py-1.5 font-display text-xs font-bold',
-                                            'bg-brand-teal-soft text-brand-teal-deep' => $step['state'] === 'done',
-                                            'bg-brand-gold text-brand-ink' => $step['state'] === 'current',
-                                            'bg-brand-cream text-zinc-500' => $step['state'] === 'locked',
-                                        ])>
-                                            <x-icons.app-icon :name="match ($step['state']) { 'done' => 'check-circle', 'current' => 'pencil-square', default => 'lock-closed' }" class="size-4" />
-                                            {{ __($step['label']) }}
+                    {{-- Product composition (port of the ESTAFET hero): the lane, the next step, one STAR+L
+                         experience and a scholarship ticket. Illustration only; the cards follow the mouse
+                         (x-parallax) and drift apart while the hero scrolls away (--p from x-scrub). --}}
+                    <figure aria-label="{{ __('Ilustrasi tampilan Skular') }}">
+                        <div class="relative h-[29rem] sm:h-[31rem]">
+                            <div class="sk-hero-card absolute inset-x-0 top-0 rounded-[32px] bg-navy p-5 text-white sm:left-10 sm:p-6" x-parallax="10" style="--sk-card-x: 0px; --sk-card-y: -120px; --sk-card-r: -2deg;">
+                                <p class="text-[13px] font-semibold text-white/60">{{ __('Lintasan kamu') }}</p>
+                                <ol class="mt-4 flex items-start">
+                                    @foreach ($laneLegs as $index => $leg)
+                                        <li class="flex min-w-0 flex-1 items-start last:flex-none">
+                                            <span class="flex w-12 shrink-0 flex-col items-center text-center sm:w-16">
+                                                <span @class([
+                                                    'grid size-9 place-items-center rounded-full font-display text-sm font-bold',
+                                                    'bg-gold text-ink' => $leg['progress'] >= 100,
+                                                    'bg-white text-navy ring-4 ring-gold/40' => $index === 2,
+                                                    'bg-white/10 text-white/70' => $leg['progress'] < 100 && $index !== 2,
+                                                ])>
+                                                    @if ($leg['progress'] >= 100)
+                                                        <x-icons.app-icon name="check" class="size-4" />
+                                                    @else
+                                                        {{ $index + 1 }}
+                                                    @endif
+                                                </span>
+                                                <span class="mt-2 font-display text-[11px] leading-tight font-bold {{ $index === 2 ? 'text-gold' : 'text-white/70' }}">{{ __($leg['title']) }}</span>
+                                            </span>
+                                            @if (! $loop->last)
+                                                <span class="mt-[17px] h-0.5 min-w-2 flex-1 rounded-full {{ $leg['progress'] >= 100 ? 'bg-gold' : 'bg-white/20' }}" aria-hidden="true"></span>
+                                            @endif
                                         </li>
                                     @endforeach
                                 </ol>
                             </div>
 
-                            <div class="sk-hero-card sk-card hidden w-full p-4 lg:absolute lg:right-0 lg:bottom-0 lg:block lg:w-60" x-parallax="22" style="--sk-card-x: 40px; --sk-card-y: 56px; --sk-card-r: -2deg;">
-                                <p class="sk-label">{{ __('Beasiswa Saya') }}</p>
-                                <div class="mt-2 flex items-center justify-between gap-2">
-                                    <p class="font-display text-sm font-extrabold">{{ __('Beasiswa prestasi') }}</p>
-                                    <span class="rounded-full bg-brand-amber-soft px-2.5 py-1 font-display text-xs font-bold">{{ __('Sudah Submit') }}</span>
+                            <div class="sk-hero-card absolute top-[11.5rem] left-0 w-[60%] rounded-[26px] bg-gold p-5 shadow-[0_8px_0_0_var(--color-brand-gold-edge)]" x-parallax="22" style="--sk-card-x: -50px; --sk-card-y: -60px; --sk-card-r: -4deg;">
+                                <p class="font-display text-xs font-bold text-honey-ink">{{ __('Langkah berikutnya') }}</p>
+                                <p class="mt-1 font-display text-lg leading-tight font-extrabold text-ink">{{ __('Tulis blok kontribusi') }}</p>
+                                <div class="mt-3 flex h-3 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
+                                    @foreach ([[7, 'bg-tangerine'], [13, 'bg-coral'], [22, 'bg-honey'], [22, 'bg-leaf'], [28, 'bg-navy'], [8, 'bg-white']] as [$grow, $color])
+                                        <span class="{{ $color }}" style="flex-grow: {{ $grow }}"></span>
+                                    @endforeach
                                 </div>
-                                <p class="mt-2 flex items-center gap-1 font-display text-xs font-bold text-brand-teal-deep">
-                                    {{ __('Situs resmi') }} <x-icons.app-icon name="arrow-top-right-on-square" class="size-3.5" />
-                                </p>
+                            </div>
+
+                            <div class="sk-hero-card absolute top-[14rem] right-0 w-[44%] rounded-[24px] border border-brand-line bg-white p-4" x-parallax="16" style="--sk-card-x: 60px; --sk-card-y: -90px; --sk-card-r: 4deg;">
+                                <div class="flex items-center gap-1" aria-hidden="true">
+                                    @foreach ([['S', 'bg-coral'], ['T', 'bg-coral'], ['A', 'bg-sky'], ['R', 'bg-leaf'], ['L', 'bg-honey']] as [$letter, $color])
+                                        <span class="grid size-[22px] place-items-center rounded-full font-display text-[11px] font-bold text-white {{ $color }}">{{ $letter }}</span>
+                                    @endforeach
+                                </div>
+                                <p class="mt-2 font-display text-sm font-extrabold text-ink">{{ __('Relawan kelas kebun') }}</p>
+                                <p class="text-xs text-zinc-600">{{ __('Jagoan · dipakai ulang') }}</p>
+                            </div>
+
+                            <div class="sk-hero-card absolute inset-x-4 bottom-0 overflow-hidden rounded-[26px] bg-white shadow-[0_12px_32px_-12px_rgb(0_0_0/0.2)] sm:left-16" x-parallax="6" style="--sk-card-x: 0px; --sk-card-y: 40px; --sk-card-r: 0deg;">
+                                <div class="flex items-center justify-between gap-2 bg-tangerine px-5 py-3">
+                                    <p class="font-display font-extrabold text-ink">{{ __('Beasiswa prestasi S1') }}</p>
+                                    <x-ui.pill variant="navy">{{ $veryGood }}</x-ui.pill>
+                                </div>
+                                <div class="flex items-center gap-3 border-t-2 border-dashed border-brand-line px-5 py-3">
+                                    <x-ui.ring-progress :value="75" :size="44" :stroke="5"><span class="num font-display text-[11px] font-bold">6/8</span></x-ui.ring-progress>
+                                    <p class="font-display text-sm font-bold text-ink">{{ __('+2 beasiswa lain, berkas sama') }}</p>
+                                </div>
                             </div>
                         </div>
                         <figcaption class="mt-4 text-xs text-zinc-600 lg:text-end">{{ __('Ilustrasi tampilan, bukan data pengguna.') }}</figcaption>
                     </figure>
+                </div>
+            </section>
+
+            {{-- 2b. Masalah (navy): why preparing for scholarships is hard. No statistics: Skular has no
+                 sourced numbers of its own, so the section names the problems only. --}}
+            <section id="masalah" class="scroll-mt-28 bg-navy" aria-labelledby="masalah-heading">
+                <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+                    <h2 id="masalah-heading" class="max-w-3xl text-3xl leading-tight font-extrabold text-balance text-white sm:text-[2.5rem]" x-data x-reveal>
+                        {{ __('Banyak yang sebenarnya mampu.') }}
+                        <span class="text-gold">{{ __('Mereka cuma kalah waktu dan kalah akses.') }}</span>
+                    </h2>
+
+                    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        @foreach ($problems as $index => $problem)
+                            <li class="rounded-[24px] bg-white p-5" x-data x-reveal="{{ $index }}" x-tilt>
+                                <span class="grid size-11 place-items-center rounded-2xl {{ $problem['tint'] }}">
+                                    <x-icons.app-icon :name="$problem['icon']" class="size-5" />
+                                </span>
+                                <p class="mt-4 font-display text-[1.0625rem] font-extrabold text-ink">{{ __($problem['title']) }}</p>
+                                <p class="mt-1 text-sm text-zinc-600">{{ __($problem['text']) }}</p>
+                            </li>
+                        @endforeach
+                    </ul>
                 </div>
             </section>
 
@@ -375,7 +432,7 @@
             <section class="bg-brand-cream-deep/60" aria-labelledby="cara-kerja-heading" data-nav-section="cara-kerja">
                 <div id="cara-kerja" class="mx-auto w-full max-w-6xl scroll-mt-28 px-4 pt-20 sm:px-6 sm:pt-28">
                     <div class="max-w-2xl" data-reveal>
-                        <x-ui.pill variant="peach">{{ __('Cara kerja') }}</x-ui.pill>
+                        <x-ui.pill variant="goldsoft">{{ __('Cara kerja') }}</x-ui.pill>
                         <h2 id="cara-kerja-heading" class="mt-4 text-3xl leading-tight font-extrabold text-balance sm:text-5xl">
                             {{ __('Satu kali persiapan untuk banyak beasiswa.') }}
                         </h2>
@@ -406,7 +463,7 @@
                                             x-bind:class="stage === {{ $index }} ? 'opacity-100 translate-x-0' : 'opacity-35 -translate-x-1'"
                                             x-bind:aria-current="stage === {{ $index }} ? 'step' : 'false'"
                                         >
-                                            <p class="num font-display text-sm font-extrabold text-brand-orange">{{ sprintf('%02d', $index + 1) }}</p>
+                                            <p class="num font-display text-sm font-extrabold text-tangerine-ink">{{ sprintf('%02d', $index + 1) }}</p>
                                             <h3 class="mt-1 text-2xl font-extrabold">{{ __($stage['title']) }}</h3>
                                             <p class="mt-1.5 max-w-sm leading-relaxed text-zinc-700">{{ __($stage['text']) }}</p>
                                         </li>
@@ -434,7 +491,7 @@
                 <ol class="mx-auto grid w-full max-w-6xl gap-5 px-4 pt-12 pb-20 sm:grid-cols-2 sm:px-6 sm:pb-28 lg:hidden motion-reduce:lg:grid motion-reduce:lg:grid-cols-4">
                     @foreach ($stages as $index => $stage)
                         <li class="flex flex-col rounded-[28px] p-5 {{ $stage['tint'] }}" x-data x-reveal="{{ $index }}">
-                            <p class="num font-display text-sm font-extrabold text-brand-orange">{{ sprintf('%02d', $index + 1) }}</p>
+                            <p class="num font-display text-sm font-extrabold text-tangerine-ink">{{ sprintf('%02d', $index + 1) }}</p>
                             <h3 class="mt-1 text-xl font-extrabold">{{ __($stage['title']) }}</h3>
                             <p class="mt-1.5 text-sm leading-relaxed text-zinc-800">{{ __($stage['text']) }}</p>
                             <div class="mt-4 rounded-[22px] bg-white/80 p-3">
@@ -445,6 +502,103 @@
                 </ol>
             </section>
 
+            {{-- 3b. Lima langkah, satu lintasan: the same five legs as the Beranda lane. On desktop a winding
+                 road draws itself while the section scrolls past (--p from x-scrub:pass) and each step lights
+                 up when the road reaches it; phones and reduced motion get a plain list. --}}
+            <section id="langkah" data-nav-section="langkah" class="mx-auto w-full max-w-5xl scroll-mt-28 px-4 py-20 sm:px-6 sm:py-28" aria-labelledby="langkah-heading">
+                <div class="text-center" x-data x-reveal>
+                    <p class="font-display text-sm font-bold text-gold-deep">{{ __('Lintasan kamu') }}</p>
+                    <h2 id="langkah-heading" class="mt-2 text-3xl leading-tight font-extrabold text-ink sm:text-5xl">{{ __('Lima langkah, satu lintasan') }}</h2>
+                </div>
+
+                @php
+                    $road_height = 1100;
+                    $nodes_y = array_map(fn (int $index): int => 90 + $index * 220, array_keys($fiveSteps));
+                    $nodes_x = [30, 70, 30, 70, 30];
+                    $road = 'M '.$nodes_x[0].' '.$nodes_y[0];
+                    for ($index = 0; $index < count($nodes_y) - 1; $index++) {
+                        $middle = ($nodes_y[$index] + $nodes_y[$index + 1]) / 2;
+                        $road .= ' C '.$nodes_x[$index].' '.$middle.', '.$nodes_x[$index + 1].' '.$middle.', '.$nodes_x[$index + 1].' '.$nodes_y[$index + 1];
+                    }
+                @endphp
+
+                <div
+                    class="relative mt-14 hidden md:block motion-reduce:md:hidden"
+                    style="height: {{ $road_height }}px"
+                    x-data="{ p: 0 }"
+                    x-scrub:pass
+                    x-on:scrub="p = $event.detail.progress"
+                >
+                    <svg class="absolute inset-0 size-full" viewBox="0 0 100 {{ $road_height }}" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="{{ $road }}" fill="none" stroke="var(--color-brand-line)" stroke-width="4" stroke-dasharray="9 11" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                        <path d="{{ $road }}" fill="none" stroke="var(--color-navy)" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="100 100" style="stroke-dashoffset: calc(100 - min(1, var(--p, 0) * 1.6) * 100)" />
+                    </svg>
+
+                    @foreach ($fiveSteps as $index => $step)
+                        @php $threshold = round(($nodes_y[$index] - 20) / $road_height / 1.6, 3); @endphp
+                        <span
+                            class="absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white transition-[scale,opacity,box-shadow] duration-700 ease-out {{ $step['color'] }}"
+                            :class="p >= {{ $threshold }} ? 'scale-110 shadow-[0_0_0_8px_color-mix(in_oklab,var(--color-gold)_30%,transparent)]' : 'scale-90 opacity-70'"
+                            style="left: {{ $nodes_x[$index] }}%; top: {{ $nodes_y[$index] }}px"
+                            aria-hidden="true"
+                        >
+                            <x-icons.app-icon :name="$step['icon']" class="size-6" />
+                        </span>
+                        <div
+                            class="absolute w-[38%] -translate-y-1/2 rounded-[26px] border border-brand-line bg-white p-6 transition-[opacity,scale] duration-[900ms] ease-out"
+                            :class="p >= {{ $threshold }} ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-30'"
+                            style="{{ $nodes_x[$index] < 50 ? 'left: calc('.$nodes_x[$index].'% + 48px)' : 'right: calc('.(100 - $nodes_x[$index]).'% + 48px)' }}; top: {{ $nodes_y[$index] }}px"
+                        >
+                            <p class="font-display text-[13px] font-bold {{ $step['ink'] }}">{{ __('Langkah :number', ['number' => $index + 1]) }}</p>
+                            <h3 class="mt-1 text-2xl leading-tight font-extrabold text-ink">{{ __($step['title']) }}</h3>
+                            <p class="mt-2 text-[0.9375rem] leading-relaxed text-zinc-700">{{ __($step['line']) }}</p>
+                        </div>
+                    @endforeach
+                </div>
+
+                <ol class="relative mt-10 flex flex-col gap-4 md:hidden motion-reduce:md:flex">
+                    <span class="absolute top-6 bottom-6 left-[23px] w-0.5 rounded-full bg-navy/20" aria-hidden="true"></span>
+                    @foreach ($fiveSteps as $index => $step)
+                        <li class="relative flex gap-4" x-data x-reveal="{{ $index }}">
+                            <span class="relative z-10 grid size-12 shrink-0 place-items-center rounded-full text-white {{ $step['color'] }}" aria-hidden="true">
+                                <x-icons.app-icon :name="$step['icon']" class="size-5" />
+                            </span>
+                            <div class="rounded-[22px] border border-brand-line bg-white p-4">
+                                <p class="font-display text-xs font-bold {{ $step['ink'] }}">{{ __('Langkah :number', ['number' => $index + 1]) }}</p>
+                                <h3 class="font-display text-lg font-extrabold text-ink">{{ __($step['title']) }}</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-zinc-700">{{ __($step['line']) }}</p>
+                            </div>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
+            {{-- 3c. Bedanya: before (struck through) and after (leaf), then one navy promise. --}}
+            <section id="beda" data-nav-section="beda" class="scroll-mt-28 bg-white" aria-labelledby="beda-heading">
+                <div class="mx-auto w-full max-w-5xl px-4 py-20 sm:px-6 sm:py-24">
+                    <h2 id="beda-heading" class="text-3xl leading-tight font-extrabold text-ink sm:text-5xl" x-data x-reveal>{{ __('Kenapa Skular berbeda') }}</h2>
+
+                    <ul class="mt-10 flex flex-col gap-3">
+                        @foreach ($compare as $index => [$before, $after])
+                            <li class="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]" x-data x-reveal="{{ $index }}">
+                                <p class="rounded-[20px] bg-brand-cream px-5 py-4 text-[0.9375rem] text-zinc-600 line-through decoration-brand-line">{{ __($before) }}</p>
+                                <span class="mx-auto grid size-10 place-items-center rounded-full bg-gold text-ink" aria-hidden="true">
+                                    <x-icons.app-icon name="arrow-right" class="size-[18px] rotate-90 sm:rotate-0" />
+                                </span>
+                                <p class="rounded-[20px] bg-leaf-soft px-5 py-4 font-display font-bold text-leaf-ink">{{ __($after) }}</p>
+                            </li>
+                        @endforeach
+                    </ul>
+
+                    <div class="mt-8 flex items-center gap-4 rounded-[26px] bg-navy p-6 text-white" x-data x-reveal>
+                        <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-gold text-ink" aria-hidden="true">
+                            <x-icons.app-icon name="pencil-square" class="size-6" />
+                        </span>
+                        <p class="font-display text-lg font-extrabold sm:text-xl">{{ __('AI boleh bantu merapikan. Ceritanya tetap kamu yang tulis.') }}</p>
+                    </div>
+                </div>
+            </section>
+
             {{-- 4. Profiling Kilat: login-free readiness mini assessment (id cek-kesiapan) --}}
             <livewire:profiling.quick-assessment />
 
@@ -452,7 +606,7 @@
             <section id="persiapan" data-nav-section="persiapan" class="scroll-mt-28 py-20 sm:py-28" aria-labelledby="persiapan-heading">
                 <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
                     <div class="max-w-2xl" data-reveal>
-                        <x-ui.pill variant="success">{{ __('Prinsip') }}</x-ui.pill>
+                        <x-ui.pill variant="leaf">{{ __('Prinsip') }}</x-ui.pill>
                         <h2 id="persiapan-heading" class="mt-4 text-3xl leading-tight font-extrabold sm:text-5xl">
                             {{ __('Yang kami pegang') }}
                         </h2>
@@ -582,13 +736,14 @@
 
             {{-- 7. Final call to action: one teal-deep panel, one sentence, one button. --}}
             <section id="mulai" class="scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="mulai-heading">
-                <div class="mx-auto w-full max-w-6xl rounded-[36px] bg-brand-teal-deep px-6 py-14 text-white sm:px-12 sm:py-16" data-reveal="scale">
+                <div class="mx-auto w-full max-w-6xl rounded-[36px] bg-navy px-6 py-14 text-white sm:px-12 sm:py-16" data-reveal="scale">
                     <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
                         <div class="lg:col-span-8">
-                            <h2 id="mulai-heading" class="text-3xl leading-tight font-extrabold text-balance text-white sm:text-5xl">
+                            <span class="block h-3.5 w-14 rounded-full bg-gold shadow-[0_3px_0_0_var(--color-brand-gold-edge)]" aria-hidden="true"></span>
+                            <h2 id="mulai-heading" class="mt-6 text-3xl leading-tight font-extrabold text-balance text-white sm:text-5xl">
                                 {{ __('Mulai dari profil, sisanya pelan-pelan.') }}
                             </h2>
-                            <p class="mt-4 max-w-xl leading-relaxed text-brand-teal-soft">
+                            <p class="mt-4 max-w-xl leading-relaxed text-navy-soft">
                                 {{ __('Isi Profil Diri, lihat beasiswa yang cocok, lalu ikuti langkahnya satu per satu.') }}
                             </p>
                         </div>
@@ -596,7 +751,7 @@
                         <div class="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
                             @auth
                                 <x-actions.link-button :href="route('dashboard')" wire:navigate size="lg" iconTrailing="arrow-right" x-magnet>
-                                    {{ __('Buka Dashboard') }}
+                                    {{ __('Buka Beranda') }}
                                 </x-actions.link-button>
                             @else
                                 <x-actions.link-button :href="route('register')" size="lg" iconTrailing="arrow-right" x-magnet>
@@ -616,13 +771,14 @@
         </main>
 
         {{-- 8. Footer: disclaimer, links, legal --}}
-        <footer class="bg-brand-ink text-zinc-300">
+        <footer class="bg-navy-dark text-zinc-300">
             <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
                 <div class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
                     <div class="lg:col-span-2">
                         <x-brand.app-logo href="{{ route('home') }}" class="me-0 min-h-11 w-fit rounded-lg" />
 
-                        <p class="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
+                        <p class="mt-3 font-display text-sm font-bold text-gold">{{ __('Sekali siap untuk banyak beasiswa.') }}</p>
+                        <p class="mt-2 max-w-sm text-sm leading-relaxed text-zinc-400">
                             {{ __('Platform persiapan beasiswa untuk pelajar dan mahasiswa Indonesia.') }}
                         </p>
                     </div>

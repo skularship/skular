@@ -1,21 +1,27 @@
 {{--
-    Daftar (learning roadmap) page (App\Livewire\Roadmap). Shows finished fases (collapsed), the active fase
+    Daftar (learning roadmap) page (App\Livewire\Roadmap) in the ESTAFET look (navy done, gold current). Shows finished fases (collapsed), the active fase
     with its modules, the next fase by name only, and the remaining fases behind animated clouds.
     "Lihat lebih lanjut" reveals fase names only; locked fases arrive as FaseOutlineData without modules.
 --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
-    <x-ui.section-heading
-        hero="mint"
-        :eyebrow="__('Ruang belajar')"
-        eyebrow-icon="map"
-        level="1"
-        :title="__('Daftar Modul Belajar')"
-        :description="__('Fokus beresin fase yang lagi aktif dulu ya. Fase selanjutnya kebuka otomatis begitu fase ini kelar.')"
-    >
-        <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline" icon="home">
-            {{ __('Ke Beranda') }}
-        </x-actions.link-button>
-    </x-ui.section-heading>
+    {{-- ESTAFET header: small gold chip, title, and a way back to Beranda. --}}
+    <header>
+        <span class="inline-flex h-7 items-center gap-1.5 rounded-lg bg-gold-light px-2.5 font-display text-xs font-bold text-navy">
+            <x-icons.app-icon name="map" class="size-3.5" />
+            {{ __('Ruang belajar') }}
+        </span>
+
+        <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <div class="min-w-0">
+                <h1 class="font-display text-[1.625rem] leading-tight font-extrabold text-ink">{{ __('Daftar Modul Belajar') }}</h1>
+                <p class="mt-1.5 max-w-xl text-[0.9375rem] text-zinc-600">{{ __('Fokus beresin fase yang lagi aktif dulu ya. Fase selanjutnya kebuka otomatis begitu fase ini kelar.') }}</p>
+            </div>
+
+            <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline" icon="home">
+                {{ __('Ke Beranda') }}
+            </x-actions.link-button>
+        </div>
+    </header>
 
     @if (! $user->hasCompletedProfile())
         <x-ui.empty-state
@@ -39,14 +45,16 @@
         />
     @else
         {{-- Path context: which scholarship the roadmap follows, and what waits in the queue. --}}
-        <div class="flex flex-col gap-3 rounded-3xl border border-brand-teal/12 bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between" data-test="roadmap-context">
+        <div class="flex flex-col gap-3 rounded-3xl border border-brand-line bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between" data-test="roadmap-context">
             <div class="flex min-w-0 items-start gap-3">
-                <x-ui.icon-badge icon="academic-cap" tone="teal" />
+                <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-navy-soft text-navy" aria-hidden="true">
+                    <x-icons.app-icon name="academic-cap" class="size-6" />
+                </span>
 
                 <div class="min-w-0">
                     @if ($active_application)
-                        <p class="text-xs font-bold text-brand-teal">{{ __('Jalur aktif') }}</p>
-                        <p class="text-base font-bold break-words text-zinc-900">{{ $active_application->scholarship?->scholarship_name }}</p>
+                        <p class="font-display text-xs font-bold text-navy-light">{{ __('Jalur aktif') }}</p>
+                        <p class="font-display text-[1.0625rem] font-extrabold break-words text-ink">{{ $active_application->scholarship?->scholarship_name }}</p>
 
                         @if ($queued_count > 0)
                             <p class="mt-0.5 text-xs text-zinc-500" data-test="roadmap-queue-note">
@@ -63,7 +71,7 @@
             </div>
 
             <div class="flex shrink-0 items-center gap-3">
-                <x-ui.pill variant="brand" icon="flag">{{ __(':percentage% selesai', ['percentage' => $summary->percentage]) }}</x-ui.pill>
+                <x-ui.pill variant="goldsoft" icon="flag"><span class="num">{{ __(':percentage% selesai', ['percentage' => $summary->percentage]) }}</span></x-ui.pill>
 
                 @unless ($active_application)
                     <x-actions.link-button :href="route('profiling.recommendation')" wire:navigate size="sm" iconTrailing="arrow-right">
@@ -136,18 +144,18 @@
         @if ($roadmap->active)
             @php $fase = $roadmap->active; @endphp
 
-            <x-ui.card padding="none" class="overflow-hidden ring-2 ring-brand-teal/20" data-test="roadmap-active-fase">
-                <div class="flex flex-wrap items-end justify-between gap-3 border-b border-brand-teal/10 bg-brand-teal/10 px-5 py-4 sm:px-6">
+            <x-ui.card padding="none" class="overflow-clip border border-navy/15" data-test="roadmap-active-fase">
+                <div class="flex flex-wrap items-end justify-between gap-3 bg-navy-soft px-5 py-5 sm:px-6">
                     <div class="min-w-0">
-                        <x-ui.pill variant="info" icon="play">{{ __('Fase aktif') }}</x-ui.pill>
-                        <h2 class="mt-2 text-lg font-bold break-words text-zinc-900">{{ $fase->title }}</h2>
+                        <x-ui.pill variant="white" icon="play">{{ __('Fase aktif') }}</x-ui.pill>
+                        <h2 class="mt-2 font-display text-[1.1875rem] font-extrabold break-words text-ink">{{ $fase->title }}</h2>
                         @if (filled($fase->subtitle))
                             <p class="text-sm text-zinc-600">{{ $fase->subtitle }}</p>
                         @endif
                     </div>
 
                     <div class="flex w-full min-w-[11rem] flex-col gap-1.5 sm:w-auto sm:items-end" data-test="roadmap-active-count">
-                        <span class="text-sm font-semibold text-zinc-700">
+                        <span class="num font-display text-sm font-bold text-ink">
                             {{ __(':done dari :total modul selesai', ['done' => $fase->completed_modules, 'total' => $fase->total_modules]) }}
                         </span>
                         <x-ui.progress :value="$fase->percentage" :showValue="false" size="sm" class="w-full sm:w-44" />
@@ -162,8 +170,8 @@
 
         {{-- Next fase: name only. --}}
         @if ($roadmap->upcoming)
-            <div class="flex items-center gap-4 rounded-3xl border border-dashed border-brand-teal/30 bg-white/70 px-5 py-4" data-test="roadmap-upcoming-fase">
-                <span class="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-teal-soft text-brand-teal" aria-hidden="true">
+            <div class="flex items-center gap-4 rounded-3xl border border-dashed border-brand-line bg-white/70 px-5 py-4" data-test="roadmap-upcoming-fase">
+                <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-navy-soft text-navy" aria-hidden="true">
                     <x-icons.app-icon name="lock-closed" class="size-5" />
                 </span>
 

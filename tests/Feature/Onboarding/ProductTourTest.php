@@ -72,6 +72,7 @@ test('each journey page embeds its tour', function (string $route, string $tour)
     'dashboard' => ['dashboard', 'dashboard'],
     'roadmap' => ['roadmap.show', 'roadmap'],
     'tracker' => ['scholarships.tracker', 'tracker'],
+    'kenali diri' => ['journey.index', 'kenali_diri'],
 ]);
 
 test('the sidebar navigation is a tour target and links to the guide', function () {

@@ -1,0 +1,554 @@
+<?php
+
+namespace App\Services;
+
+use App\Ai\Agents\JourneyWritingAgent;
+use App\Ai\AiConfiguration;
+use App\Concerns\ExtractsStructuredResponse;
+use App\Contracts\JourneyAiServiceInterface;
+use App\Contracts\JourneyContentServiceInterface;
+use App\Contracts\JourneyServiceInterface;
+use App\Data\JourneySnapshot;
+use App\Enums\AiFailureReason;
+use App\Exceptions\JourneyAiException;
+use App\Models\JourneyAiDraft;
+use App\Models\JourneyAiUsage;
+use App\Models\JourneyExperience;
+use App\Models\ScholarshipApplication;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Throwable;
+
+/**
+ * Runs JourneyWritingAgent for Kenali Diri, the essay blocks and Langkah 3.
+ *
+ * Rules: the mentee must write first (M2) or meet the prerequisites (M3);
+ * drafts only use facts the mentee already saved; results are stored in
+ * journey_ai_drafts and never as answers; one daily quota per mentee is
+ * reserved under a row lock before the model is called and given back when
+ * the call fails.
+ */
+class JourneyAiService implements JourneyAiServiceInterface
+{
+    use ExtractsStructuredResponse;
+
+    /**
+     * Maximum characters kept from the model text.
+     */
+    private const MAX_TEXT_LENGTH = 6000;
+
+    /**
+     * Phrases that make text sound machine-written; removed from outputs.
+     *
+     * @var array<string, string>
+     */
+    private const SLOP = [
+        '—' => ', ',
+        '–' => '-',
+        'Tentunya, ' => '',
+        'Selain itu, ' => 'Lalu, ',
+    ];
+
+    /**
+     * @param  JourneyServiceInterface  $journey  Snapshot and prerequisites.
+     * @param  JourneyContentServiceInterface  $content  Questions.
+     */
+    public function __construct(
+        private readonly JourneyServiceInterface $journey,
+        private readonly JourneyContentServiceInterface $content,
+    ) {}
+
+    /**
+     * Requests the mentee may still make today.
+     *
+     * @param  User  $user  The mentee.
+     * @return int Remaining requests.
+     */
+    public function remaining(User $user): int
+    {
+        $used = JourneyAiUsage::query()
+            ->where('user_id', $user->id)
+            ->where('usage_date', now()->startOfDay())
+            ->value('used');
+
+        return max(0, $this->limit() - (int) $used);
+    }
+
+    /**
+     * Draft (M3) or prepare material (M4) for a Langkah 2/3 question.
+     *
+     * @param  User  $user  The mentee.
+     * @param  string  $key  Question key.
+     * @return JourneyAiDraft The suggestion.
+     *
+     * @throws JourneyAiException
+     */
+    public function draftAnswer(User $user, string $key): JourneyAiDraft
+    {
+        $question = $this->content->question($key);
+
+        if ($question === null || ! in_array($question['mode'] ?? 'M1', ['M3', 'M4'], true)) {
+            throw new JourneyAiException('Pertanyaan ini dijawab sendiri ya, karena hanya kamu yang tahu jawabannya.');
+        }
+
+        $snapshot = $this->journey->snapshot($user);
+
+        if (! ($snapshot->unlocked[$question['step']] ?? false)) {
+            throw new JourneyAiException('Selesaikan langkah sebelumnya dulu ya.');
+        }
+
+        $check = $this->journey->prerequisites($snapshot, $key);
+
+        if (! $check['ok']) {
+            throw new JourneyAiException('AI bisa bantu setelah kamu mengisi: '.implode(', ', $check['missing']).'.');
+        }
+
+        /** @var array<int, string> $sources */
+        $sources = $question['sources'] ?? [];
+        /** @var array<int, string> $prereq_answers */
+        $prereq_answers = $question['prereq']['answers'] ?? [];
+        $facts = $this->facts($user, $snapshot, $sources, $prereq_answers, $key);
+
+        if ($facts === [] && $question['mode'] === 'M3') {
+            throw new JourneyAiException('Belum ada bahan dari jawabanmu untuk dijadikan draf. Isi dulu langkah sebelumnya ya.');
+        }
+
+        $task = $question['mode'] === 'M4' ? 'material' : 'draft';
+        $no_numbers = (bool) ($question['no_numbers'] ?? false);
+
+        $agent = new JourneyWritingAgent(
+            task: $task,
+            title: (string) $question['title'],
+            help: (string) ($question['help'] ?? ''),
+            facts: $facts,
+            no_numbers: $no_numbers,
+        );
+
+        return $this->run($user, $agent, 'question', $key, 'draft', $facts, $no_numbers);
+    }
+
+    /**
+     * Tidy the mentee's own text for an M2 question.
+     *
+     * @param  User  $user  The mentee.
+     * @param  string  $key  Question key.
+     * @param  string  $text  The mentee's text.
+     * @return JourneyAiDraft The suggestion.
+     *
+     * @throws JourneyAiException
+     */
+    public function tidyAnswer(User $user, string $key, string $text): JourneyAiDraft
+    {
+        $question = $this->content->question($key);
+
+        if ($question === null || ($question['mode'] ?? 'M1') !== 'M2') {
+            throw new JourneyAiException('Pertanyaan ini dijawab sendiri ya.');
+        }
+
+        $snapshot = $this->journey->snapshot($user);
+
+        if (! ($snapshot->unlocked[$question['step']] ?? false)) {
+            throw new JourneyAiException('Selesaikan langkah sebelumnya dulu ya.');
+        }
+
+        $this->assertWritten($text, (int) ($question['min_chars'] ?? config('journey.ai.tidy_min_chars', 40)));
+
+        $agent = new JourneyWritingAgent(
+            task: 'tidy',
+            title: (string) $question['title'],
+            help: (string) ($question['help'] ?? ''),
+            facts: [],
+            mentee_text: $text,
+            no_numbers: (bool) ($question['no_numbers'] ?? false),
+        );
+
+        return $this->run($user, $agent, 'question', $key, 'tidy', [], (bool) ($question['no_numbers'] ?? false), $text);
+    }
+
+    /**
+     * Tidy the mentee's own text for an M2 STAR+L part.
+     *
+     * @param  User  $user  The mentee.
+     * @param  JourneyExperience  $experience  The experience.
+     * @param  string  $part  Part key.
+     * @param  string  $text  The mentee's text.
+     * @return JourneyAiDraft The suggestion.
+     *
+     * @throws JourneyAiException
+     */
+    public function tidyExperiencePart(User $user, JourneyExperience $experience, string $part, string $text): JourneyAiDraft
+    {
+        if ($experience->user_id !== $user->id) {
+            throw new JourneyAiException('Pengalaman tidak ditemukan.');
+        }
+
+        $question = $this->content->experienceQuestion($part);
+
+        if (($question['mode'] ?? 'M1') !== 'M2') {
+            throw new JourneyAiException('Bagian ini ditulis sendiri ya, karena hanya kamu yang tahu kejadiannya.');
+        }
+
+        $this->assertWritten($text, (int) ($question['min_chars'] ?? config('journey.ai.tidy_min_chars', 40)));
+
+        $facts = array_values(array_filter([
+            ['label' => 'Kegiatan', 'text' => trim(($experience->name ?? '').' sebagai '.($experience->role ?? ''))],
+            ['label' => 'Situasi', 'text' => $experience->part('situasi')],
+            ['label' => 'Tugas', 'text' => $experience->part('tugas')],
+        ], fn (array $fact): bool => trim($fact['text']) !== '' && trim($fact['text']) !== 'sebagai'));
+
+        $agent = new JourneyWritingAgent(
+            task: 'tidy',
+            title: (string) ($question['title'] ?? $part),
+            help: (string) ($question['help'] ?? ''),
+            facts: $facts,
+            mentee_text: $text,
+        );
+
+        return $this->run($user, $agent, 'experience', $experience->id.'.'.$part, 'tidy', array_column($facts, 'label'), false, $text);
+    }
+
+    /**
+     * Draft one essay block from the mentee's Profil Diri answers.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The application.
+     * @param  string  $block  Block key.
+     * @return JourneyAiDraft The suggestion.
+     *
+     * @throws JourneyAiException
+     */
+    public function draftEssayBlock(User $user, ScholarshipApplication $application, string $block): JourneyAiDraft
+    {
+        $config = $this->essayBlock($user, $application, $block);
+
+        /** @var array<int, string> $keys */
+        $keys = $config['source_keys'] ?? [];
+
+        if ($keys === []) {
+            throw new JourneyAiException('Bagian ini paling kuat kalau kamu tulis sendiri. Setelah menulis, kamu bisa minta AI merapikannya.');
+        }
+
+        $snapshot = $this->journey->snapshot($user);
+        $facts = $this->facts($user, $snapshot, in_array('jagoan', $keys, true) ? ['jagoan'] : ['answers'], array_values(array_diff($keys, ['jagoan'])), null);
+
+        if ($facts === []) {
+            throw new JourneyAiException('Sumber bagian ini di Profil Diri masih kosong. Isi dulu ya, lalu minta bantuan AI.');
+        }
+
+        $essay = $this->content->essay();
+        $share = $config['share'] ?? [10, 15];
+        $target = (int) round($essay['target'] * ((($share[0] ?? 10) + ($share[1] ?? 15)) / 2) / 100);
+
+        $agent = new JourneyWritingAgent(
+            task: 'essay',
+            title: 'Blok esai: '.$config['title'].' untuk '.($application->scholarship->scholarship_name ?? 'beasiswa'),
+            help: (string) ($config['tip'] ?? ''),
+            facts: $facts,
+            target_words: max(60, $target),
+        );
+
+        return $this->run($user, $agent, 'essay', $application->id.'.'.$block, 'draft', $facts);
+    }
+
+    /**
+     * Tidy an essay block the mentee wrote.
+     *
+     * @param  User  $user  The mentee.
+     * @param  ScholarshipApplication  $application  The application.
+     * @param  string  $block  Block key.
+     * @param  string  $text  The mentee's text.
+     * @return JourneyAiDraft The suggestion.
+     *
+     * @throws JourneyAiException
+     */
+    public function tidyEssayBlock(User $user, ScholarshipApplication $application, string $block, string $text): JourneyAiDraft
+    {
+        $config = $this->essayBlock($user, $application, $block);
+        $min_sentences = (int) config('journey.ai.essay_tidy_min_sentences', 3);
+        $sentences = count(array_filter(preg_split('/[.!?]+/u', $text) ?: [], fn (string $sentence): bool => mb_strlen(trim($sentence)) > 3));
+
+        if ($sentences < $min_sentences) {
+            throw new JourneyAiException("Tulis dulu minimal {$min_sentences} kalimat versimu, baru minta AI merapikan.");
+        }
+
+        $agent = new JourneyWritingAgent(
+            task: 'tidy',
+            title: 'Blok esai: '.$config['title'],
+            help: (string) ($config['tip'] ?? ''),
+            facts: [],
+            mentee_text: $text,
+        );
+
+        return $this->run($user, $agent, 'essay', $application->id.'.'.$block, 'tidy', [], false, $text);
+    }
+
+    /**
+     * Load and authorize an essay block config.
+     *
+     * @return array<string, mixed>
+     *
+     * @throws JourneyAiException
+     */
+    private function essayBlock(User $user, ScholarshipApplication $application, string $block): array
+    {
+        if ($application->user_id !== $user->id) {
+            throw new JourneyAiException('Jalur beasiswa tidak ditemukan.');
+        }
+
+        $blocks = $this->content->essay()['blocks'];
+
+        if (! isset($blocks[$block])) {
+            throw new JourneyAiException('Bagian esai tidak dikenal.');
+        }
+
+        return $blocks[$block];
+    }
+
+    /**
+     * Require the mentee to write first.
+     *
+     * @throws JourneyAiException
+     */
+    private function assertWritten(string $text, int $min_chars): void
+    {
+        if (mb_strlen(trim($text)) < $min_chars) {
+            throw new JourneyAiException("Tulis dulu versimu minimal {$min_chars} huruf, baru AI bisa merapikan.");
+        }
+    }
+
+    /**
+     * Collect the mentee's own saved facts for the given sources.
+     *
+     * @param  array<int, string>  $sources  aksi | situasi | jagoan | answers | profile | scholarships.
+     * @param  array<int, string>  $answer_keys  Answers to include for "answers".
+     * @return array<int, array{label: string, text: string}>
+     */
+    private function facts(User $user, JourneySnapshot $snapshot, array $sources, array $answer_keys, ?string $current_key): array
+    {
+        $facts = [];
+
+        foreach ($sources as $source) {
+            if ($source === 'aksi' || $source === 'situasi') {
+                foreach ($snapshot->experiences as $experience) {
+                    if ($experience->part($source) !== '') {
+                        $facts[] = ['label' => ucfirst($source).' di '.($experience->name ?? 'pengalaman'), 'text' => $experience->part($source)];
+                    }
+                }
+            }
+
+            if ($source === 'jagoan') {
+                foreach ($snapshot->champions as $experience) {
+                    $parts = [];
+
+                    foreach (array_keys(JourneyExperience::PART_COLUMNS) as $part) {
+                        if ($experience->part($part) !== '') {
+                            $parts[] = ucfirst($part).': '.$experience->part($part);
+                        }
+                    }
+
+                    $facts[] = [
+                        'label' => 'Jagoan: '.($experience->name ?? 'pengalaman').' ('.($experience->role ?? '-').', '.($experience->year ?? '-').')',
+                        'text' => implode(' ', $parts),
+                    ];
+                }
+            }
+
+            if ($source === 'answers') {
+                $keys = $answer_keys !== [] ? $answer_keys : array_keys($snapshot->answers);
+
+                foreach ($keys as $key) {
+                    if ($key === $current_key || trim($snapshot->answer($key)) === '') {
+                        continue;
+                    }
+
+                    $facts[] = ['label' => (string) ($this->content->question($key)['title'] ?? $key), 'text' => $snapshot->answer($key)];
+                }
+            }
+
+            if ($source === 'profile') {
+                $profile = array_filter([
+                    'Jenjang sekarang' => $user->level?->getLabel(),
+                    'Jenjang tujuan' => $user->desired_level?->getLabel(),
+                    'Lokasi studi tujuan' => $user->desired_location?->getLabel(),
+                    'Rumpun ilmu' => $user->cluster?->label,
+                ]);
+
+                foreach ($profile as $label => $value) {
+                    $facts[] = ['label' => $label, 'text' => (string) $value];
+                }
+            }
+
+            if ($source === 'scholarships') {
+                $names = $user->scholarshipApplications()->with('scholarship')->get()
+                    ->map(fn (ScholarshipApplication $application): string => $application->scholarship->scholarship_name)
+                    ->filter()
+                    ->implode(', ');
+
+                if ($names !== '') {
+                    $facts[] = ['label' => 'Beasiswa yang dipilih', 'text' => $names];
+                }
+            }
+        }
+
+        return $facts;
+    }
+
+    /**
+     * Reserve quota, call the model, store the draft; give the quota back on failure.
+     *
+     * @param  array<int, mixed>  $facts  Facts used (labels are stored).
+     * @param  string  $original  The mentee's own text for a tidy request.
+     *
+     * @throws JourneyAiException
+     */
+    private function run(User $user, JourneyWritingAgent $agent, string $subject_type, string $subject_key, string $kind, array $facts, bool $no_numbers = false, string $original = ''): JourneyAiDraft
+    {
+        if (! $this->reserve($user)) {
+            throw new JourneyAiException('Jatah bantuan AI hari ini sudah habis. Kamu tetap bisa menulis sendiri, dan jatahnya terisi lagi besok.');
+        }
+
+        $started_at = microtime(true);
+
+        try {
+            AiConfiguration::ensureTextModelConfigured();
+
+            $payload = $this->structuredPayload($agent->prompt($agent->buildPrompt()));
+        } catch (Throwable $exception) {
+            $this->release($user);
+
+            Log::warning('Journey AI request failed', [
+                'subject_type' => $subject_type,
+                'kind' => $kind,
+                'reason' => AiFailureReason::fromThrowable($exception)->value,
+                'user_id' => $user->id,
+                'exception' => $exception::class,
+                'message' => $exception->getMessage(),
+            ]);
+
+            throw new JourneyAiException($this->failureMessage($exception), 0, $exception);
+        }
+
+        $text = $this->clean(is_string($payload['text'] ?? null) ? $payload['text'] : '', $no_numbers);
+
+        if ($text === '') {
+            $this->release($user);
+
+            throw new JourneyAiException('AI belum memberi hasil yang bisa dipakai. Tulisanmu tetap aman, coba lagi ya.');
+        }
+
+        $notes = [];
+
+        foreach ((array) ($payload['notes'] ?? []) as $note) {
+            if (is_string($note) && trim($note) !== '' && count($notes) < 3) {
+                $notes[] = mb_substr($this->clean($note, $no_numbers), 0, 300);
+            }
+        }
+
+        Log::debug('ai.request', [
+            'feature' => 'journey',
+            'operation' => $subject_type.'.'.$kind,
+            'provider' => AiConfiguration::provider(),
+            'model' => AiConfiguration::textModel(),
+            'duration_ms' => (int) round((microtime(true) - $started_at) * 1000),
+        ]);
+
+        $labels = array_values(array_map(
+            fn (mixed $fact): string => is_array($fact) ? (string) ($fact['label'] ?? '') : (string) $fact,
+            $facts,
+        ));
+
+        return JourneyAiDraft::query()->create([
+            'user_id' => $user->id,
+            'subject_type' => $subject_type,
+            'subject_key' => mb_substr($subject_key, 0, 120),
+            'kind' => $kind,
+            'body' => $text,
+            'facts' => array_filter([
+                'sources' => array_slice($labels, 0, 20),
+                'notes' => $notes,
+                'original' => mb_substr(trim($original), 0, 6000),
+            ], fn (mixed $value): bool => $value !== '' && $value !== []),
+        ]);
+    }
+
+    /**
+     * Strip machine-sounding punctuation and, when asked, numbers.
+     */
+    private function clean(string $text, bool $no_numbers): string
+    {
+        $text = strtr(trim($text), self::SLOP);
+
+        if ($no_numbers) {
+            $text = (string) preg_replace('/\d+(?:[.,]\d+)*\s*%?/u', '[angka]', $text);
+        }
+
+        return mb_substr(trim($text), 0, self::MAX_TEXT_LENGTH);
+    }
+
+    /**
+     * Configured daily limit.
+     */
+    private function limit(): int
+    {
+        $limit = config('journey.ai.daily_limit', 20);
+
+        return is_numeric($limit) ? max(0, (int) $limit) : 20;
+    }
+
+    /**
+     * Reserve one request under a row lock.
+     */
+    private function reserve(User $user): bool
+    {
+        $limit = $this->limit();
+
+        return DB::transaction(function () use ($user, $limit): bool {
+            $usage = JourneyAiUsage::query()->firstOrCreate(
+                ['user_id' => $user->id, 'usage_date' => now()->startOfDay()],
+                ['used' => 0],
+            );
+
+            $usage = JourneyAiUsage::query()->whereKey($usage->getKey())->lockForUpdate()->firstOrFail();
+
+            if ($usage->used >= $limit) {
+                return false;
+            }
+
+            $usage->increment('used');
+
+            return true;
+        });
+    }
+
+    /**
+     * Give one request back after a failed call.
+     */
+    private function release(User $user): void
+    {
+        DB::transaction(function () use ($user): void {
+            $usage = JourneyAiUsage::query()
+                ->where('user_id', $user->id)
+                ->where('usage_date', now()->startOfDay())
+                ->lockForUpdate()
+                ->first();
+
+            if ($usage instanceof JourneyAiUsage && $usage->used > 0) {
+                $usage->decrement('used');
+            }
+        });
+    }
+
+    /**
+     * Friendly message for a provider failure.
+     */
+    private function failureMessage(Throwable $exception): string
+    {
+        return match (AiFailureReason::fromThrowable($exception)) {
+            AiFailureReason::Configuration => 'Layanan AI belum siap. Kamu tetap bisa menulis sendiri ya.',
+            AiFailureReason::RateLimited => 'AI sedang ramai. Tulisanmu aman, coba lagi sekitar satu menit lagi ya.',
+            AiFailureReason::Timeout => 'AI butuh waktu lebih lama. Tulisanmu aman, coba lagi ya.',
+            AiFailureReason::Unavailable, AiFailureReason::InvalidResponse => 'AI belum berhasil membantu. Tulisanmu aman, coba lagi ya.',
+        };
+    }
+}

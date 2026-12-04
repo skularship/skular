@@ -50,6 +50,8 @@ return [
         'ai.brainstorm' => 'Lagi bantu kamu nyari ide…',
         'ai.brainstorm_summary' => 'Lagi ngerangkum idemu…',
         'ai.mentor' => 'Minskul lagi mikir nih…',
+        'ai.draft' => 'Lagi nyusun dari ceritamu…',
+        'ai.tidy' => 'Lagi rapikan tulisanmu…',
         'ai.feedback' => 'Lagi nge-review jawabanmu…',
         'ai.feedback_submit' => 'Lagi nilai jawabanmu…',
         'ai.feedback_retry' => 'Lagi nilai ulang jawabanmu…',

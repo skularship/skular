@@ -179,7 +179,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
         // whenever roles are assigned or removed, so it never goes stale.
         return $this->loadMissing('roles')
             ->roles
-            ->whereIn('name', AdminRole::values())
+            ->whereIn('name', AdminRole::panelValues())
             ->isNotEmpty();
     }
 

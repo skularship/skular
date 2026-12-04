@@ -7,7 +7,7 @@ use Filament\Support\Contracts\HasLabel;
 
 /**
  * The guided product tours of the mentee journey, in journey order:
- * landing → Info Beasiswa → profiling → recommendation → dashboard → roadmap → module → Beasiswa Saya, plus Event, Try Out and Tes IQ.
+ * landing → Info Beasiswa → profiling → recommendation → dashboard → Kenali diri → roadmap → module → Jalur → Beasiswa Saya, plus Event, Try Out and Tes IQ.
  */
 enum ProductTour: string implements HasLabel
 {
@@ -18,8 +18,10 @@ enum ProductTour: string implements HasLabel
     case Profiling = 'profiling';
     case Recommendation = 'recommendation';
     case Dashboard = 'dashboard';
+    case KenaliDiri = 'kenali_diri';
     case Roadmap = 'roadmap';
     case Module = 'module';
+    case Jalur = 'jalur';
     case Tracker = 'tracker';
     case Events = 'events';
     case Tryout = 'tryout';
@@ -38,8 +40,10 @@ enum ProductTour: string implements HasLabel
             self::Profiling => 'Lengkapi Profil Diri',
             self::Recommendation => 'Pilih beasiswa yang pas',
             self::Dashboard => 'Kenali ruang belajarmu',
+            self::KenaliDiri => 'Kenali dirimu lewat cerita',
             self::Roadmap => 'Ikuti Daftar modul',
             self::Module => 'Gas praktik sampai Checkpoint',
+            self::Jalur => 'Siapkan jalur beasiswamu',
             self::Tracker => 'Daftar & update hasilmu',
             self::Events => 'Ikutan event Skular',
             self::Tryout => 'Simulasi Try Out IELTS',
@@ -57,9 +61,11 @@ enum ProductTour: string implements HasLabel
             self::Scholarships => 'Cek semua beasiswa yang lagi buka, filter sesukamu, atau minta Skular carikan yang paling cocok.',
             self::Profiling => 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan rencana studimu di halaman Profil Diri.',
             self::Recommendation => 'Pilih maksimal 5 beasiswa yang paling pas, lalu tandai satu sebagai fokus utamamu.',
-            self::Dashboard => 'Pantau progres belajarmu, cek label evaluasi AI, dan lihat langkah paling penting selanjutnya.',
+            self::Dashboard => 'Lihat lintasan 5 langkahmu, XP, dan satu langkah paling penting selanjutnya.',
+            self::KenaliDiri => 'Tulis 5 pengalaman dengan pola STAR+L, pilih jagoanmu, lalu temukan peta diri dan arahmu.',
             self::Roadmap => 'Cicil modul di fase aktif secara berurutan. Fase berikutnya auto kebuka begitu fase ini kelar.',
             self::Module => 'Pembukaan singkat, langsung Praktik ditemani contekan materi & feedback AI, Quick Question, lalu Checkpoint.',
+            self::Jalur => 'Cek berkas, tulis esai per blok dengan kata-katamu sendiri, siapkan tes, lalu submit di situs resmi.',
             self::Tracker => 'Simpan bukti submit pendaftaran, catat hasil pengumuman, dan bikin twibbon keren kalau lolos!',
             self::Events => 'Daftar webinar, kelas intensif, atau sesi mentoring sekali klik. Link acara muncul H-1 plus pengingat email.',
             self::Tryout => 'Ukur kemampuan bahasa Inggrismu lewat Listening, Reading, Writing, dan Speaking. Band estimasi bisa dicek gratis.',
@@ -78,8 +84,10 @@ enum ProductTour: string implements HasLabel
             self::Profiling => 'identification',
             self::Recommendation => 'academic-cap',
             self::Dashboard => 'home',
+            self::KenaliDiri => 'light-bulb',
             self::Roadmap => 'map',
             self::Module => 'book-open',
+            self::Jalur => 'flag',
             self::Tracker => 'document-arrow-up',
             self::Events => 'video-camera',
             self::Tryout => 'academic-cap',
@@ -91,7 +99,8 @@ enum ProductTour: string implements HasLabel
      * Get the named route where this tour runs, used by "Ulangi tur".
      *
      * The module tour runs inside any module, so it points at the roadmap
-     * where the mentee picks the module to open.
+     * where the mentee picks the module to open; the Jalur tour points at
+     * Beasiswa Saya, where the mentee opens one Jalur.
      */
     public function routeName(): string
     {
@@ -101,8 +110,9 @@ enum ProductTour: string implements HasLabel
             self::Profiling => 'profiling',
             self::Recommendation => 'profiling.recommendation',
             self::Dashboard => 'dashboard',
+            self::KenaliDiri => 'journey.index',
             self::Roadmap, self::Module => 'roadmap.show',
-            self::Tracker => 'scholarships.tracker',
+            self::Tracker, self::Jalur => 'scholarships.tracker',
             self::Events => 'events.index',
             self::Tryout => 'tryout.index',
             self::Iq => 'iq.index',

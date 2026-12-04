@@ -120,7 +120,9 @@ test('mentee hot pages stay within their query budget', function () {
     ));
 
     // Dashboard 11: +1 for the "Acara berikutnya untukmu" card (upcoming events).
-    expect($dashboard['count'])->toBeLessThanOrEqual(11)
+    // +7 for the ESTAFET part: experiences, answers, content overrides, XP total,
+    // streak, and the batched checklist + essay reads behind the Jalur tickets.
+    expect($dashboard['count'])->toBeLessThanOrEqual(18)
         ->and($module['count'])->toBeLessThanOrEqual(25)
         ->and($catalog['count'])->toBeLessThanOrEqual(8)
         ->and($library['count'])->toBeLessThanOrEqual(6);

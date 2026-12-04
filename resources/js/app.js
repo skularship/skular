@@ -19,6 +19,9 @@ import './pdf-viewer';
 // Try Out Speaking recorder: live transcription in the browser (Alpine "tryoutSpeechRecorder").
 import './speech-recorder';
 
+// Kenali Diri: "Kata-katamu" meter (Alpine "journeyAnswer") and folded explanations, see resources/js/journey.js.
+import './journey';
+
 // Click sounds synthesised with Web Audio (window.skularSfx, Alpine $sfx), see resources/js/sfx.js.
 import './sfx';
 

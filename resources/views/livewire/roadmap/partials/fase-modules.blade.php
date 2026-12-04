@@ -49,18 +49,9 @@
 
                 @unless ($compact)
                     <svg class="sk-path__curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        @if ($segment_state === 'done')
-                            <defs>
-                                <linearGradient id="sk-path-grad-{{ $fase->id }}-{{ $module->id }}" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" style="stop-color: var(--color-brand-amber)" />
-                                    <stop offset="100%" style="stop-color: var(--color-brand-orange)" />
-                                </linearGradient>
-                            </defs>
-                        @endif
                         <path
                             d="{{ $side === 'left' ? 'M0 0 C0 55 100 45 100 100' : 'M100 0 C100 55 0 45 0 100' }}"
                             class="sk-path__curve-line sk-path__curve-line--{{ $segment_state }}"
-                            @if ($segment_state === 'done') style="stroke: url(#sk-path-grad-{{ $fase->id }}-{{ $module->id }})" @endif
                             vector-effect="non-scaling-stroke"
                         />
                     </svg>

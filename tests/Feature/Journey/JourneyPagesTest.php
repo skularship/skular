@@ -1,0 +1,80 @@
+<?php
+
+use App\Contracts\JourneyServiceInterface;
+use App\Enums\ApplicationStatus;
+use App\Enums\EducationLevel;
+use App\Models\JourneyAnswer;
+use App\Models\JourneyExperience;
+use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
+use App\Models\User;
+
+/**
+ * Smoke tests: every Kenali diri and Jalur page renders for its owner and is
+ * 404 for other mentees.
+ */
+function journeyMentee(): User
+{
+    return User::factory()->profiled()->create();
+}
+
+test('kenali diri pages render for a new mentee', function () {
+    $user = journeyMentee();
+
+    $this->actingAs($user)->get(route('journey.index'))->assertOk()->assertSee('Peta pengalamanku')->assertSee('Koleksi kategori');
+    $this->actingAs($user)->get(route('journey.question', ['key' => 'ikigai.suka']))->assertOk()->assertSeeHtml('data-test="step-locked"');
+    $this->actingAs($user)->get(route('journey.map'))->assertOk()->assertSee('Titik temu');
+    $this->actingAs($user)->get(route('profile.self'))->assertOk()->assertSeeHtml('data-test="profil-diri-card"')->assertSeeHtml('data-test="profil-missing"');
+});
+
+test('a new experience starts at the category screen and walks through STAR+L', function () {
+    $user = journeyMentee();
+
+    $this->actingAs($user)->get(route('journey.experience.new'))->assertRedirect();
+
+    $experience = JourneyExperience::query()->where('user_id', $user->id)->sole();
+
+    foreach (['kategori', 'info', 'situasi', 'tugas', 'aksi', 'hasil', 'pelajaran', 'selesai'] as $part) {
+        $this->actingAs($user)->get(route('journey.experience', ['experience' => $experience->id, 'part' => $part]))->assertOk();
+    }
+
+    // Visiting "baru" again reuses the empty experience instead of piling up rows.
+    $this->actingAs($user)->get(route('journey.experience.new'))->assertRedirect();
+    expect(JourneyExperience::query()->where('user_id', $user->id)->count())->toBe(1);
+});
+
+test('another mentee cannot open an experience or a track', function () {
+    $owner = journeyMentee();
+    $other = journeyMentee();
+    $experience = JourneyExperience::factory()->for($owner)->create();
+    $application = ScholarshipApplication::factory()->for($owner)->create();
+
+    $this->actingAs($other)->get(route('journey.experience', ['experience' => $experience->id, 'part' => 'situasi']))->assertNotFound();
+    $this->actingAs($other)->get(route('jalur.show', $application))->assertNotFound();
+    $this->actingAs($other)->get(route('jalur.esai', $application))->assertNotFound();
+});
+
+test('jagoan and langkah 2 open once five experiences are complete', function () {
+    $user = journeyMentee();
+    JourneyExperience::factory()->count(5)->for($user)->create();
+
+    $this->actingAs($user)->get(route('journey.jagoan'))->assertOk()->assertSee('Pilih 3-6 jagoanmu');
+
+    $ids = JourneyExperience::query()->where('user_id', $user->id)->pluck('id')->take(3)->all();
+    app(JourneyServiceInterface::class)->setChampions($user, $ids);
+
+    $this->actingAs($user)->get(route('journey.question', ['key' => 'ikigai.suka']))->assertOk()->assertSeeHtml('data-test="answer-mode"');
+});
+
+test('track pages render for the owner', function () {
+    $user = journeyMentee();
+    $scholarship = Scholarship::factory()->create(['level' => EducationLevel::S2]);
+    $application = ScholarshipApplication::factory()->for($user)->for($scholarship)->create(['is_primary' => true, 'status' => ApplicationStatus::Selected]);
+    JourneyAnswer::query()->create(['user_id' => $user->id, 'question_key' => 'arah.keresahan', 'body' => 'Teman berhenti sekolah.', 'mode' => 'self', 'attempts' => 1]);
+
+    $this->actingAs($user)->get(route('jalur.show', $application))->assertOk()->assertSee('Submit di situs resmi');
+    $this->actingAs($user)->get(route('jalur.berkas', $application))->assertOk()->assertSee('Checklist berkas');
+    $this->actingAs($user)->get(route('jalur.esai', $application))->assertOk()->assertSee('Esaimu, per blok');
+    $this->actingAs($user)->get(route('jalur.tes', $application))->assertOk()->assertSee('Rencana tes bahasa');
+    $this->actingAs($user)->get(route('profile.self'))->assertOk();
+});

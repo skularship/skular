@@ -3,11 +3,13 @@
 namespace App\Livewire;
 
 use App\Contracts\EventServiceInterface;
+use App\Contracts\JourneyServiceInterface;
 use App\Contracts\LearningPathServiceInterface;
 use App\Contracts\PricingServiceInterface;
 use App\Contracts\ProgressServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipPathServiceInterface;
+use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Data\PriceQuote;
 use App\Data\ProgressSummaryData;
 use App\Enums\ApplicationStatus;
@@ -44,6 +46,8 @@ class Dashboard extends Component
         LearningPathServiceInterface $learning_path,
         PricingServiceInterface $pricing,
         EventServiceInterface $events,
+        JourneyServiceInterface $journey,
+        ScholarshipTrackServiceInterface $tracks,
     ): View {
         $user = $this->user();
 
@@ -74,8 +78,14 @@ class Dashboard extends Component
             };
         }
 
+        // ESTAFET lane, next step and the "Jalur beasiswa" tickets.
+        $snapshot = $journey->snapshot($user, $queue);
+        $track_progress = $tracks->progressFor($user, $queue, $snapshot->profile_complete);
+
         return view('livewire.dashboard', [
             'user' => $user,
+            'journey' => $snapshot,
+            'track_progress' => $track_progress,
             'summary' => $summary,
             // Only the active fase and the next fase name reach the dashboard;
             // the full roadmap lives on /roadmap with the same filtering.

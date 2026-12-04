@@ -14,6 +14,14 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 | `/profiling` | Halaman terpadu **Profil Diri** (`?tab=profil\|cv`, `?step=1..8`): Tab Profil & Target Beasiswa (ringkasan + wizard 8 langkah) dan Tab CV Saya | auth + verified |
 | `/profiling/recommendation` | Rekomendasi beasiswa, pilih ≤ 5 + 1 utama | auth + verified |
 | `/dashboard` | Ringkasan progres, beasiswa aktif, kartu ringkas Daftar modul (fase aktif) | auth + verified |
+| `/kenali-diri` | **Kenali diri**: peta pengalaman, koleksi kategori, langkah 1-3 | auth + verified |
+| `/kenali-diri/pengalaman/baru` | Membuat pengalaman kosong (memakai ulang yang masih kosong) lalu mengalihkan ke editornya | auth + verified |
+| `/kenali-diri/pengalaman/{experience}/{part?}` | Editor STAR+L, `part` = `kategori\|info\|situasi\|tugas\|aksi\|hasil\|pelajaran\|selesai`; pengalaman orang lain → 404 | auth + verified, pemilik |
+| `/kenali-diri/jagoan` | Pilih 3-6 jagoan (terbuka setelah 5 pengalaman lengkap) | auth + verified |
+| `/kenali-diri/peta-diri` | Ringkasan Ikigai + SWOT | auth + verified |
+| `/kenali-diri/tanya/{key}` | Satu pertanyaan Langkah 2/3 (`key` dari `config/journey.php`); terkunci bila langkah sebelumnya belum selesai | auth + verified |
+| `/profil-diri` | Tab **Profil diri** (`?untuk={application}` untuk konteks satu jalur) | auth + verified |
+| `/jalur/{application}` (+ `/berkas`, `/esai`, `/tes`) | **Jalur** satu beasiswa pilihan: tiket, berkas, esai per blok, tes, submit, laporan hasil tahap | auth + verified, pemilik (lainnya 404) |
 | `/roadmap` | Menu **Daftar**: fase selesai, fase aktif + modulnya, fase berikutnya (nama saja), fase lain tertutup awan | auth + verified |
 | `/modules/{module}` | Module player (`?section=opening\|praktik\|quick\|checkpoint`; `?section=pahami` dipetakan ke `praktik`); draf → 404, modul terkunci → 403, checkpoint dialihkan ke praktik bila gate belum terpenuhi | auth + verified |
 | `/akses-gratis` | Komitmen akses gratis ("Oke, aku setuju!" memberi masukan jujur di akhir setiap modul). `?modul={id}` = lanjut ke modul itu setelah setuju; tanpa parameter lanjut ke rekomendasi | auth + verified |
@@ -33,6 +41,7 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 | `/up`, `/health` | Liveness / readiness (DB + cache, 503 bila gagal) | Publik |
 | `/admin/**` | Panel admin Filament | Admin (Shield) |
 | `/admin/modules/{record}/preview` | Pratinjau modul seperti dilihat mentee (read-only) | Admin |
+| `/admin/content-change-logs` | Riwayat konten Admin Product (sebelum/sesudah, kembalikan versi) | Super Admin |
 
 ## 1a. Mode under construction
 
