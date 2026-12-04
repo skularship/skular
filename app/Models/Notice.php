@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * One mentee notification shown under the bell (Event, Promo, Coba fitur baru, Info), posted by the team in
@@ -32,6 +33,15 @@ class Notice extends Model
 {
     /** @use HasFactory<NoticeFactory> */
     use HasFactory;
+
+    /**
+     * Forget the cached unread-badge windows whenever a notice changes.
+     */
+    protected static function booted(): void
+    {
+        static::saved(fn (): bool => Cache::forget('notices:active-windows'));
+        static::deleted(fn (): bool => Cache::forget('notices:active-windows'));
+    }
 
     /**
      * Get the attributes that should be cast.

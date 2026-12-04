@@ -9,6 +9,7 @@ use App\Models\Notice;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Builds the bell list: live team notices (Notice::live()) and, on top, the mentee's next event from EventService
@@ -16,6 +17,11 @@ use Illuminate\Support\Collection;
  */
 class NoticeService implements NoticeServiceInterface
 {
+    /**
+     * Cache key of the active notice windows used by the unread badge.
+     */
+    public const CACHE_KEY = 'notices:active-windows';
+
     /**
      * @param  EventServiceInterface  $events  Source of the mentee's next event.
      */
@@ -75,13 +81,37 @@ class NoticeService implements NoticeServiceInterface
      */
     public function unreadCount(User $user): int
     {
-        $seen = $user->notices_seen_at;
+        $seen = $user->notices_seen_at?->getTimestamp();
+        $now = CarbonImmutable::now()->getTimestamp();
 
-        return Notice::query()->live()
-            ->when($seen !== null, fn ($query) => $query->where(fn ($inner) => $inner
-                ->where('starts_at', '>', $seen)
-                ->orWhere(fn ($fallback) => $fallback->whereNull('starts_at')->where('created_at', '>', $seen))))
+        // The bell renders on every page (twice: phone header and desktop row), so the publish windows of active
+        // notices are cached and counted in PHP; Notice::booted() forgets the cache on every save or delete.
+        return collect($this->activeWindows())
+            ->filter(fn (array $window): bool => ($window['start'] ?? $window['created']) <= $now
+                && ($window['end'] === null || $window['end'] >= $now)
+                && ($seen === null || ($window['start'] ?? $window['created']) > $seen))
             ->count();
+    }
+
+    /**
+     * Publish windows of active, not yet ended notices (cached for five minutes).
+     *
+     * @return array<int, array{start: int|null, created: int, end: int|null}>
+     */
+    private function activeWindows(): array
+    {
+        /** @var array<int, array{start: int|null, created: int, end: int|null}> */
+        return Cache::remember(self::CACHE_KEY, 300, fn (): array => Notice::query()
+            ->where('is_active', true)
+            ->where(fn ($query) => $query->whereNull('ends_at')->orWhere('ends_at', '>=', CarbonImmutable::now()))
+            ->limit(200)
+            ->get(['starts_at', 'created_at', 'ends_at'])
+            ->map(fn (Notice $notice): array => [
+                'start' => $notice->starts_at?->getTimestamp(),
+                'created' => $notice->created_at?->getTimestamp() ?? 0,
+                'end' => $notice->ends_at?->getTimestamp(),
+            ])
+            ->all());
     }
 
     /**
