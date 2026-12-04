@@ -52,12 +52,11 @@ class Hub extends Component
                     ['label' => __('CV Saya'), 'note' => __('Data diri yang rapi dalam satu halaman'), 'url' => route('cv.show'), 'icon' => 'document-text', 'grad' => 'sk-grad-ocean', 'test' => 'cv'],
                 ],
             ],
+            // Try Out and Tes IQ live in the Latihan menu (revisi 2026-12-06): no second link here.
             [
-                'key' => 'latihan',
-                'title' => __('Latihan tambahan'),
+                'key' => 'event',
+                'title' => __('Event'),
                 'rows' => [
-                    ['label' => __('Try Out IELTS'), 'note' => __('Simulasi empat subtes, estimasi latihan'), 'url' => route('tryout.index'), 'icon' => 'academic-cap', 'grad' => 'sk-grad-leaf', 'test' => 'tryout'],
-                    ['label' => __('Tes IQ Latihan'), 'note' => __('Latihan soal berwaktu, bukan tes resmi'), 'url' => route('iq.index'), 'icon' => 'puzzle-piece', 'grad' => 'sk-grad-ocean', 'test' => 'iq'],
                     ['label' => __('Event'), 'note' => __('Webinar, kelas, dan rekamannya'), 'url' => route('events.index'), 'icon' => 'video-camera', 'grad' => 'sk-grad-coral', 'test' => 'events'],
                 ],
             ],
@@ -68,7 +67,7 @@ class Hub extends Component
                 'key' => 'paket',
                 'title' => __('Dokumen dan paket'),
                 'rows' => [
-                    ['label' => __('Vault Dokumen'), 'note' => __('Sekali unggah, dipakai di semua beasiswa'), 'url' => route('vault.index'), 'icon' => 'folder', 'grad' => 'sk-grad-sunrise', 'test' => 'vault'],
+                    ['label' => __('Setoran Berkas'), 'note' => __('Setor sekali, dipakai di semua beasiswa'), 'url' => route('vault.index'), 'icon' => 'folder', 'grad' => 'sk-grad-sunrise', 'test' => 'vault'],
                     ['label' => __('Paket dan Tagihan'), 'note' => __('Status Pro dan riwayat bayar'), 'url' => route('payment.index'), 'icon' => 'star', 'grad' => 'sk-grad-leaf', 'test' => 'payment'],
                 ],
             ];

@@ -261,12 +261,13 @@ test('the main navigation keeps Daftar, Beasiswa and Pengaturan', function () {
         ->and(substr_count($html, 'data-test="bottom-nav"'))->toBe(1);
 });
 
-test('the settings hub lists profile, extra practice and help', function () {
+test('the settings hub lists profile, events and help without repeating the main menu', function () {
     $this->actingAs($this->mentee)
         ->get(route('settings.hub'))
         ->assertOk()
         ->assertSeeHtml('data-test="settings-profiling"')
-        ->assertSeeHtml('data-test="settings-tryout"')
+        ->assertSeeHtml('data-test="settings-events"')
+        ->assertDontSeeHtml('data-test="settings-tryout"')
         ->assertSeeHtml('data-test="settings-guide"')
         ->assertSee('Keluar');
 });

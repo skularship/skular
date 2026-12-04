@@ -79,6 +79,9 @@
                         <livewire:notifications.bell />
                     </div>
 
+                    {{-- Revisi 2026-12-06: notices shown open, sliding like a running billboard (lazy, after the page). --}}
+                    <livewire:notifications.billboard />
+
                     {{ $slot }}
 
                     {{-- The desktop sidebar carries these links; phones get them under the page. --}}

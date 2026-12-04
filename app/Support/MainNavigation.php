@@ -50,8 +50,9 @@ class MainNavigation
                 'key' => 'game',
                 'route' => 'game.index',
                 'label' => __('Game'),
-                'icon' => 'puzzle-piece',
-                'grad' => 'sk-grad-dawn',
+                // Revisi 2026-12-06: a real game controller on a strong gradient (the light "dawn" wash hid the icon).
+                'icon' => 'gamepad',
+                'grad' => 'sk-grad-berry',
                 'pattern' => ['game.*'],
                 'phone' => true,
             ],
@@ -74,7 +75,7 @@ class MainNavigation
             'route' => 'settings.hub',
             'label' => __('Pengaturan'),
             'icon' => 'cog-6-tooth',
-            'grad' => 'sk-grad-mist',
+            'grad' => 'sk-grad-night',
             'pattern' => ['settings.hub', 'profile.self', 'profiling', 'cv.show', 'profile.edit', 'security.edit', 'events.*', 'vault.*', 'guide.index', 'support.index'],
             'phone' => true,
         ];

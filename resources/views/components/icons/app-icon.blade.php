@@ -11,7 +11,7 @@
     component layers makes an icon ~80x cheaper; pages render 50-130 icons,
     and that component overhead dominated page render time.
 --}}
-@if (in_array($name, ['book-open-text', 'chevrons-up-down', 'folder-git-2', 'layout-grid', 'spinner'], true))
+@if (in_array($name, ['book-open-text', 'chevrons-up-down', 'folder-git-2', 'gamepad', 'layout-grid', 'spinner'], true))
     <x-dynamic-component :component="'icons.'.$name" {{ $attributes->class(['shrink-0']) }} />
 @else
     @php
