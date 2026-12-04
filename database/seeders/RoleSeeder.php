@@ -62,6 +62,7 @@ class RoleSeeder extends Seeder
             'FaqCategory' => self::MANAGE,
             'LandingAnnouncement' => self::MANAGE,
             'Notice' => self::MANAGE,
+            'Testimonial' => self::MANAGE,
             'UserPracticeResponse' => self::READ,
             'Checkpoint' => self::READ,
             'ModuleFeedback' => self::READ,
@@ -93,6 +94,7 @@ class RoleSeeder extends Seeder
             'FaqCategory' => self::READ,
             'LandingAnnouncement' => self::WRITE,
             'Notice' => self::WRITE,
+            'Testimonial' => self::WRITE,
             'Scholarship' => self::READ,
             'ScholarshipApplication' => self::READ,
             // Staff may review reports (change status) but never delete them.
@@ -120,6 +122,7 @@ class RoleSeeder extends Seeder
             'ScholarshipInfoReport' => self::REVIEW,
             'LandingAnnouncement' => self::MANAGE,
             'Notice' => self::MANAGE,
+            'Testimonial' => self::MANAGE,
         ],
     ];
 

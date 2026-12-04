@@ -13,6 +13,7 @@
          that sit inside an Alpine scope. --}}
     <body x-data class="min-h-screen bg-brand-cream text-zinc-800 antialiased">
         @include('partials.cookie-consent')
+        @include('partials.celebrate-flash')
 
         @include('partials.backdrop')
 

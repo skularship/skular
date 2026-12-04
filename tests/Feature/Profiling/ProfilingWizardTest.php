@@ -153,6 +153,7 @@ test('finishing the wizard persists the whole batch and opens the recommendation
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', validProfilingAnswers($cluster->id))
+        ->assertDispatched('celebrate', fn (string $name, array $params): bool => str_starts_with($params['title'], 'Profilmu jadi'))
         ->assertHasNoErrors()
         ->assertRedirect(route('scholarships.index').'#rekomendasi');
 

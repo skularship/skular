@@ -5,6 +5,7 @@ namespace App\Livewire\Tryout;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Enums\TryoutAttemptStatus;
 use App\Enums\TryoutSectionStatus;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\TryoutAttempt;
 use App\Models\TryoutAttemptSection;
 use App\Models\User;
@@ -27,6 +28,8 @@ use Livewire\Component;
 #[Title('Try Out')]
 class Runner extends Component
 {
+    use CelebratesSmallWins;
+
     #[Locked]
     public int $attempt_id;
 
@@ -98,6 +101,17 @@ class Runner extends Component
         if ($attempt->status === TryoutAttemptStatus::InProgress && $attempts->currentSection($attempt) === null) {
             $attempts->complete($attempt);
             $attempt->refresh();
+
+            // Celebrate the effort of a full Try Out on the result page (never the band or a score).
+            $this->celebrateNextPage(
+                title: __('Satu Try Out penuh, beres!'),
+                lines: [
+                    __('Bertahan sampai section terakhir itu mental juara, :name.', ['name' => (string) str((string) Auth::user()?->name)->before(' ')]),
+                    __('Cek hasilnya, lalu pilih satu hal yang mau kamu latih minggu ini.'),
+                ],
+                badge: 'trophy',
+                cta: __('Lihat hasilku'),
+            );
         }
 
         if ($attempt->status !== TryoutAttemptStatus::InProgress) {

@@ -6,6 +6,7 @@
     </head>
     <body x-data class="min-h-screen bg-white">
         @include('partials.cookie-consent')
+        @include('partials.celebrate-flash')
 
         <header class="sticky top-0 z-30 flex min-h-14 items-center border-b border-zinc-200 bg-zinc-50 px-6 lg:px-8">
             <button

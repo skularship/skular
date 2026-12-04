@@ -5,7 +5,8 @@
  * `window.skularCelebrate({ title, lines, badge, cta })`.
  *
  * Like small wins, a celebration that is followed by wire:navigate is kept in sessionStorage for a moment and shown
- * on the next page. Rays, burst, badge pop and confetti are transform/opacity animations in app.css
+ * on the next page; a full page load reads a server-flashed celebration from [data-celebrate-flash]
+ * (CelebratesSmallWins::celebrateNextPage()). Rays, burst, badge pop and confetti are transform/opacity animations in app.css
  * (.sk-celebrate*), all switched off by prefers-reduced-motion. The overlay never opens on first page load.
  */
 
@@ -13,7 +14,7 @@
 const STORAGE_KEY = 'skular.celebrate';
 
 /** How long a stored celebration may wait for the next page (ms). @type {number} */
-const CARRY_MS = 2500;
+const CARRY_MS = 6000;
 
 /** Confetti colours: brand tokens only. @type {string[]} */
 const BITS = ['--color-brand-gold', '--color-brand-orange', '--color-brand-teal', '--color-leaf', '--color-brand-amber', '--color-coral'];
@@ -151,6 +152,23 @@ window.addEventListener('celebrate', (event) => {
 });
 
 document.addEventListener('livewire:navigated', () => {
+    const flashed = document.querySelector('[data-celebrate-flash]');
+
+    if (flashed) {
+        try {
+            const data = JSON.parse(flashed.getAttribute('data-celebrate-flash') ?? 'null');
+            flashed.remove();
+
+            if (data && document.querySelector('.sk-celebrate') === null) {
+                render(data);
+
+                return;
+            }
+        } catch {
+            flashed.remove();
+        }
+    }
+
     let stored = null;
 
     try {

@@ -39,4 +39,16 @@ return [
     */
 
     'default_plan' => 'pro_12bln',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Social proof
+    |--------------------------------------------------------------------------
+    |
+    | The Toko page says "N+ pejuang beasiswa" only once at least this many
+    | verified accounts exist, so a young product never shows a small number.
+    |
+    */
+
+    'social_proof_min' => (int) env('PRICING_SOCIAL_PROOF_MIN', 100),
 ];

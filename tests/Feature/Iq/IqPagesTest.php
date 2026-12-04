@@ -132,7 +132,9 @@ test('Kirim closes the attempt and opens the result', function () {
         ->call('submit')
         ->assertRedirect(route('iq.result', $attempt));
 
-    expect($attempt->fresh()->status)->toBe(IqAttemptStatus::Completed);
+    expect($attempt->fresh()->status)->toBe(IqAttemptStatus::Completed)
+        ->and(session('celebrate.title'))->toBe('Tes IQ Latihan beres!')
+        ->and(json_encode(session('celebrate')))->not->toContain('%');
 });
 
 test('when the timer ends the saved answers are sent automatically', function () {

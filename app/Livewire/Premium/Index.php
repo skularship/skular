@@ -6,6 +6,7 @@ use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\CheckoutServiceInterface;
 use App\Contracts\ConsentServiceInterface;
 use App\Contracts\PaymentGatewayInterface;
+use App\Contracts\PremiumShowcaseServiceInterface;
 use App\Contracts\PricingServiceInterface;
 use App\Contracts\ReferralServiceInterface;
 use App\Enums\ActivityName;
@@ -15,20 +16,20 @@ use App\Exceptions\PaymentException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
 /**
- * The public Premium page (/premium): price card, what Pro gives, Free vs Pro and FAQ.
+ * The Toko page (/premium): price card, what Pro gives, Free vs Pro, real testimonials and FAQ.
  *
+ * Guests see it in the public layout; signed-in mentees see it inside the app shell (menu Toko), so buying never
+ * leaves the app.
  * Visitors can read everything; paying needs an account. The browser only sends
  * the plan code, the price is recalculated on the server, and Pro is activated
  * later by the Midtrans webhook, never by this page.
  */
 #[Title('Harga Pro Skular')]
-#[Layout('layouts.public')]
 class Index extends Component
 {
     #[Url(as: 'paket', except: 'pro_12bln')]
@@ -138,7 +139,7 @@ class Index extends Component
      *
      * @return View The livewire.premium.index view.
      */
-    public function render(PricingServiceInterface $pricing, PaymentGatewayInterface $gateway, ReferralServiceInterface $referrals): View
+    public function render(PricingServiceInterface $pricing, PaymentGatewayInterface $gateway, ReferralServiceInterface $referrals, PremiumShowcaseServiceInterface $showcase): View
     {
         $user = Auth::user();
         $promo_discount = 0;
@@ -154,7 +155,10 @@ class Index extends Component
             }
         }
 
-        return view('livewire.premium.index', [
+        $view = view('livewire.premium.index', [
+            'in_app' => $user !== null,
+            'testimonials' => $showcase->testimonials(),
+            'mentee_count' => $showcase->menteeCount(),
             'quotes' => $pricing->quotes(),
             'snap' => $gateway->clientConfig(),
             'promo_discount' => $promo_discount,
@@ -162,5 +166,8 @@ class Index extends Component
             'has_pro' => $user?->hasPro() ?? false,
             'pro_until' => $user?->proSubscription?->active_until,
         ]);
+
+        // Picked here, not with #[Layout]: the attribute would override the choice made in render().
+        return $view->layout($user !== null ? 'layouts::app' : 'layouts.public');
     }
 }

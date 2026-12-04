@@ -5,6 +5,7 @@ namespace App\Livewire\Iq;
 use App\Contracts\IqAttemptServiceInterface;
 use App\Enums\IqAttemptStatus;
 use App\Exceptions\IqAnswerRejectedException;
+use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\IqAttempt;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -28,6 +29,8 @@ use Livewire\Component;
 #[Title('Tes IQ Latihan')]
 class Runner extends Component
 {
+    use CelebratesSmallWins;
+
     #[Locked]
     public int $attempt_id;
 
@@ -136,8 +139,25 @@ class Runner extends Component
     public function submit(IqAttemptServiceInterface $attempts): void
     {
         $attempts->finish($this->attempt());
+        $this->celebrateFinished();
 
         $this->redirectRoute('iq.result', ['attempt' => $this->attempt_id], navigate: false);
+    }
+
+    /**
+     * Full-screen celebration on the result page after a finished test: effort only, never a score.
+     */
+    private function celebrateFinished(): void
+    {
+        $this->celebrateNextPage(
+            title: __('Tes IQ Latihan beres!'),
+            lines: [
+                __('Fokus sampai soal terakhir itu nggak gampang. Keren banget, :name!', ['name' => (string) str((string) Auth::user()?->name)->before(' ')]),
+                __('Yuk intip hasilnya, lalu pelajari pola soal yang bikin mikir.'),
+            ],
+            badge: 'star',
+            cta: __('Lihat hasilku'),
+        );
     }
 
     /**
