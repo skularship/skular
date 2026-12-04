@@ -15,6 +15,7 @@ use App\Livewire\Dashboard;
 use App\Livewire\Events\Index as EventsIndex;
 use App\Livewire\Events\Show as EventShow;
 use App\Livewire\Faq\Index as FaqIndex;
+use App\Livewire\Game\Index as GameIndex;
 use App\Livewire\Iq\Index as IqIndex;
 use App\Livewire\Iq\Material as IqMaterial;
 use App\Livewire\Iq\Result as IqResult;
@@ -29,6 +30,7 @@ use App\Livewire\Learning\FeedbackCommitment;
 use App\Livewire\Learning\ModulePlayer;
 use App\Livewire\Legal\Consent as LegalConsent;
 use App\Livewire\Onboarding\Guide;
+use App\Livewire\Practice\Hub as PracticeHub;
 use App\Livewire\Premium\Billing as PremiumBilling;
 use App\Livewire\Premium\Index as PremiumIndex;
 use App\Livewire\Premium\Status as PremiumStatus;
@@ -133,6 +135,9 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('scholarships/{application}/checklist', ChecklistShow::class)->name('checklist.show');
         Route::livewire('panduan', Guide::class)->name('guide.index');
         Route::livewire('pengaturan', SettingsHub::class)->name('settings.hub');
+        // Main menus Latihan and Game (revisi 2026-12-05).
+        Route::livewire('latihan', PracticeHub::class)->name('practice.index');
+        Route::livewire('game', GameIndex::class)->name('game.index');
         Route::livewire('event', EventsIndex::class)->name('events.index');
         Route::livewire('event/{event}', EventShow::class)->name('events.show');
         Route::get('event/{event}/kalender', EventCalendarController::class)->name('events.calendar');

@@ -28,6 +28,9 @@ import './sfx';
 // Small wins after every save, check or finished step (window.skularSmallWin, Livewire "small-win"), see resources/js/small-win.js.
 import './small-win';
 
+// Full-screen game-like celebration after long tasks and purchases (window.skularCelebrate, Livewire "celebrate").
+import './celebrate';
+
 // Two-way scroll reveal, page transition and pointer effects (x-reveal, x-scrub, ...), see resources/js/motion.js.
 import { prefersReducedMotion } from './motion';
 

@@ -57,7 +57,7 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-tour="lane"]', 'Satu jalan, langkah demi langkah', 'Tiga langkah pertama soal ceritamu, dipakai ulang buat semua beasiswa. Setelah awan, langkah khusus beasiswa ini, mulai dari Persiapkan Berkasnya.'],
                 [null, 'Yang terkunci boleh diintip', 'Ketuk langkah mana pun buat lihat isinya, gunanya, dan cara membukanya. Begitu langkah sebelumnya beres, langkah itu langsung terbuka.'],
                 ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sampai 5 di menu Beasiswa. Nggak semua beasiswa minta esai atau wawancara, jadi jalannya menyesuaikan.'],
-                ['[data-tour="main-nav"]', 'Cuma tiga menu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari dan kelola target, Pengaturan buat sisanya.'],
+                ['[data-tour="main-nav"]', 'Menu utamamu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari target, Latihan dan Game buat asah kemampuan, Pengaturan buat sisanya. Kabar baru muncul di lonceng kanan atas.'],
             ],
             ProductTour::KenaliDiri => [
                 ['[data-tour="hero"]', 'Kenali dirimu lewat cerita', 'Bahan esai dan wawancara terbaik datang dari pengalamanmu sendiri. Di sini kamu mengumpulkannya pelan-pelan.'],
@@ -101,6 +101,14 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-tour="iq-hero"]', 'Tes IQ Latihan', 'Soal Numerik, Visuospasial, Verbal, Logika, dan Teks dalam waktu terbatas. Ini latihan, bukan tes IQ resmi.'],
                 ['[data-test="iq-start"]', 'Mulai kapan saja', 'Waktu dihitung dari server sejak kamu menekan Mulai. Jawabanmu tersimpan setiap kali kamu memilih, jadi aman kalau koneksi putus.'],
                 [null, 'Hasilnya', 'Soalnya gratis. Skor per subtes, kategori, pembahasan, materi, dan mentor AI terbuka setelah kamu membuka akses.'],
+            ],
+            ProductTour::Practice => [
+                [null, 'Semua latihan di sini', 'Try Out IELTS, Tes IQ Latihan, dan game ada di satu menu. Tes khusus per beasiswa nyusul.'],
+                ['[data-tour="practice-cards"]', 'Pilih satu kartu', 'Tiap kartu ada contoh hasilnya, jadi kamu tahu bakal dapat apa sebelum mulai.'],
+            ],
+            ProductTour::Game => [
+                ['[data-tour="game-board"]', 'Benar atau Mitos?', 'Baca satu kalimat, tebak benar atau mitos sebelum waktunya habis. Tiap jawaban langsung ada alasannya.'],
+                [null, 'Kejar rekormu', 'Kamu punya tiga nyawa. Jawab beruntun buat kombo. Rekor terbaikmu tersimpan di perangkat ini.'],
             ],
             ProductTour::Tracker => [
                 ['[data-test="application-card"]', 'Beasiswa Saya', 'Pantau status setiap beasiswa yang kamu pilih, dari persiapan sampai hasil.'],

@@ -7,7 +7,7 @@ use Filament\Support\Contracts\HasLabel;
 
 /**
  * The guided product tours of the mentee journey, in journey order:
- * landing → Beasiswa → profiling → (recommendation, retired: now part of Beasiswa) → dashboard → Kenali diri → roadmap → module → Jalur → Beasiswa Saya, plus Event, Try Out and Tes IQ.
+ * landing → Beasiswa → profiling → (recommendation, retired: now part of Beasiswa) → dashboard → Kenali diri → roadmap → module → Jalur → Beasiswa Saya, plus Event, Try Out, Tes IQ, Latihan and Game.
  */
 enum ProductTour: string implements HasLabel
 {
@@ -27,6 +27,8 @@ enum ProductTour: string implements HasLabel
     case Events = 'events';
     case Tryout = 'tryout';
     case Iq = 'iq';
+    case Practice = 'practice';
+    case Game = 'game';
 
     /**
      * Get the Indonesian label shown on the Panduan page.
@@ -50,6 +52,8 @@ enum ProductTour: string implements HasLabel
             self::Events => 'Ikutan event Skular',
             self::Tryout => 'Simulasi Try Out IELTS',
             self::Iq => 'Coba Tes IQ Latihan',
+            self::Practice => 'Pilih latihanmu',
+            self::Game => 'Main Benar atau Mitos',
         };
     }
 
@@ -73,6 +77,8 @@ enum ProductTour: string implements HasLabel
             self::Events => 'Daftar webinar, kelas intensif, atau sesi mentoring sekali klik. Link acara muncul H-1 plus pengingat email.',
             self::Tryout => 'Ukur kemampuan bahasa Inggrismu lewat Listening, Reading, Writing, dan Speaking. Band estimasi bisa dicek gratis.',
             self::Iq => 'Latihan soal Numerik, Visuospasial, Verbal, Logika, dan Teks berwaktu. Ini latihan mandiri, bukan tes IQ resmi.',
+            self::Practice => 'Semua latihan di satu menu: Try Out IELTS, Tes IQ Latihan, game, dan tes khusus beasiswa yang segera hadir.',
+            self::Game => 'Tebak fakta seputar beasiswa dalam ronde dua menit. Tiga nyawa, kombo, dan rekor pribadimu.',
         };
     }
 
@@ -96,6 +102,8 @@ enum ProductTour: string implements HasLabel
             self::Events => 'video-camera',
             self::Tryout => 'academic-cap',
             self::Iq => 'light-bulb',
+            self::Practice => 'pencil-square',
+            self::Game => 'puzzle-piece',
         };
     }
 
@@ -120,6 +128,8 @@ enum ProductTour: string implements HasLabel
             self::Events => 'events.index',
             self::Tryout => 'tryout.index',
             self::Iq => 'iq.index',
+            self::Practice => 'practice.index',
+            self::Game => 'game.index',
         };
     }
 }

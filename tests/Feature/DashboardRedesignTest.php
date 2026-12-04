@@ -251,7 +251,7 @@ test('the dashboard never reveals another mentee scholarship', function () {
         ->assertDontSee('Beasiswa Rahasia Dashboard');
 });
 
-test('the main navigation has only Daftar, Beasiswa and Pengaturan', function () {
+test('the main navigation keeps Daftar, Beasiswa and Pengaturan', function () {
     $html = $this->actingAs($this->mentee)->get(route('dashboard'))->assertOk()->getContent();
 
     expect($html)->toContain('data-test="main-nav-daftar"')
