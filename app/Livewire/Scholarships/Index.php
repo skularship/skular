@@ -3,6 +3,7 @@
 namespace App\Livewire\Scholarships;
 
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Data\ScholarshipMatchData;
@@ -17,7 +18,6 @@ use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\Scholarship;
 use App\Models\User;
 use App\Services\ContentCache;
-use App\Services\ScholarshipApplicationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -43,6 +43,11 @@ use Livewire\WithPagination;
  * cakupan, shown as chips); they see everything only after removing them. Funding (Pendanaan) is a filter apart from
  * the destination, requirement tags filter by "Syarat" (any of the chosen), and the list can be sorted by the
  * biggest benefit or the fewest requirements.
+ *
+ * Revisi 2026-12-06: scholarships with the same name show once, with a badge per jenjang; "Filter" and "Urutkan" are
+ * two buttons; "Syarat" starts with every requirement checked ("syarat yang kamu punya") and unchecking one hides the
+ * scholarships that ask for it; recommendations open behind a "Cocokkan dengan profilku" button with a matching
+ * animation; the cap follows the plan (Gratis 2, Pro 7).
  */
 #[Title('Beasiswa')]
 class Index extends Component
@@ -79,12 +84,18 @@ class Index extends Component
     public string $funding = '';
 
     /**
-     * Requirement tags (ScholarshipRequirement values); a scholarship matches when it asks for any of them.
+     * Requirements the mentee does NOT have (ScholarshipRequirement values). Every requirement starts checked; an
+     * unchecked one hides the scholarships that ask for it.
      *
      * @var array<int, string>
      */
-    #[Url(as: 'syarat', except: [])]
-    public array $requirements = [];
+    #[Url(as: 'tanpa', except: [])]
+    public array $lacking = [];
+
+    /**
+     * Whether the mentee asked to see the recommendations ("Cocokkan dengan profilku"); kept in the session.
+     */
+    public bool $show_recommendations = false;
 
     #[Url(as: 'urut', except: 'deadline')]
     public string $sort = 'deadline';
@@ -112,7 +123,7 @@ class Index extends Component
      *
      * @var array<int, string>
      */
-    private const FILTERS = ['search', 'level', 'scope', 'location', 'funding', 'requirements', 'include_closed', 'sort'];
+    private const FILTERS = ['search', 'level', 'scope', 'location', 'funding', 'lacking', 'include_closed', 'sort'];
 
     /**
      * Record that the mentee opened the catalog and, for a profiled mentee opening it without filters, start with
@@ -123,7 +134,9 @@ class Index extends Component
         $tracker->track(ActivityName::ScholarshipsViewed);
 
         $untouched = $this->search === '' && $this->level === '' && $this->scope === '' && $this->location === ''
-            && $this->funding === '' && $this->requirements === [] && ! $this->include_closed;
+            && $this->funding === '' && $this->lacking === [] && ! $this->include_closed;
+
+        $this->show_recommendations = (bool) session('scholarships.matched', false);
 
         if ($untouched && ! $this->show_everything) {
             foreach ($this->profileDefaults() as $property => $value) {
@@ -177,7 +190,7 @@ class Index extends Component
     }
 
     /**
-     * Add or remove one requirement tag from the "Syarat" filter.
+     * Check or uncheck one requirement in "Syarat" (unchecked = "aku nggak punya ini").
      *
      * @param  string  $tag  A ScholarshipRequirement value.
      */
@@ -187,11 +200,30 @@ class Index extends Component
             return;
         }
 
-        $this->requirements = in_array($tag, $this->requirements, true)
-            ? array_values(array_diff($this->requirements, [$tag]))
-            : [...$this->requirements, $tag];
+        $this->lacking = in_array($tag, $this->lacking, true)
+            ? array_values(array_diff($this->lacking, [$tag]))
+            : [...$this->lacking, $tag];
 
         $this->resetPage();
+    }
+
+    /**
+     * Check every requirement again ("Aku punya semua").
+     */
+    public function checkAllRequirements(): void
+    {
+        $this->lacking = [];
+        $this->resetPage();
+    }
+
+    /**
+     * "Cocokkan dengan profilku": show the recommendations (after the matching animation) for this session.
+     */
+    public function revealRecommendations(ActivityTrackerInterface $tracker): void
+    {
+        $this->show_recommendations = true;
+        session(['scholarships.matched' => true]);
+        $tracker->track(ActivityName::MatchCtaClicked, ['from' => 'scholarships-match']);
     }
 
     /**
@@ -253,7 +285,7 @@ class Index extends Component
         }
 
         if ($applications->hasReachedLimit($user)) {
-            $this->dispatch('toast', variant: 'warning', text: __('Pilihanmu sudah :max. Lepas salah satu dulu ya.', ['max' => ScholarshipApplicationService::MAX_SELECTIONS]));
+            $this->dispatch('toast', variant: 'warning', text: __('Pilihanmu sudah :max. Lepas salah satu dulu, atau upgrade ke Pro biar slotnya nambah.', ['max' => $applications->maxSelections($user)]));
 
             return;
         }
@@ -310,7 +342,7 @@ class Index extends Component
         $this->scope = '';
         $this->location = '';
         $this->funding = '';
-        $this->requirements = [];
+        $this->lacking = [];
         $this->include_closed = false;
         $this->sort = 'deadline';
         $this->resetPage();
@@ -330,16 +362,33 @@ class Index extends Component
         $profile_filters = $this->profileDefaults();
         $on_profile = $profile_filters !== [] && $this->level === ($profile_filters['level'] ?? '') && $this->scope === ($profile_filters['scope'] ?? '');
         $any_filter = $this->search !== '' || $this->level !== '' || $this->scope !== '' || $this->location !== ''
-            || $this->funding !== '' || $this->requirements !== [] || $this->include_closed;
+            || $this->funding !== '' || $this->lacking !== [] || $this->include_closed;
         // The profile filters alone still count as "browsing": recommendations stay on top.
-        $filtering = $any_filter && ! ($on_profile && $this->search === '' && $this->location === '' && $this->funding === '' && $this->requirements === [] && ! $this->include_closed);
-        $recommended = $filtering || ! $user->hasCompletedProfile() ? collect() : $this->recommendations($user, $selected_ids);
+        $filtering = $any_filter && ! ($on_profile && $this->search === '' && $this->location === '' && $this->funding === '' && $this->lacking === [] && ! $this->include_closed);
+        $can_match = ! $filtering && $user->hasCompletedProfile();
+        $recommended = $can_match && $this->show_recommendations ? $this->recommendations($user, $selected_ids) : collect();
         $hidden_ids = $filtering ? $selected_ids : [...$selected_ids, ...$recommended->pluck('scholarship.id')->all()];
+        $max = $applications->maxSelections($user);
+
+        // One card per scholarship name (revisi 2026-12-06): the lowest id of each name in the filtered list
+        // stands for the group, the other jenjang become badges on it.
+        $representatives = (clone $this->query())->whereNotIn('id', $hidden_ids)->reorder()
+            ->selectRaw('min(id)')->groupBy('scholarship_name');
+        $scholarships = $this->query()->whereIn('id', $representatives)->paginate(9);
+        $variants = $scholarships->isEmpty() && $mine->isEmpty() && $recommended->isEmpty() ? collect() : Scholarship::query()
+            ->whereIn('scholarship_name', collect($scholarships->items())->pluck('scholarship_name')
+                ->merge($recommended->pluck('scholarship.scholarship_name'))->unique()->values()->all())
+            ->whereIn('status', $this->include_closed ? [ScholarshipStatus::Active, ScholarshipStatus::Closed] : [ScholarshipStatus::Active])
+            ->get(['id', 'scholarship_name', 'level', 'status'])
+            ->groupBy('scholarship_name');
 
         return view('livewire.scholarships.index', [
             'mine' => $mine,
             'recommended' => $recommended,
-            'scholarships' => $this->query()->whereNotIn('id', $hidden_ids)->paginate(9),
+            'scholarships' => $scholarships,
+            'variants' => $variants,
+            'can_match' => $can_match,
+            'match_chips' => $can_match ? $this->matchChips($user) : [],
             'filtering' => $filtering,
             'on_profile' => $on_profile,
             'has_profile_filters' => $profile_filters !== [],
@@ -354,8 +403,10 @@ class Index extends Component
             'locations' => $this->locations(),
             'selected_ids' => $selected_ids,
             'selected_count' => $selected_count,
-            'max_selections' => ScholarshipApplicationService::MAX_SELECTIONS,
-            'at_limit' => $selected_count >= ScholarshipApplicationService::MAX_SELECTIONS,
+            'max_selections' => $max,
+            'at_limit' => $selected_count >= $max,
+            'is_pro' => app(EntitlementServiceInterface::class)->isPro($user),
+            'premium_enabled' => (bool) config('pricing.enabled'),
             'has_profile' => $user->hasCompletedProfile(),
         ]);
     }
@@ -371,6 +422,7 @@ class Index extends Component
         $matches = app(ScholarshipMatchingServiceInterface::class)
             ->match(UserProfileData::fromUser($user->loadMissing('cluster')))
             ->filter(fn (ScholarshipMatchData $match): bool => $match->scholarship->is_open && ! in_array($match->scholarship->id, $selected_ids, true))
+            ->unique(fn (ScholarshipMatchData $match): string => mb_strtolower($match->scholarship->scholarship_name))
             ->take(self::RECOMMENDATIONS)
             ->values();
 
@@ -400,6 +452,22 @@ class Index extends Component
     }
 
     /**
+     * Short labels of the mentee's saved data, flying into the scholarship in the matching animation.
+     *
+     * @return array<int, string>
+     */
+    private function matchChips(User $user): array
+    {
+        return array_values(array_filter([
+            $user->level instanceof EducationLevel ? __('Jenjang :level', ['level' => $user->level->label()]) : null,
+            filled($user->gpa) ? __('IPK :gpa', ['gpa' => $user->gpa]) : null,
+            $user->age !== null ? __('Usia :age', ['age' => $user->age]) : null,
+            $user->desired_location?->label(),
+            __('Target studi'),
+        ]));
+    }
+
+    /**
      * The filters in use, as removable chips.
      *
      * @return array<int, array{property: string, label: string}>
@@ -424,8 +492,8 @@ class Index extends Component
             $chips[] = ['property' => 'funding', 'label' => FundingType::tryFrom($this->funding)?->label() ?? $this->funding];
         }
 
-        foreach ($this->requirements as $tag) {
-            $chips[] = ['property' => 'requirement:'.$tag, 'label' => ScholarshipRequirement::tryFrom($tag)?->label() ?? $tag];
+        foreach ($this->lacking as $tag) {
+            $chips[] = ['property' => 'requirement:'.$tag, 'label' => __('Tanpa :tag', ['tag' => ScholarshipRequirement::tryFrom($tag)?->label() ?? $tag])];
         }
 
         if ($this->include_closed) {
@@ -443,7 +511,7 @@ class Index extends Component
     public function clearFilter(string $property): void
     {
         if (str_starts_with($property, 'requirement:')) {
-            $this->requirements = array_values(array_diff($this->requirements, [substr($property, 12)]));
+            $this->lacking = array_values(array_diff($this->lacking, [substr($property, 12)]));
             $this->resetPage();
 
             return;
@@ -502,12 +570,11 @@ class Index extends Component
             ->when($this->scope !== '', fn (Builder $query) => $query->where('scope', $this->scope))
             ->when($this->location !== '', fn (Builder $query) => $query->where('location', $this->location))
             ->when($this->funding !== '', fn (Builder $query) => $query->where('funding_type', $this->funding))
-            ->when(ScholarshipRequirement::sanitize($this->requirements) !== [], function (Builder $query): void {
-                $query->where(function (Builder $inner): void {
-                    foreach (ScholarshipRequirement::sanitize($this->requirements) as $tag) {
-                        $inner->orWhereJsonContains('requirement_tags', $tag);
-                    }
-                });
+            // Unchecked requirements: hide every scholarship that asks for one of them.
+            ->when(ScholarshipRequirement::sanitize($this->lacking) !== [], function (Builder $query): void {
+                foreach (ScholarshipRequirement::sanitize($this->lacking) as $tag) {
+                    $query->where(fn (Builder $inner) => $inner->whereNull('requirement_tags')->orWhereJsonDoesntContain('requirement_tags', $tag));
+                }
             })
             ->when($this->sort === 'benefit', fn (Builder $query) => $query
                 ->orderByRaw('benefit_value is null')

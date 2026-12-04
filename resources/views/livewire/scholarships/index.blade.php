@@ -7,16 +7,28 @@
      4. every other scholarship, nine per page.
      The round check on each card moves it in or out of Pilihanku with an out/in animation (x-scholarships.pick-card).
      Revisi 2026-12-05: the profile filters are on when the page opens ("Sesuai profilmu" chips, "Lihat semua"),
-     Pendanaan and Syarat filters, sorts by benefit and requirements, and "Sesuaikan ulang" (back to profiling). --}}
+     Pendanaan and Syarat filters, sorts by benefit and requirements, and "Sesuaikan ulang" (back to profiling).
+     Revisi 2026-12-06: "Filter" and "Urutkan" are two buttons; "Syarat" lists every requirement checked (uncheck what
+     you do not have); same-name scholarships share one card with jenjang badges; recommendations open with
+     "Cocokkan dengan profilku" and a matching animation; the x/max counter follows the plan. --}}
 @php
-    $filter_count = count($active_filters) + ($sort !== 'deadline' ? 1 : 0);
+    $filter_count = count($active_filters);
 @endphp
 
 <div
     class="relative mx-auto flex w-full max-w-6xl flex-col gap-7"
     x-data="{
         filters: false,
+        sorting: false,
+        matching: false,
         celebrate: false,
+        async match() {
+            this.matching = true;
+            const started = Date.now();
+            await $wire.revealRecommendations();
+            const wait = Math.max(0, 2600 - (Date.now() - started));
+            setTimeout(() => { this.matching = false; }, wait);
+        },
         init() {
             try {
                 this.celebrate = window.sessionStorage.getItem('skular.profiling.celebrate') === '1';
@@ -43,6 +55,11 @@
                 <x-ui.pill :variant="$at_limit ? 'warning' : 'success'" icon="check-badge" data-test="selection-count">
                     {{ __(':count dari :max beasiswa dipilih', ['count' => $selected_count, 'max' => $max_selections]) }}
                 </x-ui.pill>
+                @if ($premium_enabled && ! $is_pro)
+                    <a href="{{ route('premium') }}" wire:navigate class="inline-flex items-center gap-1 rounded-full sk-grad-sunrise px-3 py-1 font-display text-[0.8125rem] font-black text-brand-ink" data-test="more-slots">
+                        <x-icons.app-icon name="star" variant="s" class="size-3.5" />{{ __('Mau sampai :n? Pro', ['n' => (int) config('plans.pro.max_scholarships', 7)]) }}
+                    </a>
+                @endif
                 @if ($has_profile)
                     <a href="{{ route('profiling') }}" wire:navigate class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1 font-display text-[0.8125rem] font-extrabold text-brand-ink transition hover:border-brand-teal/50" data-test="reprofile">
                         <x-icons.app-icon name="arrow-path" class="size-4 text-brand-teal" />{{ __('Sesuaikan ulang') }}
@@ -66,7 +83,7 @@
 
             <button
                 type="button"
-                x-on:click="filters = ! filters"
+                x-on:click="filters = ! filters; sorting = false"
                 x-bind:aria-expanded="filters ? 'true' : 'false'"
                 @class([
                     'relative flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-4 font-display text-sm font-extrabold transition',
@@ -77,11 +94,49 @@
                 data-test="filter-toggle"
             >
                 <x-icons.app-icon name="adjustments-horizontal" class="size-5" />
-                <span>{{ __('Filter') }}</span>
+                <span class="hidden sm:inline">{{ __('Filter') }}</span>
                 @if ($filter_count > 0)
                     <span class="num grid size-5 place-items-center rounded-full bg-brand-teal text-[0.6875rem] text-white">{{ $filter_count }}</span>
                 @endif
             </button>
+
+            {{-- "Urutkan" on its own (revisi 2026-12-06): one tap, no panel to scroll through. --}}
+            <div class="relative" x-on:click.outside="sorting = false" x-on:keydown.escape.window="sorting = false">
+                <button
+                    type="button"
+                    x-on:click="sorting = ! sorting; filters = false"
+                    x-bind:aria-expanded="sorting ? 'true' : 'false'"
+                    @class([
+                        'flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-4 font-display text-sm font-extrabold transition',
+                        'border-brand-orange bg-brand-peach-soft text-tangerine-ink' => $sort !== 'deadline',
+                        'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort === 'deadline',
+                    ])
+                    data-sfx="select"
+                    data-test="sort-toggle"
+                >
+                    <x-icons.app-icon name="arrows-up-down" class="size-5" />
+                    <span class="hidden sm:inline">{{ __($sorts[$sort] ?? 'Urutkan') }}</span>
+                </button>
+                <ul
+                    x-show="sorting"
+                    x-cloak
+                    x-transition.origin.top.right
+                    class="absolute top-[calc(100%+8px)] right-0 z-40 w-56 overflow-hidden rounded-[20px] border-2 border-brand-line bg-white p-1.5 shadow-[0_6px_0_var(--color-brand-line),0_24px_50px_-20px_rgb(9_9_11/0.35)]"
+                    role="menu"
+                    data-test="sort-panel"
+                >
+                    @foreach ($sorts as $value => $label)
+                        <li>
+                            <button type="button" role="menuitemradio" aria-checked="{{ $sort === $value ? 'true' : 'false' }}" wire:click="$set('sort', '{{ $value }}')" x-on:click="sorting = false" @class(['flex w-full items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-start font-display text-sm font-bold transition', 'bg-brand-teal-soft text-brand-teal-deep' => $sort === $value, 'text-brand-ink hover:bg-brand-cream' => $sort !== $value]) data-sfx="select" data-test="sort-{{ $value }}">
+                                {{ __($label) }}
+                                @if ($sort === $value)
+                                    <x-icons.app-icon name="check" class="size-4" />
+                                @endif
+                            </button>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
 
             {{-- Folded filters: bottom sheet on phones, drop-down panel from sm up. --}}
             <div x-show="filters" x-cloak class="fixed inset-0 z-40 bg-brand-ink/40 sm:hidden" x-transition.opacity x-on:click="filters = false"></div>
@@ -136,14 +191,21 @@
                 </fieldset>
 
                 <fieldset class="mt-4" data-test="requirement-filter">
-                    <legend class="sk-label">{{ __('Syarat') }}</legend>
-                    <p class="text-xs text-zinc-500">{{ __('Tampilkan beasiswa yang meminta salah satu syarat ini.') }}</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <legend class="sk-label">{{ __('Syarat yang kamu punya') }}</legend>
+                        @if ($lacking !== [])
+                            <button type="button" wire:click="checkAllRequirements" class="font-display text-xs font-extrabold text-brand-teal-deep hover:underline" data-test="check-all-requirements">{{ __('Centang semua') }}</button>
+                        @endif
+                    </div>
+                    <p class="text-xs text-zinc-500">{{ __('Semua sudah tercentang. Hapus centang syarat yang kamu belum punya, nanti beasiswa yang memintanya disembunyikan.') }}</p>
                     @foreach ($requirement_groups as $group => $tags)
                         <p class="mt-2.5 font-display text-xs font-bold text-zinc-500">{{ $group }}</p>
                         <div class="mt-1 flex flex-wrap gap-1.5">
                             @foreach ($tags as $tag)
-                                @php $on = in_array($tag->value, $requirements, true); @endphp
-                                <button type="button" wire:click="toggleRequirement('{{ $tag->value }}')" @class(['rounded-full border-2 px-3 py-1 font-display text-[0.8125rem] font-bold transition', 'border-sky bg-sky text-white' => $on, 'border-brand-line bg-white text-brand-ink hover:border-sky/50' => ! $on]) data-sfx="select" data-test="req-{{ $tag->value }}">{{ $tag->label() }}</button>
+                                @php $have = ! in_array($tag->value, $lacking, true); @endphp
+                                <button type="button" role="checkbox" aria-checked="{{ $have ? 'true' : 'false' }}" wire:click="toggleRequirement('{{ $tag->value }}')" @class(['inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 font-display text-[0.8125rem] font-bold transition', 'border-sky bg-sky text-white' => $have, 'border-brand-line bg-white text-zinc-400 line-through hover:border-sky/50' => ! $have]) data-sfx="select" data-test="req-{{ $tag->value }}">
+                                    <x-icons.app-icon :name="$have ? 'check' : 'x-mark'" class="size-3.5" />{{ $tag->label() }}
+                                </button>
                             @endforeach
                         </div>
                     @endforeach
@@ -158,15 +220,6 @@
                         @endforeach
                     </select>
                 </label>
-
-                <fieldset class="mt-4">
-                    <legend class="sk-label">{{ __('Urutkan') }}</legend>
-                    <div class="mt-2 flex flex-wrap gap-2">
-                        @foreach ($sorts as $value => $label)
-                            <button type="button" wire:click="$set('sort', '{{ $value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-brand-teal bg-brand-teal text-white' => $sort === $value, 'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort !== $value]) data-sfx="select" data-test="sort-{{ $value }}">{{ __($label) }}</button>
-                        @endforeach
-                    </div>
-                </fieldset>
 
                 <label class="mt-4 flex min-h-11 cursor-pointer items-center gap-3">
                     <input type="checkbox" wire:model.live="include_closed" class="size-5 rounded border-zinc-300 text-brand-teal focus:ring-brand-teal">
@@ -204,7 +257,7 @@
             </div>
         @endif
 
-        <x-loading.inline loading="scholarship.search" target="search,level,scope,location,funding,toggleRequirement,sort,include_closed,resetFilters,clearFilter,showEverything,applyProfileFilters" />
+        <x-loading.inline loading="scholarship.search" target="search,level,scope,location,funding,toggleRequirement,checkAllRequirements,sort,include_closed,resetFilters,clearFilter,showEverything,applyProfileFilters" />
     </header>
 
     {{-- Pilihanku: always on top. --}}
@@ -262,8 +315,26 @@
                 </x-actions.button>
             </div>
         </section>
-    @elseif ($recommended->isNotEmpty())
-        <section id="rekomendasi" aria-labelledby="rekomendasi-title" data-test="recommendation-section" data-tour="list">
+    @elseif ($can_match && ! $show_recommendations)
+        {{-- Personal results open on request (revisi 2026-12-06): a button, then the matching animation. --}}
+        <section id="rekomendasi" x-show="! matching" class="rounded-[26px] sk-grad-sunrise p-[2.5px] shadow-[0_5px_0_var(--color-brand-gold-edge)]" data-test="match-gate" data-tour="list">
+            <div class="rounded-[24px] bg-white p-5 sm:p-6">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-start gap-4">
+                        <x-ui.icon-badge icon="sparkles" tone="amber" size="lg" solid />
+                        <div class="max-w-xl">
+                            <h2 class="text-xl font-black text-brand-ink">{{ __('Beasiswa mana yang paling klop sama kamu?') }}</h2>
+                            <p class="mt-1 text-[0.9375rem] text-zinc-600">{{ __('Skular cocokkan data Profil Dirimu (jenjang, IPK, usia, target studi) sama syarat tiap beasiswa.') }}</p>
+                        </div>
+                    </div>
+                    <x-actions.button type="button" size="lg" icon="sparkles" x-on:click="match()" class="w-full shrink-0 sm:w-auto" data-test="reveal-recommendations">
+                        {{ __('Cocokkan dengan profilku') }}
+                    </x-actions.button>
+                </div>
+            </div>
+        </section>
+    @elseif ($show_recommendations && $recommended->isNotEmpty())
+        <section id="rekomendasi" aria-labelledby="rekomendasi-title" data-test="recommendation-section" data-tour="list" x-show="! matching" x-transition.opacity.duration.400ms>
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 id="rekomendasi-title" class="flex items-center gap-2 text-xl font-black text-brand-ink">
                     <span class="grid size-8 place-items-center rounded-xl sk-grad-sunrise text-brand-ink"><x-icons.app-icon name="sparkles" variant="s" class="size-4" /></span>
@@ -275,12 +346,18 @@
 
             <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-test="recommendation-grid">
                 @foreach ($recommended as $match)
-                    <x-scholarships.pick-card :scholarship="$match['scholarship']" :recommended="$match['tier']" :tier-variant="$match['tier_variant']" :disabled="$at_limit" :just-moved="$just_moved === $match['scholarship']->id">
+                    <x-scholarships.pick-card :scholarship="$match['scholarship']" :recommended="$match['tier']" :tier-variant="$match['tier_variant']" :disabled="$at_limit" :just-moved="$just_moved === $match['scholarship']->id" :variants="$variants->get($match['scholarship']->scholarship_name, [])" :selected-ids="$selected_ids">
                         <a href="{{ route('scholarships.show', $match['scholarship']) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Detail') }}</a>
                     </x-scholarships.pick-card>
                 @endforeach
             </ul>
         </section>
+    @endif
+
+    @if ($can_match)
+        <div x-show="matching" x-cloak x-transition.opacity data-test="matching-stage">
+            <x-ui.matching :chips="$match_chips" :name="__('Semua beasiswa')" />
+        </div>
     @endif
 
     {{-- Every other scholarship. --}}
@@ -312,11 +389,11 @@
             <ul
                 class="mt-3 grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3"
                 wire:loading.class="opacity-60"
-                wire:target="search,level,scope,location,funding,toggleRequirement,sort,include_closed,resetFilters,clearFilter,showEverything,applyProfileFilters"
+                wire:target="search,level,scope,location,funding,toggleRequirement,checkAllRequirements,sort,include_closed,resetFilters,clearFilter,showEverything,applyProfileFilters"
                 data-test="scholarship-grid"
             >
                 @foreach ($scholarships as $scholarship)
-                    <x-scholarships.pick-card :scholarship="$scholarship" :disabled="$at_limit || ! $scholarship->isOpen()" :just-moved="$just_moved === $scholarship->id">
+                    <x-scholarships.pick-card :scholarship="$scholarship" :disabled="$at_limit || ! $scholarship->isOpen()" :just-moved="$just_moved === $scholarship->id" :variants="$variants->get($scholarship->scholarship_name, [])" :selected-ids="$selected_ids">
                         <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Detail') }}</a>
                     </x-scholarships.pick-card>
                 @endforeach

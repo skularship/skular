@@ -55,13 +55,35 @@ test('funding and requirement filters narrow the list', function () {
         ->assertSee('Beasiswa Penuh IELTS')
         ->assertDontSee('Beasiswa Parsial SAT')
         ->set('funding', '')
+        // Every requirement starts checked; unchecking SAT ("aku nggak punya SAT") hides the SAT scholarship.
         ->call('toggleRequirement', 'sat')
-        ->assertSee('Beasiswa Parsial SAT')
-        ->assertDontSee('Beasiswa Penuh IELTS')
+        ->assertSee('Beasiswa Penuh IELTS')
+        ->assertDontSee('Beasiswa Parsial SAT')
         ->call('toggleRequirement', 'bukan-tag')
-        ->assertSet('requirements', ['sat'])
+        ->assertSet('lacking', ['sat'])
         ->call('clearFilter', 'requirement:sat')
-        ->assertSet('requirements', []);
+        ->assertSet('lacking', [])
+        ->assertSee('Beasiswa Parsial SAT');
+});
+
+test('scholarships with the same name show once with a badge per jenjang', function () {
+    Scholarship::factory()->forLevel(EducationLevel::S1)->create(['scholarship_name' => 'Beasiswa Kembar']);
+    $s2 = Scholarship::factory()->forLevel(EducationLevel::S2)->create(['scholarship_name' => 'Beasiswa Kembar']);
+
+    $html = Livewire::actingAs(User::factory()->create())->test(Index::class)->html();
+
+    expect(substr_count($html, '>Beasiswa Kembar</a>'))->toBe(1)
+        ->and($html)->toContain('data-test="level-badge-'.$s2->id.'"');
+});
+
+test('recommendations open only after "Cocokkan dengan profilku"', function () {
+    Scholarship::factory()->forLevel(EducationLevel::S1)->create(['scholarship_name' => 'Beasiswa Cocok', 'scope' => LocationScope::DalamNegeri]);
+
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->assertSeeHtml('data-test="match-gate"')
+        ->call('revealRecommendations')
+        ->assertSet('show_recommendations', true)
+        ->assertDontSeeHtml('data-test="match-gate"');
 });
 
 test('the list can be sorted by the biggest benefit or the fewest requirements', function () {

@@ -4,8 +4,12 @@
      gradient border and their match label (never a numeric score).
      Revisi 2026-12-05: the line under the name is the benefit/funding (Scholarship::benefitLine()), and hovering the
      name (desktop) or pressing and holding it (phone) opens a small preview without leaving the page.
+     Revisi 2026-12-06: the preview is the card itself growing into a bigger card with more info (fx.js skPeek,
+     teleported to <body> so nothing clips it) when the pointer rests on the name OR the logo, and shrinking back
+     when it leaves. Scholarships with the same name show as one card with a badge per jenjang (variants).
      Props: scholarship (Scholarship model), selected, disabled (cap reached or closed), recommended (tier label or
-     null), tier-variant, primary (bool, only in Pilihanku), just-moved. Slot: extra actions in the footer. --}}
+     null), tier-variant, primary (bool, only in Pilihanku), just-moved, variants (same-name scholarships, other
+     jenjang, each with its own detail link and check). Slot: extra actions in the footer. --}}
 @props([
     'scholarship',
     'selected' => false,
@@ -14,6 +18,8 @@
     'tierVariant' => 'sky',
     'primary' => false,
     'justMoved' => false,
+    'variants' => [],
+    'selectedIds' => [],
 ])
 
 @php
@@ -21,7 +27,8 @@
     $days = $scholarship->daysRemaining();
     $urgent = $is_open && $days !== null && $days <= 14;
     $benefit = $scholarship->benefitLine();
-    $requirements = array_slice($scholarship->requirements(), 0, 5);
+    $requirements = array_slice($scholarship->requirements(), 0, 6);
+    $variants = collect($variants)->reject(fn ($variant): bool => $variant->id === $scholarship->id)->sortBy(fn ($variant): string => $variant->level->value)->values();
 @endphp
 
 <li
@@ -36,9 +43,17 @@
         'border-2 border-leaf/50 shadow-[0_5px_0_var(--color-leaf-soft)]' => $selected && $recommended === null,
         'border-2 border-brand-line shadow-[0_5px_0_var(--color-brand-line)]' => ! $selected && $recommended === null,
     ])>
-        <article class="relative flex h-full flex-col gap-3 rounded-[22px] bg-white p-4">
+        <article class="relative flex h-full flex-col gap-3 rounded-[22px] bg-white p-4" data-peek-card x-data="skPeek()" x-on:keydown.escape.window="hide()">
             <div class="flex items-start gap-3">
-                <div class="size-16 shrink-0 overflow-hidden rounded-2xl">
+                <div
+                    class="size-16 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl"
+                    x-on:mouseenter="enter()"
+                    x-on:mouseleave="leave()"
+                    x-on:touchstart.passive="press()"
+                    x-on:touchend="cancelPress()"
+                    x-on:touchmove.passive="cancelPress()"
+                    data-test="card-logo"
+                >
                     <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
                 </div>
 
@@ -57,22 +72,17 @@
                         @endif
                     </div>
 
-                    <div
-                        class="relative"
-                        x-data="{ peek: false, timer: null, held: false }"
-                        x-on:mouseenter="timer = setTimeout(() => peek = true, 350)"
-                        x-on:mouseleave="clearTimeout(timer); peek = false"
-                        x-on:touchstart.passive="held = false; timer = setTimeout(() => { peek = true; held = true }, 450)"
-                        x-on:touchend="clearTimeout(timer)"
-                        x-on:touchmove.passive="clearTimeout(timer)"
-                        x-on:click.outside="peek = false"
-                        x-on:keydown.escape.window="peek = false"
-                    >
+                    <div class="relative">
                         <h3 class="mt-1 font-display text-base leading-snug font-extrabold break-words text-brand-ink">
                             <a
                                 href="{{ route('scholarships.show', $scholarship) }}"
                                 wire:navigate
                                 class="select-none hover:underline [-webkit-touch-callout:none]"
+                                x-on:mouseenter="enter()"
+                                x-on:mouseleave="leave()"
+                                x-on:touchstart.passive="press()"
+                                x-on:touchend="cancelPress()"
+                                x-on:touchmove.passive="cancelPress()"
                                 x-on:click="if (held) { $event.preventDefault(); held = false }"
                                 x-on:contextmenu="if (held) $event.preventDefault()"
                             >{{ $scholarship->scholarship_name }}</a>
@@ -85,34 +95,68 @@
                             @endif
                         </p>
 
-                        {{-- Preview: a short look at the scholarship without leaving the page. --}}
-                        <div x-show="peek" x-cloak class="sk-pop-in absolute top-full left-0 z-30 mt-2 w-[min(18rem,80vw)] overflow-hidden rounded-[20px] border-2 border-brand-line bg-white text-start shadow-[0_6px_0_var(--color-brand-line),0_24px_50px_-20px_rgb(9_9_11/0.35)]" data-test="card-preview">
-                            <div class="h-24 overflow-hidden">
-                                <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
-                            </div>
-                            <div class="p-3.5">
-                                <p class="font-display text-sm leading-snug font-extrabold text-brand-ink">{{ $scholarship->scholarship_name }}</p>
-                                @if ($benefit)
-                                    <p class="mt-0.5 font-display text-sm font-bold text-leaf-ink">{{ $benefit }}</p>
-                                @endif
-                                <dl class="mt-2 grid grid-cols-3 gap-1.5 text-center">
-                                    <div class="rounded-xl bg-brand-cream px-1.5 py-1"><dt class="text-[0.6875rem] text-zinc-500">{{ __('Jenjang') }}</dt><dd class="font-display text-xs font-extrabold text-brand-ink">{{ $scholarship->level->label() }}</dd></div>
-                                    <div class="rounded-xl bg-brand-cream px-1.5 py-1"><dt class="text-[0.6875rem] text-zinc-500">{{ __('Cakupan') }}</dt><dd class="truncate font-display text-xs font-extrabold text-brand-ink">{{ $scholarship->scope?->isStudyDestination() ? $scholarship->scope->label() : '-' }}</dd></div>
-                                    <div class="rounded-xl bg-brand-cream px-1.5 py-1"><dt class="text-[0.6875rem] text-zinc-500">{{ __('Sisa') }}</dt><dd class="num font-display text-xs font-extrabold text-brand-ink">{{ $days === null ? '-' : __(':d hari', ['d' => $days]) }}</dd></div>
-                                </dl>
-                                @if ($requirements !== [])
-                                    <div class="mt-2 flex flex-wrap gap-1">
-                                        @foreach ($requirements as $requirement)
-                                            <span class="rounded-full bg-sky-soft px-2 py-0.5 font-display text-[0.6875rem] font-bold text-sky-ink">{{ $requirement->label() }}</span>
-                                        @endforeach
-                                    </div>
-                                @endif
-                                @foreach (array_slice($scholarship->keyBenefits(), 0, 2) as $key_benefit)
-                                    <p class="mt-1.5 flex gap-1.5 text-xs text-zinc-700"><x-icons.app-icon name="check" class="mt-0.5 size-3.5 text-leaf" />{{ $key_benefit }}</p>
+                        {{-- Jenjang badges: same-name scholarships live in one card (revisi 2026-12-06). --}}
+                        @if ($variants->isNotEmpty())
+                            <div class="mt-1.5 flex flex-wrap items-center gap-1" data-test="level-badges">
+                                <span class="rounded-full bg-brand-teal px-2 py-0.5 font-display text-[0.6875rem] font-black text-white">{{ $scholarship->level->label() }}</span>
+                                @foreach ($variants as $variant)
+                                    <a href="{{ route('scholarships.show', $variant) }}" wire:navigate @class(['rounded-full px-2 py-0.5 font-display text-[0.6875rem] font-black transition', 'bg-leaf-soft text-leaf-ink ring-1 ring-leaf/40' => in_array($variant->id, $selectedIds, true), 'bg-sky-soft text-sky-ink hover:bg-brand-teal hover:text-white' => ! in_array($variant->id, $selectedIds, true)]) data-test="level-badge-{{ $variant->id }}">{{ $variant->level->label() }}</a>
                                 @endforeach
-                                <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="mt-3 inline-flex items-center gap-1 font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat detail') }}<x-icons.app-icon name="arrow-right" class="size-3.5" /></a>
                             </div>
-                        </div>
+                        @endif
+
+                        {{-- Preview: the card grows into a bigger twin with more info, then shrinks back. --}}
+                        <template x-teleport="body">
+                            <div
+                                x-show="open"
+                                x-cloak
+                                class="sk-peek overflow-hidden rounded-[26px] border-2 border-brand-line bg-white text-start shadow-[0_8px_0_var(--color-brand-line),0_30px_70px_-24px_rgb(9_9_11/0.45)]"
+                                x-bind:style="style"
+                                x-bind:data-state="state"
+                                x-on:mouseenter="enter()"
+                                x-on:mouseleave="leave()"
+                                x-on:click.outside="hide()"
+                                data-test="card-preview"
+                            >
+                                <div class="relative h-32 overflow-hidden">
+                                    <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
+                                    <span class="absolute inset-0 bg-brand-ink/35" aria-hidden="true"></span>
+                                    <p class="absolute inset-x-4 bottom-2.5 font-display text-lg leading-snug font-black text-white">{{ $scholarship->scholarship_name }}</p>
+                                </div>
+                                <div class="p-4">
+                                    @if (filled($scholarship->institution))
+                                        <p class="text-xs text-zinc-500">{{ $scholarship->institution }}</p>
+                                    @endif
+                                    @if ($benefit)
+                                        <p class="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-leaf-soft px-2.5 py-1 font-display text-sm font-extrabold text-leaf-ink"><x-icons.app-icon name="gift" class="size-4" />{{ $benefit }}</p>
+                                    @endif
+                                    <dl class="mt-3 grid grid-cols-3 gap-1.5 text-center">
+                                        <div class="rounded-xl bg-brand-cream px-1.5 py-1.5"><dt class="text-[0.6875rem] text-zinc-500">{{ __('Jenjang') }}</dt><dd class="font-display text-xs font-extrabold text-brand-ink">{{ collect([$scholarship, ...$variants])->map(fn ($item) => $item->level->label())->unique()->implode(' · ') }}</dd></div>
+                                        <div class="rounded-xl bg-brand-cream px-1.5 py-1.5"><dt class="text-[0.6875rem] text-zinc-500">{{ __('Cakupan') }}</dt><dd class="truncate font-display text-xs font-extrabold text-brand-ink">{{ $scholarship->scope?->isStudyDestination() ? $scholarship->scope->label() : '-' }}</dd></div>
+                                        <div class="rounded-xl bg-brand-cream px-1.5 py-1.5"><dt class="text-[0.6875rem] text-zinc-500">{{ __('Sisa') }}</dt><dd class="num font-display text-xs font-extrabold text-brand-ink">{{ $days === null ? '-' : __(':d hari', ['d' => $days]) }}</dd></div>
+                                    </dl>
+                                    <dl class="mt-1.5 grid grid-cols-2 gap-1.5 text-center">
+                                        <div class="rounded-xl bg-brand-cream px-1.5 py-1.5"><dt class="text-[0.6875rem] text-zinc-500">{{ __('IPK minimum') }}</dt><dd class="num font-display text-xs font-extrabold text-brand-ink">{{ $scholarship->minimumGpa() === null ? __('Tidak ada') : number_format($scholarship->minimumGpa(), 2) }}</dd></div>
+                                        <div class="rounded-xl bg-brand-cream px-1.5 py-1.5"><dt class="text-[0.6875rem] text-zinc-500">{{ __('Usia maksimal') }}</dt><dd class="num font-display text-xs font-extrabold text-brand-ink">{{ $scholarship->maximum_age === null ? __('Tidak ada') : __(':age th', ['age' => $scholarship->maximum_age]) }}</dd></div>
+                                    </dl>
+                                    @if ($requirements !== [])
+                                        <p class="mt-3 font-display text-xs font-bold text-zinc-500">{{ __('Syarat utama') }}</p>
+                                        <div class="mt-1 flex flex-wrap gap-1">
+                                            @foreach ($requirements as $requirement)
+                                                <span class="rounded-full bg-sky-soft px-2 py-0.5 font-display text-[0.6875rem] font-bold text-sky-ink">{{ $requirement->label() }}</span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                    @foreach (array_slice($scholarship->keyBenefits(), 0, 3) as $key_benefit)
+                                        <p class="mt-1.5 flex gap-1.5 text-xs text-zinc-700"><x-icons.app-icon name="check" class="mt-0.5 size-3.5 text-leaf" />{{ $key_benefit }}</p>
+                                    @endforeach
+                                    <div class="mt-3 flex items-center justify-between gap-2 border-t border-brand-line pt-3">
+                                        <p class="text-xs text-zinc-500">{{ __('Tutup') }} <span class="font-display font-bold text-brand-ink">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('belum ditentukan') }}</span></p>
+                                        <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="inline-flex items-center gap-1 font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat detail') }}<x-icons.app-icon name="arrow-right" class="size-3.5" /></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
                     </div>
                 </div>
 

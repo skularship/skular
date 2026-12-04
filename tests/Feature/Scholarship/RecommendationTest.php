@@ -49,6 +49,7 @@ test('recommendations only list scholarships that fit the mentee, above the rest
 
     $component = Livewire::actingAs($this->mentee)->test(Index::class)
         ->call('showEverything')
+        ->call('revealRecommendations')
         ->assertSeeHtml('data-test="recommendation-section"')
         ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Dalam Negeri Uji', 'Semua beasiswa', 'Beasiswa Luar Negeri Uji']);
 
