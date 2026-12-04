@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
 /**
- * A Premium plan that can be bought: Pro 1 bulan or Pro 12 bulan.
+ * A product that can be bought: a Pro plan (Pro 1 bulan, Pro 12 bulan) or a Koin Skular pack (coin_amount set).
  *
  * Prices are whole rupiah. The launching price only applies while
  * config('pricing.launching_until') is in the future; see PricingService.
@@ -21,11 +21,12 @@ use Illuminate\Support\Collection;
  * @property int|null $price_launching
  * @property int $duration_days
  * @property bool $is_active
+ * @property int|null $coin_amount Koin Skular given by a top-up pack; null = a Pro plan.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Collection<int, Order> $orders
  */
-#[Fillable(['code', 'name', 'price_normal', 'price_launching', 'duration_days', 'is_active'])]
+#[Fillable(['code', 'name', 'price_normal', 'price_launching', 'duration_days', 'is_active', 'coin_amount'])]
 class Product extends Model
 {
     /**
@@ -40,6 +41,7 @@ class Product extends Model
             'price_launching' => 'integer',
             'duration_days' => 'integer',
             'is_active' => 'boolean',
+            'coin_amount' => 'integer',
         ];
     }
 
@@ -49,6 +51,14 @@ class Product extends Model
     public function months(): int
     {
         return max(1, (int) round($this->duration_days / 30));
+    }
+
+    /**
+     * Whether this product is a Koin Skular pack instead of a Pro plan.
+     */
+    public function isCoinPack(): bool
+    {
+        return $this->coin_amount !== null && $this->coin_amount > 0;
     }
 
     /**

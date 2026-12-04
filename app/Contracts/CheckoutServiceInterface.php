@@ -23,4 +23,12 @@ interface CheckoutServiceInterface
      * @throws PaymentException When the plan is not for sale, the referral code is refused, or Midtrans cannot start the payment.
      */
     public function start(User $user, string $product_code, ?string $promo_code = null, bool $reuse_pending = true, ?int $voucher_id = null, ?int $boost_id = null): Order;
+
+    /**
+     * Create (or reuse a recent identical) pending order for a Koin Skular pack. Packs are sold at their normal price:
+     * no referral, voucher or gacha discount (bonus Koin are already the discount).
+     *
+     * @throws PaymentException When the pack is not for sale or Midtrans cannot start the payment.
+     */
+    public function startCoins(User $user, string $product_code, bool $reuse_pending = true): Order;
 }

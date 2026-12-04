@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\LegalDocument;
+use App\Http\Controllers\ArenaWalletController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\EventCalendarController;
 use App\Http\Controllers\HealthCheckController;
@@ -15,6 +16,7 @@ use App\Livewire\Dashboard;
 use App\Livewire\Events\Index as EventsIndex;
 use App\Livewire\Events\Show as EventShow;
 use App\Livewire\Faq\Index as FaqIndex;
+use App\Livewire\Game\Arena as GameArena;
 use App\Livewire\Game\Index as GameIndex;
 use App\Livewire\Iq\Index as IqIndex;
 use App\Livewire\Iq\Material as IqMaterial;
@@ -138,6 +140,14 @@ Route::middleware($under_construction_middleware)->group(function () {
         // Main menus Latihan and Game (revisi 2026-12-05).
         Route::livewire('latihan', PracticeHub::class)->name('practice.index');
         Route::livewire('game', GameIndex::class)->name('game.index');
+        // Skular Arena (revisi 2026-12-06): the frame page and the JSON wallet the game calls (Koin Skular, XP).
+        Route::livewire('game/arena', GameArena::class)->name('game.arena');
+        Route::middleware('throttle:90,1')->group(function () {
+            Route::get('game/arena/wallet', [ArenaWalletController::class, 'show'])->name('game.arena.wallet');
+            Route::post('game/arena/earn', [ArenaWalletController::class, 'earn'])->name('game.arena.earn');
+            Route::post('game/arena/spend', [ArenaWalletController::class, 'spend'])->name('game.arena.spend');
+            Route::post('game/arena/match', [ArenaWalletController::class, 'match'])->name('game.arena.match');
+        });
         Route::livewire('event', EventsIndex::class)->name('events.index');
         Route::livewire('event/{event}', EventShow::class)->name('events.show');
         Route::get('event/{event}/kalender', EventCalendarController::class)->name('events.calendar');

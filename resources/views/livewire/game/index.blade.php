@@ -105,6 +105,20 @@
 >
     <x-ui.page-hero tone="tangerine" :title="__('Benar atau Mitos?')" :sub="__('Tebak fakta seputar beasiswa. Satu ronde cuma dua menit, alasannya langsung keluar.')" />
 
+    {{-- Skular Arena (revisi 2026-12-06): the 3D battle game with Koin Skular and XP. --}}
+    <a href="{{ route('game.arena') }}" class="sk-card group relative flex items-center gap-4 overflow-hidden bg-navy p-5 text-white" data-test="arena-card" data-sfx="next">
+        <span class="sk-gacha-rays pointer-events-none absolute -end-16 -top-16 size-56 opacity-40" aria-hidden="true"></span>
+        <span class="relative grid size-14 shrink-0 place-items-center rounded-2xl sk-grad-sunrise" aria-hidden="true">
+            <x-icons.app-icon name="fire" variant="s" class="size-8 text-white" />
+        </span>
+        <span class="relative flex min-w-0 flex-1 flex-col">
+            <span class="font-display text-xs font-black tracking-wide text-gold">{{ __('BARU · GAME 3D') }}</span>
+            <span class="font-display text-lg font-black">{{ __('Skular Arena') }}</span>
+            <span class="text-sm text-white/75">{{ __('Battle arena dengan hero orisinal, kuis beasiswa di tiap jeda. Menang dapat XP Skular, skin pakai Koin.') }}</span>
+        </span>
+        <x-icons.app-icon name="arrow-right" class="relative size-6 shrink-0 transition group-hover:translate-x-1" />
+    </a>
+
     <section class="sk-card relative overflow-hidden border-2 border-brand-line bg-white p-5 sm:p-7" data-tour="game-board">
         {{-- Start --}}
         <div x-show="phase === 'start'" class="flex flex-col items-center gap-4 py-4 text-center" data-test="game-start">

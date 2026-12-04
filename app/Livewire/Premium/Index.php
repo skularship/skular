@@ -149,6 +149,34 @@ class Index extends Component
     }
 
     /**
+     * Buy a Koin Skular pack (revisi 2026-12-06): same Snap flow, the webhook credits the wallet.
+     */
+    public function buyCoins(string $code, CheckoutServiceInterface $checkout, ConsentServiceInterface $consents): void
+    {
+        $this->error = null;
+        $user = $this->signedIn();
+
+        if (! $user->hasVerifiedEmail()) {
+            $this->redirect(route('verification.notice'));
+
+            return;
+        }
+
+        try {
+            $order = $checkout->startCoins($user, $code, reuse_pending: ! $this->needs_fresh_order);
+        } catch (PaymentException $exception) {
+            $this->error = $exception->getMessage();
+
+            return;
+        }
+
+        $this->needs_fresh_order = false;
+        $consents->record($user, [LegalDocument::Terms, LegalDocument::Refund], ConsentSource::Checkout);
+
+        $this->dispatch('open-snap', token: $order->snap_token, finish_url: route('payment.status', $order));
+    }
+
+    /**
      * A referral code and a voucher are not combined: typing a code drops the picked voucher.
      */
     public function updatedPromo(): void
@@ -295,6 +323,8 @@ class Index extends Component
                 'max' => (int) config('plans.max.max_scholarships', 12),
             ],
             'pro_until' => $user?->proSubscription?->active_until,
+            'coin_packs' => $pricing->coinPacks(),
+            'coin_balance' => $user instanceof User ? (int) $user->coin_balance : 0,
         ]);
 
         // Picked here, not with #[Layout]: the attribute would override the choice made in render().

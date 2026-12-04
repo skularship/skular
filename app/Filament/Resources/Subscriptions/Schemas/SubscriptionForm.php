@@ -36,7 +36,7 @@ class SubscriptionForm
                             ->disabledOn('edit'),
                         Select::make('plan')
                             ->label('Paket')
-                            ->options(fn (): array => Product::query()->pluck('name', 'code')->all())
+                            ->options(fn (): array => Product::query()->whereNull('coin_amount')->pluck('name', 'code')->all())
                             ->required(),
                         DateTimePicker::make('active_until')
                             ->label('Aktif sampai')

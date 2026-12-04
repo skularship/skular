@@ -27,6 +27,7 @@ class PricingService implements PricingServiceInterface
     {
         $products = Product::query()
             ->where('is_active', true)
+            ->whereNull('coin_amount')
             ->orderBy('duration_days')
             ->get();
 
@@ -55,6 +56,20 @@ class PricingService implements PricingServiceInterface
             ->where('code', $code)
             ->where('is_active', true)
             ->first();
+    }
+
+    /**
+     * Get the active Koin Skular packs, cheapest first.
+     *
+     * @return Collection<int, Product>
+     */
+    public function coinPacks(): Collection
+    {
+        return Product::query()
+            ->where('is_active', true)
+            ->whereNotNull('coin_amount')
+            ->orderBy('price_normal')
+            ->get();
     }
 
     /**

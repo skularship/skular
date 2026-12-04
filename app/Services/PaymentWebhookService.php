@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\PaymentGatewayInterface;
 use App\Contracts\PaymentWebhookServiceInterface;
 use App\Contracts\SubscriptionServiceInterface;
@@ -271,7 +272,13 @@ class PaymentWebhookService implements PaymentWebhookServiceInterface
             $order->paid_at = now();
             $order->save();
 
-            $this->subscriptions->activate($order->user, $order->product, $order->paid_at);
+            // A Koin Skular pack credits the wallet once per order (reference order:{id}); a plan activates Pro.
+            if ($order->product->isCoinPack()) {
+                app(CoinServiceInterface::class)->credit($order->user, (int) $order->product->coin_amount, 'topup', 'order:'.$order->id);
+            } else {
+                $this->subscriptions->activate($order->user, $order->product, $order->paid_at);
+            }
+
             app(VoucherServiceInterface::class)->markUsed($order);
 
             return;

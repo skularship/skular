@@ -12,11 +12,12 @@ use App\Enums\ActivityName;
 use App\Enums\OrderStatus;
 use App\Exceptions\PaymentException;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Str;
 
 /**
- * Creates the pending order for a Premium purchase and asks Midtrans for a Snap token.
+ * Creates the pending order for a Premium purchase or a Koin Skular pack and asks Midtrans for a Snap token.
  */
 class CheckoutService implements CheckoutServiceInterface
 {
@@ -50,7 +51,7 @@ class CheckoutService implements CheckoutServiceInterface
         $product = $this->pricing->product($product_code);
         $quote = $this->pricing->quote($product_code);
 
-        if ($product === null || $quote === null) {
+        if ($product === null || $quote === null || $product->isCoinPack()) {
             throw PaymentException::productUnavailable();
         }
 
@@ -120,6 +121,55 @@ class CheckoutService implements CheckoutServiceInterface
             'status' => OrderStatus::Pending,
         ]);
 
+        return $this->withSnapToken($order, $user, $product);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function startCoins(User $user, string $product_code, bool $reuse_pending = true): Order
+    {
+        $product = $this->pricing->product($product_code);
+
+        if ($product === null || ! $product->isCoinPack()) {
+            throw PaymentException::productUnavailable();
+        }
+
+        $this->tracker->track(ActivityName::CheckoutStarted, ['product' => $product_code], $user);
+
+        $reusable = ! $reuse_pending ? null : Order::query()
+            ->where('user_id', $user->id)
+            ->where('product_id', $product->id)
+            ->where('amount', $product->price_normal)
+            ->where('status', OrderStatus::Pending)
+            ->whereNotNull('snap_token')
+            ->where('created_at', '>=', now()->subMinutes(self::REUSE_MINUTES))
+            ->latest('id')
+            ->first();
+
+        if ($reusable instanceof Order) {
+            return $reusable;
+        }
+
+        $order = Order::query()->create([
+            'order_id' => 'SKL-'.now()->format('ymd').'-'.Str::upper(Str::random(8)),
+            'user_id' => $user->id,
+            'product_id' => $product->id,
+            'amount' => $product->price_normal,
+            'discount_amount' => 0,
+            'status' => OrderStatus::Pending,
+        ]);
+
+        return $this->withSnapToken($order, $user, $product);
+    }
+
+    /**
+     * Ask Midtrans for the Snap token of a new order; a failure marks the order failed.
+     *
+     * @throws PaymentException When Midtrans cannot start the payment.
+     */
+    private function withSnapToken(Order $order, User $user, Product $product): Order
+    {
         try {
             $order->snap_token = $this->gateway->createSnapToken($order, $user, $product);
             $order->save();

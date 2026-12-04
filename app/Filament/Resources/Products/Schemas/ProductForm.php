@@ -50,8 +50,15 @@ class ProductForm
                             ->label('Lama aktif (hari)')
                             ->required()
                             ->integer()
+                            ->minValue(0)
+                            ->maxValue(1100)
+                            ->helperText('Paket Koin: isi 0.'),
+                        TextInput::make('coin_amount')
+                            ->label('Jumlah Koin (paket Koin Skular)')
+                            ->integer()
                             ->minValue(1)
-                            ->maxValue(1100),
+                            ->nullable()
+                            ->helperText('Kosongkan untuk paket Pro. Diisi = paket isi Koin (1 Koin = Rp100, cek biaya sebelum mengubah bonus).'),
                         Toggle::make('is_active')
                             ->label('Dijual')
                             ->helperText('Matikan untuk menyembunyikan paket dari halaman harga dan menolak pembelian baru.'),

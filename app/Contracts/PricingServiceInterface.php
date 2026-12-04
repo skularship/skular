@@ -28,4 +28,11 @@ interface PricingServiceInterface
      * Get the active product for a code, or null.
      */
     public function product(string $code): ?Product;
+
+    /**
+     * Get the active Koin Skular packs (products with coin_amount), cheapest first.
+     *
+     * @return Collection<int, Product>
+     */
+    public function coinPacks(): Collection;
 }

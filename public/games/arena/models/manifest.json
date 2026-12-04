@@ -1,0 +1,22 @@
+{
+ "heroes": {
+  "arka": {
+   "model": "heroes/arka/model.glb",
+   "anims": {},
+   "texture": "heroes/arka/texture.webp"
+  },
+  "gempar": {
+   "model": "heroes/gempar/model.glb",
+   "anims": {},
+   "texture": "heroes/gempar/texture.webp"
+  },
+  "wanara": {
+   "model": "heroes/wanara/model.glb",
+   "anims": {},
+   "texture": "heroes/wanara/texture.webp"
+  }
+ },
+ "minions": {},
+ "structures": {},
+ "monsters": {}
+}

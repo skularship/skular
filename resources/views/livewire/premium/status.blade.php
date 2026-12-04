@@ -8,7 +8,9 @@
             <x-ui.icon-badge icon="check" tone="mint" size="lg" solid />
             <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Pembayaran berhasil') }}</h1>
             <p class="text-zinc-600">
-                @if ($pro_until)
+                @if ($order->product->isCoinPack())
+                    {{ __(':coins Koin Skular masuk dompetmu. Pakai di Skular Arena ya!', ['coins' => number_format((int) $order->product->coin_amount, 0, ',', '.')]) }}
+                @elseif ($pro_until)
                     {{ __('Pro aktif sampai :date.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) }}
                 @else
                     {{ __('Pro kamu sedang diaktifkan.') }}
@@ -18,7 +20,9 @@
 
             {{-- Festive full-screen celebration once per order in this browser, only for a payment that landed in the
                  last hour (also when the waiting page turns paid through wire:poll). --}}
-            @if ($order->paid_at === null || $order->paid_at->gt(now()->subHour()))
+            @if ($order->product->isCoinPack())
+                <x-actions.link-button :href="route('game.arena')" variant="outline" icon="puzzle-piece">{{ __('Main Skular Arena') }}</x-actions.link-button>
+            @elseif ($order->paid_at === null || $order->paid_at->gt(now()->subHour()))
                 <div
                     hidden
                     data-test="payment-celebrate"

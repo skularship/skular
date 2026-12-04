@@ -420,6 +420,7 @@
                         <x-icons.app-icon name="receipt-percent" class="size-4" />
                         {{ __('Riwayat Transaksi') }}
                     </a>
+                    @include('livewire.premium.partials.coins')
                 @endauth
             </div>
 
