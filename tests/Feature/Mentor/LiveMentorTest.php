@@ -7,8 +7,10 @@ use App\Contracts\LiveMentorServiceInterface;
 use App\Contracts\TryoutAnswerServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Data\LiveMentorContextData;
+use App\Enums\AdminRole;
 use App\Enums\TryoutMode;
 use App\Exceptions\AiMentorException;
+use App\Filament\Widgets\LiveMentorInsights;
 use App\Livewire\Mentor\LiveChat;
 use App\Models\LiveMentorFeedback;
 use App\Models\LiveMentorMessage;
@@ -18,6 +20,8 @@ use App\Models\User;
 use Illuminate\Validation\ValidationException;
 use Laravel\Ai\Exceptions\RateLimitedException;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
     config(['live_mentor.enabled' => true, 'live_mentor.price' => ['base' => 1, 'step' => 2, 'per_tier' => 3]]);
@@ -99,7 +103,7 @@ test('the profile summary goes in when the question is about the mentee, never t
 });
 
 test('answer-style preferences are normalised and steer the prompt', function () {
-    $saved = $this->mentor->savePreferences($this->user, ['length' => 'detail', 'tone' => 'galak', 'format' => 'langkah', 'examples' => 'ya', 'note' => str_repeat('a', 500)]);
+    $saved = $this->mentor->savePreferences($this->user, ['length' => 'detail', 'tone' => 'kejam', 'format' => 'langkah', 'examples' => 'ya', 'note' => str_repeat('a', 500)]);
 
     expect($saved['length'])->toBe('detail')
         ->and($saved['tone'])->toBe('santai')
@@ -169,4 +173,33 @@ test('the floating mentor shows on the Daftar page and runs a session with feedb
         ->assertDispatched('live-mentor-close');
 
     expect(LiveMentorFeedback::query()->count())->toBe(1);
+});
+
+test('the galak tone switches the style to slang without insults beyond the lesson', function () {
+    LiveMentorAgent::fake(['Hadeh. Sini gue ajarin.']);
+    $this->mentor->savePreferences($this->user, ['length' => 'singkat', 'tone' => 'galak', 'format' => 'poin', 'examples' => 'ya']);
+
+    $this->mentor->ask($this->user->fresh(), 'Halaman ini buat apa?', $this->context, [], 'sesi-1');
+
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'GALAK DAN SLANG')
+        && str_contains($prompt->prompt, 'jangan pernah menghina'));
+});
+
+test('the admin widget shows aggregate numbers only', function () {
+    LiveMentorAgent::fake(['Jawaban rahasia mentor.']);
+    $this->mentor->ask($this->user->fresh(), 'Pertanyaan rahasia', $this->context, [], 'sesi-1');
+    $this->mentor->submitFeedback($this->user, 'sesi-1', 'kurang', ['terlalu_panjang']);
+
+    Permission::findOrCreate('ViewAny:User', 'web');
+    $role = Role::findOrCreate(AdminRole::CoAdmin->value, 'web');
+    $role->syncPermissions(['ViewAny:User']);
+    $admin = User::factory()->create();
+    $admin->assignRole($role);
+
+    Livewire::actingAs($admin)
+        ->test(LiveMentorInsights::class)
+        ->assertSee('Live Mentor AI')
+        ->assertSee('Terlalu panjang')
+        ->assertDontSee('Pertanyaan rahasia')
+        ->assertDontSee('Jawaban rahasia mentor');
 });

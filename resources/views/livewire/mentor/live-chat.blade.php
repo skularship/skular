@@ -90,7 +90,7 @@
                     {{-- First open (onboarding) and "Atur gaya": how should the mentor answer? --}}
                     <div class="flex-1 overflow-y-auto px-4 py-4" data-test="live-mentor-setup">
                         <p class="font-display text-lg font-black text-brand-ink">{{ __('Mau dijawab kayak gimana?') }}</p>
-                        <p class="mb-4 text-sm text-zinc-600">{{ __('Atur sekali, mentor ikut gayamu di semua halaman. Bisa diubah kapan saja di Pengaturan.') }}</p>
+                        <p class="mb-4 text-xs text-zinc-500">{{ __('Bisa diubah lagi di Pengaturan.') }}</p>
                         @include('livewire.mentor.partials.preference-form', ['options' => $options, 'prefix' => 'prefs'])
                     </div>
                     <div class="flex gap-2 border-t border-brand-line p-3">
@@ -101,7 +101,7 @@
                     {{-- After a session: how was it? The answer feeds the mentor's style for this mentee (and the crowd). --}}
                     <div class="flex-1 overflow-y-auto px-4 py-4" data-test="live-mentor-feedback">
                         <p class="font-display text-lg font-black text-brand-ink">{{ __('Gimana sesi mentornya?') }}</p>
-                        <p class="mb-4 text-sm text-zinc-600">{{ __('Jawabanmu bikin mentor makin pas buat kamu.') }}</p>
+                        <div class="mb-3"></div>
                         <div class="grid grid-cols-3 gap-2">
                             @foreach ($ratings as $value => $text)
                                 <label class="cursor-pointer">
@@ -132,8 +132,7 @@
                     <div class="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4" x-ref="scroller" x-init="$nextTick(() => $el.scrollTop = $el.scrollHeight)" x-effect="$wire.question; $nextTick(() => $el.scrollTop = $el.scrollHeight)" data-test="live-mentor-messages">
                         @if ($messages === [])
                             <div class="rounded-2xl bg-brand-cream/70 p-3 text-sm text-zinc-700">
-                                <p class="font-display font-extrabold text-brand-ink">{{ __('Hai! Tanya apa aja soal halaman ini.') }}</p>
-                                <p class="mt-1">{{ __('Mentor baca soal atau langkah yang lagi kamu lihat, dan bisa lihat profilmu kalau jawabannya butuh itu.') }}</p>
+                                <p class="font-display font-extrabold text-brand-ink">{{ __('Tanya apa aja soal halaman ini.') }}</p>
                             </div>
                         @endif
 
@@ -159,7 +158,7 @@
 
                         @if ($remind_preferences)
                             <div class="flex items-center gap-3 rounded-2xl border-2 border-brand-amber/40 bg-honey-soft p-3 text-sm" data-test="live-mentor-pref-reminder">
-                                <p class="flex-1 text-zinc-700">{{ __('Biar jawabannya pas, atur gaya jawaban mentor dulu yuk (cuma 10 detik).') }}</p>
+                                <p class="flex-1 text-zinc-700">{{ __('Atur gaya jawaban mentor?') }}</p>
                                 <x-actions.button type="button" size="sm" wire:click="editPreferences">{{ __('Atur') }}</x-actions.button>
                             </div>
                         @endif
@@ -208,8 +207,8 @@
                         @enderror
                         <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-zinc-500">
                             <span data-test="live-mentor-price">
-                                {{ __('Pertanyaan berikutnya:') }} <strong class="num inline-flex items-center gap-0.5 text-brand-ink"><x-icons.diamond class="size-3.5" :glint="false" />{{ $next_cost }}</strong>
-                                · {{ __('naik tiap :n pertanyaan, reset tiap hari', ['n' => $per_tier]) }}
+                                <strong class="num inline-flex items-center gap-0.5 text-brand-ink"><x-icons.diamond class="size-3.5" :glint="false" />{{ $next_cost }}</strong> {{ __('/ pertanyaan') }}
+                                <x-ui.hint>{{ __('Naik tiap :n pertanyaan, reset tiap hari.', ['n' => $per_tier]) }}</x-ui.hint>
                             </span>
                             <span class="inline-flex items-center gap-2">
                                 <span class="num inline-flex items-center gap-0.5"><x-icons.diamond class="size-3.5" :glint="false" />{{ number_format($balance, 0, ',', '.') }}</span>

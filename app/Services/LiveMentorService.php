@@ -383,7 +383,11 @@ class LiveMentorService implements LiveMentorServiceInterface
                 'sedang' => 'sedang, sekitar 150 kata',
                 default => 'singkat, sekitar 80-120 kata',
             },
-            'Nada: '.($preferences['tone'] === 'profesional' ? 'rapi dan profesional, tetap hangat' : 'santai seperti kakak tingkat yang suportif'),
+            'Nada: '.match ($preferences['tone']) {
+                'profesional' => 'rapi dan profesional, tetap hangat',
+                'galak' => 'GALAK DAN SLANG (pilihan mentee sendiri): pakai "gue/lu", buka dengan satu sindiran pedas ala mentor keras yang gemas (misal "Hadeh, masa gini doang lu belum ngerti? Sini gue ajarin."), lalu ajari dengan jelas dan benar. Sindir ketidaktahuannya saja, jangan pernah menghina fisik, keluarga, agama, suku, ekonomi, atau mimpi beasiswanya, tanpa kata kasar/makian. Tutup dengan dorongan tegas',
+                default => 'santai seperti kakak tingkat yang suportif',
+            },
             'Bentuk: '.match ($preferences['format']) {
                 'paragraf' => 'paragraf pendek',
                 'langkah' => 'langkah bernomor 1-2-3',

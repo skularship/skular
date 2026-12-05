@@ -95,7 +95,7 @@ return [
     // Answer-style preferences (Pengaturan, the first open of the mentor, and reminders while unset).
     'preferences' => [
         'length' => ['singkat' => 'Singkat', 'sedang' => 'Sedang', 'detail' => 'Detail'],
-        'tone' => ['santai' => 'Santai kayak teman', 'profesional' => 'Rapi dan profesional'],
+        'tone' => ['santai' => 'Santai kayak teman', 'profesional' => 'Rapi dan profesional', 'galak' => 'Galak & slang'],
         'format' => ['poin' => 'Poin-poin', 'paragraf' => 'Paragraf', 'langkah' => 'Langkah 1-2-3'],
         'examples' => ['ya' => 'Selalu kasih contoh', 'tidak' => 'Contoh kalau perlu saja'],
         'note_max' => 200,
@@ -115,6 +115,9 @@ return [
         'contoh_membantu' => ['label' => 'Contohnya membantu', 'hint' => 'Sertakan contoh singkat.'],
         'pas' => ['label' => 'Pas banget', 'hint' => null],
     ],
+
+    // Days covered by the admin widget "Live Mentor AI" (aggregate only).
+    'insights_days' => 7,
 
     // Learning from feedback: a mentee's own tags (last `own_window` feedback, a tag counts at `own_min`), and the
     // whole Skular crowd (last `global_days` days, at least `global_min_feedback` rows, tag share >= global_share).

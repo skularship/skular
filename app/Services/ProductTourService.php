@@ -56,8 +56,9 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-tour="dashboard-hero"]', 'Ganti beasiswa di sini', 'Tiap kartu adalah beasiswa pilihanmu. Ketuk salah satu, jalannya langsung berganti. Langkah bertanda rantai progresnya sama di semua beasiswa.'],
                 ['[data-tour="lane"]', 'Satu jalan, langkah demi langkah', 'Tiga langkah pertama soal ceritamu, dipakai ulang buat semua beasiswa. Setelah awan, langkah khusus beasiswa ini, mulai dari Persiapkan Berkasnya.'],
                 [null, 'Yang terkunci boleh diintip', 'Ketuk langkah mana pun buat lihat isinya, gunanya, dan cara membukanya. Begitu langkah sebelumnya beres, langkah itu langsung terbuka.'],
-                ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sampai 5 di menu Beasiswa. Nggak semua beasiswa minta esai atau wawancara, jadi jalannya menyesuaikan.'],
+                ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sesuai jatah paketmu di menu Beasiswa. Nggak semua beasiswa minta esai atau wawancara, jadi jalannya menyesuaikan.'],
                 ['[data-tour="main-nav"]', 'Menu utamamu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari target, Latihan dan Game buat asah kemampuan, Pengaturan buat sisanya. Kabar baru muncul di lonceng kanan atas.'],
+                ['[data-tour="live-mentor"]', 'Bingung? Tanya Mentor', 'Mentor AI tahu halaman dan soal yang lagi kamu buka.'],
             ],
             ProductTour::KenaliDiri => [
                 ['[data-tour="hero"]', 'Kenali dirimu lewat cerita', 'Bahan esai dan wawancara terbaik datang dari pengalamanmu sendiri. Di sini kamu mengumpulkannya pelan-pelan.'],
