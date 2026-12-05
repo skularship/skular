@@ -77,13 +77,19 @@ return [
         'retry_after_minutes' => 10,
         // Page fetch + agent timeout (40s) must stay under the 60s request limit.
         'page_timeout_seconds' => 8,
-        'page_chars' => 12000,
+        // Full text kept per source (for the quote check and for picking the relevant lines).
+        'page_chars' => 40000,
         // Revisi 2026-12-05: up to this many requirement/guide pages on the same site are read too (in parallel,
-        // within page_timeout + this timeout + agent timeout < 60s). Each adds ~1.5k input tokens per run.
+        // within page_timeout + this timeout + agent timeout < 60s).
         'extra_pages' => 2,
         'extra_page_timeout_seconds' => 5,
-        'extra_page_chars' => 5000,
+        'extra_page_chars' => 20000,
+        // Revisi 2026-12-05 malam (efisiensi): only the relevant lines of each source go into the prompt
+        // (requirements, documents, stages, schedule), at most this many characters (~1.5k / ~0.8k tokens).
+        'prompt_chars' => 6000,
+        'extra_prompt_chars' => 3000,
         'max_documents' => 16,
+        'max_stages' => 8,
         'max_files' => 6,
     ],
 

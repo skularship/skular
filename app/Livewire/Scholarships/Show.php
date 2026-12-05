@@ -334,7 +334,7 @@ class Show extends Component
         $application = $this->application($user);
         // One shared example picture per kind of document (KTP, KK, rapor, ...), matched by the checklist name.
         $documents = array_map(
-            fn (array $document): array => [...$document, 'visual' => $examples->forName((string) ($document['name'] ?? ''))],
+            fn (array $document): array => [...$document, 'visual' => $examples->forName($document['name'])],
             $this->scholarship->research_documents ?? [],
         );
         $next_refresh = $research->nextRefreshAt($this->scholarship);

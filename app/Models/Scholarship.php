@@ -64,10 +64,11 @@ use Illuminate\Support\Facades\Storage;
  * @property string|null $analysis_status AI analysis: processing | done | failed, null = not started.
  * @property CarbonImmutable|null $analyzed_at
  * @property CarbonImmutable|null $learned_at
- * @property array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null}>|null $research_documents Berkas checklist found by the AI.
+ * @property array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote?: string|null}>|null $research_documents Berkas checklist (AI or team); source_url null = not found in a source read (common for this kind).
  * @property array<int, array{label: string, url: string|null, note: string}>|null $research_sources What the AI read ("Cek sumber").
  * @property array<int, array{title: string, url: string, kind: string}>|null $research_files Official files (guidebook, juknis).
- * @property string|null $research_status processing | done | failed | unverified (no accountable source, "Coming soon") | admin (written by the team, never replaced), null = never researched.
+ * @property array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, source_url: string|null}>|null $research_stages Selection stages and what each needs, read by the AI (revisi 2026-12-05).
+ * @property string|null $research_status processing | done | failed | unverified (the AI found no berkas at all) | admin (written by the team, never replaced), null = never researched.
  * @property CarbonImmutable|null $research_started_at
  * @property CarbonImmutable|null $researched_at "Last updated" of the AI research.
  * @property CarbonImmutable|null $created_at
@@ -120,6 +121,7 @@ use Illuminate\Support\Facades\Storage;
     'research_documents',
     'research_sources',
     'research_files',
+    'research_stages',
     'research_status',
     'research_started_at',
     'researched_at',
@@ -168,7 +170,14 @@ class Scholarship extends Model
             if ($scholarship->isDirty('research_documents') && ! $scholarship->isDirty('research_status')) {
                 $documents = [];
 
-                foreach (array_values($scholarship->research_documents ?? []) as $document) {
+                // The admin form sends raw rows (any key may be missing), so they are read from the raw attribute.
+                $raw = json_decode((string) ($scholarship->getAttributes()['research_documents'] ?? '[]'), true);
+
+                foreach (is_array($raw) ? array_values($raw) : [] as $document) {
+                    if (! is_array($document)) {
+                        continue;
+                    }
+
                     $name = trim((string) ($document['name'] ?? ''));
 
                     if ($name === '') {
@@ -253,6 +262,7 @@ class Scholarship extends Model
             'research_documents' => 'array',
             'research_sources' => 'array',
             'research_files' => 'array',
+            'research_stages' => 'array',
             'research_started_at' => 'immutable_datetime',
             'researched_at' => 'immutable_datetime',
             'logo_fetched_at' => 'immutable_datetime',

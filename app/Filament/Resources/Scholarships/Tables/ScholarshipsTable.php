@@ -51,7 +51,7 @@ class ScholarshipsTable
                     ->badge()
                     ->formatStateUsing(fn (?string $state): string => match ($state) {
                         ScholarshipResearchServiceInterface::STATUS_ADMIN => 'Disusun tim',
-                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'Coming soon, perlu disusun',
+                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'Belum ketemu, perlu disusun',
                         'done' => 'AI (bersumber)',
                         'processing' => 'AI sedang riset',
                         'failed' => 'AI gagal',
@@ -147,7 +147,7 @@ class ScholarshipsTable
                 SelectFilter::make('research_status')
                     ->label('Checklist berkas')
                     ->options([
-                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'Coming soon, perlu disusun',
+                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'Belum ketemu, perlu disusun',
                         ScholarshipResearchServiceInterface::STATUS_ADMIN => 'Disusun tim',
                         'done' => 'AI (bersumber)',
                         'failed' => 'AI gagal',

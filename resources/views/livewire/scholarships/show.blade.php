@@ -165,13 +165,18 @@
                 <x-ui.thinking lines="berkas" scene="scan" :title="__('Lagi kepoin berkas beasiswa ini…')" :note="__('Santai, kamu boleh buka tab lain. Hasilnya tetap kesimpen buat kamu.')" />
             </div>
         @elseif ($documents === [] && $research_status === \App\Contracts\ScholarshipResearchServiceInterface::STATUS_UNVERIFIED)
-            {{-- Revisi 2026-12-05: no accountable source, so no guessed list: the team writes it. --}}
-            <div class="flex items-start gap-3 rounded-[20px] border-2 border-dashed border-brand-teal/30 bg-brand-teal-soft/40 p-4" data-test="research-coming-soon">
-                <span class="grid size-10 shrink-0 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon name="clock" variant="s" class="size-5" /></span>
-                <div>
-                    <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Coming soon: checklist berkasnya lagi disusun tim Skular') }}</p>
-                    <p class="mt-0.5 text-sm text-zinc-600">{{ __('AI kami belum nemu sumber resmi yang bisa dipertanggungjawabkan, jadi kami nggak mau nebak. Sementara, cek situs resminya dulu ya.') }}</p>
+            {{-- Revisi 2026-12-05 malam: the AI is lenient now, so this only shows when it found nothing at all. --}}
+            <div class="flex flex-col gap-3 rounded-[20px] border-2 border-dashed border-brand-teal/30 bg-brand-teal-soft/40 p-4 sm:flex-row sm:items-center sm:justify-between" data-test="research-coming-soon">
+                <div class="flex items-start gap-3">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon name="clock" variant="s" class="size-5" /></span>
+                    <div>
+                        <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Berkasnya belum ketemu') }}</p>
+                        <p class="mt-0.5 text-sm text-zinc-600">{{ __('Situsnya lagi susah dibaca. Coba cari lagi sebentar, atau intip situs resminya dulu ya.') }}</p>
+                    </div>
                 </div>
+                @if ($can_refresh)
+                    <x-actions.button type="button" variant="outline" icon="arrow-path" wire:click="refreshResearch" data-sfx="ai" class="shrink-0">{{ __('Coba cari lagi') }}</x-actions.button>
+                @endif
             </div>
         @elseif ($documents === [])
             <div class="flex flex-col gap-3 rounded-[20px] border-2 border-dashed border-brand-line bg-brand-cream/60 p-4 sm:flex-row sm:items-center sm:justify-between" data-test="research-empty">
@@ -198,11 +203,11 @@
                         @elseif ($sourced_count === count($documents))
                             {{ __('Semua berkas di bawah ketemu di sumber resmi dan sudah dicek ulang (lihat "Cek sumber").') }}
                         @elseif (! $official_source['read'])
-                            {{ __('Situs resminya belum bisa dibaca otomatis, jadi daftar ini perkiraan AI dari data tim dan beasiswa sejenis. Cocokkan dengan situs resminya ya.') }}
+                            {{ __('Situs resminya belum bisa dibaca otomatis, jadi daftar ini disusun AI dari data tim dan berkas yang lazim untuk beasiswa ini. Cocokkan dengan situs resminya ya.') }}
                         @elseif ($sourced_count === 0)
-                            {{ __('Situs resminya terbaca, tapi belum menyebut berkas satu per satu. Daftar ini perkiraan dari beasiswa sejenis.') }}
+                            {{ __('Situs resminya terbaca, tapi belum menyebut berkas satu per satu. Daftar ini berkas yang lazim untuk beasiswa ini.') }}
                         @else
-                            {{ __(':n dari :total berkas ketemu di situs resmi (lihat "Cek sumber"). Sisanya perkiraan dari beasiswa sejenis.', ['n' => $sourced_count, 'total' => count($documents)]) }}
+                            {{ __(':n dari :total berkas ketemu di situs resmi (lihat "Cek sumber"). Sisanya berkas yang lazim untuk beasiswa ini.', ['n' => $sourced_count, 'total' => count($documents)]) }}
                         @endif
                     </span>
                 </div>
@@ -250,13 +255,13 @@
                                 <p x-cloak x-show="example" x-transition.opacity class="mt-2 rounded-xl bg-honey-soft/60 px-3 py-2 text-sm text-zinc-700">{{ $document['example'] }}</p>
                                 <p x-cloak x-show="source" x-transition.opacity class="mt-2 rounded-xl bg-zinc-50 px-3 py-2 text-xs text-zinc-600">
                                     @if (filled($document['source_url']))
-                                        {{ __('Disebut di situs resmi penyelenggara.') }}
+                                        {{ __('Ketemu di sumber resmi penyelenggara.') }}
                                         @if (filled($document['source_quote'] ?? null))
                                             <span class="mt-1 block italic text-zinc-700" data-test="source-quote">"{{ $document['source_quote'] }}"</span>
                                         @endif
                                         <a href="{{ $document['source_url'] }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-teal-deep underline">{{ __('Buka sumbernya') }}</a>
                                     @else
-                                        {{ __('Belum ketemu di situs resmi, jadi diambil dari pola beasiswa sejenis. Pastikan lagi di situs resminya ya.') }}
+                                        {{ __('Belum ketemu di halaman resmi yang terbaca, tapi lazim diminta untuk beasiswa ini. Pastikan lagi di situs resminya ya.') }}
                                     @endif
                                 </p>
                             </div>
