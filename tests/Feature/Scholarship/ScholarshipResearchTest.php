@@ -97,6 +97,24 @@ test('a quote is traced to the source it is really in, exactly or by most of its
     ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<sumber id="S2"'));
 });
 
+test('a real quote about something else never marks a berkas as found in the source', function () {
+    $research = fakeResearch();
+    // QC 2026-12-05 (live run): the quote is really on the page, but it is about recommendations, not the transcript.
+    $research['documents'][0]['source_id'] = 'S2';
+    $research['documents'][0]['source_quote'] = 'Unggah surat rekomendasi dari dosen pembimbing.';
+    $research['documents'][1]['source_id'] = 'S2';
+    $research['documents'][1]['source_quote'] = 'Unggah surat rekomendasi dari dosen pembimbing.';
+    ScholarshipResearchAgent::fake([$research])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+    $by_name = collect($scholarship->refresh()->research_documents)->keyBy('name');
+
+    expect($by_name['Transkrip nilai']['source_url'])->toBeNull()
+        ->and($by_name['Transkrip nilai']['source_quote'])->toBeNull()
+        ->and($by_name['Surat rekomendasi']['source_url'])->toBe('https://93.184.215.14/persyaratan');
+});
+
 test('the selection stages become the special steps straight away, without a second AI call', function () {
     ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
     ScholarshipAnalysisAgent::fake()->preventStrayPrompts();
@@ -157,6 +175,24 @@ test('a huge inline style, a country picker and the same page in another languag
         && ! str_contains($prompt->prompt, 'ant-input')
         && ! str_contains($prompt->prompt, 'Afghanistan')
         && ! str_contains($prompt->prompt, '<sumber id="S2"'));
+});
+
+test('the real requirements page one link further is read too, but not a sibling programme', function () {
+    // QC 2026-12-05 (live check): the official page links to "Who can apply", which only links on to "Eligibility".
+    Http::fake([
+        '93.184.215.17/scholarships/who-can-apply*' => Http::response('<html><body><p>Who can apply?</p><a href="/fellowships/who-can-apply/">Fellowships: who can apply</a><a href="/resource-hub/guidance/eligibility/">Eligibility</a></body></html>', 200, ['Content-Type' => 'text/html']),
+        '93.184.215.17/resource-hub/*' => Http::response('<html><body><p>Required documents: a valid passport and two references.</p></body></html>', 200, ['Content-Type' => 'text/html']),
+        '93.184.215.17/fellowships/*' => Http::response('<html><body><p>Fellowship rules.</p></body></html>', 200, ['Content-Type' => 'text/html']),
+        '93.184.215.17/*' => Http::response('<html><body><p>Scholarships for future leaders.</p><a href="/scholarships/who-can-apply/">Who can apply</a></body></html>', 200, ['Content-Type' => 'text/html']),
+    ]);
+    ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.17/scholarships/']);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+
+    ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'url="https://93.184.215.17/resource-hub/guidance/eligibility/"')
+        && str_contains($prompt->prompt, 'a valid passport and two references')
+        && ! str_contains($prompt->prompt, 'Fellowship rules'));
 });
 
 test('when the AI finds nothing at all the mentee can search again instead of a guessed list', function () {

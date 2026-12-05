@@ -58,6 +58,11 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     private const STRONG_SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'who-can-apply', 'berkas', 'dokumen', 'document', 'kebijakan-umum', 'ketentuan'];
 
     /**
+     * Address words of a second-hop page: only pages that name the requirements or documents themselves.
+     */
+    private const DEEP_SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'berkas', 'dokumen', 'document', 'kebijakan-umum', 'ketentuan'];
+
+    /**
      * Words that mark a line of a source as relevant for berkas and stages (the prompt keeps these lines first).
      */
     private const FOCUS_PATTERN = '/(syarat|persyaratan|berkas|dokumen|document|requirement|eligib|unggah|upload|lampir|legalisir|scan|ijazah|transkrip|ipk|gpa|sertifikat|certificate|ielts|toefl|toeic|duolingo|rekomendasi|recommendation|esai|essay|motivation|motivasi|cv|curriculum|portofolio|portfolio|proposal|ktp|kartu keluarga|paspor|passport|surat|letter|tahap|seleksi|selection|stage|alur|timeline|jadwal|schedule|deadline|batas|pendaftaran|registration|wawancara|interview|tes |test|ujian|exam|psikotes|substansi|administrasi|pengumuman|announcement|sktm|kesehatan|health)/u';
@@ -333,70 +338,120 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
     /**
      * Read up to `extra_pages` same-site pages the official page links to that look like requirement or guide pages,
-     * in parallel (redirects off, public addresses only, HTML only).
+     * in parallel (redirects off, public addresses only, HTML only). QC 2026-12-05 (live check): official pages often
+     * only link to an index ("Who can apply") that links on to the real list ("Eligibility"), so up to `deep_pages`
+     * more pages one link further are read too, but only links whose address names the requirements themselves.
      *
      * @return array<int, array{id: string, url: string, text: string}>
      */
     private function readSubpages(string $html, string $base, int $first_number): array
     {
         $limit = (int) config('ai.scholarship_research.extra_pages', 2);
-        $host = mb_strtolower((string) parse_url($base, PHP_URL_HOST));
 
-        if ($limit < 1 || $html === '' || $host === '') {
+        if ($limit < 1 || $html === '' || $this->siteHost($base) === '') {
             return [];
         }
 
-        preg_match_all('#<a\s[^>]*href=["\']([^"\'\#]+)["\'][^>]*>(.*?)</a>#is', $html, $matches, PREG_SET_ORDER);
+        $first = $this->fetchPages(array_slice($this->subpageCandidates($html, $base, [$base]), 0, $limit));
+        $read = [$base, ...array_keys($first)];
+        $deep_limit = (int) config('ai.scholarship_research.deep_pages', 1);
+        $deep_urls = [];
 
-        // Revisi 2026-12-05 malam: candidates are ranked, not taken in page order: a page in the same section of the
-        // site (e.g. /scholarships/who-can-apply under /scholarships/) and a requirement-like name come first, so a
-        // sibling programme (/fellowships/...) or a generic page does not take the slot.
+        foreach ($first as $url => $page) {
+            foreach ($this->subpageCandidates($page['html'], $url, $read, deep: true) as $candidate) {
+                if (count($deep_urls) >= $deep_limit) {
+                    break 2;
+                }
+
+                $deep_urls[] = $candidate;
+                $read[] = $candidate;
+            }
+        }
+
+        $pages = [];
+
+        foreach ([...$first, ...($deep_urls === [] ? [] : $this->fetchPages($deep_urls))] as $url => $page) {
+            $pages[] = ['id' => 'S'.($first_number + count($pages)), 'url' => $url, 'text' => $page['text']];
+        }
+
+        return $pages;
+    }
+
+    /**
+     * Same-site links of a page that look like requirement or guide pages, best first. Ranked, not in page order: a
+     * page in the same section of the site (e.g. /scholarships/who-can-apply under /scholarships/) and a
+     * requirement-like name come first, so a sibling programme (/fellowships/...) or a generic page does not take
+     * the slot. A deep (second-hop) candidate must name the requirements in its address and may sit in another
+     * section (e.g. /resource-hub/guidance/eligibility/).
+     *
+     * @param  array<int, string>  $exclude  Pages already read.
+     * @return list<string>
+     */
+    private function subpageCandidates(string $html, string $base, array $exclude, bool $deep = false): array
+    {
+        $host = $this->siteHost($base);
+        preg_match_all('#<a\s[^>]*href=["\']([^"\'\#]+)["\'][^>]*>(.*?)</a>#is', $html, $matches, PREG_SET_ORDER);
         $section = rtrim((string) preg_replace('#/[^/]*$#', '/', mb_strtolower((string) parse_url($this->withoutLanguage($base), PHP_URL_PATH))), '/').'/';
         $candidates = [];
 
         foreach ($matches as $order => $match) {
             $url = $this->absoluteUrl(trim(html_entity_decode($match[1])), $base);
 
+            if ($url === null) {
+                continue;
+            }
+
+            // example.org and www.example.org are one site; ask the host already read, since the other one usually
+            // only redirects (and redirects are not followed).
+            if ($this->siteHost($url) === $host) {
+                $url = (string) preg_replace('#^(https?://)[^/]+#i', '${1}'.parse_url($base, PHP_URL_HOST), $url);
+            }
+
             // The same page in another language (/en/..., /id/...) adds tokens, not facts.
-            if ($url === null || $this->sameUrl($url, $base) || isset($candidates[$url]) || $this->sameUrl($this->withoutLanguage($url), $this->withoutLanguage($base))) {
+            if (isset($candidates[$url]) || $this->sameUrl($this->withoutLanguage($url), $this->withoutLanguage($base))
+                || array_any($exclude, fn (string $read): bool => $this->sameUrl($url, $read) || $this->sameUrl($this->withoutLanguage($url), $this->withoutLanguage($read)))) {
                 continue;
             }
 
             $path = mb_strtolower((string) parse_url($url, PHP_URL_PATH));
             $haystack = mb_strtolower($url.' '.strip_tags($match[2]));
 
-            if (mb_strtolower((string) parse_url($url, PHP_URL_HOST)) !== $host
+            if ($this->siteHost($url) !== $host
                 || preg_match('/\.(pdf|docx?|xlsx?|pptx?|zip|rar|jpe?g|png|gif|webp|mp4)$/', $path) === 1
                 || preg_match('/(privasi|privacy|cookie|login|masuk|register-account)/', $path) === 1
                 || ! array_any(self::SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint))) {
                 continue;
             }
 
-            $strong = array_any(self::STRONG_SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint));
             $candidate_path = mb_strtolower((string) parse_url($this->withoutLanguage($url), PHP_URL_PATH));
             $same_section = $section !== '/' && str_starts_with($candidate_path, $section);
 
-            // Deeper pages in another section belong to another programme of the same site.
-            if ($section !== '/' && ! $same_section && substr_count(trim($candidate_path, '/'), '/') > 0) {
+            if ($deep) {
+                if (! array_any(self::DEEP_SUBPAGE_HINTS, fn (string $hint): bool => str_contains($candidate_path, $hint))) {
+                    continue;
+                }
+            } elseif ($section !== '/' && ! $same_section && substr_count(trim($candidate_path, '/'), '/') > 0) {
+                // Deeper pages in another section belong to another programme of the same site.
                 continue;
             }
 
+            $strong = array_any(self::STRONG_SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint));
             $candidates[$url] = [($same_section ? 3 : 0) + ($strong ? 2 : 0), -$order];
         }
 
         uasort($candidates, fn (array $a, array $b): int => $b <=> $a);
-        $urls = [];
 
-        foreach (array_keys($candidates) as $url) {
-            if (count($urls) >= $limit) {
-                break;
-            }
+        return array_values(array_filter(array_keys($candidates), fn (string $url): bool => $this->isPublicUrl($url)));
+    }
 
-            if ($this->isPublicUrl($url)) {
-                $urls[] = $url;
-            }
-        }
-
+    /**
+     * Fetch pages in parallel (redirects off, HTML only) and keep their HTML (for the next hop) and plain text.
+     *
+     * @param  list<string>  $urls
+     * @return array<string, array{html: string, text: string}>
+     */
+    private function fetchPages(array $urls): array
+    {
         if ($urls === []) {
             return [];
         }
@@ -423,18 +478,23 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 continue;
             }
 
-            $text = $this->plainText($this->withoutCode(substr($response->body(), 0, 4000000)));
+            $html = $this->withoutCode(substr($response->body(), 0, 4000000));
+            $text = $this->plainText($html);
 
             if ($text !== '') {
-                $pages[] = [
-                    'id' => 'S'.($first_number + count($pages)),
-                    'url' => $url,
-                    'text' => mb_substr($text, 0, (int) config('ai.scholarship_research.extra_page_chars', 5000)),
-                ];
+                $pages[$url] = ['html' => $html, 'text' => mb_substr($text, 0, (int) config('ai.scholarship_research.extra_page_chars', 5000))];
             }
         }
 
         return $pages;
+    }
+
+    /**
+     * The host of a URL without "www.", so www.example.org and example.org count as one site.
+     */
+    private function siteHost(string $url): string
+    {
+        return (string) preg_replace('/^www\./', '', mb_strtolower((string) parse_url($url, PHP_URL_HOST)));
     }
 
     /**
@@ -572,6 +632,11 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             }
 
             [$source_url, $quote] = $this->traceQuote($document, $haystacks);
+
+            if ($source_url !== null && ! $this->quoteIsAbout((string) ($document['source_quote'] ?? ''), $name.' '.($document['detail'] ?? ''))) {
+                [$source_url, $quote] = [null, null];
+            }
+
             $entry = [
                 'key' => $key,
                 'name' => $name,
@@ -591,6 +656,33 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
         return array_slice(array_values([...$sourced, ...$common]), 0, $max);
     }
+
+    /**
+     * Document kinds in Indonesian and English (QC 2026-12-05, live check): a quote only links a document to a source
+     * when it is about the same kind of document. Live runs linked "Bukti penerimaan universitas" to "Trying to find
+     * the right courses" and an essay to a sentence about the master's course. Terms match at a word start, so stems
+     * such as "translat" cover every form.
+     *
+     * @var array<string, list<string>>
+     */
+    private const DOCUMENT_KINDS = [
+        'identity' => ['ktp', 'identitas', 'identity', 'passport', 'paspor', 'nik', 'kewarganegaraan', 'citizenship', 'nationality'],
+        'degree' => ['ijazah', 'diploma', 'degree', 'gelar', 'graduat', 'kelulusan', 'lulus'],
+        'transcript' => ['transkrip', 'transcript', 'ipk', 'gpa', 'grade', 'academic record', 'nilai akademik', 'rapor'],
+        'reference' => ['rekomendasi', 'recommend', 'reference', 'referee', 'referensi'],
+        'essay' => ['esai', 'essay', 'motivation', 'motivasi', 'personal statement', 'statement of purpose', 'rencana studi', 'study plan', 'kontribusi', 'contribution', 'leadership', 'kepemimpinan', 'networking', 'career plan', 'rencana karier'],
+        'language' => ['ielts', 'toefl', 'english', 'bahasa inggris', 'language', 'duolingo', 'pte', 'toeic', 'jlpt', 'hsk'],
+        'cv' => ['cv', 'curriculum vitae', 'resume', 'riwayat hidup'],
+        'work' => ['work experience', 'pengalaman kerja', 'employment', 'bekerja', 'working', 'pekerjaan', 'izin belajar'],
+        'university' => ['university', 'universitas', 'kampus', 'offer', 'loa', 'letter of acceptance', 'acceptance', 'admission', 'unconditional', 'conditional', 'perguruan tinggi'],
+        'health' => ['sehat', 'kesehatan', 'health', 'medical', 'medis', 'bebas narkoba', 'drug'],
+        'photo' => ['foto', 'photo', 'pas foto'],
+        'declaration' => ['pernyataan', 'declaration', 'materai', 'meterai', 'surat pernyataan', 'pakta'],
+        'family' => ['kartu keluarga', 'family', 'penghasilan', 'income', 'sktm', 'kip', 'tidak mampu', 'ekonomi'],
+        'achievement' => ['prestasi', 'achievement', 'award', 'penghargaan', 'sertifikat', 'certificate', 'portofolio', 'portfolio'],
+        'research' => ['proposal', 'research', 'riset', 'penelitian', 'publikasi', 'publication'],
+        'translation' => ['terjemah', 'translat', 'penerjemah'],
+    ];
 
     /**
      * The selection stages and what each needs, in the order the agent gave (max `max_stages`).
@@ -687,6 +779,40 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         }
 
         return [null, null];
+    }
+
+    /**
+     * Whether a quote is about the same kind of document as the document's name and detail. A document of a kind
+     * the list does not know keeps its quote (lenient).
+     */
+    private function quoteIsAbout(string $quote, string $document): bool
+    {
+        $kinds = $this->documentKinds($document);
+
+        return $kinds === [] || array_intersect($kinds, $this->documentKinds($quote)) !== [];
+    }
+
+    /**
+     * The document kinds (DOCUMENT_KINDS keys) a text mentions.
+     *
+     * @return list<string>
+     */
+    private function documentKinds(string $text): array
+    {
+        $text = mb_strtolower($text);
+        $kinds = [];
+
+        foreach (self::DOCUMENT_KINDS as $kind => $terms) {
+            foreach ($terms as $term) {
+                if (preg_match('/(?<![\p{L}\p{N}])'.preg_quote($term, '/').'/u', $text) === 1) {
+                    $kinds[] = $kind;
+
+                    break;
+                }
+            }
+        }
+
+        return $kinds;
     }
 
     /**
