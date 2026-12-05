@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Skular vs Zombie</title>
+    <link rel="stylesheet" href="/games/shared/arcade.css" />
+    <style>
+        /* Authentic PvZ Wooden Seed Bank on top-left (single clean row, zero overlap with lawn or right buttons) */
+        .pvz-top {
+            position: fixed;
+            top: 8px;
+            left: 56px;
+            right: 10px;
+            z-index: 22;
+            display: none;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .pvz-bank {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 8px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #8d5524 0%, #5c3317 100%);
+            border: 3px solid #3e200d;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 224, 178, 0.35);
+            max-width: calc(100vw - 230px);
+            overflow-x: auto;
+        }
+        .pvz-sun-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 50px;
+            height: 58px;
+            padding: 3px 5px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #fff8d6, #f59e0b);
+            border: 2px solid #92400e;
+            color: #1c1917;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+        .pvz-seed {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 54px;
+            height: 58px;
+            padding: 3px 2px;
+            border-radius: 9px;
+            border: 2px solid #4d7c0f;
+            background: linear-gradient(180deg, #f7fee7 0%, #bef264 100%);
+            color: #1a2e05;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .pvz-seed__key {
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            font-size: 9px;
+            font-weight: 900;
+            color: rgba(20, 46, 5, 0.65);
+        }
+        .pvz-seed.selected {
+            border-color: #ffd166;
+            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.8);
+            transform: translateY(-2px) scale(1.04);
+        }
+        .pvz-seed.disabled {
+            opacity: 0.48;
+            filter: grayscale(0.55);
+        }
+        .pvz-seed__cd {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 25, 38, 0.65);
+            transform-origin: bottom;
+            pointer-events: none;
+        }
+        .pvz-seed--shovel {
+            background: linear-gradient(180deg, #fef3c7, #d97706);
+            border-color: #78350f;
+            color: #1c1917;
+        }
+        .pvz-seed--quiz {
+            background: linear-gradient(180deg, #3fd0cc, #1c7c8c);
+            border-color: #0e4f5c;
+            color: #fff;
+        }
+        .pvz-right-hud {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        /* Story Stage Selector Grid inside Menu */
+        .pvz-stages {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .pvz-stage-btn {
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            border-radius: 11px;
+            padding: 7px 4px;
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1.25;
+        }
+        .pvz-stage-btn small {
+            display: block;
+            font-size: 9.5px;
+            opacity: 0.72;
+            font-weight: 700;
+        }
+        .pvz-stage-btn.active {
+            background: rgba(134, 239, 172, 0.22);
+            border-color: #4ade80;
+            color: #bbf7d0;
+        }
+        .pvz-stage-btn.pool.active {
+            background: rgba(56, 189, 248, 0.25);
+            border-color: #38bdf8;
+            color: #bae6fd;
+        }
+        /* Bottom-Right Authentic PvZ Progress Bar */
+        .pvz-progress {
+            position: fixed;
+            right: 14px;
+            bottom: 10px;
+            z-index: 20;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            border-radius: 12px;
+            background: rgba(15, 30, 44, 0.85);
+            border: 2px solid #475569;
+            pointer-events: none;
+        }
+        .pvz-prog-track {
+            position: relative;
+            width: 140px;
+            height: 12px;
+            border-radius: 999px;
+            background: #1e293b;
+            border: 1.5px solid #64748b;
+            overflow: visible;
+        }
+        .pvz-prog-fill {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #bef264, #22c55e);
+        }
+        .pvz-prog-head {
+            position: absolute;
+            top: -5px;
+            right: 0%;
+            transform: translateX(50%);
+            font-size: 15px;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Single-Row PvZ Top Bar (Zero Overlap!) -->
+    <div class="pvz-top" id="pvz-top">
+        <div class="pvz-bank">
+            <div class="pvz-sun-box">
+                <span style="font-size:19px;line-height:1">☀️</span>
+                <span id="pvz-sun" style="font-size:13px;margin-top:2px">150</span>
+            </div>
+            <div id="pvz-seeds" style="display:flex;gap:5px;align-items:center"></div>
+        </div>
+        <div class="pvz-right-hud">
+            <span class="arc-pill" id="hud-diamonds" style="height:34px;padding:0 10px;font-size:12px">💎 0</span>
+            <button type="button" class="arc-btn arc-btn--icon" id="btn-shop" style="height:34px;padding:0 10px">🛒</button>
+            <button type="button" class="arc-btn arc-btn--icon" id="btn-lb" style="height:34px;padding:0 10px">🏆</button>
+            <button type="button" class="arc-btn arc-btn--icon" id="btn-mute" style="height:34px;padding:0 10px">🔊</button>
+        </div>
+    </div>
+
+    <!-- Bottom-Right PvZ Level Progress Bar -->
+    <div class="pvz-progress" id="pvz-progress">
+        <span id="pvz-level-lbl" style="font-size:12px;font-weight:900;color:#fde047">Level 1-1</span>
+        <div class="pvz-prog-track" id="pvz-prog-track">
+            <div class="pvz-prog-fill" id="pvz-prog-fill"></div>
+            <span class="pvz-prog-head" id="pvz-prog-head">🧟</span>
+        </div>
+    </div>
+
+    <!-- Tactical Nuke Trigger -->
+    <button
+        type="button"
+        id="btn-nuke"
+        class="arc-btn arc-btn--danger"
+        style="display:none;position:fixed;left:14px;bottom:14px;z-index:20;padding:9px 14px;font-size:12px;border-radius:999px"
+    >☢️ (E)</button>
+
+    <!-- Start Menu with Story Stage Map + Difficulty -->
+    <div class="arc-overlay" id="menu-overlay">
+        <div class="arc-card" style="text-align:center">
+            <span class="arc-item__perk" style="font-size:11px;padding:4px 12px">STORY CAMPAIGN · PLANTS VS ZOMBIES</span>
+            <h1 class="arc-title" style="margin-top:6px;font-size:28px;color:#86efac">Skular vs Zombie</h1>
+            <p class="arc-sub">Tombol <b>1–8</b> pilih tanaman · <b>S</b> Sekop · <b>Q</b> Soal Surya · <b>Esc / Klik Kanan</b> batal.</p>
+
+            <div class="pvz-stages" id="menu-stages"></div>
+
+            <div class="arc-diff-row" id="menu-diff">
+                <button type="button" class="arc-diff-btn active" data-diff="easy">🟢 Santai<small>Pelan & asik</small></button>
+                <button type="button" class="arc-diff-btn" data-diff="normal">🟡 Normal<small>Klasik PvZ</small></button>
+                <button type="button" class="arc-diff-btn" data-diff="pro">🔴 Pro<small>Cepat · x1.6</small></button>
+            </div>
+
+            <div class="arc-boosters" id="menu-boosters"></div>
+
+            <div style="margin-top:16px;display:grid;gap:10px">
+                <button type="button" class="arc-btn arc-btn--primary" id="btn-play">▶ MULAI LEVEL</button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                    <button type="button" class="arc-btn arc-btn--teal" id="btn-menu-shop">💎 Toko</button>
+                    <button type="button" class="arc-btn arc-btn--ghost" id="btn-menu-lb">🏆 Top 10</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory / Next Stage Modal -->
+    <div class="arc-overlay hidden" id="victory-overlay">
+        <div class="arc-card" style="text-align:center">
+            <span class="arc-item__perk" style="background:rgba(74,222,128,0.22);color:#86efac">🏆 LEVEL SELESAI!</span>
+            <h2 class="arc-title" id="vic-title" style="margin-top:8px;color:#ffd166">Tanaman Baru Terbuka!</h2>
+            <div id="vic-unlock" style="margin:14px auto;padding:14px;border-radius:18px;background:rgba(0,0,0,0.28)"></div>
+            <p id="vic-rewards" class="arc-sub" style="margin-bottom:14px;color:#7bf0ec;font-weight:800"></p>
+            <div style="display:grid;gap:10px">
+                <button type="button" class="arc-btn arc-btn--primary" id="btn-next-stage">▶ LANJUT LEVEL BERIKUTNYA</button>
+                <button type="button" class="arc-btn arc-btn--ghost" id="btn-vic-menu">Pilih Level</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over -->
+    <div class="arc-overlay hidden" id="gameover-overlay">
+        <div class="arc-card" style="text-align:center">
+            <h2 class="arc-title" style="color:#ff7682">Zombie Masuk Rumah!</h2>
+            <div style="margin:14px 0;padding:14px;border-radius:18px;background:rgba(0,0,0,0.28);display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:800">SKOR</div><div id="go-score" style="font-size:28px;font-weight:900;color:#ffd166">0</div></div>
+                <div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:800">TERBAIK</div><div id="go-best" style="font-size:28px;font-weight:900;color:#7bf0ec">0</div></div>
+            </div>
+            <p id="go-rewards" class="arc-sub" style="margin-bottom:14px;color:#7bf0ec;font-weight:800"></p>
+            <div style="display:grid;gap:10px">
+                <button type="button" class="arc-btn arc-btn--primary" id="btn-again">↻ ULANGI LEVEL</button>
+                <button type="button" class="arc-btn arc-btn--ghost" id="btn-go-menu">Pilih Level</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/games/shared/arcade-sdk.js"></script>
+    <script src="/games/zombie/game.js"></script>
+</body>
+</html>

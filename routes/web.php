@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\LegalDocument;
+use App\Http\Controllers\ArcadeController;
 use App\Http\Controllers\ArenaWalletController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\EventCalendarController;
@@ -19,6 +20,7 @@ use App\Livewire\Events\Show as EventShow;
 use App\Livewire\Faq\Index as FaqIndex;
 use App\Livewire\Game\Arena as GameArena;
 use App\Livewire\Game\Index as GameIndex;
+use App\Livewire\Game\Play as GamePlay;
 use App\Livewire\Iq\Index as IqIndex;
 use App\Livewire\Iq\Material as IqMaterial;
 use App\Livewire\Iq\Result as IqResult;
@@ -153,6 +155,17 @@ Route::middleware($under_construction_middleware)->group(function () {
             Route::post('game/arena/earn', [ArenaWalletController::class, 'earn'])->name('game.arena.earn');
             Route::post('game/arena/spend', [ArenaWalletController::class, 'spend'])->name('game.arena.spend');
             Route::post('game/arena/match', [ArenaWalletController::class, 'match'])->name('game.arena.match');
+        });
+        // Skular Arcade (Skular Bird, Skular Run, Skular vs Zombie): shared Diamond economy, upgrades, & weekly leaderboards.
+        Route::livewire('game/bird', GamePlay::class)->defaults('game', 'skular-bird')->name('game.bird');
+        Route::livewire('game/run', GamePlay::class)->defaults('game', 'skular-run')->name('game.run');
+        Route::livewire('game/zombie', GamePlay::class)->defaults('game', 'skular-vs-zombie')->name('game.zombie');
+        Route::middleware('throttle:120,1')->group(function () {
+            Route::get('game/arcade/{game}/state', [ArcadeController::class, 'state'])->name('game.arcade.state');
+            Route::post('game/arcade/{game}/buy', [ArcadeController::class, 'buy'])->name('game.arcade.buy');
+            Route::post('game/arcade/{game}/equip', [ArcadeController::class, 'equip'])->name('game.arcade.equip');
+            Route::post('game/arcade/{game}/consume', [ArcadeController::class, 'consume'])->name('game.arcade.consume');
+            Route::post('game/arcade/{game}/finish', [ArcadeController::class, 'finish'])->name('game.arcade.finish');
         });
         Route::livewire('event', EventsIndex::class)->name('events.index');
         Route::livewire('event/{event}', EventShow::class)->name('events.show');

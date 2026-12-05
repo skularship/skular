@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Game;
 
+use App\Contracts\ArcadeServiceInterface;
 use App\Contracts\GameServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\GameWishlist;
@@ -65,15 +66,21 @@ class Index extends Component
     }
 
     /**
-     * Render the game board and upcoming games gallery.
+     * Render the game board, playable Skular Arcade gallery, and upcoming games wishlist.
      *
      * @return View The livewire.game.index view.
      */
-    public function render(GameServiceInterface $game): View
+    public function render(GameServiceInterface $game, ArcadeServiceInterface $arcade): View
     {
         $statements = $game->statements();
         $user = Auth::user();
         $quiz = $game->scholarshipStatements($user instanceof User ? $user : null);
+
+        /** @var array<string, array{slug: string, title: string, genre: string, tagline: string, image: string, route: string}> $arcade_games */
+        $arcade_games = (array) config('arcade.games', []);
+
+        /** @var array<string, int> $personal_bests */
+        $personal_bests = $user instanceof User ? $arcade->personalBests($user) : [];
 
         /** @var list<array{slug: string, title: string, genre: string, tagline: string, image: string, scene: string, accent: string}> $upcoming */
         $upcoming = (array) config('game.upcoming', []);
@@ -102,6 +109,8 @@ class Index extends Component
             'seconds' => (int) config('game.seconds_per_question', 12),
             'hearts' => (int) config('game.hearts', 3),
             'round_size' => (int) config('game.round_size', 15),
+            'arcade_games' => $arcade_games,
+            'personal_bests' => $personal_bests,
             'upcoming' => $upcoming,
             'wishlist_counts' => $wishlist_counts,
             'wishlisted' => $wishlisted,

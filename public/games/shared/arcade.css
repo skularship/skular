@@ -1,0 +1,462 @@
+/* Shared AAA Arcade UI Shell for Skular Bird, Skular Run, and Skular vs Zombie */
+:root {
+    --sk-ink: #0f2532;
+    --sk-navy: #0a1926;
+    --sk-teal: #1c5f73;
+    --sk-teal-light: #35b5b2;
+    --sk-amber: #f7b731;
+    --sk-gold: #ffd166;
+    --sk-coral: #ff5e6c;
+    --sk-leaf: #2ecc71;
+    --sk-glass: rgba(10, 25, 38, 0.78);
+    --sk-border: rgba(255, 255, 255, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--sk-navy);
+    font-family: 'Nunito', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #fff;
+    touch-action: none;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Top HUD bar (leaves room on top-left for Skular fullscreen menu button) */
+.arc-hud {
+    position: fixed;
+    top: 10px;
+    left: 58px;
+    right: 12px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.arc-hud__group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+    flex-wrap: wrap;
+}
+
+.arc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--sk-glass);
+    border: 1.5px solid var(--sk-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-weight: 900;
+    font-size: 13px;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.arc-btn {
+    cursor: pointer;
+    border: 0;
+    font-family: inherit;
+    font-weight: 900;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.arc-btn:active {
+    transform: translateY(2px) scale(0.97);
+}
+
+.arc-btn--icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--sk-glass);
+    border: 1.5px solid var(--sk-border);
+    color: #fff;
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.arc-btn--icon:hover {
+    background: rgba(53, 181, 178, 0.28);
+    border-color: var(--sk-teal-light);
+}
+
+.arc-btn--primary {
+    background: linear-gradient(180deg, #ffce54 0%, #f59e0b 100%);
+    color: #16242f;
+    box-shadow: 0 5px 0 #b4690e, 0 12px 24px rgba(245, 158, 11, 0.35);
+    border-radius: 16px;
+    padding: 13px 22px;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+}
+
+.arc-btn--teal {
+    background: linear-gradient(180deg, #3fd0cc 0%, #1c7c8c 100%);
+    color: #fff;
+    box-shadow: 0 5px 0 #104d58, 0 12px 24px rgba(28, 124, 140, 0.35);
+    border-radius: 16px;
+    padding: 12px 20px;
+    font-size: 15px;
+}
+
+.arc-btn--danger {
+    background: linear-gradient(180deg, #ff7682 0%, #e63946 100%);
+    color: #fff;
+    box-shadow: 0 5px 0 #9b1c26;
+    border-radius: 16px;
+    padding: 12px 20px;
+    font-size: 15px;
+}
+
+.arc-btn--ghost {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-size: 13px;
+}
+
+/* Center Score HUD */
+.arc-score-banner {
+    position: fixed;
+    top: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    text-align: center;
+    pointer-events: none;
+}
+
+.arc-score-num {
+    font-family: 'Fredoka', 'Nunito', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: clamp(38px, 7vw, 58px);
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: -0.02em;
+    -webkit-text-stroke: 2.5px rgba(10, 25, 38, 0.88);
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 rgba(10, 25, 38, 0.85), 0 12px 26px rgba(0, 0, 0, 0.42);
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.arc-score-sub {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(16, 40, 58, 0.84), rgba(10, 25, 38, 0.92));
+    border: 1.5px solid rgba(255, 209, 102, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--sk-gold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Glass Modal Backdrop */
+.arc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: radial-gradient(circle at center, rgba(16, 46, 68, 0.72), rgba(7, 17, 27, 0.88));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: arc-fade 0.18s ease-out;
+}
+
+.arc-overlay.hidden {
+    display: none;
+}
+
+@keyframes arc-fade {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.arc-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    border-radius: 26px;
+    background: linear-gradient(180deg, rgba(20, 48, 68, 0.96) 0%, rgba(11, 26, 40, 0.98) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    padding: 20px;
+}
+
+.arc-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+.arc-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.45;
+}
+
+/* Shop Tabs & Items */
+.arc-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 14px 0;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.arc-tab {
+    border: 0;
+    border-radius: 10px;
+    padding: 8px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+    cursor: pointer;
+}
+
+.arc-tab.active {
+    background: var(--sk-teal-light);
+    color: var(--sk-navy);
+    box-shadow: 0 3px 10px rgba(53, 181, 178, 0.35);
+}
+
+.arc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.arc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+}
+
+.arc-item.equipped {
+    border-color: var(--sk-amber);
+    background: rgba(247, 183, 49, 0.12);
+}
+
+.arc-item__name {
+    font-weight: 900;
+    font-size: 14px;
+    color: #fff;
+}
+
+.arc-item__perk {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(53, 181, 178, 0.22);
+    color: #7bf0ec;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.arc-item__desc {
+    margin: 4px 0 0;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/* Difficulty Selector (Santai / Normal / Pro) */
+.arc-diff-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 14px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.arc-diff-btn {
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 8px 6px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    line-height: 1.2;
+}
+
+.arc-diff-btn small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.arc-diff-btn.active[data-diff="easy"] {
+    background: rgba(46, 204, 113, 0.24);
+    border-color: var(--sk-leaf);
+    color: #86efac;
+}
+
+.arc-diff-btn.active[data-diff="normal"] {
+    background: rgba(247, 183, 49, 0.24);
+    border-color: var(--sk-amber);
+    color: var(--sk-gold);
+}
+
+.arc-diff-btn.active[data-diff="pro"] {
+    background: rgba(255, 94, 108, 0.26);
+    border-color: var(--sk-coral);
+    color: #fda4af;
+}
+
+/* Booster pre-run chips on Start Menu */
+.arc-boosters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.arc-boost-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.arc-boost-chip.on {
+    border-color: var(--sk-amber);
+    background: rgba(247, 183, 49, 0.24);
+    color: var(--sk-gold);
+}
+
+/* Quiz Overlay */
+.arc-quiz-bar {
+    height: 7px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.arc-quiz-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sk-leaf), var(--sk-amber), var(--sk-coral));
+    transform-origin: left;
+    transition: transform 0.1s linear;
+}
+
+.arc-quiz-q {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.35;
+    margin: 8px 0 14px;
+}
+
+.arc-quiz-opts {
+    display: grid;
+    gap: 10px;
+}
+
+/* Leaderboard rows */
+.arc-lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.arc-lb-row.me {
+    background: rgba(247, 183, 49, 0.18);
+    border: 1.5px solid var(--sk-amber);
+}
+
+.arc-toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(15, 37, 50, 0.94);
+    border: 1.5px solid var(--sk-amber);
+    color: var(--sk-gold);
+    font-weight: 900;
+    font-size: 13px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.arc-toast.hidden {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+}

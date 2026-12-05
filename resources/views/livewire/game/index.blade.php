@@ -181,6 +181,70 @@
                 </div>
             </a>
 
+            {{-- Playable Skular Arcade Games: Skular Bird, Skular Run, Skular vs Zombie --}}
+            @foreach ($arcade_games as $ag)
+                @php
+                    $ag_slug = $ag['slug'];
+                    $ag_best = $personal_bests[$ag_slug] ?? 0;
+                @endphp
+                <a
+                    href="{{ route($ag['route']) }}"
+                    x-data
+                    x-tilt="4"
+                    class="sk-card group flex flex-col overflow-hidden border-2 border-brand-line bg-white"
+                    data-test="arcade-card-{{ $ag_slug }}"
+                    data-sfx="next"
+                >
+                    <div
+                        class="sk-gp sk-coming-stage relative bg-navy"
+                        x-data="{ active: true }"
+                        x-intersect:enter="active = true"
+                        x-intersect:leave="active = false"
+                        x-bind:data-active="active ? '1' : '0'"
+                        aria-hidden="true"
+                    >
+                        <img
+                            src="{{ asset($ag['image']) }}"
+                            alt=""
+                            width="720"
+                            height="405"
+                            loading="lazy"
+                            decoding="async"
+                            class="sk-coming-bg absolute inset-0 size-full object-cover"
+                        />
+                        <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-ink/75 via-brand-ink/10 to-brand-ink/25"></span>
+
+                        @if ($ag_slug === 'skular-run')
+                            <span class="sk-cg-speedline" style="--y: 24%; --d: 0.1s"></span>
+                            <span class="sk-cg-speedline" style="--y: 56%; --d: 0.45s"></span>
+                            <span class="sk-cg-coin absolute top-[46%] left-1/2 grid size-7 place-items-center rounded-full sk-grad-sunrise font-display text-xs font-black text-brand-ink shadow-md">◆</span>
+                        @elseif ($ag_slug === 'skular-vs-zombie')
+                            <span class="sk-cg-plasma absolute top-[54%] left-[18%] size-3.5 rounded-full bg-brand-amber shadow-[0_0_16px_var(--color-brand-amber)]"></span>
+                            <span class="sk-cg-plasma absolute top-[36%] left-[18%] size-3.5 rounded-full bg-brand-teal-light shadow-[0_0_14px_var(--color-brand-teal-light)]" style="animation-delay: 0.75s"></span>
+                        @else
+                            <span class="sk-cg-coin absolute top-[44%] left-1/2 grid size-7 place-items-center rounded-full sk-grad-sunrise font-display text-xs font-black text-brand-ink shadow-md">★</span>
+                        @endif
+
+                        <span class="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-leaf/90 px-2.5 py-1 font-display text-[10px] font-black tracking-wide text-white shadow-xs">
+                            {{ __('BARU · BISA MAIN') }}
+                        </span>
+                        <span class="absolute end-3 top-3 grid size-8 place-items-center rounded-full bg-navy/70 text-white backdrop-blur-xs">
+                            <x-icons.app-icon name="play" variant="s" class="size-4" />
+                        </span>
+                        <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/75 px-2 py-0.5 font-display text-[10px] font-black text-brand-amber backdrop-blur-xs">
+                            {{ $ag_best > 0 ? __('Rekor: :score', ['score' => number_format($ag_best, 0, ',', '.')]) : __('💎 Diamond · Top 10') }}
+                        </span>
+                    </div>
+                    <div class="flex flex-1 items-center gap-3 p-4">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-display text-lg font-black text-brand-ink">{{ $ag['title'] }}</p>
+                            <p class="mt-0.5 text-sm text-zinc-500">{{ $ag['tagline'] }}</p>
+                        </div>
+                        <span class="sk-btn-3d sk-btn--primary inline-flex h-10 shrink-0 items-center rounded-2xl px-4 font-display text-sm font-black">{{ __('Main') }}</span>
+                    </div>
+                </a>
+            @endforeach
+
             {{-- Benar atau Mitos? --}}
             <button type="button" x-on:click="pick('mitos'); start()" data-sfx="none" data-test="game-play" class="sk-card group overflow-hidden border-2 border-brand-line bg-white text-left transition-transform duration-200 hover:-translate-y-1">
                 <div class="sk-gp sk-grad-coral" aria-hidden="true">
