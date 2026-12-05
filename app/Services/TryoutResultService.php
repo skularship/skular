@@ -61,8 +61,9 @@ class TryoutResultService implements TryoutResultServiceInterface
     }
 
     /**
-     * Every served question with key and explanation (Pro only): all objective subtests, unanswered and skipped
-     * questions included (shown as "tidak dijawab"), plus the Writing/Speaking prompts with the outline.
+     * Every question of the attempt with key and explanation (Pro only): all objective subtests, unanswered, skipped
+     * and never-reached questions included (shown as "tidak dijawab"), with the passage/audio/transcript of their
+     * unit, plus the Writing/Speaking prompts with the outline.
      *
      * @return Collection<int, TryoutReviewItemData>
      *
@@ -87,6 +88,7 @@ class TryoutResultService implements TryoutResultServiceInterface
                 $skill = $answer->attemptSection->skill;
                 $productive = ! $skill->isObjective();
                 $response = $productive && $skill === TryoutSkill::Speaking ? ($answer->transcript ?? $answer->response) : $answer->response;
+                $unit = $question->unit;
 
                 return new TryoutReviewItemData(
                     skill: $skill->value,
@@ -106,6 +108,13 @@ class TryoutResultService implements TryoutResultServiceInterface
                     answered: $answer->answered_at !== null || filled($response),
                     is_productive: $productive,
                     outline: array_values(array_filter($question->answer_outline ?? [], 'is_string')),
+                    reached: $answer->served_at !== null || $answer->answered_at !== null || $answer->skipped_at !== null,
+                    unit_code: $unit?->code,
+                    unit_context: $unit?->context,
+                    passage: filled($unit?->passage) ? $unit->passage : null,
+                    transcript: filled($unit?->transcript) ? $unit->transcript : null,
+                    audio_url: $unit?->audioUrl(),
+                    image_url: $unit?->imageUrl(),
                 );
             })
             ->values()

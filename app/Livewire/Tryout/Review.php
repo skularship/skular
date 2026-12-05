@@ -3,6 +3,7 @@
 namespace App\Livewire\Tryout;
 
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\TryoutAttemptServiceInterface;
 use App\Contracts\TryoutResultServiceInterface;
 use App\Data\TryoutReviewItemData;
 use App\Enums\ActivityName;
@@ -19,10 +20,11 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 
 /**
- * Pro review of a finished attempt (route tryout.review): every served
- * question of every subtest (unanswered ones too) with the mentee's answer,
- * the key and the explanation (Writing/Speaking: the outline), filters
- * (subtest, wrong only) and "Tanya mentor soal ini".
+ * Pro review of a finished attempt (route tryout.review): every question of
+ * every subtest (unanswered and never-reached ones too) with the mentee's
+ * answer, the key, the explanation and the passage/audio/transcript of its
+ * block (Writing/Speaking: the outline), a number grid per subtest coloured
+ * by result, filters (subtest; benar/salah/kosong) and "Tanya mentor soal ini".
  * Gratis sees a locked page; the key never reaches the HTML.
  */
 #[Title('Pembahasan Try Out')]
@@ -38,20 +40,23 @@ class Review extends Component
     public string $skill = '';
 
     /**
-     * Show only wrong answers.
+     * Result filter: "" (all), "salah" (answered wrong), "kosong" (not answered) or "benar".
      */
-    #[Url(as: 'salah', except: false)]
-    public bool $wrong_only = true;
+    #[Url(as: 'tampil', except: '')]
+    public string $show = '';
 
     /**
      * Load the mentee's own finished attempt.
      */
-    public function mount(TryoutAttempt $attempt, ActivityTrackerInterface $tracker): void
+    public function mount(TryoutAttempt $attempt, ActivityTrackerInterface $tracker, TryoutAttemptServiceInterface $attempts): void
     {
         abort_unless($attempt->isOwnedBy($this->user()), 403);
         abort_if($attempt->status === TryoutAttemptStatus::InProgress, 404);
 
         $this->attempt_id = $attempt->id;
+
+        // Older attempts dropped unanswered questions; give them back so every question can be reviewed.
+        $attempts->fillReviewSlots($attempt);
 
         $tracker->track(ActivityName::TryoutReviewOpened, ['tryout_attempt_id' => $attempt->id], $this->user());
     }
@@ -77,27 +82,69 @@ class Review extends Component
         }
 
         $all = $items;
-        $items = $items
-            ->when($this->skill !== '', fn (Collection $rows): Collection => $rows->where('skill', $this->skill))
-            ->when($this->wrong_only, fn (Collection $rows): Collection => $rows->filter(fn (TryoutReviewItemData $item): bool => $this->isWrong($item)))
+        $in_skill = $items->when($this->skill !== '', fn (Collection $rows): Collection => $rows->where('skill', $this->skill))->values();
+        $items = $in_skill
+            ->when(in_array($this->show, ['benar', 'salah', 'kosong'], true), fn (Collection $rows): Collection => $rows->filter(fn (TryoutReviewItemData $item): bool => self::statusOf($item) === $this->show))
             ->values();
+
+        $counts = ['benar' => 0, 'salah' => 0, 'kosong' => 0];
+
+        foreach ($in_skill as $item) {
+            $status = self::statusOf($item);
+
+            if (isset($counts[$status])) {
+                $counts[$status]++;
+            }
+        }
 
         return view('livewire.tryout.review', [
             'attempt' => $attempt,
             'locked' => $locked,
             'items' => $items,
-            'total' => $all->count(),
-            'wrong' => $all->filter(fn (TryoutReviewItemData $item): bool => $this->isWrong($item))->count(),
+            'total' => $in_skill->count(),
+            'counts' => $counts,
+            'grid' => $in_skill->groupBy('skill')->map(fn (Collection $rows): array => [
+                'label' => (string) $rows->first()?->skill_label,
+                'items' => $rows->map(fn (TryoutReviewItemData $item): array => [
+                    'sequence' => $item->sequence,
+                    'status' => self::statusOf($item),
+                    'anchor' => self::anchorOf($item),
+                ])->values()->all(),
+            ])->all(),
             'skills' => $all->mapWithKeys(fn (TryoutReviewItemData $item): array => [$item->skill => $item->skill_label])->all(),
         ]);
     }
 
     /**
-     * Wrong or unanswered objective question (Writing/Speaking have no key, so they are never "wrong").
+     * Jump to one question from the number grid: clear the result filter so the card is on the page.
      */
-    private function isWrong(TryoutReviewItemData $item): bool
+    public function jump(): void
     {
-        return ! $item->is_productive && ! $item->is_correct;
+        $this->show = '';
+    }
+
+    /**
+     * Result of one question: benar, salah, kosong (not answered) or esai (Writing/Speaking, no key).
+     */
+    public static function statusOf(TryoutReviewItemData $item): string
+    {
+        if ($item->is_productive) {
+            return 'esai';
+        }
+
+        if (! $item->answered) {
+            return 'kosong';
+        }
+
+        return $item->is_correct ? 'benar' : 'salah';
+    }
+
+    /**
+     * HTML id of a question card, the target of the number grid.
+     */
+    public static function anchorOf(TryoutReviewItemData $item): string
+    {
+        return 'soal-'.$item->skill.'-'.$item->sequence;
     }
 
     /**

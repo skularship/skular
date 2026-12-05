@@ -184,8 +184,9 @@ test('answers after the deadline are refused and the subtest is closed', functio
 
     expect($section->fresh()->status)->toBe(TryoutSectionStatus::Scored)
         ->and($section->fresh()->raw_score)->toBe(0)
-        // The unanswered served question counts as 0 and has no row.
-        ->and($section->answers()->count())->toBe(0);
+        // Unanswered questions count as 0 but keep a row (the never-reached slots get one too) for the review.
+        ->and($section->answers()->count())->toBe(4)
+        ->and($section->answers()->whereNotNull('answered_at')->count())->toBe(0);
 
     Carbon::setTestNow();
 });

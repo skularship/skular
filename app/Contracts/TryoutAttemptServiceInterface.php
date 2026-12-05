@@ -45,6 +45,11 @@ interface TryoutAttemptServiceInterface
     public function closeExpired(TryoutAttemptSection $attempt_section): bool;
 
     /**
+     * Give every closed objective subtest one row per question slot, so the review lists all of its questions.
+     */
+    public function fillReviewSlots(TryoutAttempt $attempt): void;
+
+    /**
      * Mark the attempt completed and compute the overall band when possible.
      */
     public function complete(TryoutAttempt $attempt): void;

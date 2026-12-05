@@ -195,10 +195,61 @@ test('pro review covers every subtest, not only listening and reading', function
     $attempt = finishAttempt($pro, $this->tryout);
 
     $skills = Livewire::actingAs($pro)->test(Review::class, ['attempt' => $attempt])
-        ->set('wrong_only', false)
         ->viewData('skills');
 
     expect(array_keys($skills))->toContain('listening', 'reading', 'writing');
+});
+
+test('pro review lists every question of a subtest closed without answering, marked as not answered', function () {
+    $pro = makePro($this->user);
+    $attempts = app(TryoutAttemptServiceInterface::class);
+    $attempt = $attempts->start($pro, $this->tryout, TryoutMode::Practice);
+
+    // The mentee closes every subtest right away, like a quick look at the test.
+    foreach ([TryoutSkill::Listening, TryoutSkill::Reading, TryoutSkill::Writing, TryoutSkill::Speaking] as $skill) {
+        $attempts->startSection($attempt->fresh());
+        $attempts->submitSection($attempt->sections()->where('skill', $skill->value)->first());
+    }
+
+    $component = Livewire::actingAs($pro)->test(Review::class, ['attempt' => $attempt->fresh()]);
+    $objective = $component->viewData('items')->reject(fn ($item): bool => $item->is_productive);
+
+    expect($objective)->toHaveCount(8)
+        ->and($objective->every(fn ($item): bool => ! $item->answered))->toBeTrue()
+        ->and($component->viewData('counts'))->toBe(['benar' => 0, 'salah' => 0, 'kosong' => 8])
+        ->and($attempt->sections()->where('skill', 'listening')->first()->raw_score)->toBe(0);
+
+    $component->assertSee('Tidak dijawab (dihitung 0)')
+        ->assertSee('RAHASIA-PEMBAHASAN')
+        ->assertSeeHtml('data-test="grid-kosong"');
+});
+
+test('opening the review gives back the questions an older attempt dropped', function () {
+    $pro = makePro($this->user);
+    $attempt = finishAttempt($pro, $this->tryout);
+    $listening = $attempt->sections()->where('skill', 'listening')->first();
+
+    // Older versions deleted unanswered rows when a subtest closed.
+    $listening->answers()->where('sequence', '>', 1)->delete();
+
+    Livewire::actingAs($pro)->test(Review::class, ['attempt' => $attempt]);
+
+    expect($listening->answers()->count())->toBe(4)
+        ->and($listening->fresh()->raw_score)->toBe(3);
+});
+
+test('the review filters questions by result', function () {
+    $pro = makePro($this->user);
+    $attempt = finishAttempt($pro, $this->tryout);
+
+    $component = Livewire::actingAs($pro)->test(Review::class, ['attempt' => $attempt]);
+
+    expect($component->viewData('counts'))->toBe(['benar' => 6, 'salah' => 2, 'kosong' => 0]);
+
+    $wrong = $component->set('show', 'salah')->viewData('items');
+
+    expect($wrong)->toHaveCount(2)
+        ->and($wrong->every(fn ($item): bool => $item->answered && ! $item->is_correct))->toBeTrue();
 });
 
 test('with premium switched off nobody gets the review', function () {

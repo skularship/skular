@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\AdaptiveQuestionSelectorInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Contracts\TryoutCatalogServiceInterface;
 use App\Contracts\TryoutScoringServiceInterface;
@@ -28,7 +29,9 @@ use Illuminate\Support\Facades\DB;
  * Runs a Try Out attempt: creates it with one row per subtest, opens the
  * subtests in `ordering` order with a server deadline, closes them (mentee
  * or deadline), scores objective subtests and completes the attempt.
- * Every state change happens under a row lock.
+ * Every state change happens under a row lock. A closed objective subtest
+ * keeps every served row and gets the slots it never reached filled, so the
+ * Pro review can show all of its questions (unanswered ones count as 0).
  */
 class TryoutAttemptService implements TryoutAttemptServiceInterface
 {
@@ -36,11 +39,13 @@ class TryoutAttemptService implements TryoutAttemptServiceInterface
      * @param  TryoutCatalogServiceInterface  $catalog  Start rules.
      * @param  TryoutScoringServiceInterface  $scoring  Scores and bands.
      * @param  ActivityTrackerInterface  $tracker  Funnel events.
+     * @param  AdaptiveQuestionSelectorInterface  $selector  Picks the questions of the slots a subtest never reached.
      */
     public function __construct(
         private readonly TryoutCatalogServiceInterface $catalog,
         private readonly TryoutScoringServiceInterface $scoring,
         private readonly ActivityTrackerInterface $tracker,
+        private readonly AdaptiveQuestionSelectorInterface $selector,
     ) {}
 
     /**
@@ -177,10 +182,10 @@ class TryoutAttemptService implements TryoutAttemptServiceInterface
                 'final_level' => $locked->current_level,
             ])->save();
 
-            // A served question the mentee never answered counts as 0; its
-            // row is dropped so the review lists answered questions only.
+            // A served question the mentee never answered counts as 0 and keeps
+            // its row; the slots never reached get one too, for the review.
             if ($locked->skill->isObjective()) {
-                $locked->answers()->whereNull('answered_at')->delete();
+                $this->fillUnreachedSlots($locked);
                 $this->scoring->scoreObjective($locked);
             } else {
                 // Writing is graded per task (empty tasks too); Speaking once for the whole subtest.
@@ -228,6 +233,24 @@ class TryoutAttemptService implements TryoutAttemptServiceInterface
     }
 
     /**
+     * Give every closed objective subtest of the attempt one row per question slot (review of older attempts).
+     *
+     * Idempotent: subtests that already have all their rows are left as they are.
+     */
+    public function fillReviewSlots(TryoutAttempt $attempt): void
+    {
+        $attempt->sections()
+            ->get()
+            ->filter(fn (TryoutAttemptSection $section): bool => $section->skill->isObjective() && $section->status->isClosed())
+            ->each(function (TryoutAttemptSection $section): void {
+                DB::transaction(function () use ($section): void {
+                    $locked = TryoutAttemptSection::query()->whereKey($section->id)->lockForUpdate()->firstOrFail();
+                    $this->fillUnreachedSlots($locked);
+                });
+            });
+    }
+
+    /**
      * Mark the attempt completed and compute the overall band when possible.
      */
     public function complete(TryoutAttempt $attempt): void
@@ -253,6 +276,38 @@ class TryoutAttemptService implements TryoutAttemptServiceInterface
         if ($completed) {
             $this->scoring->overall($attempt);
             $this->tracker->track(ActivityName::TryoutCompleted, ['tryout_id' => $attempt->tryout_id], $attempt->user);
+        }
+    }
+
+    /**
+     * Store the questions of the slots an objective subtest never reached, picked by the adaptive selector at the
+     * final level. The rows have no served_at (never shown during the test) and no answer, so they count as 0.
+     * Call inside a transaction holding the subtest row lock.
+     */
+    private function fillUnreachedSlots(TryoutAttemptSection $attempt_section): void
+    {
+        $total = $attempt_section->section->question_count;
+        $count = $attempt_section->answers()->count();
+        $level = $attempt_section->current_level ?? $attempt_section->section->start_level;
+
+        while ($count < $total) {
+            $question = $this->selector->next($attempt_section);
+
+            if (! $question instanceof TryoutQuestion) {
+                return;
+            }
+
+            TryoutAnswer::query()->create([
+                'tryout_attempt_section_id' => $attempt_section->id,
+                'tryout_question_id' => $question->id,
+                'sequence' => ++$count,
+                'level_at_answer' => $level,
+            ]);
+
+            if ($attempt_section->current_unit_id !== $question->tryout_unit_id) {
+                $attempt_section->forceFill(['current_unit_id' => $question->tryout_unit_id])->save();
+                $attempt_section->unsetRelation('currentUnit');
+            }
         }
     }
 
