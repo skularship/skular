@@ -45,7 +45,8 @@ return [
     'documents' => [
         'privacy' => [
             // 1.4 (2026-12-05): Live Mentor AI (page context, a profile summary when needed, feedback learning).
-            'version' => '1.4',
+            // 1.5 (2026-12-05): first-party page-view tracking (source, previous page, visible time, device).
+            'version' => '1.5',
             'effective_at' => '2026-12-05',
         ],
         'terms' => [

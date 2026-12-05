@@ -8,6 +8,7 @@
     </head>
     <body x-data class="h-full overflow-hidden bg-navy text-white antialiased">
         @include('partials.cookie-consent')
+        @include('partials.behavior')
 
         {{ $slot }}
 

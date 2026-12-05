@@ -8,6 +8,7 @@
     </head>
     <body x-data class="min-h-screen bg-brand-cream text-zinc-800 antialiased">
         @include('partials.cookie-consent')
+        @include('partials.behavior')
         @include('partials.celebrate-flash')
 
         {{ $slot }}

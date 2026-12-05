@@ -4,6 +4,7 @@ use App\Enums\LegalDocument;
 use App\Http\Controllers\ArcadeController;
 use App\Http\Controllers\ArenaWalletController;
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\BehaviorDurationController;
 use App\Http\Controllers\EventCalendarController;
 use App\Http\Controllers\HealthCheckController;
 use App\Http\Controllers\IqMaterialPdfController;
@@ -69,6 +70,11 @@ use Illuminate\Support\Facades\Route;
 // /up and the Midtrans webhook (routes/payments.php) are never wrapped.
 $under_construction = (bool) config('app.under_construction');
 $under_construction_middleware = $under_construction ? ['under.construction'] : [];
+
+// Behaviour tracking (revisi 2026-12-05): visible time of a page view, sent by resources/js/behavior.js.
+Route::post('perilaku/durasi', BehaviorDurationController::class)
+    ->middleware('throttle:120,1')
+    ->name('behavior.duration');
 
 Route::get('health', HealthCheckController::class)->name('health');
 

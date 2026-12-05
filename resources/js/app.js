@@ -13,6 +13,9 @@ import './product-tour';
 // Cookie consent banner and consent-gated GA4, see resources/js/cookie-consent.js.
 import './cookie-consent';
 
+// First-party visible time per page for the admin behaviour page (revisi 2026-12-05).
+import './behavior';
+
 // Read-only Try Out theory PDF viewer (Alpine "tryoutPdfViewer"); pdf.js itself is loaded lazily.
 import './pdf-viewer';
 

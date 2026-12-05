@@ -29,6 +29,7 @@
         </a>
 
         @include('partials.cookie-consent')
+        @include('partials.behavior')
         @include('partials.celebrate-flash')
 
         <header class="sticky top-0 z-50 border-b border-brand-teal/12 bg-warm-cream/90 backdrop-blur-xl">

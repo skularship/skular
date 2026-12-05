@@ -8,6 +8,8 @@ use App\Contracts\AiFeedbackServiceInterface;
 use App\Contracts\AnswerCheckerInterface;
 use App\Contracts\ArcadeServiceInterface;
 use App\Contracts\ArenaServiceInterface;
+use App\Contracts\BehaviorAnalyticsServiceInterface;
+use App\Contracts\BehaviorTrackerInterface;
 use App\Contracts\BrainstormingSessionServiceInterface;
 use App\Contracts\CheckoutServiceInterface;
 use App\Contracts\CoinServiceInterface;
@@ -92,6 +94,8 @@ use App\Services\AiFeedbackService;
 use App\Services\AnswerChecker;
 use App\Services\ArcadeService;
 use App\Services\ArenaService;
+use App\Services\BehaviorAnalyticsService;
+use App\Services\BehaviorTracker;
 use App\Services\BrainstormingSessionService;
 use App\Services\CheckoutService;
 use App\Services\CoinService;
@@ -308,6 +312,8 @@ class AppServiceProvider extends ServiceProvider
     protected function registerServiceBindings(): void
     {
         $this->app->bind(ActivityTrackerInterface::class, ActivityTracker::class);
+        $this->app->bind(BehaviorTrackerInterface::class, BehaviorTracker::class);
+        $this->app->bind(BehaviorAnalyticsServiceInterface::class, BehaviorAnalyticsService::class);
         $this->app->scoped(DocumentExampleServiceInterface::class, DocumentExampleService::class);
         $this->app->bind(AiFeedbackServiceInterface::class, AiFeedbackService::class);
         $this->app->bind(CheckoutServiceInterface::class, CheckoutService::class);

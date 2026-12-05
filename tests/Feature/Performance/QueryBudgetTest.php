@@ -119,7 +119,8 @@ test('mentee hot pages stay within their query budget', function () {
     // Dashboard (Daftar path, revisi 2026-12-04): queue, next event, experiences,
     // answers, content overrides, XP total, streak and the main scholarship's
     // essay blocks. The old module curriculum is no longer read here.
-    expect($dashboard['count'])->toBeLessThanOrEqual(18)
+    // Revisi 2026-12-05: +1 page view insert per page and, once per account, +1 first-touch source (behaviour tracking).
+    expect($dashboard['count'])->toBeLessThanOrEqual(20)
         ->and($module['count'])->toBeLessThanOrEqual(25)
         ->and($catalog['count'])->toBeLessThanOrEqual(8);
 });

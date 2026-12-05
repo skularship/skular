@@ -112,6 +112,7 @@
         </a>
 
         @include('partials.cookie-consent')
+        @include('partials.behavior')
 
         {{-- 0. Rotating announcement bar, managed by the team in Filament (hidden while there is no message). --}}
         @include('partials.landing-ticker')
