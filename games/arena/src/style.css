@@ -765,3 +765,15 @@ body.amove,body.amove canvas{cursor:crosshair!important}
 @media (orientation:portrait){.ov.prep{background:rgba(6,12,28,.96)}.pr-body{grid-template-columns:1fr}.pr-stage{min-height:200px}}
 .rk-svg{width:var(--rs,72px)!important;height:var(--rs,72px)!important;vertical-align:middle}
 .tk .bn{top:30px}
+
+/* Lanjutkan match (revisi 2026-12-05) */
+.rsm { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(5, 12, 22, .72); backdrop-filter: blur(6px); }
+.rsm-card { width: min(92vw, 380px); padding: 22px 20px 18px; border-radius: 20px; text-align: center; color: #fff;
+  background: linear-gradient(180deg, #13283d, #0b1828); border: 1.5px solid rgba(255, 211, 74, .45); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
+.rsm-card em { font-style: normal; font-size: 11px; font-weight: 900; letter-spacing: .08em; color: #ffd34a; }
+.rsm-card h2 { margin: 8px 0 6px; font-size: 21px; font-weight: 900; }
+.rsm-card p { margin: 0; font-size: 13px; color: rgba(255, 255, 255, .72); }
+.rsm-btns { display: grid; gap: 8px; margin-top: 16px; }
+.rsm-btns button { border: 0; border-radius: 14px; padding: 12px; font: inherit; font-weight: 900; font-size: 15px; cursor: pointer; }
+.rsm-yes { background: linear-gradient(180deg, #ffd34a, #f59e0b); color: #16242f; box-shadow: 0 4px 0 #b4690e; }
+.rsm-no { background: rgba(255, 255, 255, .1); color: #fff; border: 1.5px solid rgba(255, 255, 255, .18) !important; }

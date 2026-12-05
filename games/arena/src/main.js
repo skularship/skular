@@ -18,6 +18,7 @@ import { equippedSkin, emblemMul, effectOn } from './economy.js';
 import { HEROES, EMBLEM_OF } from './config.js';
 import { initShowcase, renderShowcase } from './showcase.js';
 import { setListener, initAudio, SFX, ambient, announce } from './audio.js';
+import { trackMatch, pendingMatch, restoreMatch, askResume, clearMatch } from './resume.js';
 
 buildNav();
 W.onQuality = q => { setFxScale(q === 'tinggi' ? 1.5 : q === 'hemat' ? 0.7 : 1); setLightK(q === 'tinggi' ? 1.35 : 1); W.fxLow = false; };
@@ -33,7 +34,7 @@ if (bootEl) bootEl.remove();
 let running = false, acc = 0, last = performance.now(), frames = [], ended = false;
 const STEP = 1 / 60;
 function start(hid) {
-  initAudio(); SFX('click');
+  initAudio(); SFX('click'); clearMatch();
   const ms = matchSetup(PR.mode, S.diff); if (ms.rules.randomHero) hid = randomHero();
   const sk = equippedSkin(hid), em = PR.emblem || EMBLEM_OF[HEROES[hid].role] || 'pejuang';
   newMatch(hid, sk.v, ms.diff, PR.emblem, { skinBonus: sk.bonus, emMul: emblemMul(em), rules: ms.rules, spell: PR.spell });
@@ -45,8 +46,22 @@ function start(hid) {
     setTimeout(() => G.t < 10 && announce('Thirty seconds until minions spawn'), 2500);
   });
 }
+// Lanjutkan match (revisi 2026-12-05): match yang terjeda karena keluar tiba-tiba bisa diteruskan.
+function resumeMatch(data) {
+  initAudio(); SFX('click');
+  const quizOk = Number(data.g?.quizOk) || 0;
+  if (!restoreMatch(data)) { clearMatch(); return; }
+  showLoading(() => {
+    show('none'); setupMatchHud(); G.quizOk = quizOk; resetJoy(); warmFx(); running = true; ended = false; acc = 0; last = performance.now();
+    updateCamera(G.player.x, G.player.z, 0, true);
+    ambient(true);
+  });
+}
 initShowcase();
 buildHome(start);
+trackMatch(() => running && !ended && !G.over);
+const pending = pendingMatch();
+if (pending) askResume(pending).then(keep => { if (keep) resumeMatch(pending); });
 
 let lastDraw = 0, fpsT = 0, rafL = 0, hiHz = false, frameN = 0; const rafD = [];
 const lobbyEl = document.getElementById('lobby');
@@ -77,7 +92,7 @@ function frame(now) {
   renderFrame(); adaptQuality(dt);
   drawOverlay(); updateHud();
   if (S.showFps && now - fpsT > 500) { fpsT = now; setFps(window.__t.fps().fps); }
-  if (G.over && !ended && G.t - G.overT > 2.5) { ended = true; running = false; ambient(false); hideHud(); resizeOverlay(); /* kosongkan bar HP & nama */ showResult(() => show('lobby'), hid => start(hid)); }
+  if (G.over && !ended && G.t - G.overT > 2.5) { clearMatch(); ended = true; running = false; ambient(false); hideHud(); resizeOverlay(); /* kosongkan bar HP & nama */ showResult(() => show('lobby'), hid => start(hid)); }
 }
 W.onFxLow = () => setFxScale(0.6); // langkah hemat: kurangi partikel sebelum mematikan bayangan
 requestAnimationFrame(frame);
@@ -85,7 +100,7 @@ addEventListener('resize', () => { resize(); resizeOverlay(); });
 
 // Hook QC
 window.__t = {
-  G, INP, update, W, start, S, PR,
+  G, INP, update, W, start, S, PR, resumeMatch,
   fps() { const a = frames.slice(-60); const m = a.reduce((x, y) => x + y, 0) / a.length; return { fps: 1 / m, worst: 1 / Math.max(...a) }; },
   sim(sec) { const n = Math.round(sec / STEP); for (let i = 0; i < n && !G.over; i++) update(STEP); return { t: G.t, over: G.over, winner: G.winner, score: G.score }; },
   setFxScale,

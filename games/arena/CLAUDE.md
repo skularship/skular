@@ -25,6 +25,10 @@ menyentuh Diamond/XP di server.
   server (`config/coins.php`). Peti dan hadiah tidak boleh mengeluarkan Diamond dengan peluang acak.
 - Isi Diamond hanya lewat Toko Skular (`openTopUp()`); jangan membuat jalur pembayaran di dalam game.
 - Belajar tetap jadi jeda (kuis beasiswa), bukan penghalang main.
+- Lanjutkan match (revisi 2026-12-05, `src/resume.js`): match berjalan disimpan ke localStorage tiap 4 detik dan saat
+  halaman ditutup; saat dibuka lagi pemain memilih Lanjutkan/Main baru. Hanya data logika `G` yang disimpan (tanpa
+  `view`, proyektil, objek skill, chest); referensi antar-entity lewat `id`, camp lewat indeks `CAMPS`. Field baru di
+  entity yang berisi objek Three.js otomatis dilewati; field yang merujuk objek config harus dicatat di `ser()/des()`.
 
 ## Suara (revisi 2026-12-07)
 - AudioContext dibuat pada sentuhan/tombol pertama di mana pun (`audio.js`), jadi bunyi menu/lobi ikut keluar.
