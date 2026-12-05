@@ -6,11 +6,21 @@
  * CoinServiceInterface on the server; code and tables keep the "coin" names (users.coin_balance, coin_transactions).
  *
  * Pricing is abstract on purpose (keputusan Farhan 2026-12-08): the UI never shows a rupiah-per-Diamond rate. Packs
- * live in the products table (products.coin_amount, seeded by 2026_12_08_100000): Rp9.900 = 88, Rp24.900 = 238,
- * Rp49.900 = 498, Rp99.900 = 1.088 (about Rp92-113 per Diamond). Check costs before changing packs or shop prices:
- * Midtrans fee per method, tax, the coach's fee per session, and the AI cost of the extra requests.
+ * live in the products table (products.coin_amount). Since 2026-12-05 the internal rate is Rp67,5 per Diamond
+ * (migration 2026_12_10_120000): Rp9.900 = 146, Rp24.900 = 368, Rp49.900 = 739, Rp99.900 = 1.480. Check costs before
+ * changing packs or shop prices: Midtrans fee per method, tax, the coach's fee per session, and the AI cost of the
+ * extra requests (1 Diamond = Rp67,5 must stay above the AI cost of one Rapikan/Bantuan AI request).
  */
 return [
+    // Internal rupiah value of one Diamond, for the team (admin, cost checks). Never shown to mentees.
+    'rate_idr' => 67.5,
+
+    // Rate history (append only): every change of the Diamond rate gets a line here and in Pengaturan Situs > Riwayat.
+    'rate_log' => [
+        ['date' => '2026-12-08', 'rate_idr' => 113.0, 'note' => 'Paket Diamond pertama: Rp9.900 = 88 sampai Rp99.900 = 1.088 (sekitar Rp92-113 per Diamond).'],
+        ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Keputusan Farhan: 1 Diamond = Rp67,5. Harga paket tetap, jumlah Diamond dinaikkan (146 / 368 / 739 / 1.480).'],
+    ],
+
     // Skular Arena: free Diamond the game may add per account per day (login streak, season, chests, missions).
     // The game runs in the browser, so whatever it reports is capped here.
     'arena' => [

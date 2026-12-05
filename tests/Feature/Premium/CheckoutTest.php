@@ -37,11 +37,11 @@ test('checkout creates a pending order priced by the server and stores the snap 
     $order = app(CheckoutServiceInterface::class)->start($user, 'pro_12bln');
 
     expect($order->status)->toBe(OrderStatus::Pending)
-        ->and($order->amount)->toBe(74500)
+        ->and($order->amount)->toBe(250000)
         ->and($order->snap_token)->toBe('snap-token-1')
         ->and($order->order_id)->toStartWith('SKL-');
 
-    Http::assertSent(fn ($request) => $request['transaction_details']['gross_amount'] === 74500
+    Http::assertSent(fn ($request) => $request['transaction_details']['gross_amount'] === 250000
         && $request['transaction_details']['order_id'] === $order->order_id
         && $request->hasHeader('Authorization'));
 });

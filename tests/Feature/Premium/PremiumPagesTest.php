@@ -19,7 +19,7 @@ test('while Premium is off the page, the status page and the landing price secti
         ->assertDontSee('dashboard-premium', false);
 });
 
-test('the Premium page shows the launching prices and sells only Pro features that exist', function () {
+test('the Premium page shows the price and sells only Pro features that exist', function () {
     config([
         'pricing.enabled' => true,
         'pricing.launching_until' => now()->addDays(10)->toIso8601String(),
@@ -27,9 +27,10 @@ test('the Premium page shows the launching prices and sells only Pro features th
 
     $this->get(route('premium'))->assertOk()
         ->assertSeeText('Daftar banyak beasiswa, sekali isi.')
-        ->assertSee('Rp6.208')
-        ->assertSee('Rp74.500')
-        ->assertSee('Hemat 50%')
+        ->assertSee('Rp20.833')
+        ->assertSee('Rp250.000')
+        ->assertSee('Hemat 58%')
+        ->assertDontSee('Promo berakhir')
         ->assertSee('Rp50.000')
         ->assertSee('Live class khusus Pro dan rekamannya')
         ->assertSee('1 rekaman pratinjau')
@@ -49,9 +50,9 @@ test('after launching the Premium page shows the normal price and a proven strik
     config(['pricing.enabled' => true, 'pricing.launching_until' => null]);
 
     $this->get(route('premium'))->assertOk()
-        ->assertSee('Rp12.417')
-        ->assertSee('Rp149.000')
-        ->assertSee('Hemat 75%')
+        ->assertSee('Rp20.833')
+        ->assertSee('Rp250.000')
+        ->assertSee('Hemat 58%')
         ->assertDontSee('Promo berakhir');
 });
 

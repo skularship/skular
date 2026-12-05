@@ -50,6 +50,6 @@ it('keeps coin packs out of the Pro plans and credits coins once when paid', fun
     app(PaymentWebhookService::class)->process(PaymentEvent::query()->create(['order_id' => $order->order_id, 'payload' => $payload]));
     app(PaymentWebhookService::class)->process(PaymentEvent::query()->create(['order_id' => $order->order_id, 'payload' => $payload]));
 
-    expect(app(CoinServiceInterface::class)->balance($user))->toBe(88)
+    expect(app(CoinServiceInterface::class)->balance($user))->toBe(146)
         ->and($user->refresh()->hasPro())->toBeFalse();
 });
