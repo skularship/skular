@@ -1596,10 +1596,10 @@
 .sk-sticky-fade::before {
     content: '';
     position: absolute;
-    inset: -1.5rem -0.75rem -0.5rem;
+    inset: -0.75rem -0.75rem -0.5rem;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(to bottom, transparent, var(--color-brand-cream) 1.5rem);
+    background: linear-gradient(to bottom, transparent, var(--color-brand-cream) 0.75rem);
 }
 
 /* Small win (resources/js/small-win.js): a pill that pops in under the header with a short sparkle burst after

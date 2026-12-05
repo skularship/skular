@@ -156,12 +156,9 @@ class Wizard extends Component
         // The mentee just told us who they are, so the matches are shown without asking to match again.
         session(['scholarships.matched' => true]);
 
-        // The free-access commitment is the last step of profiling for mentees
-        // who have not agreed yet; it continues to the recommendations.
-        $this->redirect(
-            $this->user()->hasFeedbackCommitment() ? route('scholarships.index').'#rekomendasi' : route('feedback.commitment'),
-            navigate: true,
-        );
+        // QC 2026-12-05: straight to the recommendations. The free-access commitment is about module feedback and is
+        // asked by ModulePlayer only when a module is opened (modules are no longer part of the mentee flow).
+        $this->redirect(route('scholarships.index').'#rekomendasi', navigate: true);
 
         return ['ok' => true];
     }
