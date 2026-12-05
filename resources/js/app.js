@@ -25,6 +25,9 @@ import './journey';
 // "Curhat pakai suara": browser speech-to-text for answer boxes (Alpine "voiceDictation"), see resources/js/voice-dictation.js.
 import './voice-dictation';
 
+// Live Mentor AI: which marked question/step is on screen (window.skularMentorFocus), see resources/js/mentor-focus.js.
+import './mentor-focus';
+
 // Click sounds synthesised with Web Audio (window.skularSfx, Alpine $sfx), see resources/js/sfx.js.
 import './sfx';
 

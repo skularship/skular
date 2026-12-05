@@ -29,7 +29,7 @@
     </section>
 @endif
 
-<article id="{{ \App\Livewire\Tryout\Review::anchorOf($item) }}" class="scroll-mt-24 rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card sm:p-6" wire:key="review-{{ $item->skill }}-{{ $item->code }}" data-test="review-item">
+<article id="{{ \App\Livewire\Tryout\Review::anchorOf($item) }}" class="scroll-mt-24 rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card sm:p-6" wire:key="review-{{ $item->skill }}-{{ $item->code }}" data-mentor-focus="tryout:{{ $item->code }}" data-mentor-label="{{ $label }}" data-test="review-item">
     <div class="flex flex-wrap items-start justify-between gap-2">
         <p class="text-xs font-extrabold text-brand-teal">{{ $label }}@unless ($item->is_productive) · {{ __('level :n', ['n' => $item->level_at_answer]) }}@endunless</p>
         @if ($status !== 'esai' && ! $study)

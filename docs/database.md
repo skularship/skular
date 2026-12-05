@@ -112,6 +112,7 @@ Role & permission memakai tabel spatie/laravel-permission: `roles`, `permissions
 | `testimonials` | Kutipan asli pengguna untuk halaman Toko. Tampil hanya bila `is_active` **dan** `has_permission` (izin pemilik); form admin menolak simpan tanpa izin. |
 | `game_statements` | Soal game "Benar atau Mitos?" (`is_true`, `explanation`). Game memakainya bila minimal `game.min_statements` aktif, selain itu soal bawaan `config/game.php`. |
 | `users.ui_density`, `users.tours_enabled` | Preferensi tampilan (`compact`/`normal`/`large`) dan tur otomatis (default aktif). |
+| `users.mentor_preferences` | Gaya jawaban Live Mentor AI (json: `length`, `tone`, `format`, `examples`, `note`, `saved_at`); kosong = gaya bawaan. |
 | `scholarship_applications.essay_*` | `essay_mode` (`blocks`/`canvas`), `essay_canvas` (teks bebas, terpisah dari blok sehingga blok tidak pernah tertimpa), `essay_canvas_draft_id`, `essay_canvas_originality`, `essay_canvas_done_at` (kanvas selesai = esai selesai). |
 | `agent_conversations`, `agent_conversation_messages` | Dibuat oleh migration laravel/ai. **Tidak dipakai** kode aplikasi saat ini (riwayat chat AI Mentor hanya di state komponen). |
 
@@ -408,6 +409,30 @@ FK: `module_id` → `modules.id` (on delete cascade)
 | `role_id` | integer |  |  |
 
 FK: `role_id` → `roles.id` (on delete cascade); `permission_id` → `permissions.id` (on delete cascade)
+
+### `live_mentor_messages`
+
+Metadata setiap pertanyaan Live Mentor AI (revisi 2026-12-05). **Tidak menyimpan isi pertanyaan atau jawaban.**
+
+| Kolom | Tipe | Nullable | Catatan |
+|---|---|---|---|
+| `id` | integer | tidak | PK |
+| `user_id` | integer | tidak | FK `users.id` (cascade) |
+| `session_uuid` | varchar | tidak | sesi chat (masukan diminta sekali per sesi) |
+| `context_type` | varchar | ya | jenis halaman (`umum`, `langkah`, `soal`, `tryout`, `beasiswa`, `modul`, `iq`) |
+| `context_ref` | varchar | ya | rujukan halaman/soal (mis. `tryout:R-12`) |
+| `template_key` | varchar | ya | kunci template pertanyaan bila diketuk |
+| `question_chars`, `answer_chars` | integer | tidak | panjang teks saja |
+| `cost` | integer | tidak | Diamond yang dipotong |
+| `status` | varchar | tidak | `pending` / `answered` / `failed` (gagal = Diamond dikembalikan) |
+| `coin_reference` | varchar | ya | `live_mentor:{uuid}` di `coin_transactions` |
+| `used_profile` | boolean | tidak | ringkasan profil ikut dikirim |
+| `latency_ms` | integer | ya |  |
+| `created_at`, `updated_at` | datetime | ya | harga bertingkat dihitung dari baris hari ini |
+
+### `live_mentor_feedback`
+
+Masukan setelah sesi Live Mentor: `user_id`, `session_uuid` (unik per user), `context_type`, `rating` (`bagus`/`biasa`/`kurang`), `tags` (json, kunci `live_mentor.feedback_tags`), `note` (≤300), `answers_count`. Tag yang berulang menjadi petunjuk gaya untuk mentee itu; tag yang dominan di semua mentee (`live_mentor.learning`) menjadi petunjuk umum.
 
 ### `roles`
 

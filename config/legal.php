@@ -44,8 +44,9 @@ return [
     */
     'documents' => [
         'privacy' => [
-            'version' => '1.3',
-            'effective_at' => '2026-11-26',
+            // 1.4 (2026-12-05): Live Mentor AI (page context, a profile summary when needed, feedback learning).
+            'version' => '1.4',
+            'effective_at' => '2026-12-05',
         ],
         'terms' => [
             // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).

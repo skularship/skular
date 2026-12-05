@@ -26,7 +26,8 @@
         <div wire:loading wire:target="send" class="self-start rounded-2xl bg-zinc-100 px-4 py-2.5 text-sm text-zinc-500">{{ __('Mentor sedang menulis...') }}</div>
     </div>
 
-    <form wire:submit="send" class="flex flex-col gap-2 border-t border-zinc-100 p-4">
+    {{-- Without a chosen question, the question in view (data-mentor-focus) is sent so "soal ini" means it. --}}
+    <form x-data x-on:submit.prevent="$wire.send((window.skularMentorFocus?.('tryout') || {}).focus ?? null)" class="flex flex-col gap-2 border-t border-zinc-100 p-4">
         @if ($question_label)
             <span class="flex w-fit items-center gap-2 rounded-full bg-brand-teal-soft px-3 py-1 text-xs font-bold text-brand-teal-deep">
                 {{ $question_label }}

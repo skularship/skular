@@ -212,6 +212,27 @@ test('the mentor quota is reserved and given back when the model fails', functio
         ->and(collect($chat->get('messages'))->last()['content'])->toBe('Jawaban mentor.');
 });
 
+test('without a chosen question the mentor anchors the question in view on Pembahasan', function () {
+    config(['pricing.enabled' => true]);
+    Subscription::query()->create(['user_id' => $this->user->id, 'plan' => 'pro_1bln', 'active_until' => now()->addMonth()]);
+    $code = $this->answers->currentQuestion(openSkill($this, 'listening'))->code;
+    $this->attempts->complete($this->attempt->fresh());
+
+    TryoutMentorAgent::fake(['Soal ini menguji detail.']);
+
+    Livewire::actingAs($this->user->fresh())->test(MentorChat::class, ['attempt_id' => $this->attempt->id])
+        ->set('question', 'Jelasin soal ini dong')
+        ->call('send', 'tryout:'.$code);
+
+    TryoutMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Soal yang ditanyakan ('.$code));
+
+    // A code outside the attempt is ignored instead of failing the question.
+    Livewire::actingAs($this->user->fresh())->test(MentorChat::class, ['attempt_id' => $this->attempt->id])
+        ->set('question', 'Jelasin soal ini dong')
+        ->call('send', 'tryout:BUKAN-SOAL')
+        ->assertHasNoErrors();
+});
+
 test('the mentor refuses a question that was not answered in the attempt', function () {
     config(['pricing.enabled' => true]);
     Subscription::query()->create(['user_id' => $this->user->id, 'plan' => 'pro_1bln', 'active_until' => now()->addMonth()]);

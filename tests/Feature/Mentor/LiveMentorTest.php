@@ -1,0 +1,172 @@
+<?php
+
+use App\Ai\Agents\LiveMentorAgent;
+use App\Contracts\CoinServiceInterface;
+use App\Contracts\LiveMentorContextServiceInterface;
+use App\Contracts\LiveMentorServiceInterface;
+use App\Contracts\TryoutAnswerServiceInterface;
+use App\Contracts\TryoutAttemptServiceInterface;
+use App\Data\LiveMentorContextData;
+use App\Enums\TryoutMode;
+use App\Exceptions\AiMentorException;
+use App\Livewire\Mentor\LiveChat;
+use App\Models\LiveMentorFeedback;
+use App\Models\LiveMentorMessage;
+use App\Models\Subscription;
+use App\Models\Tryout;
+use App\Models\User;
+use Illuminate\Validation\ValidationException;
+use Laravel\Ai\Exceptions\RateLimitedException;
+use Livewire\Livewire;
+
+beforeEach(function () {
+    config(['live_mentor.enabled' => true, 'live_mentor.price' => ['base' => 1, 'step' => 2, 'per_tier' => 3]]);
+    $this->mentor = app(LiveMentorServiceInterface::class);
+    $this->user = User::factory()->create();
+    app(CoinServiceInterface::class)->credit($this->user, 100, 'test', 'test:seed');
+    $this->context = new LiveMentorContextData('umum', 'Beranda', 'Halaman Daftar mentee.', 'dashboard');
+});
+
+test('the price rises by 2 Diamond every 3 questions of a day', function () {
+    $prices = array_map(fn (int $n): int => $this->mentor->costForPosition($n), range(1, 9));
+
+    expect($prices)->toBe([1, 1, 1, 3, 3, 3, 5, 5, 5]);
+});
+
+test('a question is charged before the model and only metadata is stored', function () {
+    LiveMentorAgent::fake(array_fill(0, 4, 'Mulai dari langkah 1 ya.'));
+
+    foreach (range(1, 4) as $n) {
+        $reply = $this->mentor->ask($this->user->fresh(), 'Halaman ini buat apa ya?', $this->context, [], 'sesi-1');
+    }
+
+    expect($reply->answer)->toBe('Mulai dari langkah 1 ya.')
+        ->and($reply->cost)->toBe(3)
+        ->and($this->user->fresh()->coin_balance)->toBe(100 - 1 - 1 - 1 - 3)
+        ->and(LiveMentorMessage::query()->where('status', LiveMentorMessage::STATUS_ANSWERED)->count())->toBe(4)
+        ->and($this->mentor->nextCost($this->user->fresh()))->toBe(3);
+
+    $row = LiveMentorMessage::query()->firstOrFail()->toArray();
+    expect(json_encode($row))->not->toContain('Halaman ini buat apa')
+        ->and(json_encode($row))->not->toContain('Mulai dari langkah');
+});
+
+test('the price tier resets the next day', function () {
+    LiveMentorAgent::fake(['Oke.']);
+
+    foreach (range(1, 4) as $n) {
+        $this->mentor->ask($this->user->fresh(), 'Tanya ya', $this->context, [], 'sesi-1');
+    }
+
+    $this->travel(1)->days();
+
+    expect($this->mentor->nextCost($this->user->fresh()))->toBe(1);
+});
+
+test('without enough Diamond nothing is asked or stored', function () {
+    LiveMentorAgent::fake()->preventStrayPrompts();
+    $poor = User::factory()->create();
+
+    expect(fn () => $this->mentor->ask($poor, 'Tanya ya', $this->context, [], 'sesi-1'))->toThrow(ValidationException::class);
+    expect(LiveMentorMessage::query()->count())->toBe(0)
+        ->and($poor->fresh()->coin_balance)->toBe(0);
+});
+
+test('a failed model call gives the Diamond back', function () {
+    LiveMentorAgent::fake(fn () => throw RateLimitedException::forProvider('openrouter'));
+
+    expect(fn () => $this->mentor->ask($this->user->fresh(), 'Tanya ya', $this->context, [], 'sesi-1'))->toThrow(AiMentorException::class);
+    expect($this->user->fresh()->coin_balance)->toBe(100)
+        ->and(LiveMentorMessage::query()->firstOrFail()->status)->toBe(LiveMentorMessage::STATUS_FAILED)
+        ->and($this->mentor->nextCost($this->user->fresh()))->toBe(1);
+});
+
+test('the profile summary goes in when the question is about the mentee, never the name or email', function () {
+    config(['live_mentor.profile_tool' => false]);
+    LiveMentorAgent::fake(['Cocok kok.', 'Halaman ini buat daftar.']);
+    $user = User::factory()->profiled()->create(['name' => 'Rahasia Banget', 'email' => 'rahasia@contoh.test']);
+    app(CoinServiceInterface::class)->credit($user, 10, 'test', 'test:seed');
+
+    $reply = $this->mentor->ask($user->fresh(), 'Beasiswa ini cocok buat aku nggak?', $this->context, [], 'sesi-1');
+    $this->mentor->ask($user->fresh(), 'Halaman ini buat apa ya?', $this->context, [], 'sesi-1');
+
+    expect($reply->used_profile)->toBeTrue();
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<profil_mentee>')
+        && str_contains($prompt->prompt, 'cocok buat aku')
+        && ! str_contains($prompt->prompt, 'Rahasia Banget')
+        && ! str_contains($prompt->prompt, 'rahasia@contoh.test'));
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'buat apa ya') && ! str_contains($prompt->prompt, '<profil_mentee>'));
+});
+
+test('answer-style preferences are normalised and steer the prompt', function () {
+    $saved = $this->mentor->savePreferences($this->user, ['length' => 'detail', 'tone' => 'galak', 'format' => 'langkah', 'examples' => 'ya', 'note' => str_repeat('a', 500)]);
+
+    expect($saved['length'])->toBe('detail')
+        ->and($saved['tone'])->toBe('santai')
+        ->and(mb_strlen($saved['note']))->toBe(200)
+        ->and($this->mentor->preferences($this->user->fresh())['is_set'])->toBeTrue();
+});
+
+test('feedback needs an answered session and own tags become hints', function () {
+    LiveMentorAgent::fake(['Oke.']);
+
+    expect(fn () => $this->mentor->submitFeedback($this->user, 'kosong', 'bagus'))->toThrow(ValidationException::class);
+
+    foreach (['sesi-1', 'sesi-2'] as $session) {
+        $this->mentor->ask($this->user->fresh(), 'Tanya ya', $this->context, [], $session);
+        expect($this->mentor->needsFeedback($this->user, $session))->toBeTrue();
+        $this->mentor->submitFeedback($this->user, $session, 'biasa', ['terlalu_panjang', 'bukan_tag']);
+        expect($this->mentor->needsFeedback($this->user, $session))->toBeFalse();
+    }
+
+    expect(LiveMentorFeedback::query()->count())->toBe(2)
+        ->and(LiveMentorFeedback::query()->first()->tags)->toBe(['terlalu_panjang'])
+        ->and($this->mentor->learnedHints($this->user)['own'])->toBe(['Jawab lebih ringkas dari biasanya.']);
+});
+
+test('the Pembahasan context holds the key of the question in view only for Pro', function () {
+    config(['pricing.enabled' => true]);
+    $tryout = Tryout::factory()->withIeltsSections(question_count: 2, units: 1, per_level: 2)->create();
+    $attempts = app(TryoutAttemptServiceInterface::class);
+    $attempt = $attempts->start($this->user, $tryout, TryoutMode::Practice);
+    $attempts->startSection($attempt->fresh());
+    $code = app(TryoutAnswerServiceInterface::class)->currentQuestion($attempt->sections()->orderBy('position')->first())->code;
+    $attempts->complete($attempt->fresh());
+    $contexts = app(LiveMentorContextServiceInterface::class);
+
+    $free = $contexts->resolve($this->user->fresh(), 'tryout.review', ['attempt' => $attempt->id], 'tryout:'.$code);
+    expect($free->type)->toBe('tryout')
+        ->and($free->text)->not->toContain('Kunci jawaban');
+
+    Subscription::query()->create(['user_id' => $this->user->id, 'plan' => 'pro_1bln', 'active_until' => now()->addMonth()]);
+    $pro = $contexts->resolve($this->user->fresh(), 'tryout.review', ['attempt' => $attempt->id], 'tryout:'.$code);
+
+    expect($pro->type)->toBe('soal')
+        ->and($pro->text)->toContain('Kunci jawaban')
+        ->and($pro->ref)->toBe('tryout:'.$code);
+});
+
+test('the floating mentor shows on the Daftar page and runs a session with feedback', function () {
+    LiveMentorAgent::fake(['Langkah ini buat menyusun ceritamu.']);
+
+    $this->actingAs($this->user)->get(route('dashboard'))->assertOk()->assertSee('data-test="live-mentor-open"', false);
+
+    $chat = Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->assertSet('screen', 'setup')
+        ->call('skipSetup')
+        ->assertSet('screen', 'chat')
+        ->call('askTemplate', 'buat_apa', null, 'Daftar')
+        ->assertSee('Langkah ini buat menyusun ceritamu.')
+        ->assertSet('remind_preferences', true);
+
+    expect($this->user->fresh()->coin_balance)->toBe(99);
+
+    $chat->call('requestClose')->assertReturned(false)->assertSet('screen', 'feedback')
+        ->set('rating', 'bagus')
+        ->set('tags', ['pas'])
+        ->call('submitFeedback')
+        ->assertDispatched('live-mentor-close');
+
+    expect(LiveMentorFeedback::query()->count())->toBe(1);
+});

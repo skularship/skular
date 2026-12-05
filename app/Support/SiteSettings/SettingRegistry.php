@@ -143,6 +143,9 @@ final class SettingRegistry
             new D('tryout.mentor.limit', 'latihan', 'Mentor AI', 'Pertanyaan mentor Try Out per mentee', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Tiap pertanyaan = 1 panggilan AI.'),
             new D('iq.mentor.daily_limit', 'latihan', 'Mentor AI', 'Pertanyaan mentor Tes IQ per hari', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Tiap pertanyaan = 1 panggilan AI.'),
             new D('ai.module_chat.limit', 'latihan', 'Mentor AI', 'Pertanyaan AI Mentor per modul', D::TYPE_INTEGER, money: true, min: 0, max: 50, cost: 'Tiap pertanyaan di luar saran admin = 1 panggilan AI.'),
+            new D('live_mentor.price.base', 'latihan', 'Mentor AI', 'Live Mentor: Diamond per pertanyaan awal', D::TYPE_INTEGER, money: true, min: 1, max: 50, cost: '1 Diamond = Rp67,5. Tiap pertanyaan = 1 panggilan AI (2 bila mentor membuka profil). Pastikan di atas biaya AI per pertanyaan.'),
+            new D('live_mentor.price.step', 'latihan', 'Mentor AI', 'Live Mentor: kenaikan Diamond per tingkat', D::TYPE_INTEGER, money: true, min: 0, max: 50, cost: 'Harga naik sebanyak ini tiap N pertanyaan di hari yang sama (reset tiap hari).'),
+            new D('live_mentor.price.per_tier', 'latihan', 'Mentor AI', 'Live Mentor: pertanyaan per tingkat harga', D::TYPE_INTEGER, money: true, min: 1, max: 50, cost: 'Makin besar, makin banyak pertanyaan murah per hari (biaya AI ikut naik).'),
         ];
     }
 

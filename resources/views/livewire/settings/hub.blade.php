@@ -36,6 +36,8 @@
 
     <livewire:settings.display-preferences />
 
+    <livewire:settings.mentor-preferences />
+
     @include('livewire.settings.partials.sound-music')
 
     <form method="POST" action="{{ route('logout') }}">

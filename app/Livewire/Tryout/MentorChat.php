@@ -98,12 +98,16 @@ class MentorChat extends Component
     }
 
     /**
-     * Send the question to the mentor within the quota.
+     * Send the question to the mentor within the quota. Without a chosen question, the question in view on the
+     * Pembahasan page (data-mentor-focus "tryout:CODE") anchors "soal ini", when it belongs to this attempt.
+     *
+     * @param  string|null  $viewing  Focus of the question in view, from window.skularMentorFocus('tryout').
      */
-    public function send(TryoutMentorServiceInterface $mentor, TryoutMentorQuotaServiceInterface $quota, ActivityTrackerInterface $tracker): void
+    public function send(TryoutMentorServiceInterface $mentor, TryoutMentorQuotaServiceInterface $quota, ActivityTrackerInterface $tracker, ?string $viewing = null): void
     {
         $this->resetErrorBag('question');
         $text = trim($this->question);
+        $question_code = $this->question_code ?? $this->viewedQuestion($viewing);
 
         if ($text === '' || mb_strlen($text) > TryoutMentorService::MAX_QUESTION_LENGTH) {
             $this->addError('question', $text === '' ? __('Tulis pertanyaanmu dulu ya.') : __('Pertanyaanmu terlalu panjang. Ringkas dulu ya.'));
@@ -125,7 +129,7 @@ class MentorChat extends Component
         $this->question = '';
 
         try {
-            $reply = $mentor->ask($user, $attempt, $text, $this->question_code, $history);
+            $reply = $mentor->ask($user, $attempt, $text, $question_code, $history);
             $this->pushMessage(['role' => 'assistant', 'content' => $reply->answer]);
             $tracker->track(ActivityName::TryoutMentorAsked, ['tryout_attempt_id' => $attempt->id], $user);
         } catch (ValidationException $exception) {
@@ -139,6 +143,22 @@ class MentorChat extends Component
         } finally {
             unset($this->remaining);
         }
+    }
+
+    /**
+     * Code of the question in view, only when it is a question of this attempt.
+     */
+    private function viewedQuestion(?string $viewing): ?string
+    {
+        $code = mb_substr(trim((string) preg_replace('/^tryout:/', '', (string) $viewing)), 0, 32);
+
+        if ($code === '') {
+            return null;
+        }
+
+        $exists = $this->attempt()->answers()->whereHas('question', fn ($query) => $query->where('code', $code))->exists();
+
+        return $exists ? $code : null;
     }
 
     /**

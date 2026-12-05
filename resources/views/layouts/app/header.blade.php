@@ -110,5 +110,9 @@
         @auth
             <livewire:support.quick-report />
         @endauth
+        {{-- Live Mentor AI (revisi 2026-12-05): floating mentor chat above "Laporkan", knows the page and question in view. --}}
+        @auth
+            <livewire:mentor.live-chat />
+        @endauth
     </body>
 </html>
