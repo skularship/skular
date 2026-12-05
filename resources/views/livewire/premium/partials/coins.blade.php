@@ -3,12 +3,14 @@
      voucher, referral or gacha); the webhook credits the wallet.
      Revisi 2026-12-05: "Isi sesukamu" lets the mentee pick any amount (slider or number). The slider prices it in the
      browser with the same numbers as PricingService::coinQuote() for instant feedback, but only the amount is sent and
-     the server prices it again. Bigger amounts show the true volume discount ("Hemat N%"). --}}
+     the server prices it again. Bigger amounts show the true volume discount ("Hemat N%"). The slider and presets play
+     skularSfx.slide(): the bigger the amount, the brighter the sound. Full-width landscape card (custom left, packs
+     right on large screens). --}}
 @use('App\Support\Rupiah')
 
 @if ($coin_packs->isNotEmpty())
     @php $pack_tags = (array) config('coins.pack_tags', []); @endphp
-    <section id="diamond" class="mt-6 scroll-mt-24 overflow-hidden rounded-[28px] bg-navy p-5 text-white" data-test="coin-packs">
+    <section id="diamond" class="scroll-mt-24 overflow-hidden rounded-[28px] bg-navy p-5 text-white" data-test="coin-packs">
         <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <x-icons.diamond class="size-11 sk-diamond--float" />
@@ -27,12 +29,13 @@
             <p class="mt-3 rounded-2xl bg-white px-4 py-2 text-sm font-semibold text-red-700" role="alert" data-test="coin-error">{{ $coin_error }}</p>
         @endif
 
+        <div @class(['mt-4 grid gap-4', 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start' => $coin_custom['enabled']])>
         @if ($coin_custom['enabled'])
             @php
                 $custom_start = collect($coin_custom['presets'])->first(fn (int $value): bool => $value >= 300) ?? $coin_custom['min'];
             @endphp
             <div
-                class="mt-4 rounded-[22px] bg-white p-4 text-brand-ink"
+                class="rounded-[22px] bg-white p-4 text-brand-ink"
                 data-test="coin-custom"
                 x-data="{
                     min: {{ $coin_custom['min'] }},
@@ -75,11 +78,12 @@
 
                 <label class="sr-only" for="coin-custom-slider">{{ __('Geser jumlah Diamond') }}</label>
                 <input id="coin-custom-slider" type="range" min="0" max="1000" step="1" x-model.number="slider"
-                    class="sk-range mt-4 w-full" data-sfx="none" />
+                    x-on:input="window.skularSfx?.slide($event.target.value / 1000)"
+                    class="sk-range mt-4 w-full" data-sfx="none" data-test="coin-custom-slider" />
 
                 <div class="mt-3 flex flex-wrap gap-1.5">
                     @foreach ($coin_custom['presets'] as $preset)
-                        <button type="button" x-on:click="amount = {{ $preset }}" data-sfx="select"
+                        <button type="button" x-on:click="amount = {{ $preset }}; $nextTick(() => window.skularSfx?.slide(slider / 1000))" data-sfx="none"
                             class="num rounded-full border-2 px-3 py-1 font-display text-xs font-black transition"
                             :class="clamped === {{ $preset }} ? 'border-navy bg-navy text-white' : 'border-brand-line text-zinc-700 hover:border-navy'">
                             {{ number_format($preset, 0, ',', '.') }}
@@ -106,10 +110,13 @@
                 </div>
             </div>
 
-            <p class="mt-4 font-display text-xs font-black text-white/60">{{ __('Atau pilih paket') }}</p>
         @endif
 
-        <div class="mt-2 grid grid-cols-2 gap-2.5">
+        <div>
+        @if ($coin_custom['enabled'])
+            <p class="font-display text-xs font-black text-white/60">{{ __('Atau pilih paket') }}</p>
+        @endif
+        <div class="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             @foreach ($coin_packs as $pack)
                 <button type="button" wire:click="buyCoins('{{ $pack->code }}')" wire:loading.attr="disabled" data-sfx="select" data-test="coin-pack-{{ $pack->code }}"
                     class="relative flex flex-col items-center gap-1 rounded-2xl border-2 border-white/15 bg-white/5 px-3 py-3.5 text-center transition hover:border-gold hover:bg-white/10 disabled:opacity-60">
@@ -121,6 +128,8 @@
                     <span class="num mt-1 rounded-full bg-white px-3 py-1 font-display text-sm font-black text-brand-ink">{{ Rupiah::format($pack->price_normal) }}</span>
                 </button>
             @endforeach
+        </div>
+        </div>
         </div>
         <div class="mt-3 flex flex-wrap gap-4">
             <a href="{{ route('diamond.index') }}" wire:navigate class="inline-flex items-center gap-1 font-display text-sm font-black text-gold hover:underline">

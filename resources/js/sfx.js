@@ -4,7 +4,7 @@
  * repeated clicks do not feel monotonous. Master volume is low and the visitor
  * can mute it (stored in localStorage under `skular.sfx.v1`).
  *
- * Public API (also on `window.skularSfx`): play(name), isMuted(), setMuted(bool),
+ * Public API (also on `window.skularSfx`): play(name), slide(fraction), isMuted(), setMuted(bool),
  * onMuteChange(fn), suspend(reason), resume(reason).
  *
  * Markup hooks:
@@ -451,6 +451,61 @@ export function play(name = 'tap') {
     raw(name);
 }
 
+/** Last step of the amount slider that made a sound, so dragging plays one note per step. @type {number} */
+let lastSlideStep = -1;
+
+/**
+ * Amount slider sound (revisi 2026-12-05, Toko "Isi Diamond"): the bigger the amount, the better the vibe. Low
+ * amounts give a dull, slightly falling tock; higher ones climb a major pentatonic scale and gain a third, a fifth
+ * and finally a sparkle on top. One note per scale step while dragging.
+ *
+ * @param {number} fraction Position of the slider, 0..1.
+ * @returns {void}
+ */
+export function slide(fraction) {
+    const f = Math.min(1, Math.max(0, Number(fraction) || 0));
+    const step = Math.round(f * 20);
+
+    if (step === lastSlideStep || inQuietScope()) {
+        return;
+    }
+
+    lastSlideStep = step;
+    window.clearTimeout(pendingClick);
+    lastPlayedAt = performance.now();
+
+    // Major pentatonic from A3 (220 Hz): semitone offsets 0, 2, 4, 7, 9 per octave.
+    const offsets = [0, 2, 4, 7, 9];
+    const semitone = offsets[step % 5] + 12 * Math.floor(step / 5);
+    const base = 220 * Math.pow(2, semitone / 12);
+
+    try {
+        if (f < 0.25) {
+            // Small amount: short, muted, a little sad.
+            tone({ freq: base, type: 'triangle', dur: 0.09, vol: 0.16, slide: 0.88 });
+
+            return;
+        }
+
+        tone({ freq: base, type: 'sine', dur: 0.12 + f * 0.1, vol: 0.18 + f * 0.08 });
+
+        if (f >= 0.45) {
+            tone({ freq: base * Math.pow(2, 4 / 12), type: 'sine', at: 0.015, dur: 0.14, vol: 0.1 + f * 0.06 });
+        }
+
+        if (f >= 0.7) {
+            tone({ freq: base * 1.5, type: 'triangle', at: 0.03, dur: 0.16, vol: 0.1 + f * 0.05 });
+        }
+
+        if (f >= 0.9) {
+            tone({ freq: base * 4, type: 'sine', at: 0.05, dur: 0.22, vol: 0.07 });
+            noise({ at: 0.04, dur: 0.18, vol: 0.05, from: 4000, to: 9000 });
+        }
+    } catch (exception) {
+        // Audio blocked by the browser: stay silent.
+    }
+}
+
 /** Element types that make a sound when clicked. @type {string} */
 const CLICKABLE = '[data-sfx], button, a, [role="button"], input[type="checkbox"], input[type="radio"], label, summary';
 
@@ -552,7 +607,7 @@ export function installGlobalSfx() {
     });
 }
 
-window.skularSfx = { play, isMuted, setMuted, onMuteChange, suspend, resume, getVolume, setVolume };
+window.skularSfx = { play, slide, isMuted, setMuted, onMuteChange, suspend, resume, getVolume, setVolume };
 
 installGlobalSfx();
 

@@ -127,7 +127,7 @@
         'rounded-[28px] py-8 sm:py-10' => $in_app,
         'pt-10 pb-12 sm:pt-14 lg:pb-16' => ! $in_app,
     ]) data-tour="premium-hero">
-        <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-12">
+        <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-12 lg:gap-y-12">
             {{-- Hero: headline, promises and the logo illustration --}}
             <div class="lg:col-start-1 lg:row-start-1">
                 @guest
@@ -625,7 +625,6 @@
                         <x-icons.app-icon name="receipt-percent" class="size-4" />
                         {{ __('Riwayat Transaksi') }}
                     </a>
-                    @include('livewire.premium.partials.coins')
                 @endauth
             </div>
 
@@ -703,6 +702,13 @@
                     @endforeach
                 </ul>
             </div>
+
+            {{-- Revisi 2026-12-05 (Farhan): "Isi Diamond" spans the full width (landscape), so no empty space beside it. --}}
+            @auth
+                <div class="lg:col-span-2 lg:row-start-3">
+                    @include('livewire.premium.partials.coins')
+                </div>
+            @endauth
         </div>
     </section>
 
