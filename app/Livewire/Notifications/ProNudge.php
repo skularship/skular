@@ -34,7 +34,7 @@ class ProNudge extends Component
     {
         $user = Auth::user();
 
-        if (! $user instanceof User) {
+        if (! $user instanceof User || $user->promo_banner_enabled === false) {
             return;
         }
 
@@ -146,7 +146,7 @@ class ProNudge extends Component
         $user = Auth::user();
 
         return view('livewire.notifications.pro-nudge', [
-            'active' => $user instanceof User && $entitlements->premiumEnabled() && ! $entitlements->isPro($user) && ! request()->routeIs('premium*'),
+            'active' => $user instanceof User && $user->promo_banner_enabled !== false && $entitlements->premiumEnabled() && ! $entitlements->isPro($user) && ! request()->routeIs('premium*'),
             'interval_ms' => max(1, (int) config('voucher.nudge.interval_minutes', 7)) * 60 * 1000,
         ]);
     }

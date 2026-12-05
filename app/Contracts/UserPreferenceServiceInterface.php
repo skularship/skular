@@ -25,4 +25,9 @@ interface UserPreferenceServiceInterface
      * @param  bool  $enabled  True to let tours open by themselves on pages not toured yet.
      */
     public function setToursEnabled(User $user, bool $enabled): void;
+
+    /**
+     * Switch the promo banners and the Pro offer pop-up on or off (users.promo_banner_enabled).
+     */
+    public function setPromoBannerEnabled(User $user, bool $enabled): void;
 }

@@ -1,6 +1,8 @@
 <?php
 
+use App\Contracts\PromoBannerServiceInterface;
 use App\Enums\ProductTour;
+use App\Livewire\Notifications\ProNudge;
 use App\Livewire\Onboarding\ProductTour as ProductTourComponent;
 use App\Livewire\Settings\DisplayPreferences;
 use App\Models\User;
@@ -49,4 +51,24 @@ test('the small switch on the tour card turns automatic tours off', function () 
         ->call('disableTours');
 
     expect($this->mentee->fresh()->tours_enabled)->toBeFalse();
+});
+
+test('the promo banner switch in Pengaturan hides every promo slide and the Pro offer', function () {
+    config(['pricing.enabled' => true]);
+    $promos = app(PromoBannerServiceInterface::class);
+
+    expect($promos->slides($this->mentee))->not->toBeEmpty();
+
+    $this->actingAs($this->mentee)->get(route('settings.hub'))->assertOk()->assertSeeHtml('data-test="promo-banner-toggle"');
+
+    Livewire::actingAs($this->mentee)->test(DisplayPreferences::class)
+        ->set('promo_banner_enabled', false)
+        ->assertDispatched('promo-banner-toggled');
+
+    $mentee = $this->mentee->fresh();
+
+    expect($mentee->promo_banner_enabled)->toBeFalse()
+        ->and($promos->slides($mentee))->toBe([]);
+
+    Livewire::actingAs($mentee)->test(ProNudge::class)->assertViewHas('active', false);
 });

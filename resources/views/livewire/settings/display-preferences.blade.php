@@ -54,4 +54,13 @@
         <input type="checkbox" wire:model.live="tours_enabled" class="peer sr-only" data-test="tours-toggle" />
         <span class="relative h-7 w-12 shrink-0 rounded-full bg-zinc-300 transition-colors peer-checked:bg-brand-teal peer-focus-visible:ring-2 peer-focus-visible:ring-brand-teal after:absolute after:top-1 after:left-1 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5" aria-hidden="true"></span>
     </label>
+
+    <label class="flex items-center justify-between gap-3 border-t border-brand-line pt-3">
+        <span class="min-w-0">
+            <span class="block font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Banner promo') }}</span>
+            <span class="block text-[0.8125rem] text-zinc-500">{{ __('Banner berjalan di dekat lonceng dan tawaran diskon Pro. Matikan kalau mau lebih tenang.') }}</span>
+        </span>
+        <input type="checkbox" wire:model.live="promo_banner_enabled" class="peer sr-only" data-test="promo-banner-toggle" />
+        <span class="relative h-7 w-12 shrink-0 rounded-full bg-zinc-300 transition-colors peer-checked:bg-brand-teal peer-focus-visible:ring-2 peer-focus-visible:ring-brand-teal after:absolute after:top-1 after:left-1 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5" aria-hidden="true"></span>
+    </label>
 </section>

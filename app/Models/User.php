@@ -48,6 +48,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null $notices_seen_at When the mentee last opened the notification bell.
  * @property string $ui_density Text size of the app (App\Enums\UiDensity value: compact, normal, large).
  * @property bool $tours_enabled Whether page tours open by themselves (default true).
+ * @property bool $promo_banner_enabled Whether promo banners and the Pro offer pop-up show (default true, revisi 2026-12-05).
  * @property int $coin_balance Koin Skular balance (1 Koin = Rp100), changed only through CoinServiceInterface.
  * @property Carbon|null $feedback_commitment_at When the mentee agreed to give honest feedback at the end of every module (required before opening modules).
  * @property array<array-key, mixed>|null $onboarding_tours Raw JSON of finished or skipped product tours, {tour key: ISO timestamp}; read through ProductTourService.
@@ -207,6 +208,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'feedback_commitment_at' => 'datetime',
             'notices_seen_at' => 'datetime',
             'tours_enabled' => 'boolean',
+            'promo_banner_enabled' => 'boolean',
             'coin_balance' => 'integer',
             'tags' => 'array',
             'onboarding_tours' => 'array',

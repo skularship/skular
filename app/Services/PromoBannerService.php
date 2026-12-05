@@ -51,6 +51,11 @@ class PromoBannerService implements PromoBannerServiceInterface
      */
     public function slides(User $user): array
     {
+        // Pengaturan > "Banner promo" off: no slides anywhere (bell, sidebar, top).
+        if ($user->promo_banner_enabled === false) {
+            return [];
+        }
+
         $slides = [];
         $sells = $this->entitlements->premiumEnabled() && ! $this->entitlements->isPro($user);
 
