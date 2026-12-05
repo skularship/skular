@@ -139,7 +139,7 @@
             <div class="py-3 text-center">
                 <span class="sk-ov-pop mx-auto grid size-12 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" class="size-6" /></span>
                 <p class="mt-2 font-display text-[15px] font-extrabold text-brand-ink">{{ __('Terkirim, makasih!') }}</p>
-                <p class="text-xs text-zinc-500">{{ __('Tim Skular akan cek secepatnya.') }}</p>
+                <p class="text-xs text-zinc-500">{{ __('Tim Skular akan cek secepatnya. Kalau sudah diperbaiki, kamu dapat :n Diamond.', ['n' => (int) config('coins.report_fixed_reward', 1)]) }}</p>
             </div>
         </template>
     </div>

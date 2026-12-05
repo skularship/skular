@@ -38,6 +38,10 @@ return [
         'tryout' => 120,
     ],
 
+    // Revisi 2026-12-05 (Farhan): a mentee whose report (Laporkan / Bantuan) is marked fixed gets this many Diamond,
+    // once per ticket (reference support_ticket:{id}:fixed, SupportTicketService::updateStatus()).
+    'report_fixed_reward' => 1,
+
     // Tag shown on each pack in Toko, cheapest first (never a rate or a "bonus" number).
     'pack_tags' => ['Starter', 'Pas buat coba', 'Paling laris', 'Paling hemat'],
 

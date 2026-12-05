@@ -7,6 +7,7 @@ use App\Enums\SupportTicketStatus;
 use App\Filament\Resources\SupportTickets\Pages\ListSupportTickets;
 use App\Filament\Resources\SupportTickets\SupportTicketResource;
 use App\Livewire\Support\Help;
+use App\Models\CoinTransaction;
 use App\Models\SupportTicket;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
@@ -205,6 +206,22 @@ test('an admin can resolve a ticket with an internal note', function () {
         ->and($ticket->handled_by)->toBe($admin->id)
         ->and($ticket->resolved_at)->not->toBeNull()
         ->and($ticket->admin_note)->toBe('Sudah diperbaiki di rilis terbaru.');
+});
+
+test('a fixed report thanks its sender with one Diamond, once per ticket', function () {
+    $admin = supportAdmin(AdminRole::CoAdmin);
+    $ticket = SupportTicket::factory()->create(['user_id' => $this->mentee->id]);
+    $tickets = app(SupportTicketServiceInterface::class);
+
+    $tickets->updateStatus($ticket, $admin, SupportTicketStatus::InProgress);
+    expect($this->mentee->fresh()->coin_balance)->toBe(0);
+
+    $tickets->updateStatus($ticket, $admin, SupportTicketStatus::Resolved);
+    $tickets->updateStatus($ticket, $admin, SupportTicketStatus::InProgress);
+    $tickets->updateStatus($ticket, $admin, SupportTicketStatus::Resolved);
+
+    expect($this->mentee->fresh()->coin_balance)->toBe(1)
+        ->and(CoinTransaction::query()->where('user_id', $this->mentee->id)->where('reference', "support_ticket:{$ticket->id}:fixed")->count())->toBe(1);
 });
 
 test('staff may handle tickets but never delete them', function () {

@@ -144,6 +144,9 @@ class SupportTicketsTable
             ->authorize('update')
             ->visible(fn (SupportTicket $record): bool => $record->status->isOpen() && $record->status !== $status)
             ->modalHeading($label.' tiket')
+            ->modalDescription($status === SupportTicketStatus::Resolved
+                ? 'Pelapor otomatis mendapat '.(int) config('coins.report_fixed_reward', 1).' Diamond sebagai terima kasih (sekali per tiket).'
+                : null)
             ->schema([
                 Textarea::make('admin_note')
                     ->label('Catatan admin (internal)')

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\SupportTicketServiceInterface;
 use App\Enums\SupportTicketCategory;
 use App\Enums\SupportTicketStatus;
@@ -18,10 +19,13 @@ use Throwable;
 
 /**
  * Stores "Bantuan" tickets with a server-side daily limit, keeps their
- * screenshots private, and records how admins handle them.
+ * screenshots private, and records how admins handle them. A report marked fixed
+ * thanks its sender with Diamond (config coins.report_fixed_reward, once per ticket).
  */
 class SupportTicketService implements SupportTicketServiceInterface
 {
+    public function __construct(private CoinServiceInterface $coins) {}
+
     /**
      * Store a ticket after validating, sanitising and rate limiting it.
      *
@@ -104,7 +108,25 @@ class SupportTicketService implements SupportTicketServiceInterface
             'admin_note' => $note === '' ? $ticket->admin_note : mb_substr($note, 0, self::MAX_DESCRIPTION_LENGTH),
         ])->save();
 
+        $this->thankReporter($ticket, $status);
+
         return $ticket;
+    }
+
+    /**
+     * Thank the sender of a fixed report with Diamond (revisi 2026-12-05). The ledger reference makes it once per
+     * ticket, even when the ticket is reopened and fixed again.
+     */
+    private function thankReporter(SupportTicket $ticket, SupportTicketStatus $status): void
+    {
+        $reward = (int) config('coins.report_fixed_reward', 1);
+        $reporter = $ticket->user;
+
+        if ($status !== SupportTicketStatus::Resolved || $reward < 1 || ! $reporter instanceof User) {
+            return;
+        }
+
+        $this->coins->credit($reporter, $reward, 'report_fixed', "support_ticket:{$ticket->id}:fixed");
     }
 
     /**
