@@ -138,3 +138,16 @@ it('scores the Tes Bakat Skolastik 0-100 per subtest and 0-300 in total', functi
         ->and($tbs->overallDisplay($tbs->overall($scores), $scores))->toBe('150')
         ->and($tbs->ringPercent(10.0))->toBe(100);
 });
+
+it('syncs every set on deploy and keeps a set the admin turned back to draft', function (): void {
+    $this->artisan('tryout:sync-sets')->assertSuccessful();
+
+    expect(Tryout::query()->published()->pluck('code')->sort()->values()->all())
+        ->toBe(['IELTS-SET1', 'ITP-SET1', 'SAT-SET1', 'TBS-SET1', 'TOEFL-SET1']);
+
+    Tryout::query()->where('code', 'SAT-SET1')->update(['status' => \App\Enums\ContentStatus::Draft->value]);
+    $this->artisan('tryout:sync-sets')->assertSuccessful();
+
+    expect(Tryout::query()->where('code', 'SAT-SET1')->value('status'))->toBe(\App\Enums\ContentStatus::Draft)
+        ->and(Tryout::query()->published()->count())->toBe(4);
+});

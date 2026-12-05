@@ -65,18 +65,25 @@ class TryoutSetSeeder extends Seeder
 
         /** @var array<string, mixed> $meta */
         $meta = $set['tryout'];
-        $tryout = Tryout::query()->updateOrCreate(['code' => $meta['code']], [
+        // A new set is published right away; on a refresh the status the admin chose (for example draft) is kept.
+        $tryout = Tryout::query()->firstOrNew(['code' => $meta['code']]);
+        $tryout->fill([
             'exam_type' => $meta['exam_type'],
             'title' => $meta['title'],
             'slug' => $meta['slug'],
             'description' => $meta['description'] ?? null,
             'instructions' => $meta['instructions'] ?? null,
-            'status' => ContentStatus::Published->value,
             'is_trial' => (bool) ($meta['is_trial'] ?? false),
             'requires_pro' => (bool) ($meta['requires_pro'] ?? false),
             'ordering' => (int) ($meta['ordering'] ?? 0),
-            'published_at' => now(),
         ]);
+
+        if (! $tryout->exists) {
+            $tryout->status = ContentStatus::Published;
+            $tryout->published_at = now();
+        }
+
+        $tryout->save();
 
         foreach ((array) ($set['sections'] ?? []) as $index => $row) {
             $section = TryoutSection::query()->updateOrCreate(
