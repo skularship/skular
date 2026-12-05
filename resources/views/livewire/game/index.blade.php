@@ -3,9 +3,10 @@
      correct answers, the reason after each answer, and the best round in localStorage (skular.game.best). A new
      best opens the full-screen celebration (resources/js/celebrate.js). Keys: B = Benar, M = Mitos, Enter = lanjut.
      Two modes: "Benar atau Mitos?" (tips) and "Kuis Beasiswa" (built from the scholarship data, only when there is
-     enough); each keeps its own best round. --}}
+     enough); each keeps its own best round. Revisi 2026-12-07: the page opens as a gallery where every game (Skular
+     Arena, Benar atau Mitos?, Kuis Beasiswa) has a looping preview in front; the board shows once a round starts. --}}
 <div
-    class="mx-auto flex w-full max-w-2xl flex-col gap-5"
+    class="mx-auto flex w-full max-w-4xl flex-col gap-5"
     x-data="{
         decks: { mitos: @js($statements), kuis: @js($quiz) },
         mode: 'mitos',
@@ -103,49 +104,102 @@
     x-on:livewire:navigating.window="clearInterval(timer)"
     data-test="game-page"
 >
-    <x-ui.page-hero tone="tangerine" :title="__('Benar atau Mitos?')" :sub="__('Tebak fakta seputar beasiswa. Satu ronde cuma dua menit, alasannya langsung keluar.')" />
+    {{-- Gallery (revisi 2026-12-07): every game has a looping preview in front, like a game launcher. Arena plays a
+         recorded gameplay clip (muted, loops only while visible); the quiz games run small CSS scenes. --}}
+    <div x-show="phase === 'start'" class="flex flex-col gap-4" data-test="game-start">
+        <h1 class="font-display text-3xl font-black text-brand-ink">{{ __('Game') }}</h1>
 
-    {{-- Skular Arena (revisi 2026-12-06): the 3D battle game with Koin Skular and XP. --}}
-    <a href="{{ route('game.arena') }}" class="sk-card group relative flex items-center gap-4 overflow-hidden bg-navy p-5 text-white" data-test="arena-card" data-sfx="next">
-        <span class="sk-gacha-rays pointer-events-none absolute -end-16 -top-16 size-56 opacity-40" aria-hidden="true"></span>
-        <span class="relative grid size-14 shrink-0 place-items-center rounded-2xl sk-grad-sunrise" aria-hidden="true">
-            <x-icons.app-icon name="fire" variant="s" class="size-8 text-white" />
-        </span>
-        <span class="relative flex min-w-0 flex-1 flex-col">
-            <span class="font-display text-xs font-black tracking-wide text-gold">{{ __('BARU · GAME 3D') }}</span>
-            <span class="font-display text-lg font-black">{{ __('Skular Arena') }}</span>
-            <span class="text-sm text-white/75">{{ __('Battle arena dengan hero orisinal, kuis beasiswa di tiap jeda. Menang dapat XP Skular, skin pakai Koin.') }}</span>
-        </span>
-        <x-icons.app-icon name="arrow-right" class="relative size-6 shrink-0 transition group-hover:translate-x-1" />
-    </a>
-
-    <section class="sk-card relative overflow-hidden border-2 border-brand-line bg-white p-5 sm:p-7" data-tour="game-board">
-        {{-- Start --}}
-        <div x-show="phase === 'start'" class="flex flex-col items-center gap-4 py-4 text-center" data-test="game-start">
-            <span class="sk-float grid size-20 place-items-center rounded-3xl text-white sk-grad-dawn" aria-hidden="true">
-                <x-icons.app-icon name="puzzle-piece" variant="s" class="size-10" />
-            </span>
-            @if ($quiz !== [])
-                <div class="grid w-full max-w-md grid-cols-2 gap-2" role="radiogroup" aria-label="{{ __('Pilih mode') }}" data-test="game-modes">
-                    @foreach ([['mitos', __('Benar atau Mitos?'), __('Tips persiapan')], ['kuis', __('Kuis Beasiswa'), __('Seberapa kenal kamu sama beasiswanya?')]] as [$mode_key, $mode_title, $mode_sub])
-                        <button type="button" role="radio" x-on:click="pick('{{ $mode_key }}')" x-bind:aria-checked="mode === '{{ $mode_key }}'" data-sfx="none" data-test="game-mode-{{ $mode_key }}"
-                            class="rounded-2xl border-2 p-3 text-left transition"
-                            x-bind:class="mode === '{{ $mode_key }}' ? 'border-brand-teal bg-brand-teal-soft/60' : 'border-brand-line bg-white'">
-                            <span class="block font-display text-sm font-black text-brand-ink">{{ $mode_title }}</span>
-                            <span class="block text-xs text-zinc-500">{{ $mode_sub }}</span>
-                            @if ($mode_key === 'kuis')
-                                <span class="mt-1 inline-block rounded-full bg-tangerine-soft px-2 py-0.5 font-display text-[0.6875rem] font-black text-tangerine-ink">{{ __('Baru! Update otomatis') }}</span>
-                            @endif
-                        </button>
-                    @endforeach
+        <div class="grid gap-4 sm:grid-cols-2">
+            {{-- Skular Arena --}}
+            <a href="{{ route('game.arena') }}" class="sk-card group overflow-hidden border-2 border-brand-line bg-white transition-transform duration-200 hover:-translate-y-1 sm:col-span-2" data-test="arena-card" data-sfx="next">
+                <div class="sk-gp bg-navy" x-data="{ seen: false }" x-intersect:enter="seen = true; $refs.clip.play().catch(() => {})" x-intersect:leave="$refs.clip.pause()">
+                    <video x-ref="clip" class="absolute inset-0 size-full object-cover" src="{{ asset('games/previews/arena.mp4') }}" poster="{{ asset('games/previews/arena.jpg') }}" muted loop playsinline preload="none" aria-hidden="true" data-test="arena-preview"></video>
+                    <span class="absolute start-3 top-3 rounded-full bg-navy/60 px-2.5 py-1 font-display text-[11px] font-black text-gold">{{ __('BARU · GAME 3D') }}</span>
+                    <span class="absolute end-3 top-3 grid size-8 place-items-center rounded-full bg-navy/60 text-white" aria-hidden="true"><x-icons.app-icon name="play" variant="s" class="size-4" /></span>
                 </div>
-            @endif
-            <p class="max-w-sm text-[0.9375rem] text-zinc-600">{{ __('Baca kalimatnya, lalu pilih Benar atau Mitos sebelum waktunya habis. Kamu punya tiga nyawa.') }}</p>
-            <p class="font-display text-sm font-bold text-zinc-500" x-show="best > 0" x-cloak>{{ __('Rekor kamu:') }} <span class="num font-black text-brand-ink" x-text="best"></span></p>
-            <x-actions.button type="button" x-on:click="start()" class="min-w-48 justify-center" data-sfx="none" data-test="game-play">{{ __('Main sekarang') }}</x-actions.button>
-            <p class="text-xs text-zinc-400">{{ __('Tombol keyboard: B = Benar, M = Mitos, Enter = lanjut') }}</p>
-        </div>
+                <div class="flex items-center gap-3 p-4">
+                    <div class="min-w-0 flex-1">
+                        <p class="font-display text-lg font-black text-brand-ink">{{ __('Skular Arena') }}</p>
+                        <p class="text-sm text-zinc-500">{{ __('Battle arena 5 lawan 5 dengan hero orisinal. Menang dapat XP Skular, skin pakai Koin.') }}</p>
+                    </div>
+                    <span class="sk-btn-3d sk-btn--primary inline-flex h-10 shrink-0 items-center rounded-2xl px-5 font-display text-sm font-black">{{ __('Main') }}</span>
+                </div>
+            </a>
 
+            {{-- Benar atau Mitos? --}}
+            <button type="button" x-on:click="pick('mitos'); start()" data-sfx="none" data-test="game-play" class="sk-card group overflow-hidden border-2 border-brand-line bg-white text-left transition-transform duration-200 hover:-translate-y-1">
+                <div class="sk-gp sk-grad-coral" aria-hidden="true">
+                    <span class="sk-gp__float absolute start-[8%] top-[18%] grid size-10 place-items-center rounded-2xl bg-white/25 font-display text-lg font-black text-white" style="--i: 0">?</span>
+                    <span class="sk-gp__float absolute end-[9%] bottom-[16%] grid size-9 place-items-center rounded-2xl bg-white/25 font-display font-black text-white" style="--i: 1">!</span>
+                    <div class="absolute inset-x-0 top-3 flex items-center justify-between px-4">
+                        <span class="flex gap-1">
+                            @for ($h = 0; $h < 3; $h++)
+                                <x-icons.app-icon name="heart" variant="s" @class(['sk-gp__heart size-4', 'text-white' => $h < 2, 'text-white/40' => $h === 2]) />
+                            @endfor
+                        </span>
+                        <span class="rounded-full bg-white/30 px-2 py-0.5 font-display text-[11px] font-black text-white">{{ __('Level 2') }}</span>
+                    </div>
+                    <div class="sk-gp__card absolute inset-x-[14%] top-[24%] rounded-2xl bg-white p-3 shadow-lg">
+                        <span class="block h-2 w-11/12 rounded-full bg-brand-line"></span>
+                        <span class="mt-1.5 block h-2 w-8/12 rounded-full bg-brand-line"></span>
+                        <span class="mt-1.5 block h-2 w-10/12 rounded-full bg-brand-line"></span>
+                        <span class="mt-3 block h-1.5 overflow-hidden rounded-full bg-brand-line"><span class="sk-gp__timer block h-full rounded-full sk-grad-leaf"></span></span>
+                        <span class="sk-gp__stamp sk-gp__stamp--true absolute end-3 -top-3 rounded-lg border-2 border-leaf bg-leaf-soft px-2 font-display text-sm font-black text-leaf-ink">{{ __('BENAR') }}</span>
+                        <span class="sk-gp__stamp sk-gp__stamp--myth absolute end-3 -top-3 rounded-lg border-2 border-coral bg-coral-soft px-2 font-display text-sm font-black text-coral-ink">{{ __('MITOS') }}</span>
+                    </div>
+                    <div class="absolute inset-x-[14%] bottom-3 grid grid-cols-2 gap-2">
+                        <span class="h-6 rounded-xl bg-white/90"></span>
+                        <span class="h-6 rounded-xl bg-white/55"></span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-4">
+                    <div class="min-w-0 flex-1">
+                        <p class="font-display text-lg font-black text-brand-ink">{{ __('Benar atau Mitos?') }}</p>
+                        <p class="text-sm text-zinc-500">{{ __('Tebak fakta seputar beasiswa, alasannya langsung keluar.') }}</p>
+                        <p class="font-display text-xs font-bold text-zinc-500" x-show="Number(localStorage.getItem('skular.game.best') || 0) > 0" x-cloak>{{ __('Rekor:') }} <span class="num" x-text="localStorage.getItem('skular.game.best')"></span></p>
+                    </div>
+                    <span class="sk-btn-3d sk-btn--teal inline-flex h-10 shrink-0 items-center rounded-2xl px-5 font-display text-sm font-black">{{ __('Main') }}</span>
+                </div>
+            </button>
+
+            {{-- Kuis Beasiswa --}}
+            @if ($quiz !== [])
+                <button type="button" x-on:click="pick('kuis'); start()" data-sfx="none" data-test="game-mode-kuis" class="sk-card group overflow-hidden border-2 border-brand-line bg-white text-left transition-transform duration-200 hover:-translate-y-1">
+                    <div class="sk-gp sk-grad-ocean" aria-hidden="true">
+                        <span class="sk-gp__float absolute end-[7%] top-[14%] grid size-10 place-items-center rounded-2xl bg-white/25 text-white" style="--i: 2"><x-icons.app-icon name="academic-cap" variant="s" class="size-6" /></span>
+                        <div class="absolute inset-x-[10%] top-[12%] rounded-2xl bg-white/95 p-2.5 shadow">
+                            <span class="block h-2 w-10/12 rounded-full bg-brand-line"></span>
+                            <span class="mt-1.5 block h-2 w-6/12 rounded-full bg-brand-line"></span>
+                        </div>
+                        <div class="absolute inset-x-[10%] top-[42%] grid grid-cols-2 gap-1.5">
+                            @foreach ([0, 1, 2, 3] as $opt)
+                                <span @class(['sk-gp__opt relative flex h-7 items-center rounded-xl px-2', 'sk-gp__opt--right bg-leaf-soft ring-2 ring-leaf' => $opt === 2, 'bg-white/85' => $opt !== 2]) style="--i: {{ $opt }}">
+                                    <span class="h-1.5 w-8/12 rounded-full bg-brand-line"></span>
+                                    @if ($opt === 2)
+                                        <span class="sk-gp__check absolute end-1.5 grid size-5 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" variant="m" class="size-3.5" /></span>
+                                    @endif
+                                </span>
+                            @endforeach
+                        </div>
+                        <span class="sk-gp__combo absolute start-[10%] bottom-3 rounded-full bg-tangerine px-2.5 py-0.5 font-display text-xs font-black text-white">{{ __('Kombo 3x') }}</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-4">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-display text-lg font-black text-brand-ink">{{ __('Kuis Beasiswa') }} <span class="ms-1 rounded-full bg-tangerine-soft px-2 py-0.5 align-middle font-display text-[11px] font-black text-tangerine-ink">{{ __('Update otomatis') }}</span></p>
+                            <p class="text-sm text-zinc-500">{{ __('Seberapa kenal kamu sama beasiswanya?') }}</p>
+                        </div>
+                        <span class="sk-btn-3d sk-btn--primary inline-flex h-10 shrink-0 items-center rounded-2xl px-5 font-display text-sm font-black">{{ __('Main') }}</span>
+                    </div>
+                </button>
+            @endif
+        </div>
+        <p class="text-center text-xs text-zinc-400">{{ __('Tombol keyboard saat main: B = Benar, M = Mitos, Enter = lanjut') }}</p>
+    </div>
+
+    <section x-show="phase !== 'start'" x-cloak class="sk-card relative mx-auto w-full max-w-2xl overflow-hidden border-2 border-brand-line bg-white p-5 sm:p-7" data-tour="game-board">
+        <button type="button" x-show="phase === 'end'" x-on:click="phase = 'start'" data-sfx="back" class="mb-3 inline-flex items-center gap-1 font-display text-sm font-bold text-zinc-500 hover:text-brand-ink">
+            <x-icons.app-icon name="arrow-left" class="size-4" /> {{ __('Semua game') }}
+        </button>
         {{-- Play --}}
         <div x-show="phase === 'play'" x-cloak class="flex flex-col gap-5" data-test="game-play-board">
             <div class="flex items-center justify-between gap-3 font-display text-sm font-extrabold">
