@@ -1036,11 +1036,11 @@
    },
    "TF1-L3": {
     "audio": "toefl1-listening-3.mp3",
-    "duration": 27
+    "duration": 26
    },
    "TF1-L4": {
     "audio": "toefl1-listening-4.mp3",
-    "duration": 61
+    "duration": 59
    }
   },
   "questions": {}
