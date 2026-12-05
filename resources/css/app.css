@@ -1910,7 +1910,16 @@ html[data-density='large'] {
     font-size: 115%;
 }
 
-/* Full-screen celebration (resources/js/celebrate.js). */
+/* Full-screen 3D celebration showcase (resources/js/celebrate.js + resources/js/stage-3d.js). */
+.sk-stage3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
 .sk-celebrate {
     position: fixed;
     inset: 0;
@@ -1919,128 +1928,162 @@ html[data-density='large'] {
     place-items: center;
     overflow: hidden;
     padding: 1.5rem;
-    background-color: color-mix(in oklab, var(--color-brand-ink) 82%, transparent);
+    background: radial-gradient(circle at 50% 42%, #132e3f 0%, #07131d 68%, #040a10 100%);
 }
 
 .sk-celebrate.is-leaving {
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transform: scale(1.03);
+    transition: opacity 0.26s ease, transform 0.26s ease;
 }
 
-.sk-celebrate__rays {
+.sk-celebrate__backdrop {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 160vmax;
-    height: 160vmax;
-    margin: -80vmax 0 0 -80vmax;
-    background: repeating-conic-gradient(
-        color-mix(in oklab, var(--color-brand-gold) 22%, transparent) 0deg 9deg,
-        transparent 9deg 22deg
-    );
-    -webkit-mask-image: radial-gradient(circle, black 0%, transparent 55%);
-    mask-image: radial-gradient(circle, black 0%, transparent 55%);
+    inset: 0;
+    background: radial-gradient(circle at 50% 38%, rgba(245, 189, 56, 0.16) 0%, transparent 56%);
     pointer-events: none;
+    z-index: 1;
 }
 
-.sk-celebrate__burst {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 18rem;
-    height: 18rem;
-    margin: -9rem 0 0 -9rem;
-    border-radius: 999px;
-    border: 6px solid var(--color-brand-gold);
-    opacity: 0;
-    pointer-events: none;
-}
-
-.sk-celebrate__bit {
-    position: absolute;
-    top: -12px;
-    width: 9px;
-    height: 14px;
-    border-radius: 2px;
-    opacity: 0;
-    pointer-events: none;
+.sk-celebrate__scene {
+    position: relative;
+    z-index: 2;
+    width: min(26.5rem, 100%);
+    perspective: 1100px;
 }
 
 .sk-celebrate__card {
     position: relative;
     display: flex;
-    width: min(26rem, 100%);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: white;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.sk-celebrate__emblem {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 11.5rem;
+    height: 11.5rem;
+    margin-bottom: -1.75rem;
+    transform: translateZ(46px);
+    pointer-events: none;
+}
+
+.sk-celebrate__emblem-glow {
+    position: absolute;
+    inset: 0.75rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(245, 189, 56, 0.65) 0%, rgba(94, 240, 236, 0.28) 46%, transparent 72%);
+    filter: blur(18px);
+}
+
+.sk-celebrate__emblem-img {
+    position: relative;
+    z-index: 2;
+    width: 11rem;
+    height: 11rem;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(245, 189, 56, 0.35));
+}
+
+.sk-celebrate__panel {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 100%;
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-    text-align: center;
-    color: white;
-}
-
-.sk-celebrate__badge {
-    display: grid;
-    width: 8.5rem;
-    height: 8.5rem;
-    margin-bottom: 0.75rem;
-    place-items: center;
-    border: 6px solid white;
-    border-radius: 999px;
-    color: var(--color-brand-ink);
+    padding: 2.5rem 1.75rem 1.75rem;
+    border-radius: 1.75rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(165deg, rgba(16, 40, 56, 0.82) 0%, rgba(7, 20, 31, 0.9) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     box-shadow:
-        0 10px 0 var(--color-brand-gold-edge),
-        0 0 0 14px color-mix(in oklab, var(--color-brand-gold) 25%, transparent);
+        0 28px 60px -16px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(245, 189, 56, 0.16);
+    transform: translateZ(16px);
 }
 
 .sk-celebrate__eyebrow {
     font-family: var(--font-display);
-    font-size: 0.875rem;
-    font-weight: 800;
-    color: var(--color-brand-gold);
-    letter-spacing: 0.02em;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: var(--color-brand-amber);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
 }
 
 .sk-celebrate__title {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    font-size: clamp(1.65rem, 5.2vw, 2.3rem);
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 1.12;
     color: white;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
 }
 
 .sk-celebrate__text {
-    font-size: 1rem;
+    font-size: 0.95rem;
     line-height: 1.5;
-    color: color-mix(in oklab, white 88%, transparent);
+    color: rgba(255, 255, 255, 0.86);
 }
 
 .sk-celebrate__cta {
-    margin-top: 1rem;
-    min-height: 3rem;
-    padding: 0 2rem;
+    margin-top: 0.9rem;
+    min-height: 3.1rem;
+    padding: 0 2.25rem;
     border-radius: 1rem;
     font-family: var(--font-display);
     font-weight: 900;
+    transform: translateZ(26px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .sk-celebrate {
-        animation: skular-tour-in 0.2s ease-out both;
+        animation: sk-celebrate-fade 0.3s ease-out both;
     }
 
-    .sk-celebrate__bit {
-        animation: skular-celebrate-fall 2.6s cubic-bezier(0.25, 0.6, 0.4, 1) var(--d, 0s) both;
+    .sk-celebrate__emblem {
+        animation: sk-celebrate-emblem-in 0.78s cubic-bezier(0.18, 1.32, 0.34, 1) both;
+    }
+
+    .sk-celebrate__emblem-img {
+        animation: sk-celebrate-emblem-float 3.2s 0.78s ease-in-out infinite;
+    }
+
+    .sk-celebrate__panel {
+        animation: sk-celebrate-panel-in 0.56s 0.12s cubic-bezier(0.2, 1.15, 0.34, 1) both;
     }
 }
 
-@keyframes skular-celebrate-fall {
-    0% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) rotate(0deg);
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(var(--x, 0), 105vh, 0) rotate(var(--r, 360deg));
-    }
+@keyframes sk-celebrate-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes sk-celebrate-emblem-in {
+    0% { opacity: 0; transform: translate3d(0, 36px, -180px) scale(0.32) rotateY(-240deg); }
+    65% { opacity: 1; transform: translate3d(0, -10px, 56px) scale(1.08) rotateY(14deg); }
+    100% { opacity: 1; transform: translate3d(0, 0, 46px) scale(1) rotateY(0deg); }
+}
+
+@keyframes sk-celebrate-emblem-float {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50% { transform: translateY(-9px) rotate(1.5deg); }
+}
+
+@keyframes sk-celebrate-panel-in {
+    0% { opacity: 0; transform: translate3d(0, 32px, -40px) scale(0.92); }
+    100% { opacity: 1; transform: translate3d(0, 0, 16px) scale(1); }
 }
 
 /* Toko page (revisi 2026-12-05): picked plan pops, testimonials scroll as a marquee. Transform/opacity only. */
@@ -2562,24 +2605,58 @@ html[data-density='large'] {
     box-shadow: 0 0 46px 10px color-mix(in oklab, var(--color-coral) 70%, transparent);
 }
 
+.sk-gacha-core-hit {
+    transition: transform 0.08s cubic-bezier(0.2, 1.4, 0.4, 1);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 66%);
+}
+
 .sk-gacha-card {
-    background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--color-brand-amber) 55%, #fff) 0%, var(--color-brand-gold) 58%, var(--color-brand-gold-edge) 100%);
-    box-shadow: 0 0 60px 6px color-mix(in oklab, var(--color-brand-amber) 65%, transparent), 0 8px 0 var(--color-brand-gold-edge);
+    border: 2.5px solid rgba(255, 240, 180, 0.72);
+    background: linear-gradient(155deg, #fff6cf 0%, #f5bd38 34%, #d98218 76%, #7d4108 100%);
+    box-shadow:
+        0 0 65px 8px rgba(245, 189, 56, 0.68),
+        0 12px 0 #8a4b0b,
+        0 26px 48px rgba(0, 0, 0, 0.7),
+        inset 0 2px 0 rgba(255, 255, 255, 0.75);
 }
 
 .sk-gacha-card[data-tier='rare'] {
-    background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--color-brand-teal) 35%, #fff) 0%, var(--color-brand-teal) 70%);
-    box-shadow: 0 0 50px 4px color-mix(in oklab, var(--color-brand-teal) 60%, transparent), 0 8px 0 color-mix(in oklab, var(--color-brand-teal) 60%, var(--color-brand-ink));
+    border-color: rgba(160, 250, 250, 0.72);
+    background: linear-gradient(155deg, #b8fffd 0%, #2899ad 40%, #145368 82%, #0a2d3a 100%);
+    box-shadow:
+        0 0 58px 6px rgba(56, 217, 214, 0.6),
+        0 12px 0 #0c3d4d,
+        0 26px 48px rgba(0, 0, 0, 0.7),
+        inset 0 2px 0 rgba(255, 255, 255, 0.65);
 }
 
 .sk-gacha-card[data-tier='epic'] {
-    background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--color-coral) 35%, #fff) 0%, var(--color-coral) 70%);
-    box-shadow: 0 0 56px 6px color-mix(in oklab, var(--color-coral) 60%, transparent), 0 8px 0 color-mix(in oklab, var(--color-coral) 60%, var(--color-brand-ink));
+    border-color: rgba(255, 200, 210, 0.78);
+    background: linear-gradient(155deg, #ffd1dc 0%, #ff616f 38%, #b8223d 80%, #5c0d20 100%);
+    box-shadow:
+        0 0 62px 8px rgba(255, 97, 111, 0.66),
+        0 12px 0 #7a1428,
+        0 26px 48px rgba(0, 0, 0, 0.7),
+        inset 0 2px 0 rgba(255, 255, 255, 0.68);
 }
 
 .sk-gacha-card[data-tier='zonk'] {
-    background: var(--color-brand-sand, #efe6d8);
-    box-shadow: 0 8px 0 color-mix(in oklab, var(--color-brand-ink) 25%, transparent);
+    border-color: rgba(255, 255, 255, 0.35);
+    background: linear-gradient(155deg, #f3ece1 0%, #d8cfc1 100%);
+    box-shadow: 0 10px 0 rgba(15, 23, 42, 0.45), 0 22px 40px rgba(0, 0, 0, 0.55);
+}
+
+.sk-gacha-holo-foil {
+    background: conic-gradient(
+        from 120deg at 50% 50%,
+        rgba(255, 255, 255, 0) 0deg,
+        rgba(94, 240, 236, 0.28) 65deg,
+        rgba(255, 224, 125, 0.34) 140deg,
+        rgba(255, 118, 165, 0.26) 215deg,
+        rgba(255, 255, 255, 0) 300deg
+    );
+    mix-blend-mode: color-dodge;
+    opacity: 0.72;
 }
 
 .sk-gacha-shine {

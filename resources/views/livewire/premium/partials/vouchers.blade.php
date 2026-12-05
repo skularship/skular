@@ -85,7 +85,39 @@
             timingLocked: false,
             timingLabel: '',
             spinPromise: null,
+            stage3d: null,
             tierOf(p) { return p <= 0 ? 'zonk' : (p >= 12 ? 'legend' : (p >= 10 ? 'epic' : 'rare')) },
+            liveTier() {
+                if (this.phase === 'reveal' || this.phase === 'flash' || this.result !== null) return this.tier;
+                return this.charge >= 75 ? 'legend' : (this.charge >= 40 ? 'epic' : 'rare');
+            },
+            syncStage3D() {
+                this.stage3d?.update?.({
+                    phase: this.phase,
+                    charge: this.charge,
+                    tier: this.liveTier(),
+                    game: this.game,
+                });
+            },
+            mountStage3D() {
+                this.destroyStage3D();
+                this.$nextTick(() => {
+                    const el = document.querySelector('[data-test=gacha-stage]');
+                    if (el && window.skularStage3D) {
+                        this.stage3d = window.skularStage3D.mount(el, {
+                            mode: 'gacha',
+                            phase: this.phase,
+                            charge: this.charge,
+                            tier: this.liveTier(),
+                            game: this.game,
+                        });
+                    }
+                });
+            },
+            destroyStage3D() {
+                this.stage3d?.destroy?.();
+                this.stage3d = null;
+            },
             sleep(ms) { return new Promise((r) => setTimeout(r, this.reduce ? Math.min(ms, 150) : ms)) },
             stopLoops() {
                 clearInterval(this.tapTimer);
@@ -111,11 +143,14 @@
                 this.spinPromise = $wire.spin(this.game);
 
                 if (this.reduce || this.game === 'tebak') {
+                    this.phase = 'charge';
+                    this.mountStage3D();
                     this.runChestOrCharge();
                     return;
                 }
 
                 this.phase = 'play';
+                this.mountStage3D();
                 if (this.game === 'tap') {
                     this.startTapGame();
                 } else if (this.game === 'hold') {
@@ -142,13 +177,8 @@
                 setTimeout(() => this.tapPulse = false, 90);
                 window.skularSfx?.play?.('charge_tick');
                 navigator.vibrate?.(18);
-                window.skularParticles?.burst?.({
-                    count: 10,
-                    speed: 280 + this.charge * 2.4,
-                    life: 0.75,
-                    colors: this.charge >= 70 ? ['--color-brand-amber', '--color-brand-orange', '#fff'] : ['--color-brand-teal-light', '--color-brand-amber'],
-                    shapes: ['diamond', 'circle'],
-                });
+                this.syncStage3D();
+                this.stage3d?.impulse?.(0.95 + this.charge * 0.008);
                 if (this.charge >= 100) {
                     this.finishMiniGame();
                 }
@@ -163,11 +193,13 @@
                     this.lastTs = now;
                     if (this.holding) {
                         this.charge = Math.min(100, this.charge + dt * 42);
+                        this.syncStage3D();
                         const tickGap = Math.max(85, 280 - this.charge * 1.9);
                         if (now - lastTick > tickGap) {
                             lastTick = now;
                             window.skularSfx?.play?.('charge_tick');
                             navigator.vibrate?.(14);
+                            this.stage3d?.impulse?.(0.55);
                         }
                         if (this.charge >= 100) {
                             this.holding = false;
@@ -176,6 +208,7 @@
                         }
                     } else if (this.charge > 0) {
                         this.charge = Math.max(0, this.charge - dt * 26);
+                        this.syncStage3D();
                     }
                     this.holdRaf = requestAnimationFrame(step);
                 };
@@ -190,7 +223,6 @@
                     if (this.phase !== 'play' || this.game !== 'timing' || this.timingLocked) return;
                     const dt = Math.min(0.05, (now - this.lastTs) / 1000);
                     this.lastTs = now;
-                    // Smooth speed curve: slightly faster in center for juicy skill feel
                     const speed = 135;
                     this.needle += this.needleDir * speed * dt;
                     if (this.needle >= 96) { this.needle = 96; this.needleDir = -1; }
@@ -206,21 +238,28 @@
                 const dist = Math.abs(this.needle - 50);
                 if (dist <= 9) {
                     this.timingLabel = 'CRITICAL PERFECT!!';
+                    this.charge = 100;
                     window.skularSfx?.play?.('critical');
                     navigator.vibrate?.([40, 30, 90]);
-                    window.skularParticles?.burst?.({ count: 36, speed: 540, colors: ['--color-brand-amber', '--color-brand-gold', '#fff'], shapes: ['diamond'] });
+                    this.syncStage3D();
+                    this.stage3d?.impulse?.(1.7);
                 } else if (dist <= 20) {
                     this.timingLabel = 'GREAT LOCK!';
+                    this.charge = 65;
                     window.skularSfx?.play?.('select');
                     navigator.vibrate?.(35);
+                    this.syncStage3D();
+                    this.stage3d?.impulse?.(1.1);
                 } else {
                     this.timingLabel = 'LOCKED!';
                     window.skularSfx?.play?.('tap');
+                    this.stage3d?.impulse?.(0.6);
                 }
-                setTimeout(() => this.finishMiniGame(), 680);
+                setTimeout(() => this.finishMiniGame(), 620);
             },
             async runChestOrCharge() {
                 this.phase = 'charge';
+                this.syncStage3D();
                 window.skularSfx?.play?.(this.game === 'tebak' ? 'chest_open' : 'ai');
                 navigator.vibrate?.([30, 60, 30, 60, 30]);
                 await this.sleep(850);
@@ -230,35 +269,27 @@
                 this.stopLoops();
                 if (!alreadyCharging) {
                     this.phase = 'charge';
+                    this.syncStage3D();
                     window.skularSfx?.play?.('ai');
                     navigator.vibrate?.([35, 50, 70]);
                 }
                 await this.spinPromise;
                 this.result = $wire.spin_result ?? 0;
                 this.tier = this.tierOf(this.result);
+                this.syncStage3D();
                 window.skularSfx?.play?.(this.tier === 'zonk' ? 'tap' : 'select');
-                await this.sleep(this.tier === 'legend' ? 1450 : 950);
+                await this.sleep(this.tier === 'legend' ? 1350 : 900);
                 this.phase = 'flash';
+                this.syncStage3D();
                 navigator.vibrate?.(this.tier === 'zonk' ? 20 : [80, 40, 160]);
-                await this.sleep(240);
+                await this.sleep(260);
                 this.phase = 'reveal';
-                if (this.tier !== 'zonk' && !this.reduce) {
-                    const tierColors = this.tier === 'legend'
-                        ? ['--color-brand-amber', '--color-brand-gold', '--color-brand-orange', '#fff']
-                        : (this.tier === 'epic'
-                            ? ['--color-coral', '--color-brand-orange', '--color-brand-amber', '#fff']
-                            : ['--color-brand-teal-light', '--color-brand-teal', '--color-brand-amber', '#fff']);
-                    window.skularParticles?.burst?.({
-                        count: this.tier === 'legend' ? 96 : (this.tier === 'epic' ? 64 : 44),
-                        speed: this.tier === 'legend' ? 740 : 580,
-                        colors: tierColors,
-                        shapes: ['diamond', 'rect', 'circle'],
-                    });
-                }
+                this.syncStage3D();
                 window.skularSfx?.play?.(this.tier === 'zonk' ? 'back' : (this.tier === 'legend' ? 'powerup' : 'unlock'));
             },
             close(applyBoost = false) {
                 this.stopLoops();
+                this.destroyStage3D();
                 const wonPercent = this.tier !== 'zonk' ? this.result : 0;
                 this.open = false;
                 this.phase = 'idle';
@@ -279,7 +310,7 @@
         class="relative overflow-hidden rounded-2xl bg-brand-ink p-4 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14)]"
         data-test="voucher-game"
     >
-        <div class="sk-gacha-rays pointer-events-none absolute -inset-1/2 opacity-55" aria-hidden="true"></div>
+        <div class="sk-gacha-rays pointer-events-none absolute -inset-1/2 opacity-40" aria-hidden="true"></div>
         <div class="relative flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
                 <div>
@@ -315,7 +346,7 @@
                     data-test="spin-gacha"
                 >
                     <span class="font-display text-xl font-black" x-text="game === 'tap' ? 'MULAI TAP CEPAT!' : (game === 'hold' ? 'MULAI TAHAN AURA!' : 'MULAI TEPAT WAKTU!')"></span>
-                    <span class="font-display text-[0.6875rem] font-extrabold opacity-85" x-text="game === 'tap' ? 'Spam tap orb · 1 tiket' : (game === 'hold' ? 'Tahan sampai 100% · 1 tiket' : 'Kunci di zona emas · 1 tiket')"></span>
+                    <span class="font-display text-[0.6875rem] font-extrabold opacity-85" x-text="game === 'tap' ? 'Spam tap kristal 3D · 1 tiket' : (game === 'hold' ? 'Tahan sampai 100% · 1 tiket' : 'Kunci di zona emas · 1 tiket')"></span>
                 </button>
 
                 <div x-cloak x-show="game === 'tebak'" class="flex items-center gap-3">
@@ -355,48 +386,44 @@
             </details>
         </div>
 
-        {{-- Full-screen Interactive Gacha Stage --}}
+        {{-- Full-screen Real-Time 3D Interactive Gacha Stage --}}
         <template x-teleport="body">
-            <div x-cloak x-show="open" class="sk-gacha-stage fixed inset-0 z-[90] flex flex-col items-center justify-center overflow-hidden px-4 text-white" :data-phase="phase" :data-tier="phase === 'reveal' || phase === 'flash' ? tier : (result !== null ? tier : (charge >= 75 ? 'legend' : (charge >= 40 ? 'epic' : 'rare')))" role="dialog" aria-modal="true" aria-label="{{ __('Lucky Draw Skular') }}" data-test="gacha-stage">
-                <div class="sk-gacha-rays pointer-events-none absolute -inset-1/2" aria-hidden="true"></div>
+            <div x-cloak x-show="open" class="sk-gacha-stage fixed inset-0 z-[90] flex flex-col items-center justify-center overflow-hidden px-4 text-white" :data-phase="phase" :data-tier="liveTier()" role="dialog" aria-modal="true" aria-label="{{ __('Lucky Draw Skular') }}" data-test="gacha-stage">
 
-                {{-- PHASE: INTERACTIVE PLAY (Tap Cepat / Tahan Aura / Tepat Waktu) --}}
-                <div x-show="phase === 'play'" class="relative flex w-full max-w-sm flex-col items-center gap-6 text-center">
+                {{-- PHASE: INTERACTIVE PLAY OVER LIVE 3D CRYSTAL CORE --}}
+                <div x-show="phase === 'play'" class="relative z-10 flex w-full max-w-sm flex-col items-center gap-6 text-center">
                     {{-- Mode 1: TAP CEPAT --}}
                     <template x-if="game === 'tap'">
-                        <div class="flex w-full flex-col items-center gap-5">
+                        <div class="flex w-full flex-col items-center justify-between gap-6">
                             <div class="flex items-center gap-3">
-                                <span class="rounded-full bg-brand-amber/20 px-3 py-1 font-display text-xs font-black tracking-widest text-brand-amber">TAP SECEPAT-CEPATNYA!</span>
-                                <span class="num rounded-full bg-white/15 px-3 py-1 font-display text-sm font-black" x-text="tapLeft.toFixed(1) + 's'"></span>
+                                <span class="rounded-full border border-brand-amber/35 bg-brand-ink/70 px-3.5 py-1.5 font-display text-xs font-black tracking-widest text-brand-amber backdrop-blur-md">TAP KRISTAL 3D SECEPATNYA!</span>
+                                <span class="num rounded-full border border-white/20 bg-brand-ink/70 px-3 py-1.5 font-display text-sm font-black backdrop-blur-md" x-text="tapLeft.toFixed(1) + 's'"></span>
                             </div>
 
+                            {{-- Translucent Tactile Hit-Target aligned directly over the live 3D icosahedron crystal! --}}
                             <button
                                 type="button"
                                 x-on:pointerdown.prevent="hitTap()"
                                 data-sfx="none"
-                                class="sk-gacha-orb-wrap relative grid size-48 cursor-pointer place-items-center select-none focus:outline-none"
-                                :style="`transform: scale(${tapPulse ? 0.9 : (1 + charge * 0.0022)})`"
+                                class="sk-gacha-core-hit relative grid size-56 cursor-pointer place-items-center rounded-full select-none focus:outline-none"
+                                :style="`transform: scale(${tapPulse ? 0.91 : 1})`"
                             >
-                                <span class="sk-gacha-ring sk-gacha-ring--1" :style="`animation-duration: ${Math.max(0.55, 2.2 - charge * 0.016)}s`"></span>
-                                <span class="sk-gacha-ring sk-gacha-ring--2" :style="`animation-duration: ${Math.max(0.75, 3.0 - charge * 0.02)}s`"></span>
-                                <span class="sk-gacha-orb grid size-36 place-items-center rounded-full font-display text-3xl font-black text-brand-ink transition-transform duration-75" :data-tier="charge >= 75 ? 'legend' : (charge >= 40 ? 'epic' : 'rare')">
-                                    <span class="num" x-text="Math.round(charge) + '%'"></span>
-                                </span>
+                                <span class="num rounded-full border border-white/30 bg-brand-ink/55 px-4 py-1.5 font-display text-2xl font-black text-white shadow-[0_0_24px_rgba(0,0,0,0.6)] backdrop-blur-md" x-text="Math.round(charge) + '%'"></span>
                             </button>
 
-                            <div class="w-full">
+                            <div class="w-full rounded-2xl border border-white/15 bg-brand-ink/65 p-3.5 backdrop-blur-md">
                                 <div class="h-3.5 w-full overflow-hidden rounded-full bg-white/15 p-0.5">
-                                    <div class="h-full rounded-full sk-grad-sunrise transition-all duration-75" :style="`width: ${charge}%`"></div>
+                                    <div class="h-full rounded-full sk-grad-sunrise shadow-[0_0_18px_rgba(245,189,56,0.75)] transition-all duration-75" :style="`width: ${charge}%`"></div>
                                 </div>
-                                <p class="mt-2 font-display text-sm font-black text-brand-amber" x-text="charge >= 80 ? 'OVERDRIVE!! SEDIKIT LAGI!!' : (charge >= 40 ? 'MAKIN PANAS! GAS TERUS!' : 'TAP ORB-NYA BERKALI-KALI!')"></p>
+                                <p class="mt-2 font-display text-xs font-black tracking-wide text-brand-amber" x-text="charge >= 80 ? 'OVERDRIVE!! SEDIKIT LAGI!!' : (charge >= 40 ? 'ENERGI MEMUNCAK! GAS TERUS!' : 'TAP KRISTALNYA BERKALI-KALI!')"></p>
                             </div>
                         </div>
                     </template>
 
                     {{-- Mode 2: TAHAN AURA --}}
                     <template x-if="game === 'hold'">
-                        <div class="flex w-full flex-col items-center gap-5">
-                            <span class="rounded-full bg-brand-teal/35 px-3.5 py-1 font-display text-xs font-black tracking-widest text-brand-amber">TAHAN TERUS SAMPAI PENUH 100%!</span>
+                        <div class="flex w-full flex-col items-center gap-6">
+                            <span class="rounded-full border border-brand-teal-light/40 bg-brand-ink/70 px-3.5 py-1.5 font-display text-xs font-black tracking-widest text-brand-amber backdrop-blur-md">TAHAN KRISTAL SAMPAI 100%!</span>
 
                             <button
                                 type="button"
@@ -405,25 +432,20 @@
                                 x-on:pointerleave="holding = false"
                                 x-on:pointercancel="holding = false"
                                 data-sfx="none"
-                                class="sk-gacha-orb-wrap relative grid size-52 cursor-pointer place-items-center select-none touch-none focus:outline-none"
+                                class="sk-gacha-core-hit relative grid size-56 cursor-pointer place-items-center rounded-full select-none touch-none focus:outline-none"
                                 :class="holding && 'sk-gacha-tremble'"
-                                :style="`transform: scale(${1 + charge * 0.0028})`"
                             >
-                                <span class="sk-gacha-ring sk-gacha-ring--1" :style="`animation-duration: ${holding ? Math.max(0.45, 1.8 - charge * 0.013) : 3.2}s`"></span>
-                                <span class="sk-gacha-ring sk-gacha-ring--2" :style="`animation-duration: ${holding ? Math.max(0.6, 2.4 - charge * 0.017) : 4.2}s`"></span>
-                                <span class="sk-gacha-orb grid size-36 place-items-center rounded-full font-display font-black text-brand-ink" :data-tier="charge >= 75 ? 'legend' : (charge >= 40 ? 'epic' : 'rare')">
-                                    <span class="flex flex-col items-center">
-                                        <span class="num text-3xl leading-none" x-text="Math.round(charge) + '%'"></span>
-                                        <span class="mt-1 text-[10px] tracking-widest uppercase" x-text="holding ? 'MENGISI…' : 'TAHAN'"></span>
-                                    </span>
+                                <span class="flex flex-col items-center rounded-2xl border border-white/25 bg-brand-ink/60 px-5 py-2 backdrop-blur-md">
+                                    <span class="num font-display text-3xl leading-none font-black text-white" x-text="Math.round(charge) + '%'"></span>
+                                    <span class="mt-1 font-display text-[10px] font-black tracking-widest text-brand-amber uppercase" x-text="holding ? 'MENGISI…' : 'TAHAN'"></span>
                                 </span>
                             </button>
 
-                            <div class="w-full">
+                            <div class="w-full rounded-2xl border border-white/15 bg-brand-ink/65 p-3.5 backdrop-blur-md">
                                 <div class="h-3.5 w-full overflow-hidden rounded-full bg-white/15 p-0.5">
-                                    <div class="h-full rounded-full sk-grad-sunrise" :style="`width: ${charge}%`"></div>
+                                    <div class="h-full rounded-full sk-grad-sunrise shadow-[0_0_18px_rgba(245,189,56,0.75)]" :style="`width: ${charge}%`"></div>
                                 </div>
-                                <p class="mt-2 font-display text-xs font-bold text-white/75" x-text="holding ? (charge >= 75 ? 'AURA MAKSIMAL! TAHAN DIKIT LAGI!' : 'Rasain energinya naik… jangan lepas!') : 'Tekan dan tahan orb (atau tombol Spasi)'"></p>
+                                <p class="mt-2 font-display text-xs font-bold text-white/80" x-text="holding ? (charge >= 75 ? 'AURA MAKSIMAL! TAHAN DIKIT LAGI!' : 'Rasain pusaran energinya naik… jangan lepas!') : 'Tekan & tahan kristal 3D (atau tombol Spasi)'"></p>
                             </div>
                         </div>
                     </template>
@@ -431,79 +453,69 @@
                     {{-- Mode 3: TEPAT WAKTU (CRITICAL TIMING LOCK) --}}
                     <template x-if="game === 'timing'">
                         <div class="flex w-full flex-col items-center gap-6">
-                            <span class="rounded-full bg-brand-amber/20 px-3.5 py-1 font-display text-xs font-black tracking-widest text-brand-amber">PENCET PAS DI ZONA EMAS!</span>
+                            <span class="rounded-full border border-brand-amber/35 bg-brand-ink/70 px-3.5 py-1.5 font-display text-xs font-black tracking-widest text-brand-amber backdrop-blur-md">KUNCI PAS DI ZONA EMAS!</span>
 
-                            <div class="sk-gacha-orb-wrap" aria-hidden="true">
-                                <span class="sk-gacha-ring sk-gacha-ring--1"></span>
-                                <div class="sk-gacha-orb grid size-32 place-items-center rounded-full" :data-tier="timingLabel.includes('CRITICAL') ? 'legend' : 'rare'">
-                                    <x-icons.diamond class="size-14" />
-                                </div>
-                            </div>
+                            <div class="h-44 w-44" aria-hidden="true"></div>
 
                             {{-- Timing Bar with Gold Sweet Spot --}}
-                            <div class="w-full">
+                            <div class="w-full rounded-2xl border border-white/15 bg-brand-ink/70 p-4 backdrop-blur-md">
                                 <div class="relative h-9 w-full overflow-hidden rounded-full border-2 border-white/25 bg-white/10 shadow-inner">
-                                    {{-- Great zone --}}
                                     <div class="absolute inset-y-0 left-[30%] w-[40%] bg-brand-teal/45"></div>
-                                    {{-- Critical Gold sweet spot --}}
                                     <div class="absolute inset-y-0 left-[41%] w-[18%] sk-grad-sunrise shadow-[0_0_24px_var(--color-brand-amber)]"></div>
-                                    {{-- Moving glowing needle --}}
                                     <div
                                         class="absolute top-0 bottom-0 w-2.5 -translate-x-1/2 rounded-full bg-white shadow-[0_0_18px_#fff,0_0_8px_var(--color-brand-amber)]"
                                         :style="`left: ${needle}%`"
                                     ></div>
                                 </div>
-                                <p class="mt-2 min-h-6 font-display text-lg font-black text-brand-amber" x-text="timingLabel || 'Tunggu jarum masuk tengah…'"></p>
+                                <p class="mt-2.5 min-h-6 font-display text-base font-black text-brand-amber" x-text="timingLabel || 'Tunggu jarum masuk tengah…'"></p>
+                                <button
+                                    type="button"
+                                    x-on:pointerdown.prevent="lockTiming()"
+                                    :disabled="timingLocked"
+                                    data-sfx="none"
+                                    class="sk-btn-3d sk-btn--primary sk-cta-shine mt-3 min-h-13 w-full rounded-2xl font-display text-lg font-black"
+                                >{{ __('KUNCI SEKARANG!') }}</button>
                             </div>
-
-                            <button
-                                type="button"
-                                x-on:pointerdown.prevent="lockTiming()"
-                                :disabled="timingLocked"
-                                data-sfx="none"
-                                class="sk-btn-3d sk-btn--primary sk-cta-shine min-h-14 w-full rounded-2xl font-display text-lg font-black"
-                            >{{ __('KUNCI SEKARANG!') }}</button>
                         </div>
                     </template>
                 </div>
 
-                {{-- PHASE: SUSPENSE CHARGE / CHEST OPENING --}}
-                <div x-show="phase === 'charge'" class="relative flex flex-col items-center gap-8">
-                    <p class="font-display text-sm font-black tracking-[0.3em] text-brand-amber" x-text="result === null ? (game === 'tebak' ? 'MEMBUKA PETI…' : 'MENGISI ENERGI…') : (tier === 'legend' ? 'AURA EMAS?!' : 'HAMPIR PECAH…')"></p>
-                    <div class="sk-gacha-orb-wrap" aria-hidden="true">
-                        <span class="sk-gacha-ring sk-gacha-ring--1"></span>
-                        <span class="sk-gacha-ring sk-gacha-ring--2"></span>
+                {{-- PHASE: SUSPENSE CHARGE / 3D CHEST OPENING --}}
+                <div x-show="phase === 'charge'" class="relative z-10 flex flex-col items-center gap-8">
+                    <p class="rounded-full border border-brand-amber/35 bg-brand-ink/65 px-4 py-1.5 font-display text-xs font-black tracking-[0.26em] text-brand-amber backdrop-blur-md" x-text="result === null ? (game === 'tebak' ? 'MEMBUKA PETI 3D…' : 'MENGISI ENERGI…') : (tier === 'legend' ? 'AURA EMAS LEGENDARIS!!' : 'HAMPIR PECAH…')"></p>
+                    <div class="relative grid size-52 place-items-center" aria-hidden="true">
                         <template x-if="game === 'tebak'">
-                            <img src="{{ asset('images/3d/lucky-chest.webp') }}" alt="" width="220" height="220" class="sk-gacha-tremble relative z-10 size-44 object-contain drop-shadow-[0_0_35px_rgba(242,201,76,0.85)]" />
-                        </template>
-                        <template x-if="game !== 'tebak'">
-                            <div class="sk-gacha-orb size-36 rounded-full" :data-tier="result === null ? 'rare' : tier"></div>
+                            <img src="{{ asset('images/3d/lucky-chest.webp') }}" alt="" width="240" height="240" class="sk-gacha-tremble relative z-10 size-48 object-contain drop-shadow-[0_0_45px_rgba(245,189,56,0.9)]" />
                         </template>
                     </div>
-                    <p class="font-display text-xs font-bold text-white/60">{{ __('Tahan napas…') }}</p>
+                    <p class="font-display text-xs font-bold tracking-widest text-white/70 uppercase">{{ __('Tahan napas…') }}</p>
                 </div>
 
                 {{-- PHASE: WHITE IMPACT FLASH --}}
-                <div x-show="phase === 'flash'" class="sk-gacha-flash pointer-events-none absolute inset-0 bg-white" aria-hidden="true"></div>
+                <div x-show="phase === 'flash'" class="sk-gacha-flash pointer-events-none absolute inset-0 z-20 bg-white" aria-hidden="true"></div>
 
-                {{-- PHASE: 3D HOLOGRAPHIC FOIL CARD REVEAL --}}
-                <div x-show="phase === 'reveal'" class="relative flex flex-col items-center gap-5 px-6 text-center">
-                    <p class="sk-gacha-title font-display text-3xl font-black tracking-wide sm:text-4xl" :class="tier === 'legend' ? 'text-brand-amber' : (tier === 'epic' ? 'text-coral' : (tier === 'rare' ? 'text-white' : 'text-white/70'))" x-text="({ zonk: 'Zonk!', rare: 'RARE!', epic: 'EPIC!!', legend: 'LEGENDARY!!!' })[tier]"></p>
+                {{-- PHASE: BEVELED 3D HOLOGRAPHIC FOIL CARD REVEAL --}}
+                <div x-show="phase === 'reveal'" class="relative z-10 flex flex-col items-center gap-5 px-6 text-center">
+                    <p class="sk-gacha-title font-display text-3xl font-black tracking-wider sm:text-4xl" :class="tier === 'legend' ? 'text-brand-amber' : (tier === 'epic' ? 'text-coral' : (tier === 'rare' ? 'text-white' : 'text-white/70'))" x-text="({ zonk: 'Zonk!', rare: 'RARE!', epic: 'EPIC!!', legend: 'LEGENDARY!!!' })[tier]"></p>
                     <div class="sk-gacha-card-scene">
-                        <div class="sk-gacha-card-3d sk-gacha-card-flip-in" x-tilt:holo="13">
-                            <div class="sk-gacha-card sk-gacha-card-face relative flex h-56 w-44 flex-col items-center justify-center gap-1 overflow-hidden rounded-[24px]" :data-tier="tier" :class="tier === 'zonk' ? 'text-brand-ink' : 'text-white'">
+                        <div class="sk-gacha-card-3d sk-gacha-card-flip-in" x-tilt:holo="15">
+                            <div class="sk-gacha-card sk-gacha-card-face relative flex h-64 w-48 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[26px]" :data-tier="tier" :class="tier === 'zonk' ? 'text-brand-ink' : 'text-white'">
+                                <span class="sk-gacha-holo-foil pointer-events-none absolute inset-0" x-show="tier !== 'zonk'" aria-hidden="true"></span>
                                 <span class="sk-gacha-shine pointer-events-none absolute inset-0" x-show="tier !== 'zonk'" aria-hidden="true"></span>
-                                <span class="sk-z-1 font-display text-xs font-black tracking-widest opacity-85" x-text="tier === 'zonk' ? 'COBA LAGI' : 'DISKON'"></span>
-                                <span class="sk-z-2 num font-display text-6xl font-black" x-text="tier === 'zonk' ? ':(' : result + '%'"></span>
-                                <span class="sk-z-1 font-display text-[0.6875rem] font-black" x-show="tier !== 'zonk'">{{ __('TAMBAHAN · STACK') }}</span>
+                                <img x-show="tier === 'legend'" src="{{ asset('images/3d/celebrate-trophy.webp') }}" alt="" width="64" height="64" class="sk-z-1 -mt-1 size-14 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)]" />
+                                <img x-show="tier === 'epic'" src="{{ asset('images/3d/celebrate-fire.webp') }}" alt="" width="64" height="64" class="sk-z-1 -mt-1 size-13 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)]" />
+                                <img x-show="tier === 'rare'" src="{{ asset('images/3d/celebrate-sparkles.webp') }}" alt="" width="64" height="64" class="sk-z-1 -mt-1 size-13 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)]" />
+                                <span class="sk-z-1 font-display text-[11px] font-black tracking-[0.2em] uppercase opacity-90" x-text="tier === 'zonk' ? 'COBA LAGI' : 'DISKON'"></span>
+                                <span class="sk-z-2 num font-display text-6xl leading-none font-black drop-shadow-[0_4px_10px_rgba(0,0,0,0.32)]" x-text="tier === 'zonk' ? ':(' : result + '%'"></span>
+                                <span class="sk-z-1 rounded-full bg-black/20 px-2.5 py-0.5 font-display text-[0.65rem] font-black tracking-wider backdrop-blur-sm" x-show="tier !== 'zonk'">{{ __('TAMBAHAN · STACK') }}</span>
                             </div>
-                            <div class="sk-gacha-card-back grid place-items-center rounded-[24px]" aria-hidden="true">
-                                <x-icons.diamond class="size-16" :glint="false" />
+                            <div class="sk-gacha-card-back grid place-items-center rounded-[26px]" aria-hidden="true">
+                                <img src="{{ asset('images/3d/pro-emblem.webp') }}" alt="" width="96" height="96" class="size-24 object-contain" />
                             </div>
                         </div>
                     </div>
-                    <p class="max-w-xs text-sm text-white/80" x-text="tier === 'zonk' ? 'Belum hoki kali ini. Tiketmu masih ada? Coba mode gacha lain!' : 'Kepasang otomatis & siap memecah harga lama jadi makin hemat! Berlaku {{ (int) config('voucher.spin_valid_hours', 3) }} jam.'"></p>
-                    <div class="flex flex-wrap justify-center gap-2">
+                    <p class="max-w-xs rounded-2xl border border-white/10 bg-brand-ink/60 px-4 py-2.5 text-sm text-white/85 backdrop-blur-md" x-text="tier === 'zonk' ? 'Belum hoki kali ini. Tiketmu masih ada? Coba mode gacha lain!' : 'Kepasang otomatis & siap memecah harga lama jadi makin hemat! Berlaku {{ (int) config('voucher.spin_valid_hours', 3) }} jam.'"></p>
+                    <div class="flex flex-wrap justify-center gap-2.5">
                         <x-actions.button type="button" x-on:click="close(true)" x-show="tier !== 'zonk'" data-sfx="next">{{ __('Pasang & pecahkan harga!') }}</x-actions.button>
                         <x-actions.button type="button" variant="outline" x-on:click="close(false)" data-sfx="back">{{ __('Tutup') }}</x-actions.button>
                     </div>
