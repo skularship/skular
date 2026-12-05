@@ -58,9 +58,22 @@ def speak(text, voice, path):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def duration_of(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                         capture_output=True, text=True).stdout.strip()
+    return int(round(float(out)))
+
+
 def audio(transcript, filename, pause=0.45):
-    """Render "SPEAKER: text" lines to one mp3 in media/, return its duration in seconds."""
+    """Render "SPEAKER: text" lines to one mp3 in media/, return its duration in seconds.
+
+    An existing file is kept (it may be a real recording, see docs/listening-audio-brief.md); set
+    SKULAR_TTS=force to render the synthetic voice again.
+    """
     os.makedirs(MEDIA, exist_ok=True)
+    existing = os.path.join(MEDIA, filename)
+    if os.path.isfile(existing) and os.environ.get('SKULAR_TTS') != 'force':
+        return duration_of(existing)
     tmp = tempfile.mkdtemp()
     parts, rate = [], 16000
     for i, line in enumerate([l for l in transcript.split('\n') if l.strip()]):
@@ -87,9 +100,7 @@ def audio(transcript, filename, pause=0.45):
     out = os.path.join(MEDIA, filename)
     subprocess.run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', listfile, '-ac', '1', '-b:a', '40k', out],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out],
-                         capture_output=True, text=True).stdout.strip()
-    return int(round(float(dur)))
+    return duration_of(out)
 
 
 def save(name, data):

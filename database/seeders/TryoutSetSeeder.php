@@ -145,15 +145,22 @@ class TryoutSetSeeder extends Seeder
     }
 
     /**
-     * Copy one media file once and return its path on the disk.
+     * Copy one media file and return its path on the disk. A file replaced in the repository (for example a new
+     * Listening recording under the same name) is copied again; an unchanged one is left alone.
      */
     private function put(Filesystem $disk, string $file): string
     {
         $target = 'tryout/sets/'.$file;
         $source = base_path(self::DATA_DIR.'/media/'.$file);
 
-        if (! $disk->exists($target) && is_file($source)) {
-            $disk->put($target, (string) file_get_contents($source));
+        if (! is_file($source)) {
+            return $target;
+        }
+
+        $contents = (string) file_get_contents($source);
+
+        if (! $disk->exists($target) || md5((string) $disk->get($target)) !== md5($contents)) {
+            $disk->put($target, $contents);
         }
 
         return $target;
