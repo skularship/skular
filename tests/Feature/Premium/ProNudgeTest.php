@@ -57,6 +57,11 @@ it('shows the code in the pop-up and lets the mentee close it', function (): voi
         ->assertDontSeeHtml('data-test="pro-nudge-card"');
 });
 
+it('stays quiet on first-time profiling', function (): void {
+    $this->actingAs($this->mentee)->get(route('profiling'))->assertOk()->assertDontSeeHtml('skular.nudge.last');
+    $this->actingAs($this->mentee)->get(route('dashboard'))->assertOk()->assertSeeHtml('skular.nudge.last');
+});
+
 it('builds promo slides with the gacha offer only for non-Pro mentees', function (): void {
     $kinds = fn (User $user): array => array_column(app(PromoBannerServiceInterface::class)->slides($user), 'kind');
 

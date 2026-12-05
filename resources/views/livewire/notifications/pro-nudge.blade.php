@@ -1,4 +1,4 @@
-{{-- Pro nudge pop-up (App\Livewire\Notifications\ProNudge, revisi 2026-12-07), non-Pro mentees only, never on Toko.
+{{-- Pro nudge pop-up (App\Livewire\Notifications\ProNudge, revisi 2026-12-07), non-Pro mentees only, never on Toko, profiling or a timed test runner. It sits above the report button (quick-report).
      The browser keeps the clock in localStorage (skular.nudge.last) so the interval survives page changes, and asks
      after a full-screen celebration closes (skular:celebrate-closed, i.e. a finished step). The code, its percent and
      expiry come from the server. Data: $offer, $active, $interval_ms. --}}
@@ -26,7 +26,7 @@
 >
     @if ($active && $offer)
         <aside
-            class="sk-pop-in fixed end-3 bottom-24 z-40 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-[24px] bg-navy text-white shadow-[0_6px_0_var(--color-brand-line),0_24px_60px_-20px_rgb(9_9_11/0.5)] lg:end-6 lg:bottom-6"
+            class="sk-pop-in fixed end-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+9rem)] z-40 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-[24px] bg-navy text-white shadow-[0_6px_0_var(--color-brand-line),0_24px_60px_-20px_rgb(9_9_11/0.5)] lg:end-6 lg:bottom-[5.5rem]"
             role="dialog"
             aria-label="{{ __('Diskon Pro buat kamu') }}"
             wire:key="nudge-{{ $offer['code'] }}"
