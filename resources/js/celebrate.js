@@ -1,14 +1,15 @@
 /**
- * Full-screen celebration (revisi 2026-12-05): a game-like "you got it!" moment after a long task (an experience,
- * a step, profiling, a purchase, a new best score). Livewire components dispatch `celebrate` with a title, a few
- * short lines and a badge (App\Livewire\Concerns\CelebratesSmallWins::celebrate()); front-end code calls
- * `window.skularCelebrate({ title, lines, badge, cta })`.
+ * Full-screen 3D celebration showcase (revisi 2026-12-11): a studio-grade 3D victory moment after a major milestone
+ * (an experience, a step, profiling, a purchase, a new best score). Combines:
+ *  - Real-time 60fps 3D stage canvas (window.skularStage3D): volumetric god-rays, orbiting 3D gyro-rings,
+ *    depth-sorted faceted 3D crystals, twisting 3D metallic ribbons, and tilted 3D shockwaves.
+ *  - Blender Cycles PBR 3D studio emblems (/images/3d/celebrate-*.webp) floating in a pointer-reactive 3D pedestal.
+ *  - Sleek dark-glass 3D plinth with pointer tilt and elastic spring choreography.
  *
- * Like small wins, a celebration that is followed by wire:navigate is kept in sessionStorage for a moment and shown
- * on the next page; a full page load reads a server-flashed celebration from [data-celebrate-flash]
- * (CelebratesSmallWins::celebrateNextPage()). Rays, burst, badge pop and confetti are transform/opacity animations in app.css
- * (.sk-celebrate*), all switched off by prefers-reduced-motion. The overlay never opens on first page load.
+ * Preserves all wire:navigate sessionStorage carry-over, [data-celebrate-flash] hydration, `data-test` hooks,
+ * `skular:celebrate-closed` event, and degrades cleanly under `prefers-reduced-motion: reduce`.
  */
+import { prefersReducedMotion } from './motion';
 
 /** sessionStorage key of a celebration that should survive the next wire:navigate. @type {string} */
 const STORAGE_KEY = 'skular.celebrate';
@@ -16,26 +17,29 @@ const STORAGE_KEY = 'skular.celebrate';
 /** How long a stored celebration may wait for the next page (ms). @type {number} */
 const CARRY_MS = 6000;
 
-/** Confetti colours: brand tokens only. @type {string[]} */
-const BITS = ['--color-brand-gold', '--color-brand-orange', '--color-brand-teal', '--color-leaf', '--color-brand-amber', '--color-coral'];
-
-/** Solid heroicon paths for the badge. @type {Record<string, string[]>} */
-const ICONS = {
-    trophy: ['M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 0 0-.584.859 6.753 6.753 0 0 0 6.138 5.6 6.73 6.73 0 0 0 2.743 1.346A6.707 6.707 0 0 1 9.279 15H8.54c-1.036 0-1.875.84-1.875 1.875V19.5h-.75a2.25 2.25 0 0 0-2.25 2.25c0 .414.336.75.75.75h15a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-2.25-2.25h-.75v-2.625c0-1.036-.84-1.875-1.875-1.875h-.739a6.706 6.706 0 0 1-1.112-3.173 6.73 6.73 0 0 0 2.743-1.347 6.753 6.753 0 0 0 6.139-5.6.75.75 0 0 0-.585-.858 47.077 47.077 0 0 0-3.07-.543V2.62a.75.75 0 0 0-.658-.744 49.22 49.22 0 0 0-6.093-.377c-2.063 0-4.096.128-6.093.377a.75.75 0 0 0-.657.744Zm0 2.629c0 1.196.312 2.32.857 3.294A5.266 5.266 0 0 1 3.16 5.337a45.6 45.6 0 0 1 2.006-.343v.256Zm13.5 0v-.256c.674.1 1.343.214 2.006.343a5.265 5.265 0 0 1-2.863 3.207 6.72 6.72 0 0 0 .857-3.294Z'],
-    star: ['M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z'],
-    gift: ['M9.375 3a1.875 1.875 0 0 0 0 3.75h1.875v4.5H3.375A1.875 1.875 0 0 1 1.5 9.375v-.75c0-1.036.84-1.875 1.875-1.875h3.193A3.375 3.375 0 0 1 12 2.753a3.375 3.375 0 0 1 5.432 3.997h3.943c1.035 0 1.875.84 1.875 1.875v.75c0 1.036-.84 1.875-1.875 1.875H12.75v-4.5h1.875a1.875 1.875 0 1 0-1.875-1.875V6.75h-1.5V4.875C11.25 3.839 10.41 3 9.375 3ZM11.25 12.75H3v6.75a2.25 2.25 0 0 0 2.25 2.25h6v-9ZM12.75 12.75v9h6.75a2.25 2.25 0 0 0 2.25-2.25v-6.75h-9Z'],
-    fire: ['M12.963 2.286a.75.75 0 0 0-1.071-.136 9.742 9.742 0 0 0-3.539 6.176 7.547 7.547 0 0 1-1.705-1.715.75.75 0 0 0-1.152-.082A9 9 0 1 0 15.68 4.534a7.46 7.46 0 0 1-2.717-2.248ZM15.75 14.25a3.75 3.75 0 1 1-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 0 1 1.925-3.546 3.75 3.75 0 0 1 3.255 3.718Z'],
-    sparkles: ['M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z'],
+/** Blender PBR 3D studio renders mapped by badge key. @type {Record<string, {src: string, theme: string}>} */
+const BADGE_ASSETS = {
+    trophy: { src: '/images/3d/celebrate-trophy.webp', theme: 'gold' },
+    star: { src: '/images/3d/celebrate-star.webp', theme: 'gold' },
+    gift: { src: '/images/3d/celebrate-gift.webp', theme: 'rare' },
+    fire: { src: '/images/3d/celebrate-fire.webp', theme: 'epic' },
+    sparkles: { src: '/images/3d/celebrate-sparkles.webp', theme: 'rare' },
 };
 
 /**
- * Build and show the overlay.
+ * Build and show the full-screen 3D celebration overlay.
  *
  * @param {{title?: string, lines?: string[], badge?: string, cta?: string, eyebrow?: string}} data
  * @returns {void}
  */
 function render(data) {
-    document.querySelectorAll('.sk-celebrate').forEach((element) => element.remove());
+    document.querySelectorAll('.sk-celebrate').forEach((element) => {
+        element._skCleanup?.();
+        element.remove();
+    });
+
+    const badgeKey = BADGE_ASSETS[data.badge ?? 'trophy'] ? (data.badge ?? 'trophy') : 'trophy';
+    const asset = BADGE_ASSETS[badgeKey];
 
     const overlay = document.createElement('div');
     overlay.className = 'sk-celebrate';
@@ -43,25 +47,48 @@ function render(data) {
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', data.title ?? '');
     overlay.dataset.test = 'celebrate';
+    overlay.dataset.theme = asset.theme;
 
-    const rays = document.createElement('div');
-    rays.className = 'sk-celebrate__rays';
-    const burst = document.createElement('div');
-    burst.className = 'sk-celebrate__burst';
-    const burst2 = document.createElement('div');
-    burst2.className = 'sk-celebrate__burst sk-celebrate__burst--secondary';
-    overlay.append(rays, burst, burst2);
+    // Mount real-time 60fps 3D stage canvas behind everything.
+    const stage3d = window.skularStage3D?.mount?.(overlay, {
+        mode: 'celebrate',
+        theme: asset.theme,
+    });
 
-    // 3D-projected physics confetti cannons (auto-disabled under prefers-reduced-motion).
-    window.skularParticles?.celebrateBurst?.({ count: 64, colors: BITS });
+    // Fallback subtle ambient vignette for reduced-motion users (when 3D canvas is off).
+    const backdrop = document.createElement('div');
+    backdrop.className = 'sk-celebrate__backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    overlay.appendChild(backdrop);
+
+    // 3D Floating Hero Showcase Wrapper (pointer-reactive tilt!)
+    const scene = document.createElement('div');
+    scene.className = 'sk-celebrate__scene';
 
     const card = document.createElement('div');
     card.className = 'sk-celebrate__card';
 
-    const badge = document.createElement('div');
-    badge.className = 'sk-celebrate__badge sk-grad-sunrise';
-    const paths = ICONS[data.badge ?? 'trophy'] ?? ICONS.trophy;
-    badge.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64" aria-hidden="true">${paths.map((d) => `<path fill-rule="evenodd" clip-rule="evenodd" d="${d}"/>`).join('')}</svg>`;
+    // 3D Floating Blender PBR Emblem + Ambient Halo Pedestal
+    const emblemWrap = document.createElement('div');
+    emblemWrap.className = 'sk-celebrate__emblem';
+
+    const halo = document.createElement('span');
+    halo.className = 'sk-celebrate__emblem-glow';
+    halo.setAttribute('aria-hidden', 'true');
+
+    const img = document.createElement('img');
+    img.src = asset.src;
+    img.alt = '';
+    img.width = 220;
+    img.height = 220;
+    img.decoding = 'async';
+    img.className = 'sk-celebrate__emblem-img';
+
+    emblemWrap.append(halo, img);
+
+    // Sleek Dark-Glass 3D Info Plinth
+    const panel = document.createElement('div');
+    panel.className = 'sk-celebrate__panel';
 
     const eyebrow = document.createElement('p');
     eyebrow.className = 'sk-celebrate__eyebrow sk-celebrate__line';
@@ -73,34 +100,69 @@ function render(data) {
     title.style.setProperty('--i', '1');
     title.textContent = data.title ?? '';
 
-    card.append(badge, eyebrow, title);
+    panel.append(eyebrow, title);
 
     (Array.isArray(data.lines) ? data.lines : []).slice(0, 3).forEach((line, index) => {
         const text = document.createElement('p');
         text.className = 'sk-celebrate__text sk-celebrate__line';
         text.style.setProperty('--i', String(index + 2));
         text.textContent = line;
-        card.appendChild(text);
+        panel.appendChild(text);
     });
 
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'sk-btn-3d sk-btn--primary sk-celebrate__cta sk-celebrate__line';
+    button.className = 'sk-btn-3d sk-btn--primary sk-cta-shine sk-celebrate__cta sk-celebrate__line';
     button.style.setProperty('--i', '5');
     button.dataset.sfx = 'next';
     button.dataset.test = 'celebrate-close';
     button.textContent = data.cta ?? 'Gas lanjut!';
-    card.appendChild(button);
+    panel.appendChild(button);
 
-    overlay.appendChild(card);
+    card.append(emblemWrap, panel);
+    scene.appendChild(card);
+    overlay.appendChild(scene);
     document.body.appendChild(overlay);
 
+    // Interactive 3D Pointer Tilt on the showcase card + 3D emblem parallax depth!
+    let tiltRaf = 0;
+    let curRx = 0, curRy = 0, tgtRx = 0, tgtRy = 0;
+    const onPointerMove = (e) => {
+        const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        tgtRy = nx * 9;
+        tgtRx = -ny * 7;
+    };
+    const animateTilt = () => {
+        curRx += (tgtRx - curRx) * 0.1;
+        curRy += (tgtRy - curRy) * 0.1;
+        card.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+        tiltRaf = window.requestAnimationFrame(animateTilt);
+    };
+    if (!prefersReducedMotion()) {
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        tiltRaf = window.requestAnimationFrame(animateTilt);
+    }
+
+    const cleanup = () => {
+        window.cancelAnimationFrame(tiltRaf);
+        window.removeEventListener('pointermove', onPointerMove);
+        document.removeEventListener('keydown', onKey);
+        stage3d?.destroy?.();
+    };
+    overlay._skCleanup = cleanup;
+
+    let closing = false;
     const close = () => {
+        if (closing) return;
+        closing = true;
         overlay.classList.add('is-leaving');
         // Revisi 2026-12-07: a finished step; the Pro nudge listens for this (livewire/notifications/pro-nudge).
         window.dispatchEvent(new CustomEvent('skular:celebrate-closed', { detail: { badge: data.badge ?? null } }));
-        document.removeEventListener('keydown', onKey);
-        window.setTimeout(() => overlay.remove(), 260);
+        window.setTimeout(() => {
+            cleanup();
+            overlay.remove();
+        }, 280);
     };
     const onKey = (event) => {
         if (event.key === 'Escape') {
@@ -110,7 +172,7 @@ function render(data) {
 
     button.addEventListener('click', close);
     overlay.addEventListener('click', (event) => {
-        if (event.target === overlay) {
+        if (event.target === overlay || event.target === scene) {
             close();
         }
     });

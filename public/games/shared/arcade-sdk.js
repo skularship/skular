@@ -341,11 +341,25 @@ window.SkularArcade = (function () {
             } catch {}
         }
 
-        async function req(method, path, body = null) {
+        function resolveCsrf() {
+            if (state.csrf) return state.csrf;
+            try {
+                const meta = window.parent?.document?.querySelector?.('meta[name="csrf-token"]');
+                if (meta && meta.content) return meta.content;
+            } catch {}
+            try {
+                const m = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/);
+                if (m) return decodeURIComponent(m[1]);
+            } catch {}
+            return '';
+        }
+
+        async function req(method, path, body = null, retried = false) {
             const headers = { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
             if (method === 'POST') {
                 headers['Content-Type'] = 'application/json';
-                if (state.csrf) headers['X-CSRF-TOKEN'] = state.csrf;
+                const token = resolveCsrf();
+                if (token) headers['X-CSRF-TOKEN'] = token;
             }
             const res = await fetch(apiBase + path, {
                 method,
@@ -353,13 +367,17 @@ window.SkularArcade = (function () {
                 credentials: 'same-origin',
                 body: body ? JSON.stringify(body) : undefined,
             });
+            if (res.status === 419 && method === 'POST' && !retried) {
+                await req('GET', '/state', null, true);
+                return req(method, path, body, true);
+            }
             const data = await res.json().catch(() => ({}));
             if (data && typeof data.diamonds === 'number') {
                 state = { ...state, ...data };
                 notify();
             }
-            if (!res.ok) {
-                throw new Error(data.error || 'Gagal menghubungi server.');
+            if (!res.ok || data?.error || data?.ok === false) {
+                throw new Error(data?.error || data?.message || 'Gagal menghubungi server.');
             }
             return data;
         }

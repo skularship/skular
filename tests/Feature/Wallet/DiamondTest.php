@@ -113,7 +113,7 @@ test('Diamond packs never show a rupiah rate per Diamond', function () {
     config(['pricing.enabled' => true]);
 
     expect(app(PricingServiceInterface::class)->coinPacks()->pluck('code')->all())
-        ->toBe(['diamond_88', 'diamond_238', 'diamond_498', 'diamond_1088']);
+        ->toBe(['diamond_74', 'diamond_88', 'diamond_222', 'diamond_238', 'diamond_498', 'diamond_1088']);
 
     $this->actingAs($this->mentee)->get(route('premium'))
         ->assertOk()

@@ -37,6 +37,9 @@ import './small-win';
 // Lightweight 3D-projected Canvas particle engine (window.skularParticles), see resources/js/particles.js.
 import './particles';
 
+// Real-time 60fps True-3D Stage Renderer for Full-Screen Celebration & Gacha (window.skularStage3D).
+import './stage-3d';
+
 // Full-screen game-like celebration after long tasks and purchases (window.skularCelebrate, Livewire "celebrate").
 import './celebrate';
 

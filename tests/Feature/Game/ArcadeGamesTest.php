@@ -27,25 +27,25 @@ test('universal Diamond wallet works across all arcade games for skins, upgrades
     $mentee = User::factory()->profiled()->create();
     app(CoinServiceInterface::class)->credit($mentee, 200, 'admin_grant');
 
-    // Buy a character in Skular Bird (45 Diamonds) -> auto-equipped
+    // Buy a character in Skular Bird (74 Diamonds = Rp5.000) -> auto-equipped
     $this->actingAs($mentee)
         ->postJson(route('game.arcade.buy', 'skular-bird'), ['item' => 'hantu_bijak'])
         ->assertOk()
-        ->assertJsonPath('diamonds', 155)
+        ->assertJsonPath('diamonds', 126)
         ->assertJsonPath('equipped', 'hantu_bijak');
 
-    // Buy a permanent upgrade in Skular Run (15 Diamonds) -> level 1
+    // Buy a permanent upgrade in Skular Run (12 Diamonds) -> level 1
     $this->actingAs($mentee)
         ->postJson(route('game.arcade.buy', 'skular-run'), ['item' => 'upg_magnet'])
         ->assertOk()
-        ->assertJsonPath('diamonds', 140)
+        ->assertJsonPath('diamonds', 114)
         ->assertJsonPath('inventory.upg_magnet.level', 1);
 
-    // Buy and consume a booster in Skular vs Zombie (6 Diamonds)
+    // Buy and consume a booster in Skular vs Zombie (4 Diamonds)
     $this->actingAs($mentee)
         ->postJson(route('game.arcade.buy', 'skular-vs-zombie'), ['item' => 'boost_drone'])
         ->assertOk()
-        ->assertJsonPath('diamonds', 134)
+        ->assertJsonPath('diamonds', 110)
         ->assertJsonPath('inventory.boost_drone.quantity', 1);
 
     $this->actingAs($mentee)
@@ -54,11 +54,11 @@ test('universal Diamond wallet works across all arcade games for skins, upgrades
         ->assertJsonPath('consumed', true)
         ->assertJsonPath('inventory.boost_drone.quantity', 0);
 
-    // Instant Diamond Revive (5 Diamonds)
+    // Instant Diamond Revive (3 Diamonds)
     $this->actingAs($mentee)
         ->postJson(route('game.arcade.buy', 'skular-bird'), ['item' => 'revive'])
         ->assertOk()
-        ->assertJsonPath('diamonds', 129)
+        ->assertJsonPath('diamonds', 107)
         ->assertJsonPath('bought', 'revive');
 
     expect(GameInventory::query()->where('user_id', $mentee->id)->count())->toBe(3);

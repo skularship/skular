@@ -10,7 +10,7 @@ return [
     */
     'xp_runs_per_day' => 8,
     'xp_per_run' => 10,
-    'revive_cost' => 5,
+    'revive_cost' => 3,
 
     'games' => [
         'skular-bird' => [
@@ -23,7 +23,7 @@ return [
             'route' => 'game.bird',
             'default_character' => 'pipit_kampus',
             'items' => [
-                // Characters / Skins with minor competitive perks
+                // Characters / Skins with minor competitive perks (1 Diamond = Rp67,5 -> ~Rp5rb - Rp10rb)
                 'pipit_kampus' => [
                     'type' => 'character',
                     'name' => 'Pipit Kampus',
@@ -36,23 +36,23 @@ return [
                     'name' => 'Burung Hantu Bijak',
                     'desc' => 'Lebih ramping di celah sempit, jago selap-selip pilar bergerak.',
                     'perk' => 'Hitbox -12% Lebih Aman',
-                    'price' => 45,
+                    'price' => 74,
                 ],
                 'garuda_emas' => [
                     'type' => 'character',
                     'name' => 'Garuda Emas',
                     'desc' => 'Sayap cahaya emas dengan ekor bintang dan bonus skor ekstra.',
                     'perk' => '+20% Skor & Aura Emas',
-                    'price' => 110,
+                    'price' => 148,
                 ],
-                // Permanent Upgrades (Lv 1..5)
+                // Permanent Upgrades (Lv 1..5, receh mulai ~Rp800/level)
                 'upg_ring_magnet' => [
                     'type' => 'upgrade',
                     'name' => 'Magnet Ring Emas',
                     'desc' => 'Menarik Ring Emas lebih dekat saat melewati celah pilar.',
                     'perk' => '+25% Radius/Lv',
-                    'base_price' => 15,
-                    'step_price' => 15,
+                    'base_price' => 12,
+                    'step_price' => 12,
                     'max_level' => 5,
                 ],
                 'upg_fever_dur' => [
@@ -60,24 +60,24 @@ return [
                     'name' => 'Durasi Rainbow Dash',
                     'desc' => 'Perpanjang mode kebal tembus pilar setelah jawab soal benar.',
                     'perk' => '+1 detik/Lv',
-                    'base_price' => 20,
-                    'step_price' => 15,
+                    'base_price' => 15,
+                    'step_price' => 12,
                     'max_level' => 5,
                 ],
-                // Pre-run Consumable Boosters
+                // Pre-run Consumable Boosters (~Rp200 - Rp340)
                 'boost_shield' => [
                     'type' => 'booster',
                     'name' => 'Bubble Shield',
                     'desc' => 'Tahan 1 kali tabrakan pilar tanpa mati di awal ronde.',
                     'perk' => '1x Anti Tabrak',
-                    'price' => 4,
+                    'price' => 3,
                 ],
                 'boost_slowmo' => [
                     'type' => 'booster',
                     'name' => 'Sayap Slow-Mo',
                     'desc' => 'Kecepatan pilar 15% lebih kalem sepanjang ronde.',
                     'perk' => '-15% Speed Pilar',
-                    'price' => 6,
+                    'price' => 5,
                 ],
             ],
         ],
@@ -104,22 +104,22 @@ return [
                     'name' => 'Wanara Dash',
                     'desc' => 'Hero legendaris Arena turun ke lintasan dengan jejak emas.',
                     'perk' => '+15% Multiplier Skor',
-                    'price' => 60,
+                    'price' => 74,
                 ],
                 'cyber_scholar' => [
                     'type' => 'character',
                     'name' => 'Cyber Scholar',
                     'desc' => 'Kostum neon futuristik dengan perisai hoverboard otomatis.',
                     'perk' => 'Gratis 1 Hoverboard tiap lari',
-                    'price' => 120,
+                    'price' => 185,
                 ],
                 'upg_magnet' => [
                     'type' => 'upgrade',
                     'name' => 'Magnet Koin',
                     'desc' => 'Durasi sedot koin 3 jalur makin lama.',
                     'perk' => '+2 detik/Lv',
-                    'base_price' => 15,
-                    'step_price' => 15,
+                    'base_price' => 12,
+                    'step_price' => 12,
                     'max_level' => 5,
                 ],
                 'upg_jetpack' => [
@@ -127,8 +127,8 @@ return [
                     'name' => 'Jetpack Overdrive',
                     'desc' => 'Terbang bebas rintangan lebih lama saat Quiz Gate benar.',
                     'perk' => '+1.5 detik/Lv',
-                    'base_price' => 20,
-                    'step_price' => 20,
+                    'base_price' => 15,
+                    'step_price' => 12,
                     'max_level' => 5,
                 ],
                 'upg_mult' => [
@@ -136,8 +136,8 @@ return [
                     'name' => 'Skor Multiplier',
                     'desc' => 'Naikkan pengali skor dasar di setiap meter lari.',
                     'perk' => '+0.25x Skor/Lv',
-                    'base_price' => 25,
-                    'step_price' => 20,
+                    'base_price' => 18,
+                    'step_price' => 15,
                     'max_level' => 5,
                 ],
                 'boost_board' => [
@@ -145,14 +145,14 @@ return [
                     'name' => 'Hoverboard Shield',
                     'desc' => 'Mulai dengan Hoverboard aktif (tekan B / tombol untuk pakai, tahan 1 tabrakan).',
                     'perk' => '1x Anti Tabrak',
-                    'price' => 5,
+                    'price' => 4,
                 ],
                 'boost_headstart' => [
                     'type' => 'booster',
                     'name' => 'Turbo Headstart',
                     'desc' => 'Langsung melesat 400m pertama dalam mode Jetpack kebal!',
                     'perk' => 'Jetpack 400m Awal',
-                    'price' => 8,
+                    'price' => 6,
                 ],
             ],
         ],
@@ -179,22 +179,22 @@ return [
                     'name' => 'Gardu Heavy',
                     'desc' => 'Memperkuat seluruh tanaman & Tembok Buku lebih tebal.',
                     'perk' => '+35% HP Semua Tanaman',
-                    'price' => 80,
+                    'price' => 74,
                 ],
                 'sniper_beasiswa' => [
                     'type' => 'character',
                     'name' => 'Sniper Beasiswa',
                     'desc' => 'Peluru Pea & Frost Pea mampu menembus 2 zombie sekaligus!',
                     'perk' => 'Peluru Tembus 2 Zombie',
-                    'price' => 110,
+                    'price' => 148,
                 ],
                 'upg_damage' => [
                     'type' => 'upgrade',
                     'name' => 'Pupuk Plasma',
                     'desc' => 'Naikkan damage semua tembakan Pea & Frost Pea.',
                     'perk' => '+18% Damage/Lv',
-                    'base_price' => 18,
-                    'step_price' => 18,
+                    'base_price' => 15,
+                    'step_price' => 12,
                     'max_level' => 5,
                 ],
                 'upg_hp' => [
@@ -202,8 +202,8 @@ return [
                     'name' => 'Tembok Tebal',
                     'desc' => 'Tambah darah seluruh tanaman & Tembok Buku.',
                     'perk' => '+20% HP Tanaman/Lv',
-                    'base_price' => 15,
-                    'step_price' => 15,
+                    'base_price' => 12,
+                    'step_price' => 12,
                     'max_level' => 5,
                 ],
                 'upg_firerate' => [
@@ -211,8 +211,8 @@ return [
                     'name' => 'Tembak Kilat',
                     'desc' => 'Tanaman menembak lebih cepat tanpa jeda.',
                     'perk' => '+12% Fire Rate/Lv',
-                    'base_price' => 20,
-                    'step_price' => 18,
+                    'base_price' => 15,
+                    'step_price' => 12,
                     'max_level' => 5,
                 ],
                 'boost_drone' => [
@@ -220,14 +220,14 @@ return [
                     'name' => 'Surya Awal +150',
                     'desc' => 'Mulai ronde dengan ekstra +150 Surya untuk langsung tanam cepat!',
                     'perk' => '+150 Surya Awal',
-                    'price' => 6,
+                    'price' => 4,
                 ],
                 'boost_nuke' => [
                     'type' => 'booster',
                     'name' => 'Bom Mega Plasma',
                     'desc' => '1x tombol ledakan layar penuh saat halaman kampus terdesak.',
                     'perk' => '1x Screen-Clear Nuke',
-                    'price' => 10,
+                    'price' => 6,
                 ],
             ],
         ],
