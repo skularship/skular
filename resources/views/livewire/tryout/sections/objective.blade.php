@@ -29,7 +29,7 @@
         :skills="$skills"
         :finish-label="__('Selesaikan subtes')"
         :confirm-text="$skipped_count > 0
-            ? __('Masih ada :n soal yang kamu lewati dan :m soal belum dijawab. Soal yang belum dijawab dihitung 0.', ['n' => $skipped_count, 'm' => $unanswered])
+            ? __(':n dilewati, :m belum dijawab (dihitung 0).', ['n' => $skipped_count, 'm' => $unanswered])
             : ($unanswered > 0
             ? __('Masih ada :n soal yang belum dijawab. Soal yang belum dijawab dihitung 0.', ['n' => $unanswered])
             : __('Semua soal sudah dijawab. Kirim subtes ini?'))"
@@ -51,7 +51,7 @@
             @endif
             <p class="text-sm text-zinc-500">
                 {{ $mode === \App\Enums\TryoutMode::Exam
-                    ? __('Mode ujian: audio hanya bisa diputar sekali. Siapkan headset dan baca soal pertama dulu.')
+                    ? __('Audio hanya diputar sekali.')
                     : __('Mode latihan: audio bisa diputar maksimal :n kali.', ['n' => $unit['plays_allowed']]) }}
             </p>
             <button type="button" wire:click="dismissBlockIntro" class="h-14 w-full max-w-xs rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-card hover:bg-brand-teal-deep" data-test="begin-block">
@@ -201,8 +201,8 @@
                     <x-ui.fold :title="$can_skip ? __('Bisa lewati dan ubah jawaban?') : __('Kenapa tidak bisa kembali?')" tone="ocean" icon="question-mark-circle">
                         <p class="text-sm text-zinc-700">
                             {{ $can_skip
-                                ? __('Seperti tes aslinya, soal yang sulit boleh kamu lewati dulu, dan soal yang sudah dijawab boleh kamu buka lagi untuk diubah, cukup ketuk nomornya di panel. Selama subtesnya belum dikirim dan waktunya masih jalan.')
-                                : __('Di tes aslinya soal tidak bisa dilewati. Soal berikutnya dipilih dari jawabanmu, jadi soal yang sudah dikirim tidak bisa diubah.') }}
+                                ? __('Boleh lewati dulu, ketuk nomor untuk kembali.')
+                                : __('Soal tidak bisa dilewati atau diubah.') }}
                         </p>
                     </x-ui.fold>
                 </aside>

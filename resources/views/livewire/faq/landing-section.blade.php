@@ -12,7 +12,7 @@
                     </h2>
 
                     <p class="mt-4 max-w-md text-sm leading-relaxed text-zinc-600 sm:text-base">
-                        {{ __('Ini jawaban singkat buat hal yang paling sering ditanyain sebelum mulai persiapan.') }}
+                        {{ __('Yang paling sering ditanyain.') }}
                     </p>
 
                     <div class="mt-6">

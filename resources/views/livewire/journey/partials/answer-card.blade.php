@@ -100,7 +100,7 @@
                                     <p class="mt-2 flex items-start gap-2 text-[13px] text-body"><x-icons.app-icon name="light-bulb" class="mt-0.5 size-4 text-honey" />{{ $note }}</p>
                                 @endforeach
                                 <p class="mt-4 rounded-xl bg-gold-light px-3 py-2 text-[13px] font-semibold text-honey-ink">
-                                    {{ __('Ini bahan, bukan jawabanmu. Salin, lalu ubah dengan gaya bicaramu dan tambah satu detail yang hanya kamu tahu.') }}
+                                    {{ __('Ini bahan. Tulis ulang pakai gayamu.') }}
                                 </p>
                                 <div class="mt-4 flex flex-wrap gap-2">
                                     <x-actions.button size="sm" variant="teal" icon="pencil-square" wire:click="rewriteWithOwnStyle" data-test="rewrite-own-style">{{ __('Tulis ulang dengan gayamu') }}</x-actions.button>
@@ -109,8 +109,8 @@
                             @else
                                 <p class="text-sm text-body">
                                     {{ $mode === 'M4'
-                                        ? __('AI menyiapkan arah bahan, misalnya jenis sumber atau pilihan yang umum. Jawabannya tetap kamu tulis sendiri.')
-                                        : __('AI menyusun draf hanya dari jawaban yang sudah kamu simpan, tanpa menambah fakta.') }}
+                                        ? __('AI siapkan bahan, kamu yang menulis.')
+                                        : __('Draf dari jawabanmu sendiri.') }}
                                 </p>
                                 <x-actions.button class="mt-4" size="sm" variant="teal" icon="sparkles" wire:click="{{ $draft_action }}" :disabled="$ai_remaining < 1" data-sfx="ai" data-test="request-draft">
                                     {{ $mode === 'M4' ? __('Siapkan bahan') : __('Buatkan draf') }}
@@ -174,7 +174,7 @@
             @if ($voice)
                 <p class="mt-2 flex items-start gap-1.5 text-xs text-muted" data-test="voice-note">
                     <x-icons.app-icon name="microphone" class="mt-px size-3.5" />
-                    {{ __('Ngomong aja kayak curhat ke teman, cerita apa aja. Gratis: suara diubah jadi teks oleh browsermu, Skular cuma menerima teksnya. Mau dirapikan dan dipilah otomatis? Pakai Rapikan AI (:n Diamond).', ['n' => (int) config('journey.ai.diamond_cost', 3)]) }}
+                    {{ __('Cerita aja kayak curhat, gratis. Rapikan AI :n Diamond.', ['n' => (int) config('journey.ai.diamond_cost', 3)]) }}
                 </p>
             @endif
 

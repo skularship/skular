@@ -10,7 +10,7 @@
         eyebrow-icon="lifebuoy"
         level="1"
         :title="__('Bantuan')"
-        :description="__('Ada tampilan yang error, nggak bisa diklik, atau bikin bingung? Spill ke kami di bawah ya! Kalau darurat, bisa langsung chat WhatsApp tim Skular.')"
+        :description="__('Ada yang error atau bikin bingung? Spill di sini.')"
     />
 
     <div class="grid gap-6 lg:grid-cols-3">
@@ -122,7 +122,7 @@
                 {{-- Revisi 2026-12-05: right after sending, an urgent problem goes straight to the admin with the ticket number. --}}
                 <div class="flex flex-col gap-3 rounded-3xl border-2 border-leaf/40 bg-leaf-soft p-5" data-test="support-urgent">
                     <p class="font-display text-base font-extrabold text-leaf-ink">{{ __('Laporanmu sudah masuk!') }}</p>
-                    <p class="text-sm text-zinc-700">{{ __('Kalau masalahnya mendesak dan mau cepat beres, langsung chat Admin. Nomor laporanmu sudah ikut di pesannya.') }}</p>
+                    <p class="text-sm text-zinc-700">{{ __('Mendesak? Chat Admin.') }}</p>
                     <a href="{{ $urgent_url }}" target="_blank" rel="noopener noreferrer"
                         class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-leaf px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
                         data-test="support-urgent-link">

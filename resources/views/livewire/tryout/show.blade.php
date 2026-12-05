@@ -27,7 +27,7 @@
                 </div>
             @else
                 <p class="mt-3 max-w-2xl text-base text-zinc-600">
-                    {{ __('Kerjakan empat subtes berurutan. Soal Listening dan Reading menyesuaikan kemampuanmu: jawab benar, soal berikutnya lebih sulit.') }}
+                    {{ __('Subtes berurutan, soal menyesuaikan kemampuanmu.') }}
                 </p>
             @endif
         </div>
@@ -46,7 +46,7 @@
             @endforeach
         </ol>
 
-        <x-practice.sample-quiz :questions="(array) config('tryout.samples', [])" :sub="__('Tiga soal contoh dengan format asli Reading dan Writing. Cuma pemanasan, nggak dihitung.')" />
+        <x-practice.sample-quiz :questions="(array) config('tryout.samples', [])" :sub="__('Pemanasan, nggak dihitung.')" />
 
         @if (filled($tryout->instructions))
             <x-ui.card padding="md">
@@ -99,7 +99,7 @@
         <div class="sticky top-6 flex flex-col gap-4 rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-lift" x-data="{ headset: false, mic: false, network: false, speech: !! (window.SpeechRecognition || window.webkitSpeechRecognition) }">
             @if ($active_attempt)
                 <h2 class="text-lg font-extrabold text-zinc-900">{{ __('Lanjutkan Try Out') }}</h2>
-                <p class="text-sm text-zinc-600">{{ __('Kamu masih punya Try Out yang belum selesai. Waktunya tetap berjalan dari server, jadi lanjutkan sekarang ya.') }}</p>
+                <p class="text-sm text-zinc-600">{{ __('Try Out-mu belum selesai. Waktu tetap jalan.') }}</p>
                 <x-actions.link-button :href="route('tryout.runner', $active_attempt)" variant="teal" size="lg" icon="play" class="w-full" data-test="resume-tryout">
                     {{ __('Lanjutkan') }}
                 </x-actions.link-button>
@@ -129,10 +129,10 @@
                     </label>
                 </div>
 
-                <p class="text-sm text-zinc-500">{{ __('Waktu tiap subtes berjalan dari server. Kalau koneksi putus, kamu bisa lanjut dari soal terakhir.') }}</p>
+                <p class="text-sm text-zinc-500">{{ __('Koneksi putus? Lanjut dari soal terakhir.') }}</p>
 
                 <p x-show="! speech" x-cloak class="rounded-2xl bg-brand-amber-soft px-4 py-3 text-sm text-amber-900" data-test="speech-warning">
-                    {{ __('Browser ini belum bisa mengenali suara untuk Speaking. Kerjakan Try Out di Google Chrome atau Microsoft Edge (laptop atau Android) ya.') }}
+                    {{ __('Speaking butuh Chrome atau Edge.') }}
                 </p>
 
                 @if ($blocked_reason)

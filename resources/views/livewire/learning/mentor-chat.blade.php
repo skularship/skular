@@ -36,7 +36,7 @@
                         <x-icons.app-icon name="sparkles" class="size-4" />
                     </span>
                     <p class="rounded-2xl rounded-tl-sm border border-brand-teal/10 bg-white px-3.5 py-2.5 text-sm text-zinc-700 shadow-sm">
-                        {{ __('Hai, aku AI Mentor di modul ini. Ada bagian materi atau latihan yang bikin kamu bingung? Yuk diskusi bareng.') }}
+                        {{ __('Ada yang bikin bingung? Tanya aja.') }}
                     </p>
                 </div>
 
@@ -140,7 +140,7 @@
 
                 @if ($remaining <= 0)
                     <p class="mb-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-800" role="status" data-test="mentor-quota-exhausted">
-                        {{ __('Kuota tanya AI Mentor untuk modul ini sudah habis. Kamu masih bisa klik saran pertanyaan bertanda "Gratis", atau intip lagi contekan materi di bagian atas.') }}
+                        {{ __('Kuota habis. Saran bertanda "Gratis" masih bisa.') }}
                     </p>
                 @endif
 

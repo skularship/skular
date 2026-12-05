@@ -42,7 +42,7 @@
 
                         @if ($is_free_preview)
                             <p class="mt-4 text-base text-zinc-700" data-test="free-preview-note">
-                                {{ __('Ini rekaman pratinjau gratis dari acara khusus Pro. Rekaman Pro lainnya terbuka saat kamu pakai Pro.') }}
+                                {{ __('Pratinjau gratis. Rekaman lain khusus Pro.') }}
                                 <a href="{{ route('premium') }}" wire:navigate class="font-semibold text-brand-teal hover:underline">{{ __('Lihat paket Pro') }}</a>
                             </p>
                         @endif

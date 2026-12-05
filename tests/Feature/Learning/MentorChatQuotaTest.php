@@ -77,7 +77,7 @@ test('the chat is disabled once the quota is used up and nothing is sent to the 
 
     mentorChat($this->module, $this->form, $this->mentee)
         ->assertSee('Sisa 0 dari 5 pertanyaan')
-        ->assertSee('Kuota tanya AI Mentor untuk modul ini sudah habis')
+        ->assertSee('Kuota habis.')
         ->set('question', 'Satu lagi ya?')
         ->call('send')
         ->assertHasErrors('question')

@@ -3,7 +3,7 @@
      and the component refuses any action while locked. Data: application, blocks (config journey.essay.blocks). --}}
 <div class="mx-auto w-full max-w-[760px]" data-test="essay-pro-locked">
     <x-ui.page-hero tone="sky" :back="route('jalur.show', $application)" :center="$application->scholarship->scholarship_name" :title="__('Esaimu, per blok')">
-        <p class="mt-1 text-sm font-semibold text-sky-ink/80">{{ __('Susun esai blok demi blok dari ceritamu sendiri, dibimbing struktur yang sudah teruji.') }}</p>
+        <p class="mt-1 text-sm font-semibold text-sky-ink/80">{{ __('Esai blok demi blok dari ceritamu.') }}</p>
     </x-ui.page-hero>
 
     <div class="mt-5">
@@ -19,7 +19,7 @@
     <x-premium.cloud-lock
         class="relative mt-5 min-h-[22rem] overflow-hidden"
         :title="__('Tulis esai bareng Skular ada di Pro')"
-        :text="__('Editor per blok, tips tiap blok, cek cepat isi, mode Kanvas, contoh esai asli yang disamarkan, dan bantuan AI yang tetap pakai ceritamu sendiri.')"
+        :text="__('Editor, tips, contoh esai asli, bantuan AI.')"
         :cta="__('Buka Pro')"
     >
         {{-- Sample only, never the mentee's text. --}}

@@ -60,7 +60,7 @@
                     <p class="mt-1 text-sm text-white/80">{{ $scholarship->institution }}</p>
                 @endif
                 @if (filled($scholarship->logo_url))
-                    <p class="mt-1 text-xs text-white/70" data-test="scholarship-logo-note">{{ __('Logo milik penyelenggara, ditampilkan hanya untuk identifikasi. Skular tidak berafiliasi dengan penyelenggara beasiswa.') }}</p>
+                    <p class="mt-1 text-xs text-white/70" data-test="scholarship-logo-note">{{ __('Logo untuk identifikasi. Skular tidak berafiliasi dengan penyelenggara.') }}</p>
                 @endif
                 @if ($benefit)
                     <p class="mt-3 inline-flex items-center gap-2 rounded-2xl bg-white/15 px-3.5 py-2 font-display text-base font-extrabold text-brand-gold" data-test="detail-benefit">
@@ -180,7 +180,7 @@
                     <span class="grid size-10 shrink-0 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon name="clock" variant="s" class="size-5" /></span>
                     <div>
                         <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Berkasnya belum ketemu') }}</p>
-                        <p class="mt-0.5 text-sm text-zinc-600">{{ __('Situsnya lagi susah dibaca. Coba cari lagi sebentar, atau intip situs resminya dulu ya.') }}</p>
+                        <p class="mt-0.5 text-sm text-zinc-600">{{ __('Coba lagi sebentar, atau cek situs resminya.') }}</p>
                     </div>
                 </div>
                 @if ($can_refresh)
@@ -210,13 +210,13 @@
                         @if ($research_status === \App\Contracts\ScholarshipResearchServiceInterface::STATUS_ADMIN)
                             {{ __('Daftar ini disusun dan dicek tim Skular.') }}
                         @elseif ($sourced_count === count($documents))
-                            {{ __('Semua berkas di bawah ketemu di sumber resmi dan sudah dicek ulang (lihat "Cek sumber").') }}
+                            {{ __('Semua dari sumber resmi.') }}
                         @elseif (! $official_source['read'])
-                            {{ __('Situs resminya belum bisa dibaca otomatis, jadi daftar ini disusun AI dari data tim dan berkas yang lazim untuk beasiswa ini. Cocokkan dengan situs resminya ya.') }}
+                            {{ __('Cocokkan dengan situs resminya.') }}
                         @elseif ($sourced_count === 0)
-                            {{ __('Situs resminya terbaca, tapi belum menyebut berkas satu per satu. Daftar ini berkas yang lazim untuk beasiswa ini.') }}
+                            {{ __('Berkas yang lazim. Cek situs resminya.') }}
                         @else
-                            {{ __(':n dari :total berkas ketemu di situs resmi (lihat "Cek sumber"). Sisanya berkas yang lazim untuk beasiswa ini.', ['n' => $sourced_count, 'total' => count($documents)]) }}
+                            {{ __(':n dari :total dari situs resmi.', ['n' => $sourced_count, 'total' => count($documents)]) }}
                         @endif
                     </span>
                 </div>
@@ -270,7 +270,7 @@
                                         @endif
                                         <a href="{{ $document['source_url'] }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-teal-deep underline">{{ __('Buka sumbernya') }}</a>
                                     @else
-                                        {{ __('Belum ketemu di halaman resmi yang terbaca, tapi lazim diminta untuk beasiswa ini. Pastikan lagi di situs resminya ya.') }}
+                                        {{ __('Lazim diminta. Cek situs resminya.') }}
                                     @endif
                                 </p>
                             </div>
@@ -280,7 +280,7 @@
             </ul>
 
             @if (! $scholarship->isLearned())
-                <p class="text-xs text-zinc-500">{{ __('Dirangkum AI dari sumber di bawah, jadi tetap cek ulang ke situs resminya sebelum submit ya.') }}</p>
+                <p class="text-xs text-zinc-500">{{ __('Cek ulang di situs resminya sebelum submit.') }}</p>
             @endif
 
             @php
@@ -315,7 +315,7 @@
 
         @if ($report_sent)
             <x-feedback.callout variant="info" :heading="__('Laporanmu udah masuk')" data-test="report-refresh-guide">
-                {{ __('Tekan "Refresh info" di bawah biar AI baca laporanmu dan update datanya buat semua orang. Kalau setelah itu masih salah, laporin lagi, nanti langsung diterusin ke tim.') }}
+                {{ __('Tekan "Refresh info" untuk memperbarui.') }}
             </x-feedback.callout>
         @endif
 
@@ -551,7 +551,7 @@
     @elseif ($can_match)
         <div class="flex items-center gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4" data-test="match-out-of-scope">
             <x-icons.app-icon name="information-circle" class="size-5 shrink-0 text-zinc-400" />
-            <p class="text-sm text-zinc-600">{{ __('Beasiswa ini di luar jenjang di Profil Diri-mu, jadi kecocokannya belum bisa dicek.') }}</p>
+            <p class="text-sm text-zinc-600">{{ __('Di luar jenjangmu.') }}</p>
         </div>
     @else
         <div class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="match-need-profile">
@@ -586,7 +586,7 @@
             </div>
 
             <p class="text-sm text-zinc-500">
-                {{ __('Karakteristik yang dihargai penyelenggara. Ini bukan syarat mutlak yang menggugurkan.') }}
+                {{ __('Nilai plus, bukan syarat wajib.') }}
             </p>
 
             <div class="flex flex-wrap gap-2">
@@ -610,7 +610,7 @@
             <x-icons.app-icon name="flag" class="mt-0.5 size-5 text-brand-orange" />
             <div>
                 <p class="text-sm font-semibold text-zinc-900">{{ __('Ada info yang tidak sesuai?') }}</p>
-                <p class="text-xs text-zinc-500">{{ __('Laporin aja. AI baca laporanmu waktu info di-refresh, jadi semua orang ikut kebantu. Kalau masih salah, langsung diterusin ke tim.') }}</p>
+                <p class="text-xs text-zinc-500">{{ __('Laporin aja.') }}</p>
             </div>
         </div>
 

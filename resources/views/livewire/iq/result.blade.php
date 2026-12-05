@@ -29,7 +29,7 @@
                 </div>
             </div>
 
-            <p class="max-w-md text-sm text-zinc-600">{{ __('Dengan akses, kamu bisa melihat skor per subtes, kategori, jawaban benar, pembahasan, materi, dan bertanya ke mentor AI.') }}</p>
+            <p class="max-w-md text-sm text-zinc-600">{{ __('Buka akses untuk lihat skor dan pembahasan.') }}</p>
 
             @if ($premium_enabled)
                 <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="lock-open" data-test="iq-unlock">

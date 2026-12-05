@@ -46,7 +46,7 @@
         <x-ui.empty-state
             icon="document-text"
             :title="__('Belum ada isi CV')"
-            :description="__('Sambil nunggu, kumpulin dulu pengalamanmu di Langkah 1. Bahannya kepakai lagi buat esai dan wawancara.')"
+            :description="__('Sambil nunggu, isi Langkah 1.')"
             :action-label="__('Ke Daftar')"
             :action-url="route('dashboard')"
             action-icon-trailing="arrow-right"

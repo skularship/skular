@@ -11,7 +11,7 @@
                 <x-ui.pill variant="success" icon="check">{{ __('Pro aktif') }}</x-ui.pill>
                 <span class="font-bold text-zinc-900">{{ $subscription->plan === 'pro_12bln' ? __('Pro 12 bulan') : __('Pro 1 bulan') }}</span>
             </div>
-            <p class="text-zinc-600">{{ __('Aktif sampai :date. Membeli lagi menyambung dari tanggal itu, harganya harga normal.', ['date' => $subscription->active_until->translatedFormat('j F Y')]) }}</p>
+            <p class="text-zinc-600">{{ __('Aktif sampai :date.', ['date' => $subscription->active_until->translatedFormat('j F Y')]) }}</p>
             <x-actions.link-button :href="route('premium')" wire:navigate class="w-fit">{{ __('Perpanjang') }}</x-actions.link-button>
         @else
             <p class="font-bold text-zinc-900">{{ __('Paket Gratis') }}</p>
@@ -19,7 +19,7 @@
                 @if ($subscription)
                     {{ __('Pro kamu berakhir pada :date. Datamu tetap aman.', ['date' => $subscription->active_until->translatedFormat('j F Y')]) }}
                 @else
-                    {{ __('Info semua beasiswa gratis. Pro membuka alat untuk menyiapkan banyak beasiswa sekaligus.') }}
+                    {{ __('Pro: siapkan banyak beasiswa sekaligus.') }}
                 @endif
             </p>
             <x-actions.link-button :href="route('premium')" wire:navigate class="w-fit">{{ __('Lihat paket Pro') }}</x-actions.link-button>
@@ -33,7 +33,7 @@
     <x-ui.card class="flex flex-col gap-2" data-test="billing-referral">
         <h2 class="font-bold text-zinc-900">{{ __('Kode referralmu') }}</h2>
         <p class="text-2xl font-extrabold text-brand-teal">{{ $referral_code }}</p>
-        <p class="text-sm text-zinc-600">{{ __('Bagikan ke teman. Mereka dapat diskon 10% untuk paket Pro 12 bulan, dan tetap bisa digabung dengan voucher dan Lucky Draw. Kamu tidak bisa memakai kodemu sendiri.') }}</p>
+        <p class="text-sm text-zinc-600">{{ __('Teman dapat diskon 10% Pro 12 bulan.') }}</p>
     </x-ui.card>
 
     <x-ui.card padding="none" class="overflow-hidden" data-test="billing-history">

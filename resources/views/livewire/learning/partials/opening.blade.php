@@ -8,7 +8,7 @@
     ];
 
     $flow_steps = [
-        __('Langsung masuk Praktik: tonton video (kalau ada) dan intip contekan materi singkat.'),
+        __('Langsung praktik.'),
         $ai_evaluated
             ? __('Kerjakan latihan dengan versimu sendiri, lalu dapetin feedback dari AI.')
             : __('Kerjakan latihan dengan versimu sendiri, jawabanmu auto tersimpan aman.'),
@@ -33,7 +33,7 @@
             <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ __('Cek konteks bentar, langsung gas praktik.') }}</h2>
 
             <p class="max-w-2xl text-sm leading-relaxed text-brand-ink/80">
-                {{ __('Nggak perlu baca teori panjang di awal. Di modul ini kamu bisa langsung nyoba praktik sambil buka contekan materi kapan aja kamu butuh.') }}
+                {{ __('Langsung praktik, contekan ada kapan aja.') }}
             </p>
         </div>
     </div>

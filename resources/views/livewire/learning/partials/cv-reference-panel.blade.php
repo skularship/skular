@@ -7,7 +7,7 @@
             <div class="flex flex-col gap-1">
                 <h3 id="cv-reference-heading" class="text-base font-bold text-zinc-900">{{ __('Data dirimu') }}</h3>
                 <p class="text-sm text-zinc-500">
-                    {{ __('Butuh bahan dari pengalamanmu sendiri? Buka jawaban yang sudah kamu isi di modul lain. Tidak ada yang terisi otomatis ke kolom jawabanmu.') }}
+                    {{ __('Bahan dari jawabanmu di modul lain.') }}
                 </p>
             </div>
         </div>
@@ -54,7 +54,7 @@
 
                         @if ($source->filled)
                             <p class="text-xs text-zinc-600">
-                                {{ __('Ini jawaban yang sudah kamu isi sebelumnya. Pakai sebagai bahan, lalu tulis jawabanmu sendiri sesuai pertanyaan di bawah.') }}
+                                {{ __('Pakai sebagai bahan saja.') }}
                             </p>
 
                             <dl class="flex flex-col gap-3">

@@ -88,9 +88,9 @@
             <div class="h-full rounded-full bg-brand-teal transition-[width]" :style="`width: ${duration ? Math.min(100, current / duration * 100) : 0}%`"></div>
         </div>
         @unless ($has_audio)
-            <p class="mt-1 text-xs font-semibold text-red-600" data-test="audio-missing">{{ __('Audio bagian ini belum tersedia. Kabari tim lewat Bantuan ya, soal tetap bisa kamu kerjakan.') }}</p>
+            <p class="mt-1 text-xs font-semibold text-red-600" data-test="audio-missing">{{ __('Audio belum tersedia. Soal tetap bisa dikerjakan.') }}</p>
         @endunless
-        <p class="mt-1 text-xs font-semibold text-red-600" x-show="error" x-cloak data-test="audio-error">{{ __('Audio belum bisa diputar. Cek koneksi dan volume HP-mu, lalu muat ulang halaman.') }}</p>
+        <p class="mt-1 text-xs font-semibold text-red-600" x-show="error" x-cloak data-test="audio-error">{{ __('Audio belum bisa diputar. Cek koneksi, lalu muat ulang.') }}</p>
         <p class="mt-1 text-xs text-zinc-500 tabular-nums"><span x-text="format(current)"></span> / <span x-text="format(duration)"></span></p>
     </div>
 

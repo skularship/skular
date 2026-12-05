@@ -20,7 +20,7 @@
 
                 <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ __('Rayakan kelulusanmu!') }}</h1>
                 <p class="max-w-2xl text-sm text-brand-ink/80">
-                    {{ __('Buat twibbon dengan namamu dan beasiswa yang kamu raih, lalu bagikan ke teman dan keluargamu.') }}
+                    {{ __('Buat twibbon dan bagikan.') }}
                 </p>
 
                 <div class="flex flex-wrap gap-2">

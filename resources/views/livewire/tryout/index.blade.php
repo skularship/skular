@@ -20,7 +20,7 @@
                     <x-icons.app-icon name="chevron-down" class="size-4 transition-transform" x-bind:class="open && 'rotate-180'" />
                 </button>
                 <p x-show="open" x-cloak x-transition.opacity class="mt-2 text-sm text-white/85">
-                    {{ __('Simulasi lengkap dengan format mirip aslinya. Soal pilihan ganda dan isian langsung dikoreksi, Writing dan Speaking dinilai AI, dan tiap soal punya pembahasan berbahasa Indonesia. Soal yang sulit boleh dilewati dulu kalau tes aslinya juga mengizinkan.') }}
+                    {{ __('Simulasi dengan format mirip aslinya.') }}
                 </p>
             </div>
         </div>
@@ -155,7 +155,7 @@
                                 type="button"
                                 wire:click="restart({{ $tryout->id }})"
                                 wire:loading.attr="disabled"
-                                wire:confirm="{{ $card['restart_cost'] > 0 ? __('Ulangi sesi ini dengan :n Diamond? Progres sesi yang sedang berjalan disimpan sebagai riwayat.', ['n' => $card['restart_cost']]) : __('Ulangi sesi ini dari awal? Progres sesi yang sedang berjalan disimpan sebagai riwayat.') }}"
+                                wire:confirm="{{ $card['restart_cost'] > 0 ? __('Ulangi sesi ini dengan :n Diamond?', ['n' => $card['restart_cost']]) : __('Ulangi sesi ini dari awal?') }}"
                                 class="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border-2 border-brand-teal/20 bg-white px-4 text-sm font-extrabold text-brand-teal-deep transition hover:border-brand-teal/50 disabled:opacity-50"
                                 data-sfx="unlock"
                                 data-test="tryout-restart"

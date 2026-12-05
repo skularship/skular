@@ -9,7 +9,7 @@
             <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Pembayaran berhasil') }}</h1>
             <p class="text-zinc-600">
                 @if ($order->product->isCoinPack())
-                    {{ __(':coins Diamond masuk dompetmu. Pakai di Skular Arena atau tukar layanan tambahan ya!', ['coins' => number_format((int) $order->product->coin_amount, 0, ',', '.')]) }}
+                    {{ __(':coins Diamond masuk dompetmu.', ['coins' => number_format((int) $order->product->coin_amount, 0, ',', '.')]) }}
                 @elseif ($pro_until)
                     {{ __('Pro aktif sampai :date.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) }}
                 @else
@@ -49,7 +49,7 @@
         @elseif ($is_pending)
             <x-ui.icon-badge icon="clock" tone="amber" size="lg" solid />
             <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Menunggu pembayaran') }}</h1>
-            <p class="text-zinc-600">{{ __('Selesaikan pembayaranmu. Halaman ini diperbarui otomatis setelah pembayaran masuk.') }}</p>
+            <p class="text-zinc-600">{{ __('Selesaikan pembayaranmu.') }}</p>
             <div class="flex flex-wrap justify-center gap-3">
                 <x-actions.button wire:click="checkStatus" icon="arrow-path" loading-text="{{ __('Mengecek...') }}" data-test="payment-check">{{ __('Cek status pembayaran') }}</x-actions.button>
                 <x-actions.link-button :href="route('premium', ['paket' => $order->product->code])" variant="outline">{{ __('Buka lagi halaman pembayaran') }}</x-actions.link-button>

@@ -8,7 +8,7 @@
         {{ __('Kembali ke paket') }}
     </a>
 
-    <x-ui.section-heading :eyebrow="__('Pelajari soal')" eyebrow-icon="book-open" level="1" :title="$tryout->title" :description="__('Baca soal, kunci, dan pembahasannya tanpa harus tes dulu. Coba jawab di kepala, baru buka pembahasannya.')" />
+    <x-ui.section-heading :eyebrow="__('Pelajari soal')" eyebrow-icon="book-open" level="1" :title="$tryout->title" :description="__('Jawab di kepala, lalu buka pembahasannya.')" />
 
     @if ($locked)
         <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center" data-test="study-locked">
@@ -16,7 +16,7 @@
                 <x-icons.app-icon name="lock-closed" class="size-7" />
             </span>
             <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Mode Pelajari soal tersedia untuk paket Pro') }}</h2>
-            <p class="max-w-lg text-sm text-zinc-600">{{ __('Dengan Pro kamu bisa langsung mempelajari semua soal, kunci, dan pembahasan, lalu mengerjakan Try Out-nya kapan pun kamu siap.') }}</p>
+            <p class="max-w-lg text-sm text-zinc-600">{{ __('Pelajari semua soal dan pembahasan dengan Pro.') }}</p>
             @if (config('pricing.enabled'))
                 <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="star">{{ __('Lihat paket Pro') }}</x-actions.link-button>
             @endif

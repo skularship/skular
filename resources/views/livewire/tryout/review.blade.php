@@ -11,7 +11,7 @@
         {{ __('Kembali ke hasil') }}
     </a>
 
-    <x-ui.section-heading :eyebrow="__('Pembahasan')" eyebrow-icon="light-bulb" level="1" :title="$attempt->tryout->title" :description="__('Lihat kunci, pembahasan, dan tanya mentor AI untuk soal yang masih bikin bingung.')" />
+    <x-ui.section-heading :eyebrow="__('Pembahasan')" eyebrow-icon="light-bulb" level="1" :title="$attempt->tryout->title" :description="__('Kunci, pembahasan, dan mentor AI.')" />
 
     @unless ($locked)
         <x-premium.unlocked key="tryout-review" :title="__('Pembahasan + mentor AI Try Out')" class="-mt-3" />
@@ -23,7 +23,7 @@
                 <x-icons.app-icon name="lock-closed" class="size-7" />
             </span>
             <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Pembahasan tersedia untuk paket Pro') }}</h2>
-            <p class="max-w-lg text-sm text-zinc-600">{{ __('Dengan Pro kamu bisa melihat kunci jawaban, pembahasan tiap soal, teori IELTS, bertanya ke mentor AI, dan mengulang Try Out.') }}</p>
+            <p class="max-w-lg text-sm text-zinc-600">{{ __('Kunci dan pembahasan khusus Pro.') }}</p>
             @if (config('pricing.enabled'))
                 <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="star">{{ __('Lihat paket Pro') }}</x-actions.link-button>
             @endif

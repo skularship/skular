@@ -38,7 +38,7 @@
             <p class="text-sm font-semibold text-brand-teal-deep" data-test="voucher-ok">{{ __('Diskon voucher :amount. Total jadi :total.', ['amount' => Rupiah::format($voucher_discount), 'total' => Rupiah::format($current->amount - $voucher_discount)]) }}</p>
         @endif
     @else
-        <p class="text-xs text-zinc-600">{{ __('Belum ada voucher. Klaim kode atau main Lucky Draw di bawah buat tumpuk diskon tambahan!') }}</p>
+        <p class="text-xs text-zinc-600">{{ __('Belum ada voucher.') }}</p>
     @endif
 
     <form wire:submit="claimVoucher" class="flex gap-2">
@@ -319,7 +319,7 @@
                 </div>
                 <span class="num rounded-full bg-white/15 px-2.5 py-1 font-display text-xs font-black" data-test="spins-left">{{ __(':n/:max tiket', ['n' => $spins_left, 'max' => (int) config('voucher.spins_per_day', 3)]) }}</span>
             </div>
-            <p class="text-xs text-white/75">{{ __('Pilih gaya mainmu! Diskon ini otomatis menumpuk di atas voucher & referral, berlaku :hours jam.', ['hours' => (int) config('voucher.spin_valid_hours', 3)]) }}</p>
+            <p class="text-xs text-white/75">{{ __('Berlaku :hours jam, numpuk dengan diskon lain.', ['hours' => (int) config('voucher.spin_valid_hours', 3)]) }}</p>
 
             {{-- 4 Interactive Mode Tabs --}}
             <div class="grid grid-cols-2 gap-1.5 font-display text-[0.7rem] font-extrabold sm:grid-cols-4">

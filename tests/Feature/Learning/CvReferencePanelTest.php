@@ -118,7 +118,7 @@ test('a filled source shows labelled entries and never the uploaded file', funct
         ->assertSee('Peran / Jabatan')
         ->assertSee('Ketua BEM 2025')
         ->assertSee('Deskripsi Singkat')
-        ->assertSee('Ini jawaban yang sudah kamu isi sebelumnya.')
+        ->assertSee('Pakai sebagai bahan saja.')
         ->assertSee('Perbaiki di modul asal')
         ->assertSeeHtml(e(route('modules.show', ['module' => $this->source_module->id, 'section' => 'praktik'])))
         ->assertDontSee('Bukti kegiatan')

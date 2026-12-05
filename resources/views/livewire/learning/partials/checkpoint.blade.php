@@ -15,7 +15,7 @@
         </span>
         <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Kunci progres modulmu') }}</h2>
         <p class="max-w-2xl text-base text-zinc-600">
-            {{ __('Kasih masukan singkat dulu buat modul ini ya. Begitu terkirim, modul ini beres dan modul selanjutnya langsung kebuka.') }}
+            {{ __('Kasih masukan singkat, modul berikutnya kebuka.') }}
         </p>
     </div>
 
@@ -70,7 +70,7 @@
                             @if ($next_module)
                                 {{ __('Modul ":title" udah kebuka buat kamu.', ['title' => $next_module->title]) }}
                             @else
-                                {{ __('Ini modul terakhirmu di jalur ini. Yuk lanjut gas persiapan pendaftaran beasiswamu.') }}
+                                {{ __('Modul terakhir. Gas lanjut!') }}
                             @endif
                         </p>
                     </div>
@@ -114,7 +114,7 @@
                 <div>
                     <p class="text-lg font-bold text-zinc-900">{{ __('Spill jujur pendapatmu soal modul ini') }}</p>
                     <p class="text-base text-zinc-600">
-                        {{ __('Santai aja, nggak ada jawaban benar atau salah. Masukan jujurmu langsung ngebantu tim Skular bikin materi yang makin enak dipelajari.') }}
+                        {{ __('Nggak ada jawaban benar atau salah.') }}
                     </p>
                 </div>
             </div>

@@ -24,7 +24,7 @@
                 {{ __('Pengaturan cookie') }}
             </h2>
             <p class="mt-1 text-sm leading-relaxed">
-                {{ __('Kami memakai cookie esensial agar login dan keamanan berjalan. Dengan izinmu, kami juga memakai Google Analytics untuk menghitung kunjungan. Kamu bisa mengubah pilihan ini kapan saja.') }}
+                {{ __('Cookie esensial selalu aktif. Analitik hanya dengan izinmu.') }}
                 <a href="{{ route('legal.cookies') }}" class="font-semibold text-brand-teal underline underline-offset-2">{{ __('Kebijakan Cookie') }}</a>
             </p>
         </div>

@@ -8,7 +8,7 @@
             <div class="min-w-0 flex-1">
                 <p class="font-display text-xs font-black tracking-wide text-gold">{{ __('DIAMOND SKULAR') }}</p>
                 <p class="num font-display text-5xl leading-none font-black" data-test="diamond-balance">{{ number_format($summary['diamonds'], 0, ',', '.') }}</p>
-                <p class="mt-2 text-sm text-white/75">{{ __('Diamond itu langka. Kumpulkan dari misi, pakai buat layanan tambahan dan item di Skular Arena.') }}</p>
+                <p class="mt-2 text-sm text-white/75">{{ __('Kumpulkan dari misi.') }}</p>
             </div>
             <div class="rounded-2xl bg-white/10 px-4 py-3 text-right">
                 <p class="font-display text-xs font-black text-white/70">{{ $summary['level'] }}</p>
@@ -22,7 +22,7 @@
 
     <section class="sk-card p-5" data-test="diamond-missions">
         <h2 class="font-display text-xl font-black text-brand-ink">{{ __('Misi hari ini') }}</h2>
-        <p class="text-sm text-zinc-500">{{ __('Tiap misi kasih EXP. Sesekali ada Diamond nyelip, dan beresin semuanya pasti dapat Diamond.') }}</p>
+        <p class="text-sm text-zinc-500">{{ __('Beresin semua misi, pasti dapat Diamond.') }}</p>
         <ul class="mt-4 grid gap-2 sm:grid-cols-3">
             @foreach ($missions as $mission)
                 <li wire:key="page-mission-{{ $mission['key'] }}" @class(['flex flex-col gap-1 rounded-2xl border-2 p-3', 'border-leaf/30 bg-leaf-soft/50' => $mission['claimed'], 'border-brand-line' => ! $mission['claimed']])>

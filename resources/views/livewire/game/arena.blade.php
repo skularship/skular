@@ -64,7 +64,7 @@
                 <span x-text="full ? @js(__('Keluar layar penuh')) : @js(__('Layar penuh'))"></span>
             </button>
             <p class="basis-full px-2 pb-0.5 text-[10px] leading-snug text-white/60">
-                {{ __('Main sampai selesai dapat EXP (maks :n match/hari), Diamond gratis dari game maks :free/hari.', [
+                {{ __('Main sampai selesai dapat EXP.', [
                     'n' => (int) config('coins.arena.xp_matches_per_day', 5),
                     'free' => (int) config('coins.arena.daily_free_coins', 60),
                 ]) }}

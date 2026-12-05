@@ -51,7 +51,7 @@
                     @if ($result->strongest && $result->weakest && $result->strongest !== $result->weakest)
                         {{ __(':strong jadi kekuatanmu. :weak paling perlu dilatih.', ['strong' => $result->strongest, 'weak' => $result->weakest]) }}
                     @elseif ($result->needs_assessment)
-                        {{ __('Writing dan Speaking sedang dinilai AI. Halaman ini diperbarui otomatis, kamu tidak perlu menunggu di sini.') }}
+                        {{ __('Writing dan Speaking sedang dinilai.') }}
                     @else
                         {{ $tryout->title }}
                     @endif
@@ -146,7 +146,7 @@
     {{-- Learn more: theory, PDF, materials, review --}}
     <section class="rounded-[28px] bg-brand-teal-deep p-6 text-white shadow-lift sm:p-8">
         <h2 class="text-xl font-extrabold">{{ __('Mau tahu kenapa jawabanmu benar atau salah?') }}</h2>
-        <p class="mt-1 text-sm text-white/80">{{ __('Jika kamu ingin mengetahui teori IELTS, jawaban benar beserta pembahasannya, silakan tanya mentor AI kami.') }}</p>
+        <p class="mt-1 text-sm text-white/80">{{ __('Bingung? Tanya mentor AI.') }}</p>
 
         <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @php

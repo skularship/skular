@@ -108,7 +108,7 @@
                             <x-actions.button class="w-full" wire:click="$set('confirming', true)" data-test="submit-start">{{ __('Aku sudah submit') }}</x-actions.button>
                         @else
                             @if (! $ready_to_submit)
-                                <p class="rounded-xl bg-white/12 px-3 py-2 text-[13px]" data-test="submit-berkas-hint">{{ __('Masih ada :count berkas yang belum kamu centang. Kalau memang udah submit, tetap catat ya.', ['count' => $berkas_left]) }}</p>
+                                <p class="rounded-xl bg-white/12 px-3 py-2 text-[13px]" data-test="submit-berkas-hint">{{ __(':count berkas belum dicentang.', ['count' => $berkas_left]) }}</p>
                             @endif
                             <div class="flex gap-2">
                                 <x-actions.button class="flex-1" wire:click="submit" loading="scholarship.confirm" data-test="submit-confirm">{{ __('Ya, sudah') }}</x-actions.button>
@@ -143,7 +143,7 @@
                     @endif
                 @endif
             </section>
-            <x-ui.disclaimer :text="__('Skular adalah platform persiapan beasiswa dan tidak berafiliasi dengan penyelenggara beasiswa mana pun. Pendaftaran selalu dilakukan di situs resmi penyelenggaranya.')" align="start" />
+            <x-ui.disclaimer :text="__('Skular tidak berafiliasi dengan penyelenggara. Daftar di situs resminya.')" align="start" />
         </aside>
     </div>
 

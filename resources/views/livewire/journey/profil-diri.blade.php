@@ -72,7 +72,7 @@
             <a href="{{ route('journey.jagoan') }}" wire:navigate class="font-display text-[13px] font-bold text-navy-light hover:text-navy print:hidden">{{ __('Ubah') }}</a>
         </div>
         @if ($snapshot->champions->isEmpty())
-            <p class="rounded-[22px] border-2 border-dashed border-sand bg-white p-4 text-sm text-body">{{ __('Belum ada jagoan. Lengkapi 5 pengalaman, lalu pilih 3-6 yang paling ingin kamu ceritakan.') }}</p>
+            <p class="rounded-[22px] border-2 border-dashed border-sand bg-white p-4 text-sm text-body">{{ __('Belum ada jagoan.') }}</p>
         @else
             <ol class="space-y-2.5">
                 @foreach ($snapshot->champions as $position => $experience)

@@ -23,7 +23,7 @@
         </span>
         <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Tes cepat pemahamanmu') }}</h2>
         <p class="max-w-2xl text-sm text-zinc-500">
-            {{ __('Pilih Benar atau Salah buat tiap pernyataan di bawah. Jawabanmu langsung dikoreksi detik itu juga.') }}
+            {{ __('Benar atau Salah?') }}
         </p>
     </div>
 

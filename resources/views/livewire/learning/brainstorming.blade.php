@@ -19,7 +19,7 @@
                 {{ __('Lagi mentok nyari ide buat nulis?') }}
             </span>
             <span class="block text-xs text-zinc-600">
-                {{ __('Jawab beberapa pertanyaan pemicu singkat, nanti AI bantu nyusun kerangka draf dari ceritamu sendiri.') }}
+                {{ __('Jawab singkat, AI bantu susun kerangka.') }}
             </span>
         </span>
 
@@ -59,7 +59,7 @@
                     size="sm"
                     icon="light-bulb"
                     :title="__('Pertanyaan pemancing belum tersedia')"
-                    :description="__('Pengajar belum menambahkan pertanyaan untuk modul ini. Kamu tetap bisa mengisi latihan praktik di atas.')"
+                    :description="__('Belum ada pertanyaan di modul ini.')"
                     data-test="brainstorm-empty"
                 />
             @elseif ($state === 'loading')
@@ -82,7 +82,7 @@
 
                     <p class="inline-flex items-start gap-2 rounded-2xl border border-brand-teal/20 bg-brand-teal/5 px-4 py-3 text-xs text-brand-teal">
                         <x-icons.app-icon name="information-circle" class="mt-0.5 size-3.5 shrink-0" />
-                        {{ __('Ini kerangka, bukan jawaban final. Latihan praktikmu tidak berubah otomatis. Kembangkan dengan pengalamanmu sendiri ya.') }}
+                        {{ __('Ini kerangka. Kembangkan pakai ceritamu.') }}
                     </p>
 
                     @if ($show_outline)
@@ -200,7 +200,7 @@
             @else
                 <form wire:submit.prevent="finish" class="flex flex-col gap-5">
                     <p class="text-sm text-zinc-600">
-                        {{ __('Pilih atau tulis jawabanmu. Kamu bisa mengubahnya sebelum meminta kerangka draf.') }}
+                        {{ __('Pilih atau tulis jawabanmu.') }}
                     </p>
 
                     @foreach ($questions as $index => $question)
@@ -279,7 +279,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 border-t border-brand-amber/20 pt-4">
                         <p class="inline-flex max-w-md items-start gap-1.5 text-xs text-zinc-500">
                             <x-icons.app-icon name="information-circle" class="mt-0.5 size-3.5 shrink-0 text-brand-teal" />
-                            {{ __('Jawabanmu tersimpan otomatis. AI hanya dipanggil saat kamu menekan tombol di samping.') }}
+                            {{ __('Tersimpan otomatis.') }}
                         </p>
 
                         <x-actions.button

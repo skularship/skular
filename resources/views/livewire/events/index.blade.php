@@ -8,7 +8,7 @@
         eyebrow-icon="video-camera"
         level="1"
         :title="__('Event Skular')"
-        :description="__('Ikutan sesi live bareng tim & mentor Skular! Daftar cukup sekali klik, link acaranya bakal nongol H-1.')"
+        :description="__('Sesi live bareng mentor Skular. Link muncul H-1.')"
     />
 
     <div class="flex gap-2" role="tablist" aria-label="{{ __('Jenis daftar acara') }}" data-tour="event-tabs">

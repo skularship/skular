@@ -27,10 +27,10 @@
 
     $benefits = [
         ['image' => 'tracker', 'title' => __('Tracker dan pengingat deadline'), 'text' => __('Checklist berkas tiap beasiswa, plus pengingat email H-7, H-3, dan H-1.'), 'soon' => false],
-        ['image' => 'tracker', 'title' => __('Esai dan berkas mendalam'), 'text' => __('Editor esai per blok dengan tips, mode Kanvas, dan contoh esai asli yang disamarkan. Plus contoh berkas yang oke dan detail format tiap berkas.'), 'soon' => false],
-        ['image' => 'video-live', 'title' => __('Live class dan rekaman'), 'text' => __('Ikut live class khusus Pro dan tonton semua rekamannya. Live class diadakan sesekali, jadwal diumumkan di halaman Event.'), 'soon' => false],
-        ['image' => 'tryout-ielts', 'title' => __('Try Out lengkap'), 'text' => __('Skor dan band estimasi, kunci jawaban dan pembahasan tiap soal, mode Pelajari soal, mentor AI, teori yang dibaca di website, dan Ulangi Sesi tanpa Diamond. Semua subtes tetap bisa dikerjakan gratis.'), 'soon' => false],
-        ['image' => 'tes-iq', 'title' => __('Hasil Tes IQ Latihan'), 'text' => __('Skor dan kategori per subtes, kunci jawaban, pembahasan, materi, dan mentor AI. Soalnya tetap bisa kamu kerjakan gratis.'), 'soon' => false],
+        ['image' => 'tracker', 'title' => __('Esai dan berkas mendalam'), 'text' => __('Editor esai, contoh esai asli, contoh berkas.'), 'soon' => false],
+        ['image' => 'video-live', 'title' => __('Live class dan rekaman'), 'text' => __('Live class Pro + semua rekamannya.'), 'soon' => false],
+        ['image' => 'tryout-ielts', 'title' => __('Try Out lengkap'), 'text' => __('Skor, pembahasan, Pelajari soal, mentor AI.'), 'soon' => false],
+        ['image' => 'tes-iq', 'title' => __('Hasil Tes IQ Latihan'), 'text' => __('Skor, pembahasan, materi, mentor AI.'), 'soon' => false],
     ];
     $has_coming_soon = collect($benefits)->contains('soon', true);
 
@@ -637,7 +637,7 @@
                         <img src="{{ asset('images/pro/isi-sekali.webp') }}" alt="" width="600" height="380" loading="lazy" decoding="async" class="aspect-[600/380] w-full rounded-2xl object-cover" />
                         <div class="pe-10">
                             <p class="sk-grad-text font-display text-[1.75rem] leading-tight font-black tracking-tight sm:text-3xl">{{ __('ISI SEKALI, DAFTAR BANYAK') }}</p>
-                            <p class="mt-2 text-sm leading-relaxed text-zinc-700">{{ __('Satu profil dan satu Setoran Berkas untuk semua beasiswa pilihanmu. Esai, berkas, dan jagoanmu ikut kepakai ulang. Kamu tetap mengirim aplikasi di situs penyelenggara.') }}</p>
+                            <p class="mt-2 text-sm leading-relaxed text-zinc-700">{{ __('Satu profil dan berkas untuk semua beasiswa.') }}</p>
                             <ul class="mt-3 flex flex-wrap gap-1.5">
                                 @foreach ([__('Profil sekali isi'), __('Berkas sekali setor'), __(':n beasiswa sekaligus', ['n' => $limits['pro']])] as $chip)
                                     <li class="inline-flex items-center gap-1 rounded-full bg-brand-teal-soft px-2.5 py-1 font-display text-xs font-extrabold text-brand-teal-deep"><x-icons.app-icon name="check" class="size-3.5" />{{ $chip }}</li>
@@ -649,7 +649,7 @@
 
                 <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Yang kebuka di Pro') }}</h2>
                 @if ($has_coming_soon)
-                    <p class="mt-1 text-sm text-zinc-600">{{ __('Fitur berlabel Coming Soon belum rilis, dan langsung terbuka saat rilis selama paketmu aktif.') }}</p>
+                    <p class="mt-1 text-sm text-zinc-600">{{ __('Coming Soon terbuka otomatis saat rilis.') }}</p>
                 @endif
 
                 {{-- Revisi 2026-12-05 (Farhan): each Pro feature is a card; hovering (or tapping on phones) grows the card and
@@ -732,7 +732,7 @@
                 <p class="font-display text-base font-extrabold">
                     @if ($effort['open'] > 0)
                         {{ __('Tinggal :n langkah lagi buat beasiswa pilihanmu.', ['n' => $effort['open']]) }}
-                        <span class="block text-sm font-semibold text-white/70">{{ $has_pro ? __('Gas terus, semua fitur Pro udah kebuka.') : __('Pro bikin sisa langkahnya lebih cepat: berkas sekali setor, checklist, dan pengingat.') }}</span>
+                        <span class="block text-sm font-semibold text-white/70">{{ $has_pro ? __('Gas terus, semua fitur Pro udah kebuka.') : __('Pro bikin sisa langkahnya lebih cepat.') }}</span>
                     @else
                         {{ __('Mantap, langkahmu udah rapi. Tambah beasiswa biar peluangmu makin gede.') }}
                     @endif

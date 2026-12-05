@@ -14,7 +14,7 @@
 
             @if ($test)
                 <p class="mt-3 text-base text-white/85">
-                    {{ $test->intro ?: __('Kerjakan :n soal pilihan ganda dalam :minutes menit. Pilih jawaban yang menurutmu paling tepat. Jawabanmu tersimpan setiap kali kamu memilih, dan masih bisa kamu ganti sebelum dikirim.', ['n' => $question_count, 'minutes' => $test->duration_minutes]) }}
+                    {{ $test->intro ?: __(':n soal, :minutes menit.', ['n' => $question_count, 'minutes' => $test->duration_minutes]) }}
                 </p>
 
                 <div class="mt-6 grid grid-cols-2 gap-2 sm:max-w-sm">
@@ -45,15 +45,15 @@
     @if (! $test || $question_count === 0)
         <x-ui.empty-state icon="light-bulb" :title="__('Tes IQ sedang disiapkan')" :description="__('Soalnya belum siap. Cek lagi nanti ya.')" data-test="iq-empty" />
     @else
-        <x-practice.sample-quiz :questions="(array) config('iq.samples', [])" :sub="__('Tiga soal contoh: deret angka, analogi, dan logika. Cuma pemanasan, nggak dihitung.')" />
+        <x-practice.sample-quiz :questions="(array) config('iq.samples', [])" :sub="__('Pemanasan, nggak dihitung.')" />
 
         <x-ui.card padding="md" class="flex flex-col gap-4">
             <h2 class="text-lg font-extrabold text-zinc-900">{{ __('Sebelum mulai') }}</h2>
             <ul class="flex flex-col gap-2 text-sm text-zinc-700">
-                <li class="flex gap-2"><x-icons.app-icon name="clock" class="size-5 text-brand-teal" />{{ __('Waktu berjalan dari server sejak kamu menekan Mulai, termasuk saat halaman ditutup.') }}</li>
-                <li class="flex gap-2"><x-icons.app-icon name="check-circle" class="size-5 text-brand-teal" />{{ __('Jawaban tersimpan otomatis. Saat waktu habis, jawaban yang sudah tersimpan langsung dikirim.') }}</li>
+                <li class="flex gap-2"><x-icons.app-icon name="clock" class="size-5 text-brand-teal" />{{ __('Waktu jalan terus sejak Mulai.') }}</li>
+                <li class="flex gap-2"><x-icons.app-icon name="check-circle" class="size-5 text-brand-teal" />{{ __('Jawaban tersimpan otomatis.') }}</li>
                 <li class="flex gap-2"><x-icons.app-icon name="arrows-right-left" class="size-5 text-brand-teal" />{{ __('Kamu bisa pindah soal lewat tombol nomor, lalu tekan Kirim kalau sudah selesai.') }}</li>
-                <li class="flex gap-2"><x-icons.app-icon name="lock-closed" class="size-5 text-brand-teal" />{{ __('Soal bisa dikerjakan gratis. Skor, kunci jawaban, pembahasan, materi, dan mentor AI terbuka setelah kamu membuka akses.') }}</li>
+                <li class="flex gap-2"><x-icons.app-icon name="lock-closed" class="size-5 text-brand-teal" />{{ __('Soal gratis. Hasil dan pembahasan khusus akses berbayar.') }}</li>
             </ul>
 
             @if ($active)

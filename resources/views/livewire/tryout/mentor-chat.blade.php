@@ -11,7 +11,7 @@
 
     <div class="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
         @if ($messages === [])
-            <p class="rounded-2xl bg-brand-cream px-4 py-3 text-sm text-zinc-600">{{ __('Pilih "Tanya mentor soal ini" di salah satu soal, atau tanyakan teori IELTS secara umum.') }}</p>
+            <p class="rounded-2xl bg-brand-cream px-4 py-3 text-sm text-zinc-600">{{ __('Tanya soal atau teorinya.') }}</p>
         @endif
 
         @foreach ($messages as $index => $message)

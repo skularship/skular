@@ -131,7 +131,7 @@
                     </div>
 
                     <p class="text-xs leading-relaxed text-zinc-500">
-                        {{ __('Skor ini adalah indikator kesiapan persiapan, bukan peluang lolos beasiswa. Hasil dan jawabanmu tidak disimpan di akun mana pun.') }}
+                        {{ __('Indikator kesiapan, bukan peluang lolos.') }}
                     </p>
                 </div>
             @else

@@ -22,7 +22,7 @@
             <x-icons.app-icon name="lock-closed" class="size-7" />
         </span>
         <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Hasil dan pembahasan tersedia untuk paket Pro') }}</h2>
-        <p class="max-w-lg text-sm text-zinc-600">{{ __('Jawabanmu sudah tersimpan aman. Buka Pro untuk melihat skor estimasi tiap subtes, penilaian Writing dan Speaking, kunci, pembahasan, dan tanya mentor AI.') }}</p>
+        <p class="max-w-lg text-sm text-zinc-600">{{ __('Jawabanmu aman. Buka Pro untuk lihat skor dan pembahasan.') }}</p>
         @if (config('pricing.enabled'))
             <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="star">{{ __('Lihat paket Pro') }}</x-actions.link-button>
         @endif

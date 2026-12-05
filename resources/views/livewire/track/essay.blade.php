@@ -68,7 +68,7 @@
             <div class="min-w-0 flex-1">
                 <p @class(['font-display text-[15px] font-black', 'text-ink' => ! $full_ready['ok']])>{{ __('Isi dengan AI') }}</p>
                 @if ($full_ready['ok'])
-                    <p class="text-[13px] text-white/85">{{ __('AI menyusun draf esai utuh dari ceritamu sendiri, lalu kamu tulis ulang pakai gayamu.') }}</p>
+                    <p class="text-[13px] text-white/85">{{ __('Draf dari ceritamu, kamu tulis ulang.') }}</p>
                 @else
                     <p class="text-[13px] text-body">{{ __('Terbuka setelah:') }} {{ implode(', ', $full_ready['missing']) }}.</p>
                 @endif
@@ -132,7 +132,7 @@
             <section class="sk-rise space-y-3">
                 @include('livewire.journey.partials.answer-card', [
                     'mode' => 'M1',
-                    'placeholder' => __('Tulis esaimu dari awal sampai akhir di sini. Kerangka di samping cuma bantuan, boleh dipakai boleh tidak.'),
+                    'placeholder' => __('Tulis esaimu di sini.'),
                     'example' => '',
                     'prompts' => [],
                     'rows' => 22,
@@ -256,7 +256,7 @@
                                 <p class="mt-1.5 flex items-start gap-1.5 text-[13px] text-body"><x-icons.app-icon name="check" class="mt-0.5 size-3.5 text-leaf" />{{ $example['why'] }}</p>
                             </figure>
                         @endforeach
-                        <p class="text-xs text-muted">{{ __('Cuplikan dari esai peserta yang lolos Beasiswa Unggulan 2023-2025, nama disamarkan. Pakai sebagai gambaran, bukan untuk disalin.') }}</p>
+                        <p class="text-xs text-muted">{{ __('Esai lolos (disamarkan). Untuk gambaran, bukan disalin.') }}</p>
                     </div>
                 </x-ui.fold>
             @endif

@@ -60,7 +60,7 @@
 
                 <p class="flex items-center gap-2 border-t border-brand-teal/10 px-5 py-3 text-xs text-zinc-500">
                     <x-icons.app-icon name="shield-check" class="size-4 text-brand-teal" />
-                    {{ __('Materi ini khusus untukmu. Setiap halaman diberi tanda nama dan emailmu, dan tidak bisa diunduh atau dicetak.') }}
+                    {{ __('Khusus untukmu, hanya dibaca di sini.') }}
                 </p>
             </div>
             <p class="hidden p-6 text-sm text-zinc-600 print:block">{{ __('Materi ini hanya bisa dibaca di website Skular.') }}</p>

@@ -23,7 +23,7 @@
                 <x-icons.diamond class="size-4" :glint="false" /><span class="num">{{ number_format($coin_balance, 0, ',', '.') }}</span>
             </span>
         </div>
-        <p class="mt-1 text-sm text-white/70">{{ __('Buat item di Skular Arena dan layanan tambahan: bantuan AI ekstra, event privat, sampai private coaching.') }}</p>
+        <p class="mt-1 text-sm text-white/70">{{ __('Buat Arena dan layanan tambahan.') }}</p>
 
         @if ($coin_error)
             <p class="mt-3 rounded-2xl bg-white px-4 py-2 text-sm font-semibold text-red-700" role="alert" data-test="coin-error">{{ $coin_error }}</p>

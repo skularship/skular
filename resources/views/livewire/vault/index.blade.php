@@ -85,7 +85,7 @@
         </x-ui.card>
     @else
         <div data-test="vault-locked">
-            <x-premium.cloud-lock class="min-h-72" :title="__('Setor semua berkasmu di satu tempat')" :text="__('Dengan Pro, transkrip, CV, esai, dan surat rekomendasi tersetor di sini, lalu tinggal ditempel ke checklist tiap beasiswa.')" :cta="__('Lihat paket Pro')">
+            <x-premium.cloud-lock class="min-h-72" :title="__('Setor semua berkasmu di satu tempat')" :text="__('Setor sekali, pakai di semua beasiswa (Pro).')" :cta="__('Lihat paket Pro')">
                 <div class="grid gap-2 sm:grid-cols-2">
                     @foreach ([[__('Transkrip semester 7'), 'PDF'], [__('CV terbaru'), 'PDF'], [__('Sertifikat IELTS'), 'JPG'], [__('Surat rekomendasi dosen'), 'DOCX']] as [$sample, $type])
                         <div class="flex items-center gap-3 rounded-2xl border border-zinc-100 p-3">

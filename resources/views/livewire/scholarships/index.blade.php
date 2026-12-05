@@ -53,7 +53,7 @@
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
                 <h1 class="text-[1.75rem] leading-tight font-black text-brand-ink sm:text-[2rem]"><x-edit.text key="ui:beasiswa.title" :default="__('Beasiswa')" :label="__('Beasiswa: judul halaman')" /></h1>
-                <p class="mt-1 text-[0.9375rem] text-zinc-600"><x-edit.text key="ui:beasiswa.subtitle" :default="__('Centang beasiswa targetmu. Tiap beasiswa langsung dapat jalan persiapannya sendiri di Daftar.')" :label="__('Beasiswa: subjudul halaman')" /></p>
+                <p class="mt-1 text-[0.9375rem] text-zinc-600"><x-edit.text key="ui:beasiswa.subtitle" :default="__('Centang beasiswa targetmu.')" :label="__('Beasiswa: subjudul halaman')" /></p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -202,7 +202,7 @@
                             <button type="button" wire:click="checkAllRequirements" class="font-display text-xs font-extrabold text-brand-teal-deep hover:underline" data-test="check-all-requirements">{{ __('Centang semua') }}</button>
                         @endif
                     </div>
-                    <p class="text-xs text-zinc-500">{{ __('Semua sudah tercentang. Hapus centang syarat yang kamu belum punya, nanti beasiswa yang memintanya disembunyikan.') }}</p>
+                    <p class="text-xs text-zinc-500">{{ __('Hapus centang syarat yang belum kamu punya.') }}</p>
                     @foreach ($requirement_groups as $group => $tags)
                         <p class="mt-2.5 font-display text-xs font-bold text-zinc-500">{{ $group }}</p>
                         <div class="mt-1 flex flex-wrap gap-1.5">
@@ -284,7 +284,7 @@
 
         @if ($mine->isEmpty())
             <p class="mt-3 rounded-[20px] border-2 border-dashed border-brand-line bg-white/60 px-5 py-4 text-[0.9375rem] text-zinc-600" data-test="mine-empty">
-                <x-edit.text key="ui:beasiswa.mine.empty" :default="__('Belum ada yang kamu centang. Tekan tombol + di kartu beasiswa, nanti kartunya pindah ke sini.')" :label="__('Beasiswa: Pilihanku kosong')" />
+                <x-edit.text key="ui:beasiswa.mine.empty" :default="__('Belum ada. Tekan + di kartu beasiswa.')" :label="__('Beasiswa: Pilihanku kosong')" />
             </p>
         @else
             <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-test="mine-grid">
@@ -317,7 +317,7 @@
                     <x-ui.icon-badge icon="sparkles" tone="amber" size="lg" solid />
                     <div class="max-w-xl">
                         <h2 class="text-xl font-black text-brand-ink">{{ __('Bingung pilih yang mana?') }}</h2>
-                        <p class="mt-1 text-[0.9375rem] text-zinc-600">{{ __('Jawab beberapa pertanyaan singkat, nanti Skular carikan beasiswa yang paling cocok untukmu.') }}</p>
+                        <p class="mt-1 text-[0.9375rem] text-zinc-600">{{ __('Jawab singkat, dapat beasiswa yang cocok.') }}</p>
                     </div>
                 </div>
                 <x-actions.button type="button" size="lg" icon-trailing="arrow-right" wire:click="findMatches" class="w-full shrink-0 sm:w-auto" data-test="find-matches">
@@ -334,7 +334,7 @@
                         <x-ui.icon-badge icon="sparkles" tone="amber" size="lg" solid />
                         <div class="max-w-xl">
                             <h2 class="text-xl font-black text-brand-ink">{{ __('Beasiswa mana yang paling klop sama kamu?') }}</h2>
-                            <p class="mt-1 text-[0.9375rem] text-zinc-600">{{ __('Skular cocokkan data Profil Dirimu (jenjang, IPK, usia, target studi) sama syarat tiap beasiswa.') }}</p>
+                            <p class="mt-1 text-[0.9375rem] text-zinc-600">{{ __('Dicocokkan dengan Profil Dirimu.') }}</p>
                         </div>
                     </div>
                     <x-actions.button type="button" size="lg" icon="sparkles" x-on:click="match()" class="w-full shrink-0 sm:w-auto" data-test="reveal-recommendations">
@@ -418,7 +418,7 @@
         @endif
 
         {{-- Revisi 2026-12-05: cards may show the organiser logo, so the page always says what it means. --}}
-        <x-ui.disclaimer class="mt-4" :text="__('Logo beasiswa milik penyelenggaranya dan ditampilkan hanya untuk identifikasi. Skular tidak berafiliasi dengan penyelenggara beasiswa mana pun.')" align="start" data-test="scholarship-logo-disclaimer" />
+        <x-ui.disclaimer class="mt-4" :text="__('Logo untuk identifikasi. Skular tidak berafiliasi dengan penyelenggara.')" align="start" data-test="scholarship-logo-disclaimer" />
     </section>
 
     {{-- Onboarding coach marks for this page (opens once; replay from /panduan). --}}

@@ -11,7 +11,7 @@
             </h1>
 
             <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-                {{ __('Temukan jawaban seputar Skular, persiapan beasiswa, administrasi, esai, dan wawancara. Gunakan pencarian atau pilih kategori di bawah.') }}
+                {{ __('Cari jawabanmu di sini.') }}
             </p>
 
             <div class="mx-auto mt-8 max-w-2xl">
@@ -139,7 +139,7 @@
                         :title="filled($search) || $category !== '' ? __('Tidak ada FAQ yang cocok') : __('Belum ada FAQ publik')"
                         :description="filled($search) || $category !== ''
                             ? __('Coba kata kunci lain atau tampilkan semua kategori.')
-                            : __('Tim Skular belum menerbitkan pertanyaan untuk ditampilkan. Silakan kembali lagi nanti.')"
+                            : __('Belum ada pertanyaan.')"
                     >
                         @if (filled($search) || $category !== '')
                             <x-actions.button type="button" variant="outline" icon="arrow-path" wire:click="clearFilters">
@@ -177,7 +177,7 @@
                             {{ __('Belum menemukan jawabanmu?') }}
                         </h2>
                         <p class="mt-2 text-sm leading-relaxed text-zinc-600">
-                            {{ __('Mulai perjalanan persiapan beasiswamu, atau kembali ke beranda untuk melihat cara kerja Skular.') }}
+                            {{ __('Yuk mulai persiapan beasiswamu.') }}
                         </p>
                     </div>
 

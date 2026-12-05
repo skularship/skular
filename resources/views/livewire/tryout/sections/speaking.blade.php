@@ -21,7 +21,7 @@
         :finish-label="__('Kirim Speaking')"
         finish-action="submitSpeaking"
         :confirm-text="$sent_count < count($prompts)
-            ? __('Baru :sent dari :total part yang terkirim. Part yang belum direkam dinilai kosong.', ['sent' => $sent_count, 'total' => count($prompts)])
+            ? __('Baru :sent dari :total part terkirim.', ['sent' => $sent_count, 'total' => count($prompts)])
             : __('Semua part sudah terkirim. Kirim Speaking untuk dinilai AI?')"
     />
 
@@ -88,7 +88,7 @@
                 <div x-show="! supported" x-cloak class="flex w-full flex-col items-center gap-3 rounded-3xl bg-brand-amber-soft p-6 text-amber-900" data-test="speech-unsupported">
                     <x-icons.app-icon name="exclamation-triangle" class="size-8" />
                     <p class="font-extrabold">{{ __('Browser ini belum bisa mengenali suara') }}</p>
-                    <p class="text-sm">{{ __('Buka halaman ini di Google Chrome atau Microsoft Edge (laptop atau Android) untuk mengerjakan Speaking. Waktumu tetap berjalan, jadi pindah browser secepatnya ya.') }}</p>
+                    <p class="text-sm">{{ __('Pakai Chrome atau Edge untuk Speaking. Waktu tetap jalan.') }}</p>
                 </div>
 
                 <template x-if="supported">
@@ -157,7 +157,7 @@
 
                         <p class="text-sm text-zinc-500" x-show="phase === 'idle'">{{ $prep > 0 ? __('Tekan untuk mulai persiapan 1 menit, lalu rekaman berjalan otomatis.') : __('Tekan untuk mulai merekam. Jawab dalam bahasa Inggris semua pertanyaan di kiri.') }}</p>
                         <p class="text-sm text-zinc-500" x-show="phase === 'recording'" x-cloak>{{ __('Bicara jelas dalam bahasa Inggris. Tekan untuk berhenti.') }}</p>
-                        <p class="text-sm font-semibold text-amber-700" x-show="phase === 'recorded' && transcript === ''" x-cloak>{{ __('Suaramu belum tertangkap. Coba rekam ulang dengan suara lebih jelas dan dekat ke mikrofon.') }}</p>
+                        <p class="text-sm font-semibold text-amber-700" x-show="phase === 'recorded' && transcript === ''" x-cloak>{{ __('Suaramu belum tertangkap. Rekam ulang ya.') }}</p>
 
                         <div class="grid w-full grid-cols-2 gap-3" x-show="phase === 'recorded' || phase === 'sending'" x-cloak>
                             <button type="button" x-on:click="reset()" :disabled="phase === 'sending'" class="h-12 rounded-2xl bg-zinc-100 font-bold text-zinc-700 hover:bg-zinc-200 disabled:opacity-50">{{ __('Rekam ulang') }}</button>
@@ -174,7 +174,7 @@
                     </div>
                 </template>
 
-                <p class="text-xs text-zinc-400">{{ __('Suaramu diubah menjadi teks oleh browser. Skular hanya menyimpan teksnya, bukan rekaman suaramu.') }}</p>
+                <p class="text-xs text-zinc-400">{{ __('Hanya teksnya yang disimpan.') }}</p>
             </section>
         </div>
     @else

@@ -123,7 +123,7 @@
                 <button
                     type="button"
                     wire:click="deleteExperience({{ $experience->id }})"
-                    wire:confirm="{{ $experience->is_champion ? __('Pengalaman ini jagoanmu. Hapus dari daftar? Kamu mungkin perlu memilih jagoan lagi.') : __('Hapus pengalaman ini dari daftar?') }}"
+                    wire:confirm="{{ $experience->is_champion ? __('Ini jagoanmu. Tetap hapus?') : __('Hapus pengalaman ini dari daftar?') }}"
                     aria-label="{{ __('Hapus pengalaman') }}"
                     title="{{ __('Hapus pengalaman') }}"
                     data-sfx="none"
@@ -135,7 +135,7 @@
             </div>
         @empty
             <div class="rounded-[20px] border-2 border-dashed border-sand bg-white p-5 text-sm text-body">
-                {{ __('Belum ada pengalaman. Mulai dari yang paling kamu ingat: organisasi, lomba, kerja, atau proyek kecil.') }}
+                {{ __('Mulai dari pengalaman yang paling kamu ingat.') }}
             </div>
         @endforelse
     </section>

@@ -17,9 +17,9 @@
         <h2 class="text-xl font-extrabold tracking-tight text-zinc-900">{{ __('Langsung praktik, yuk') }}</h2>
         <p class="max-w-2xl text-sm text-zinc-500">
             @if ($ai_evaluated)
-                {{ __('Cek poin penting atau buka contekan materi di bawah kapan aja kamu butuh. Begitu dikirim, AI bakal kasih masukan buat mempertajam jawabanmu.') }}
+                {{ __('Kirim, lalu AI kasih masukan.') }}
             @else
-                {{ __('Cek poin penting atau buka contekan materi di bawah kapan aja kamu butuh. Tulis versimu sendiri. Jawabanmu langsung tersimpan aman.') }}
+                {{ __('Tulis versimu sendiri.') }}
             @endif
         </p>
 
@@ -203,9 +203,9 @@
                             @if ($response->ai_status->value === 'failed' && filled($response->ai_error))
                                 {{ $response->ai_error }}
                             @elseif ($response->ai_status->value === 'failed')
-                                {{ __('Layanan AI lagi sibuk atau belum terjangkau. Tenang, jawabanmu tetap aman tersimpan. Coba nilai ulang sebentar lagi ya.') }}
+                                {{ __('AI lagi sibuk. Jawabanmu aman, coba nilai ulang.') }}
                             @else
-                                {{ __('Penilaian AI sempat terhenti sebelum beres. Jawabanmu tetap aman tersimpan, klik nilai ulang ya.') }}
+                                {{ __('Penilaian terhenti. Jawabanmu aman, klik nilai ulang.') }}
                             @endif
 
                             <div class="mt-3">
@@ -235,7 +235,7 @@
                     @else
                         <div class="flex flex-col gap-2" role="status" aria-live="polite">
                             <p class="text-sm font-semibold text-brand-teal">{{ __('Jawabanmu lagi dinilai AI. Halaman ini bakal update otomatis.') }}</p>
-                            <p class="text-sm text-zinc-600" data-test="feedback-pending-estimate">{{ __('Biasanya kelar dalam 10–30 detik. Tunggu sebentar ya, hasilnya muncul sendiri di sini.') }}</p>
+                            <p class="text-sm text-zinc-600" data-test="feedback-pending-estimate">{{ __('Sebentar ya.') }}</p>
                             <x-loading.ai loading="ai.feedback" :active="true" skeleton :skeleton-lines="2" data-test="feedback-pending" />
                         </div>
                     @endif
@@ -260,7 +260,7 @@
         <x-ui.empty-state
             icon="beaker"
             :title="__('Nggak ada form latihan di modul ini')"
-            :description="__('Kalau udah selesai menyimak video atau materi di atas, kamu bisa langsung lanjut ke tahap berikutnya.')"
+            :description="__('Sudah? Lanjut aja.')"
             data-test="practice-empty"
         >
             <x-actions.button type="button" iconTrailing="arrow-right" wire:click="nextSection" loading="module.section">

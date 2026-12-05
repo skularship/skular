@@ -1,7 +1,7 @@
 {{-- "Latihan" (App\Livewire\Practice\Hub): big practice cards (Try Out, Tes IQ, game, tests per scholarship that
      come later). Each card carries one line about the practice and one example of the result. --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
-    <x-ui.page-hero tone="leaf" :title="__('Latihan')" :sub="__('Pilih satu, kerjain sampai selesai. Hasilnya bantu kamu tahu harus latihan apa lagi.')" />
+    <x-ui.page-hero tone="leaf" :title="__('Latihan')" :sub="__('Pilih satu, kerjain sampai selesai.')" />
 
     <ul class="grid gap-4 sm:grid-cols-2" data-tour="practice-cards">
         @foreach ($cards as $card)

@@ -8,7 +8,7 @@
         {{ $tryout->title }}
     </a>
 
-    <x-ui.section-heading :eyebrow="__('Teori IELTS')" eyebrow-icon="book-open" level="1" :title="__('Pelajari teori sebelum mencoba lagi')" :description="__('Strategi per tipe soal: TRUE/FALSE/NOT GIVEN, completion, Task 1, Part 2, dan lainnya.')" />
+    <x-ui.section-heading :eyebrow="__('Teori IELTS')" eyebrow-icon="book-open" level="1" :title="__('Pelajari teori sebelum mencoba lagi')" :description="__('Strategi per tipe soal.')" />
 
     @if ($can_theory)
         <x-premium.unlocked key="tryout-theory" :title="__('Teori IELTS')" class="-mt-3" />
@@ -69,7 +69,7 @@
 
                     <p class="flex items-center gap-2 border-t border-brand-teal/10 px-5 py-3 text-xs text-zinc-500">
                         <x-icons.app-icon name="shield-check" class="size-4 text-brand-teal" />
-                        {{ __('Materi ini khusus untukmu. Setiap halaman diberi tanda nama dan emailmu, dan tidak bisa diunduh atau dicetak.') }}
+                        {{ __('Khusus untukmu, hanya dibaca di sini.') }}
                     </p>
                 </div>
                 <p class="hidden p-6 text-sm text-zinc-600 print:block">{{ __('Teori ini hanya bisa dibaca di website Skular.') }}</p>
@@ -105,7 +105,7 @@
         <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center" data-test="theory-locked">
             <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card"><x-icons.app-icon name="lock-closed" class="size-7" /></span>
             <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Teori IELTS tersedia untuk paket Pro') }}</h2>
-            <p class="max-w-lg text-sm text-zinc-600">{{ __('Baca teori per tipe soal dan PDF teorinya langsung di website, lalu tanya mentor AI tentang soal yang kamu kerjakan.') }}</p>
+            <p class="max-w-lg text-sm text-zinc-600">{{ __('Teori per tipe soal + mentor AI.') }}</p>
             @if ($premium_enabled)
                 <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="star">{{ __('Lihat paket Pro') }}</x-actions.link-button>
             @endif

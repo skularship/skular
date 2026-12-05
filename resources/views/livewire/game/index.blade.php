@@ -242,7 +242,7 @@
                 <div class="flex items-center gap-3 p-4">
                     <div class="min-w-0 flex-1">
                         <p class="font-display text-lg font-black text-brand-ink">{{ __('Skular Arena') }}</p>
-                        <p class="text-sm text-zinc-500">{{ __('Battle arena 5 lawan 5 dengan hero orisinal. Menang dapat EXP Skular, skin pakai Diamond.') }}</p>
+                        <p class="text-sm text-zinc-500">{{ __('Battle 5 lawan 5. Menang dapat EXP.') }}</p>
                     </div>
                     <span class="sk-btn-3d sk-btn--primary inline-flex h-10 shrink-0 items-center rounded-2xl px-5 font-display text-sm font-black">{{ __('Main') }}</span>
                 </div>
@@ -388,7 +388,7 @@
                     <div>
                         <p class="font-display text-xs font-black tracking-wide text-brand-orange uppercase">{{ __('Segera Hadir · Vote Game Berikutnya') }}</p>
                         <h2 class="font-display text-2xl font-black text-brand-ink">{{ __('Game Skular yang Lagi Dirancang') }}</h2>
-                        <p class="mt-0.5 text-sm text-zinc-600">{{ __('Klik Daftar Wishlist di game yang paling kamu tunggu. Yang paling banyak ditunggu bakal kita garap duluan!') }}</p>
+                        <p class="mt-0.5 text-sm text-zinc-600">{{ __('Wishlist game yang kamu tunggu.') }}</p>
                     </div>
                 </div>
 
@@ -634,7 +634,7 @@
         </div>
     </section>
 
-    <p class="text-center text-xs text-zinc-400">{{ __('Ini game latihan santai. Syarat tiap beasiswa bisa berbeda, selalu cek situs resminya.') }}</p>
+    <p class="text-center text-xs text-zinc-400">{{ __('Syarat bisa beda, cek situs resminya.') }}</p>
 
     <livewire:onboarding.product-tour tour="game" />
 </div>

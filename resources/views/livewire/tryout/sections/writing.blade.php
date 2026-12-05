@@ -19,7 +19,7 @@
         :skills="$skills"
         :finish-label="__('Kirim Writing')"
         finish-action="submitWriting"
-        :confirm-text="__('Kedua task akan disimpan lalu dinilai AI. Setelah dikirim, jawaban Writing tidak bisa diubah.')"
+        :confirm-text="__('Setelah dikirim, tidak bisa diubah.')"
     />
 
     <div class="border-b border-brand-teal/10 bg-white">

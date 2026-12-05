@@ -644,7 +644,7 @@
 
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="gpa" x-show="currentKey === 'gpa'" {!! $stepAttributes !!} @if ($this->activeStep !== 'gpa') x-cloak @endif>
                     <legend class="mb-5 w-full">
-                        @include('livewire.profiling.partials.question', ['key' => 'gpa', 'question' => __('Berapa IPK terakhirmu?'), 'hint' => __('Pakai skala 0 sampai 4 ya. Kalau masih sekolah atau belum ada IPK, isi perkiraan nilai rata-ratamu aja.'), 'hintId' => 'hint-gpa'])
+                        @include('livewire.profiling.partials.question', ['key' => 'gpa', 'question' => __('Berapa IPK terakhirmu?'), 'hint' => __('Skala 0-4. Belum ada IPK? Isi perkiraan.'), 'hintId' => 'hint-gpa'])
                     </legend>
 
                     <div class="flex items-center justify-center gap-4">
@@ -693,7 +693,7 @@
 
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="has_sktm" x-show="currentKey === 'has_sktm'" {!! $stepAttributes !!} @if ($this->activeStep !== 'has_sktm') x-cloak @endif>
                     <legend class="mb-5 w-full">
-                        @include('livewire.profiling.partials.question', ['key' => 'has_sktm', 'question' => __('Apakah kamu punya SKTM, KIS, atau KIP?'), 'hint' => __('Tenang, ini cuma buat nyocokin jalur beasiswa afirmasi atau bantuan biaya kalau ada.')])
+                        @include('livewire.profiling.partials.question', ['key' => 'has_sktm', 'question' => __('Apakah kamu punya SKTM, KIS, atau KIP?'), 'hint' => __('Buat nyocokin beasiswa afirmasi.')])
                     </legend>
 
                     <div role="radiogroup" aria-labelledby="step-heading-has_sktm" aria-describedby="error-has_sktm" class="grid gap-3" {!! $groupEvents !!}>
@@ -941,7 +941,7 @@
 
             <p class="px-1 text-xs leading-relaxed text-zinc-600" x-show="! composing">
                 <x-icons.app-icon name="lock-closed" class="me-1 inline size-3.5 align-[-2px] text-brand-teal" />
-                {{ __('Isianmu tersimpan sementara di perangkat ini kalau kamu refresh halaman, dan masuk ke Profil Diri begitu kamu simpan di langkah terakhir.') }}
+                {{ __('Tersimpan setelah langkah terakhir.') }}
             </p>
         </div>
 

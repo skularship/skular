@@ -23,7 +23,7 @@
         :finish-short-label="__('Kirim')"
         finish-action="submit"
         :confirm-text="$unanswered > 0
-            ? __('Masih ada :n soal yang belum dijawab. Setelah dikirim, jawaban tidak bisa diubah lagi.', ['n' => $unanswered])
+            ? __(':n soal belum dijawab. Kirim sekarang?', ['n' => $unanswered])
             : __('Semua soal sudah dijawab. Setelah dikirim, jawaban tidak bisa diubah lagi.')"
     />
 

@@ -8,7 +8,7 @@
         tone="amber"
         :eyebrow="__('Tracker pendaftaran')"
         :title="__('Beasiswa Saya')"
-        :sub="__('Udah daftar di situs penyelenggara? Upload bukti submit-nya di sini, terus update hasilnya pas pengumuman keluar ya.')"
+        :sub="__('Upload bukti submit dan catat hasilnya.')"
     >
         <x-slot:actions>
             <x-actions.link-button :href="route('scholarships.index').'#rekomendasi'" wire:navigate variant="outline" icon="magnifying-glass">
@@ -21,7 +21,7 @@
         <x-ui.empty-state
             icon="academic-cap"
             :title="__('Belum ada beasiswa yang kamu pilih')"
-            :description="__('Pilih beasiswa dari rekomendasi dulu supaya kamu bisa mencatat pendaftaran dan hasilnya di sini.')"
+            :description="__('Pilih beasiswa dulu.')"
             :action-label="__('Lihat rekomendasi')"
             :action-url="route('scholarships.index').'#rekomendasi'"
             action-icon-trailing="arrow-right"
@@ -271,7 +271,7 @@
                                 {{ __('Terima kasih sudah melapor. Belum berhasil kali ini.') }}
                             </p>
                             <p class="mt-1 text-sm text-amber-800/90">
-                                {{ __('Evaluasi feedback AI dan perbaiki bagian yang kurang, lalu coba beasiswa berikutnya. Banyak mentee berhasil di percobaan kedua.') }}
+                                {{ __('Perbaiki, lalu coba lagi. Banyak yang lolos di percobaan kedua.') }}
                             </p>
                         </div>
                     </div>

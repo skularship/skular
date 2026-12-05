@@ -90,7 +90,7 @@
                 </li>
             @endforeach
         </ul>
-        <p class="mt-2 text-xs text-zinc-500">{{ __('Kadang klaim misi memberi Diamond. Beresin semua misi hari ini pasti dapat Diamond.') }}</p>
+        <p class="mt-2 text-xs text-zinc-500">{{ __('Beresin semua misi, pasti dapat Diamond.') }}</p>
 
         <a href="{{ route('diamond.index') }}" wire:navigate class="mt-3 flex items-center justify-between rounded-2xl bg-brand-cream p-3 font-display text-sm font-black text-brand-ink transition hover:bg-brand-cream-deep" data-test="wallet-shop-link">
             <span class="flex items-center gap-2"><x-icons.diamond class="size-5" :glint="false" />{{ __('Tukar Diamond') }}</span>

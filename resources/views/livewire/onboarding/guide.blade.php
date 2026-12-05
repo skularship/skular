@@ -10,7 +10,7 @@
         eyebrow-icon="question-mark-circle"
         level="1"
         :title="__('Panduan Pakai Skular')"
-        :description="__('Ini contekan alur persiapan beasiswamu di Skular dari awal kenalan sampai update hasil seleksi. Tiap tahap punya tur interaktif yang bebas kamu putar ulang kapan aja.')"
+        :description="__('Alur persiapanmu, dari awal sampai hasil.')"
     />
 
     <ol class="relative flex flex-col gap-4" data-test="guide-stages">
@@ -72,10 +72,10 @@
         <ul class="grid gap-3 sm:grid-cols-2">
             @foreach ([
                 ['academic-cap', __('Kamu bisa menyiapkan maksimal 5 beasiswa sekaligus, dengan satu beasiswa utama.')],
-                ['map', __('Lima langkah di menu Daftar terbuka berurutan: jejak pengalaman, SWOT & Ikigai, kontribusi, esai, lalu wawancara.')],
-                ['pencil-square', __('AI boleh kasih draf dari jawabanmu sendiri. Jawaban akhirnya tetap kamu tulis ulang pakai gayamu.')],
-                ['paper-airplane', __('Skular nggak pernah mendaftarkanmu. Kamu submit sendiri di situs resmi beasiswa, lalu catat hasilnya di sini.')],
-                ['shield-check', __('Jawaban dan progresmu tersimpan aman dan tetap ada saat kamu ganti beasiswa utama.')],
+                ['map', __('Lima langkah, terbuka berurutan.')],
+                ['pencil-square', __('Draf AI, kamu yang menulis akhirnya.')],
+                ['paper-airplane', __('Kamu submit sendiri di situs resmi.')],
+                ['shield-check', __('Progresmu aman.')],
             ] as [$icon, $text])
                 <li class="flex items-start gap-2.5 rounded-2xl bg-white/80 px-4 py-3 text-sm text-zinc-700">
                     <x-icons.app-icon :name="$icon" class="mt-0.5 size-4 shrink-0 text-brand-orange" />

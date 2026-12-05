@@ -9,8 +9,8 @@
         </h1>
 
         <div class="mt-4 flex flex-col gap-3 text-lg leading-relaxed text-zinc-700">
-            <p>{{ __('Akses belajarmu gratis! Gantinya simpel banget: cukup kasih masukan jujur di akhir tiap modul yang kamu kerjain.') }}</p>
-            <p>{{ __('Cerita dan saranmu langsung kami pakai buat bikin Skular makin nyaman dipelajari.') }}</p>
+            <p>{{ __('Gratis. Gantinya: kasih masukan di akhir tiap modul.') }}</p>
+            <p>{{ __('Masukanmu bikin materinya makin enak.') }}</p>
         </div>
 
         <ul class="mt-6 flex flex-col gap-3 rounded-[22px] bg-brand-mint-soft p-5 text-base text-zinc-700">

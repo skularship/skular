@@ -115,7 +115,7 @@
                         @else
                             <p class="font-display text-[0.8125rem] font-bold text-white/80"><x-edit.text key="ui:daftar.banner.pick.eyebrow" :default="__('Satu langkah lagi')" :label="__('Daftar: label banner (belum pilih beasiswa)')" /></p>
                             <h1 class="mt-1 text-[1.375rem] leading-tight font-black sm:text-2xl"><x-edit.text key="ui:daftar.banner.pick.title" :default="__('Pilih beasiswa targetmu')" :label="__('Daftar: judul banner (belum pilih beasiswa)')" /></h1>
-                            <p class="mt-1 max-w-md text-sm text-white/85"><x-edit.text key="ui:daftar.banner.pick.text" :default="__('Simpan beberapa sekaligus. Jalan di bawah langsung menyesuaikan langkah yang dibutuhkan tiap beasiswa.')" :label="__('Daftar: teks banner (belum pilih beasiswa)')" /></p>
+                            <p class="mt-1 max-w-md text-sm text-white/85"><x-edit.text key="ui:daftar.banner.pick.text" :default="__('Jalannya menyesuaikan tiap beasiswa.')" :label="__('Daftar: teks banner (belum pilih beasiswa)')" /></p>
                         @endif
                     </div>
 
@@ -294,7 +294,7 @@
                     data-test="analysis-waiting"
                 >
                     {{-- Revisi 2026-12-06: fun slang lines; the analysis keeps running when the mentee leaves the tab. --}}
-                    <x-ui.thinking lines="scholarship" :title="__('Lagi kepoin :name…', ['name' => $scholarship?->scholarship_name])" :note="__('Sambil nunggu, lanjut langkah di atas atau buka tab lain. Prosesnya jalan terus.')" />
+                    <x-ui.thinking lines="scholarship" :title="__('Lagi kepoin :name…', ['name' => $scholarship?->scholarship_name])" :note="__('Sambil nunggu, lanjut langkah lain aja.')" />
                 </div>
             @endif
 
@@ -518,7 +518,7 @@
                 <span class="num font-display text-sm font-extrabold text-brand-teal-deep">{{ $selected_count }}/{{ $max_selections }}</span>
             </div>
             <p class="mt-1 text-sm text-zinc-600">
-                <x-edit.text key="ui:daftar.queue.note" :default="__('Langkah bertanda rantai cukup kamu kerjakan sekali, progresnya ikut ke semua beasiswa.')" :label="__('Daftar: catatan kartu beasiswa')" />
+                <x-edit.text key="ui:daftar.queue.note" :default="__('Langkah berantai cukup sekali untuk semua beasiswa.')" :label="__('Daftar: catatan kartu beasiswa')" />
             </p>
             <x-actions.link-button :href="route('scholarships.index')" wire:navigate variant="outline" size="sm" class="mt-4 w-full justify-center">{{ $queue->isEmpty() ? __('Cari beasiswa') : __('Kelola pilihan') }}</x-actions.link-button>
         </section>

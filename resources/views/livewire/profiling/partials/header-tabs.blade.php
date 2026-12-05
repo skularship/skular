@@ -10,7 +10,7 @@
             <x-ui.pill variant="brand" icon="user-circle">{{ __('Profil Diri') }}</x-ui.pill>
             <h1 class="mt-3 text-2xl font-extrabold text-zinc-900 sm:text-3xl">{{ __('Profil Diri') }}</h1>
             <p class="mt-1 max-w-2xl text-sm text-zinc-500">
-                {{ __('Semua data diri, target beasiswa, sampai CV otomatismu ngumpul rapi di satu tempat.') }}
+                {{ __('Data diri dan CV-mu.') }}
             </p>
         </div>
 

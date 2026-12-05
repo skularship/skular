@@ -100,7 +100,7 @@
                             {{ __('Contekan Materi & Teori Lengkap') }}
                         </span>
                         <span class="block text-xs text-zinc-500">
-                            {{ __('Butuh contoh atau penjelasan detail? Klik buat baca sambil ngerjain (± :minutes menit baca)', ['minutes' => $reading_minutes]) }}
+                            {{ __('Contoh dan penjelasan (± :minutes menit)', ['minutes' => $reading_minutes]) }}
                         </span>
                     </span>
                 </span>
@@ -235,7 +235,7 @@
             size="sm"
             icon="book-open-text"
             :title="__('Materi belum tersedia')"
-            :description="__('Tim Skular belum nambahin bacaan di modul ini. Kamu bisa langsung lanjut ngerjain latihan di bawah.')"
+            :description="__('Belum ada bacaan.')"
         />
     @endif
 </div>

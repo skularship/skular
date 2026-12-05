@@ -63,7 +63,7 @@
             @if ($group['type'] === 'unggah' && $group['items'] === [])
                 <div class="flex flex-wrap items-center gap-3 rounded-[20px] border-2 border-dashed border-sand bg-white p-4">
                     <p class="min-w-0 flex-1 text-sm text-body">
-                        {{ __('Daftar berkas administrasinya disusun dari halaman beasiswa. Buka dulu, centang yang udah kamu punya, lalu simpan.') }}
+                        {{ __('Centang yang sudah kamu punya, lalu simpan.') }}
                     </p>
                     <x-actions.link-button size="sm" :href="route('scholarships.show', $application->scholarship).'#checklist-berkas'" wire:navigate>{{ __('Susun daftar berkas') }}</x-actions.link-button>
                 </div>
@@ -139,7 +139,7 @@
         <x-premium.cloud-lock
             class="relative mt-6 min-h-[17rem] overflow-hidden"
             :title="__('Persiapan berkas mendalam ada di Pro')"
-            :text="__('Contoh berkas yang oke, detail format dan legalisir tiap berkas, plus setor sekali dipakai di semua jalur.')"
+            :text="__('Contoh dan format tiap berkas.')"
             :cta="__('Buka Pro')"
         >
             <p class="font-display text-sm font-black text-honey-ink">{{ __('Contoh berkas yang oke · Transkrip nilai') }}</p>
@@ -184,7 +184,7 @@
             @endif
 
             <x-ui.disclaimer align="start" class="mt-3" :label="__('Catatan sumber')">
-                {{ __('Ringkasan ini bisa berubah. Selalu cek syarat terbaru di sumbernya. Skular tidak berafiliasi dengan penyelenggara beasiswa.') }}
+                {{ __('Cek syarat terbaru di sumbernya. Skular tidak berafiliasi dengan penyelenggara.') }}
                 @if (filled($scholarship->link))
                     <a href="{{ $scholarship->link }}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-brand-teal-deep hover:underline">{{ __('Situs resmi') }}</a>
                 @endif

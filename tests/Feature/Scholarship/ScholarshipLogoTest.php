@@ -124,7 +124,7 @@ test('mentees see the logo on the card and the detail page, always with the not-
         ->set('include_closed', true)
         ->assertSeeHtml($logo_html)
         ->assertSeeHtml('data-test="scholarship-logo-disclaimer"')
-        ->assertSee('Skular tidak berafiliasi dengan penyelenggara beasiswa mana pun.');
+        ->assertSee('Skular tidak berafiliasi dengan penyelenggara.');
 
     Livewire::actingAs($mentee)->test(Show::class, ['scholarship' => $scholarship])
         ->assertSeeHtml('data-test="detail-logo"')
