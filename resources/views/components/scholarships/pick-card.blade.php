@@ -47,9 +47,8 @@
             <div class="flex items-start gap-3">
                 <div
                     class="size-16 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl"
-                    x-on:mouseenter="enter()"
-                    x-on:mouseleave="leave()"
-                    x-on:touchstart.passive="press()"
+                    x-on:pointerenter="enter($event)"
+                    x-on:touchstart.passive="press($event)"
                     x-on:touchend="cancelPress()"
                     x-on:touchmove.passive="cancelPress()"
                     data-test="card-logo"
@@ -60,7 +59,7 @@
                 <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-1.5">
                         @if ($recommended !== null)
-                            <x-ui.pill :variant="$tierVariant" icon="sparkles" data-test="match-tier">{{ $recommended }}</x-ui.pill>
+                            <x-ui.pill :variant="$tierVariant" icon="sparkles" class="sk-congrats-target" data-test="match-tier">{{ $recommended }}</x-ui.pill>
                         @endif
                         @if ($primary)
                             <span class="inline-flex items-center gap-1.5 font-display text-xs font-bold text-brand-orange"><span class="sk-mark" aria-hidden="true"></span>{{ __('Utama') }}</span>
@@ -78,9 +77,8 @@
                                 href="{{ route('scholarships.show', $scholarship) }}"
                                 wire:navigate
                                 class="select-none hover:underline [-webkit-touch-callout:none]"
-                                x-on:mouseenter="enter()"
-                                x-on:mouseleave="leave()"
-                                x-on:touchstart.passive="press()"
+                                x-on:pointerenter="enter($event)"
+                                x-on:touchstart.passive="press($event)"
                                 x-on:touchend="cancelPress()"
                                 x-on:touchmove.passive="cancelPress()"
                                 x-on:click="if (held) { $event.preventDefault(); held = false }"
@@ -105,16 +103,14 @@
                             </div>
                         @endif
 
-                        {{-- Preview: the card grows into a bigger twin with more info, then shrinks back. --}}
+                        {{-- Preview (revisi 2026-12-08): the card zooms out in place into a bigger twin, following the pointer (fx.js skPeek). --}}
                         <template x-teleport="body">
                             <div
                                 x-show="open"
                                 x-cloak
                                 class="sk-peek overflow-hidden rounded-[26px] border-2 border-brand-line bg-white text-start shadow-[0_8px_0_var(--color-brand-line),0_30px_70px_-24px_rgb(9_9_11/0.45)]"
                                 x-bind:style="style"
-                                x-bind:data-state="state"
-                                x-on:mouseenter="enter()"
-                                x-on:mouseleave="leave()"
+                                x-bind:data-peek-id="uid"
                                 x-on:click.outside="hide()"
                                 data-test="card-preview"
                             >

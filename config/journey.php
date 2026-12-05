@@ -583,7 +583,7 @@ return [
         ],
         'pilih' => [
             'title' => 'Pilih Beasiswamu',
-            'subtitle' => 'Simpan sampai 5 beasiswa',
+            'subtitle' => 'Simpan beberapa beasiswa sekaligus',
             'why' => 'Tiap beasiswa minta langkah beda. Begitu kamu pilih, jalannya langsung menyesuaikan.',
             'inside' => 'Rekomendasi sesuai profilmu dan semua beasiswa yang masih buka.',
             'result' => 'Jalan persiapan khusus untuk tiap beasiswa.',

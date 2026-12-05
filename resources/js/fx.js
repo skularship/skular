@@ -5,7 +5,7 @@
  *   `translate`/`rotate` properties, so the existing press and hover transforms still compose. Opt out with
  *   `data-fx="none"`.
  * - Page in and out: the page root slides out on `livewire:navigate` (motion.js plays the entrance).
- * - `skPeek`: the scholarship card grows into a bigger card with more info when the pointer rests on its name or
+ * - `skPeek`: the scholarship card zooms out in place, following the pointer's distance to its name or
  *   logo, and shrinks back when it leaves (teleported to <body>, so nothing clips it).
  * - `skUnlock`: the padlock on a Pro feature that just opened; a tap breaks it and shows "Congrats" once per feature.
  * - `skThinking`: rotating slang lines for long waits.
@@ -162,36 +162,48 @@ document.addEventListener('alpine:init', () => {
     const Alpine = window.Alpine;
 
     /**
-     * Scholarship card preview that grows out of the card.
-     *
-     * @param {number} delay Wait (ms) before opening on hover.
+     * Scholarship card preview (revisi 2026-12-08): the card itself zooms out in place into a bigger twin with more
+     * info, driven by the pointer. Close to the name or logo it is fully open; moving away fades and shrinks it
+     * smoothly, in proportion to how far the pointer is toward the edge of the normal-size card in that direction;
+     * once the pointer leaves the normal-size card it is back to normal. Phones open it with a long press.
+     * Transform/opacity only (app.css .sk-peek); reduced motion only fades.
      */
-    Alpine.data('skPeek', (delay = 260) => ({
+    Alpine.data('skPeek', () => ({
         open: false,
-        state: 'closed',
-        style: '',
-        timer: null,
-        closeTimer: null,
         held: false,
+        style: '',
+        uid: `peek-${Math.random().toString(36).slice(2, 9)}`,
+        anchor: null,
+        rect: null,
+        timer: null,
+        frame: 0,
+        progress: 0,
+        onMove: null,
+        onScroll: null,
 
-        enter() {
-            window.clearTimeout(this.closeTimer);
-            window.clearTimeout(this.timer);
-            this.timer = window.setTimeout(() => this.show(), delay);
+        enter(event) {
+            if (event.pointerType === 'touch' || this.held) {
+                return;
+            }
+
+            this.anchor = event.currentTarget;
+
+            if (!this.open) {
+                this.show();
+            }
+
+            this.track(event);
         },
 
-        leave() {
-            window.clearTimeout(this.timer);
-            window.clearTimeout(this.closeTimer);
-            this.closeTimer = window.setTimeout(() => this.hide(), 140);
-        },
-
-        press() {
+        press(event) {
+            const target = event.currentTarget;
             this.held = false;
             window.clearTimeout(this.timer);
             this.timer = window.setTimeout(() => {
                 this.held = true;
+                this.anchor = target;
                 this.show();
+                this.apply(1);
             }, 420);
         },
 
@@ -199,22 +211,89 @@ document.addEventListener('alpine:init', () => {
             window.clearTimeout(this.timer);
         },
 
+        card() {
+            return this.$root.closest('[data-peek-card]') ?? this.$root;
+        },
+
+        overlay() {
+            return document.querySelector(`[data-peek-id="${this.uid}"]`);
+        },
+
         show() {
-            const card = this.$root.closest('[data-peek-card]') ?? this.$root;
+            const card = this.card();
             const rect = card.getBoundingClientRect();
+            const anchor = (this.anchor ?? card).getBoundingClientRect();
             const width = Math.min(Math.max(rect.width * 1.25, 340), window.innerWidth - 24);
             const left = Math.min(Math.max(12, rect.left + rect.width / 2 - width / 2), window.innerWidth - width - 12);
-            const below = window.innerHeight - rect.top;
-            const top = below < 440 ? Math.max(12, rect.bottom - 440) : Math.max(12, rect.top - 12);
-            const originX = rect.left + rect.width / 2 - left;
-            const originY = rect.top + 40 - top;
+            const top = window.innerHeight - rect.top < 440 ? Math.max(12, rect.bottom - 440) : Math.max(12, rect.top - 12);
+            const originX = anchor.left + anchor.width / 2 - left;
+            const originY = anchor.top + anchor.height / 2 - top;
 
+            this.rect = rect;
             this.style = `left:${left}px;top:${top}px;width:${width}px;--peek-from:${(rect.width / width).toFixed(3)};--peek-origin:${originX.toFixed(0)}px ${originY.toFixed(0)}px`;
             this.open = true;
-            card.classList.add('sk-peek-source', 'is-peeking');
-            this.$nextTick(() => window.requestAnimationFrame(() => {
-                this.state = 'open';
-            }));
+            card.classList.add('sk-peek-source');
+
+            this.onMove = (event) => this.track(event);
+            this.onScroll = () => this.hide();
+            window.addEventListener('pointermove', this.onMove, { passive: true });
+            window.addEventListener('scroll', this.onScroll, { passive: true, once: true });
+        },
+
+        track(event) {
+            if (!this.open || this.held || !this.rect || !this.anchor) {
+                return;
+            }
+
+            const card = this.rect;
+            const x = event.clientX;
+            const y = event.clientY;
+
+            // Outside the normal-size card: back to normal.
+            if (x < card.left || x > card.right || y < card.top || y > card.bottom) {
+                this.hide();
+
+                return;
+            }
+
+            const anchor = this.anchor.getBoundingClientRect();
+            const ax = anchor.left + anchor.width / 2;
+            const ay = anchor.top + anchor.height / 2;
+            const dx = x - ax;
+            const dy = y - ay;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance === 0) {
+                this.apply(1);
+
+                return;
+            }
+
+            // Along the ray from the name/logo centre through the pointer: where it leaves the name/logo box and
+            // where it leaves the normal-size card. Inside the name/logo = fully open, at the card edge = closed.
+            const ux = dx / distance;
+            const uy = dy / distance;
+            const exit = (box) => Math.min(
+                ux > 0 ? (box.right - ax) / ux : ux < 0 ? (box.left - ax) / ux : Infinity,
+                uy > 0 ? (box.bottom - ay) / uy : uy < 0 ? (box.top - ay) / uy : Infinity,
+            );
+            const inner = exit(anchor);
+            const edge = Math.max(inner + 1, exit(card));
+
+            this.apply(Math.min(1, Math.max(0, (edge - distance) / (edge - inner))));
+        },
+
+        apply(progress) {
+            this.progress = progress;
+            window.cancelAnimationFrame(this.frame);
+            this.frame = window.requestAnimationFrame(() => {
+                const eased = 1 - (1 - progress) ** 3;
+                const overlay = this.overlay();
+                overlay?.style.setProperty('--p', progress.toFixed(3));
+                overlay?.style.setProperty('--pe', eased.toFixed(3));
+                overlay?.classList.toggle('is-live', progress >= 0.5);
+                this.card().style.opacity = String(Math.max(0, 1 - progress * 1.4).toFixed(3));
+            });
         },
 
         hide() {
@@ -222,14 +301,18 @@ document.addEventListener('alpine:init', () => {
                 return;
             }
 
-            this.state = 'closed';
-            const card = this.$root.closest('[data-peek-card]') ?? this.$root;
-            card.classList.remove('is-peeking');
+            window.removeEventListener('pointermove', this.onMove);
+            window.removeEventListener('scroll', this.onScroll);
+            this.held = false;
+            this.apply(0);
             window.setTimeout(() => {
-                if (this.state === 'closed') {
+                if (this.progress === 0) {
                     this.open = false;
+                    const card = this.card();
+                    card.classList.remove('sk-peek-source');
+                    card.style.opacity = '';
                 }
-            }, prefersReducedMotion() ? 0 : 320);
+            }, prefersReducedMotion() ? 0 : 200);
         },
     }));
 

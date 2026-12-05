@@ -16,6 +16,9 @@
  */
 return [
 
+    // Length of the "cek kecocokan" animation in ms (revisi 2026-12-08: 5-10 s, then a congrats pop on the result badge).
+    'matching_ms' => 6000,
+
     'copy' => [
         // Generic
         'save' => 'Bentar, lagi disimpan biar aman…',

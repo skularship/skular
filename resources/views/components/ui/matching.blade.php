@@ -29,6 +29,11 @@
         </div>
     </div>
 
+    {{-- Revisi 2026-12-08: a bar that fills in the fixed matching time (config('loading.matching_ms')). --}}
+    <div class="mt-4 h-2 overflow-hidden rounded-full bg-brand-cream-deep" aria-hidden="true">
+        <span class="sk-match-progress block h-full origin-left rounded-full sk-grad-ocean" style="animation-duration: {{ (int) config('loading.matching_ms', 6000) }}ms"></span>
+    </div>
+
     <div class="mt-3 text-center" x-data="skThinking(@js(config('loading.slang.matching', [])), 1800)">
         <p class="font-display text-[0.9375rem] font-black text-brand-ink"><span class="sk-think-line" x-ref="line" x-text="line">{{ __('Lagi nyocokin profilmu sama syaratnya…') }}</span></p>
     </div>

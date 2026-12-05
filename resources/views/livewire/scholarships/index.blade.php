@@ -1,7 +1,7 @@
 {{-- "Beasiswa" (App\Livewire\Scholarships\Index), one page for every scholarship (revisi 2026-12-04 malam):
      1. a slim header with the "x/5" counter, one search field and one "Filter" button (the filters stay folded in a
         panel: bottom sheet on phones, drop-down on larger screens), active filters as removable chips;
-     2. "Pilihanku": the chosen scholarships (max five), always on top;
+     2. "Pilihanku": the chosen scholarships (plan cap 2/7/12), always on top;
      3. "Rekomendasi": matches for Profil Diri with a gradient border (hidden while searching or filtering), or the
         "Cari beasiswa yang cocok untukku" card before profiling;
      4. every other scholarship, nine per page.
@@ -24,10 +24,11 @@
         celebrate: false,
         async match() {
             this.matching = true;
-            const started = Date.now();
+            // Revisi 2026-12-08: the animation lasts a fixed, short moment (5-10 s), then the results pop with congrats.
+            await new Promise((resolve) => setTimeout(resolve, {{ (int) config('loading.matching_ms', 6000) }}));
             await $wire.revealRecommendations();
-            const wait = Math.max(0, 2600 - (Date.now() - started));
-            setTimeout(() => { this.matching = false; }, wait);
+            this.matching = false;
+            this.$nextTick(() => document.querySelectorAll('#rekomendasi .sk-congrats-target').forEach((el, i) => setTimeout(() => window.skularCongrats?.(el), 200 + i * 120)));
         },
         init() {
             try {
@@ -48,7 +49,7 @@
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
                 <h1 class="text-[1.75rem] leading-tight font-black text-brand-ink sm:text-[2rem]"><x-edit.text key="ui:beasiswa.title" :default="__('Beasiswa')" :label="__('Beasiswa: judul halaman')" /></h1>
-                <p class="mt-1 text-[0.9375rem] text-zinc-600"><x-edit.text key="ui:beasiswa.subtitle" :default="__('Centang sampai 5. Tiap beasiswa langsung dapat jalan persiapannya sendiri di Daftar.')" :label="__('Beasiswa: subjudul halaman')" /></p>
+                <p class="mt-1 text-[0.9375rem] text-zinc-600"><x-edit.text key="ui:beasiswa.subtitle" :default="__('Centang beasiswa targetmu. Tiap beasiswa langsung dapat jalan persiapannya sendiri di Daftar.')" :label="__('Beasiswa: subjudul halaman')" /></p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -261,7 +262,8 @@
     </header>
 
     {{-- Pilihanku: always on top. --}}
-    <section aria-labelledby="pilihanku-title" data-test="mine-section" data-tour="mine">
+    {{-- Revisi 2026-12-08: scrolling through Pilihanku counts for the daily mission (EXP, capped on the server). --}}
+    <section aria-labelledby="pilihanku-title" data-test="mine-section" data-tour="mine" x-data x-intersect.half.once="window.dispatchEvent(new CustomEvent('skular:mission', { detail: 'browse' }))">
         <div class="flex items-center justify-between gap-3">
             <h2 id="pilihanku-title" class="flex items-center gap-2 text-xl font-black text-brand-ink">
                 <span class="grid size-8 place-items-center rounded-xl sk-grad-leaf text-white"><x-icons.app-icon name="check-badge" variant="s" class="size-4" /></span>

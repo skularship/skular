@@ -37,7 +37,7 @@
             'art' => 'find',
             'eyebrow' => 'Langkah 1',
             'title' => 'Temukan beberapa beasiswa yang pas buatmu',
-            'text' => 'Jawab 8 pertanyaan santai. Skular langsung kasih beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Simpan sampai 5 sekaligus, nggak cuma satu.',
+            'text' => 'Jawab 8 pertanyaan santai. Skular langsung kasih beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Simpan beberapa sekaligus, nggak cuma satu.',
             'ink' => 'text-tangerine-ink',
             'wash' => 'sk-grad-mist',
         ],

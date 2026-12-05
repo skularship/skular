@@ -404,7 +404,7 @@
     {{-- Match: a button first, then the matching animation, then the label and reasons (label only, never a score). --}}
     @if (! $match && $can_match)
         <div
-            x-data="{ matching: false, async match() { this.matching = true; window.skularSfx?.play?.('ai'); const wait = new Promise((resolve) => setTimeout(resolve, 2600)); await Promise.all([wait, $wire.checkMatch()]); this.matching = false; } }"
+            x-data="{ matching: false, async match() { this.matching = true; window.skularSfx?.play?.('ai'); await new Promise((resolve) => setTimeout(resolve, {{ (int) config('loading.matching_ms', 6000) }})); window.sessionStorage.setItem('skular.match.congrats', '1'); await $wire.checkMatch(); } }"
             data-test="match-gate"
         >
             <div x-show="! matching" class="flex flex-col gap-3 rounded-[22px] border-2 border-brand-line bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -444,7 +444,7 @@
                     <h2 class="text-lg font-black text-brand-ink">{{ __('Kecocokan dengan profilmu') }}</h2>
                 </div>
 
-                <x-ui.pill :variant="$tier_variant" icon="sparkles">{{ $match->tier->label() }}</x-ui.pill>
+                <x-ui.pill :variant="$tier_variant" icon="sparkles" class="sk-congrats-target" x-data x-init="if (window.sessionStorage.getItem('skular.match.congrats') === '1') { window.sessionStorage.removeItem('skular.match.congrats'); $nextTick(() => window.skularCongrats?.($el)); }">{{ $match->tier->label() }}</x-ui.pill>
             </div>
 
             <ul class="grid gap-2 sm:grid-cols-2">
