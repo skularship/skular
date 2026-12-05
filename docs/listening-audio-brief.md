@@ -61,9 +61,9 @@ Aksen: British English (mix in one Australian voice where a second speaker of th
 
 | Tag | Karakter | Suara Gemini dipilih |
 |---|---|---|
-| NARRATOR | Calm, neutral British male, slow and formal (like an exam announcer). | _isi_ |
-| MAN | Adult British male, friendly, natural conversational pace. | _isi_ |
-| WOMAN | Adult British female, warm and clear (receptionist / coordinator / student). | _isi_ |
+| NARRATOR | Calm, neutral British male, slow and formal (like an exam announcer). | `Charon` |
+| MAN | Adult British male, friendly, natural conversational pace. | `Orus` |
+| WOMAN | Adult British female, warm and clear (receptionist / coordinator / student). | `Aoede` |
 | MAN2 | Second male voice, Australian accent. | _isi_ |
 
 ### TOEFL_ITP
@@ -83,9 +83,9 @@ Aksen: North American English, natural campus tone.
 
 | Tag | Karakter | Suara Gemini dipilih |
 |---|---|---|
-| NARRATOR | Neutral American male, clear instruction voice. | _isi_ |
-| MAN | American male: student in conversations, professor in academic talks (calm lecturing tone). | _isi_ |
-| WOMAN | American female: advisor / announcer / student, friendly and clear. | _isi_ |
+| NARRATOR | Neutral American male, clear instruction voice. | `Iapetus` |
+| MAN | American male: student in conversations, professor in academic talks (calm lecturing tone). | `Puck` |
+| WOMAN | American female: advisor / announcer / student, friendly and clear. | `Kore` |
 | MAN2 | Second American male voice. | _isi_ |
 
 ## 4. Daftar file

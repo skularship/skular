@@ -1805,16 +1805,16 @@
   "units": {
    "IE1-L1": {
     "audio": "ielts1-listening-1.mp3",
-    "duration": 141
+    "duration": 126
    },
    "IE1-L2": {
     "audio": "ielts1-listening-2.mp3",
-    "duration": 104,
+    "duration": 106,
     "image": "ielts1-map.png"
    },
    "IE1-L3": {
     "audio": "ielts1-listening-3.mp3",
-    "duration": 120
+    "duration": 114
    },
    "IE1-L4": {
     "audio": "ielts1-listening-4.mp3",
