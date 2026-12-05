@@ -11,9 +11,12 @@ test('the landing page still answers on the home route', function () {
 test('every landing section keeps an anchor for the quick-link bar', function () {
     $response = $this->get(route('home'))->assertOk();
 
-    foreach (['beranda', 'manfaat', 'cara-kerja', 'beda', 'cek-kesiapan', 'mulai'] as $anchor) {
+    foreach (['beranda', 'manfaat', 'beda', 'cek-kesiapan', 'mulai'] as $anchor) {
         $response->assertSee('id="'.$anchor.'"', false);
     }
+
+    // Revisi 2026-12-05: "Cara kerja" repeated the step-by-step section and is gone.
+    $response->assertDontSee('id="cara-kerja"', false)->assertDontSee('href="#cara-kerja"', false);
 
     $response->assertSee('href="#cek-kesiapan"', false)
         ->assertSee('id="landing-mobile-menu"', false)
@@ -50,21 +53,16 @@ test('the three steps carry the message without claiming a higher pass rate', fu
     expect(strtolower($content))->not->toContain('peluang lolos');
 });
 
-test('cara kerja and bedanya stay near the bottom and only name real features', function () {
+test('bedanya stays near the bottom and only names real features', function () {
     $response = $this->get(route('home'))->assertOk();
     $content = $response->content();
 
-    $response->assertSee('Lima langkah, satu lintasan')
-        ->assertSee('Kenapa Skular beda')
-        ->assertSee('kamu tulis ulang dengan gayamu');
+    $response->assertSee('Kenapa Skular beda')
+        ->assertSee('kamu tulis ulang dengan gayamu')
+        ->assertDontSee('Lima langkah, satu lintasan');
 
-    foreach (['Jejak pengalaman', 'SWOT &amp; Ikigai', 'Rancang kontribusi', 'Susun esai', 'Latihan wawancara'] as $step) {
-        $response->assertSee($step, false);
-    }
-
-    // The three steps come first, the how-it-works and the comparison after them.
-    expect(strpos($content, 'id="manfaat"'))->toBeLessThan(strpos($content, 'id="cara-kerja"'))
-        ->and(strpos($content, 'id="cara-kerja"'))->toBeLessThan(strpos($content, 'id="beda"'));
+    // The three steps come first, the comparison after them.
+    expect(strpos($content, 'id="manfaat"'))->toBeLessThan(strpos($content, 'id="beda"'));
 
     // ESTAFET pitch claims that Skular does not offer are left out.
     foreach (['ESTAFET', 'membimbing angkatan', 'Coba prototype'] as $claim) {

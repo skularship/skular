@@ -1,7 +1,8 @@
 {{-- Public landing page (route home), revision 2026-12 (Farhan + Aqilah): Duolingo-style simplicity with one strong
      message. A full-width quick-link bar that morphs into a floating liquid-glass pill on scroll, the hero (custom
      illustration, one h1, two stacked buttons), a strip of scholarship kinds, three alternating steps (find, prepare,
-     practise), the "more doors" band, Profiling Kilat, then the compact "Cara kerja" and "Bedanya" near the bottom,
+     practise), the "more doors" band, Profiling Kilat, then "Bedanya" near the bottom (revisi 2026-12-05: "Cara kerja"
+     removed, it repeated the step-by-step section),
      FAQ, final call to action and the footer with the scholarship disclaimer. No prices here: they live on /premium. --}}
 @php
     /**
@@ -15,14 +16,13 @@
      */
     $navLinks = [
         ['href' => '#manfaat', 'label' => 'Langkah'],
-        ['href' => '#cara-kerja', 'label' => 'Cara kerja'],
         ['href' => '#beda', 'label' => 'Bedanya'],
         ['href' => '#cek-kesiapan', 'label' => 'Cek kesiapan'],
         ['href' => route('faq.index'), 'label' => 'FAQ'],
     ];
 
     // Sections the quick-link bar watches to move its highlight ("beranda" = no highlight).
-    $navSections = ['beranda', 'manfaat', 'cara-kerja', 'beda', 'cek-kesiapan', 'mulai'];
+    $navSections = ['beranda', 'manfaat', 'beda', 'cek-kesiapan', 'mulai'];
 
     // The strip under the hero: kinds of scholarships, descriptive only (no names, no logos).
     $scholarshipKinds = collect([\App\Enums\EducationLevel::S1, \App\Enums\EducationLevel::S2, \App\Enums\EducationLevel::S3])
@@ -57,15 +57,6 @@
             'ink' => 'text-leaf-ink',
             'wash' => 'sk-grad-mist',
         ],
-    ];
-
-    // "Cara kerja": the five Langkah of the Daftar path (same as the app), kept short.
-    $fiveSteps = [
-        ['title' => 'Jejak pengalaman', 'line' => 'Tulis 5 pengalaman, lalu pilih yang paling kuat.', 'grad' => 'sk-grad-coral'],
-        ['title' => 'SWOT & Ikigai', 'line' => 'Kenali kekuatan dan arahmu dari ceritamu sendiri.', 'grad' => 'sk-grad-ocean'],
-        ['title' => 'Rancang kontribusi', 'line' => 'Rencana nyata yang bikin esaimu beda.', 'grad' => 'sk-grad-sunrise'],
-        ['title' => 'Susun esai', 'line' => 'Blok demi blok, ikut panduan struktur.', 'grad' => 'sk-grad-leaf'],
-        ['title' => 'Latihan wawancara', 'line' => 'Jawab pertanyaan yang paling sering keluar.', 'grad' => 'sk-grad-ocean'],
     ];
 
     // Before/after rows of "Bedanya"; every "after" is a feature that exists today.
@@ -402,30 +393,7 @@
             {{-- 4. Profiling Kilat: login-free readiness mini assessment (id cek-kesiapan) --}}
             <livewire:profiling.quick-assessment />
 
-            {{-- 5. Cara kerja, compact and near the bottom (Farhan): the five Langkah of the Daftar path. --}}
-            <section id="cara-kerja" class="scroll-mt-28 py-16 sm:py-24" aria-labelledby="cara-kerja-heading">
-                <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
-                    <div class="max-w-2xl" x-data x-reveal>
-                        <p class="font-display text-sm font-black text-tangerine-ink">{{ __('Cara kerja') }}</p>
-                        <h2 id="cara-kerja-heading" class="mt-2 text-3xl leading-tight font-black text-ink sm:text-5xl">{{ __('Lima langkah, satu lintasan') }}</h2>
-                        <p class="mt-3 text-base leading-relaxed font-medium text-zinc-700 sm:text-lg">{{ __('Isi Profil Diri, pilih beasiswamu, lalu cicil lima langkah ini. Ceritamu dipakai ulang buat semua beasiswa.') }}</p>
-                    </div>
-
-                    <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                        @foreach ($fiveSteps as $index => $step)
-                            <li class="sk-card sk-lift flex gap-4 p-5 lg:flex-col lg:gap-3" x-data x-reveal="{{ $index }}" x-tilt="7">
-                                <span class="sk-z-1 num grid size-11 shrink-0 place-items-center rounded-2xl font-display text-lg font-black text-white {{ $step['grad'] }}" aria-hidden="true">{{ $index + 1 }}</span>
-                                <div class="sk-z-1">
-                                    <h3 class="font-display text-lg leading-tight font-black text-ink">{{ __($step['title']) }}</h3>
-                                    <p class="mt-1 text-[0.9375rem] leading-relaxed text-zinc-700">{{ __($step['line']) }}</p>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ol>
-                </div>
-            </section>
-
-            {{-- 6. Bedanya: before (struck through) and after, the four labels a practice answer can get (never a
+            {{-- 5. Bedanya: before (struck through) and after, the four labels a practice answer can get (never a
                  number), then one promise about writing. --}}
             <section id="beda" class="scroll-mt-28 bg-white py-16 sm:py-24" aria-labelledby="beda-heading">
                 <div class="mx-auto w-full max-w-5xl px-5 sm:px-6">
@@ -467,10 +435,10 @@
                 </div>
             </section>
 
-            {{-- 7. FAQ: only the admin-selected published questions, never the full list. --}}
+            {{-- 6. FAQ: only the admin-selected published questions, never the full list. --}}
             <livewire:faq.landing-section />
 
-            {{-- 8. Final call to action, Duolingo style: one big line and one button. --}}
+            {{-- 7. Final call to action, Duolingo style: one big line and one button. --}}
             <section id="mulai" class="scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="mulai-heading">
                 <div class="sk-grad-sunrise mx-auto w-full max-w-6xl rounded-[36px] px-6 py-14 text-center sm:px-12 sm:py-20" x-data x-reveal:scale>
                     <h2 id="mulai-heading" class="mx-auto max-w-3xl text-[2.25rem] leading-[1.05] font-black text-balance text-ink sm:text-6xl">
