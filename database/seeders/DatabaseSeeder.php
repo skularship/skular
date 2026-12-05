@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             LearningSeeder::class,
             AdminUserSeeder::class,
             DemoMenteeSeeder::class,
+            DemoShowcaseSeeder::class,
         ]);
     }
 }
