@@ -163,6 +163,28 @@
                 @endif
             </div>
         @else
+            @php
+                $official_source = collect($research_sources)->first(fn ($source) => array_key_exists('read', $source));
+                $sourced_count = count(array_filter($documents, fn ($document) => filled($document['source_url'] ?? null)));
+            @endphp
+            @if (! $scholarship->isLearned() && $official_source !== null)
+                <div @class([
+                    'flex items-start gap-2 rounded-[16px] px-3 py-2 text-xs',
+                    'bg-leaf-soft text-leaf-ink' => $official_source['read'] && $sourced_count > 0,
+                    'bg-honey-soft text-honey-ink' => ! ($official_source['read'] && $sourced_count > 0),
+                ]) data-test="research-basis">
+                    <x-icons.app-icon :name="$official_source['read'] && $sourced_count > 0 ? 'check-badge' : 'exclamation-triangle'" class="mt-0.5 size-4 shrink-0" />
+                    <span>
+                        @if (! $official_source['read'])
+                            {{ __('Situs resminya belum bisa dibaca otomatis, jadi daftar ini perkiraan AI dari data tim dan beasiswa sejenis. Cocokkan dengan situs resminya ya.') }}
+                        @elseif ($sourced_count === 0)
+                            {{ __('Situs resminya terbaca, tapi belum menyebut berkas satu per satu. Daftar ini perkiraan dari beasiswa sejenis.') }}
+                        @else
+                            {{ __(':n dari :total berkas ketemu di situs resmi (lihat "Cek sumber"). Sisanya perkiraan dari beasiswa sejenis.', ['n' => $sourced_count, 'total' => count($documents)]) }}
+                        @endif
+                    </span>
+                </div>
+            @endif
             <ul class="grid gap-2" data-test="document-list">
                 @foreach ($documents as $document)
                     @php $checked = in_array($document['key'], $have, true); @endphp
@@ -191,6 +213,9 @@
                                 <p x-cloak x-show="source" x-transition.opacity class="mt-2 rounded-xl bg-zinc-50 px-3 py-2 text-xs text-zinc-600">
                                     @if (filled($document['source_url']))
                                         {{ __('Disebut di situs resmi penyelenggara.') }}
+                                        @if (filled($document['source_quote'] ?? null))
+                                            <span class="mt-1 block italic text-zinc-700" data-test="source-quote">"{{ $document['source_quote'] }}"</span>
+                                        @endif
                                         <a href="{{ $document['source_url'] }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-teal-deep underline">{{ __('Buka sumbernya') }}</a>
                                     @else
                                         {{ __('Belum ketemu di situs resmi, jadi diambil dari pola beasiswa sejenis. Pastikan lagi di situs resminya ya.') }}

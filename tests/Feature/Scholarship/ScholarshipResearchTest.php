@@ -61,6 +61,23 @@ test('the research saves the berkas, keeps only real file links and source links
         ->and($scholarship->researched_at)->not->toBeNull();
 });
 
+test('a quote counts as a source only when it is really on the official page', function () {
+    $research = fakeResearch();
+    $research['documents'][0]['source_url'] = '';
+    $research['documents'][0]['source_quote'] = 'Berkas: transkrip.';
+    $research['documents'][1]['source_quote'] = 'Wajib surat rekomendasi dari rektor';
+    ScholarshipResearchAgent::fake([$research])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+    $documents = $scholarship->refresh()->research_documents;
+
+    expect($documents[0]['source_url'])->toBe('https://93.184.215.14/beasiswa')
+        ->and($documents[0]['source_quote'])->toBe('Berkas: transkrip.')
+        ->and($documents[1]['source_url'])->toBeNull()
+        ->and($documents[1]['source_quote'])->toBeNull();
+});
+
 test('a private address is never fetched', function () {
     ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
     $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'http://127.0.0.1/admin']);

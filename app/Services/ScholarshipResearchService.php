@@ -114,7 +114,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 return false;
             }
 
-            $documents = $this->documents($payload, (string) $scholarship->link);
+            $documents = $this->documents($payload, (string) $scholarship->link, $page);
 
             if ($documents === []) {
                 $scholarship->forceFill(['research_status' => 'failed'])->saveQuietly();
@@ -247,7 +247,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         try {
             $response = Http::timeout((int) config('ai.scholarship_research.page_timeout_seconds', 12))
                 ->withOptions(['allow_redirects' => ['max' => 3, 'protocols' => ['http', 'https']]])
-                ->withHeaders(['User-Agent' => 'SkularBot/1.0 (+scholarship research)', 'Accept' => 'text/html,application/xhtml+xml'])
+                // Many official sites refuse unknown agents; the usual "Mozilla/5.0 (compatible; ...)" crawler form
+                // is accepted more often and still says who is reading.
+                ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; SkularBot/1.0; +https://skularship.com)', 'Accept' => 'text/html,application/xhtml+xml', 'Accept-Language' => 'id,en;q=0.8'])
                 ->get($url);
         } catch (Throwable) {
             return ['', [], false];
@@ -389,10 +391,16 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      * Validate the documents the agent proposed.
      *
      * @param  array<string, mixed>  $payload
-     * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null}>
+     * A document counts as "from the official page" only when the server can check it: the quote the model copied is
+     * really in the page text (whitespace and case ignored), or the model gave the official URL itself. Anything else
+     * is marked as a pattern of similar scholarships, never as sourced.
+     *
+     * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote: string|null}>
      */
-    private function documents(array $payload, string $official): array
+    private function documents(array $payload, string $official, string $page = ''): array
     {
+        $haystack = $this->normalize($page);
+
         $documents = [];
         $max = (int) config('ai.scholarship_research.max_documents', 16);
 
@@ -414,6 +422,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             }
 
             $source = $this->text($document['source_url'] ?? null, 500);
+            $quote = $this->text($document['source_quote'] ?? null, 300);
+            $quote_found = $quote !== null && $haystack !== '' && str_word_count($quote) >= 2 && str_contains($haystack, $this->normalize($quote));
+            $url_given = $source !== null && $official !== '' && $this->sameUrl($source, $official);
 
             $documents[$key] = [
                 'key' => $key,
@@ -422,7 +433,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 'required' => ($document['required'] ?? true) !== false,
                 'example' => $this->text($document['example'] ?? null, 300),
                 // Only the official page itself is accepted as a source link: the model cannot invent one.
-                'source_url' => $source !== null && $official !== '' && rtrim($source, '/') === rtrim($official, '/') ? $official : null,
+                'source_url' => $official !== '' && ($quote_found || $url_given) ? $official : null,
+                'source_quote' => $quote_found ? $quote : null,
             ];
         }
 
@@ -468,7 +480,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     /**
      * Where the research came from (shown behind "Cek sumber").
      *
-     * @return array<int, array{label: string, url: string|null, note: string}>
+     * @return array<int, array{label: string, url: string|null, note: string, read?: bool}>
      */
     private function sources(Scholarship $scholarship, bool $page_read, int $reports): array
     {
@@ -478,7 +490,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             $sources[] = [
                 'label' => 'Situs resmi penyelenggara',
                 'url' => (string) $scholarship->link,
-                'note' => $page_read ? 'Dibaca langsung oleh AI.' : 'Belum bisa dibaca otomatis, jadi AI memakai info tim dan pola beasiswa sejenis.',
+                'note' => $page_read ? 'Dibaca langsung oleh AI.' : 'Belum bisa dibaca otomatis (situsnya menolak dibaca mesin atau butuh JavaScript), jadi AI memakai info tim dan pola beasiswa sejenis.',
+                'read' => $page_read,
             ];
         }
 
@@ -489,6 +502,26 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         }
 
         return $sources;
+    }
+
+    /**
+     * Lowercase text with collapsed whitespace and unified quotes, for quote checks.
+     */
+    private function normalize(string $text): string
+    {
+        $text = mb_strtolower(str_replace(['“', '”', '‘', '’'], ['"', '"', "'", "'"], $text));
+
+        return trim((string) preg_replace('/\s+/u', ' ', $text));
+    }
+
+    /**
+     * Same page despite http/https, "www.", a trailing slash or a #fragment.
+     */
+    private function sameUrl(string $a, string $b): bool
+    {
+        $clean = fn (string $url): string => rtrim((string) preg_replace(['#^https?://(www\.)?#i', '/#.*$/'], '', trim($url)), '/');
+
+        return mb_strtolower($clean($a)) === mb_strtolower($clean($b));
     }
 
     /**
