@@ -73,3 +73,37 @@ test('an exam whose real test does not allow skipping refuses it', function () {
     expect(fn () => $this->answers->skipObjective($this->section->fresh(), $first->code))
         ->toThrow(TryoutAnswerRejectedException::class);
 });
+
+test('an answered question can be opened again and its answer changed while the subtest runs', function () {
+    $first = $this->answers->currentQuestion($this->section);
+    $key = (string) TryoutQuestion::query()->where('code', $first->code)->value('answer_key');
+    $wrong = $key === 'A' ? 'B' : 'A';
+
+    $next = $this->answers->answerObjective($this->section, $first->code, $wrong)->next_question;
+
+    $opened = $this->answers->openAnswered($this->section, $first->code);
+
+    expect($opened['question']->code)->toBe($first->code)
+        ->and($opened['response'])->toBe($wrong);
+
+    $this->answers->reviseObjective($this->section, $first->code, $key);
+
+    $row = TryoutAnswer::query()->whereHas('question', fn ($q) => $q->where('code', $first->code))->first();
+
+    expect($row->response)->toBe($key)
+        ->and($row->is_correct)->toBeTrue()
+        // The active question is still the one that was waiting.
+        ->and($this->answers->currentQuestion($this->section)?->code)->toBe($next->code);
+});
+
+test('changing an answer is refused for exams that lock answers', function () {
+    $this->tryout->forceFill(['exam_type' => 'toefl'])->save();
+    $section = $this->section->fresh();
+    $first = $this->answers->currentQuestion($section);
+    $this->answers->answerObjective($section, $first->code, 'A');
+
+    expect(fn () => $this->answers->openAnswered($section->fresh(), $first->code))
+        ->toThrow(TryoutAnswerRejectedException::class)
+        ->and(fn () => $this->answers->reviseObjective($section->fresh(), $first->code, 'B'))
+        ->toThrow(TryoutAnswerRejectedException::class);
+});

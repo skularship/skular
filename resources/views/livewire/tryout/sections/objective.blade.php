@@ -2,8 +2,9 @@
      attachment table/map, then one question. Reading: passage panel (55%) beside the question (45%); on phones a
      "Teks | Soal" tab switch. Answers lock once sent, so the number panel only shows progress (D9).
      "Lewati dulu" (can_skip, exams that allow it) sets a question aside; skipped numbers in the panel open it again.
+     Revisi 2026-12-05: in those exams an answered number opens the question again to change its answer ($revising).
      Data: question (view array, no key), answered, total, skill, type, mode, show_block_intro, can_skip, slots,
-     skipped_count + header data. --}}
+     skipped_count, revising + header data. --}}
 @php
     $unit = $question['unit'] ?? null;
     // Reading layout also for a Tes Bakat Skolastik Verbal reading text (a unit with a passage).
@@ -110,7 +111,14 @@
                     @endif
                 @endif
 
-                <section class="rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-card sm:p-7" wire:key="question-{{ $question['code'] }}" data-test="question-card">
+                @if ($revising)
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-brand-amber bg-brand-amber-soft px-4 py-3" data-test="revising-banner">
+                        <p class="text-sm font-bold text-amber-900">{{ __('Kamu sedang mengubah jawaban soal :n. Soal aktifmu menunggu.', ['n' => $sequence]) }}</p>
+                        <button type="button" wire:click="cancelRevision" class="rounded-xl bg-white px-3.5 py-2 font-display text-sm font-extrabold text-amber-900 hover:bg-white/80" data-sfx="back" data-test="cancel-revision">{{ __('Kembali ke soal aktif') }}</button>
+                    </div>
+                @endif
+
+                <section class="rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-card sm:p-7" wire:key="question-{{ $question['code'] }}-{{ $revising ? 'revise' : 'active' }}" data-test="question-card">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-sm font-extrabold text-brand-teal">{{ __('Soal :n', ['n' => $sequence]) }}</span>
                         <span class="text-xs font-semibold text-zinc-500">
@@ -148,11 +156,11 @@
 
                     <div class="mt-6 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <p class="flex items-center gap-1.5 text-xs text-zinc-500">
-                            <x-icons.app-icon name="lock-closed" class="size-3.5" />
-                            {{ __('Jawaban terkunci setelah dikirim') }}
+                            <x-icons.app-icon :name="$can_skip ? 'pencil-square' : 'lock-closed'" class="size-3.5" />
+                            {{ $can_skip ? __('Jawaban bisa diubah dari panel nomor selama subtes berjalan') : __('Jawaban terkunci setelah dikirim') }}
                         </p>
                         <div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
-                        @if ($can_skip)
+                        @if ($can_skip && ! $revising)
                             <button
                                 type="button"
                                 wire:click="skip"
@@ -169,7 +177,7 @@
                             class="h-12 rounded-2xl bg-brand-teal px-8 text-base font-extrabold text-white shadow-card transition hover:bg-brand-teal-deep disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
                             data-test="submit-answer"
                         >
-                            <span wire:loading.remove wire:target="submit">{{ __('Kirim dan lanjut') }}</span>
+                            <span wire:loading.remove wire:target="submit">{{ $revising ? __('Simpan perubahan') : __('Kirim dan lanjut') }}</span>
                             <span wire:loading wire:target="submit">{{ __('Mengirim...') }}</span>
                         </button>
                         </div>
@@ -183,17 +191,17 @@
                 @endif
 
                 @if ($is_reading)
-                    @include('livewire.tryout.sections.partials.progress-grid', ['slots' => $slots, 'total' => $total, 'columns' => 10, 'can_skip' => $can_skip])
+                    @include('livewire.tryout.sections.partials.progress-grid', ['slots' => $slots, 'total' => $total, 'columns' => 10, 'can_skip' => $can_skip, 'revising' => $revising])
                 @endif
             </div>
 
             @unless ($is_reading)
                 <aside class="flex flex-col gap-4 lg:sticky lg:top-32 lg:self-start">
-                    @include('livewire.tryout.sections.partials.progress-grid', ['slots' => $slots, 'total' => $total, 'columns' => 8, 'can_skip' => $can_skip])
-                    <x-ui.fold :title="$can_skip ? __('Bisa lewati soal, tapi tidak bisa ubah jawaban?') : __('Kenapa tidak bisa kembali?')" tone="ocean" icon="question-mark-circle">
+                    @include('livewire.tryout.sections.partials.progress-grid', ['slots' => $slots, 'total' => $total, 'columns' => 8, 'can_skip' => $can_skip, 'revising' => $revising])
+                    <x-ui.fold :title="$can_skip ? __('Bisa lewati dan ubah jawaban?') : __('Kenapa tidak bisa kembali?')" tone="ocean" icon="question-mark-circle">
                         <p class="text-sm text-zinc-700">
                             {{ $can_skip
-                                ? __('Seperti tes aslinya, soal yang sulit boleh kamu lewati dulu dan dibuka lagi dari panel nomor. Soal berikutnya dipilih dari jawabanmu, jadi jawaban yang sudah dikirim tidak bisa diubah.')
+                                ? __('Seperti tes aslinya, soal yang sulit boleh kamu lewati dulu, dan soal yang sudah dijawab boleh kamu buka lagi untuk diubah, cukup ketuk nomornya di panel. Selama subtesnya belum dikirim dan waktunya masih jalan.')
                                 : __('Di tes aslinya soal tidak bisa dilewati. Soal berikutnya dipilih dari jawabanmu, jadi soal yang sudah dikirim tidak bisa diubah.') }}
                         </p>
                     </x-ui.fold>

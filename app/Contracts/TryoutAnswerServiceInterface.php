@@ -55,6 +55,26 @@ interface TryoutAnswerServiceInterface
     public function openSkipped(TryoutAttemptSection $attempt_section, string $code): TryoutQuestionViewData;
 
     /**
+     * Open an answered objective question again to change its answer (revisi 2026-12-05; only exams whose real test
+     * lets candidates go back, while the subtest runs).
+     *
+     * @return array{question: TryoutQuestionViewData, response: string}
+     *
+     * @throws TryoutSectionExpiredException
+     * @throws TryoutAnswerRejectedException
+     */
+    public function openAnswered(TryoutAttemptSection $attempt_section, string $code): array;
+
+    /**
+     * Change the answer of an answered objective question (same exams as openAnswered()). The routing level already
+     * chosen stays; only the stored answer and its score change.
+     *
+     * @throws TryoutSectionExpiredException
+     * @throws TryoutAnswerRejectedException
+     */
+    public function reviseObjective(TryoutAttemptSection $attempt_section, string $code, string $response): void;
+
+    /**
      * Number panel of an objective subtest: one entry per served question.
      *
      * @return array<int, array{sequence: int, code: string, state: string}>

@@ -251,6 +251,88 @@ class TryoutAnswerService implements TryoutAnswerServiceInterface
     }
 
     /**
+     * Open an answered objective question again (revisi 2026-12-05): exams whose real test lets candidates go back to
+     * a question (config tryout.skip.exam_types) may change an answer while the subtest is still open. The active
+     * question stays active; this only returns the view and the stored answer.
+     *
+     * @return array{question: TryoutQuestionViewData, response: string}
+     *
+     * @throws TryoutSectionExpiredException
+     * @throws TryoutAnswerRejectedException
+     */
+    public function openAnswered(TryoutAttemptSection $attempt_section, string $code): array
+    {
+        $this->guardDeadline($attempt_section);
+
+        if ($attempt_section->status !== TryoutSectionStatus::InProgress) {
+            throw new TryoutAnswerRejectedException;
+        }
+
+        $this->assertSkippable($attempt_section);
+
+        $row = $this->answeredRow($attempt_section, $code);
+
+        return ['question' => $this->viewOf($attempt_section, $row), 'response' => (string) $row->response];
+    }
+
+    /**
+     * Change the answer of an answered objective question. The routing level chosen when it was first answered stays
+     * (like a multistage test: routing is done); the stored answer, correctness and score follow the new answer.
+     *
+     * @throws TryoutSectionExpiredException
+     * @throws TryoutAnswerRejectedException
+     */
+    public function reviseObjective(TryoutAttemptSection $attempt_section, string $code, string $response): void
+    {
+        $response = mb_substr(trim($response), 0, 500);
+
+        if ($response === '') {
+            throw new TryoutAnswerRejectedException('Pilih atau tulis jawabanmu dulu ya.');
+        }
+
+        $this->guardDeadline($attempt_section);
+
+        DB::transaction(function () use ($attempt_section, $code, $response): void {
+            $locked = $this->lockOpenSection($attempt_section);
+            $this->assertSkippable($locked);
+
+            $row = $this->answeredRow($locked, $code);
+            $question = $row->question;
+            $correct = $this->checker->isCorrect($question, $response);
+
+            $row->forceFill([
+                'response' => $response,
+                'word_count' => $this->checker->countWords($response),
+                'over_word_limit' => $question->word_limit !== null && $this->checker->countWords($response) > $question->word_limit,
+                'is_correct' => $correct,
+                'score' => $correct ? $question->max_score : 0,
+            ])->save();
+        });
+
+        $attempt_section->refresh();
+    }
+
+    /**
+     * The answered row of a question in this subtest.
+     *
+     * @throws TryoutAnswerRejectedException
+     */
+    private function answeredRow(TryoutAttemptSection $attempt_section, string $code): TryoutAnswer
+    {
+        $row = $attempt_section->answers()
+            ->whereNotNull('answered_at')
+            ->whereHas('question', fn ($query) => $query->where('code', $code))
+            ->with('question')
+            ->first();
+
+        if ($row === null) {
+            throw new TryoutAnswerRejectedException('Soal ini belum kamu jawab.');
+        }
+
+        return $row;
+    }
+
+    /**
      * Number panel of an objective subtest: one entry per served question.
      *
      * @return array<int, array{sequence: int, code: string, state: string}> state: answered|skipped|current

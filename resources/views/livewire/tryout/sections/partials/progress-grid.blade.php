@@ -1,8 +1,10 @@
 {{-- Question number panel of Listening/Reading/objective subtests. Answered questions stay locked (D9); a question
      set aside with "Lewati dulu" (exams that allow it) is marked and can be opened again with a tap.
-     Data: slots (TryoutAnswerServiceInterface::questionSlots()), total, columns, can_skip. --}}
+     Revisi 2026-12-05: in those exams an answered number opens the question again to change the answer.
+     Data: slots (TryoutAnswerServiceInterface::questionSlots()), total, columns, can_skip, revising (code or null). --}}
 @php
     $by_sequence = collect($slots)->keyBy('sequence');
+    $revising ??= null;
 @endphp
 <div class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card" data-test="progress-grid">
     <p class="text-sm font-extrabold text-zinc-900">{{ __('Progres soal') }}</p>
@@ -19,6 +21,19 @@
                         data-sfx="back"
                         data-test="skipped-slot"
                     >{{ $n }}</button>
+                @elseif ($can_skip && ($slot['state'] ?? null) === 'answered')
+                    <button
+                        type="button"
+                        wire:click="openAnswered('{{ $slot['code'] }}')"
+                        @class([
+                            'flex aspect-square w-full items-center justify-center rounded-lg text-[0.7rem] font-bold transition hover:brightness-110',
+                            'bg-brand-teal text-white' => $revising !== $slot['code'],
+                            'bg-brand-teal text-white ring-2 ring-brand-amber ring-offset-1' => $revising === $slot['code'],
+                        ])
+                        title="{{ __('Buka lagi untuk ubah jawaban') }}"
+                        data-sfx="back"
+                        data-test="answered-slot"
+                    >{{ $n }}</button>
                 @else
                     <span @class([
                         'flex aspect-square items-center justify-center rounded-lg text-[0.7rem] font-bold',
@@ -31,7 +46,7 @@
         @endfor
     </ol>
     <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-zinc-500">
-        <span class="flex items-center gap-1.5"><span class="size-3 rounded bg-brand-teal"></span>{{ __('Terjawab') }}</span>
+        <span class="flex items-center gap-1.5"><span class="size-3 rounded bg-brand-teal"></span>{{ $can_skip ? __('Terjawab (ketuk untuk ubah)') : __('Terjawab') }}</span>
         <span class="flex items-center gap-1.5"><span class="size-3 rounded border-2 border-brand-orange"></span>{{ __('Sekarang') }}</span>
         @if ($can_skip)
             <span class="flex items-center gap-1.5"><span class="size-3 rounded border-2 border-dashed border-brand-amber bg-brand-amber-soft"></span>{{ __('Dilewati (ketuk untuk buka)') }}</span>

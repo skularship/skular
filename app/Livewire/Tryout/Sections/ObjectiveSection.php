@@ -19,6 +19,8 @@ use Livewire\Component;
  * set aside unanswered and can be opened again from the number panel. Listening shows the audio card of the active block (plays counted
  * by the server), Reading the passage in a left panel (tabs on phones).
  * The component only ever holds TryoutQuestionViewData, never the key.
+ * Revisi 2026-12-05: in those same exams an answered number opens the question again to change the answer
+ * ($revising), while the active question waits.
  */
 class ObjectiveSection extends Component
 {
@@ -50,6 +52,12 @@ class ObjectiveSection extends Component
      */
     #[Locked]
     public int $answered = 0;
+
+    /**
+     * Code of the answered question being changed (number panel), or null for the active question.
+     */
+    #[Locked]
+    public ?string $revising = null;
 
     /**
      * Listening: show the "Bagian X dari Y" card before a new unit.
@@ -92,6 +100,12 @@ class ObjectiveSection extends Component
             return;
         }
 
+        if ($this->revising !== null) {
+            $this->saveRevision($answers, $response);
+
+            return;
+        }
+
         try {
             $result = $answers->answerObjective($this->attemptSection(), (string) $this->question['code'], $response);
         } catch (TryoutSectionExpiredException $exception) {
@@ -128,7 +142,7 @@ class ObjectiveSection extends Component
      */
     public function skip(TryoutAnswerServiceInterface $answers): void
     {
-        if ($this->question === null || $this->tooManyAttempts('answer', self::ANSWERS_PER_MINUTE)) {
+        if ($this->question === null || $this->revising !== null || $this->tooManyAttempts('answer', self::ANSWERS_PER_MINUTE)) {
             return;
         }
 
@@ -170,10 +184,49 @@ class ObjectiveSection extends Component
             return;
         }
 
+        $this->revising = null;
         $this->answer = '';
         $this->resetErrorBag();
         $this->show_block_intro = false;
         $this->question = $view->toArray();
+        $this->dispatch('tryout-question-changed', new_block: false);
+    }
+
+    /**
+     * Open an answered question again from the number panel to change its answer.
+     */
+    public function openAnswered(string $code, TryoutAnswerServiceInterface $answers): void
+    {
+        try {
+            $opened = $answers->openAnswered($this->attemptSection(), $code);
+        } catch (TryoutSectionExpiredException $exception) {
+            $this->dispatch('toast', variant: 'info', text: $exception->getMessage());
+            $this->dispatch('section-closed');
+
+            return;
+        } catch (TryoutAnswerRejectedException $exception) {
+            $this->dispatch('toast', variant: 'warning', text: $exception->getMessage());
+
+            return;
+        }
+
+        $this->resetErrorBag();
+        $this->show_block_intro = false;
+        $this->revising = $code;
+        $this->question = $opened['question']->toArray();
+        $this->answer = $opened['response'];
+        $this->dispatch('tryout-question-changed', new_block: false);
+    }
+
+    /**
+     * Leave the answered question unchanged and go back to the active one.
+     */
+    public function cancelRevision(TryoutAnswerServiceInterface $answers): void
+    {
+        $this->revising = null;
+        $this->answer = '';
+        $this->resetErrorBag();
+        $this->loadQuestion($answers);
         $this->dispatch('tryout-question-changed', new_block: false);
     }
 
@@ -230,6 +283,28 @@ class ObjectiveSection extends Component
             'skipped_count' => count(array_filter($slots, fn (array $slot): bool => $slot['state'] === 'skipped')),
             ...$this->headerData($section),
         ]);
+    }
+
+    /**
+     * Store the changed answer, then go back to the active question.
+     */
+    private function saveRevision(TryoutAnswerServiceInterface $answers, string $response): void
+    {
+        try {
+            $answers->reviseObjective($this->attemptSection(), (string) $this->revising, $response);
+        } catch (TryoutSectionExpiredException $exception) {
+            $this->dispatch('toast', variant: 'info', text: $exception->getMessage());
+            $this->dispatch('section-closed');
+
+            return;
+        } catch (TryoutAnswerRejectedException $exception) {
+            $this->dispatch('toast', variant: 'warning', text: $exception->getMessage());
+
+            return;
+        }
+
+        $this->dispatch('toast', variant: 'success', text: __('Jawaban diubah. Lanjut ke soal aktif ya.'));
+        $this->cancelRevision($answers);
     }
 
     /**
