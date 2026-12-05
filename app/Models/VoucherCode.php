@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property bool $is_active
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, UserVoucher> $claims
+ * @property-read Collection<int, UserVoucher> $claims
  */
 #[Fillable(['code', 'label', 'percent', 'starts_at', 'ends_at', 'max_claims', 'claimed_count', 'valid_hours', 'is_active'])]
 class VoucherCode extends Model

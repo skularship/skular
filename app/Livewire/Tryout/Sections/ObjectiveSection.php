@@ -165,7 +165,7 @@ class ObjectiveSection extends Component
         return view('livewire.tryout.sections.objective', [
             'section' => $section,
             'skill' => $section->skill,
-            'skill_label' => $section->skill->labelFor($section->attempt->tryout?->exam_type),
+            'skill_label' => $section->skill->labelFor($section->attempt->tryout->exam_type),
             'type' => $type,
             'total' => $section->section->question_count,
             'mode' => $section->attempt->mode,

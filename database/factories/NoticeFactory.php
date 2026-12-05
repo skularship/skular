@@ -20,7 +20,7 @@ class NoticeFactory extends Factory
     {
         return [
             'category' => NoticeCategory::Info,
-            'title' => 'Info '.fake()->words(3, true),
+            'title' => 'Info '.fake()->sentence(3),
             'body' => fake()->sentence(),
             'url' => null,
             'cta_label' => null,

@@ -53,7 +53,7 @@ class ProNudge extends Component
         $this->offer = [
             'code' => $voucher->code,
             'percent' => $voucher->percent,
-            'expires' => $voucher->expires_at?->locale('id')->diffForHumans(['parts' => 1]),
+            'expires' => $voucher->expires_at?->settings(['locale' => 'id'])->diffForHumans(['parts' => 1]),
             'fresh' => $result['fresh'],
             'line' => str_replace(':p', (string) $voucher->percent, $lines[array_rand($lines)]),
             'benefit' => $benefits[array_rand($benefits)],

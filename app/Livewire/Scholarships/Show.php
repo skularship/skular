@@ -366,7 +366,7 @@ class Show extends Component
             filled($user->gpa) ? __('IPK :gpa', ['gpa' => $user->gpa]) : null,
             $user->age !== null ? __('Usia :age', ['age' => $user->age]) : null,
             $user->desired_location?->label(),
-        ]));
+        ], is_string(...)));
     }
 
     /**

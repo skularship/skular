@@ -113,7 +113,7 @@ class TryoutResultService implements TryoutResultServiceInterface
         if ($skill->isObjective()) {
             return new TryoutSectionResultData(
                 skill: $skill->value,
-                label: $skill->labelFor($section->attempt?->tryout?->exam_type),
+                label: $skill->labelFor($section->attempt->tryout->exam_type),
                 raw_score: $section->raw_score,
                 max_score: $section->max_score,
                 band: $section->band,
@@ -156,7 +156,7 @@ class TryoutResultService implements TryoutResultServiceInterface
 
         return new TryoutSectionResultData(
             skill: $skill->value,
-            label: $skill->labelFor($section->attempt?->tryout?->exam_type),
+            label: $skill->labelFor($section->attempt->tryout->exam_type),
             raw_score: null,
             max_score: null,
             band: $section->band,

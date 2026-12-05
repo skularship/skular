@@ -227,7 +227,7 @@ class Index extends Component
 
         // A gacha win is an extra discount: it stacks with the voucher and the referral code and the best one
         // still valid is applied by itself, so nothing else is unpicked here.
-        $this->spin_result = $voucher?->percent ?? 0;
+        $this->spin_result = $voucher->percent ?? 0;
     }
 
     /**
@@ -296,7 +296,7 @@ class Index extends Component
         }
 
         // Discounts in the same order as CheckoutService::start(): referral or voucher first, then the gacha boost.
-        $base_amount = $pricing->quote($this->selected)?->amount ?? 0;
+        $base_amount = $pricing->quote($this->selected)->amount ?? 0;
         $after_first = max(0, $base_amount - ($promo_discount > 0 ? $promo_discount : $voucher_discount));
         $boost_discount = $boost instanceof UserVoucher ? $vouchers->discount($boost, $after_first) : 0;
 

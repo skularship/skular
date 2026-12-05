@@ -3,11 +3,14 @@
 use App\Contracts\JourneyServiceInterface;
 use App\Enums\ApplicationStatus;
 use App\Enums\EducationLevel;
+use App\Livewire\Journey\Index;
 use App\Models\JourneyAnswer;
 use App\Models\JourneyExperience;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Livewire\Livewire;
 
 /**
  * Smoke tests: every Kenali diri and Jalur page renders for its owner and is
@@ -86,8 +89,8 @@ test('a mentee removes an experience from the list without losing the row, and j
     $journey = app(JourneyServiceInterface::class);
     $journey->setChampions($user, $experiences->pluck('id')->take(3)->all());
 
-    \Livewire\Livewire::actingAs($user)
-        ->test(\App\Livewire\Journey\Index::class)
+    Livewire::actingAs($user)
+        ->test(Index::class)
         ->call('deleteExperience', $experiences[0]->id)
         ->assertHasNoErrors();
 
@@ -96,5 +99,5 @@ test('a mentee removes an experience from the list without losing the row, and j
         ->and(JourneyExperience::query()->where('user_id', $user->id)->where('is_champion', true)->orderBy('champion_position')->pluck('champion_position')->all())->toBe([1, 2]);
 
     $other = journeyMentee();
-    expect(fn () => $journey->deleteExperience($other, $experiences[1]->id))->toThrow(\Illuminate\Database\Eloquent\ModelNotFoundException::class);
+    expect(fn () => $journey->deleteExperience($other, $experiences[1]->id))->toThrow(ModelNotFoundException::class);
 });

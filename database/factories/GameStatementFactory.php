@@ -18,7 +18,7 @@ class GameStatementFactory extends Factory
     public function definition(): array
     {
         return [
-            'text' => 'Pernyataan '.fake()->unique()->words(4, true),
+            'text' => 'Pernyataan '.fake()->unique()->sentence(4),
             'is_true' => fake()->boolean(),
             'explanation' => fake()->sentence(),
             'is_active' => true,

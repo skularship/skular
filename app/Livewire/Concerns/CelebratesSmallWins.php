@@ -29,7 +29,7 @@ trait CelebratesSmallWins
      */
     protected function celebrate(string $title, array $lines = [], string $badge = 'trophy', ?string $cta = null): void
     {
-        $this->dispatch('celebrate', title: $title, lines: array_values(array_slice($lines, 0, 3)), badge: $badge, cta: $cta ?? __('Gas lanjut!'));
+        $this->dispatch('celebrate', title: $title, lines: array_slice($lines, 0, 3), badge: $badge, cta: $cta ?? __('Gas lanjut!'));
     }
 
     /**
@@ -45,7 +45,7 @@ trait CelebratesSmallWins
     {
         session()->flash('celebrate', [
             'title' => $title,
-            'lines' => array_values(array_slice($lines, 0, 3)),
+            'lines' => array_slice($lines, 0, 3),
             'badge' => $badge,
             'cta' => $cta ?? __('Gas lanjut!'),
         ]);

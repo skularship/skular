@@ -15,8 +15,8 @@ use App\Models\JourneyAnswer;
 use App\Models\JourneyExperience;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
-use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 

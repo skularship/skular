@@ -48,13 +48,13 @@ class ScholarshipForm
     {
         return $schema
             ->components([
-                Callout::make(fn (?Scholarship $record): string => ($record?->knowledge_status ?? ScholarshipKnowledge::Info) === ScholarshipKnowledge::Learned
+                Callout::make(fn (?Scholarship $record): string => ($record->knowledge_status ?? ScholarshipKnowledge::Info) === ScholarshipKnowledge::Learned
                     ? 'Tahap: Sudah dipelajari'
                     : 'Tahap: Hanya informasi')
-                    ->description(fn (?Scholarship $record): string => ($record?->knowledge_status ?? ScholarshipKnowledge::Info) === ScholarshipKnowledge::Learned
+                    ->description(fn (?Scholarship $record): string => ($record->knowledge_status ?? ScholarshipKnowledge::Info) === ScholarshipKnowledge::Learned
                         ? 'Tahapan khusus sudah dibuat atau dicek tim. AI tidak akan mengubahnya lagi.'
                         : 'Cukup isi tab Info, Benefit, dan Syarat. Saat mentee pertama memilih beasiswa ini, AI menyusun Tahapan khusus dan langsung menyimpannya. Cek hasilnya di tab Tahapan khusus, lalu tekan "Tandai sudah dipelajari". Mentee tidak pernah melihat tahap ini.')
-                    ->color(fn (?Scholarship $record): string => ($record?->knowledge_status ?? ScholarshipKnowledge::Info) === ScholarshipKnowledge::Learned ? 'success' : 'warning')
+                    ->color(fn (?Scholarship $record): string => ($record->knowledge_status ?? ScholarshipKnowledge::Info) === ScholarshipKnowledge::Learned ? 'success' : 'warning')
                     ->columnSpanFull(),
 
                 Tabs::make('Beasiswa')

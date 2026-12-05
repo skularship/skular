@@ -1,5 +1,6 @@
 <?php
 
+use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
@@ -158,7 +159,7 @@ test('adding a scholarship from the detail page stores the selection', function 
 });
 
 test('the detail page enforces the plan scholarship cap', function () {
-    $max = app(\App\Contracts\ScholarshipApplicationServiceInterface::class)->maxSelections($this->mentee);
+    $max = app(ScholarshipApplicationServiceInterface::class)->maxSelections($this->mentee);
 
     collect(range(1, $max))->each(fn (int $i) => ScholarshipApplication::factory()->create([
         'user_id' => $this->mentee->id,

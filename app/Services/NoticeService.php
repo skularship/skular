@@ -68,7 +68,7 @@ class NoticeService implements NoticeServiceInterface
                 'body' => $notice->body,
                 'url' => self::safeUrl($notice->url),
                 'cta' => $notice->cta_label,
-                'at' => $published?->locale('id')->diffForHumans(),
+                'at' => $published?->settings(['locale' => 'id'])->diffForHumans(),
                 'unread' => $published !== null && ($seen === null || $published->gt($seen)),
             ]);
         }

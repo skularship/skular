@@ -19,7 +19,7 @@
                 navigator.clipboard?.writeText(code).then(() => { this.copied = true; setTimeout(() => this.copied = false, 1800); });
             },
         }"
-        x-init="tick(); const timer = setInterval(() => tick(), 15000); $cleanup?.(() => clearInterval(timer)); document.addEventListener('livewire:navigating', () => clearInterval(timer), { once: true })"
+        x-init="tick(); const timer = setInterval(() => tick(), 15000); document.addEventListener('livewire:navigating', () => clearInterval(timer), { once: true })"
         x-on:skular:celebrate-closed.window="localStorage.setItem('skular.nudge.last', String(Date.now())); setTimeout(() => $wire.nudge('step'), 700)"
     @endif
     data-test="pro-nudge"

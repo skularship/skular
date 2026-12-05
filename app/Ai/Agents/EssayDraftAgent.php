@@ -18,7 +18,7 @@ class EssayDraftAgent extends JourneyWritingAgent
     /**
      * @param  string  $scholarship  Scholarship name (context only).
      * @param  array<int, array{label: string, text: string}>  $facts  The mentee's saved facts.
-     * @param  int  $target_words  Word target of the whole essay.
+     * @param  int  $target_words_total  Word target of the whole essay.
      * @param  array<int, array{title: string, words: int, tip: string}>  $blocks  Block plan in order.
      */
     public function __construct(

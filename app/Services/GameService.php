@@ -111,7 +111,7 @@ class GameService implements GameServiceInterface
             array_push($statements, ...array_slice($facts, 0, $per_scholarship));
         }
 
-        return array_values($statements);
+        return $statements;
     }
 
     /**

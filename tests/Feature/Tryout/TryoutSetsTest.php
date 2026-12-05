@@ -7,6 +7,7 @@
 
 use App\Contracts\TryoutScoringServiceInterface;
 use App\Data\TryoutQuestionViewData;
+use App\Enums\ContentStatus;
 use App\Enums\TryoutExamType;
 use App\Enums\TryoutSkill;
 use App\Models\Tryout;
@@ -145,9 +146,9 @@ it('syncs every set on deploy and keeps a set the admin turned back to draft', f
     expect(Tryout::query()->published()->pluck('code')->sort()->values()->all())
         ->toBe(['IELTS-SET1', 'ITP-SET1', 'SAT-SET1', 'TBS-SET1', 'TOEFL-SET1']);
 
-    Tryout::query()->where('code', 'SAT-SET1')->update(['status' => \App\Enums\ContentStatus::Draft->value]);
+    Tryout::query()->where('code', 'SAT-SET1')->update(['status' => ContentStatus::Draft->value]);
     $this->artisan('tryout:sync-sets')->assertSuccessful();
 
-    expect(Tryout::query()->where('code', 'SAT-SET1')->value('status'))->toBe(\App\Enums\ContentStatus::Draft)
+    expect(Tryout::query()->where('code', 'SAT-SET1')->value('status'))->toBe(ContentStatus::Draft)
         ->and(Tryout::query()->published()->count())->toBe(4);
 });

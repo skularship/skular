@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $subject_key
  * @property string $kind draft | tidy
  * @property string $body
- * @property array{sources?: array<int, string>, notes?: array<int, string>, original?: string}|null $facts Labels of the mentee facts used, short notes for the mentee, and (tidy) the mentee's own text that was tidied.
+ * @property array{sources?: array<int, string>, notes?: array<int, string>, original?: string, suggestions?: array<int, string>}|null $facts Labels of the mentee facts used, short notes for the mentee, and (tidy) the mentee's own text that was tidied.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user

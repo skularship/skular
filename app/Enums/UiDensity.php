@@ -34,6 +34,6 @@ enum UiDensity: string
      */
     public static function forUser(?User $user): string
     {
-        return (self::tryFrom((string) ($user?->ui_density ?? '')) ?? self::Normal)->value;
+        return (self::tryFrom((string) ($user->ui_density ?? '')) ?? self::Normal)->value;
     }
 }

@@ -30,7 +30,7 @@ use Livewire\WithPagination;
 
 /**
  * "Beasiswa", one page for every scholarship (revisi 2026-12-04 malam): "Pilihanku" on top (the mentee's chosen
- * scholarships, max five), then "Rekomendasi" (matched to Profil Diri, with a special border, only while no search
+ * scholarships, plan cap 2/7/12), then "Rekomendasi" (matched to Profil Diri, with a special border, only while no search
  * or filter is active), then every other open scholarship. A tap on the check moves a card into "Pilihanku"
  * (select) or out of it (deselect, only while nothing was prepared yet); the five-scholarship cap and every rule
  * are enforced by ScholarshipApplicationService.

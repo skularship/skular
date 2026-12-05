@@ -46,7 +46,7 @@ class JourneyProgress extends StatsOverviewWidget
             ->whereNotNull('action')->where('action', '!=', '');
 
         $with_one = $complete()->distinct()->count('user_id');
-        $with_min = $complete()->select('user_id')->groupBy('user_id')->havingRaw('COUNT(*) >= ?', [$min])->get()->count();
+        $with_min = $complete()->select('user_id')->groupBy('user_id')->havingRaw('COUNT(*) >= ?', [$min])->toBase()->getCountForPagination();
         $with_champion = JourneyExperience::query()->where('is_champion', true)->distinct()->count('user_id');
         $with_thread = JourneyAnswer::query()->where('question_key', 'benang_merah')->where('body', '!=', '')->distinct()->count('user_id');
         $full_drafts = JourneyAiDraft::query()->where('subject_type', 'essay')->where('subject_key', 'like', '%.full')->distinct()->count('user_id');
