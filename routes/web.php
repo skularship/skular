@@ -54,6 +54,7 @@ use App\Livewire\Tryout\Result as TryoutResult;
 use App\Livewire\Tryout\Review as TryoutReview;
 use App\Livewire\Tryout\Runner as TryoutRunner;
 use App\Livewire\Tryout\Show as TryoutShow;
+use App\Livewire\Tryout\Study as TryoutStudy;
 use App\Livewire\Tryout\Theory as TryoutTheory;
 use App\Livewire\Twibbon\Generator;
 use App\Livewire\Vault\Index as VaultIndex;
@@ -180,6 +181,7 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('tryout/hasil/{attempt}', TryoutResult::class)->name('tryout.result');
         Route::livewire('tryout/hasil/{attempt}/pembahasan', TryoutReview::class)->name('tryout.review');
         Route::livewire('tryout/{tryout}/teori', TryoutTheory::class)->name('tryout.theory');
+        Route::livewire('tryout/{tryout}/pelajari', TryoutStudy::class)->name('tryout.study');
         // Masked bytes for the in-page PDF viewer only (Pro); the PDF is never downloadable.
         Route::get('tryout/{tryout}/teori/berkas', TryoutTheoryPdfController::class)->middleware('throttle:30,1')->name('tryout.theory.pdf');
         Route::livewire('tryout/{tryout}', TryoutShow::class)->name('tryout.show');

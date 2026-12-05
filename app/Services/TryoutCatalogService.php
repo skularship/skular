@@ -120,6 +120,14 @@ class TryoutCatalogService implements TryoutCatalogServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function restartCost(User $user, Tryout $tryout): int
+    {
+        return $this->limitReached($user, $tryout) ? $this->retakeCost() : 0;
+    }
+
+    /**
      * Whether the plan's attempt limit (plus retakes bought with Diamond) is used up.
      */
     private function limitReached(User $user, Tryout $tryout): bool

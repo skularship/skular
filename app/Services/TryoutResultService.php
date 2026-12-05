@@ -10,18 +10,23 @@ use App\Data\TryoutResultData;
 use App\Data\TryoutReviewItemData;
 use App\Data\TryoutSectionResultData;
 use App\Enums\AiFeedbackStatus;
+use App\Enums\ContentStatus;
 use App\Enums\TryoutSkill;
 use App\Exceptions\TryoutReviewLockedException;
+use App\Models\Tryout;
 use App\Models\TryoutAnswer;
 use App\Models\TryoutAttempt;
 use App\Models\TryoutAttemptSection;
+use App\Models\TryoutQuestion;
+use App\Models\TryoutSection;
 use App\Models\User;
 use Illuminate\Support\Collection;
 
 /**
- * Result page data of a Try Out attempt (free for everyone) and the Pro
- * review. The key and explanation only leave this service through
- * review(), which refuses Gratis mentees, so they never reach a Gratis browser.
+ * Result page data of a Try Out attempt, the review and the study mode, all
+ * Pro (revisi 2026-12-05: Gratis may take every subtest but sees no score).
+ * The key and explanation only leave this service through review() and
+ * study(), which refuse Gratis mentees, so they never reach a Gratis browser.
  */
 class TryoutResultService implements TryoutResultServiceInterface
 {
@@ -33,7 +38,76 @@ class TryoutResultService implements TryoutResultServiceInterface
     ) {}
 
     /**
-     * The free result: bands, raw scores, final levels and W/S criteria.
+     * {@inheritDoc}
+     */
+    public function canSeeResult(User $user): bool
+    {
+        // With premium switched off there is nothing to buy, so the result stays open.
+        return ! $this->entitlements->premiumEnabled() || $this->entitlements->can($user, 'tryout_result');
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function study(User $user, Tryout $tryout): Collection
+    {
+        if (! $this->entitlements->can($user, 'tryout_study')) {
+            throw new TryoutReviewLockedException;
+        }
+
+        $exam_type = $tryout->exam_type;
+        $items = collect();
+
+        foreach ($tryout->sections()->orderBy('ordering')->get() as $section) {
+            /** @var TryoutSection $section */
+            $skill = $section->skill;
+            $productive = ! $skill->isObjective();
+            $sequence = 0;
+
+            $questions = $section->poolQuestions()
+                ->where('tryout_questions.status', ContentStatus::Published->value)
+                ->with('unit')
+                ->get()
+                ->sortBy(fn (TryoutQuestion $question): array => [$question->tryout_unit_id ?? 0, $question->part ?? 0, $question->level, $question->number ?? 0, $question->id])
+                ->values();
+
+            foreach ($questions as $question) {
+                $unit = $question->unit;
+
+                $items->push(new TryoutReviewItemData(
+                    skill: $skill->value,
+                    sequence: ++$sequence,
+                    code: $question->code,
+                    prompt: $question->prompt,
+                    options: $question->optionList(),
+                    response: null,
+                    is_correct: false,
+                    answer_key: $question->answer_key,
+                    accepted_answers: array_values(array_filter($question->accepted_answers ?? [], 'is_string')),
+                    explanation: $question->explanation,
+                    level_at_answer: $question->level,
+                    unit_title: $unit?->title,
+                    source_type: $question->source_type,
+                    skill_label: $skill->labelFor($exam_type),
+                    answered: false,
+                    is_productive: $productive,
+                    outline: array_values(array_filter($question->answer_outline ?? [], 'is_string')),
+                    reached: true,
+                    unit_code: $unit?->code,
+                    unit_context: $unit?->context,
+                    passage: filled($unit?->passage) ? $unit->passage : null,
+                    transcript: filled($unit?->transcript) ? $unit->transcript : null,
+                    audio_url: $unit?->audioUrl(),
+                    image_url: $unit?->imageUrl(),
+                ));
+            }
+        }
+
+        return $items->values()->toBase();
+    }
+
+    /**
+     * The result: bands, raw scores, final levels and W/S criteria (Pro; callers check canSeeResult()).
      */
     public function result(TryoutAttempt $attempt, User $viewer): TryoutResultData
     {

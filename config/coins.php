@@ -35,10 +35,12 @@ return [
         'max_spend' => 2000,
     ],
 
-    // Ulangi paket tes pakai Diamond: one more attempt of a Try Out package once the plan's attempt limit is used
-    // up (Gratis: 1 per package). 0 switches it off. Check the AI cost of Writing/Speaking scoring per attempt.
+    // "Ulangi Sesi" (revisi 2026-12-05, Farhan: 65 Diamond): one more attempt of a Try Out package once the plan's
+    // attempt limit is used up (Gratis: 1 per package; Pro has no limit, so it restarts free). An attempt still in
+    // progress is set aside (abandoned, never deleted). 0 switches it off. Check the AI cost of Writing/Speaking
+    // scoring per attempt.
     'retake' => [
-        'tryout' => 120,
+        'tryout' => 65,
     ],
 
     // Revisi 2026-12-05 (Farhan): a mentee whose report (Laporkan / Bantuan) is marked fixed gets this many Diamond,

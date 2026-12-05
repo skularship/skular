@@ -85,6 +85,7 @@
                 @php
                     $tryout = $card['tryout'];
                     $attempt = $card['attempt'];
+                    $completed = $card['completed'];
                 @endphp
 
                 <x-ui.card padding="none" hover class="flex flex-col overflow-hidden" wire:key="tryout-{{ $tryout->id }}" data-test="tryout-card">
@@ -97,10 +98,10 @@
                             @if ($tryout->requires_pro)
                                 <x-ui.pill variant="peach" icon="star">{{ __('Pro') }}</x-ui.pill>
                             @endif
-                            @if ($attempt?->isCompleted())
-                                <x-ui.pill variant="success" icon="check-badge">{{ __('Sudah dikerjakan') }}</x-ui.pill>
-                            @elseif ($card['in_progress'])
+                            @if ($card['in_progress'])
                                 <x-ui.pill variant="brand" icon="clock">{{ __('Sedang dikerjakan') }}</x-ui.pill>
+                            @elseif ($completed)
+                                <x-ui.pill variant="success" icon="check-badge">{{ __('Sudah dikerjakan') }}</x-ui.pill>
                             @endif
                         </div>
 
@@ -122,7 +123,8 @@
                             @endforeach
                         </div>
 
-                        @if ($attempt?->isCompleted() && $attempt->overall_band !== null)
+                        @if ($can_result && $completed?->overall_band !== null)
+                            @php($attempt = $completed)
                             <p class="rounded-2xl bg-brand-mint-soft px-4 py-3 text-sm text-emerald-800">
                                 @php($scorer = app(\App\Contracts\TryoutScoringServiceInterface::class)->strategyFor($tryout->exam_type))
                                 {{ __('Hasil terakhirmu: :name', ['name' => $tryout->exam_type->scoreName()]) }} <strong class="text-base">{{ $scorer->overallDisplay((float) $attempt->overall_band, $attempt->sections->pluck('band')->filter()->map(fn ($value) => (float) $value)->values()->all()) }}</strong>
@@ -133,20 +135,46 @@
 
                     <div class="mt-auto flex flex-wrap gap-2 border-t border-brand-teal/10 bg-brand-cream/60 p-4">
                         @if ($card['in_progress'])
-                            <x-actions.link-button :href="route('tryout.runner', $attempt)" variant="teal" size="lg" icon="play" class="flex-1">
+                            <x-actions.link-button :href="route('tryout.runner', $card['attempt'])" variant="teal" size="lg" icon="play" class="flex-1" data-test="tryout-continue">
                                 {{ __('Lanjutkan') }}
                             </x-actions.link-button>
-                        @else
+                        @elseif (! $completed)
                             <x-actions.link-button :href="route('tryout.show', $tryout)" wire:navigate variant="teal" size="lg" icon="play" class="flex-1">
-                                {{ $attempt ? __('Lihat detail') : __('Mulai Try Out') }}
+                                {{ __('Mulai Try Out') }}
                             </x-actions.link-button>
                         @endif
 
-                        @if ($attempt?->isCompleted())
-                            <x-actions.link-button :href="route('tryout.result', $attempt)" wire:navigate variant="outline" size="lg" icon="chart-bar">
-                                {{ __('Lihat hasil') }}
+                        @if ($completed)
+                            <x-actions.link-button :href="route('tryout.result', $completed)" wire:navigate :variant="$card['in_progress'] ? 'outline' : 'teal'" size="lg" :icon="$can_result ? 'chart-bar' : 'lock-closed'" class="flex-1" data-test="tryout-result-link">
+                                {{ __('Cek hasil') }}
                             </x-actions.link-button>
                         @endif
+
+                        @if ($card['attempt'])
+                            <button
+                                type="button"
+                                wire:click="restart({{ $tryout->id }})"
+                                wire:loading.attr="disabled"
+                                wire:confirm="{{ $card['restart_cost'] > 0 ? __('Ulangi sesi ini dengan :n Diamond? Progres sesi yang sedang berjalan disimpan sebagai riwayat.', ['n' => $card['restart_cost']]) : __('Ulangi sesi ini dari awal? Progres sesi yang sedang berjalan disimpan sebagai riwayat.') }}"
+                                class="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border-2 border-brand-teal/20 bg-white px-4 text-sm font-extrabold text-brand-teal-deep transition hover:border-brand-teal/50 disabled:opacity-50"
+                                data-sfx="unlock"
+                                data-test="tryout-restart"
+                            >
+                                <x-icons.app-icon name="arrow-path" class="size-4" />
+                                {{ __('Ulangi Sesi') }}
+                                @if ($card['restart_cost'] > 0)
+                                    <x-ui.diamond-cost :cost="$card['restart_cost']" />
+                                @endif
+                            </button>
+                        @endif
+
+                        <a href="{{ route('tryout.study', $tryout) }}" wire:navigate class="inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-3 text-sm font-bold text-brand-teal hover:underline" data-test="tryout-study-link">
+                            <x-icons.app-icon :name="$can_study ? 'book-open' : 'lock-closed'" class="size-4" />
+                            {{ __('Pelajari soal') }}
+                            @unless ($can_study)
+                                <x-ui.pill variant="peach" icon="star">{{ __('Pro') }}</x-ui.pill>
+                            @endunless
+                        </a>
                     </div>
                 </x-ui.card>
             @endforeach

@@ -55,6 +55,12 @@ interface TryoutCatalogServiceInterface
     public function activeAttempt(User $user, Tryout $tryout): ?TryoutAttempt;
 
     /**
+     * Diamond "Ulangi Sesi" costs this mentee for this package right now (0 = free, e.g. Pro or attempts left).
+     * An attempt in progress counts as used: restarting sets it aside.
+     */
+    public function restartCost(User $user, Tryout $tryout): int;
+
+    /**
      * The most recent completed attempt, or null.
      */
     public function latestCompletedAttempt(User $user, Tryout $tryout): ?TryoutAttempt;

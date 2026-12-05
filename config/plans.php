@@ -18,8 +18,11 @@ return [
         'vault' => false,
         'checklist' => false,
         'reminder_applications' => 1,
-        // Try Out: score and level are free; key, explanation, theory and mentor are Pro.
+        // Try Out (revisi 2026-12-05, Farhan): every subtest can be taken for free, but the result (score, band,
+        // criteria), the review (key, explanation), study mode, theory and mentor are Pro.
+        'tryout_result' => false,
         'tryout_review' => false,
+        'tryout_study' => false,
         'tryout_mentor' => false,
         'tryout_theory' => false,
         'tryout_free_attempts' => 1,
@@ -36,7 +39,9 @@ return [
         'vault' => true,
         'checklist' => true,
         'reminder_applications' => null,
+        'tryout_result' => true,
         'tryout_review' => true,
+        'tryout_study' => true,
         'tryout_mentor' => true,
         'tryout_theory' => true,
         'tryout_free_attempts' => null,

@@ -21,7 +21,8 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * Free result page of a Try Out attempt (route tryout.result): overall band,
+ * Result page of a Try Out attempt (route tryout.result, Pro; revisi
+ * 2026-12-05: Gratis sees a locked page without any score): overall band,
  * one card per subtest (band, raw score, final level), Writing/Speaking
  * criteria, the theory/material cards and the Pro call to action. While the
  * Writing/Speaking AI is still pending, the page runs one AI step per request
@@ -50,8 +51,13 @@ class Result extends Component
     /**
      * Run the next pending Writing/Speaking AI step (one provider call per request).
      */
-    public function advanceAssessment(WritingAssessmentServiceInterface $writing, SpeakingAssessmentServiceInterface $speaking): void
+    public function advanceAssessment(WritingAssessmentServiceInterface $writing, SpeakingAssessmentServiceInterface $speaking, TryoutResultServiceInterface $results): void
     {
+        // No paid AI grading for a result the mentee cannot open; it runs once they are on Pro.
+        if (! $results->canSeeResult($this->user())) {
+            return;
+        }
+
         $attempt = $this->attempt();
 
         foreach ($attempt->sections()->get() as $section) {
@@ -115,6 +121,14 @@ class Result extends Component
     {
         $attempt = $this->attempt()->load('tryout.theoryModule');
         $user = $this->user();
+
+        if (! $results->canSeeResult($user)) {
+            return view('livewire.tryout.result-locked', [
+                'attempt' => $attempt,
+                'tryout' => $attempt->tryout,
+                'sections' => $attempt->sections()->get()->map(fn ($section): string => $section->skill->labelFor($attempt->tryout->exam_type))->all(),
+            ]);
+        }
 
         return view('livewire.tryout.result', [
             'attempt' => $attempt,

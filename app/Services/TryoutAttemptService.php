@@ -24,6 +24,7 @@ use App\Models\TryoutSection;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Runs a Try Out attempt: creates it with one row per subtest, opens the
@@ -102,6 +103,32 @@ class TryoutAttemptService implements TryoutAttemptServiceInterface
         $this->startSection($attempt);
 
         return $attempt->refresh();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function restart(User $user, Tryout $tryout, TryoutMode $mode): TryoutAttempt
+    {
+        return DB::transaction(function () use ($user, $tryout, $mode): TryoutAttempt {
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+
+            $active = $this->catalog->activeAttempt($user, $tryout);
+
+            if ($active !== null) {
+                $active->forceFill(['status' => TryoutAttemptStatus::Abandoned, 'current_skill' => null])->save();
+            }
+
+            if ($this->catalog->restartCost($user, $tryout) > 0) {
+                if ($this->catalog->retakeCost() === 0) {
+                    throw ValidationException::withMessages(['retake' => __('Ulangi Sesi sedang tidak tersedia.')]);
+                }
+
+                $this->catalog->buyRetake($user, $tryout);
+            }
+
+            return $this->start($user, $tryout, $mode);
+        });
     }
 
     /**

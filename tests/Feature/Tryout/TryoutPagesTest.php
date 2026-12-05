@@ -2,6 +2,7 @@
 
 use App\Ai\Agents\SpeakingAssessmentAgent;
 use App\Ai\Agents\WritingAssessmentAgent;
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\TryoutAnswerServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Enums\AiFeedbackStatus;
@@ -16,6 +17,7 @@ use App\Livewire\Tryout\Review;
 use App\Livewire\Tryout\Runner;
 use App\Livewire\Tryout\Sections\ObjectiveSection;
 use App\Livewire\Tryout\Show;
+use App\Livewire\Tryout\Study;
 use App\Models\Module;
 use App\Models\Subscription;
 use App\Models\Tryout;
@@ -150,13 +152,92 @@ test('an empty answer is refused', function () {
 });
 
 test('the result shows bands as numbers with the estimate label', function () {
-    $attempt = finishAttempt($this->user, $this->tryout);
+    $pro = makePro($this->user);
+    $attempt = finishAttempt($pro, $this->tryout);
 
-    $this->actingAs($this->user)->get(route('tryout.result', $attempt))
+    $this->actingAs($pro)->get(route('tryout.result', $attempt))
         ->assertOk()
         ->assertSee('Estimasi latihan')
         ->assertSee('3 dari 4 benar')
         ->assertSee('tidak berafiliasi dengan IELTS');
+});
+
+test('gratis finishes the try out but sees no score until pro', function () {
+    $attempt = finishAttempt($this->user, $this->tryout);
+
+    $this->actingAs($this->user)->get(route('tryout.result', $attempt))
+        ->assertOk()
+        ->assertSee('Hasil dan pembahasan tersedia untuk paket Pro')
+        ->assertDontSee('dari 4 benar')
+        ->assertDontSee('Estimasi latihan')
+        ->assertDontSeeHtml('data-test="overall-band"');
+
+    Livewire::actingAs($this->user)->withQueryParams(['ujian' => 'ielts'])->test(Index::class)
+        ->assertSee('Cek hasil')
+        ->assertDontSee('Hasil terakhirmu');
+});
+
+test('with premium switched off the result stays open', function () {
+    config(['pricing.enabled' => false]);
+    $attempt = finishAttempt($this->user, $this->tryout);
+
+    $this->actingAs($this->user)->get(route('tryout.result', $attempt))
+        ->assertOk()
+        ->assertSee('3 dari 4 benar');
+});
+
+test('study mode shows every question with its key to pro only', function () {
+    $this->actingAs($this->user)->get(route('tryout.study', $this->tryout))
+        ->assertOk()
+        ->assertSee('Mode Pelajari soal tersedia untuk paket Pro')
+        ->assertDontSee('RAHASIA-PEMBAHASAN');
+
+    $pro = makePro($this->user);
+    $items = Livewire::actingAs($pro)->test(Study::class, ['tryout' => $this->tryout])
+        ->assertSee('RAHASIA-PEMBAHASAN')
+        ->assertDontSee('Tidak dijawab')
+        ->viewData('items');
+
+    $published = TryoutQuestion::query()->where('status', 'published')->count();
+
+    expect($items)->toHaveCount($published);
+});
+
+test('ulangi sesi sets the running attempt aside and charges diamond once the free attempt is used', function () {
+    config(['coins.retake.tryout' => 65]);
+    $attempts = app(TryoutAttemptServiceInterface::class);
+    $first = $attempts->start($this->user, $this->tryout, TryoutMode::Practice);
+
+    // No Diamond: the restart is refused and the running attempt stays as it is.
+    Livewire::actingAs($this->user)->test(Show::class, ['tryout' => $this->tryout])
+        ->call('restart')
+        ->assertHasErrors('retake');
+
+    expect($first->fresh()->status)->toBe(TryoutAttemptStatus::InProgress);
+
+    app(CoinServiceInterface::class)->credit($this->user, 100, 'admin', 'test:restart');
+
+    Livewire::actingAs($this->user->fresh())->test(Show::class, ['tryout' => $this->tryout])
+        ->assertSeeHtml('data-test="tryout-restart"')
+        ->call('restart')
+        ->assertRedirect();
+
+    expect($first->fresh()->status)->toBe(TryoutAttemptStatus::Abandoned)
+        ->and($this->user->fresh()->coin_balance)->toBe(35)
+        ->and($this->user->tryoutAttempts()->where('status', 'in_progress')->count())->toBe(1);
+});
+
+test('ulangi sesi is free for pro', function () {
+    $pro = makePro($this->user);
+    $attempt = finishAttempt($pro, $this->tryout);
+
+    Livewire::actingAs($pro)->withQueryParams(['ujian' => 'ielts'])->test(Index::class)
+        ->call('restart', $this->tryout->id)
+        ->assertRedirect();
+
+    expect($pro->fresh()->coin_balance)->toBe(0)
+        ->and($pro->tryoutAttempts()->count())->toBe(2)
+        ->and($attempt->fresh()->status)->toBe(TryoutAttemptStatus::Completed);
 });
 
 test('module pages still use labels and never show try out bands', function () {
@@ -265,7 +346,7 @@ test('with premium switched off nobody gets the review', function () {
 test('the try out list renders for a mentee with a completed attempt', function () {
     finishAttempt($this->user, $this->tryout);
 
-    Livewire::actingAs($this->user)->withQueryParams(['ujian' => 'ielts'])->test(Index::class)->assertSee('Lihat hasil');
+    Livewire::actingAs($this->user)->withQueryParams(['ujian' => 'ielts'])->test(Index::class)->assertSee('Cek hasil');
 });
 
 test('the try out page first shows one card per exam with its packages', function () {
@@ -359,6 +440,7 @@ test('the result page runs pending writing assessment one task per request', fun
         ['task' => ['band' => 6.5, 'reason' => 'Jelas.'], 'coherence' => ['band' => 6, 'reason' => 'Rapi.'], 'lexical' => ['band' => 6, 'reason' => 'Cukup.'], 'grammar' => ['band' => 5.5, 'reason' => 'Ada salah.'], 'summary' => 'Bagus.'],
     ])->preventStrayPrompts();
     SpeakingAssessmentAgent::fake()->preventStrayPrompts();
+    makePro($this->user);
 
     $attempts = app(TryoutAttemptServiceInterface::class);
     $answers = app(TryoutAnswerServiceInterface::class);

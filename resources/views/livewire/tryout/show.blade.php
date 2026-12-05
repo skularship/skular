@@ -103,6 +103,7 @@
                 <x-actions.link-button :href="route('tryout.runner', $active_attempt)" variant="teal" size="lg" icon="play" class="w-full" data-test="resume-tryout">
                     {{ __('Lanjutkan') }}
                 </x-actions.link-button>
+                @include('livewire.tryout.partials.restart-button')
             @else
                 <h2 class="text-lg font-extrabold text-zinc-900">{{ __('Sebelum mulai') }}</h2>
 
@@ -139,7 +140,7 @@
                     @if ($can_buy_retake)
                         <button
                             type="button"
-                            wire:click="buyRetake"
+                            wire:click="restart"
                             wire:loading.attr="disabled"
                             wire:confirm="{{ __('Pakai :n Diamond untuk mengulang paket ini sekali lagi?', ['n' => $retake_cost]) }}"
                             class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-card transition hover:bg-brand-teal-deep disabled:opacity-50"
@@ -147,7 +148,7 @@
                             data-test="buy-retake"
                         >
                             <x-icons.app-icon name="arrow-path" class="size-5" />
-                            {{ __('Ulangi pakai :n Diamond', ['n' => $retake_cost]) }}
+                            {{ __('Ulangi Sesi pakai :n Diamond', ['n' => $retake_cost]) }}
                         </button>
                         <p class="-mt-2 text-center text-xs text-zinc-500">
                             {{ __('Diamond kamu: :n', ['n' => $diamond_balance]) }}
@@ -185,10 +186,21 @@
             @endif
 
             @if ($latest_completed)
-                <a href="{{ route('tryout.result', $latest_completed) }}" wire:navigate class="text-center text-sm font-semibold text-brand-teal hover:underline">
-                    {{ __('Lihat hasil terakhirmu') }}
-                </a>
+                <x-actions.link-button :href="route('tryout.result', $latest_completed)" wire:navigate variant="outline" size="lg" icon="chart-bar" class="w-full" data-test="tryout-result-link">
+                    {{ __('Cek hasil terakhirmu') }}
+                </x-actions.link-button>
+                @if (! $active_attempt && ! $blocked_reason)
+                    @include('livewire.tryout.partials.restart-button')
+                @endif
             @endif
+
+            <a href="{{ route('tryout.study', $tryout) }}" wire:navigate class="flex items-center justify-center gap-2 text-center text-sm font-semibold text-brand-teal hover:underline" data-test="tryout-study-link">
+                <x-icons.app-icon :name="$can_study ? 'book-open' : 'lock-closed'" class="size-4" />
+                {{ __('Pelajari soal & pembahasan dulu') }}
+                @unless ($can_study)
+                    <x-ui.pill variant="peach" icon="star">{{ __('Pro') }}</x-ui.pill>
+                @endunless
+            </a>
 
             <x-tryout.disclaimer align="start" />
         </div>

@@ -3,6 +3,7 @@
 namespace App\Livewire\Tryout;
 
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Contracts\TryoutCatalogServiceInterface;
 use App\Enums\TryoutMode;
@@ -63,6 +64,28 @@ class Show extends Component
     }
 
     /**
+     * "Ulangi Sesi": set the attempt in progress aside, pay the retake when due, and open a fresh attempt.
+     */
+    public function restart(TryoutAttemptServiceInterface $attempts): void
+    {
+        $mode = TryoutMode::tryFrom($this->mode) ?? TryoutMode::Practice;
+
+        try {
+            $attempt = $attempts->restart($this->user(), $this->tryout, $mode);
+        } catch (TryoutNotAvailableException $exception) {
+            $this->addError('retake', $exception->getMessage());
+
+            return;
+        } catch (ValidationException $exception) {
+            $this->addError('retake', (string) collect($exception->errors())->flatten()->first());
+
+            return;
+        }
+
+        $this->redirectRoute('tryout.runner', ['attempt' => $attempt->id], navigate: false);
+    }
+
+    /**
      * Spend Diamond for one more attempt of this package.
      */
     public function buyRetake(TryoutCatalogServiceInterface $catalog): void
@@ -84,11 +107,13 @@ class Show extends Component
      *
      * @return View The livewire.tryout.show view.
      */
-    public function render(TryoutCatalogServiceInterface $catalog, CoinServiceInterface $coins): View
+    public function render(TryoutCatalogServiceInterface $catalog, CoinServiceInterface $coins, EntitlementServiceInterface $entitlements): View
     {
         $user = $this->user();
 
         return view('livewire.tryout.show', [
+            'restart_cost' => $catalog->restartCost($user, $this->tryout),
+            'can_study' => $entitlements->can($user, 'tryout_study'),
             'active_attempt' => $catalog->activeAttempt($user, $this->tryout),
             'latest_completed' => $catalog->latestCompletedAttempt($user, $this->tryout),
             'blocked_reason' => $catalog->blockedReason($user, $this->tryout),
