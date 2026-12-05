@@ -153,6 +153,9 @@ class Wizard extends Component
             );
         }
 
+        // The mentee just told us who they are, so the matches are shown without asking to match again.
+        session(['scholarships.matched' => true]);
+
         // The free-access commitment is the last step of profiling for mentees
         // who have not agreed yet; it continues to the recommendations.
         $this->redirect(

@@ -157,8 +157,10 @@ test('adding a scholarship from the detail page stores the selection', function 
     expect($this->mentee->scholarshipApplications()->count())->toBe(1);
 });
 
-test('the detail page enforces the five scholarship cap', function () {
-    collect(range(1, 5))->each(fn (int $i) => ScholarshipApplication::factory()->create([
+test('the detail page enforces the plan scholarship cap', function () {
+    $max = app(\App\Contracts\ScholarshipApplicationServiceInterface::class)->maxSelections($this->mentee);
+
+    collect(range(1, $max))->each(fn (int $i) => ScholarshipApplication::factory()->create([
         'user_id' => $this->mentee->id,
         'scholarship_id' => catalogScholarship('Beasiswa Terpilih '.$i)->id,
     ]));
@@ -170,7 +172,7 @@ test('the detail page enforces the five scholarship cap', function () {
         ->call('addToSelection')
         ->assertHasErrors('selection');
 
-    expect($this->mentee->scholarshipApplications()->count())->toBe(5);
+    expect($this->mentee->scholarshipApplications()->count())->toBe($max);
 });
 
 test('an already selected scholarship shows the continue call to action', function () {

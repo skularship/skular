@@ -72,6 +72,7 @@ test('checking a scholarship moves it into Pilihanku and the first one becomes p
     $second = fittingScholarship(['scholarship_name' => 'Beasiswa Centang Kedua']);
 
     $component = Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('revealRecommendations')
         ->call('toggle', $first->id)
         ->call('toggle', $second->id)
         ->assertDispatched('small-win')
@@ -98,6 +99,7 @@ test('unchecking a scholarship without preparation moves it out and keeps a prim
     $second = fittingScholarship();
 
     $component = Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('revealRecommendations')
         ->call('toggle', $first->id)
         ->call('toggle', $second->id)
         ->call('toggle', $first->id)
@@ -155,7 +157,7 @@ test('recommendations show at most six cards and the rest stay in the catalog', 
         'scope' => LocationScope::DalamNegeri,
     ]);
 
-    $component = Livewire::actingAs($this->mentee)->test(Index::class);
+    $component = Livewire::actingAs($this->mentee)->test(Index::class)->call('revealRecommendations');
 
     expect($component->viewData('recommended'))->toHaveCount(Index::RECOMMENDATIONS)
         ->and($component->viewData('scholarships')->total())->toBe(2);

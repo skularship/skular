@@ -96,6 +96,7 @@ test('the recommendation card shows the match label but never the numeric score'
 
     Livewire::actingAs($mentee->fresh())
         ->test(Index::class)
+        ->call('revealRecommendations')
         ->assertSeeHtml('data-test="match-tier"')
         ->assertSeeText($match->tier->label())
         ->assertDontSeeText($match->tier->label().' · ')

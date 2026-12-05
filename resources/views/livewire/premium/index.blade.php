@@ -243,9 +243,11 @@
 
                     <div class="mt-6 flex flex-col gap-5" role="radiogroup" aria-label="{{ __('Pilih paket') }}">
                         @foreach ($plans as $quote)
-                            @php($is_year = $quote->months > 1)
-                            @php($is_selected = $quote->code === $current?->code)
-                            @php($has_ticket = $quote->is_launching && $quote->launching_until)
+                            @php
+                                $is_year = $quote->months > 1;
+                                $is_selected = $quote->code === $current?->code;
+                                $has_ticket = $quote->is_launching && $quote->launching_until;
+                            @endphp
 
                             <button
                                 type="button"
@@ -310,7 +312,7 @@
                                         </span>
 
                                         <span class="mt-1 block text-xs font-semibold text-zinc-500" data-test="plan-per-day-{{ $quote->code }}">
-                                            @php($per_day = (int) ceil($quote->amount / ($quote->months * 30)))
+                                            @php $per_day = (int) ceil($quote->amount / ($quote->months * 30)); @endphp
                                             {{ $per_day <= 3000
                                                 ? __('Cuma :price per hari, lebih murah dari segelas es teh.', ['price' => Rupiah::format($per_day)])
                                                 : __('Sekitar :price per hari.', ['price' => Rupiah::format($per_day)]) }}

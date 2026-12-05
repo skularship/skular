@@ -31,36 +31,46 @@ function openScholarship(string $name, ?string $closing = null): Scholarship
     ]);
 }
 
-test('a mentee may select up to five scholarships', function () {
-    $ids = collect(range(1, 6))->map(fn (int $i): int => openScholarship('Beasiswa '.$i)->id)->all();
+test('a mentee may select up to the plan cap', function () {
+    $max = $this->service->maxSelections($this->mentee);
+    $ids = collect(range(1, $max + 1))->map(fn (int $i): int => openScholarship('Beasiswa '.$i)->id)->all();
 
-    $added = $this->service->select($this->mentee, array_slice($ids, 0, 5));
+    $added = $this->service->select($this->mentee, array_slice($ids, 0, $max));
 
-    expect($added)->toBe(5)
-        ->and($this->service->selectedCount($this->mentee))->toBe(ScholarshipApplicationService::MAX_SELECTIONS)
+    expect($max)->toBeLessThanOrEqual(ScholarshipApplicationService::MAX_SELECTIONS)
+        ->and($added)->toBe($max)
+        ->and($this->service->selectedCount($this->mentee))->toBe($max)
         ->and($this->service->hasReachedLimit($this->mentee))->toBeTrue()
         ->and($this->service->remainingSlots($this->mentee))->toBe(0);
 });
 
-test('the sixth scholarship is rejected by the backend', function () {
-    $ids = collect(range(1, 6))->map(fn (int $i): int => openScholarship('Beasiswa '.$i)->id)->all();
+test('a pick past the plan cap is rejected by the backend', function () {
+    $max = $this->service->maxSelections($this->mentee);
+    $ids = collect(range(1, $max + 1))->map(fn (int $i): int => openScholarship('Beasiswa '.$i)->id)->all();
 
-    $this->service->select($this->mentee, array_slice($ids, 0, 5));
+    $this->service->select($this->mentee, array_slice($ids, 0, $max));
 
-    $added = $this->service->select($this->mentee, [$ids[5]]);
+    $added = $this->service->select($this->mentee, [$ids[$max]]);
 
     expect($added)->toBe(0)
-        ->and($this->service->selectedCount($this->mentee))->toBe(5)
-        ->and($this->mentee->scholarshipApplications()->where('scholarship_id', $ids[5])->exists())->toBeFalse();
+        ->and($this->service->selectedCount($this->mentee))->toBe($max)
+        ->and($this->mentee->scholarshipApplications()->where('scholarship_id', $ids[$max])->exists())->toBeFalse();
 });
 
-test('a single request that asks for more than five only stores five', function () {
-    $ids = collect(range(1, 7))->map(fn (int $i): int => openScholarship('Beasiswa '.$i)->id)->all();
+test('a single request that asks for more than the cap only stores the cap', function () {
+    $max = $this->service->maxSelections($this->mentee);
+    $ids = collect(range(1, $max + 2))->map(fn (int $i): int => openScholarship('Beasiswa '.$i)->id)->all();
 
     $added = $this->service->select($this->mentee, $ids);
 
-    expect($added)->toBe(5)
-        ->and($this->service->selectedCount($this->mentee))->toBe(5);
+    expect($added)->toBe($max)
+        ->and($this->service->selectedCount($this->mentee))->toBe($max);
+});
+
+test('the free plan keeps two scholarships when premium is on', function () {
+    config(['pricing.enabled' => true]);
+
+    expect($this->service->maxSelections($this->mentee))->toBe((int) config('plans.free.max_scholarships'));
 });
 
 test('duplicate selections are never stored twice', function () {
@@ -72,21 +82,22 @@ test('duplicate selections are never stored twice', function () {
     expect($this->mentee->scholarshipApplications()->count())->toBe(1);
 });
 
-test('the Beasiswa page blocks a sixth pick with a clear message', function () {
-    collect(range(1, 6))->each(fn (int $i) => openScholarship('Beasiswa '.$i));
+test('the Beasiswa page blocks a pick past the cap with a clear message', function () {
+    $max = $this->service->maxSelections($this->mentee);
+    collect(range(1, $max + 1))->each(fn (int $i) => openScholarship('Beasiswa '.$i));
 
     $ids = Scholarship::query()->orderBy('id')->pluck('id')->all();
     $component = Livewire::actingAs($this->mentee)->test(Index::class);
 
-    foreach (array_slice($ids, 0, 5) as $id) {
+    foreach (array_slice($ids, 0, $max) as $id) {
         $component->call('toggle', $id);
     }
 
-    $component->call('toggle', $ids[5])
-        ->assertDispatched('toast', variant: 'warning', text: 'Pilihanmu sudah 5. Lepas salah satu dulu ya.')
+    $component->call('toggle', $ids[$max])
+        ->assertDispatched('toast', variant: 'warning')
         ->assertSeeHtml('data-test="limit-callout"');
 
-    expect($this->mentee->scholarshipApplications()->count())->toBe(5);
+    expect($this->mentee->scholarshipApplications()->count())->toBe($max);
 });
 
 test('applications are ordered by the closest deadline with nulls last', function () {

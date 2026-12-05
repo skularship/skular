@@ -236,6 +236,6 @@ test('paid access reads the material only through the viewer, masked and uncache
         ->and($body ^ substr(str_repeat($key, intdiv(strlen($body), strlen($key)) + 1), 0, strlen($body)))->toBe('%PDF-1.4 materi');
 });
 
-test('the Pengaturan menu links to the Tes IQ', function () {
-    $this->actingAs($this->user)->get(route('settings.hub'))->assertSee(route('iq.index'));
+test('the Latihan menu links to the Tes IQ', function () {
+    $this->actingAs($this->user)->get(route('practice.index'))->assertSee(route('iq.index'));
 });

@@ -136,7 +136,7 @@ test('the switcher lists the chosen scholarships by deadline and switching keeps
         ->assertSee('Lagi kamu kejar')
         ->assertSee('Beasiswa Cepat Dashboard')
         ->assertSee('Khusus Beasiswa Cepat Dashboard')
-        ->assertSee('2/5');
+        ->assertSee('2/'.app(\App\Contracts\ScholarshipApplicationServiceInterface::class)->maxSelections($this->mentee));
 
     expect($component->viewData('queue')->pluck('scholarship.scholarship_name')->all())
         ->toBe(['Beasiswa Cepat Dashboard', 'Beasiswa Lambat Dashboard'])
