@@ -2,10 +2,12 @@
 
 use App\Ai\Agents\EssayDraftAgent;
 use App\Ai\Agents\IqMentorAgent;
+use App\Ai\Agents\JourneyWritingAgent;
 use App\Ai\Agents\ModuleBrainstormingAgent;
 use App\Ai\Agents\ModuleMentorAgent;
 use App\Ai\Agents\PracticeFeedbackAgent;
 use App\Ai\Agents\ScholarshipAnalysisAgent;
+use App\Ai\Agents\ScholarshipResearchAgent;
 use App\Ai\Agents\SpeakingAssessmentAgent;
 use App\Ai\Agents\TryoutMentorAgent;
 use App\Ai\Agents\WritingAssessmentAgent;
@@ -28,6 +30,8 @@ use Laravel\Ai\Attributes\Model as ModelAttribute;
 use Laravel\Ai\Attributes\Provider as ProviderAttribute;
 use Laravel\Ai\Attributes\UseCheapestModel;
 use Laravel\Ai\Attributes\UseSmartestModel;
+use Laravel\Ai\Contracts\HasProviderOptions;
+use Laravel\Ai\Enums\Lab;
 use Laravel\Ai\Exceptions\RateLimitedException;
 
 beforeEach(function () {
@@ -54,6 +58,33 @@ test('no ai agent pins its own provider or model', function (string $agent) {
     IqMentorAgent::class,
     ScholarshipAnalysisAgent::class,
     EssayDraftAgent::class,
+    ScholarshipResearchAgent::class,
+    JourneyWritingAgent::class,
+]);
+
+test('every ai agent skips the hidden reasoning on OpenRouter unless it is turned on', function (string $agent) {
+    $instance = (new ReflectionClass($agent))->newInstanceWithoutConstructor();
+
+    expect($instance)->toBeInstanceOf(HasProviderOptions::class)
+        ->and($instance->providerOptions(Lab::OpenRouter))->toBe(['reasoning' => ['enabled' => false]])
+        ->and($instance->providerOptions('openrouter'))->toBe(['reasoning' => ['enabled' => false]])
+        ->and($instance->providerOptions(Lab::OpenAI))->toBe([]);
+
+    config(['ai.reasoning.enabled' => true]);
+
+    expect($instance->providerOptions(Lab::OpenRouter))->toBe([]);
+})->with([
+    ModuleMentorAgent::class,
+    ModuleBrainstormingAgent::class,
+    PracticeFeedbackAgent::class,
+    WritingAssessmentAgent::class,
+    SpeakingAssessmentAgent::class,
+    TryoutMentorAgent::class,
+    IqMentorAgent::class,
+    ScholarshipAnalysisAgent::class,
+    EssayDraftAgent::class,
+    ScholarshipResearchAgent::class,
+    JourneyWritingAgent::class,
 ]);
 
 test('provider failures are classified for friendly messages', function (Throwable $exception, AiFailureReason $reason) {

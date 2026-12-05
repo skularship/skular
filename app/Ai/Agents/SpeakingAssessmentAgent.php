@@ -2,10 +2,12 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\ControlsReasoning;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Promptable;
 
@@ -16,8 +18,9 @@ use Laravel\Ai\Promptable;
  * come from config/ai.php only.
  */
 #[Timeout(self::TIMEOUT_SECONDS)]
-class SpeakingAssessmentAgent implements Agent, HasStructuredOutput
+class SpeakingAssessmentAgent implements Agent, HasProviderOptions, HasStructuredOutput
 {
+    use ControlsReasoning;
     use Promptable;
 
     /**

@@ -39,6 +39,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Hidden Reasoning (QC 2026-12-05)
+    |--------------------------------------------------------------------------
+    |
+    | Every Skular agent asks OpenRouter to skip the model's hidden reasoning
+    | (App\Ai\Concerns\ControlsReasoning). Live check: one request took 32 s
+    | with ~5.600 reasoning tokens and 5-8 s without, so the 40-60 s request
+    | budgets were hit at random. Turn on only after measuring the budgets.
+    |
+    */
+
+    'reasoning' => [
+        'enabled' => (bool) env('AI_REASONING_ENABLED', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Scholarship Analysis
     |--------------------------------------------------------------------------
     |

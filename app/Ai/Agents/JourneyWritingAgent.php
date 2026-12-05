@@ -2,9 +2,11 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\ControlsReasoning;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Promptable;
 
@@ -18,8 +20,9 @@ use Laravel\Ai\Promptable;
  * new facts and asks for plain, human Indonesian instead of polished AI prose.
  */
 #[Timeout(25)]
-class JourneyWritingAgent implements Agent, HasStructuredOutput
+class JourneyWritingAgent implements Agent, HasProviderOptions, HasStructuredOutput
 {
+    use ControlsReasoning;
     use Promptable;
 
     /**

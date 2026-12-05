@@ -2,18 +2,21 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\ControlsReasoning;
 use App\Models\Module;
 use App\Models\PracticeForm;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Promptable;
 
 /**
  * Conversational learning mentor that answers mentee questions from the active module.
  */
 #[Timeout(25)]
-class ModuleMentorAgent implements Agent
+class ModuleMentorAgent implements Agent, HasProviderOptions
 {
+    use ControlsReasoning;
     use Promptable;
 
     /**
