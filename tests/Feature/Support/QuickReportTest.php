@@ -57,3 +57,18 @@ it('refuses an unknown kind and keeps the daily limit', function (): void {
     $component->call('send', 'design', 'Satu lagi')->assertReturned(false)->assertHasErrors('report');
     expect(SupportTicket::query()->count())->toBe(5);
 });
+
+it('offers a WhatsApp link to the admin naming the ticket right after sending', function (): void {
+    config(['services.support.whatsapp' => '6281234567890']);
+    $user = User::factory()->profiled()->create();
+
+    $component = Livewire::actingAs($user)->test(QuickReport::class)
+        ->call('send', 'error', 'Tombol simpan nggak jalan', ['title' => 'Daftar'])
+        ->assertReturned(true)
+        ->assertSeeHtml('data-test="quick-report-urgent"');
+
+    $ticket = SupportTicket::query()->sole();
+
+    expect($component->get('urgent_url'))->toStartWith('https://wa.me/6281234567890?text=')
+        ->and(rawurldecode((string) $component->get('urgent_url')))->toContain('#'.$ticket->id);
+});

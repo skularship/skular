@@ -71,6 +71,14 @@ interface SupportTicketServiceInterface
     public function whatsappUrl(?User $user = null): ?string;
 
     /**
+     * Build the wa.me link a mentee taps right after sending a report when it is urgent: the message names the ticket
+     * so the admin finds it at once (revisi 2026-12-05).
+     *
+     * @return string|null The link, or null when no number is configured.
+     */
+    public function urgentWhatsappUrl(User $user, SupportTicket $ticket): ?string;
+
+    /**
      * Format the configured help number for display (e.g. "+62 896-0488-3024").
      *
      * @return string|null Display number, or null when none is configured.

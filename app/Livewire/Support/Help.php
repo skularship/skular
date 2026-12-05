@@ -9,6 +9,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -52,6 +53,12 @@ class Help extends Component
     public $screenshot;
 
     /**
+     * WhatsApp link naming the ticket just sent, offered when the problem is urgent (revisi 2026-12-05).
+     */
+    #[Locked]
+    public ?string $urgent_url = null;
+
+    /**
      * Prefill the page link with the page the mentee came from, when it is on this site.
      */
     public function mount(): void
@@ -74,7 +81,7 @@ class Help extends Component
         ], [], ['screenshot' => __('tangkapan layar')]);
 
         try {
-            $ticket_service->submit(
+            $ticket = $ticket_service->submit(
                 $this->user(),
                 [
                     'category' => $this->category,
@@ -95,6 +102,7 @@ class Help extends Component
 
         $this->reset('category', 'subject', 'description', 'page_url', 'screenshot');
         $this->resetErrorBag();
+        $this->urgent_url = $ticket_service->urgentWhatsappUrl($this->user(), $ticket);
 
         $this->dispatch('toast', variant: 'success', text: __('Terima kasih, laporanmu sudah kami terima. Tim Skular akan segera mengeceknya.'));
     }

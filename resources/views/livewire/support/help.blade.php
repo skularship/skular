@@ -118,6 +118,19 @@
         </x-ui.card>
 
         <aside class="flex flex-col gap-4">
+            @if ($urgent_url)
+                {{-- Revisi 2026-12-05: right after sending, an urgent problem goes straight to the admin with the ticket number. --}}
+                <div class="flex flex-col gap-3 rounded-3xl border-2 border-leaf/40 bg-leaf-soft p-5" data-test="support-urgent">
+                    <p class="font-display text-base font-extrabold text-leaf-ink">{{ __('Laporanmu sudah masuk!') }}</p>
+                    <p class="text-sm text-zinc-700">{{ __('Kalau masalahnya mendesak dan mau cepat beres, langsung chat Admin. Nomor laporanmu sudah ikut di pesannya.') }}</p>
+                    <a href="{{ $urgent_url }}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-leaf px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+                        data-test="support-urgent-link">
+                        <x-icons.app-icon name="chat-bubble-left-right" class="size-4" />{{ __('Hubungi Admin sekarang') }}
+                    </a>
+                </div>
+            @endif
+
             {{-- WhatsApp help line --}}
             @if ($whatsapp_url)
                 <div class="flex flex-col gap-4 rounded-3xl border border-emerald-200 bg-brand-mint-soft/70 p-5 shadow-card" data-test="support-whatsapp">

@@ -151,6 +151,26 @@ class SupportTicketService implements SupportTicketServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function urgentWhatsappUrl(User $user, SupportTicket $ticket): ?string
+    {
+        $number = $this->whatsappNumber();
+
+        if ($number === null) {
+            return null;
+        }
+
+        $message = __('Halo Admin Skular, saya :name. Laporanku #:id (":subject") cukup mendesak, boleh dibantu cepat? Makasih!', [
+            'name' => $user->name,
+            'id' => $ticket->id,
+            'subject' => Str::limit($ticket->subject, 80),
+        ]);
+
+        return 'https://wa.me/'.$number.'?text='.rawurlencode($message);
+    }
+
+    /**
      * Format the configured help number for display (e.g. "+62 896-0488-3024").
      *
      * @return string|null Display number, or null when none is configured.

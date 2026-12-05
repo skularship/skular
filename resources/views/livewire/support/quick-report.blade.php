@@ -49,6 +49,10 @@
             ['key' => 'confusing', 'label' => __('Terlalu ribet'), 'icon' => 'question-mark-circle'],
             ['key' => 'other', 'label' => __('Lainnya'), 'icon' => 'chat-bubble-left-ellipsis'],
         ]),
+        close() {
+            this.open = false;
+            if (this.sent) { setTimeout(() => { this.sent = false; this.kind = '' }, 200); }
+        },
         scrolled() {
             const y = window.scrollY;
             if (! this.open) { this.hidden = y > this.last && y > 120; }
@@ -66,11 +70,11 @@
                 errors: (window.skularErrors || []).slice(-3),
             });
             this.sending = false;
-            if (ok) { this.sent = true; this.note = ''; setTimeout(() => { this.open = false; this.sent = false; this.kind = '' }, 1600); }
+            if (ok) { this.sent = true; this.note = ''; }
         },
     }"
     x-on:scroll.window.passive="scrolled()"
-    x-on:keydown.escape.window="open = false"
+    x-on:keydown.escape.window="close()"
     class="pointer-events-none fixed end-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] z-40 flex flex-col items-end gap-3 lg:end-6 lg:bottom-6"
     data-no-reveal
     data-test="quick-report"
@@ -83,7 +87,7 @@
         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
         x-transition:leave="transition duration-150 ease-in"
         x-transition:leave-end="opacity-0 translate-y-2 scale-95"
-        x-on:click.outside="open = false"
+        x-on:click.outside="close()"
         class="pointer-events-auto w-[min(20rem,calc(100vw-2rem))] origin-bottom-right rounded-3xl border border-brand-line bg-white p-4 shadow-[0_28px_60px_-28px_rgb(27_27_24/0.5)]"
         role="dialog"
         aria-label="{{ __('Laporkan masalah') }}"
@@ -140,6 +144,17 @@
                 <span class="sk-ov-pop mx-auto grid size-12 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" class="size-6" /></span>
                 <p class="mt-2 font-display text-[15px] font-extrabold text-brand-ink">{{ __('Terkirim, makasih!') }}</p>
                 <p class="text-xs text-zinc-500">{{ __('Tim Skular akan cek secepatnya. Kalau sudah diperbaiki, kamu dapat :n Diamond.', ['n' => (int) config('coins.report_fixed_reward', 1)]) }}</p>
+                @if ($urgent_url)
+                    {{-- Revisi 2026-12-05: an urgent problem can go straight to the admin, naming this ticket. --}}
+                    <div class="mt-4 rounded-2xl bg-leaf-soft p-3 text-start" data-test="quick-report-urgent">
+                        <p class="font-display text-[13px] font-extrabold text-leaf-ink">{{ __('Mendesak dan mau cepat beres?') }}</p>
+                        <a href="{{ $urgent_url }}" target="_blank" rel="noopener noreferrer" data-sfx="select"
+                            class="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 font-display text-sm font-black text-white transition hover:brightness-110">
+                            <x-icons.app-icon name="chat-bubble-left-right" class="size-4" />{{ __('Chat Admin di WhatsApp') }}
+                        </a>
+                    </div>
+                @endif
+                <button type="button" x-on:click="close()" class="mt-3 font-display text-xs font-extrabold text-zinc-500 hover:text-brand-ink" data-test="quick-report-close">{{ __('Tutup') }}</button>
             </div>
         </template>
     </div>
