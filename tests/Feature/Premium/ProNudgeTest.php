@@ -1,0 +1,66 @@
+<?php
+
+/**
+ * Pro nudge and running promos (revisi 2026-12-07): personal discount codes for non-Pro mentees, drawn on the server,
+ * at most one per interval and a few a day; the promo slides only make true claims.
+ */
+
+use App\Contracts\PromoBannerServiceInterface;
+use App\Contracts\VoucherServiceInterface;
+use App\Livewire\Notifications\ProNudge;
+use App\Models\Subscription;
+use App\Models\User;
+use App\Models\UserVoucher;
+use Illuminate\Support\Facades\Date;
+use Livewire\Livewire;
+
+beforeEach(function (): void {
+    config(['pricing.enabled' => true, 'voucher.nudge.per_day' => 2]);
+    $this->mentee = User::factory()->profiled()->create();
+});
+
+it('gives a personal code once per interval and a few a day', function (): void {
+    $vouchers = app(VoucherServiceInterface::class);
+
+    $first = $vouchers->nudge($this->mentee, 'timer');
+    expect($first['fresh'])->toBeTrue()
+        ->and($first['voucher']->source)->toBe('nudge')
+        ->and($first['voucher']->percent)->toBeGreaterThanOrEqual(5)->toBeLessThanOrEqual(15);
+
+    $again = $vouchers->nudge($this->mentee, 'timer');
+    expect($again['fresh'])->toBeFalse();
+
+    Date::setTestNow(now()->addMinutes(8));
+    expect($vouchers->nudge($this->mentee, 'timer')['fresh'])->toBeTrue();
+
+    Date::setTestNow(now()->addMinutes(8));
+    expect($vouchers->nudge($this->mentee, 'step')['fresh'])->toBeFalse()
+        ->and(UserVoucher::query()->where('user_id', $this->mentee->id)->where('source', 'nudge')->count())->toBe(2);
+});
+
+it('never nudges a Pro account or while premium is off', function (): void {
+    Subscription::query()->create(['user_id' => $this->mentee->id, 'plan' => 'pro_1bln', 'active_until' => now()->addMonth()]);
+    expect(app(VoucherServiceInterface::class)->nudge($this->mentee->fresh(), 'timer'))->toBeNull();
+
+    config(['pricing.enabled' => false]);
+    expect(app(VoucherServiceInterface::class)->nudge(User::factory()->profiled()->create(), 'step'))->toBeNull();
+});
+
+it('shows the code in the pop-up and lets the mentee close it', function (): void {
+    Livewire::actingAs($this->mentee)
+        ->test(ProNudge::class)
+        ->call('nudge', 'step')
+        ->assertSeeHtml('data-test="pro-nudge-card"')
+        ->assertSee(UserVoucher::query()->where('user_id', $this->mentee->id)->value('code'))
+        ->call('dismiss')
+        ->assertDontSeeHtml('data-test="pro-nudge-card"');
+});
+
+it('builds promo slides with the gacha offer only for non-Pro mentees', function (): void {
+    $kinds = fn (User $user): array => array_column(app(PromoBannerServiceInterface::class)->slides($user), 'kind');
+
+    expect($kinds($this->mentee))->toContain('gacha')->toContain('arena');
+
+    Subscription::query()->create(['user_id' => $this->mentee->id, 'plan' => 'pro_1bln', 'active_until' => now()->addMonth()]);
+    expect($kinds($this->mentee->fresh()))->not->toContain('gacha')->toContain('arena');
+});

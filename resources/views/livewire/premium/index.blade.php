@@ -627,7 +627,7 @@
             $rows = count($testimonials) >= 6 ? array_chunk($testimonials, (int) ceil(count($testimonials) / 2)) : [$testimonials];
             $tones = ['sk-grad-ocean', 'sk-grad-coral', 'sk-grad-leaf', 'sk-grad-berry', 'sk-grad-sunrise', 'sk-grad-night'];
         @endphp
-        <section class="w-full pb-12" data-test="premium-testimonials">
+        <section id="testimoni" class="w-full scroll-mt-24 pb-12" data-test="premium-testimonials">
             <h2 class="mx-auto w-full max-w-5xl px-4 text-2xl font-extrabold tracking-tight text-zinc-900 sm:px-6 sm:text-3xl">{{ __('Kata mereka yang udah pakai') }}</h2>
 
             <div class="mt-6 flex flex-col gap-4">

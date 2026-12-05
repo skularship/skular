@@ -74,8 +74,10 @@
                 </header>
 
                 <main data-page-root data-auto-reveal class="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:p-8 lg:pt-5">
-                    {{-- Desktop top row (revisi 2026-12-05): notifications at the top right, like a small inbox. --}}
+                    {{-- Desktop top row (revisi 2026-12-05): notifications at the top right, like a small inbox;
+                         revisi 2026-12-07: a running promo banner next to the bell. --}}
                     <div class="mb-4 hidden items-center justify-end gap-2 lg:flex" data-no-reveal>
+                        <livewire:notifications.promo-banner variant="top" />
                         <livewire:notifications.bell />
                     </div>
 
@@ -125,6 +127,9 @@
         @if (app(\App\Contracts\ContentOverrideServiceInterface::class)->canEdit(auth()->user()))
             <livewire:admin-product.content-editor />
         @endif
+
+        {{-- Revisi 2026-12-07: personal Pro discount pop-up for non-Pro mentees (every few minutes + after a step). --}}
+        <livewire:notifications.pro-nudge />
 
         @persist('toast')
             @include('partials.toast', ['above_mobile_nav' => true])

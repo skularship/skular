@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\VoucherServiceInterface;
 use App\Exceptions\PaymentException;
 use App\Models\Order;
@@ -171,6 +172,51 @@ class VoucherService implements VoucherServiceInterface
     }
 
     /**
+     * Give a non-Pro mentee a personal discount code (Pro nudge), at most one per interval and per_day a day.
+     *
+     * @param  User  $user  The mentee.
+     * @param  string  $trigger  timer | step.
+     * @return array{voucher: UserVoucher, fresh: bool}|null
+     */
+    public function nudge(User $user, string $trigger): ?array
+    {
+        $entitlements = app(EntitlementServiceInterface::class);
+
+        if (! $entitlements->premiumEnabled() || $entitlements->isPro($user)) {
+            return null;
+        }
+
+        $wait = $trigger === 'step'
+            ? (int) config('voucher.nudge.step_cooldown_minutes', 2)
+            : (int) config('voucher.nudge.interval_minutes', 7);
+
+        return DB::transaction(function () use ($user, $wait): ?array {
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+
+            $latest = UserVoucher::query()->where('user_id', $user->id)->where('source', 'nudge')->latest('id')->first();
+            $today = UserVoucher::query()->where('user_id', $user->id)->where('source', 'nudge')
+                ->where('created_at', '>=', CarbonImmutable::now()->startOfDay())->count();
+            // 30 seconds of slack: the browser timer and the server clock never tick exactly together.
+            $waiting = $latest instanceof UserVoucher && $latest->created_at !== null
+                && $latest->created_at->gt(CarbonImmutable::now()->subMinutes($wait)->addSeconds(30));
+
+            if ($waiting || $today >= (int) config('voucher.nudge.per_day', 5)) {
+                $best = UserVoucher::query()->where('user_id', $user->id)->where('source', 'nudge')
+                    ->usable()->orderByDesc('percent')->orderBy('expires_at')->first();
+
+                return $best instanceof UserVoucher ? ['voucher' => $best, 'fresh' => false] : null;
+            }
+
+            /** @var array<int, int> $weights */
+            $weights = (array) config('voucher.nudge.weights', [5 => 1]);
+            $percent = max((int) config('voucher.min_percent', 5), $this->drawFrom($weights));
+            $voucher = $this->issue($user, $percent, 'nudge', CarbonImmutable::now()->addHours((int) config('voucher.nudge.valid_hours', 24)));
+
+            return ['voucher' => $voucher, 'fresh' => true];
+        });
+    }
+
+    /**
      * {@inheritDoc}
      */
     public function markUsed(Order $order): void
@@ -210,6 +256,18 @@ class VoucherService implements VoucherServiceInterface
     {
         /** @var array<int, int> $weights */
         $weights = (array) config('voucher.spin_weights', [0 => 1]);
+
+        return $this->drawFrom($weights);
+    }
+
+    /**
+     * Weighted draw over percent => weight (0 = nothing), clamped to the voucher range.
+     *
+     * @param  array<int, int>  $weights  Percent => weight.
+     * @return int The percent, or 0.
+     */
+    private function drawFrom(array $weights): int
+    {
         $total = array_sum($weights);
         $roll = random_int(1, max(1, $total));
 

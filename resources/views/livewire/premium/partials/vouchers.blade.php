@@ -8,7 +8,7 @@
         $spins_left, $current (PriceQuote). --}}
 @use('App\Support\Rupiah')
 
-<div class="mt-4 flex flex-col gap-3 rounded-2xl border-2 border-dashed border-brand-orange/40 bg-brand-peach-soft/40 p-3.5" data-test="premium-vouchers">
+<div id="voucher" class="mt-4 flex scroll-mt-24 flex-col gap-3 rounded-2xl border-2 border-dashed border-brand-orange/40 bg-brand-peach-soft/40 p-3.5" data-test="premium-vouchers">
     <div class="flex items-center justify-between gap-2">
         <p class="flex items-center gap-1.5 font-display text-sm font-black text-brand-ink"><x-icons.app-icon name="ticket" class="size-4 text-brand-orange" />{{ __('Voucher kamu') }}</p>
         @if ($picked_voucher)

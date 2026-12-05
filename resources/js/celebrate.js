@@ -103,6 +103,8 @@ function render(data) {
 
     const close = () => {
         overlay.classList.add('is-leaving');
+        // Revisi 2026-12-07: a finished step; the Pro nudge listens for this (livewire/notifications/pro-nudge).
+        window.dispatchEvent(new CustomEvent('skular:celebrate-closed', { detail: { badge: data.badge ?? null } }));
         document.removeEventListener('keydown', onKey);
         window.setTimeout(() => overlay.remove(), 260);
     };

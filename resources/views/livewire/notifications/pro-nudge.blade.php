@@ -1,0 +1,70 @@
+{{-- Pro nudge pop-up (App\Livewire\Notifications\ProNudge, revisi 2026-12-07), non-Pro mentees only, never on Toko.
+     The browser keeps the clock in localStorage (skular.nudge.last) so the interval survives page changes, and asks
+     after a full-screen celebration closes (skular:celebrate-closed, i.e. a finished step). The code, its percent and
+     expiry come from the server. Data: $offer, $active, $interval_ms. --}}
+<div
+    @if ($active)
+        x-data="{
+            every: {{ $interval_ms }},
+            copied: false,
+            tick() {
+                const last = Number(localStorage.getItem('skular.nudge.last') || 0);
+                if (! last) { localStorage.setItem('skular.nudge.last', String(Date.now())); return; }
+                if (Date.now() - last >= this.every && document.visibilityState === 'visible') {
+                    localStorage.setItem('skular.nudge.last', String(Date.now()));
+                    $wire.nudge('timer');
+                }
+            },
+            copy(code) {
+                navigator.clipboard?.writeText(code).then(() => { this.copied = true; setTimeout(() => this.copied = false, 1800); });
+            },
+        }"
+        x-init="tick(); const timer = setInterval(() => tick(), 15000); $cleanup?.(() => clearInterval(timer)); document.addEventListener('livewire:navigating', () => clearInterval(timer), { once: true })"
+        x-on:skular:celebrate-closed.window="localStorage.setItem('skular.nudge.last', String(Date.now())); setTimeout(() => $wire.nudge('step'), 700)"
+    @endif
+    data-test="pro-nudge"
+>
+    @if ($active && $offer)
+        <aside
+            class="sk-pop-in fixed end-3 bottom-24 z-40 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-[24px] bg-navy text-white shadow-[0_6px_0_var(--color-brand-line),0_24px_60px_-20px_rgb(9_9_11/0.5)] lg:end-6 lg:bottom-6"
+            role="dialog"
+            aria-label="{{ __('Diskon Pro buat kamu') }}"
+            wire:key="nudge-{{ $offer['code'] }}"
+            data-test="pro-nudge-card"
+        >
+            <span class="sk-gacha-rays pointer-events-none absolute -end-20 -top-20 size-56 opacity-30" aria-hidden="true"></span>
+            <button type="button" wire:click="dismiss" class="absolute end-2.5 top-2.5 grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="{{ __('Tutup') }}" data-sfx="back" data-fx="none">
+                <x-icons.app-icon name="x-mark" class="size-4" />
+            </button>
+
+            <div class="relative p-4 pe-12">
+                <p class="font-display text-[0.6875rem] font-black tracking-wide text-gold uppercase">{{ $offer['fresh'] ? __('Voucher baru buat kamu') : __('Vouchermu masih ada') }}</p>
+                <p class="mt-1 font-display text-[1.0625rem] leading-snug font-black">{{ $offer['line'] }}</p>
+            </div>
+
+            <div class="relative mx-4 flex items-center gap-3 rounded-2xl border-2 border-dashed border-gold/60 bg-white/5 p-2.5">
+                <span class="num grid size-14 shrink-0 place-items-center rounded-xl sk-grad-sunrise font-display text-xl font-black text-brand-ink">{{ $offer['percent'] }}%</span>
+                <div class="min-w-0 flex-1">
+                    <p class="font-mono text-base font-bold tracking-wider" data-test="pro-nudge-code">{{ $offer['code'] }}</p>
+                    @if ($offer['expires'])
+                        <p class="text-[0.6875rem] text-white/60">{{ __('Berakhir :when', ['when' => $offer['expires']]) }}</p>
+                    @endif
+                </div>
+                <button type="button" x-on:click="copy(@js($offer['code']))" class="shrink-0 rounded-full bg-white/10 px-3 py-1.5 font-display text-xs font-black hover:bg-white/20" data-sfx="select">
+                    <span x-show="! copied">{{ __('Salin') }}</span>
+                    <span x-show="copied" x-cloak>{{ __('Tersalin!') }}</span>
+                </button>
+            </div>
+
+            <div class="relative mx-4 mt-3 flex items-start gap-2 rounded-xl bg-white/5 p-2.5 text-[0.8125rem] text-white/85">
+                <x-icons.app-icon :name="$offer['benefit']['icon']" variant="s" class="mt-0.5 size-4 shrink-0 text-gold" />
+                <span><span class="font-display font-black text-white">{{ __('Bocoran Pro:') }}</span> {{ $offer['benefit']['text'] }}</span>
+            </div>
+
+            <div class="relative flex items-center gap-2 p-4">
+                <a href="{{ route('premium') }}#voucher" wire:navigate class="sk-btn-3d sk-btn--primary inline-flex h-10 flex-1 items-center justify-center rounded-2xl font-display text-sm font-black" data-sfx="next" data-test="pro-nudge-cta">{{ __('Pakai di Toko') }}</a>
+                <button type="button" wire:click="dismiss" class="h-10 rounded-2xl px-3 font-display text-xs font-bold text-white/60 hover:text-white" data-sfx="none">{{ __('Nanti aja') }}</button>
+            </div>
+        </aside>
+    @endif
+</div>

@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $voucher_code_id
  * @property string $code Short unique code shown to the mentee.
  * @property int $percent
- * @property string $source claim | gacha | game
+ * @property string $source claim | gacha | tebak | nudge (personal code from the Pro nudge)
  * @property CarbonImmutable|null $expires_at
  * @property CarbonImmutable|null $used_at
  * @property CarbonImmutable|null $created_at

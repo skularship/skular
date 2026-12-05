@@ -30,6 +30,27 @@
             <span class="size-2 rounded-full bg-brand-teal"></span><span class="size-2 rounded-full bg-brand-orange"></span><span class="size-2 rounded-full bg-brand-gold"></span>
         </div>
 
+        @if ($promos !== [])
+            <div wire:loading.remove wire:target="open" class="-mx-1 mb-2 flex snap-x gap-2 overflow-x-auto px-1 pb-1" data-test="notice-promos">
+                @foreach ($promos as $promo)
+                    @php $promo_tag = $promo['url'] ? 'a' : 'div'; @endphp
+                    <{{ $promo_tag }} @if ($promo['url']) href="{{ $promo['url'] }}" @if ($promo['kind'] !== 'arena') wire:navigate @endif @endif
+                        @class(['relative flex w-60 shrink-0 snap-start flex-col justify-end overflow-hidden rounded-2xl p-3 min-h-28', $promo['grad'], 'text-white' => $promo['grad'] !== 'sk-grad-sunrise', 'text-brand-ink' => $promo['grad'] === 'sk-grad-sunrise'])
+                        wire:key="promo-{{ $promo['id'] }}">
+                        @if ($promo['image'])
+                            <img src="{{ $promo['image'] }}" alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
+                            <span class="absolute inset-0 bg-navy/55"></span>
+                        @endif
+                        <span class="relative font-display text-[0.6875rem] font-black uppercase opacity-80">{{ $promo['label'] }}</span>
+                        <span class="relative font-display text-sm leading-snug font-black">{{ $promo['title'] }}</span>
+                        @if ($promo['url'])
+                            <span class="relative mt-1 inline-flex items-center gap-1 font-display text-xs font-extrabold">{{ $promo['cta'] }}<x-icons.app-icon name="arrow-right" class="size-3" /></span>
+                        @endif
+                    </{{ $promo_tag }}>
+                @endforeach
+            </div>
+        @endif
+
         <ul wire:loading.remove wire:target="open" class="flex flex-col gap-1.5">
             @forelse ($items as $item)
                 <li wire:key="{{ $item['id'] }}">

@@ -26,6 +26,24 @@ return [
         15 => 3,
     ],
 
+    // Pro nudge (revisi 2026-12-07): non-Pro mentees get a personal discount code every few minutes and after a
+    // finished step (the full-screen celebration). Drawn on the server, capped per day; it behaves like a claimed
+    // voucher (no stacking with referral, gacha still stacks). Check the plan margins before raising the weights.
+    'nudge' => [
+        'interval_minutes' => 7,
+        'step_cooldown_minutes' => 2,
+        'per_day' => 5,
+        'valid_hours' => 24,
+        'weights' => [
+            5 => 30,
+            7 => 30,
+            8 => 18,
+            10 => 14,
+            12 => 6,
+            15 => 2,
+        ],
+    ],
+
     // A claimed voucher and a referral code cannot be combined in one order (the gacha discount always stacks).
     'stack_with_referral' => false,
 ];

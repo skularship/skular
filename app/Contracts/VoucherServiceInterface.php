@@ -74,4 +74,16 @@ interface VoucherServiceInterface
      * Mark the order's voucher and gacha discount as used (called when the order is paid).
      */
     public function markUsed(Order $order): void;
+
+    /**
+     * Pro nudge (revisi 2026-12-07): give a non-Pro mentee a personal discount code with a random percent from
+     * config('voucher.nudge.weights'). "timer" waits config('voucher.nudge.interval_minutes') since the last nudge,
+     * "step" waits step_cooldown_minutes; within the wait, or past the daily cap, the best usable nudge code is
+     * returned again instead of a new one. Null for Pro accounts or while premium is off.
+     *
+     * @param  User  $user  The mentee.
+     * @param  string  $trigger  timer | step.
+     * @return array{voucher: UserVoucher, fresh: bool}|null The code to show and whether it was just issued.
+     */
+    public function nudge(User $user, string $trigger): ?array;
 }
