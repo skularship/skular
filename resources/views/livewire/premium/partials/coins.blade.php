@@ -69,7 +69,7 @@
                 <div class="mt-3 flex items-center gap-3">
                     <x-icons.diamond class="size-9 shrink-0" :glint="false" />
                     <label class="sr-only" for="coin-custom-amount">{{ __('Jumlah Diamond') }}</label>
-                    <input id="coin-custom-amount" type="number" inputmode="numeric" x-model.number="amount" :min="min" :max="max" step="1"
+                    <input id="coin-custom-amount" type="number" inputmode="numeric" x-model.number="amount" x-on:change="amount = clamped" x-on:blur="amount = clamped" :min="min" :max="max" step="1"
                         class="sk-field num w-full min-w-0 font-display text-2xl font-black" data-test="coin-custom-amount" />
                 </div>
 
