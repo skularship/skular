@@ -1,7 +1,9 @@
 {{-- Floating "Laporkan" button (App\Livewire\Support\QuickReport, revisi 2026-12-05). A small round button that tucks
      away while the mentee scrolls down and comes back when they stop or scroll up; it shows its label on hover. Tapping
      opens a clean sheet: pick what is wrong, optionally add a sentence, send. The browser adds the page, title, screen
-     size and the last JS errors (window.skularErrors, resources/js/app.js); nothing else is collected. --}}
+     size and the last JS errors (window.skularErrors, resources/js/app.js); nothing else is collected.
+     Revisi 2026-12-05: every minute (counted across pages in sessionStorage) a small bubble "Ada masalah? Laporkan!"
+     points at the button for 10 seconds, then shrinks smoothly into it. Off when $hint is false (Try Out runner). --}}
 <div
     x-data="{
         open: false,
@@ -12,6 +14,35 @@
         sending: false,
         last: window.scrollY,
         idle: null,
+        hint: false,
+        hintOn: @js($hint),
+        hintTimer: null,
+        hintHide: null,
+        init() {
+            if (this.hintOn) { this.planHint(); }
+        },
+        destroy() {
+            clearTimeout(this.hintTimer);
+            clearTimeout(this.hintHide);
+        },
+        planHint() {
+            const every = 60000;
+            let at = Number(sessionStorage.getItem('skular.report.hint') || 0);
+            if (! at) { at = Date.now(); try { sessionStorage.setItem('skular.report.hint', String(at)); } catch (e) {} }
+            const wait = Math.max(4000, every - (Date.now() - at));
+            clearTimeout(this.hintTimer);
+            this.hintTimer = setTimeout(() => this.showHint(), wait);
+        },
+        showHint() {
+            try { sessionStorage.setItem('skular.report.hint', String(Date.now())); } catch (e) {}
+            if (! this.open && document.visibilityState === 'visible') {
+                this.hidden = false;
+                this.hint = true;
+                clearTimeout(this.hintHide);
+                this.hintHide = setTimeout(() => { this.hint = false }, 10000);
+            }
+            this.planHint();
+        },
         kinds: @js([
             ['key' => 'error', 'label' => __('Ada error'), 'icon' => 'exclamation-triangle'],
             ['key' => 'design', 'label' => __('Kurang menarik'), 'icon' => 'paint-brush'],
@@ -113,17 +144,42 @@
         </template>
     </div>
 
+    @if ($hint)
+        <button
+            type="button"
+            x-show="hint && ! open"
+            x-cloak
+            x-on:click="hint = false; open = true"
+            x-transition:enter="transition duration-700 ease-out"
+            x-transition:enter-start="opacity-0 translate-y-3 scale-75"
+            x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+            x-transition:leave="transition duration-700 ease-in"
+            x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+            x-transition:leave-end="opacity-0 translate-y-6 scale-0"
+            class="sk-report-hint pointer-events-auto relative origin-bottom-right rounded-2xl border border-brand-line bg-white px-3.5 py-2.5 text-start shadow-[0_18px_40px_-20px_rgb(27_27_24/0.55)] motion-reduce:transition-none"
+            data-sfx="select"
+            data-test="quick-report-hint"
+        >
+            <span class="flex items-center gap-2">
+                <span class="grid size-7 shrink-0 place-items-center rounded-full bg-coral-soft text-coral-ink"><x-icons.app-icon name="flag" variant="s" class="size-3.5" /></span>
+                <span class="font-display text-[13px] leading-tight font-extrabold text-brand-ink">{{ __('Ada masalah?') }} <span class="text-brand-teal-deep">{{ __('Laporkan!') }}</span></span>
+            </span>
+            {{-- Little tail pointing at the button below. --}}
+            <span class="absolute -bottom-1.5 end-4 size-3 rotate-45 border-e border-b border-brand-line bg-white" aria-hidden="true"></span>
+        </button>
+    @endif
+
     <button
         type="button"
-        x-on:click="open = ! open"
+        x-on:click="hint = false; open = ! open"
         x-bind:aria-expanded="open ? 'true' : 'false'"
-        x-bind:class="hidden && ! open ? 'translate-y-24 opacity-0' : 'translate-y-0 opacity-100'"
+        x-bind:class="[hidden && ! open ? 'translate-y-24 opacity-0' : 'translate-y-0 opacity-100', hint ? 'gap-2 pe-4 text-brand-teal-deep ring-2 ring-brand-teal/40' : '']"
         data-sfx="select"
         class="group pointer-events-auto inline-flex h-11 items-center gap-0 rounded-full border border-brand-line bg-white/95 ps-3 pe-3 text-zinc-600 shadow-[0_14px_30px_-16px_rgb(27_27_24/0.55)] transition-[transform,opacity,padding,gap] duration-300 hover:gap-2 hover:pe-4 hover:text-brand-teal-deep focus-visible:gap-2 focus-visible:pe-4"
         aria-label="{{ __('Laporkan masalah') }}"
         data-test="quick-report-button"
     >
         <x-icons.app-icon name="flag" class="size-5" />
-        <span class="max-w-0 overflow-hidden font-display text-sm font-extrabold whitespace-nowrap transition-[max-width] duration-300 group-hover:max-w-28 group-focus-visible:max-w-28">{{ __('Laporkan') }}</span>
+        <span x-bind:class="hint ? 'max-w-28' : ''" class="max-w-0 overflow-hidden font-display text-sm font-extrabold whitespace-nowrap transition-[max-width] duration-300 group-hover:max-w-28 group-focus-visible:max-w-28">{{ __('Laporkan') }}</span>
     </button>
 </div>

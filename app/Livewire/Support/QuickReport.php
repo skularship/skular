@@ -10,6 +10,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -34,6 +35,13 @@ class QuickReport extends Component
         'confusing' => SupportTicketCategory::Confusing,
         'other' => SupportTicketCategory::Other,
     ];
+
+    /**
+     * Whether the gentle "Ada masalah? Laporkan!" hint pops up every minute (revisi 2026-12-05). Off in the Try Out
+     * runner so a test is never interrupted.
+     */
+    #[Locked]
+    public bool $hint = true;
 
     /**
      * Store one quick report.
