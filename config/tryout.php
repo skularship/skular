@@ -25,6 +25,13 @@ return [
         'min_pool_per_level' => 8,
     ],
 
+    // "Lewati dulu": exams whose real computer test lets the candidate leave a question and come back within the
+    // section (IELTS on computer, digital SAT per module, TOEFL ITP, Tes Bakat Skolastik). TOEFL iBT 2026 is
+    // adaptive without going back, so it is not listed. Skipped questions count 0 when the subtest closes.
+    'skip' => [
+        'exam_types' => ['ielts', 'sat', 'toefl_itp', 'tbs'],
+    ],
+
     // Answers arriving after deadline_at + this many seconds are refused.
     'answer_grace_seconds' => 5,
 

@@ -1,7 +1,9 @@
 {{-- Listening / Reading subtest (App\Livewire\Tryout\Sections\ObjectiveSection). Listening: sticky audio card,
      attachment table/map, then one question. Reading: passage panel (55%) beside the question (45%); on phones a
      "Teks | Soal" tab switch. Answers lock once sent, so the number panel only shows progress (D9).
-     Data: question (view array, no key), answered, total, skill, type, mode, show_block_intro + header data. --}}
+     "Lewati dulu" (can_skip, exams that allow it) sets a question aside; skipped numbers in the panel open it again.
+     Data: question (view array, no key), answered, total, skill, type, mode, show_block_intro, can_skip, slots,
+     skipped_count + header data. --}}
 @php
     $unit = $question['unit'] ?? null;
     // Reading layout also for a Tes Bakat Skolastik Verbal reading text (a unit with a passage).
@@ -25,9 +27,11 @@
         :grace="$grace"
         :skills="$skills"
         :finish-label="__('Selesaikan subtes')"
-        :confirm-text="$unanswered > 0
+        :confirm-text="$skipped_count > 0
+            ? __('Masih ada :n soal yang kamu lewati dan :m soal belum dijawab. Soal yang belum dijawab dihitung 0.', ['n' => $skipped_count, 'm' => $unanswered])
+            : ($unanswered > 0
             ? __('Masih ada :n soal yang belum dijawab. Soal yang belum dijawab dihitung 0.', ['n' => $unanswered])
-            : __('Semua soal sudah dijawab. Kirim subtes ini?')"
+            : __('Semua soal sudah dijawab. Kirim subtes ini?'))"
     />
 
     @if ($question === null)
@@ -147,6 +151,17 @@
                             <x-icons.app-icon name="lock-closed" class="size-3.5" />
                             {{ __('Jawaban terkunci setelah dikirim') }}
                         </p>
+                        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
+                        @if ($can_skip)
+                            <button
+                                type="button"
+                                wire:click="skip"
+                                wire:loading.attr="disabled"
+                                class="h-12 rounded-2xl border-2 border-brand-amber bg-white px-5 text-sm font-extrabold text-amber-900 transition hover:bg-brand-amber-soft"
+                                data-sfx="skip"
+                                data-test="skip-question"
+                            >{{ __('Lewati dulu') }}</button>
+                        @endif
                         <button
                             type="button"
                             wire:click="submit"
@@ -157,6 +172,7 @@
                             <span wire:loading.remove wire:target="submit">{{ __('Kirim dan lanjut') }}</span>
                             <span wire:loading wire:target="submit">{{ __('Mengirim...') }}</span>
                         </button>
+                        </div>
                     </div>
                 </section>
 
@@ -167,17 +183,20 @@
                 @endif
 
                 @if ($is_reading)
-                    @include('livewire.tryout.sections.partials.progress-grid', ['answered' => $answered, 'sequence' => $sequence, 'total' => $total, 'columns' => 10])
+                    @include('livewire.tryout.sections.partials.progress-grid', ['slots' => $slots, 'total' => $total, 'columns' => 10, 'can_skip' => $can_skip])
                 @endif
             </div>
 
             @unless ($is_reading)
                 <aside class="flex flex-col gap-4 lg:sticky lg:top-32 lg:self-start">
-                    @include('livewire.tryout.sections.partials.progress-grid', ['answered' => $answered, 'sequence' => $sequence, 'total' => $total, 'columns' => 8])
-                    <div class="rounded-3xl bg-brand-teal-soft p-5">
-                        <p class="text-sm font-extrabold text-brand-teal-deep">{{ __('Kenapa tidak bisa kembali?') }}</p>
-                        <p class="mt-1 text-sm text-zinc-700">{{ __('Soal berikutnya dipilih dari jawabanmu, jadi soal yang sudah dikirim tidak bisa diubah.') }}</p>
-                    </div>
+                    @include('livewire.tryout.sections.partials.progress-grid', ['slots' => $slots, 'total' => $total, 'columns' => 8, 'can_skip' => $can_skip])
+                    <x-ui.fold :title="$can_skip ? __('Bisa lewati soal, tapi tidak bisa ubah jawaban?') : __('Kenapa tidak bisa kembali?')" tone="ocean" icon="question-mark-circle">
+                        <p class="text-sm text-zinc-700">
+                            {{ $can_skip
+                                ? __('Seperti tes aslinya, soal yang sulit boleh kamu lewati dulu dan dibuka lagi dari panel nomor. Soal berikutnya dipilih dari jawabanmu, jadi jawaban yang sudah dikirim tidak bisa diubah.')
+                                : __('Di tes aslinya soal tidak bisa dilewati. Soal berikutnya dipilih dari jawabanmu, jadi soal yang sudah dikirim tidak bisa diubah.') }}
+                        </p>
+                    </x-ui.fold>
                 </aside>
             @endunless
         </div>

@@ -15,7 +15,8 @@ use Livewire\Component;
 /**
  * Listening, Reading and SAT Math subtest (child of the Runner). One question at a
  * time; an answer is locked once sent because the next question depends
- * on it. Listening shows the audio card of the active block (plays counted
+ * on it. Exams whose real test allows it offer "Lewati dulu": the question is
+ * set aside unanswered and can be opened again from the number panel. Listening shows the audio card of the active block (plays counted
  * by the server), Reading the passage in a left panel (tabs on phones).
  * The component only ever holds TryoutQuestionViewData, never the key.
  */
@@ -123,6 +124,60 @@ class ObjectiveSection extends Component
     }
 
     /**
+     * "Lewati dulu": set the active question aside (unanswered) and show the next one.
+     */
+    public function skip(TryoutAnswerServiceInterface $answers): void
+    {
+        if ($this->question === null || $this->tooManyAttempts('answer', self::ANSWERS_PER_MINUTE)) {
+            return;
+        }
+
+        try {
+            $result = $answers->skipObjective($this->attemptSection(), (string) $this->question['code']);
+        } catch (TryoutSectionExpiredException $exception) {
+            $this->dispatch('toast', variant: 'info', text: $exception->getMessage());
+            $this->dispatch('section-closed');
+
+            return;
+        } catch (TryoutAnswerRejectedException $exception) {
+            $this->dispatch('toast', variant: 'warning', text: $exception->getMessage());
+
+            return;
+        }
+
+        $this->answer = '';
+        $this->resetErrorBag();
+        $this->question = $result->next_question?->toArray();
+        $this->show_block_intro = $result->new_block && $this->attemptSection()->skill === TryoutSkill::Listening;
+        $this->dispatch('tryout-question-changed', new_block: $result->new_block);
+    }
+
+    /**
+     * Go back to a skipped question (from the number panel).
+     */
+    public function openSkipped(string $code, TryoutAnswerServiceInterface $answers): void
+    {
+        try {
+            $view = $answers->openSkipped($this->attemptSection(), $code);
+        } catch (TryoutSectionExpiredException $exception) {
+            $this->dispatch('toast', variant: 'info', text: $exception->getMessage());
+            $this->dispatch('section-closed');
+
+            return;
+        } catch (TryoutAnswerRejectedException $exception) {
+            $this->dispatch('toast', variant: 'warning', text: $exception->getMessage());
+
+            return;
+        }
+
+        $this->answer = '';
+        $this->resetErrorBag();
+        $this->show_block_intro = false;
+        $this->question = $view->toArray();
+        $this->dispatch('tryout-question-changed', new_block: false);
+    }
+
+    /**
      * Close the "Bagian X dari Y" card.
      */
     public function dismissBlockIntro(): void
@@ -157,9 +212,10 @@ class ObjectiveSection extends Component
      *
      * @return View The livewire.tryout.sections.objective view.
      */
-    public function render(): View
+    public function render(TryoutAnswerServiceInterface $answers): View
     {
         $section = $this->attemptSection();
+        $slots = $answers->questionSlots($section);
         $type = TryoutQuestionType::tryFrom((string) ($this->question['type'] ?? ''));
 
         return view('livewire.tryout.sections.objective', [
@@ -169,6 +225,9 @@ class ObjectiveSection extends Component
             'type' => $type,
             'total' => $section->section->question_count,
             'mode' => $section->attempt->mode,
+            'can_skip' => $section->attempt->tryout->exam_type->allowsSkipping(),
+            'slots' => $slots,
+            'skipped_count' => count(array_filter($slots, fn (array $slot): bool => $slot['state'] === 'skipped')),
             ...$this->headerData($section),
         ]);
     }

@@ -5,8 +5,10 @@ namespace App\Data;
 use Spatie\LaravelData\Data;
 
 /**
- * One answered Listening/Reading question with its key and explanation.
- * Only built for Pro mentees (TryoutResultService::review()).
+ * One served question of a finished attempt with its key and explanation: every objective subtest (Listening,
+ * Reading, SAT Math, TOEFL ITP Structure, Tes Bakat Skolastik) including unanswered/skipped questions, and the
+ * Writing/Speaking prompts with the mentee's text and the answer outline. Only built for Pro mentees
+ * (TryoutResultService::review()).
  */
 class TryoutReviewItemData extends Data
 {
@@ -24,6 +26,10 @@ class TryoutReviewItemData extends Data
      * @param  int  $level_at_answer  Adaptive level when served.
      * @param  string|null  $unit_title  Passage/audio title.
      * @param  string|null  $source_type  Question type label.
+     * @param  string  $skill_label  Subtest name for this exam ("Reading and Writing" on the SAT).
+     * @param  bool  $answered  Whether the mentee sent an answer.
+     * @param  bool  $is_productive  Writing/Speaking: no key, an outline instead.
+     * @param  array<int, string>  $outline  Points a good Writing/Speaking answer covers.
      */
     public function __construct(
         public string $skill,
@@ -39,5 +45,9 @@ class TryoutReviewItemData extends Data
         public int $level_at_answer,
         public ?string $unit_title,
         public ?string $source_type,
+        public string $skill_label = '',
+        public bool $answered = true,
+        public bool $is_productive = false,
+        public array $outline = [],
     ) {}
 }

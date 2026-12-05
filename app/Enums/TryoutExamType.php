@@ -45,6 +45,16 @@ enum TryoutExamType: string implements HasLabel
     }
 
     /**
+     * Whether the real test lets a candidate skip a question and return to it later ("Lewati dulu").
+     */
+    public function allowsSkipping(): bool
+    {
+        $types = config('tryout.skip.exam_types', []);
+
+        return is_array($types) && in_array($this->value, $types, true);
+    }
+
+    /**
      * Value => label map of the exam types admins may pick.
      *
      * @return array<string, string>

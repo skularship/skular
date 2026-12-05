@@ -61,7 +61,8 @@ class TryoutResultService implements TryoutResultServiceInterface
     }
 
     /**
-     * Every answered Listening/Reading question with key and explanation (Pro only).
+     * Every served question with key and explanation (Pro only): all objective subtests, unanswered and skipped
+     * questions included (shown as "tidak dijawab"), plus the Writing/Speaking prompts with the outline.
      *
      * @return Collection<int, TryoutReviewItemData>
      *
@@ -73,23 +74,27 @@ class TryoutResultService implements TryoutResultServiceInterface
             throw new TryoutReviewLockedException;
         }
 
+        $attempt->loadMissing('tryout');
+        $exam_type = $attempt->tryout->exam_type;
+
         return $attempt->answers()
             ->with(['question.unit', 'attemptSection'])
-            ->whereNotNull('answered_at')
-            ->whereHas('attemptSection', fn ($query) => $query->whereIn('skill', [TryoutSkill::Listening->value, TryoutSkill::Reading->value]))
             ->orderBy('tryout_attempt_section_id')
             ->orderBy('sequence')
             ->get()
-            ->map(function (TryoutAnswer $answer): TryoutReviewItemData {
+            ->map(function (TryoutAnswer $answer) use ($exam_type): TryoutReviewItemData {
                 $question = $answer->question;
+                $skill = $answer->attemptSection->skill;
+                $productive = ! $skill->isObjective();
+                $response = $productive && $skill === TryoutSkill::Speaking ? ($answer->transcript ?? $answer->response) : $answer->response;
 
                 return new TryoutReviewItemData(
-                    skill: $answer->attemptSection->skill->value,
+                    skill: $skill->value,
                     sequence: $answer->sequence,
                     code: $question->code,
                     prompt: $question->prompt,
                     options: $question->optionList(),
-                    response: $answer->response,
+                    response: $response,
                     is_correct: (bool) $answer->is_correct,
                     answer_key: $question->answer_key,
                     accepted_answers: array_values(array_filter($question->accepted_answers ?? [], 'is_string')),
@@ -97,6 +102,10 @@ class TryoutResultService implements TryoutResultServiceInterface
                     level_at_answer: $answer->level_at_answer,
                     unit_title: $question->unit?->title,
                     source_type: $question->source_type,
+                    skill_label: $skill->labelFor($exam_type),
+                    answered: $answer->answered_at !== null || filled($response),
+                    is_productive: $productive,
+                    outline: array_values(array_filter($question->answer_outline ?? [], 'is_string')),
                 );
             })
             ->values()

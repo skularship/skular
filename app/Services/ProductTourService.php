@@ -93,8 +93,8 @@ class ProductTourService implements ProductTourServiceInterface
                 [null, 'Link muncul H-1', 'Setelah daftar, link acara muncul di halaman acara mulai H-1. Kami juga mengirim pengingat ke emailmu.'],
             ],
             ProductTour::Tryout => [
-                ['[data-tour="tryout-hero"]', 'Try Out IELTS', 'Simulasi empat subtes: Listening, Reading, Writing, dan Speaking. Kerjakan berurutan dalam satu sesi.'],
-                ['[data-test="tryout-list"]', 'Pilih Try Out', 'Buka kartunya, pilih mode Latihan atau Ujian, lalu mulai. Waktu berjalan dari server, jadi kamu bisa lanjut kalau koneksi putus.'],
+                ['[data-tour="tryout-hero"]', 'Try Out', 'Simulasi IELTS, TOEFL, SAT, TOEFL ITP, dan Tes Bakat Skolastik dengan format mirip aslinya.'],
+                ['[data-test="exam-list"]', 'Pilih jenis tes', 'Ketuk satu jenis tes untuk melihat paket soalnya, pilih mode Latihan atau Ujian, lalu mulai. Waktu berjalan dari server, jadi kamu bisa lanjut kalau koneksi putus.'],
                 [null, 'Hasilnya gratis', 'Setelah selesai, kamu langsung melihat band estimasi dan level per subtes. Ini estimasi latihan, bukan skor resmi.'],
             ],
             ProductTour::Iq => [

@@ -136,6 +136,29 @@
 
                 @if ($blocked_reason)
                     <p class="rounded-2xl bg-brand-amber-soft px-4 py-3 text-sm text-amber-900" data-test="tryout-blocked">{{ $blocked_reason }}</p>
+                    @if ($can_buy_retake)
+                        <button
+                            type="button"
+                            wire:click="buyRetake"
+                            wire:loading.attr="disabled"
+                            wire:confirm="{{ __('Pakai :n Diamond untuk mengulang paket ini sekali lagi?', ['n' => $retake_cost]) }}"
+                            class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-teal text-base font-extrabold text-white shadow-card transition hover:bg-brand-teal-deep disabled:opacity-50"
+                            data-sfx="unlock"
+                            data-test="buy-retake"
+                        >
+                            <x-icons.app-icon name="arrow-path" class="size-5" />
+                            {{ __('Ulangi pakai :n Diamond', ['n' => $retake_cost]) }}
+                        </button>
+                        <p class="-mt-2 text-center text-xs text-zinc-500">
+                            {{ __('Diamond kamu: :n', ['n' => $diamond_balance]) }}
+                            @if ($diamond_balance < $retake_cost)
+                                · <a href="{{ route('diamond.index') }}" wire:navigate class="font-semibold text-brand-teal underline">{{ __('Tambah Diamond') }}</a>
+                            @endif
+                        </p>
+                        @error('retake')
+                            <p class="text-sm font-semibold text-red-600">{{ $message }}</p>
+                        @enderror
+                    @endif
                     @if (config('pricing.enabled'))
                         <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="star" class="w-full">
                             {{ __('Lihat paket Pro') }}
@@ -167,7 +190,7 @@
                 </a>
             @endif
 
-            <p class="text-xs text-zinc-500">{{ config('tryout.disclaimer') }}</p>
+            <x-tryout.disclaimer align="start" />
         </div>
     </aside>
 </div>

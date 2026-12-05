@@ -152,12 +152,12 @@
                 </div>
             @endif
 
-            <p class="mt-3 text-xs text-zinc-500">
+            <x-ui.disclaimer align="start" class="mt-3" :label="__('Catatan sumber')">
                 {{ __('Ringkasan ini bisa berubah. Selalu cek syarat terbaru di sumbernya. Skular tidak berafiliasi dengan penyelenggara beasiswa.') }}
                 @if (filled($scholarship->link))
                     <a href="{{ $scholarship->link }}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-brand-teal-deep hover:underline">{{ __('Situs resmi') }}</a>
                 @endif
-            </p>
+            </x-ui.disclaimer>
         </x-ui.fold>
 
         @if ($video !== null)

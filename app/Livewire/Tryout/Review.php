@@ -19,9 +19,10 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 
 /**
- * Pro review of a finished attempt (route tryout.review): each answered
- * Listening/Reading question with the mentee's answer, the key and the
- * explanation, filters (subtest, wrong only) and "Tanya mentor soal ini".
+ * Pro review of a finished attempt (route tryout.review): every served
+ * question of every subtest (unanswered ones too) with the mentee's answer,
+ * the key and the explanation (Writing/Speaking: the outline), filters
+ * (subtest, wrong only) and "Tanya mentor soal ini".
  * Gratis sees a locked page; the key never reaches the HTML.
  */
 #[Title('Pembahasan Try Out')]
@@ -31,7 +32,7 @@ class Review extends Component
     public int $attempt_id;
 
     /**
-     * Subtest filter: "" (all), "listening" or "reading".
+     * Subtest filter: "" (all) or a TryoutSkill value of this attempt.
      */
     #[Url(as: 'subtes', except: '')]
     public string $skill = '';
@@ -78,7 +79,7 @@ class Review extends Component
         $all = $items;
         $items = $items
             ->when($this->skill !== '', fn (Collection $rows): Collection => $rows->where('skill', $this->skill))
-            ->when($this->wrong_only, fn (Collection $rows): Collection => $rows->where('is_correct', false))
+            ->when($this->wrong_only, fn (Collection $rows): Collection => $rows->filter(fn (TryoutReviewItemData $item): bool => $this->isWrong($item)))
             ->values();
 
         return view('livewire.tryout.review', [
@@ -86,8 +87,17 @@ class Review extends Component
             'locked' => $locked,
             'items' => $items,
             'total' => $all->count(),
-            'wrong' => $all->where('is_correct', false)->count(),
+            'wrong' => $all->filter(fn (TryoutReviewItemData $item): bool => $this->isWrong($item))->count(),
+            'skills' => $all->mapWithKeys(fn (TryoutReviewItemData $item): array => [$item->skill => $item->skill_label])->all(),
         ]);
+    }
+
+    /**
+     * Wrong or unanswered objective question (Writing/Speaking have no key, so they are never "wrong").
+     */
+    private function isWrong(TryoutReviewItemData $item): bool
+    {
+        return ! $item->is_productive && ! $item->is_correct;
     }
 
     /**

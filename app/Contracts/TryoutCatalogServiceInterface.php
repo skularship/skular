@@ -6,6 +6,7 @@ use App\Models\Tryout;
 use App\Models\TryoutAttempt;
 use App\Models\User;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Lists the Try Outs a mentee sees and decides whether a new attempt may start.
@@ -28,6 +29,25 @@ interface TryoutCatalogServiceInterface
      * Why a new attempt may not start, or null when it may.
      */
     public function blockedReason(User $user, Tryout $tryout): ?string;
+
+    /**
+     * Diamond price of one extra attempt of a package (config coins.retake.tryout; 0 = off).
+     */
+    public function retakeCost(): int;
+
+    /**
+     * Whether the mentee used up the attempt limit and may buy one more attempt with Diamond.
+     */
+    public function canBuyRetake(User $user, Tryout $tryout): bool;
+
+    /**
+     * Spend Diamond for one more attempt of this package.
+     *
+     * @return int The Diamond balance after the purchase.
+     *
+     * @throws ValidationException When the attempt is not blocked or the balance is too low.
+     */
+    public function buyRetake(User $user, Tryout $tryout): int;
 
     /**
      * The attempt the mentee is still working on, or null.

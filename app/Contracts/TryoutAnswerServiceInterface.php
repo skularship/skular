@@ -39,6 +39,29 @@ interface TryoutAnswerServiceInterface
     public function answerObjective(TryoutAttemptSection $attempt_section, string $code, string $response): TryoutAnswerResultData;
 
     /**
+     * "Lewati dulu": set the active objective question aside and show the next one.
+     *
+     * @throws TryoutSectionExpiredException
+     * @throws TryoutAnswerRejectedException When the exam does not allow skipping or nothing else is left.
+     */
+    public function skipObjective(TryoutAttemptSection $attempt_section, string $code): TryoutAnswerResultData;
+
+    /**
+     * Open a skipped objective question again.
+     *
+     * @throws TryoutSectionExpiredException
+     * @throws TryoutAnswerRejectedException
+     */
+    public function openSkipped(TryoutAttemptSection $attempt_section, string $code): TryoutQuestionViewData;
+
+    /**
+     * Number panel of an objective subtest: one entry per served question.
+     *
+     * @return array<int, array{sequence: int, code: string, state: string}>
+     */
+    public function questionSlots(TryoutAttemptSection $attempt_section): array;
+
+    /**
      * Autosave a Writing task.
      *
      * @throws TryoutSectionExpiredException

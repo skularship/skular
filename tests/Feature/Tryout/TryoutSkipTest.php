@@ -1,0 +1,75 @@
+<?php
+
+use App\Contracts\TryoutAnswerServiceInterface;
+use App\Contracts\TryoutAttemptServiceInterface;
+use App\Enums\TryoutMode;
+use App\Exceptions\TryoutAnswerRejectedException;
+use App\Models\Tryout;
+use App\Models\TryoutAnswer;
+use App\Models\TryoutQuestion;
+use App\Models\User;
+
+beforeEach(function () {
+    $this->user = User::factory()->create();
+    $this->tryout = Tryout::factory()->withIeltsSections(question_count: 4, units: 2, per_level: 2)->create();
+    $this->attempts = app(TryoutAttemptServiceInterface::class);
+    $this->answers = app(TryoutAnswerServiceInterface::class);
+    $this->attempt = $this->attempts->start($this->user, $this->tryout, TryoutMode::Practice);
+    $this->section = $this->attempts->currentSection($this->attempt);
+});
+
+test('lewati dulu sets the question aside and serves another one', function () {
+    $first = $this->answers->currentQuestion($this->section);
+
+    $result = $this->answers->skipObjective($this->section, $first->code);
+
+    expect($result->next_question->code)->not->toBe($first->code)
+        ->and(TryoutAnswer::query()->whereHas('question', fn ($q) => $q->where('code', $first->code))->first()->skipped_at)->not->toBeNull();
+
+    $states = collect($this->answers->questionSlots($this->section))->pluck('state', 'code');
+
+    expect($states[$first->code])->toBe('skipped')
+        ->and($states[$result->next_question->code])->toBe('current');
+});
+
+test('a skipped question can be opened again and the active one is set aside', function () {
+    $first = $this->answers->currentQuestion($this->section);
+    $second = $this->answers->skipObjective($this->section, $first->code)->next_question;
+
+    $view = $this->answers->openSkipped($this->section, $first->code);
+
+    $states = collect($this->answers->questionSlots($this->section))->pluck('state', 'code');
+
+    expect($view->code)->toBe($first->code)
+        ->and($states[$first->code])->toBe('current')
+        ->and($states[$second->code])->toBe('skipped');
+
+    $key = TryoutQuestion::query()->where('code', $first->code)->value('answer_key');
+    $this->answers->answerObjective($this->section, $first->code, (string) $key);
+
+    expect(TryoutAnswer::query()->whereNotNull('answered_at')->count())->toBe(1);
+});
+
+test('skipped questions come back once nothing new is left', function () {
+    $first = $this->answers->currentQuestion($this->section);
+    $this->answers->skipObjective($this->section, $first->code);
+
+    // Answer everything else; the last answer must bring the skipped question back.
+    for ($i = 0; $i < 3; $i++) {
+        $view = $this->answers->currentQuestion($this->section);
+        $this->answers->answerObjective($this->section, $view->code, 'A');
+    }
+
+    expect($this->answers->currentQuestion($this->section)?->code)->toBe($first->code);
+
+    expect(fn () => $this->answers->skipObjective($this->section, $first->code))
+        ->toThrow(TryoutAnswerRejectedException::class);
+});
+
+test('an exam whose real test does not allow skipping refuses it', function () {
+    $this->tryout->forceFill(['exam_type' => 'toefl'])->save();
+    $first = $this->answers->currentQuestion($this->section->fresh());
+
+    expect(fn () => $this->answers->skipObjective($this->section->fresh(), $first->code))
+        ->toThrow(TryoutAnswerRejectedException::class);
+});

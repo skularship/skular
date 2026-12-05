@@ -151,5 +151,5 @@
         </div>
     @endif
 
-    <p class="rounded-3xl bg-brand-amber-soft px-5 py-4 text-center text-sm font-semibold text-amber-900" data-test="iq-disclaimer">{{ config('iq.disclaimer') }}</p>
+    <x-ui.disclaimer :text="config('iq.disclaimer')" :label="__('Catatan: ini latihan, bukan tes IQ resmi')" data-test="iq-disclaimer" />
 </div>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Http\Controllers\TryoutMediaController;
 use App\Enums\ContentStatus;
 use App\Enums\TryoutExamType;
 use App\Enums\TryoutQuestionType;
@@ -254,6 +255,6 @@ class TryoutQuestion extends Model
      */
     public function promptImageUrl(): ?string
     {
-        return filled($this->prompt_image_path) ? Storage::disk(TryoutUnit::MEDIA_DISK)->url((string) $this->prompt_image_path) : null;
+        return TryoutMediaController::urlFor($this->prompt_image_path);
     }
 }

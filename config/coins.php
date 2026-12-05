@@ -22,6 +22,12 @@ return [
         'max_spend' => 2000,
     ],
 
+    // Ulangi paket tes pakai Diamond: one more attempt of a Try Out package once the plan's attempt limit is used
+    // up (Gratis: 1 per package). 0 switches it off. Check the AI cost of Writing/Speaking scoring per attempt.
+    'retake' => [
+        'tryout' => 120,
+    ],
+
     // Tag shown on each pack in Toko, cheapest first (never a rate or a "bonus" number).
     'pack_tags' => ['Starter', 'Pas buat coba', 'Paling laris', 'Paling hemat'],
 

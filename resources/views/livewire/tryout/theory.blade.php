@@ -127,5 +127,5 @@
         <x-ui.empty-state icon="book-open" :title="__('Teori sedang disiapkan')" :description="__('Tim Skular sedang menulis teori untuk Try Out ini. Cek lagi nanti ya.')" />
     @endif
 
-    <p class="text-center text-xs text-zinc-500">{{ config('tryout.disclaimer') }}</p>
+    <x-tryout.disclaimer />
 </div>

@@ -1,6 +1,8 @@
-{{-- Try Out review (App\Livewire\Tryout\Review). Pro: filters (subtest, wrong only), one card per answered question
-     with "Jawabanmu" (rose/mint) vs "Kunci", the explanation and "Tanya mentor soal ini", plus the mentor chat.
-     Gratis: locked card with the Pro CTA; no key or explanation is rendered. Data: attempt, locked, items, total, wrong. --}}
+{{-- Try Out review (App\Livewire\Tryout\Review). Pro: filters (subtest of this exam, wrong only), one card per served
+     question of every subtest (unanswered ones marked "Tidak dijawab") with "Jawabanmu" vs "Kunci", the explanation in
+     a fold and "Tanya mentor soal ini"; Writing/Speaking show the mentee's text (folded) and the answer outline.
+     Gratis: locked card with the Pro CTA; no key or explanation is rendered.
+     Data: attempt, locked, items, total, wrong, skills (value => label). --}}
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
     <a href="{{ route('tryout.result', $attempt) }}" wire:navigate class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-zinc-500 hover:text-brand-teal">
         <x-icons.app-icon name="arrow-left" class="size-4" />
@@ -31,19 +33,19 @@
                     <button type="button" wire:click="$toggle('wrong_only')" @class(['h-10 rounded-full px-4 text-sm font-bold', 'bg-brand-teal text-white' => $wrong_only, 'bg-zinc-100 text-zinc-700' => ! $wrong_only]) data-test="filter-wrong">
                         {{ __('Salah saja') }} ({{ $wrong }})
                     </button>
-                    @foreach (['' => __('Semua'), 'listening' => 'Listening', 'reading' => 'Reading'] as $value => $label)
+                    @foreach (['' => __('Semua')] + $skills as $value => $label)
                         <button type="button" wire:click="$set('skill', '{{ $value }}')" @class(['h-10 rounded-full px-4 text-sm font-bold', 'bg-brand-teal-soft text-brand-teal-deep ring-2 ring-brand-teal/30' => $skill === $value, 'bg-zinc-100 text-zinc-700' => $skill !== $value])>
                             {{ $label }}
                         </button>
                     @endforeach
-                    <span class="ms-auto text-sm text-zinc-500">{{ __(':n soal dijawab', ['n' => $total]) }}</span>
+                    <span class="ms-auto text-sm text-zinc-500">{{ __(':n soal', ['n' => $total]) }}</span>
                 </div>
 
                 @forelse ($items as $item)
-                    @php $label = ucfirst($item->skill).' · '.__('Soal').' '.$item->sequence; @endphp
+                    @php $label = ($item->skill_label ?: ucfirst($item->skill)).' · '.($item->is_productive ? \App\Enums\TryoutSkill::from($item->skill)->itemLabel($item->sequence) : __('Soal').' '.$item->sequence); @endphp
                     <article class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card sm:p-6" wire:key="review-{{ $item->code }}" data-test="review-item">
-                        <p class="text-xs font-extrabold text-brand-teal">{{ $label }} · {{ __('level :n', ['n' => $item->level_at_answer]) }}@if ($item->unit_title) · {{ $item->unit_title }}@endif</p>
-                        <h3 class="mt-2 text-base font-extrabold text-zinc-900">{{ $item->prompt }}</h3>
+                        <p class="text-xs font-extrabold text-brand-teal">{{ $label }}@unless ($item->is_productive) · {{ __('level :n', ['n' => $item->level_at_answer]) }}@endunless @if ($item->unit_title) · {{ $item->unit_title }}@endif</p>
+                        <h3 class="mt-2 text-base font-extrabold whitespace-pre-line text-zinc-900">{{ $item->prompt }}</h3>
 
                         @if ($item->options !== [])
                             <ul class="mt-3 grid gap-1.5 text-sm text-zinc-700">
@@ -53,15 +55,40 @@
                             </ul>
                         @endif
 
-                        <div class="mt-3 flex flex-wrap gap-2 text-sm">
-                            <span @class(['rounded-lg px-3 py-1', 'bg-brand-mint-soft text-emerald-800' => $item->is_correct, 'bg-brand-rose-soft text-red-800' => ! $item->is_correct])>
-                                {{ __('Jawabanmu:') }} <strong>{{ $item->response ?: '–' }}</strong>
-                            </span>
-                            <span class="rounded-lg bg-brand-mint-soft px-3 py-1 text-emerald-800">{{ __('Kunci:') }} <strong>{{ $item->answer_key }}</strong>@if ($item->accepted_answers !== []) ({{ implode(' / ', $item->accepted_answers) }})@endif</span>
-                        </div>
+                        @if ($item->is_productive)
+                            @if (filled($item->response))
+                                <x-ui.fold :title="__('Jawabanmu')" icon="pencil-square" tone="mist" class="mt-3">
+                                    <p class="whitespace-pre-line">{{ $item->response }}</p>
+                                </x-ui.fold>
+                            @else
+                                <p class="mt-3 w-fit rounded-lg bg-zinc-100 px-3 py-1 text-sm text-zinc-600" data-test="review-unanswered">{{ __('Tidak dijawab') }}</p>
+                            @endif
+                            @if ($item->outline !== [])
+                                <x-ui.fold :title="__('Poin yang sebaiknya ada di jawaban')" icon="list-bullet" tone="leaf" class="mt-3">
+                                    <ul class="list-disc space-y-1 ps-5">
+                                        @foreach ($item->outline as $point)
+                                            <li>{{ $point }}</li>
+                                        @endforeach
+                                    </ul>
+                                </x-ui.fold>
+                            @endif
+                        @else
+                            <div class="mt-3 flex flex-wrap gap-2 text-sm">
+                                @if ($item->answered)
+                                    <span @class(['rounded-lg px-3 py-1', 'bg-brand-mint-soft text-emerald-800' => $item->is_correct, 'bg-brand-rose-soft text-red-800' => ! $item->is_correct])>
+                                        {{ __('Jawabanmu:') }} <strong>{{ $item->response ?: '–' }}</strong>
+                                    </span>
+                                @else
+                                    <span class="rounded-lg bg-zinc-100 px-3 py-1 text-zinc-700" data-test="review-unanswered">{{ __('Tidak dijawab (dihitung 0)') }}</span>
+                                @endif
+                                <span class="rounded-lg bg-brand-mint-soft px-3 py-1 text-emerald-800">{{ __('Kunci:') }} <strong>{{ $item->answer_key }}</strong>@if ($item->accepted_answers !== []) ({{ implode(' / ', $item->accepted_answers) }})@endif</span>
+                            </div>
+                        @endif
 
                         @if (filled($item->explanation))
-                            <p class="mt-3 text-sm leading-relaxed text-zinc-700">{{ $item->explanation }}</p>
+                            <x-ui.fold :title="__('Lihat pembahasan')" icon="light-bulb" class="mt-3" data-test="review-explanation">
+                                <p class="whitespace-pre-line">{{ $item->explanation }}</p>
+                            </x-ui.fold>
                         @endif
 
                         <button
@@ -84,5 +111,5 @@
         </div>
     @endif
 
-    <p class="text-center text-xs text-zinc-500">{{ config('tryout.disclaimer') }}</p>
+    <x-tryout.disclaimer />
 </div>

@@ -56,7 +56,7 @@ class TryoutAnswerService implements TryoutAnswerServiceInterface
         $row = DB::transaction(function () use ($attempt_section): ?TryoutAnswer {
             $locked = TryoutAttemptSection::query()->whereKey($attempt_section->id)->lockForUpdate()->firstOrFail();
 
-            return $this->pendingRow($locked) ?? $this->serveNext($locked);
+            return $this->nextActive($locked)['row'];
         });
 
         $attempt_section->refresh();
@@ -133,14 +133,13 @@ class TryoutAnswerService implements TryoutAnswerServiceInterface
 
             $answered = $locked->answers()->whereNotNull('answered_at')->count();
             $finished = $answered >= $locked->section->question_count;
-            $previous_unit = $locked->current_unit_id;
-            $next = $finished ? null : $this->serveNext($locked);
+            $next = $finished ? ['row' => null, 'new_block' => false] : $this->nextActive($locked);
 
             return [
                 'answered' => $answered,
-                'next' => $next,
-                'finished' => $finished || $next === null,
-                'new_block' => $next !== null && $next->question->tryout_unit_id !== $previous_unit,
+                'next' => $next['row'],
+                'finished' => $finished || $next['row'] === null,
+                'new_block' => $next['new_block'],
             ];
         });
 
@@ -161,6 +160,118 @@ class TryoutAnswerService implements TryoutAnswerServiceInterface
             answered_count: $outcome['answered'],
             new_block: $outcome['new_block'],
         );
+    }
+
+    /**
+     * "Lewati dulu": set the active question aside (still unanswered) and show the next one. Allowed only for exams
+     * whose real test lets candidates come back to a question (config tryout.skip.exam_types). When nothing new is
+     * left, the earliest skipped question comes back; skipping the only question left is refused.
+     *
+     * @throws TryoutSectionExpiredException
+     * @throws TryoutAnswerRejectedException
+     */
+    public function skipObjective(TryoutAttemptSection $attempt_section, string $code): TryoutAnswerResultData
+    {
+        $this->guardDeadline($attempt_section);
+
+        $outcome = DB::transaction(function () use ($attempt_section, $code): array {
+            $locked = $this->lockOpenSection($attempt_section);
+            $this->assertSkippable($locked);
+
+            $row = $this->pendingRow($locked);
+
+            if ($row === null || $row->question->code !== $code) {
+                throw new TryoutAnswerRejectedException;
+            }
+
+            $row->forceFill(['skipped_at' => now()])->save();
+
+            $next = $this->nextActive($locked, except: $row->id);
+
+            if ($next['row'] === null || $next['row']->id === $row->id) {
+                $row->forceFill(['skipped_at' => null])->save();
+
+                throw new TryoutAnswerRejectedException('Ini soal terakhir yang tersisa. Jawab dulu ya, atau selesaikan subtesnya.');
+            }
+
+            return [
+                'answered' => $locked->answers()->whereNotNull('answered_at')->count(),
+                'next' => $next['row'],
+                'new_block' => $next['new_block'],
+            ];
+        });
+
+        $attempt_section->refresh();
+
+        /** @var TryoutAnswer $next */
+        $next = $outcome['next'];
+
+        return new TryoutAnswerResultData(
+            next_question: $this->viewOf($attempt_section, $next),
+            section_finished: false,
+            answered_count: $outcome['answered'],
+            new_block: $outcome['new_block'],
+        );
+    }
+
+    /**
+     * Open a skipped question again; the question that was active is set aside as skipped.
+     *
+     * @throws TryoutSectionExpiredException
+     * @throws TryoutAnswerRejectedException
+     */
+    public function openSkipped(TryoutAttemptSection $attempt_section, string $code): TryoutQuestionViewData
+    {
+        $this->guardDeadline($attempt_section);
+
+        $row = DB::transaction(function () use ($attempt_section, $code): TryoutAnswer {
+            $locked = $this->lockOpenSection($attempt_section);
+            $this->assertSkippable($locked);
+
+            $target = $locked->answers()
+                ->whereNull('answered_at')
+                ->whereNotNull('skipped_at')
+                ->whereHas('question', fn ($query) => $query->where('code', $code))
+                ->with('question')
+                ->first();
+
+            if ($target === null) {
+                throw new TryoutAnswerRejectedException('Soal ini sudah dijawab atau bukan soal yang kamu lewati.');
+            }
+
+            $this->pendingRow($locked)?->forceFill(['skipped_at' => now()])->save();
+            $target->forceFill(['skipped_at' => null])->save();
+
+            return $target;
+        });
+
+        $attempt_section->refresh();
+
+        return $this->viewOf($attempt_section, $row);
+    }
+
+    /**
+     * Number panel of an objective subtest: one entry per served question.
+     *
+     * @return array<int, array{sequence: int, code: string, state: string}> state: answered|skipped|current
+     */
+    public function questionSlots(TryoutAttemptSection $attempt_section): array
+    {
+        return $attempt_section->answers()
+            ->with('question:id,code')
+            ->orderBy('sequence')
+            ->get()
+            ->map(fn (TryoutAnswer $row): array => [
+                'sequence' => $row->sequence,
+                'code' => $row->question->code,
+                'state' => match (true) {
+                    $row->answered_at !== null => 'answered',
+                    $row->skipped_at !== null => 'skipped',
+                    default => 'current',
+                },
+            ])
+            ->values()
+            ->all();
     }
 
     /**
@@ -330,7 +441,59 @@ class TryoutAnswerService implements TryoutAnswerServiceInterface
      */
     private function pendingRow(TryoutAttemptSection $attempt_section): ?TryoutAnswer
     {
-        return $attempt_section->answers()->whereNull('answered_at')->with('question')->first();
+        return $attempt_section->answers()
+            ->whereNull('answered_at')
+            ->whereNull('skipped_at')
+            ->orderBy('sequence')
+            ->with('question')
+            ->first();
+    }
+
+    /**
+     * The question to show now: the active one, else a newly served one, else the earliest skipped one (opened
+     * again). new_block is true only when a fresh question opens another unit.
+     *
+     * @param  int|null  $except  Skipped row to bring back only when no other is left.
+     * @return array{row: TryoutAnswer|null, new_block: bool}
+     */
+    private function nextActive(TryoutAttemptSection $attempt_section, ?int $except = null): array
+    {
+        $active = $this->pendingRow($attempt_section);
+
+        if ($active !== null) {
+            return ['row' => $active, 'new_block' => false];
+        }
+
+        $previous_unit = $attempt_section->current_unit_id;
+        $served = $this->serveNext($attempt_section);
+
+        if ($served !== null) {
+            return ['row' => $served, 'new_block' => $previous_unit !== null && $served->question->tryout_unit_id !== $previous_unit];
+        }
+
+        $skipped = $attempt_section->answers()
+            ->whereNull('answered_at')
+            ->whereNotNull('skipped_at')
+            ->with('question')
+            ->orderByRaw('CASE WHEN id = ? THEN 1 ELSE 0 END', [$except ?? 0])
+            ->orderBy('sequence')
+            ->first();
+
+        $skipped?->forceFill(['skipped_at' => null])->save();
+
+        return ['row' => $skipped, 'new_block' => false];
+    }
+
+    /**
+     * Refuse skipping for exams whose real test does not allow it.
+     *
+     * @throws TryoutAnswerRejectedException
+     */
+    private function assertSkippable(TryoutAttemptSection $attempt_section): void
+    {
+        if (! $attempt_section->skill->isObjective() || ! $attempt_section->attempt->tryout->exam_type->allowsSkipping()) {
+            throw new TryoutAnswerRejectedException('Di tes aslinya soal tidak bisa dilewati, jadi di sini juga tidak.');
+        }
     }
 
     /**
@@ -387,9 +550,12 @@ class TryoutAnswerService implements TryoutAnswerServiceInterface
 
             $unit_view = TryoutUnitViewData::fromUnit(
                 $unit,
-                block_number: min($block_total, $this->blockNumber($attempt_section)),
+                block_number: min($block_total, $this->blockNumber($attempt_section, $row->sequence)),
                 block_total: $block_total,
-                plays_used: $attempt_section->playsOf($unit->code),
+                // A skipped question of an earlier Listening unit: its audio has passed, like the real test.
+                plays_used: $attempt_section->current_unit_id !== null && $attempt_section->current_unit_id !== $unit->id
+                    ? $this->playsAllowed($attempt_section)
+                    : $attempt_section->playsOf($unit->code),
                 plays_allowed: $this->playsAllowed($attempt_section),
             );
         }
@@ -398,14 +564,14 @@ class TryoutAnswerService implements TryoutAnswerServiceInterface
     }
 
     /**
-     * 1-based number of the block the latest served question belongs to.
+     * 1-based number of the block the served question at this sequence belongs to.
      */
-    private function blockNumber(TryoutAttemptSection $attempt_section): int
+    private function blockNumber(TryoutAttemptSection $attempt_section, int $sequence): int
     {
         $blocks = 0;
         $previous = null;
 
-        foreach ($attempt_section->answers()->with('question:id,tryout_unit_id')->get() as $row) {
+        foreach ($attempt_section->answers()->where('sequence', '<=', $sequence)->orderBy('sequence')->with('question:id,tryout_unit_id')->get() as $row) {
             $unit_id = $row->question->tryout_unit_id;
 
             if ($unit_id !== $previous) {

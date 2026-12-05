@@ -218,3 +218,26 @@ test('completing every subtest completes the attempt', function () {
 
     expect($this->attempt->fresh()->status)->toBe(TryoutAttemptStatus::Completed);
 });
+
+test('gratis may buy one more attempt of a package with diamond', function () {
+    config(['pricing.enabled' => true, 'coins.retake.tryout' => 120]);
+    $catalog = app(\App\Contracts\TryoutCatalogServiceInterface::class);
+    $coins = app(\App\Contracts\CoinServiceInterface::class);
+
+    $attempt = $this->attempts->start($this->user, $this->tryout, TryoutMode::Practice);
+    $this->attempts->complete($attempt);
+
+    expect($catalog->canBuyRetake($this->user, $this->tryout))->toBeTrue()
+        ->and(fn () => $catalog->buyRetake($this->user, $this->tryout))->toThrow(\Illuminate\Validation\ValidationException::class);
+
+    $coins->credit($this->user, 150, 'admin', 'test:retake');
+
+    expect($catalog->buyRetake($this->user->fresh(), $this->tryout))->toBe(30)
+        ->and($catalog->canBuyRetake($this->user->fresh(), $this->tryout))->toBeFalse();
+
+    $again = $this->attempts->start($this->user->fresh(), $this->tryout, TryoutMode::Practice);
+    $this->attempts->complete($again);
+
+    expect($again->id)->not->toBe($attempt->id)
+        ->and(fn () => $this->attempts->start($this->user->fresh(), $this->tryout, TryoutMode::Practice))->toThrow(TryoutNotAvailableException::class);
+});

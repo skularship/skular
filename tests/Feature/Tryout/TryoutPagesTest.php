@@ -72,7 +72,7 @@ function finishAttempt(User $user, Tryout $tryout): TryoutAttempt
 test('the try out list shows published try outs only', function () {
     Tryout::factory()->draft()->withIeltsSections()->create(['title' => 'Draf Rahasia']);
 
-    $this->actingAs($this->user)->get(route('tryout.index'))
+    $this->actingAs($this->user)->get(route('tryout.index', ['ujian' => 'ielts']))
         ->assertOk()
         ->assertSee('Try Out IELTS Academic 1')
         ->assertDontSee('Draf Rahasia');
@@ -187,6 +187,17 @@ test('pro sees the key and the explanation of wrong answers', function () {
         ->assertSee('Tanya mentor soal ini');
 });
 
+test('pro review covers every subtest, not only listening and reading', function () {
+    $pro = makePro($this->user);
+    $attempt = finishAttempt($pro, $this->tryout);
+
+    $skills = Livewire::actingAs($pro)->test(Review::class, ['attempt' => $attempt])
+        ->set('wrong_only', false)
+        ->viewData('skills');
+
+    expect(array_keys($skills))->toContain('listening', 'reading', 'writing');
+});
+
 test('with premium switched off nobody gets the review', function () {
     $pro = makePro($this->user);
     $attempt = finishAttempt($pro, $this->tryout);
@@ -200,7 +211,15 @@ test('with premium switched off nobody gets the review', function () {
 test('the try out list renders for a mentee with a completed attempt', function () {
     finishAttempt($this->user, $this->tryout);
 
-    Livewire::actingAs($this->user)->test(Index::class)->assertSee('Lihat hasil');
+    Livewire::actingAs($this->user)->withQueryParams(['ujian' => 'ielts'])->test(Index::class)->assertSee('Lihat hasil');
+});
+
+test('the try out page first shows one card per exam with its packages', function () {
+    Livewire::actingAs($this->user)->test(Index::class)
+        ->assertSeeHtml('data-test="exam-ielts"')
+        ->assertDontSee('Try Out IELTS Academic 1')
+        ->set('exam', 'ielts')
+        ->assertSee('Try Out IELTS Academic 1');
 });
 
 test('a theory module is hidden from the module player', function () {

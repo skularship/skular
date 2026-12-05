@@ -236,6 +236,8 @@ final class SettingRegistry
             $out[] = new D('pricing.default_plan', 'toko', 'Toko', 'Paket yang terpilih otomatis', D::TYPE_SELECT, options: $plans);
         }
 
+        $out[] = new D('coins.retake.tryout', 'toko', 'Ulangi paket pakai Diamond', 'Harga ulangi satu paket Try Out (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Satu attempt ulang memakai penilaian AI Writing/Speaking berbayar.');
+
         foreach ((array) config('coins.shop', []) as $key => $item) {
             $name = is_array($item) ? (string) ($item['title'] ?? $key) : (string) $key;
             $section = "Tukar Diamond: {$name}";

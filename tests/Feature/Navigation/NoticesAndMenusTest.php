@@ -68,7 +68,7 @@ test('Latihan lists every practice with an example result', function () {
     $this->actingAs($this->mentee)
         ->get(route('practice.index'))
         ->assertOk()
-        ->assertSeeHtml('data-test="practice-tryout"')
+        ->assertSeeHtml('data-test="practice-tryout-ielts"')
         ->assertSeeHtml('data-test="practice-iq"')
         ->assertSeeHtml('data-test="practice-game"')
         ->assertSeeHtml('data-test="practice-khusus"')

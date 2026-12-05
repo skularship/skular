@@ -109,7 +109,7 @@ class TryoutMentorService implements TryoutMentorServiceInterface
     /**
      * Trusted context: the asked question (key, explanation, mentee answer) and the theory text.
      *
-     * @throws ValidationException When the code is not an answered question of the attempt.
+     * @throws ValidationException When the code is not a question of the attempt.
      */
     private function context(TryoutAttempt $attempt, ?string $question_code): string
     {
@@ -119,13 +119,12 @@ class TryoutMentorService implements TryoutMentorServiceInterface
         if (filled($question_code)) {
             /** @var TryoutAnswer|null $answer */
             $answer = $attempt->answers()
-                ->whereNotNull('answered_at')
                 ->whereHas('question', fn ($query) => $query->where('code', $question_code))
                 ->with('question.unit')
                 ->first();
 
             if ($answer === null) {
-                throw ValidationException::withMessages(['question' => 'Soal ini belum kamu jawab di Try Out ini.']);
+                throw ValidationException::withMessages(['question' => 'Soal ini bukan bagian dari Try Out-mu.']);
             }
 
             $question = $answer->question;
@@ -155,7 +154,7 @@ class TryoutMentorService implements TryoutMentorServiceInterface
                 $lines[] = 'Jawaban alternatif yang diterima: '.implode(', ', array_map('strval', (array) $question->accepted_answers));
             }
 
-            $lines[] = 'Jawaban mentee: '.($answer->response ?? '(kosong)').($answer->is_correct ? ' (benar)' : ' (salah)');
+            $lines[] = 'Jawaban mentee: '.($answer->response ?? '(tidak dijawab)').($answer->response === null ? '' : ($answer->is_correct ? ' (benar)' : ' (salah)'));
 
             if (filled($question->explanation)) {
                 $lines[] = 'Pembahasan resmi tim: '.$question->explanation;

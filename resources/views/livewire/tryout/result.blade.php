@@ -192,5 +192,5 @@
         @endif
     </section>
 
-    <p class="text-center text-xs text-zinc-500">{{ config('tryout.disclaimer') }}</p>
+    <x-tryout.disclaimer />
 </div>

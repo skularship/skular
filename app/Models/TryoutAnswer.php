@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $ai_attempts
  * @property float|null $band Writing task band.
  * @property CarbonImmutable|null $served_at
+ * @property CarbonImmutable|null $skipped_at "Lewati dulu": served, unanswered, set aside for later.
  * @property CarbonImmutable|null $answered_at
  * @property int|null $time_spent_seconds
  * @property CarbonImmutable|null $created_at
@@ -61,6 +62,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'ai_attempts',
     'band',
     'served_at',
+    'skipped_at',
     'answered_at',
     'time_spent_seconds',
 ])]
@@ -89,6 +91,7 @@ class TryoutAnswer extends Model
             'ai_attempts' => 'integer',
             'band' => 'float',
             'served_at' => 'immutable_datetime',
+            'skipped_at' => 'immutable_datetime',
             'answered_at' => 'immutable_datetime',
             'time_spent_seconds' => 'integer',
         ];

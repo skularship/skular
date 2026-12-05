@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Http\Controllers\TryoutMediaController;
 use App\Enums\ContentStatus;
 use App\Enums\TryoutExamType;
 use App\Enums\TryoutSkill;
@@ -14,7 +15,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Shared content of the question bank: a Reading passage, a Listening audio
@@ -123,7 +123,7 @@ class TryoutUnit extends Model
      */
     public function audioUrl(): ?string
     {
-        return filled($this->audio_path) ? Storage::disk(self::MEDIA_DISK)->url((string) $this->audio_path) : null;
+        return TryoutMediaController::urlFor($this->audio_path);
     }
 
     /**
@@ -131,7 +131,7 @@ class TryoutUnit extends Model
      */
     public function imageUrl(): ?string
     {
-        return filled($this->image_path) ? Storage::disk(self::MEDIA_DISK)->url((string) $this->image_path) : null;
+        return TryoutMediaController::urlFor($this->image_path);
     }
 
     /**

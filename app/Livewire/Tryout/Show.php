@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Tryout;
 
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Contracts\TryoutCatalogServiceInterface;
 use App\Enums\TryoutMode;
@@ -10,6 +11,7 @@ use App\Models\Tryout;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -18,6 +20,8 @@ use Livewire\Component;
  * Intro page of a Try Out (route tryout.show): the four subtests, rules,
  * mode choice (Latihan / Ujian), device checklist, disclaimer and the start
  * button. Resumes an attempt in progress instead of starting a new one.
+ * When the plan's attempt limit is used up, "Ulangi pakai Diamond" buys one
+ * more attempt of this package (TryoutCatalogServiceInterface::buyRetake()).
  */
 #[Title('Try Out')]
 class Show extends Component
@@ -59,11 +63,28 @@ class Show extends Component
     }
 
     /**
+     * Spend Diamond for one more attempt of this package.
+     */
+    public function buyRetake(TryoutCatalogServiceInterface $catalog): void
+    {
+        try {
+            $catalog->buyRetake($this->user(), $this->tryout);
+        } catch (ValidationException $exception) {
+            $this->addError('retake', (string) collect($exception->errors())->flatten()->first());
+
+            return;
+        }
+
+        $this->dispatch('sfx', name: 'unlock');
+        $this->dispatch('toast', variant: 'success', text: __('Paket terbuka lagi. Semangat, kali ini pasti lebih baik!'));
+    }
+
+    /**
      * Render the intro page.
      *
      * @return View The livewire.tryout.show view.
      */
-    public function render(TryoutCatalogServiceInterface $catalog): View
+    public function render(TryoutCatalogServiceInterface $catalog, CoinServiceInterface $coins): View
     {
         $user = $this->user();
 
@@ -72,6 +93,9 @@ class Show extends Component
             'latest_completed' => $catalog->latestCompletedAttempt($user, $this->tryout),
             'blocked_reason' => $catalog->blockedReason($user, $this->tryout),
             'modes' => TryoutMode::cases(),
+            'can_buy_retake' => $catalog->canBuyRetake($user, $this->tryout),
+            'retake_cost' => $catalog->retakeCost(),
+            'diamond_balance' => $coins->balance($user),
         ]);
     }
 

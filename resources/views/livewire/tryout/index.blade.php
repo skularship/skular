@@ -1,5 +1,7 @@
-{{-- Try Out list (App\Livewire\Tryout\Index): hero (IELTS, TOEFL iBT, SAT, TOEFL ITP, Tes Bakat Skolastik), then one card per published Try Out with its subtests,
-     total duration, labels (Versi uji / Pro) and the mentee's attempt status. Data: cards (tryout, attempt, in_progress). --}}
+{{-- Try Out list (App\Livewire\Tryout\Index). Step 1 (no ?ujian=): hero + one card per exam (IELTS, TOEFL iBT, SAT,
+     TOEFL ITP, Tes Bakat Skolastik) with its package count. Step 2 (?ujian=): the exam's packages, one card each with
+     subtests, total duration, labels (Versi uji / Pro) and the mentee's attempt status.
+     Data: selected (TryoutExamType|null), exams (type, packages, done), cards (tryout, attempt, in_progress). --}}
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-8">
     <section class="relative overflow-hidden rounded-[28px] bg-brand-teal-deep px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10" data-tour="tryout-hero">
 
@@ -8,23 +10,67 @@
                 <x-icons.app-icon name="academic-cap" class="size-3.5" />
                 {{ __('Simulasi tes bahasa & bakat skolastik') }}
             </span>
-            <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ __('Try Out IELTS, TOEFL, SAT & TBS') }}</h1>
+            <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ $selected ? __('Try Out :exam', ['exam' => $selected->getLabel()]) : __('Try Out IELTS, TOEFL, SAT & TBS') }}</h1>
             <p class="mt-3 text-base text-white/85">
-                {{ __('Simulasi lengkap dengan format mirip aslinya. Soal pilihan ganda dan isian langsung dikoreksi, Writing dan Speaking dinilai AI, dan tiap soal punya pembahasan berbahasa Indonesia. Skor estimasi bisa kamu lihat gratis.') }}
+                {{ $selected ? __('Pilih paket soalnya. Skor estimasi bisa kamu lihat gratis.') : __('Pilih jenis tesnya dulu, nanti paket soalnya muncul.') }}
             </p>
-
-            <div class="mt-6 flex flex-wrap gap-2">
-                @foreach (\App\Enums\TryoutExamType::cases() as $exam)
-                    @if ($exam->isEnabled())
-                        <span class="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-3 py-2 text-sm font-semibold ring-1 ring-white/15">
-                            <x-icons.app-icon name="check-badge" class="size-4 text-brand-amber" />
-                            {{ $exam->getLabel() }}
-                        </span>
-                    @endif
-                @endforeach
+            <div x-data="{ open: false }" class="mt-3">
+                <button type="button" x-on:click="open = ! open" class="inline-flex items-center gap-1 text-sm font-semibold text-white/80 hover:text-white" data-sfx="select">
+                    {{ __('Gimana cara kerjanya?') }}
+                    <x-icons.app-icon name="chevron-down" class="size-4 transition-transform" x-bind:class="open && 'rotate-180'" />
+                </button>
+                <p x-show="open" x-cloak x-transition.opacity class="mt-2 text-sm text-white/85">
+                    {{ __('Simulasi lengkap dengan format mirip aslinya. Soal pilihan ganda dan isian langsung dikoreksi, Writing dan Speaking dinilai AI, dan tiap soal punya pembahasan berbahasa Indonesia. Soal yang sulit boleh dilewati dulu kalau tes aslinya juga mengizinkan.') }}
+                </p>
             </div>
         </div>
     </section>
+
+    @if ($selected === null)
+        <ul class="grid gap-4 sm:grid-cols-2" data-test="exam-list">
+            @foreach ($exams as $exam)
+                @php $type = $exam['type']; @endphp
+                <li wire:key="exam-{{ $type->value }}" x-reveal:up="{{ $loop->index }}">
+                    <button
+                        type="button"
+                        wire:click="$set('exam', '{{ $type->value }}')"
+                        @disabled($exam['packages'] === 0)
+                        @class([
+                            'sk-card group flex h-full w-full flex-col gap-3 border-2 border-brand-line bg-white p-5 text-start',
+                            'transition hover:-translate-y-0.5 hover:border-brand-teal/40' => $exam['packages'] > 0,
+                            'opacity-70' => $exam['packages'] === 0,
+                        ])
+                        data-sfx="next"
+                        data-test="exam-{{ $type->value }}"
+                    >
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="grid size-12 place-items-center rounded-2xl sk-grad-ocean text-white">
+                                <x-icons.app-icon name="academic-cap" variant="s" class="size-6" />
+                            </span>
+                            <span class="sk-glass-pill rounded-full px-3 py-1 font-display text-xs font-extrabold text-brand-teal-deep">
+                                {{ $exam['packages'] > 0 ? trans_choice(':n paket|:n paket', $exam['packages'], ['n' => $exam['packages']]) : __('Segera hadir') }}
+                            </span>
+                        </div>
+                        <h2 class="text-xl font-black text-brand-ink">{{ $type->getLabel() }}</h2>
+                        <p class="text-sm text-zinc-600">{{ collect($type->requiredSkills())->map(fn ($skill) => $skill->labelFor($type))->implode(' · ') }}</p>
+                        @if ($exam['done'] > 0)
+                            <p class="text-xs font-bold text-emerald-700">{{ __(':n paket sudah kamu kerjakan', ['n' => $exam['done']]) }}</p>
+                        @endif
+                        @if ($exam['packages'] > 0)
+                            <span class="mt-auto inline-flex items-center gap-1.5 font-display text-sm font-black text-brand-teal-deep">
+                                {{ __('Lihat paket') }}
+                                <x-icons.app-icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
+                            </span>
+                        @endif
+                    </button>
+                </li>
+            @endforeach
+        </ul>
+    @else
+        <button type="button" wire:click="$set('exam', '')" class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-zinc-500 hover:text-brand-teal" data-sfx="back" data-test="exam-back">
+            <x-icons.app-icon name="arrow-left" class="size-4" />
+            {{ __('Semua jenis Try Out') }}
+        </button>
 
     @if ($cards->isEmpty())
         <x-ui.empty-state
@@ -106,8 +152,9 @@
             @endforeach
         </div>
     @endif
+    @endif
 
-    <p class="text-center text-xs text-zinc-500">{{ config('tryout.disclaimer') }}</p>
+    <x-tryout.disclaimer />
 
     <livewire:onboarding.product-tour tour="tryout" />
 </div>

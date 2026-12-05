@@ -143,7 +143,7 @@
                     @endif
                 @endif
             </section>
-            <p class="px-1 text-xs leading-relaxed text-muted">{{ __('Skular adalah platform persiapan beasiswa dan tidak berafiliasi dengan penyelenggara beasiswa mana pun. Pendaftaran selalu dilakukan di situs resmi penyelenggaranya.') }}</p>
+            <x-ui.disclaimer :text="__('Skular adalah platform persiapan beasiswa dan tidak berafiliasi dengan penyelenggara beasiswa mana pun. Pendaftaran selalu dilakukan di situs resmi penyelenggaranya.')" align="start" />
         </aside>
     </div>
 

@@ -76,5 +76,5 @@
         </x-ui.card>
     @endif
 
-    <p class="text-center text-xs text-zinc-500">{{ config('iq.disclaimer') }}</p>
+    <x-ui.disclaimer :text="config('iq.disclaimer')" />
 </div>

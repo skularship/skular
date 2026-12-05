@@ -8,6 +8,7 @@ use App\Http\Controllers\HealthCheckController;
 use App\Http\Controllers\IqMaterialPdfController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SubmissionProofController;
+use App\Http\Controllers\TryoutMediaController;
 use App\Http\Controllers\TryoutTheoryPdfController;
 use App\Http\Controllers\VaultDownloadController;
 use App\Livewire\Checklist\Show as ChecklistShow;
@@ -159,6 +160,8 @@ Route::middleware($under_construction_middleware)->group(function () {
         // Try Out (simulasi IELTS). Ownership and Pro access are checked in each component/controller.
         Route::livewire('tryout', TryoutIndex::class)->name('tryout.index');
         Route::livewire('tryout/sesi/{attempt}', TryoutRunner::class)->name('tryout.runner');
+        // Audio and images of the test, same origin (no storage:link / APP_URL dependency).
+        Route::get('tryout/media/{path}', TryoutMediaController::class)->where('path', 'tryout/[A-Za-z0-9/._-]+')->middleware('throttle:240,1')->name('tryout.media');
         Route::livewire('tryout/hasil/{attempt}', TryoutResult::class)->name('tryout.result');
         Route::livewire('tryout/hasil/{attempt}/pembahasan', TryoutReview::class)->name('tryout.review');
         Route::livewire('tryout/{tryout}/teori', TryoutTheory::class)->name('tryout.theory');

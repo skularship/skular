@@ -40,10 +40,7 @@
         </div>
     </section>
 
-    <p class="flex items-start gap-3 rounded-3xl bg-brand-amber-soft px-5 py-4 text-sm font-semibold text-amber-900" data-test="iq-disclaimer">
-        <x-icons.app-icon name="information-circle" class="mt-0.5 size-5" />
-        {{ config('iq.disclaimer') }}
-    </p>
+    <x-ui.disclaimer :text="config('iq.disclaimer')" :label="__('Catatan: ini latihan, bukan tes IQ resmi')" align="start" data-test="iq-disclaimer" />
 
     @if (! $test || $question_count === 0)
         <x-ui.empty-state icon="light-bulb" :title="__('Tes IQ sedang disiapkan')" :description="__('Soalnya belum siap. Cek lagi nanti ya.')" data-test="iq-empty" />
