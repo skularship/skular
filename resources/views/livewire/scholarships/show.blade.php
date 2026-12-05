@@ -52,7 +52,7 @@
                 @if (filled($scholarship->logo_url))
                     {{-- Keputusan Farhan 2026-12-05: the organiser logo only identifies the scholarship, always with the note below. --}}
                     <span class="mb-3 grid size-14 place-items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm">
-                        <img src="{{ $scholarship->logo_url }}" alt="{{ __('Logo :name', ['name' => $scholarship->scholarship_name]) }}" width="256" height="256" class="max-h-full max-w-full object-contain" data-test="detail-logo">
+                        <img src="{{ $scholarship->logo_url }}" alt="{{ __('Logo :name', ['name' => $scholarship->scholarship_name]) }}" width="256" height="256" class="max-h-full max-w-full object-contain" onerror="this.parentElement.hidden = true" data-test="detail-logo">
                     </span>
                 @endif
                 <h1 class="text-[1.75rem] leading-tight font-black break-words sm:text-4xl">{{ $scholarship->scholarship_name }}</h1>

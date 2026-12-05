@@ -26,6 +26,7 @@
                 height="256"
                 loading="lazy"
                 decoding="async"
+                onerror="this.hidden = true"
                 class="max-h-full max-w-full object-contain"
             >
         </div>
