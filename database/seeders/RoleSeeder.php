@@ -86,6 +86,9 @@ class RoleSeeder extends Seeder
             // Tes IQ: full management of tests and the question bank (keys, explanations, images).
             'IqTest' => self::MANAGE,
             'IqQuestion' => self::MANAGE,
+            // Pengaturan Situs: co-admin may change settings and is one of the approvers of money changes.
+            'SiteSetting' => ['View', 'Update'],
+            'SiteSettingChange' => [...self::READ, 'Approve'],
         ],
         AdminRole::StaffDivisi->value => [
             'Fase' => self::WRITE,
@@ -117,16 +120,48 @@ class RoleSeeder extends Seeder
             'IqTest' => self::WRITE,
             'IqQuestion' => self::WRITE,
         ],
-        // Admin Product edits mentee-facing texts in place on the mentee site
-        // (ContentOverrideService) and manages the scholarship catalog in /admin:
-        // info, benefit, syarat, Tahapan khusus and "Tandai sudah dipelajari".
-        // Deleting a scholarship stays with Co-Admin and Super Admin.
+        // Admin Product (revisi 2026-12-05): curriculum and product are one team. It builds every part of what the
+        // mentee sees (curriculum, Try Out, Tes IQ, game, FAQ, events, landing, notifications, scholarships), edits
+        // texts in place (ContentOverrideService) and changes site settings without code (Pengaturan Situs). Money
+        // settings (prices, Diamond, voucher, plan caps) only take effect after the double approval
+        // (SiteSettingService); it never approves a change itself, never edits vouchers or orders, and never deletes
+        // a scholarship (Co-Admin and Super Admin).
         AdminRole::AdminProduct->value => [
+            'Fase' => self::MANAGE,
+            'Module' => [...self::MANAGE, 'Replicate'],
+            'PracticeForm' => self::MANAGE,
+            'QuickQuestion' => self::MANAGE,
+            'TwibbonTemplate' => self::MANAGE,
+            'Cluster' => self::MANAGE,
             'Scholarship' => self::WRITE,
+            'ScholarshipApplication' => self::READ,
             'ScholarshipInfoReport' => self::REVIEW,
+            'SupportTicket' => self::REVIEW,
+            'Faq' => self::MANAGE,
+            'FaqCategory' => self::MANAGE,
             'LandingAnnouncement' => self::MANAGE,
             'Notice' => self::MANAGE,
             'Testimonial' => self::MANAGE,
+            'GameStatement' => self::MANAGE,
+            'UserPracticeResponse' => self::READ,
+            'Checkpoint' => self::READ,
+            'ModuleFeedback' => self::READ,
+            'Event' => [...self::MANAGE, 'Replicate'],
+            'EventRegistration' => self::REVIEW,
+            'Tryout' => [...self::MANAGE, 'Replicate'],
+            'TryoutUnit' => self::MANAGE,
+            'TryoutQuestion' => [...self::MANAGE, 'Replicate'],
+            'TryoutAttempt' => self::REVIEW,
+            'IqTest' => self::MANAGE,
+            'IqQuestion' => self::MANAGE,
+            // Shop: reads prices and vouchers (changes go through Pengaturan Situs), handles Tukar Diamond requests.
+            'Product' => self::READ,
+            'VoucherCode' => self::READ,
+            'DiamondRedemption' => self::REVIEW,
+            // Pengaturan Situs: change settings, propose money changes, read the history; never approve.
+            'SiteSetting' => ['View', 'Update'],
+            'SiteSettingChange' => self::READ,
+            'ContentChangeLog' => self::READ,
         ],
     ];
 

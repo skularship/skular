@@ -23,7 +23,7 @@ class ProductForm
         return $schema
             ->components([
                 Section::make('Paket')
-                    ->description('Perubahan harga berlaku untuk pembayaran berikutnya. Pesanan yang sudah dibuat tidak berubah. Cek biaya Midtrans sebelum menurunkan harga.')
+                    ->description('Harga, jumlah Diamond, dan status jual diubah di Pengaturan Situs dengan persetujuan ganda. Di sini hanya nama dan lama aktif.')
                     ->schema([
                         TextInput::make('code')
                             ->label('Kode paket')
@@ -39,13 +39,17 @@ class ProductForm
                             ->required()
                             ->integer()
                             ->minValue(1000)
-                            ->maxValue(10000000),
+                            ->maxValue(10000000)
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('Ubah lewat Pengaturan Situs > Toko & Diamond (berlaku setelah persetujuan ganda).'),
                         TextInput::make('price_launching')
                             ->label('Harga launching (Rp)')
                             ->integer()
                             ->minValue(1000)
-                            ->lt('price_normal')
-                            ->helperText('Kosongkan bila paket tidak punya harga launching. Dipakai hanya selama PRICING_LAUNCHING_UNTIL belum lewat.'),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('Dipakai hanya selama promo launching berjalan. '.'Ubah lewat Pengaturan Situs > Toko & Diamond (berlaku setelah persetujuan ganda).'),
                         TextInput::make('duration_days')
                             ->label('Lama aktif (hari)')
                             ->required()
@@ -58,10 +62,14 @@ class ProductForm
                             ->integer()
                             ->minValue(1)
                             ->nullable()
-                            ->helperText('Kosongkan untuk paket Pro. Diisi = paket isi Diamond. Harga sengaja abstrak (tanpa kurs per Diamond); cek biaya sebelum mengubah.'),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('Kosong = paket Pro. '.'Ubah lewat Pengaturan Situs > Toko & Diamond (berlaku setelah persetujuan ganda).'),
                         Toggle::make('is_active')
                             ->label('Dijual')
-                            ->helperText('Matikan untuk menyembunyikan paket dari halaman harga dan menolak pembelian baru.'),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('Ubah lewat Pengaturan Situs > Toko & Diamond (berlaku setelah persetujuan ganda).'),
                     ])
                     ->columns(2),
             ]);

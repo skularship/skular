@@ -28,7 +28,7 @@ class VoucherCodeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTicket;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Pembayaran';
+    protected static string|UnitEnum|null $navigationGroup = 'Toko & Diamond';
 
     protected static ?string $navigationLabel = 'Voucher';
 

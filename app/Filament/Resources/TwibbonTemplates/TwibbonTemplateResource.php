@@ -28,7 +28,7 @@ class TwibbonTemplateResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Administrasi Sistem';
+    protected static string|UnitEnum|null $navigationGroup = 'Lonceng & Event';
 
     protected static ?string $navigationLabel = 'Twibbon';
 

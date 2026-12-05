@@ -28,7 +28,7 @@ class FaqResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Publik';
+    protected static string|UnitEnum|null $navigationGroup = 'Landing & Bantuan';
 
     protected static ?string $navigationLabel = 'FAQ';
 

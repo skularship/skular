@@ -1,0 +1,285 @@
+<?php
+
+namespace App\Support\SiteSettings;
+
+use App\Models\Product;
+use App\Support\SiteSettings\SettingDefinition as D;
+use Illuminate\Support\Str;
+
+/**
+ * Every setting of Pengaturan Situs (revisi 2026-12-05), grouped like the mentee menus. Only keys listed here can be
+ * changed from the admin; anything else (AI models, API keys, legal texts, timers of graded tests) stays in code and
+ * .env. Money settings (prices, Diamond, voucher chances, plan caps, AI quotas that cost provider money) are marked
+ * so SiteSettingService holds them for the double approval.
+ */
+final class SettingRegistry
+{
+    /**
+     * Tabs of the settings page, in the order of the mentee menus.
+     *
+     * @var array<string, string>
+     */
+    public const GROUPS = [
+        'umum' => 'Umum & Loading',
+        'daftar' => 'Daftar',
+        'beasiswa' => 'Beasiswa',
+        'latihan' => 'Latihan',
+        'game' => 'Game',
+        'misi' => 'Misi & EXP',
+        'toko' => 'Toko & Diamond',
+    ];
+
+    /**
+     * Build every definition. Keys of lists in config (loading lines, missions, shop items) and products come from
+     * the current data, so a new mission or pack appears here without code.
+     *
+     * @param  iterable<Product>  $products  Products whose prices may be changed.
+     * @return array<string, D> Keyed by setting key.
+     */
+    public static function definitions(iterable $products = []): array
+    {
+        $list = [
+            ...self::general(),
+            ...self::daftar(),
+            ...self::beasiswa(),
+            ...self::latihan(),
+            ...self::game(),
+            ...self::missions(),
+            ...self::shop($products),
+        ];
+
+        $keyed = [];
+
+        foreach ($list as $definition) {
+            $keyed[$definition->key] = $definition;
+        }
+
+        return $keyed;
+    }
+
+    /**
+     * Loading copy and the slang lines of long waits. Copy keys hold dots ("profiling.save"), so their setting key
+     * is "loading.copy|profiling.save": the part after | is one array key of the config value before it.
+     *
+     * @return array<int, D>
+     */
+    private static function general(): array
+    {
+        $out = [];
+
+        foreach (array_keys((array) config('loading.copy', [])) as $key) {
+            $out[] = new D("loading.copy|{$key}", 'umum', 'Kalimat loading per aksi', self::humanize((string) $key), D::TYPE_TEXT, max_length: 120);
+        }
+
+        foreach (array_keys((array) config('loading.detail', [])) as $key) {
+            $out[] = new D("loading.detail|{$key}", 'umum', 'Kalimat pendamping loading', self::humanize((string) $key), D::TYPE_TEXT, max_length: 160);
+        }
+
+        $slang_labels = ['general' => 'Umum', 'ai' => 'Saat AI bekerja', 'scholarship' => 'Saat riset beasiswa', 'matching' => 'Saat cek kecocokan', 'berkas' => 'Saat menyusun berkas'];
+
+        foreach (array_keys((array) config('loading.slang', [])) as $key) {
+            $out[] = new D("loading.slang.{$key}", 'umum', 'Kalimat tunggu yang berganti-ganti', $slang_labels[$key] ?? self::humanize((string) $key), D::TYPE_LIST, help: 'Satu kalimat per baris. Pakai "kamu", tanpa janji hasil atau persen palsu.', min: 1, max: 20, max_length: 120);
+        }
+
+        return $out;
+    }
+
+    /**
+     * Kenali diri and Jalur (menu Daftar).
+     *
+     * @return array<int, D>
+     */
+    private static function daftar(): array
+    {
+        $out = [
+            new D('journey.min_experiences', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Minimal pengalaman sebelum lanjut', D::TYPE_INTEGER, min: 1, max: 20),
+            new D('journey.jagoan_min', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Minimal pengalaman jagoan', D::TYPE_INTEGER, help: 'Tidak boleh lebih besar dari maksimal jagoan.', min: 1, max: 10),
+            new D('journey.jagoan_max', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Maksimal pengalaman jagoan', D::TYPE_INTEGER, min: 1, max: 12),
+            new D('journey.cheers', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Kalimat perayaan kecil', D::TYPE_LIST, help: 'Muncul setelah tiap bagian STAR+L. Satu kalimat per baris.', min: 1, max: 20, max_length: 80),
+            new D('journey.ai.tidy_min_chars', 'daftar', 'Bantuan AI menulis', 'Minimal huruf sebelum "Rapikan dengan AI"', D::TYPE_INTEGER, min: 10, max: 500),
+            new D('journey.ai.essay_tidy_min_sentences', 'daftar', 'Bantuan AI menulis', 'Minimal kalimat esai sebelum dirapikan', D::TYPE_INTEGER, min: 1, max: 10),
+            new D('journey.ai.daily_limit', 'daftar', 'Bantuan AI menulis', 'Kuota bantuan AI per mentee per hari', D::TYPE_INTEGER, money: true, min: 0, max: 200, cost: 'Tiap permintaan = 1 panggilan AI berbayar. Kuota x jumlah mentee aktif x biaya per panggilan = biaya harian maksimal.'),
+            new D('journey.originality.target_percent', 'daftar', 'Meter "Kata-katamu"', 'Target kata sendiri (jawaban panjang, %)', D::TYPE_INTEGER, help: 'Hanya peringatan, tidak memblokir simpan.', min: 0, max: 100),
+            new D('journey.originality.short_target_percent', 'daftar', 'Meter "Kata-katamu"', 'Target kata sendiri (jawaban pendek, %)', D::TYPE_INTEGER, min: 0, max: 100),
+        ];
+
+        foreach (array_keys((array) config('journey.xp', [])) as $key) {
+            $out[] = new D("journey.xp.{$key}", 'daftar', 'EXP tiap aksi di Daftar', self::humanize((string) $key), D::TYPE_INTEGER, min: 0, max: 500);
+        }
+
+        return $out;
+    }
+
+    /**
+     * Beasiswa menu.
+     *
+     * @return array<int, D>
+     */
+    private static function beasiswa(): array
+    {
+        $ceiling = 12;
+
+        return [
+            new D('loading.matching_ms', 'beasiswa', 'Cek kecocokan', 'Lama animasi cek kecocokan (milidetik)', D::TYPE_INTEGER, help: '5000-10000 terasa paling pas.', min: 2000, max: 15000),
+            new D('plans.free.max_scholarships', 'beasiswa', 'Batas Pilihanku per paket', 'Gratis', D::TYPE_INTEGER, money: true, min: 1, max: $ceiling, cost: 'Batas ini salah satu alasan upgrade ke Pro. Menaikkannya bisa menurunkan konversi.'),
+            new D('plans.pro.max_scholarships', 'beasiswa', 'Batas Pilihanku per paket', 'Pro', D::TYPE_INTEGER, money: true, min: 1, max: $ceiling, cost: 'Tiap beasiswa memicu riset dan analisa AI. Cek biaya AI per beasiswa.'),
+            new D('plans.max.max_scholarships', 'beasiswa', 'Batas Pilihanku per paket', 'Max (segera hadir)', D::TYPE_INTEGER, money: true, min: 1, max: $ceiling),
+            new D('ai.scholarship_research.enabled', 'beasiswa', 'Riset dan analisa AI', 'Riset otomatis halaman resmi beasiswa', D::TYPE_BOOLEAN, money: true, cost: 'Satu panggilan AI per beasiswa per refresh.'),
+            new D('ai.scholarship_research.refresh_days', 'beasiswa', 'Riset dan analisa AI', 'Jeda refresh riset (hari)', D::TYPE_INTEGER, money: true, min: 1, max: 60, cost: 'Makin pendek jedanya, makin sering panggilan AI.'),
+            new D('ai.scholarship_analysis.enabled', 'beasiswa', 'Riset dan analisa AI', 'Analisa tahapan khusus oleh AI', D::TYPE_BOOLEAN, money: true, cost: 'Satu panggilan AI per beasiswa "Hanya informasi".'),
+        ];
+    }
+
+    /**
+     * Latihan menu (Try Out, Tes IQ, AI mentors).
+     *
+     * @return array<int, D>
+     */
+    private static function latihan(): array
+    {
+        return [
+            new D('plans.free.tryout_free_attempts', 'latihan', 'Akun Gratis', 'Jatah Try Out akun Gratis', D::TYPE_INTEGER, money: true, min: 0, max: 20, cost: 'Writing/Speaking dinilai AI. Tiap attempt tambahan = biaya AI.'),
+            new D('tryout.mentor.limit', 'latihan', 'Mentor AI', 'Pertanyaan mentor Try Out per mentee', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Tiap pertanyaan = 1 panggilan AI.'),
+            new D('iq.mentor.daily_limit', 'latihan', 'Mentor AI', 'Pertanyaan mentor Tes IQ per hari', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Tiap pertanyaan = 1 panggilan AI.'),
+            new D('ai.module_chat.limit', 'latihan', 'Mentor AI', 'Pertanyaan AI Mentor per modul', D::TYPE_INTEGER, money: true, min: 0, max: 50, cost: 'Tiap pertanyaan di luar saran admin = 1 panggilan AI.'),
+        ];
+    }
+
+    /**
+     * Game menu and Skular Arena.
+     *
+     * @return array<int, D>
+     */
+    private static function game(): array
+    {
+        return [
+            new D('game.seconds_per_question', 'game', 'Benar atau Mitos?', 'Detik per soal', D::TYPE_INTEGER, min: 5, max: 60),
+            new D('game.hearts', 'game', 'Benar atau Mitos?', 'Jumlah nyawa', D::TYPE_INTEGER, min: 1, max: 10),
+            new D('game.round_size', 'game', 'Benar atau Mitos?', 'Soal per ronde', D::TYPE_INTEGER, min: 5, max: 50),
+            new D('game.min_statements', 'game', 'Benar atau Mitos?', 'Minimal soal aktif dari admin sebelum dipakai', D::TYPE_INTEGER, help: 'Di bawah angka ini, game memakai daftar soal bawaan.', min: 1, max: 100),
+            new D('game.scholarship_quiz.max_scholarships', 'game', 'Kuis Beasiswa', 'Beasiswa yang dipakai', D::TYPE_INTEGER, min: 5, max: 200),
+            new D('game.scholarship_quiz.per_scholarship', 'game', 'Kuis Beasiswa', 'Soal per beasiswa', D::TYPE_INTEGER, min: 1, max: 10),
+            new D('game.scholarship_quiz.min_statements', 'game', 'Kuis Beasiswa', 'Minimal soal agar mode muncul', D::TYPE_INTEGER, min: 1, max: 50),
+            new D('coins.arena.xp_per_match', 'game', 'Skular Arena', 'EXP per match selesai', D::TYPE_INTEGER, min: 0, max: 200),
+            new D('coins.arena.xp_matches_per_day', 'game', 'Skular Arena', 'Match ber-EXP per hari', D::TYPE_INTEGER, min: 0, max: 50),
+            new D('coins.arena.daily_free_coins', 'game', 'Skular Arena', 'Diamond gratis dari game per hari', D::TYPE_INTEGER, money: true, min: 0, max: 500, cost: 'Diamond gratis mengurangi alasan membeli paket Diamond.'),
+            new D('coins.arena.max_spend', 'game', 'Skular Arena', 'Belanja terbesar sekali transaksi di game', D::TYPE_INTEGER, money: true, min: 1, max: 10000),
+        ];
+    }
+
+    /**
+     * Daily missions and small-action EXP of the Diamond + EXP badge.
+     *
+     * @return array<int, D>
+     */
+    private static function missions(): array
+    {
+        $out = [];
+
+        foreach ((array) config('coins.missions', []) as $key => $mission) {
+            $name = is_array($mission) ? (string) ($mission['title'] ?? $key) : (string) $key;
+            $out[] = new D("coins.missions.{$key}.title", 'misi', "Misi: {$name}", 'Judul misi', D::TYPE_TEXT, max_length: 80);
+            $out[] = new D("coins.missions.{$key}.hint", 'misi', "Misi: {$name}", 'Petunjuk', D::TYPE_TEXT, max_length: 140);
+            $out[] = new D("coins.missions.{$key}.xp", 'misi', "Misi: {$name}", 'EXP saat diklaim', D::TYPE_INTEGER, min: 0, max: 500);
+        }
+
+        return [
+            ...$out,
+            new D('coins.xp.browse', 'misi', 'EXP aksi kecil', 'EXP melihat Pilihanku', D::TYPE_INTEGER, min: 0, max: 100),
+            new D('coins.xp.game_round', 'misi', 'EXP aksi kecil', 'EXP satu ronde game kuis', D::TYPE_INTEGER, min: 0, max: 100),
+            new D('coins.xp.game_rounds_per_day', 'misi', 'EXP aksi kecil', 'Ronde ber-EXP per hari', D::TYPE_INTEGER, min: 0, max: 50),
+            new D('coins.mission_diamond.chance', 'misi', 'Diamond dari misi (langka)', 'Peluang dapat Diamond per klaim (%)', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Diamond gratis = nilai yang tidak dibayar. Jaga tetap kecil dan langka.'),
+            new D('coins.mission_diamond.min', 'misi', 'Diamond dari misi (langka)', 'Diamond paling sedikit', D::TYPE_INTEGER, money: true, min: 0, max: 50),
+            new D('coins.mission_diamond.max', 'misi', 'Diamond dari misi (langka)', 'Diamond paling banyak', D::TYPE_INTEGER, money: true, min: 0, max: 50),
+            new D('coins.all_missions_bonus.min', 'misi', 'Diamond dari misi (langka)', 'Bonus semua misi: paling sedikit', D::TYPE_INTEGER, money: true, min: 0, max: 50),
+            new D('coins.all_missions_bonus.max', 'misi', 'Diamond dari misi (langka)', 'Bonus semua misi: paling banyak', D::TYPE_INTEGER, money: true, min: 0, max: 50),
+        ];
+    }
+
+    /**
+     * Toko: the shop switch, prices, Diamond packs and shop, vouchers and gacha.
+     *
+     * @param  iterable<Product>  $products  Products whose prices may be changed.
+     * @return array<int, D>
+     */
+    private static function shop(iterable $products): array
+    {
+        $plans = [];
+        $out = [
+            new D('pricing.enabled', 'toko', 'Toko', 'Toko dan pembayaran aktif', D::TYPE_BOOLEAN, money: true, help: 'Nyalakan hanya bila kunci Midtrans production sudah terpasang.', cost: 'Mematikan Toko menghentikan semua pembelian.'),
+            new D('pricing.launching_until', 'toko', 'Toko', 'Promo launching berakhir', D::TYPE_DATETIME, money: true, help: 'Kosongkan untuk mematikan promo. Tanggal ini tampil ke pengunjung, jadi harus tanggal sungguhan.', nullable: true, cost: 'Selama promo, paket dijual dengan harga launching.'),
+            new D('pricing.social_proof_min', 'toko', 'Toko', 'Tampilkan jumlah mentee mulai dari', D::TYPE_INTEGER, help: 'Di bawah angka ini kalimat "N+ pejuang beasiswa" disembunyikan.', min: 0, max: 100000),
+            new D('coins.pack_tags', 'toko', 'Paket Diamond', 'Label paket (dari yang termurah)', D::TYPE_LIST, help: 'Tanpa kurs Rupiah atau angka bonus.', min: 1, max: 8, max_length: 30),
+        ];
+
+        foreach ($products as $product) {
+            $is_pack = $product->coin_amount !== null;
+            $section = $is_pack ? 'Harga paket Diamond' : 'Harga paket Pro';
+            $name = $product->name.($product->is_active ? '' : ' (nonaktif)');
+
+            if (! $is_pack) {
+                $plans[$product->code] = $product->name;
+            }
+
+            $out[] = new D("product:{$product->code}:price_normal", 'toko', $section, "{$name}: harga normal (Rp)", D::TYPE_INTEGER, money: true, min: 1000, max: 10000000, cost: 'Biaya Midtrans dipotong dari tiap pembayaran. Untuk paket kecil, margin bersihnya paling tipis.');
+
+            if ($is_pack) {
+                $out[] = new D("product:{$product->code}:coin_amount", 'toko', $section, "{$name}: jumlah Diamond", D::TYPE_INTEGER, money: true, min: 1, max: 100000, cost: 'Makin banyak Diamond per Rupiah, makin murah harga Tukar Diamond yang sebenarnya.');
+            } else {
+                $out[] = new D("product:{$product->code}:price_launching", 'toko', $section, "{$name}: harga launching (Rp)", D::TYPE_INTEGER, money: true, help: 'Kosongkan bila paket ini tidak ikut promo.', min: 1000, max: 10000000, nullable: true);
+            }
+
+            $out[] = new D("product:{$product->code}:is_active", 'toko', $section, "{$name}: dijual", D::TYPE_BOOLEAN, money: true);
+        }
+
+        if ($plans !== []) {
+            $out[] = new D('pricing.default_plan', 'toko', 'Toko', 'Paket yang terpilih otomatis', D::TYPE_SELECT, options: $plans);
+        }
+
+        foreach ((array) config('coins.shop', []) as $key => $item) {
+            $name = is_array($item) ? (string) ($item['title'] ?? $key) : (string) $key;
+            $section = "Tukar Diamond: {$name}";
+            $out[] = new D("coins.shop.{$key}.title", 'toko', $section, 'Nama item', D::TYPE_TEXT, max_length: 80);
+            $out[] = new D("coins.shop.{$key}.description", 'toko', $section, 'Keterangan', D::TYPE_TEXTAREA, max_length: 300);
+            $out[] = new D("coins.shop.{$key}.cost", 'toko', $section, 'Harga (Diamond)', D::TYPE_INTEGER, money: true, min: 1, max: 100000, cost: self::shopCost((string) $key));
+
+            if (is_array($item) && array_key_exists('amount', $item)) {
+                $out[] = new D("coins.shop.{$key}.amount", 'toko', $section, 'Tambahan kuota AI', D::TYPE_INTEGER, money: true, min: 1, max: 100, cost: 'Tiap kuota = 1 panggilan AI berbayar.');
+            }
+        }
+
+        return [
+            ...$out,
+            new D('voucher.min_percent', 'toko', 'Voucher dan Lucky Draw', 'Diskon voucher paling kecil (%)', D::TYPE_INTEGER, money: true, min: 0, max: 50),
+            new D('voucher.max_percent', 'toko', 'Voucher dan Lucky Draw', 'Diskon voucher paling besar (%)', D::TYPE_INTEGER, money: true, min: 0, max: 50, cost: 'Skenario terburuk satu pesanan: voucher maksimal, lalu Lucky Draw dari sisa harga, lalu biaya Midtrans.'),
+            new D('voucher.spins_per_day', 'toko', 'Voucher dan Lucky Draw', 'Kesempatan Lucky Draw per hari', D::TYPE_INTEGER, money: true, min: 0, max: 20),
+            new D('voucher.spin_valid_hours', 'toko', 'Voucher dan Lucky Draw', 'Hadiah Lucky Draw berlaku (jam)', D::TYPE_INTEGER, money: true, min: 1, max: 168),
+            new D('voucher.spin_weights', 'toko', 'Voucher dan Lucky Draw', 'Peluang hasil Lucky Draw', D::TYPE_WEIGHTS, money: true, help: 'Persen diskon dan bobotnya. 0% = zonk. Peluang dihitung dari bobot dibagi total, dan ditampilkan ke mentee.', min: 0, max: 50, cost: 'Naikkan bobot diskon besar = rata-rata diskon naik.'),
+            new D('voucher.nudge.interval_minutes', 'toko', 'Kode diskon ajakan Pro', 'Jeda antar kode (menit)', D::TYPE_INTEGER, money: true, min: 1, max: 1440),
+            new D('voucher.nudge.per_day', 'toko', 'Kode diskon ajakan Pro', 'Kode maksimal per hari', D::TYPE_INTEGER, money: true, min: 0, max: 20),
+            new D('voucher.nudge.valid_hours', 'toko', 'Kode diskon ajakan Pro', 'Kode berlaku (jam)', D::TYPE_INTEGER, money: true, min: 1, max: 168),
+            new D('voucher.nudge.weights', 'toko', 'Kode diskon ajakan Pro', 'Peluang persen kode', D::TYPE_WEIGHTS, money: true, min: 1, max: 50, cost: 'Persen di atas batas voucher maksimal tetap dipotong ke batas itu.'),
+        ];
+    }
+
+    /**
+     * Cost note of one Diamond shop item.
+     */
+    private static function shopCost(string $key): string
+    {
+        return match ($key) {
+            'coaching' => 'Cocokkan dengan fee coach per sesi + waktu admin. 1 Diamond kira-kira Rp92-113 tergantung paket.',
+            'private_event' => 'Cocokkan dengan fee pembicara dibagi jumlah kursi.',
+            'ai_boost' => 'Cocokkan dengan biaya AI x jumlah tambahan kuota.',
+            default => 'Cek biaya nyata item ini sebelum mengubah harga.',
+        };
+    }
+
+    /**
+     * Readable label from a config key such as "profiling.save" or "starl_required".
+     */
+    private static function humanize(string $key): string
+    {
+        return Str::ucfirst(str_replace(['.', '_'], [' · ', ' '], $key));
+    }
+}

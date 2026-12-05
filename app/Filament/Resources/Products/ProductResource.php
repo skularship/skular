@@ -29,7 +29,7 @@ class ProductResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Pembayaran';
+    protected static string|UnitEnum|null $navigationGroup = 'Toko & Diamond';
 
     protected static ?string $navigationLabel = 'Paket Pro';
 

@@ -28,7 +28,7 @@ class ScholarshipApplicationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Pendaftaran Beasiswa';
+    protected static string|UnitEnum|null $navigationGroup = 'Beasiswa';
 
     protected static ?string $navigationLabel = 'Pendaftaran mentee';
 

@@ -43,6 +43,8 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 | `/admin/**` | Panel admin Filament | Admin (Shield) |
 | `/admin/modules/{record}/preview` | Pratinjau modul seperti dilihat mentee (read-only) | Admin |
 | `/admin/content-change-logs` | Riwayat konten Admin Product (sebelum/sesudah, kembalikan versi) | Super Admin |
+| `/admin/pengaturan-situs` | Pengaturan Situs: ubah aturan dan teks per menu mentee tanpa coding (revisi 2026-12-05) | Admin Product, Co-Admin, Super Admin (`View:SiteSetting`) |
+| `/admin/site-setting-changes` | Persetujuan dan riwayat: setujui/tolak usulan uang (persetujuan ganda), batalkan, kembalikan | Admin dengan `ViewAny:SiteSettingChange`; menyetujui hanya `Approve:SiteSettingChange` |
 
 ## 1a. Mode under construction
 

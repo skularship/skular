@@ -1,6 +1,5 @@
 <?php
 
-use App\Contracts\PricingServiceInterface;
 use App\Enums\AdminRole;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Filament\Resources\Orders\Pages\ListOrders;
@@ -52,29 +51,19 @@ test('a mentee never reaches the payment screens', function () {
     $this->actingAs($mentee)->get(OrderResource::getUrl('index'))->assertForbidden();
 });
 
-test('an admin changes a price and the public price follows', function () {
+test('the product form no longer changes money fields: prices go through Pengaturan Situs', function () {
     $admin = paymentAdmin(AdminRole::CoAdmin);
     $product = Product::query()->where('code', 'pro_1bln')->firstOrFail();
+    $before = $product->price_normal;
 
     Livewire::actingAs($admin)
         ->test(EditProduct::class, ['record' => $product->getRouteKey()])
-        ->fillForm(['price_normal' => 45000])
+        ->fillForm(['price_normal' => 45000, 'is_active' => false])
         ->call('save')
         ->assertHasNoFormErrors();
 
-    expect($product->fresh()->price_normal)->toBe(45000)
-        ->and(app(PricingServiceInterface::class)->quote('pro_1bln')->amount)->toBe(45000);
-});
-
-test('a launching price must stay below the normal price', function () {
-    $admin = paymentAdmin(AdminRole::CoAdmin);
-    $product = Product::query()->where('code', 'pro_12bln')->firstOrFail();
-
-    Livewire::actingAs($admin)
-        ->test(EditProduct::class, ['record' => $product->getRouteKey()])
-        ->fillForm(['price_launching' => 200000])
-        ->call('save')
-        ->assertHasFormErrors(['price_launching']);
+    expect($product->fresh()->price_normal)->toBe($before)
+        ->and($product->fresh()->is_active)->toBeTrue();
 });
 
 test('a product cannot be created from the panel and the code is not editable', function () {

@@ -28,7 +28,7 @@ class EventResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedVideoCamera;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Publik';
+    protected static string|UnitEnum|null $navigationGroup = 'Lonceng & Event';
 
     protected static ?string $navigationLabel = 'Event';
 

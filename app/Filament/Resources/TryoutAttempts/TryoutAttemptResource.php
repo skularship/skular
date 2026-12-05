@@ -27,7 +27,7 @@ class TryoutAttemptResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Try Out';
+    protected static string|UnitEnum|null $navigationGroup = 'Latihan';
 
     protected static ?string $navigationLabel = 'Hasil Mentee';
 

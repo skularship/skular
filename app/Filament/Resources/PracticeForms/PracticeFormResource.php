@@ -28,7 +28,7 @@ class PracticeFormResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Materi & Latihan';
+    protected static string|UnitEnum|null $navigationGroup = 'Daftar & Kurikulum';
 
     protected static ?string $navigationLabel = 'Latihan praktik';
 

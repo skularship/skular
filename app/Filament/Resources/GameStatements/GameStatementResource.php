@@ -29,7 +29,7 @@ class GameStatementResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPuzzlePiece;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Materi & Latihan';
+    protected static string|UnitEnum|null $navigationGroup = 'Game';
 
     protected static ?string $navigationLabel = 'Soal Game';
 

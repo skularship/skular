@@ -86,18 +86,18 @@ class AdminPanelProvider extends PanelProvider
                 'gray' => Color::Zinc,
             ])
             ->sidebarCollapsibleOnDesktop()
-            // Groups follow the work of the curriculum team: build the
-            // curriculum, write the material and exercises, connect it to
-            // scholarships, then watch how mentees progress.
+            // Groups follow the mentee menus (revisi 2026-12-05): whoever edits "Beasiswa" in the admin finds it
+            // next to what the mentee sees under Beasiswa. Curriculum and product are one team (Admin Product).
             ->navigationGroups([
-                NavigationGroup::make('Kurikulum'),
-                NavigationGroup::make('Materi & Latihan'),
-                NavigationGroup::make('Try Out'),
+                NavigationGroup::make('Daftar & Kurikulum'),
                 NavigationGroup::make('Beasiswa'),
-                NavigationGroup::make('Konten Publik'),
+                NavigationGroup::make('Latihan'),
+                NavigationGroup::make('Game'),
+                NavigationGroup::make('Toko & Diamond'),
+                NavigationGroup::make('Lonceng & Event'),
+                NavigationGroup::make('Landing & Bantuan'),
                 NavigationGroup::make('Pemantauan Mentee'),
-                NavigationGroup::make('Pendaftaran Beasiswa'),
-                NavigationGroup::make('Pembayaran'),
+                NavigationGroup::make('Pengaturan Situs'),
                 NavigationGroup::make('Administrasi Sistem'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')

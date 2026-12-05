@@ -28,7 +28,7 @@ class TestimonialResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleBottomCenterText;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Publik';
+    protected static string|UnitEnum|null $navigationGroup = 'Landing & Bantuan';
 
     protected static ?string $navigationLabel = 'Testimoni';
 

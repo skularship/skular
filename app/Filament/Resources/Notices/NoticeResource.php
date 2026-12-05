@@ -28,7 +28,7 @@ class NoticeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBell;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Publik';
+    protected static string|UnitEnum|null $navigationGroup = 'Lonceng & Event';
 
     protected static ?string $navigationLabel = 'Notifikasi mentee';
 

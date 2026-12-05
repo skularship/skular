@@ -29,7 +29,7 @@ class LandingAnnouncementResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMegaphone;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Publik';
+    protected static string|UnitEnum|null $navigationGroup = 'Landing & Bantuan';
 
     protected static ?string $navigationLabel = 'Pengumuman landing';
 

@@ -32,7 +32,7 @@ class ModuleResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Kurikulum';
+    protected static string|UnitEnum|null $navigationGroup = 'Daftar & Kurikulum';
 
     protected static ?string $navigationLabel = 'Modul pembelajaran';
 

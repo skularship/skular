@@ -27,7 +27,7 @@ class IqTestResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLightBulb;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Tes IQ';
+    protected static string|UnitEnum|null $navigationGroup = 'Latihan';
 
     protected static ?string $navigationLabel = 'Tes IQ';
 

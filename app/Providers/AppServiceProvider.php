@@ -60,6 +60,7 @@ use App\Contracts\ScholarshipReportServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Contracts\SiteAnalyticsServiceInterface;
+use App\Contracts\SiteSettingServiceInterface;
 use App\Contracts\SpeakingAssessmentServiceInterface;
 use App\Contracts\SubscriptionServiceInterface;
 use App\Contracts\SupportTicketServiceInterface;
@@ -138,6 +139,7 @@ use App\Services\ScholarshipReportService;
 use App\Services\ScholarshipResearchService;
 use App\Services\ScholarshipTrackService;
 use App\Services\SiteAnalyticsService;
+use App\Services\SiteSettingService;
 use App\Services\SpeakingAssessmentService;
 use App\Services\SubscriptionService;
 use App\Services\SupportTicketService;
@@ -190,6 +192,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Pengaturan Situs: admin overrides replace config values before anything reads them.
+        $this->app->make(SiteSettingServiceInterface::class)->applyOverrides();
         $this->configureDefaults();
         $this->registerPerformanceInstrumentation();
         $this->optimizeBladeComponents();
@@ -354,6 +358,8 @@ class AppServiceProvider extends ServiceProvider
 
         // Diamond Skular: daily missions and the Diamond shop (revisi 2026-12-08).
         $this->app->scoped(MissionServiceInterface::class, MissionService::class);
+        // Singleton: it remembers the values from code that the overrides replaced.
+        $this->app->singleton(SiteSettingServiceInterface::class, SiteSettingService::class);
         $this->app->bind(DiamondShopServiceInterface::class, DiamondShopService::class);
 
         // Try Out (simulasi IELTS): domain separate from the module flow.
