@@ -113,6 +113,9 @@ test('the runner and the question component never contain the key or the explana
     $component = Livewire::actingAs($this->user)
         ->test(ObjectiveSection::class, ['attempt_section_id' => $attempt->sections->first()->id]);
 
+    // Revisi 2026-12-05: the header offers "Keluar" with a warning card.
+    $component->assertSeeHtml('data-test="leave-tryout"')->assertSee('Waktunya tetap berjalan');
+
     $question = $component->get('question');
     $snapshot = json_encode($component->snapshot);
 

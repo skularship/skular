@@ -1,7 +1,9 @@
 {{-- Sticky teal header of a Try Out subtest (<x-tryout.header>): logo, "TO · skill", progress, server timer and the
      finish button with a confirmation dialog. Props: title, progressLabel, progress (0-100|null), deadline (ISO),
      serverNow (ISO), grace (s), skills (label/state list), finishLabel, finishShortLabel (phones), finishAction (Livewire method),
-     confirmText, mobileTitle (short title on phones, e.g. "Reading · 6/40"). --}}
+     confirmText, mobileTitle (short title on phones, e.g. "Reading · 6/40").
+     Revisi 2026-12-05: a "Keluar" button with a warning card: progress stays saved, the timer keeps running, and
+     starting the package over later costs Diamond (Gratis). --}}
 @props([
     'title',
     'progressLabel' => null,
@@ -17,7 +19,7 @@
     'confirmText' => null,
 ])
 
-<div class="sticky top-0 z-40" x-data="{ confirming: false }">
+<div class="sticky top-0 z-40" x-data="{ confirming: false, leaving: false }">
     <header class="bg-brand-teal-deep text-white shadow-lift">
         <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6">
             <span class="hidden text-xl font-black tracking-tight sm:block">skular</span>
@@ -43,6 +45,18 @@
                 @if ($deadline)
                     <x-tryout.timer :deadline="$deadline" :server-now="$serverNow" :grace="$grace" />
                 @endif
+
+                <button
+                    type="button"
+                    x-on:click="leaving = true"
+                    class="grid size-10 shrink-0 place-items-center rounded-xl border border-white/25 text-white/85 transition hover:bg-white/10 hover:text-white"
+                    aria-label="{{ __('Keluar dari Try Out') }}"
+                    title="{{ __('Keluar dari Try Out') }}"
+                    data-sfx="back"
+                    data-test="leave-tryout"
+                >
+                    <x-icons.app-icon name="arrow-left-start-on-rectangle" class="size-5" />
+                </button>
 
                 <button
                     type="button"
@@ -84,6 +98,25 @@
             </ol>
         </nav>
     @endif
+
+    {{-- Leave dialog (revisi 2026-12-05) --}}
+    <div x-cloak x-show="leaving" x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-zinc-950/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="leave-tryout-title" data-test="leave-tryout-dialog">
+        <div x-on:click.outside="leaving = false" x-on:keydown.escape.window="leaving = false" class="w-full max-w-md rounded-[28px] bg-white p-6 shadow-lift">
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-coral-soft text-coral-ink">
+                <x-icons.app-icon name="exclamation-triangle" class="size-6" />
+            </span>
+            <h2 id="leave-tryout-title" class="mt-4 text-lg font-extrabold text-zinc-900">{{ __('Yakin mau keluar dulu?') }}</h2>
+            <ul class="mt-3 space-y-2 text-sm text-zinc-700">
+                <li class="flex gap-2"><x-icons.app-icon name="check-circle" class="mt-0.5 size-4 shrink-0 text-leaf" />{{ __('Jawabanmu sudah tersimpan, kamu bisa lanjut lagi dari halaman Try Out.') }}</li>
+                <li class="flex gap-2"><x-icons.app-icon name="clock" class="mt-0.5 size-4 shrink-0 text-brand-orange" />{{ __('Waktunya tetap berjalan walau kamu keluar, seperti tes aslinya.') }}</li>
+                <li class="flex gap-2"><x-icons.app-icon name="arrow-path" class="mt-0.5 size-4 shrink-0 text-coral-ink" />{{ __('Kalau nanti mau mengulang paket ini dari awal, akun Gratis perlu Diamond.') }}</li>
+            </ul>
+            <div class="mt-6 flex gap-2">
+                <button type="button" x-on:click="leaving = false" class="h-12 flex-1 rounded-2xl bg-brand-teal font-bold text-white hover:bg-brand-teal-deep">{{ __('Lanjut mengerjakan') }}</button>
+                <a href="{{ route('tryout.index') }}" wire:navigate class="grid h-12 flex-1 place-items-center rounded-2xl bg-zinc-100 font-bold text-zinc-700 hover:bg-zinc-200" data-test="confirm-leave-tryout">{{ __('Keluar dulu') }}</a>
+            </div>
+        </div>
+    </div>
 
     {{-- Confirmation dialog --}}
     <div x-cloak x-show="confirming" x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-zinc-950/50 p-4 sm:items-center" role="dialog" aria-modal="true">
