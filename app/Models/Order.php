@@ -30,6 +30,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonImmutable|null $paid_at
  * @property int|null $user_voucher_id Voucher used for this order (revisi 2026-12-06); its discount is in discount_amount.
  * @property int|null $gacha_voucher_id Gacha discount ("diskon tambahan") stacked on this order; also in discount_amount.
+ * @property int|null $coin_amount Hand-picked Diamond of a custom top-up (revisi 2026-12-05); null = the product's amount.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user
@@ -53,6 +54,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'paid_at',
     'user_voucher_id',
     'gacha_voucher_id',
+    'coin_amount',
 ])]
 class Order extends Model
 {
@@ -68,6 +70,7 @@ class Order extends Model
     {
         return [
             'amount' => 'integer',
+            'coin_amount' => 'integer',
             'status' => OrderStatus::class,
             'paid_at' => 'datetime',
         ];

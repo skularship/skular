@@ -2,9 +2,11 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\ControlsReasoning;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Promptable;
 
@@ -15,8 +17,9 @@ use Laravel\Ai\Promptable;
  * AiConfiguration::analysisModel() (config/ai.php), never from this class.
  */
 #[Timeout(45)]
-class ScholarshipAnalysisAgent implements Agent, HasStructuredOutput
+class ScholarshipAnalysisAgent implements Agent, HasProviderOptions, HasStructuredOutput
 {
+    use ControlsReasoning;
     use Promptable;
 
     /**

@@ -19,6 +19,14 @@ use Livewire\Component;
 class ProNudge extends Component
 {
     /**
+     * Pages where the pop-up never shows (QC 2026-12-05): first-time profiling and timed test runners, where a sales
+     * pop-up would cover the form or the clock.
+     *
+     * @var list<string>
+     */
+    private const QUIET_ROUTES = ['profiling', 'tryout.runner', 'iq.runner'];
+
+    /**
      * The code shown, with its percent and expiry, or null while hidden.
      *
      * @var array{code: string, percent: int, expires: string|null, fresh: bool, line: string, benefit: array{icon: string, text: string}}|null
@@ -34,7 +42,7 @@ class ProNudge extends Component
     {
         $user = Auth::user();
 
-        if (! $user instanceof User) {
+        if (! $user instanceof User || $user->promo_banner_enabled === false) {
             return;
         }
 
@@ -146,7 +154,7 @@ class ProNudge extends Component
         $user = Auth::user();
 
         return view('livewire.notifications.pro-nudge', [
-            'active' => $user instanceof User && $entitlements->premiumEnabled() && ! $entitlements->isPro($user) && ! request()->routeIs('premium*'),
+            'active' => $user instanceof User && $user->promo_banner_enabled !== false && $entitlements->premiumEnabled() && ! $entitlements->isPro($user) && ! request()->routeIs('premium*', ...self::QUIET_ROUTES),
             'interval_ms' => max(1, (int) config('voucher.nudge.interval_minutes', 7)) * 60 * 1000,
         ]);
     }

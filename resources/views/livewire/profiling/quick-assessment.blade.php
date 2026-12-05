@@ -28,23 +28,6 @@
             <h2 id="quick-assessment-heading" class="mt-5 text-3xl leading-[1.08] font-black text-balance text-white sm:text-5xl">
                 {{ __('Seberapa siap kamu kejar beasiswa?') }}
             </h2>
-
-            <p class="mt-5 max-w-lg text-sm leading-relaxed text-brand-cream/80 sm:text-base">
-                {{ __('Jawab 5 pertanyaan santai, langsung kelihatan bagian mana yang perlu kamu kejar duluan. Gratis, nggak perlu daftar.') }}
-            </p>
-
-            <ul class="mt-6 flex flex-col gap-3 text-sm text-brand-cream/85">
-                @foreach ([
-                    '5 pertanyaan, kelar kurang dari semenit',
-                    'Tanpa login, tanpa email, tanpa nomor HP',
-                    'Skor, hambatan, dan rekomendasi muncul langsung',
-                ] as $point)
-                    <li class="flex items-start gap-2">
-                        <x-icons.app-icon name="check-circle" class="mt-0.5 size-4 shrink-0 text-brand-amber" />
-                        <span>{{ $point }}</span>
-                    </li>
-                @endforeach
-            </ul>
         </div>
 
         <div class="sk-card rounded-[28px] p-5 text-brand-ink sm:p-8">

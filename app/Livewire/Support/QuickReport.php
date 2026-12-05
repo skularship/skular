@@ -44,6 +44,12 @@ class QuickReport extends Component
     public bool $hint = true;
 
     /**
+     * WhatsApp link naming the ticket just sent, for an urgent problem (revisi 2026-12-05).
+     */
+    #[Locked]
+    public ?string $urgent_url = null;
+
+    /**
      * Store one quick report.
      *
      * @param  string  $kind  One of KINDS.
@@ -79,8 +85,10 @@ class QuickReport extends Component
 
         $url = is_string($context['url'] ?? null) ? $context['url'] : null;
 
+        $tickets = app(SupportTicketServiceInterface::class);
+
         try {
-            app(SupportTicketServiceInterface::class)->submit($user, [
+            $ticket = $tickets->submit($user, [
                 'category' => $category->value,
                 'subject' => Str::limit(__('Laporan cepat: :kind', ['kind' => $category->getLabel()]).($title !== '' ? ' · '.$title : ''), 150, ''),
                 'description' => implode("\n", $lines),
@@ -93,6 +101,7 @@ class QuickReport extends Component
         }
 
         $this->resetErrorBag();
+        $this->urgent_url = $tickets->urgentWhatsappUrl($user, $ticket);
         $this->smallWin(__('Makasih! Laporanmu sudah sampai ke tim.'));
 
         return true;

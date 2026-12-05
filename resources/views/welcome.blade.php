@@ -24,12 +24,6 @@
     // Sections the quick-link bar watches to move its highlight ("beranda" = no highlight).
     $navSections = ['beranda', 'manfaat', 'beda', 'cek-kesiapan', 'mulai'];
 
-    // The strip under the hero: kinds of scholarships, descriptive only (no names, no logos).
-    $scholarshipKinds = collect([\App\Enums\EducationLevel::S1, \App\Enums\EducationLevel::S2, \App\Enums\EducationLevel::S3])
-        ->map(fn (\App\Enums\EducationLevel $level): string => 'Beasiswa '.$level->value)
-        ->merge(collect(\App\Enums\LocationScope::studyDestinations())->map(fn (\App\Enums\LocationScope $scope): string => 'Kuliah '.strtolower($scope->getLabel())))
-        ->all();
-
     // The three Duolingo-style steps. Together they carry the implicit message:
     // more scholarships, prepared faster, practised until ready.
     $features = [
@@ -65,13 +59,6 @@
         ['Info beasiswa tercecer di mana-mana', 'Rekomendasi sesuai profilmu, lengkap dengan alasannya'],
         ['Esai ditulis AI, terasa bukan kamu', 'AI bantu merapikan, kamu tulis ulang dengan gayamu'],
     ];
-
-    $scoreLabels = collect(\App\Enums\AiScoreLabel::cases())
-        ->map(fn (\App\Enums\AiScoreLabel $label): array => [
-            'label' => $label->label(),
-            'hint' => $label->hint(),
-        ])
-        ->all();
 
     $disclaimer = 'Skular adalah platform persiapan beasiswa dan tidak berafiliasi dengan penyelenggara beasiswa mana pun. Pendaftaran beasiswa selalu gratis dan dilakukan di situs resmi penyelenggaranya.';
 
@@ -316,25 +303,9 @@
                                 </x-actions.link-button>
                             @endauth
                         </div>
-
-                        <p class="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-zinc-600 lg:mx-0">
-                            {{ __('Akun Skular gratis. Pendaftaran beasiswanya sendiri selalu gratis di situs resmi penyelenggara.') }}
-                        </p>
                     </div>
                 </div>
             </section>
-
-            {{-- 2b. Strip of scholarship kinds (the Duolingo language bar): descriptive, no names or logos. --}}
-            <div class="border-y border-brand-line bg-white">
-                <div class="mx-auto flex w-full max-w-6xl items-center gap-4 px-5 py-4 sm:px-6">
-                    <p class="shrink-0 font-display text-sm font-extrabold text-zinc-500">{{ __('Buat kamu yang incar') }}</p>
-                    <ul class="sk-no-scrollbar -me-5 flex snap-x gap-2 overflow-x-auto pe-5 sm:me-0 sm:pe-0">
-                        @foreach ($scholarshipKinds as $kind)
-                            <li class="shrink-0 snap-start rounded-full border-2 border-brand-line px-4 py-2 font-display text-sm font-extrabold text-zinc-700">{{ __($kind) }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
 
             {{-- 3. The three steps, alternating text and illustration like Duolingo's "gratis. seru. efektif." --}}
             {{-- A relay line (ESTAFET) runs down the three steps and fills as you scroll (x-scrub, transform only). --}}
@@ -393,8 +364,7 @@
             {{-- 4. Profiling Kilat: login-free readiness mini assessment (id cek-kesiapan) --}}
             <livewire:profiling.quick-assessment />
 
-            {{-- 5. Bedanya: before (struck through) and after, the four labels a practice answer can get (never a
-                 number), then one promise about writing. --}}
+            {{-- 5. Bedanya: before (struck through) and after, then Skular's main message. --}}
             <section id="beda" class="scroll-mt-28 bg-white py-16 sm:py-24" aria-labelledby="beda-heading">
                 <div class="mx-auto w-full max-w-5xl px-5 sm:px-6">
                     <div x-data x-reveal>
@@ -414,23 +384,11 @@
                         @endforeach
                     </ul>
 
-                    <div class="mt-10" x-data x-reveal>
-                        <p class="font-display text-lg font-black text-ink">{{ __('Latihanmu dinilai pakai label, bukan angka') }}</p>
-                        <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                            @foreach ($scoreLabels as $item)
-                                <div class="sk-lift rounded-[20px] border-2 border-brand-line bg-white p-4" x-data x-tilt="6">
-                                    <dt class="sk-z-1 font-display font-black text-ink">{{ __($item['label']) }}</dt>
-                                    <dd class="sk-z-1 mt-1 text-sm text-zinc-700">{{ __($item['hint']) }}</dd>
-                                </div>
-                            @endforeach
-                        </dl>
-                    </div>
-
                     <div class="sk-grad-ocean mt-8 flex items-center gap-4 rounded-[26px] p-6 text-white" x-data x-reveal x-tilt="4">
                         <span class="sk-z-1 sk-grad-sunrise grid size-12 shrink-0 place-items-center rounded-2xl text-ink" aria-hidden="true">
                             <x-icons.app-icon name="pencil-square" class="size-6" />
                         </span>
-                        <p class="sk-z-1 font-display text-lg font-black sm:text-xl">{{ __('AI boleh bantu merapikan. Ceritanya tetap kamu yang tulis.') }}</p>
+                        <p class="sk-z-1 font-display text-lg font-black sm:text-xl">{{ __('Ceritamu, gayamu. Skular yang bikin kamu siap tempur, beasiswanya tinggal kamu ketuk.') }}</p>
                     </div>
                 </div>
             </section>

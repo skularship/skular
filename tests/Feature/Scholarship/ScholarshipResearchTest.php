@@ -1,6 +1,8 @@
 <?php
 
+use App\Ai\Agents\ScholarshipAnalysisAgent;
 use App\Ai\Agents\ScholarshipResearchAgent;
+use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipReportServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\EducationLevel;
@@ -8,6 +10,7 @@ use App\Enums\ReportedField;
 use App\Livewire\Scholarships\Show;
 use App\Models\Scholarship;
 use App\Models\ScholarshipInfoReport;
+use App\Models\ScholarshipStep;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
@@ -27,7 +30,12 @@ function fakeResearch(): array
     return [
         'documents' => [
             ['name' => 'Transkrip nilai', 'detail' => 'Legalisir kampus.', 'required' => true, 'example' => 'transkrip_nama.pdf', 'source_id' => 'S1', 'source_quote' => 'Berkas: transkrip.'],
-            ['name' => 'Surat rekomendasi', 'detail' => 'Dari dosen.', 'required' => false, 'example' => '', 'source_id' => 'S1', 'source_quote' => ''],
+            ['name' => 'Surat rekomendasi', 'detail' => 'Dari dosen.', 'required' => false, 'example' => '', 'source_id' => 'umum', 'source_quote' => ''],
+        ],
+        'stages' => [
+            ['kind' => 'berkas', 'title' => 'Seleksi administrasi', 'needs' => 'Berkas dicek lengkap atau belum.', 'example' => 'Semua berkas PDF rapi.', 'timing' => '', 'source_id' => 'S1', 'source_quote' => 'Berkas: transkrip.'],
+            ['kind' => 'wawancara', 'title' => 'Wawancara', 'needs' => 'Panel menggali motivasimu.', 'example' => 'Cerita STAR dua menit.', 'timing' => 'Setelah administrasi', 'source_id' => 'umum', 'source_quote' => ''],
+            ['kind' => 'aneh', 'title' => 'Pengumuman', 'needs' => '', 'example' => '', 'timing' => '', 'source_id' => 'umum', 'source_quote' => ''],
         ],
         'files' => [
             ['title' => 'Guidebook 2027', 'url' => 'https://93.184.215.14/files/guidebook.pdf', 'kind' => 'guidebook'],
@@ -47,7 +55,7 @@ beforeEach(function () {
     ]);
 });
 
-test('the research keeps only berkas quoted from a source and only real file links', function () {
+test('the research keeps every berkas, links the ones found in a source, and keeps only real file links', function () {
     ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
     $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
 
@@ -55,36 +63,141 @@ test('the research keeps only berkas quoted from a source and only real file lin
 
     $scholarship->refresh();
 
-    // "Surat rekomendasi" came without a quote, so it is dropped instead of shown as a guess.
-    expect($scholarship->research_documents)->toHaveCount(1)
-        ->and($scholarship->research_documents[0]['name'])->toBe('Transkrip nilai')
+    // Revisi 2026-12-05 malam (lenient): "Surat rekomendasi" has no quote but is still shown, as common for this kind.
+    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Transkrip nilai', 'Surat rekomendasi'])
         ->and($scholarship->research_documents[0]['source_url'])->toBe('https://93.184.215.14/beasiswa')
+        ->and($scholarship->research_documents[1]['source_url'])->toBeNull()
         ->and($scholarship->research_status)->toBe('done')
         ->and(array_column($scholarship->research_files ?? [], 'url'))->toBe(['https://93.184.215.14/files/guidebook.pdf'])
         ->and($scholarship->researched_at)->not->toBeNull();
 });
 
-test('a quote counts only when it is really in the source, and linked requirement pages are read too', function () {
+test('a quote is traced to the source it is really in, exactly or by most of its words, and linked pages are read too', function () {
     $research = fakeResearch();
     $research['documents'][0]['source_quote'] = 'Wajib transkrip legalisir rektor';
     $research['documents'][1]['source_id'] = 'S2';
     $research['documents'][1]['source_quote'] = 'surat rekomendasi dari dosen pembimbing';
+    $research['documents'][] = ['name' => 'Rekomendasi dosen', 'detail' => '', 'required' => true, 'example' => '', 'source_id' => 'S1', 'source_quote' => 'Unggahlah surat rekomendasi dari dosen pembimbing'];
     ScholarshipResearchAgent::fake([$research])->preventStrayPrompts();
     $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
 
     app(ScholarshipResearchServiceInterface::class)->research($scholarship);
     $scholarship->refresh();
+    $by_name = collect($scholarship->research_documents)->keyBy('name');
 
-    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Surat rekomendasi'])
-        ->and($scholarship->research_documents[0]['source_url'])->toBe('https://93.184.215.14/persyaratan')
+    // Sourced documents come first; the made-up quote stays in the list but without a source.
+    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Surat rekomendasi', 'Rekomendasi dosen', 'Transkrip nilai'])
+        ->and($by_name['Surat rekomendasi']['source_url'])->toBe('https://93.184.215.14/persyaratan')
+        ->and($by_name['Surat rekomendasi']['source_quote'])->toBe('surat rekomendasi dari dosen pembimbing')
+        ->and($by_name['Rekomendasi dosen']['source_url'])->toBe('https://93.184.215.14/persyaratan')
+        ->and($by_name['Rekomendasi dosen']['source_quote'])->toBeNull()
+        ->and($by_name['Transkrip nilai']['source_url'])->toBeNull()
         ->and(array_column($scholarship->research_sources, 'url'))->toContain('https://93.184.215.14/persyaratan');
 
     ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<sumber id="S2"'));
 });
 
-test('with no accountable source the mentee sees coming soon instead of a guessed list', function () {
+test('a real quote about something else never marks a berkas as found in the source', function () {
     $research = fakeResearch();
-    $research['documents'][0]['source_quote'] = 'Kalimat yang tidak ada di halaman';
+    // QC 2026-12-05 (live run): the quote is really on the page, but it is about recommendations, not the transcript.
+    $research['documents'][0]['source_id'] = 'S2';
+    $research['documents'][0]['source_quote'] = 'Unggah surat rekomendasi dari dosen pembimbing.';
+    $research['documents'][1]['source_id'] = 'S2';
+    $research['documents'][1]['source_quote'] = 'Unggah surat rekomendasi dari dosen pembimbing.';
+    ScholarshipResearchAgent::fake([$research])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+    $by_name = collect($scholarship->refresh()->research_documents)->keyBy('name');
+
+    expect($by_name['Transkrip nilai']['source_url'])->toBeNull()
+        ->and($by_name['Transkrip nilai']['source_quote'])->toBeNull()
+        ->and($by_name['Surat rekomendasi']['source_url'])->toBe('https://93.184.215.14/persyaratan');
+});
+
+test('the selection stages become the special steps straight away, without a second AI call', function () {
+    ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
+    ScholarshipAnalysisAgent::fake()->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'lainnya', 'title' => 'Tebakan lama', 'source' => ScholarshipStep::SOURCE_AI]);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+    $scholarship->refresh();
+    $steps = $scholarship->steps()->get();
+
+    expect($steps->pluck('title')->all())->toBe(['Seleksi administrasi', 'Wawancara', 'Pengumuman'])
+        ->and($steps[0]->body)->toBe('Berkas dicek lengkap atau belum.')
+        ->and($steps[2]->kind->value)->toBe('lainnya')
+        ->and($steps->pluck('source')->unique()->all())->toBe([ScholarshipStep::SOURCE_AI])
+        ->and($scholarship->research_stages[0]['source_url'])->toBe('https://93.184.215.14/beasiswa')
+        ->and($scholarship->analysis_status)->toBe('done')
+        ->and(app(ScholarshipAnalysisServiceInterface::class)->isPending($scholarship))->toBeFalse();
+
+    ScholarshipAnalysisAgent::assertNeverPrompted();
+});
+
+test('steps written by the team are never replaced by the research stages', function () {
+    ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'esai', 'title' => 'Esai dari tim', 'source' => ScholarshipStep::SOURCE_TEAM]);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+
+    expect($scholarship->steps()->pluck('title')->all())->toBe(['Esai dari tim']);
+});
+
+test('only the relevant lines of a long page are sent to the AI', function () {
+    $filler = str_repeat('<p>Berita kampus dan kegiatan lain yang tidak berhubungan sama sekali.</p>', 400);
+    Http::fake([
+        '93.184.215.15/*' => Http::response('<html><body>'.$filler.'<p>Persyaratan: unggah ijazah dan transkrip.</p>'.$filler.'</body></html>', 200, ['Content-Type' => 'text/html']),
+    ]);
+    ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.15/beasiswa']);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+
+    // The page has ~56k characters of filler; the prompt keeps the opening and the requirement line only.
+    ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Persyaratan: unggah ijazah dan transkrip.')
+        && mb_strlen($prompt->prompt) < 3000);
+});
+
+test('a huge inline style, a country picker and the same page in another language never reach the AI', function () {
+    $css = '<style>'.str_repeat('.ant-input{display:none}', 30000).'</style>';
+    Http::fake([
+        '93.184.215.16/*' => Http::response('<html><head>'.$css.'</head><body><p>Persyaratan: unggah ijazah.</p><select><option>Afghanistan</option><option>Albania</option></select><a href="/en/beasiswa">English</a></body></html>', 200, ['Content-Type' => 'text/html']),
+    ]);
+    ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.16/beasiswa']);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+
+    ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Persyaratan: unggah ijazah.')
+        && ! str_contains($prompt->prompt, 'ant-input')
+        && ! str_contains($prompt->prompt, 'Afghanistan')
+        && ! str_contains($prompt->prompt, '<sumber id="S2"'));
+});
+
+test('the real requirements page one link further is read too, but not a sibling programme', function () {
+    // QC 2026-12-05 (live check): the official page links to "Who can apply", which only links on to "Eligibility".
+    Http::fake([
+        '93.184.215.17/scholarships/who-can-apply*' => Http::response('<html><body><p>Who can apply?</p><a href="/fellowships/who-can-apply/">Fellowships: who can apply</a><a href="/resource-hub/guidance/eligibility/">Eligibility</a></body></html>', 200, ['Content-Type' => 'text/html']),
+        '93.184.215.17/resource-hub/*' => Http::response('<html><body><p>Required documents: a valid passport and two references.</p></body></html>', 200, ['Content-Type' => 'text/html']),
+        '93.184.215.17/fellowships/*' => Http::response('<html><body><p>Fellowship rules.</p></body></html>', 200, ['Content-Type' => 'text/html']),
+        '93.184.215.17/*' => Http::response('<html><body><p>Scholarships for future leaders.</p><a href="/scholarships/who-can-apply/">Who can apply</a></body></html>', 200, ['Content-Type' => 'text/html']),
+    ]);
+    ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.17/scholarships/']);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+
+    ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'url="https://93.184.215.17/resource-hub/guidance/eligibility/"')
+        && str_contains($prompt->prompt, 'a valid passport and two references')
+        && ! str_contains($prompt->prompt, 'Fellowship rules'));
+});
+
+test('when the AI finds nothing at all the mentee can search again instead of a guessed list', function () {
+    $research = fakeResearch();
+    $research['documents'] = [];
     ScholarshipResearchAgent::fake([$research])->preventStrayPrompts();
     $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
 
@@ -97,6 +210,7 @@ test('with no accountable source the mentee sees coming soon instead of a guesse
 
     Livewire::actingAs(User::factory()->profiled()->create())->test(Show::class, ['scholarship' => $scholarship])
         ->assertSeeHtml('data-test="research-coming-soon"')
+        ->assertSee('Berkasnya belum ketemu')
         ->assertDontSeeHtml('data-test="document-list"');
 });
 

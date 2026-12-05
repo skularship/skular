@@ -51,6 +51,11 @@ class PromoBannerService implements PromoBannerServiceInterface
      */
     public function slides(User $user): array
     {
+        // Pengaturan > "Banner promo" off: no slides anywhere (bell, sidebar, top).
+        if ($user->promo_banner_enabled === false) {
+            return [];
+        }
+
         $slides = [];
         $sells = $this->entitlements->premiumEnabled() && ! $this->entitlements->isPro($user);
 
@@ -60,11 +65,11 @@ class PromoBannerService implements PromoBannerServiceInterface
             $slides[] = [
                 'id' => 'gacha',
                 'kind' => 'gacha',
-                'label' => __('Lucky Draw'),
-                'title' => $top > 0 ? __('Klaim diskon gacha sampai :p%', ['p' => $top]) : __('Klaim diskon gacha harian'),
-                'body' => __(':n kesempatan tiap hari, bisa digabung sama voucher.', ['n' => (int) config('voucher.spins_per_day', 3)]),
+                'label' => (string) __('Lucky Draw'),
+                'title' => (string) ($top > 0 ? __('Klaim diskon gacha sampai :p%', ['p' => $top]) : __('Klaim diskon gacha harian')),
+                'body' => (string) __(':n kesempatan tiap hari, bisa digabung sama voucher.', ['n' => (int) config('voucher.spins_per_day', 3)]),
                 'url' => route('premium').'#voucher',
-                'cta' => __('Coba sekarang'),
+                'cta' => (string) __('Coba sekarang'),
                 'icon' => 'gift',
                 'grad' => 'sk-grad-sunrise',
                 'image' => null,
@@ -74,11 +79,11 @@ class PromoBannerService implements PromoBannerServiceInterface
         $slides[] = [
             'id' => 'arena',
             'kind' => 'arena',
-            'label' => __('Game baru'),
-            'title' => __('Coba Skular Arena'),
-            'body' => __('Battle 5 lawan 5 pakai hero orisinal. Menang dapat XP Skular.'),
+            'label' => (string) __('Game baru'),
+            'title' => (string) __('Coba Skular Arena'),
+            'body' => (string) __('Battle 5 lawan 5 pakai hero orisinal. Menang dapat XP Skular.'),
             'url' => route('game.arena'),
-            'cta' => __('Main'),
+            'cta' => (string) __('Main'),
             'icon' => 'fire',
             'grad' => 'sk-grad-coral',
             'image' => asset('games/previews/arena.jpg'),
@@ -134,11 +139,11 @@ class PromoBannerService implements PromoBannerServiceInterface
             $slides[] = [
                 'id' => 'testimoni-'.$index,
                 'kind' => 'testimoni',
-                'label' => __('Kata mereka'),
+                'label' => (string) __('Kata mereka'),
                 'title' => '"'.Str::limit($testimonial['quote'], 90).'"',
                 'body' => trim($testimonial['name'].($testimonial['context'] ? ' · '.$testimonial['context'] : '')),
                 'url' => $sells ? route('premium').'#testimoni' : null,
-                'cta' => __('Lihat cerita lain'),
+                'cta' => (string) __('Lihat cerita lain'),
                 'icon' => 'chat-bubble-left-right',
                 'grad' => 'sk-grad-ocean',
                 'image' => null,

@@ -39,6 +39,24 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Hidden Reasoning (QC 2026-12-05)
+    |--------------------------------------------------------------------------
+    |
+    | Every Skular agent asks OpenRouter to skip the model's hidden reasoning
+    | (App\Ai\Concerns\ControlsReasoning). Live check: one request took 32 s
+    | with ~5.600 reasoning tokens and 5-8 s without, so the 40-60 s request
+    | budgets were hit at random. Turn on only after measuring the budgets.
+    |
+    */
+
+    'reasoning' => [
+        'enabled' => (bool) env('AI_REASONING_ENABLED', false),
+        // OpenRouter routing between hosts of the same model: throughput | latency | price | '' (OpenRouter default).
+        'provider_sort' => env('AI_PROVIDER_SORT', 'throughput'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Scholarship Analysis
     |--------------------------------------------------------------------------
     |
@@ -75,15 +93,25 @@ return [
         'refresh_days' => 7,
         'lock_seconds' => 150,
         'retry_after_minutes' => 10,
-        // Page fetch + agent timeout (40s) must stay under the 60s request limit.
+        // Page fetch (8s) + extra pages (5s) + one deeper page (5s) + agent timeout (35s) must stay under the 60s
+        // request limit. With hidden reasoning off (ai.reasoning) a run takes ~10-15s.
         'page_timeout_seconds' => 8,
-        'page_chars' => 12000,
+        // Full text kept per source (for the quote check and for picking the relevant lines).
+        'page_chars' => 40000,
         // Revisi 2026-12-05: up to this many requirement/guide pages on the same site are read too (in parallel,
-        // within page_timeout + this timeout + agent timeout < 60s). Each adds ~1.5k input tokens per run.
+        // within page_timeout + this timeout + agent timeout < 60s).
         'extra_pages' => 2,
+        // QC 2026-12-05: then at most this many pages one link further, only when their address names the
+        // requirements (e.g. Who can apply -> /guidance/eligibility/), also within the budget above.
+        'deep_pages' => 1,
         'extra_page_timeout_seconds' => 5,
-        'extra_page_chars' => 5000,
-        'max_documents' => 16,
+        'extra_page_chars' => 20000,
+        // Revisi 2026-12-05 malam (efisiensi): only the relevant lines of each source go into the prompt
+        // (requirements, documents, stages, schedule), at most this many characters (~1.5k / ~0.8k tokens).
+        'prompt_chars' => 6000,
+        'extra_prompt_chars' => 3000,
+        'max_documents' => 12,
+        'max_stages' => 7,
         'max_files' => 6,
     ],
 

@@ -384,7 +384,7 @@ class DemoShowcaseSeeder extends Seeder
             try {
                 $this->runTryout($user, $tryout);
             } catch (Throwable $exception) {
-                $this->command?->warn("Try Out {$tryout->title} dilewati: {$exception->getMessage()}");
+                $this->command->warn("Try Out {$tryout->title} dilewati: {$exception->getMessage()}");
             }
         }
     }
@@ -402,7 +402,7 @@ class DemoShowcaseSeeder extends Seeder
         $guard = 0;
 
         while ($attempt->fresh()?->status === TryoutAttemptStatus::InProgress && $guard++ < 10) {
-            $section = $attempts->startSection($attempt->fresh() ?? $attempt);
+            $section = $attempts->startSection($attempt->fresh());
 
             if ($section === null) {
                 break;
@@ -522,7 +522,7 @@ class DemoShowcaseSeeder extends Seeder
 
             $service->finish($attempt->fresh() ?? $attempt);
         } catch (Throwable $exception) {
-            $this->command?->warn("Tes IQ dilewati: {$exception->getMessage()}");
+            $this->command->warn("Tes IQ dilewati: {$exception->getMessage()}");
         }
     }
 

@@ -10,7 +10,12 @@
  *   phone) is shown as a centred card instead of failing.
  * - Finishing or skipping is remembered: $wire.complete() for signed-in
  *   mentees, localStorage for guests on the landing page.
+ * - Revisi 2026-12-05 (QC): an automatic tour waits until the visitor answered
+ *   the cookie banner; its blocker covered the banner, so a new mentee could
+ *   not accept or refuse cookies while the tour was open.
  */
+import { awaitingCookieChoice } from './cookie-consent';
+
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const SPOTLIGHT_PADDING = 8;
@@ -50,7 +55,13 @@ export function productTour(config) {
 
             if (forced || this.autoStart) {
                 // Let the page (and its scroll reveal) settle before the first spotlight.
-                window.setTimeout(() => this.start(), reducedMotion() ? 0 : 500);
+                const begin = () => window.setTimeout(() => this.start(), reducedMotion() ? 0 : 500);
+
+                if (forced || ! awaitingCookieChoice()) {
+                    begin();
+                } else {
+                    this.listen(window, 'skular:cookie-choice', begin);
+                }
             }
         },
 

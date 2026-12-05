@@ -231,7 +231,7 @@ class ScholarshipForm
                                 Section::make('Checklist berkas (yang dilihat mentee)')
                                     ->description(fn (?Scholarship $record): string => match ($record?->research_status) {
                                         ScholarshipResearchServiceInterface::STATUS_ADMIN => 'Disusun tim. AI tidak akan menimpa daftar ini. Kosongkan semua baris bila ingin AI meriset ulang.',
-                                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'COMING SOON di mentee: AI tidak menemukan sumber resmi yang bisa dipertanggungjawabkan. Tolong susun daftarnya di sini.',
+                                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'AI belum menemukan berkas apa pun (situs tidak terbaca). Mentee melihat "Berkasnya belum ketemu". Susun daftarnya di sini bila perlu.',
                                         'done' => 'Disusun AI dari sumber resmi (tiap berkas punya kutipan). Edit atau tambah baris bila perlu; setelah disimpan, daftar ini jadi milik tim.',
                                         default => 'Belum diriset. AI akan menyusunnya saat detail beasiswa pertama kali dibuka, atau isi sendiri di sini.',
                                     })

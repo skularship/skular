@@ -1,7 +1,5 @@
 <?php
 
-use App\Enums\AiScoreLabel;
-
 test('the landing page still answers on the home route', function () {
     $this->get(route('home'))
         ->assertOk()
@@ -88,12 +86,13 @@ test('the landing page shows no invented statistics or numeric scores', function
     }
 });
 
-test('practice feedback is explained with the mentee labels', function () {
-    $response = $this->get(route('home'))->assertOk();
-
-    foreach (AiScoreLabel::cases() as $label) {
-        $response->assertSee($label->label());
-    }
+test('the landing page stays clean of the removed explainer blocks', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertDontSee('Latihanmu dinilai pakai label, bukan angka')
+        ->assertDontSee('Buat kamu yang incar')
+        ->assertDontSee('Akun Skular gratis')
+        ->assertDontSee('Tanpa login, tanpa email, tanpa nomor HP');
 });
 
 test('the scholarship disclaimer is shown', function () {

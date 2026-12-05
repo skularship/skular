@@ -2,8 +2,10 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\ControlsReasoning;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Promptable;
 
 /**
@@ -14,8 +16,9 @@ use Laravel\Ai\Promptable;
  * number, never promises a scholarship. Model and provider come from config/ai.php only.
  */
 #[Timeout(25)]
-class IqMentorAgent implements Agent
+class IqMentorAgent implements Agent, HasProviderOptions
 {
+    use ControlsReasoning;
     use Promptable;
 
     /**

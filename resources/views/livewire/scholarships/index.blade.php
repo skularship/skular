@@ -24,9 +24,13 @@
         celebrate: false,
         async match() {
             this.matching = true;
-            // Revisi 2026-12-08: the animation lasts a fixed, short moment (5-10 s), then the results pop with congrats.
-            await new Promise((resolve) => setTimeout(resolve, {{ (int) config('loading.matching_ms', 6000) }}));
-            await $wire.revealRecommendations();
+            // Revisi 2026-12-05: a short animation that runs WHILE the server answers (not after it), and never longer
+            // than the cap, so it always ends: results pop with congrats as soon as both are done.
+            const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+            await Promise.race([
+                Promise.all([wait({{ (int) config('loading.matching_ms', 2500) }}), $wire.revealRecommendations()]),
+                wait(12000),
+            ]);
             this.matching = false;
             this.$nextTick(() => document.querySelectorAll('#rekomendasi .sk-congrats-target').forEach((el, i) => setTimeout(() => window.skularCongrats?.(el), 200 + i * 120)));
         },

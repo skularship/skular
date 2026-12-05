@@ -52,6 +52,9 @@ import { prefersReducedMotion } from './motion';
 // Revisi 2026-12-06: pointer-follow buttons, page leave, card peek, Pro padlock, thinking lines, notice board.
 import './fx';
 
+// Revisi 2026-12-05 (perf): looping decorations only play while on screen (.sk-offscreen pauses them).
+import './anim-budget';
+
 
 /**
  * Page-navigation progress bar.

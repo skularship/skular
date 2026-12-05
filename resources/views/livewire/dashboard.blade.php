@@ -165,7 +165,7 @@
                         x-on:click="flip(1)"
                         wire:key="peek-{{ $peek->id }}-{{ $depth }}"
                         @class([
-                            'sk-deck-peek absolute flex items-end justify-center overflow-hidden rounded-[26px] pb-1.5 text-center font-display text-[0.6875rem] font-extrabold text-white/85',
+                            'sk-deck-peek sk-text-lift absolute flex items-end justify-center overflow-hidden rounded-[26px] pb-1.5 text-center font-display text-[0.6875rem] font-extrabold text-white',
                             'inset-x-4 bottom-1 h-16 bg-brand-teal-deep/70' => $depth === 1,
                             'inset-x-9 -bottom-2 h-16 bg-brand-teal-deep/40' => $depth === 2,
                         ])
@@ -183,7 +183,7 @@
                     wire:key="stack-{{ $primary?->id }}"
                     x-tilt="4"
                     @class([
-                        'sk-grad-ocean relative overflow-hidden rounded-[26px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]',
+                        'sk-grad-ocean sk-text-lift relative overflow-hidden rounded-[26px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]',
                         $switch_direction === 'up' ? 'sk-stack-up' : 'sk-stack-down',
                     ])
                     x-bind:class="{ 'sk-stack-leave-down': leaving === 'down', 'sk-stack-leave-up': leaving === 'up' }"

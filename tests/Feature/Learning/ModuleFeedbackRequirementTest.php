@@ -157,7 +157,7 @@ test('a module does not open before the mentee agreed to the commitment', functi
         ->assertOk();
 });
 
-test('the commitment is the last step of profiling for a mentee who has not agreed yet', function () {
+test('profiling goes straight to the recommendations, the commitment waits until a module is opened', function () {
     $newcomer = User::factory()->withoutFeedbackCommitment()->create();
     $cluster = Cluster::factory()->create();
 
@@ -173,7 +173,7 @@ test('the commitment is the last step of profiling for a mentee who has not agre
             'cluster' => (string) $cluster->id,
             'phone' => '081234567890',
         ])
-        ->assertRedirect(route('feedback.commitment'));
+        ->assertRedirect(route('scholarships.index').'#rekomendasi');
 
     Livewire::actingAs($newcomer)
         ->test(FeedbackCommitment::class)

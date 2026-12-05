@@ -25,6 +25,8 @@ use Throwable;
  * `analyzed_at` holds the start; a run older than the lock counts as stalled. A failure becomes "failed" and may be
  * retried after `ai.scholarship_analysis.retry_after_minutes`. A "Sudah dipelajari" scholarship is never touched,
  * and the requirement flags/tags are only filled while the team has not studied the scholarship.
+ * Revisi 2026-12-05 malam: when the scholarship research already found the selection stages (`research_stages`),
+ * the steps are built from them without calling the AI; the agent is only the fallback.
  */
 class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
 {
@@ -73,6 +75,16 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
                 return $scholarship->steps()->exists();
             }
 
+            // Revisi 2026-12-05 malam: the research already read the selection stages from the official sources,
+            // so the steps are built from them straight away (no second AI call, no waiting).
+            $researched = $this->stepsFromResearch($scholarship);
+
+            if ($researched !== []) {
+                $this->saveSteps($scholarship, $researched, []);
+
+                return true;
+            }
+
             $scholarship->forceFill(['analysis_status' => 'processing', 'analyzed_at' => CarbonImmutable::now()])->saveQuietly();
 
             $started_at = microtime(true);
@@ -103,35 +115,7 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
                 return false;
             }
 
-            DB::transaction(function () use ($scholarship, $steps, $payload): void {
-                foreach ($steps as $position => $step) {
-                    ScholarshipStep::query()->create([
-                        'scholarship_id' => $scholarship->id,
-                        'position' => $position + 1,
-                        ...$step,
-                        'source' => ScholarshipStep::SOURCE_AI,
-                    ]);
-                }
-
-                $tags = ScholarshipRequirement::sanitize(is_array($payload['requirement_tags'] ?? null) ? $payload['requirement_tags'] : []);
-                $updates = [
-                    'analysis_status' => 'done',
-                    'analyzed_at' => CarbonImmutable::now(),
-                ];
-
-                foreach (['requires_essay', 'requires_interview', 'requires_language_test'] as $flag) {
-                    if (is_bool($payload[$flag] ?? null)) {
-                        $updates[$flag] = $payload[$flag];
-                    }
-                }
-
-                // Tags the team already entered stay as they are.
-                if (ScholarshipRequirement::sanitize($scholarship->requirement_tags) === [] && $tags !== []) {
-                    $updates['requirement_tags'] = $tags;
-                }
-
-                $scholarship->forceFill($updates)->save();
-            });
+            $this->saveSteps($scholarship, $steps, $payload);
 
             Log::debug('ai.request', [
                 'feature' => 'scholarship_analysis',
@@ -145,6 +129,94 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
         } finally {
             $lock->release();
         }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function syncFromResearch(Scholarship $scholarship): bool
+    {
+        if (! (bool) config('ai.scholarship_analysis.enabled', true) || $scholarship->knowledge_status !== ScholarshipKnowledge::Info) {
+            return false;
+        }
+
+        $steps = $this->stepsFromResearch($scholarship);
+
+        if ($steps === [] || $scholarship->steps()->where('source', '!=', ScholarshipStep::SOURCE_AI)->exists()) {
+            return false;
+        }
+
+        DB::transaction(function () use ($scholarship, $steps): void {
+            $scholarship->steps()->where('source', ScholarshipStep::SOURCE_AI)->delete();
+            $this->saveSteps($scholarship, $steps, []);
+        });
+
+        return true;
+    }
+
+    /**
+     * Save the special steps (source = ai) and, from an AI payload, the requirement flags and tags.
+     *
+     * @param  array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null}>  $steps
+     * @param  array<string, mixed>  $payload  Structured analysis output; empty when the steps came from the research.
+     */
+    private function saveSteps(Scholarship $scholarship, array $steps, array $payload): void
+    {
+        DB::transaction(function () use ($scholarship, $steps, $payload): void {
+            foreach ($steps as $position => $step) {
+                ScholarshipStep::query()->create([
+                    'scholarship_id' => $scholarship->id,
+                    'position' => $position + 1,
+                    ...$step,
+                    'source' => ScholarshipStep::SOURCE_AI,
+                ]);
+            }
+
+            $tags = ScholarshipRequirement::sanitize(is_array($payload['requirement_tags'] ?? null) ? $payload['requirement_tags'] : []);
+            $updates = [
+                'analysis_status' => 'done',
+                'analyzed_at' => CarbonImmutable::now(),
+            ];
+
+            foreach (['requires_essay', 'requires_interview', 'requires_language_test'] as $flag) {
+                if (is_bool($payload[$flag] ?? null)) {
+                    $updates[$flag] = $payload[$flag];
+                }
+            }
+
+            // Tags the team already entered stay as they are.
+            if (ScholarshipRequirement::sanitize($scholarship->requirement_tags) === [] && $tags !== []) {
+                $updates['requirement_tags'] = $tags;
+            }
+
+            $scholarship->forceFill($updates)->save();
+        });
+    }
+
+    /**
+     * Steps from the selection stages the research found (revisi 2026-12-05 malam), in the steps' own shape.
+     *
+     * @return array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null}>
+     */
+    private function stepsFromResearch(Scholarship $scholarship): array
+    {
+        $steps = [];
+
+        foreach (array_values($scholarship->research_stages ?? []) as $stage) {
+            if (count($steps) >= (int) config('ai.scholarship_analysis.max_steps', 8) || trim($stage['title']) === '') {
+                continue;
+            }
+
+            $steps[] = [
+                'kind' => (ScholarshipStepKind::tryFrom($stage['kind']) ?? ScholarshipStepKind::Lainnya)->value,
+                'title' => mb_substr($stage['title'], 0, 160),
+                'body' => filled($stage['body']) ? mb_substr($stage['body'], 0, 600) : null,
+                'example' => filled($stage['example']) ? mb_substr($stage['example'], 0, 900) : null,
+                'timing' => filled($stage['timing']) ? mb_substr($stage['timing'], 0, 120) : null,
+            ];
+        }
+
+        return $steps;
     }
 
     /**
@@ -170,6 +242,7 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
             'Dibuka' => (string) $scholarship->opening_date?->toDateString(),
             'Ditutup' => (string) $scholarship->closing_date?->toDateString(),
             'Catatan tim' => (string) $scholarship->note,
+            'Berkas (riset AI)' => implode(', ', array_column($scholarship->research_documents ?? [], 'name')),
         ];
     }
 

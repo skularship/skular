@@ -16,8 +16,9 @@
  */
 return [
 
-    // Length of the "cek kecocokan" animation in ms (revisi 2026-12-08: 5-10 s, then a congrats pop on the result badge).
-    'matching_ms' => 6000,
+    // Length of the "cek kecocokan" animation in ms (revisi 2026-12-05: 2,5 s; it runs while the server answers and is
+    // capped, so it always ends, then a congrats pop on the result badge).
+    'matching_ms' => 2500,
 
     'copy' => [
         // Generic

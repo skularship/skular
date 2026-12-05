@@ -5,11 +5,13 @@ namespace App\Services;
 use App\Ai\Agents\ScholarshipResearchAgent;
 use App\Ai\AiConfiguration;
 use App\Concerns\ExtractsStructuredResponse;
+use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\AiFailureReason;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
+use App\Enums\ScholarshipStepKind;
 use App\Models\Scholarship;
 use App\Models\ScholarshipInfoReport;
 use App\Models\User;
@@ -30,10 +32,16 @@ use Throwable;
  * public address (no internal hosts), and file links are only kept when they were really on that page.
  *
  * Revisi 2026-12-05 (Farhan: "banyak salahnya"): several sources are read (the official page plus up to
- * `extra_pages` requirement/guide pages it links to on the same site), the agent checks every document against
- * the sources itself, and the server checks again that each quote is really in the source it names. Only
- * documents with such a quote are kept. With no accountable document at all the status becomes "unverified" and
- * the mentee sees "Coming soon": the team writes the checklist in Filament (status "admin", never overwritten).
+ * `extra_pages` requirement/guide pages it links to on the same site) and the server checks each quote against the
+ * source it names.
+ *
+ * Revisi 2026-12-05 malam (Farhan: "terlalu strict, buat sangat longgar, jangan menunggu tim"): every document the
+ * agent returns is kept. A document whose quote is found in a source (exactly, or most of its words) links to that
+ * source ("Disebut di situs resmi"); the others are shown as common for this kind of scholarship, to double-check.
+ * Only when the agent returns nothing at all the status is "unverified". The agent also returns the selection
+ * stages and what each needs (`research_stages`), which ScholarshipAnalysisService turns into the special steps
+ * without a second AI call. To keep the prompt small and focused, each source is cut to its relevant lines
+ * (requirements, documents, stages, schedule) before it is sent; the full text is kept for the quote check.
  */
 class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 {
@@ -42,7 +50,22 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     /**
      * Words in a same-site link (address or text) that mark a page worth reading as a second source.
      */
-    private const SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'berkas', 'dokumen', 'document', 'panduan', 'pedoman', 'juknis', 'guide', 'faq', 'how-to-apply', 'cara-daftar', 'pendaftaran', 'registration', 'apply', 'ketentuan'];
+    private const SUBPAGE_HINTS = ['kebijakan-umum', 'persyaratan', 'syarat', 'requirement', 'eligib', 'berkas', 'dokumen', 'document', 'panduan', 'pedoman', 'juknis', 'guide', 'faq', 'how-to-apply', 'cara-daftar', 'pendaftaran', 'registration', 'apply', 'ketentuan'];
+
+    /**
+     * Sub-page words that point at the requirements themselves (ranked above generic registration pages).
+     */
+    private const STRONG_SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'who-can-apply', 'berkas', 'dokumen', 'document', 'kebijakan-umum', 'ketentuan'];
+
+    /**
+     * Address words of a second-hop page: only pages that name the requirements or documents themselves.
+     */
+    private const DEEP_SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'berkas', 'dokumen', 'document', 'kebijakan-umum', 'ketentuan'];
+
+    /**
+     * Words that mark a line of a source as relevant for berkas and stages (the prompt keeps these lines first).
+     */
+    private const FOCUS_PATTERN = '/(syarat|persyaratan|berkas|dokumen|document|requirement|eligib|unggah|upload|lampir|legalisir|scan|ijazah|transkrip|ipk|gpa|sertifikat|certificate|ielts|toefl|toeic|duolingo|rekomendasi|recommendation|esai|essay|motivation|motivasi|cv|curriculum|portofolio|portfolio|proposal|ktp|kartu keluarga|paspor|passport|surat|letter|tahap|seleksi|selection|stage|alur|timeline|jadwal|schedule|deadline|batas|pendaftaran|registration|wawancara|interview|tes |test|ujian|exam|psikotes|substansi|administrasi|pengumuman|announcement|sktm|kesehatan|health)/u';
 
     /**
      * Words that mark a link as an official file worth showing.
@@ -51,8 +74,12 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
     /**
      * @param  ScholarshipLogoServiceInterface  $logos  Picks the scholarship logo from the page the research already read.
+     * @param  ScholarshipAnalysisServiceInterface  $analysis  Turns the stages found into the special steps.
      */
-    public function __construct(private ScholarshipLogoServiceInterface $logos) {}
+    public function __construct(
+        private ScholarshipLogoServiceInterface $logos,
+        private ScholarshipAnalysisServiceInterface $analysis,
+    ) {}
 
     /**
      * {@inheritDoc}
@@ -120,6 +147,16 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             // Several sources: the official page (S1) plus requirement/guide pages it links to on the same site.
             $sources = $page_read ? [['id' => 'S1', 'url' => (string) $scholarship->link, 'text' => $page]] : [];
             $sources = [...$sources, ...$this->readSubpages($html, (string) $scholarship->link, count($sources) + 1)];
+
+            // The agent reads only the relevant lines of each source (smaller, faster prompt); quotes are checked
+            // against the full text.
+            $prompt_sources = array_map(fn (array $source): array => [
+                'id' => $source['id'],
+                'url' => $source['url'],
+                'text' => $this->focusedText($source['text'], $source['id'] === 'S1'
+                    ? (int) config('ai.scholarship_research.prompt_chars', 6000)
+                    : (int) config('ai.scholarship_research.extra_prompt_chars', 3000)),
+            ], $sources);
             $reports = $this->pendingReports($scholarship);
             $started_at = microtime(true);
 
@@ -128,7 +165,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 $model = AiConfiguration::analysisModel();
                 $agent = new ScholarshipResearchAgent(
                     $this->facts($scholarship),
-                    $sources,
+                    $prompt_sources,
                     $links,
                     array_values(array_map(fn (ScholarshipInfoReport $report): string => trim($report->field->label().': '.$report->suggested_value.' '.(string) $report->note), $reports)),
                 );
@@ -148,9 +185,10 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             $documents = $this->documents($payload, $sources);
 
-            // Not one document could be traced to a source: show "Coming soon" instead of a guess (the team writes it).
+            // Lenient on purpose: every document is kept (sourced ones first); "unverified" only when there is none.
             $updates = [
                 'research_documents' => $documents,
+                'research_stages' => $this->stages($payload, $sources),
                 'research_files' => $this->files($payload, $links),
                 'research_sources' => $this->sources($scholarship, $page_read, $sources, count($reports)),
                 'research_status' => $documents === [] ? self::STATUS_UNVERIFIED : 'done',
@@ -173,6 +211,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             }
 
             $scholarship->forceFill($updates)->save();
+
+            // The selection stages just read become the special steps straight away (AI steps only, never the team's).
+            $this->analysis->syncFromResearch($scholarship);
 
             if ($reports !== []) {
                 ScholarshipInfoReport::query()->whereKey(array_map(fn (ScholarshipInfoReport $report): int => $report->id, $reports))
@@ -286,7 +327,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             return ['', [], false, ''];
         }
 
-        $html = mb_substr($response->body(), 0, 600000);
+        // Revisi 2026-12-05 malam: strip scripts and styles on the whole page first. Cutting first left a huge
+        // inline <style> unclosed (LPDP, ~700 KB), so its CSS was read as page text.
+        $html = $this->withoutCode(substr($response->body(), 0, 4000000));
         $links = $this->fileLinks($html, $url);
         $text = $this->plainText($html);
 
@@ -295,47 +338,120 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
     /**
      * Read up to `extra_pages` same-site pages the official page links to that look like requirement or guide pages,
-     * in parallel (redirects off, public addresses only, HTML only).
+     * in parallel (redirects off, public addresses only, HTML only). QC 2026-12-05 (live check): official pages often
+     * only link to an index ("Who can apply") that links on to the real list ("Eligibility"), so up to `deep_pages`
+     * more pages one link further are read too, but only links whose address names the requirements themselves.
      *
      * @return array<int, array{id: string, url: string, text: string}>
      */
     private function readSubpages(string $html, string $base, int $first_number): array
     {
         $limit = (int) config('ai.scholarship_research.extra_pages', 2);
-        $host = mb_strtolower((string) parse_url($base, PHP_URL_HOST));
 
-        if ($limit < 1 || $html === '' || $host === '') {
+        if ($limit < 1 || $html === '' || $this->siteHost($base) === '') {
             return [];
         }
 
+        $first = $this->fetchPages(array_slice($this->subpageCandidates($html, $base, [$base]), 0, $limit));
+        $read = [$base, ...array_keys($first)];
+        $deep_limit = (int) config('ai.scholarship_research.deep_pages', 1);
+        $deep_urls = [];
+
+        foreach ($first as $url => $page) {
+            foreach ($this->subpageCandidates($page['html'], $url, $read, deep: true) as $candidate) {
+                if (count($deep_urls) >= $deep_limit) {
+                    break 2;
+                }
+
+                $deep_urls[] = $candidate;
+                $read[] = $candidate;
+            }
+        }
+
+        $pages = [];
+
+        foreach ([...$first, ...($deep_urls === [] ? [] : $this->fetchPages($deep_urls))] as $url => $page) {
+            $pages[] = ['id' => 'S'.($first_number + count($pages)), 'url' => $url, 'text' => $page['text']];
+        }
+
+        return $pages;
+    }
+
+    /**
+     * Same-site links of a page that look like requirement or guide pages, best first. Ranked, not in page order: a
+     * page in the same section of the site (e.g. /scholarships/who-can-apply under /scholarships/) and a
+     * requirement-like name come first, so a sibling programme (/fellowships/...) or a generic page does not take
+     * the slot. A deep (second-hop) candidate must name the requirements in its address and may sit in another
+     * section (e.g. /resource-hub/guidance/eligibility/).
+     *
+     * @param  array<int, string>  $exclude  Pages already read.
+     * @return list<string>
+     */
+    private function subpageCandidates(string $html, string $base, array $exclude, bool $deep = false): array
+    {
+        $host = $this->siteHost($base);
         preg_match_all('#<a\s[^>]*href=["\']([^"\'\#]+)["\'][^>]*>(.*?)</a>#is', $html, $matches, PREG_SET_ORDER);
+        $section = rtrim((string) preg_replace('#/[^/]*$#', '/', mb_strtolower((string) parse_url($this->withoutLanguage($base), PHP_URL_PATH))), '/').'/';
+        $candidates = [];
 
-        $urls = [];
-
-        foreach ($matches as $match) {
+        foreach ($matches as $order => $match) {
             $url = $this->absoluteUrl(trim(html_entity_decode($match[1])), $base);
 
-            if ($url === null || $this->sameUrl($url, $base) || in_array($url, $urls, true)) {
+            if ($url === null) {
+                continue;
+            }
+
+            // example.org and www.example.org are one site; ask the host already read, since the other one usually
+            // only redirects (and redirects are not followed).
+            if ($this->siteHost($url) === $host) {
+                $url = (string) preg_replace('#^(https?://)[^/]+#i', '${1}'.parse_url($base, PHP_URL_HOST), $url);
+            }
+
+            // The same page in another language (/en/..., /id/...) adds tokens, not facts.
+            if (isset($candidates[$url]) || $this->sameUrl($this->withoutLanguage($url), $this->withoutLanguage($base))
+                || array_any($exclude, fn (string $read): bool => $this->sameUrl($url, $read) || $this->sameUrl($this->withoutLanguage($url), $this->withoutLanguage($read)))) {
                 continue;
             }
 
             $path = mb_strtolower((string) parse_url($url, PHP_URL_PATH));
             $haystack = mb_strtolower($url.' '.strip_tags($match[2]));
 
-            if (mb_strtolower((string) parse_url($url, PHP_URL_HOST)) !== $host
+            if ($this->siteHost($url) !== $host
                 || preg_match('/\.(pdf|docx?|xlsx?|pptx?|zip|rar|jpe?g|png|gif|webp|mp4)$/', $path) === 1
-                || ! array_any(self::SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint))
-                || ! $this->isPublicUrl($url)) {
+                || preg_match('/(privasi|privacy|cookie|login|masuk|register-account)/', $path) === 1
+                || ! array_any(self::SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint))) {
                 continue;
             }
 
-            $urls[] = $url;
+            $candidate_path = mb_strtolower((string) parse_url($this->withoutLanguage($url), PHP_URL_PATH));
+            $same_section = $section !== '/' && str_starts_with($candidate_path, $section);
 
-            if (count($urls) >= $limit) {
-                break;
+            if ($deep) {
+                if (! array_any(self::DEEP_SUBPAGE_HINTS, fn (string $hint): bool => str_contains($candidate_path, $hint))) {
+                    continue;
+                }
+            } elseif ($section !== '/' && ! $same_section && substr_count(trim($candidate_path, '/'), '/') > 0) {
+                // Deeper pages in another section belong to another programme of the same site.
+                continue;
             }
+
+            $strong = array_any(self::STRONG_SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint));
+            $candidates[$url] = [($same_section ? 3 : 0) + ($strong ? 2 : 0), -$order];
         }
 
+        uasort($candidates, fn (array $a, array $b): int => $b <=> $a);
+
+        return array_values(array_filter(array_keys($candidates), fn (string $url): bool => $this->isPublicUrl($url)));
+    }
+
+    /**
+     * Fetch pages in parallel (redirects off, HTML only) and keep their HTML (for the next hop) and plain text.
+     *
+     * @param  list<string>  $urls
+     * @return array<string, array{html: string, text: string}>
+     */
+    private function fetchPages(array $urls): array
+    {
         if ($urls === []) {
             return [];
         }
@@ -362,18 +478,37 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 continue;
             }
 
-            $text = $this->plainText(mb_substr($response->body(), 0, 400000));
+            $html = $this->withoutCode(substr($response->body(), 0, 4000000));
+            $text = $this->plainText($html);
 
             if ($text !== '') {
-                $pages[] = [
-                    'id' => 'S'.($first_number + count($pages)),
-                    'url' => $url,
-                    'text' => mb_substr($text, 0, (int) config('ai.scholarship_research.extra_page_chars', 5000)),
-                ];
+                $pages[$url] = ['html' => $html, 'text' => mb_substr($text, 0, (int) config('ai.scholarship_research.extra_page_chars', 5000))];
             }
         }
 
         return $pages;
+    }
+
+    /**
+     * The host of a URL without "www.", so www.example.org and example.org count as one site.
+     */
+    private function siteHost(string $url): string
+    {
+        return (string) preg_replace('/^www\./', '', mb_strtolower((string) parse_url($url, PHP_URL_HOST)));
+    }
+
+    /**
+     * The page without scripts, styles, comments and drop-down option lists (a country picker is not content), also
+     * an unclosed script/style at the end, at most 600 KB.
+     */
+    private function withoutCode(string $html): string
+    {
+        foreach (['#<(script|style|noscript|template|select|datalist)\b[^>]*>.*?</\1\s*>#is', '#<!--.*?-->#s', '#<(script|style)\b.*$#is'] as $pattern) {
+            // A regex limit on a huge page returns null: keep the page as it was rather than lose it.
+            $html = preg_replace($pattern, ' ', $html) ?? $html;
+        }
+
+        return mb_substr($html, 0, 600000);
     }
 
     /**
@@ -384,6 +519,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $text = (string) preg_replace('#<(script|style|noscript|svg|nav|footer)[^>]*>.*?</\1>#is', ' ', $html);
         $text = html_entity_decode(strip_tags((string) preg_replace('#<(br|/p|/li|/h\d|/tr|/div)[^>]*>#i', "\n", $text)), ENT_QUOTES | ENT_HTML5);
         $text = (string) preg_replace('/[ \t\x{00A0}]+/u', ' ', $text);
+        // Cookie banners repeat on every page and never hold a requirement.
+        $text = (string) preg_replace('/^.*cookie.*$/mi', '', $text);
 
         return trim((string) preg_replace('/\n\s*\n+/u', "\n", $text));
     }
@@ -462,69 +599,285 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     }
 
     /**
-     * Keep only the documents the server can trace to a source (revisi 2026-12-05): the quote the agent copied must
-     * really be in the text of the source it names (whitespace and case ignored), or failing that in any source
-     * read. A document without such a quote is dropped, never shown as a guess.
+     * Every document the agent returned, sourced ones first (revisi 2026-12-05 malam, lenient). A document is linked
+     * to a source when its quote is in the source it names (or any source read), exactly or with most of its words;
+     * otherwise `source_url` stays null and the mentee sees it as common for this kind of scholarship.
      *
      * @param  array<string, mixed>  $payload
      * @param  array<int, array{id: string, url: string, text: string}>  $sources
-     * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string, source_quote: string}>
+     * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote: string|null}>
      */
     private function documents(array $payload, array $sources): array
     {
-        $haystacks = [];
-
-        foreach ($sources as $source) {
-            $haystacks[$source['id']] = ['url' => $source['url'], 'text' => $this->normalize($source['text'])];
-        }
-
-        $documents = [];
+        $haystacks = $this->haystacks($sources);
+        $sourced = [];
+        $common = [];
         $max = (int) config('ai.scholarship_research.max_documents', 16);
 
         foreach ((array) ($payload['documents'] ?? []) as $document) {
-            if (! is_array($document) || count($documents) >= $max || $haystacks === []) {
+            if (! is_array($document)) {
                 continue;
             }
 
             $name = $this->text($document['name'] ?? null, 80);
-            $quote = $this->text($document['source_quote'] ?? null, 300);
 
-            if ($name === null || $quote === null || str_word_count($quote) < 2) {
+            if ($name === null) {
                 continue;
             }
 
             $key = substr(md5(mb_strtolower($name)), 0, 10);
 
-            if (isset($documents[$key])) {
+            if (isset($sourced[$key]) || isset($common[$key])) {
                 continue;
             }
 
-            $needle = $this->normalize($quote);
-            $claimed = is_string($document['source_id'] ?? null) ? strtoupper(trim($document['source_id'])) : '';
-            $found = isset($haystacks[$claimed]) && str_contains($haystacks[$claimed]['text'], $needle) ? $claimed : null;
+            [$source_url, $quote] = $this->traceQuote($document, $haystacks);
 
-            foreach ($haystacks as $id => $haystack) {
-                if ($found === null && str_contains($haystack['text'], $needle)) {
-                    $found = $id;
-                }
+            if ($source_url !== null && ! $this->quoteIsAbout((string) ($document['source_quote'] ?? ''), $name.' '.($document['detail'] ?? ''))) {
+                [$source_url, $quote] = [null, null];
             }
 
-            if ($found === null) {
-                continue;
-            }
-
-            $documents[$key] = [
+            $entry = [
                 'key' => $key,
                 'name' => $name,
                 'detail' => $this->text($document['detail'] ?? null, 300),
                 'required' => ($document['required'] ?? true) !== false,
                 'example' => $this->text($document['example'] ?? null, 300),
-                'source_url' => $haystacks[$found]['url'],
+                'source_url' => $source_url,
                 'source_quote' => $quote,
+            ];
+
+            if ($source_url !== null) {
+                $sourced[$key] = $entry;
+            } else {
+                $common[$key] = $entry;
+            }
+        }
+
+        return array_slice(array_values([...$sourced, ...$common]), 0, $max);
+    }
+
+    /**
+     * Document kinds in Indonesian and English (QC 2026-12-05, live check): a quote only links a document to a source
+     * when it is about the same kind of document. Live runs linked "Bukti penerimaan universitas" to "Trying to find
+     * the right courses" and an essay to a sentence about the master's course. Terms match at a word start, so stems
+     * such as "translat" cover every form.
+     *
+     * @var array<string, list<string>>
+     */
+    private const DOCUMENT_KINDS = [
+        'identity' => ['ktp', 'identitas', 'identity', 'passport', 'paspor', 'nik', 'kewarganegaraan', 'citizenship', 'nationality'],
+        'degree' => ['ijazah', 'diploma', 'degree', 'gelar', 'graduat', 'kelulusan', 'lulus'],
+        'transcript' => ['transkrip', 'transcript', 'ipk', 'gpa', 'grade', 'academic record', 'nilai akademik', 'rapor'],
+        'reference' => ['rekomendasi', 'recommend', 'reference', 'referee', 'referensi'],
+        'essay' => ['esai', 'essay', 'motivation', 'motivasi', 'personal statement', 'statement of purpose', 'rencana studi', 'study plan', 'kontribusi', 'contribution', 'leadership', 'kepemimpinan', 'networking', 'career plan', 'rencana karier'],
+        'language' => ['ielts', 'toefl', 'english', 'bahasa inggris', 'language', 'duolingo', 'pte', 'toeic', 'jlpt', 'hsk'],
+        'cv' => ['cv', 'curriculum vitae', 'resume', 'riwayat hidup'],
+        'work' => ['work experience', 'pengalaman kerja', 'employment', 'bekerja', 'working', 'pekerjaan', 'izin belajar'],
+        'university' => ['university', 'universitas', 'kampus', 'offer', 'loa', 'letter of acceptance', 'acceptance', 'admission', 'unconditional', 'conditional', 'perguruan tinggi'],
+        'health' => ['sehat', 'kesehatan', 'health', 'medical', 'medis', 'bebas narkoba', 'drug'],
+        'photo' => ['foto', 'photo', 'pas foto'],
+        'declaration' => ['pernyataan', 'declaration', 'materai', 'meterai', 'surat pernyataan', 'pakta'],
+        'family' => ['kartu keluarga', 'family', 'penghasilan', 'income', 'sktm', 'kip', 'tidak mampu', 'ekonomi'],
+        'achievement' => ['prestasi', 'achievement', 'award', 'penghargaan', 'sertifikat', 'certificate', 'portofolio', 'portfolio'],
+        'research' => ['proposal', 'research', 'riset', 'penelitian', 'publikasi', 'publication'],
+        'translation' => ['terjemah', 'translat', 'penerjemah'],
+    ];
+
+    /**
+     * The selection stages and what each needs, in the order the agent gave (max `max_stages`).
+     *
+     * @param  array<string, mixed>  $payload
+     * @param  array<int, array{id: string, url: string, text: string}>  $sources
+     * @return array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, source_url: string|null}>
+     */
+    private function stages(array $payload, array $sources): array
+    {
+        $haystacks = $this->haystacks($sources);
+        $stages = [];
+
+        foreach ((array) ($payload['stages'] ?? []) as $stage) {
+            if (! is_array($stage) || count($stages) >= (int) config('ai.scholarship_research.max_stages', 8)) {
+                continue;
+            }
+
+            $title = $this->text($stage['title'] ?? null, 160);
+
+            if ($title === null) {
+                continue;
+            }
+
+            $stages[] = [
+                'kind' => (ScholarshipStepKind::tryFrom(is_string($stage['kind'] ?? null) ? $stage['kind'] : '') ?? ScholarshipStepKind::Lainnya)->value,
+                'title' => $title,
+                'body' => $this->text($stage['needs'] ?? null, 600),
+                'example' => $this->text($stage['example'] ?? null, 900),
+                'timing' => $this->text($stage['timing'] ?? null, 120),
+                'source_url' => $this->traceQuote($stage, $haystacks)[0],
             ];
         }
 
-        return array_values($documents);
+        return $stages;
+    }
+
+    /**
+     * Normalized full text of every source, by id.
+     *
+     * @param  array<int, array{id: string, url: string, text: string}>  $sources
+     * @return array<string, array{url: string, text: string, words: array<string, true>}>
+     */
+    private function haystacks(array $sources): array
+    {
+        $haystacks = [];
+
+        foreach ($sources as $source) {
+            $text = $this->normalize($source['text']);
+            $haystacks[$source['id']] = ['url' => $source['url'], 'text' => $text, 'words' => array_fill_keys($this->words($text), true)];
+        }
+
+        return $haystacks;
+    }
+
+    /**
+     * Find the source of an item's quote: the claimed source first, then any source; an exact match, or at least
+     * 75% of the quote's words (3+ letters) in one source. Returns [source url, quote] or [null, null].
+     *
+     * @param  array<mixed>  $item
+     * @param  array<string, array{url: string, text: string, words: array<string, true>}>  $haystacks
+     * @return array{0: string|null, 1: string|null}
+     */
+    private function traceQuote(array $item, array $haystacks): array
+    {
+        $quote = $this->text($item['source_quote'] ?? null, 300);
+
+        if ($quote === null || $haystacks === [] || str_word_count($quote) < 2) {
+            return [null, null];
+        }
+
+        $needle = $this->normalize($quote);
+        $claimed = is_string($item['source_id'] ?? null) ? strtoupper(trim($item['source_id'])) : '';
+        $order = isset($haystacks[$claimed]) ? [$claimed => $haystacks[$claimed], ...$haystacks] : $haystacks;
+
+        foreach ($order as $haystack) {
+            if (str_contains($haystack['text'], $needle)) {
+                return [$haystack['url'], $quote];
+            }
+        }
+
+        $words = array_values(array_unique($this->words($needle)));
+
+        if (count($words) < 2) {
+            return [null, null];
+        }
+
+        foreach ($order as $haystack) {
+            $hits = count(array_filter($words, fn (string $word): bool => isset($haystack['words'][$word])));
+
+            if ($hits / count($words) >= 0.75) {
+                return [$haystack['url'], null];
+            }
+        }
+
+        return [null, null];
+    }
+
+    /**
+     * Whether a quote is about the same kind of document as the document's name and detail. A document of a kind
+     * the list does not know keeps its quote (lenient).
+     */
+    private function quoteIsAbout(string $quote, string $document): bool
+    {
+        $kinds = $this->documentKinds($document);
+
+        return $kinds === [] || array_intersect($kinds, $this->documentKinds($quote)) !== [];
+    }
+
+    /**
+     * The document kinds (DOCUMENT_KINDS keys) a text mentions.
+     *
+     * @return list<string>
+     */
+    private function documentKinds(string $text): array
+    {
+        $text = mb_strtolower($text);
+        $kinds = [];
+
+        foreach (self::DOCUMENT_KINDS as $kind => $terms) {
+            foreach ($terms as $term) {
+                if (preg_match('/(?<![\p{L}\p{N}])'.preg_quote($term, '/').'/u', $text) === 1) {
+                    $kinds[] = $kind;
+
+                    break;
+                }
+            }
+        }
+
+        return $kinds;
+    }
+
+    /**
+     * Words of 3+ letters in a normalized text.
+     *
+     * @return array<int, string>
+     */
+    private function words(string $text): array
+    {
+        preg_match_all('/[\p{L}\p{N}]{3,}/u', $text, $matches);
+
+        return $matches[0];
+    }
+
+    /**
+     * The relevant lines of a source (requirements, documents, stages, schedule) with one line of context, up to
+     * the limit, after a short opening of the page; a short source or one without such lines is sent as it is (cut
+     * to the limit).
+     */
+    private function focusedText(string $text, int $limit): string
+    {
+        if (mb_strlen($text) <= $limit) {
+            return $text;
+        }
+
+        $lines = preg_split('/\n/u', $text) ?: [];
+        $keep = [];
+
+        foreach ($lines as $index => $line) {
+            if (preg_match(self::FOCUS_PATTERN, mb_strtolower($line)) === 1) {
+                $keep[$index - 1] = true;
+                $keep[$index] = true;
+                $keep[$index + 1] = true;
+            }
+        }
+
+        ksort($keep);
+        $focused = '';
+        $previous = -2;
+
+        foreach (array_keys($keep) as $index) {
+            $line = trim($lines[$index] ?? '');
+
+            if ($line === '') {
+                continue;
+            }
+
+            $focused .= ($index > $previous + 1 && $focused !== '' ? "…\n" : '').$line."\n";
+            $previous = $index;
+
+            if (mb_strlen($focused) >= $limit) {
+                break;
+            }
+        }
+
+        $focused = rtrim($focused);
+
+        if ($focused === '') {
+            return mb_substr($text, 0, $limit);
+        }
+
+        // A short focus also gets the page's opening lines (what the scholarship is), within a small budget.
+        $room = min(1500, $limit - mb_strlen($focused) - 2);
+
+        return $room > 200 ? mb_substr($text, 0, $room)."\n…\n".$focused : mb_substr($focused, 0, $limit);
     }
 
     /**
@@ -605,6 +958,14 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $text = mb_strtolower(str_replace(['“', '”', '‘', '’'], ['"', '"', "'", "'"], $text));
 
         return trim((string) preg_replace('/\s+/u', ' ', $text));
+    }
+
+    /**
+     * The address without a leading two-letter language segment (/en/, /id/).
+     */
+    private function withoutLanguage(string $url): string
+    {
+        return (string) preg_replace('#^(https?://[^/]+)/[a-z]{2}(?=/|$)#i', '$1', $url);
     }
 
     /**

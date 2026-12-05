@@ -166,13 +166,15 @@
             <div class="mt-2 h-3 rounded-full bg-surface-alt"><div class="h-full rounded-full bg-tangerine transition-[width] duration-700" style="width: {{ min(100, $complete_count / max(1, $min) * 100) }}%"></div></div>
         </div>
 
+        {{-- Revisi 2026-12-05: never a dead end. Adding the next experience stays the main button; once Jagoan is open,
+             picking it is the second choice. --}}
         <x-ui.cta-bar>
-            <x-actions.link-button variant="outline" size="lg" :href="route('journey.index')" wire:navigate>{{ __('Peta') }}</x-actions.link-button>
             @if ($can_pick)
-                <x-actions.link-button size="lg" class="flex-1" icon="trophy" :href="route('journey.jagoan')" wire:navigate>{{ __('Pilih jagoan') }}</x-actions.link-button>
+                <x-actions.link-button variant="outline" size="lg" icon="trophy" :href="route('journey.jagoan')" wire:navigate data-test="experience-done-jagoan">{{ __('Pilih jagoan') }}</x-actions.link-button>
             @else
-                <x-actions.link-button size="lg" class="flex-1" icon="plus" :href="route('journey.experience.new')" wire:navigate>{{ __('Tambah pengalaman ke-:n', ['n' => $complete_count + 1]) }}</x-actions.link-button>
+                <x-actions.link-button variant="outline" size="lg" :href="route('journey.index')" wire:navigate>{{ __('Peta') }}</x-actions.link-button>
             @endif
+            <x-actions.link-button size="lg" class="flex-1" icon="plus" :href="route('journey.experience.new')" wire:navigate data-sfx="next" data-test="experience-done-add">{{ __('Tambah pengalaman ke-:n', ['n' => $complete_count + 1]) }}</x-actions.link-button>
         </x-ui.cta-bar>
     @else
         @php $optional = (bool) ($question['optional'] ?? false); @endphp
@@ -214,7 +216,7 @@
             @if ($optional)
                 <x-actions.button variant="outline" size="lg" wire:click="skip" data-sfx="skip">{{ __('Nanti') }}</x-actions.button>
             @endif
-            @if (($question['mode'] ?? 'M1') === 'M2')
+            @if (! ($question['no_tidy'] ?? false))
                 <x-actions.button variant="outline" size="lg" icon="sparkles" wire:click="requestTidy" loading="ai.tidy" data-sfx="ai" data-test="request-tidy">
                     <span class="hidden sm:inline">{{ __('Rapikan AI') }}</span><span class="sm:hidden">{{ __('AI') }}</span>
                     <x-ui.diamond-cost class="ml-1" />

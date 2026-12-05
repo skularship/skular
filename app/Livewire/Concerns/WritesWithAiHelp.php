@@ -109,7 +109,13 @@ trait WritesWithAiHelp
         $this->meter_own = $draft->ownText();
         $this->answer_mode = 'self';
         $this->closeAiPanel();
+        $this->afterUsingAiText($draft);
     }
+
+    /**
+     * Hook for screens that do more once the mentee takes an AI text as their base (STAR+L carry-over).
+     */
+    protected function afterUsingAiText(JourneyAiDraft $draft): void {}
 
     /**
      * Hide the AI panel and keep the mentee's own version.

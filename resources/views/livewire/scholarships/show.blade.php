@@ -35,7 +35,7 @@
         </x-actions.link-button>
     </div>
 
-    <section class="sk-grad-ocean relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail">
+    <section class="sk-grad-ocean sk-text-lift relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail">
         <div class="relative h-36 overflow-hidden sm:h-44">
             <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
             <span class="absolute inset-0 bg-brand-teal-deep/30" aria-hidden="true"></span>
@@ -52,7 +52,7 @@
                 @if (filled($scholarship->logo_url))
                     {{-- Keputusan Farhan 2026-12-05: the organiser logo only identifies the scholarship, always with the note below. --}}
                     <span class="mb-3 grid size-14 place-items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm">
-                        <img src="{{ $scholarship->logo_url }}" alt="{{ __('Logo :name', ['name' => $scholarship->scholarship_name]) }}" width="256" height="256" class="max-h-full max-w-full object-contain" data-test="detail-logo">
+                        <img src="{{ $scholarship->logo_url }}" alt="{{ __('Logo :name', ['name' => $scholarship->scholarship_name]) }}" width="256" height="256" class="max-h-full max-w-full object-contain" onerror="this.parentElement.hidden = true" data-test="detail-logo">
                     </span>
                 @endif
                 <h1 class="text-[1.75rem] leading-tight font-black break-words sm:text-4xl">{{ $scholarship->scholarship_name }}</h1>
@@ -165,13 +165,18 @@
                 <x-ui.thinking lines="berkas" scene="scan" :title="__('Lagi kepoin berkas beasiswa ini…')" :note="__('Santai, kamu boleh buka tab lain. Hasilnya tetap kesimpen buat kamu.')" />
             </div>
         @elseif ($documents === [] && $research_status === \App\Contracts\ScholarshipResearchServiceInterface::STATUS_UNVERIFIED)
-            {{-- Revisi 2026-12-05: no accountable source, so no guessed list: the team writes it. --}}
-            <div class="flex items-start gap-3 rounded-[20px] border-2 border-dashed border-brand-teal/30 bg-brand-teal-soft/40 p-4" data-test="research-coming-soon">
-                <span class="grid size-10 shrink-0 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon name="clock" variant="s" class="size-5" /></span>
-                <div>
-                    <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Coming soon: checklist berkasnya lagi disusun tim Skular') }}</p>
-                    <p class="mt-0.5 text-sm text-zinc-600">{{ __('AI kami belum nemu sumber resmi yang bisa dipertanggungjawabkan, jadi kami nggak mau nebak. Sementara, cek situs resminya dulu ya.') }}</p>
+            {{-- Revisi 2026-12-05 malam: the AI is lenient now, so this only shows when it found nothing at all. --}}
+            <div class="flex flex-col gap-3 rounded-[20px] border-2 border-dashed border-brand-teal/30 bg-brand-teal-soft/40 p-4 sm:flex-row sm:items-center sm:justify-between" data-test="research-coming-soon">
+                <div class="flex items-start gap-3">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon name="clock" variant="s" class="size-5" /></span>
+                    <div>
+                        <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Berkasnya belum ketemu') }}</p>
+                        <p class="mt-0.5 text-sm text-zinc-600">{{ __('Situsnya lagi susah dibaca. Coba cari lagi sebentar, atau intip situs resminya dulu ya.') }}</p>
+                    </div>
                 </div>
+                @if ($can_refresh)
+                    <x-actions.button type="button" variant="outline" icon="arrow-path" wire:click="refreshResearch" data-sfx="ai" class="shrink-0">{{ __('Coba cari lagi') }}</x-actions.button>
+                @endif
             </div>
         @elseif ($documents === [])
             <div class="flex flex-col gap-3 rounded-[20px] border-2 border-dashed border-brand-line bg-brand-cream/60 p-4 sm:flex-row sm:items-center sm:justify-between" data-test="research-empty">
@@ -198,11 +203,11 @@
                         @elseif ($sourced_count === count($documents))
                             {{ __('Semua berkas di bawah ketemu di sumber resmi dan sudah dicek ulang (lihat "Cek sumber").') }}
                         @elseif (! $official_source['read'])
-                            {{ __('Situs resminya belum bisa dibaca otomatis, jadi daftar ini perkiraan AI dari data tim dan beasiswa sejenis. Cocokkan dengan situs resminya ya.') }}
+                            {{ __('Situs resminya belum bisa dibaca otomatis, jadi daftar ini disusun AI dari data tim dan berkas yang lazim untuk beasiswa ini. Cocokkan dengan situs resminya ya.') }}
                         @elseif ($sourced_count === 0)
-                            {{ __('Situs resminya terbaca, tapi belum menyebut berkas satu per satu. Daftar ini perkiraan dari beasiswa sejenis.') }}
+                            {{ __('Situs resminya terbaca, tapi belum menyebut berkas satu per satu. Daftar ini berkas yang lazim untuk beasiswa ini.') }}
                         @else
-                            {{ __(':n dari :total berkas ketemu di situs resmi (lihat "Cek sumber"). Sisanya perkiraan dari beasiswa sejenis.', ['n' => $sourced_count, 'total' => count($documents)]) }}
+                            {{ __(':n dari :total berkas ketemu di situs resmi (lihat "Cek sumber"). Sisanya berkas yang lazim untuk beasiswa ini.', ['n' => $sourced_count, 'total' => count($documents)]) }}
                         @endif
                     </span>
                 </div>
@@ -250,13 +255,13 @@
                                 <p x-cloak x-show="example" x-transition.opacity class="mt-2 rounded-xl bg-honey-soft/60 px-3 py-2 text-sm text-zinc-700">{{ $document['example'] }}</p>
                                 <p x-cloak x-show="source" x-transition.opacity class="mt-2 rounded-xl bg-zinc-50 px-3 py-2 text-xs text-zinc-600">
                                     @if (filled($document['source_url']))
-                                        {{ __('Disebut di situs resmi penyelenggara.') }}
+                                        {{ __('Ketemu di sumber resmi penyelenggara.') }}
                                         @if (filled($document['source_quote'] ?? null))
                                             <span class="mt-1 block italic text-zinc-700" data-test="source-quote">"{{ $document['source_quote'] }}"</span>
                                         @endif
                                         <a href="{{ $document['source_url'] }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-teal-deep underline">{{ __('Buka sumbernya') }}</a>
                                     @else
-                                        {{ __('Belum ketemu di situs resmi, jadi diambil dari pola beasiswa sejenis. Pastikan lagi di situs resminya ya.') }}
+                                        {{ __('Belum ketemu di halaman resmi yang terbaca, tapi lazim diminta untuk beasiswa ini. Pastikan lagi di situs resminya ya.') }}
                                     @endif
                                 </p>
                             </div>
@@ -464,13 +469,35 @@
         </div>
     @endif
 
-    {{-- Match: a button first, then the matching animation, then the label and reasons (label only, never a score). --}}
-    @if (! $match && $can_match)
+    {{-- Match: a button first, then a short matching animation, then the label and reasons (label only, never a score).
+         Revisi 2026-12-05: the result is computed with the page and only revealed in the browser after the animation,
+         so it never waits behind a running AI research request ("ga selesai-selesai"). checkMatch() only remembers it. --}}
+    @if ($can_match && $match)
+        @php
+            $tier_variant = match ($match->tier->getColor()) {
+                'success' => 'success',
+                'warning' => 'warning',
+                default => 'info',
+            };
+        @endphp
         <div
-            x-data="{ matching: false, async match() { this.matching = true; window.skularSfx?.play?.('ai'); await new Promise((resolve) => setTimeout(resolve, {{ (int) config('loading.matching_ms', 6000) }})); window.sessionStorage.setItem('skular.match.congrats', '1'); await $wire.checkMatch(); } }"
-            data-test="match-gate"
+            x-data="{
+                revealed: @js($show_match),
+                matching: false,
+                match() {
+                    this.matching = true;
+                    window.skularSfx?.play?.('ai');
+                    setTimeout(() => {
+                        this.matching = false;
+                        this.revealed = true;
+                        this.$nextTick(() => this.$refs.tier && window.skularCongrats?.(this.$refs.tier));
+                        $wire.checkMatch();
+                    }, {{ (int) config('loading.matching_ms', 2500) }});
+                },
+            }"
+            data-test="match-area"
         >
-            <div x-show="! matching" class="flex flex-col gap-3 rounded-[22px] border-2 border-brand-line bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div x-show="! revealed && ! matching" @class(['flex flex-col gap-3 rounded-[22px] border-2 border-brand-line bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between', 'hidden' => $show_match]) data-test="match-gate">
                 <div class="flex items-center gap-3">
                     <x-ui.icon-badge icon="sparkles" tone="teal" />
                     <div>
@@ -483,49 +510,45 @@
             <div x-cloak x-show="matching">
                 <x-ui.matching :chips="$match_chips" :name="$scholarship->scholarship_name" />
             </div>
+            <div x-show="revealed" @if (! $show_match) x-cloak @endif data-test="{{ $show_match ? 'match-result-shown' : 'match-result-ready' }}">
+            <x-ui.card class="flex flex-col gap-4" data-test="match-reasons">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <x-ui.icon-badge icon="sparkles" tone="teal" />
+                        <h2 class="text-lg font-black text-brand-ink">{{ __('Kecocokan dengan profilmu') }}</h2>
+                    </div>
+
+                    <x-ui.pill :variant="$tier_variant" icon="sparkles" class="sk-congrats-target" x-ref="tier">{{ $match->tier->label() }}</x-ui.pill>
+                </div>
+
+                <ul class="grid gap-2 sm:grid-cols-2">
+                    @foreach ($match->reasons as $reason)
+                        <li class="flex items-start gap-2 rounded-2xl bg-zinc-50 px-4 py-3 text-sm">
+                            <x-icons.app-icon
+                                :name="$reason->satisfied ? 'check-circle' : 'exclamation-triangle'"
+                                class="mt-0.5 size-4 shrink-0 {{ $reason->satisfied ? 'text-emerald-500' : 'text-amber-500' }}"
+                            />
+
+                            <div>
+                                <span class="text-zinc-500">{{ $reason->label }}:</span>
+                                <span class="text-zinc-700">{{ $reason->detail }}</span>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            </x-ui.card>
+            </div>
         </div>
-    @elseif (! $match)
+    @elseif ($can_match)
+        <div class="flex items-center gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4" data-test="match-out-of-scope">
+            <x-icons.app-icon name="information-circle" class="size-5 shrink-0 text-zinc-400" />
+            <p class="text-sm text-zinc-600">{{ __('Beasiswa ini di luar jenjang di Profil Diri-mu, jadi kecocokannya belum bisa dicek.') }}</p>
+        </div>
+    @else
         <div class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="match-need-profile">
             <p class="text-sm text-zinc-600">{{ __('Lengkapi Profil Diri dulu biar kecocokanmu bisa dicek.') }}</p>
             <x-actions.link-button :href="route('profile.self')" wire:navigate variant="outline" iconTrailing="arrow-right">{{ __('Lengkapi profil') }}</x-actions.link-button>
         </div>
-    @endif
-
-    @if ($match)
-        @php
-            $tier_variant = match ($match->tier->getColor()) {
-                'success' => 'success',
-                'warning' => 'warning',
-                default => 'info',
-            };
-        @endphp
-
-        <x-ui.card class="flex flex-col gap-4" data-test="match-reasons">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <x-ui.icon-badge icon="sparkles" tone="teal" />
-                    <h2 class="text-lg font-black text-brand-ink">{{ __('Kecocokan dengan profilmu') }}</h2>
-                </div>
-
-                <x-ui.pill :variant="$tier_variant" icon="sparkles" class="sk-congrats-target" x-data x-init="if (window.sessionStorage.getItem('skular.match.congrats') === '1') { window.sessionStorage.removeItem('skular.match.congrats'); $nextTick(() => window.skularCongrats?.($el)); }">{{ $match->tier->label() }}</x-ui.pill>
-            </div>
-
-            <ul class="grid gap-2 sm:grid-cols-2">
-                @foreach ($match->reasons as $reason)
-                    <li class="flex items-start gap-2 rounded-2xl bg-zinc-50 px-4 py-3 text-sm">
-                        <x-icons.app-icon
-                            :name="$reason->satisfied ? 'check-circle' : 'exclamation-triangle'"
-                            class="mt-0.5 size-4 shrink-0 {{ $reason->satisfied ? 'text-emerald-500' : 'text-amber-500' }}"
-                        />
-
-                        <div>
-                            <span class="text-zinc-500">{{ $reason->label }}:</span>
-                            <span class="text-zinc-700">{{ $reason->detail }}</span>
-                        </div>
-                    </li>
-                @endforeach
-            </ul>
-        </x-ui.card>
     @endif
 
     @if ($scholarship->hasKeyBenefits())

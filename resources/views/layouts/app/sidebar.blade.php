@@ -74,7 +74,7 @@
                     <x-navigation.user-menu :show-name="false" />
                 </header>
 
-                <main data-page-root data-auto-reveal class="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:p-8 lg:pt-5">
+                <main data-page-root data-auto-reveal class="min-w-0 flex-1 overflow-x-clip px-4 pt-6 pb-28 sm:px-6 lg:p-8 lg:pt-5">
                     @if (request()->routeIs('journey.*', 'jalur.*'))
                         {{-- Ambience zone (revisi 2026-12-05): the calm music only plays inside the langkah pages. --}}
                         <span hidden data-ambient-zone></span>

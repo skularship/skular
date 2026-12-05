@@ -5,7 +5,8 @@
  * the Diamond shop (extra AI help, private event seat, private coaching). Every balance change goes through
  * CoinServiceInterface on the server; code and tables keep the "coin" names (users.coin_balance, coin_transactions).
  *
- * Pricing is abstract on purpose (keputusan Farhan 2026-12-08): the UI never shows a rupiah-per-Diamond rate. Packs
+ * Pricing is abstract on purpose (keputusan Farhan 2026-12-08): the UI never shows a rupiah-per-Diamond rate (since
+ * 2026-12-05 it may show the volume discount "Hemat N%" of the custom amount, see 'custom'). Packs
  * live in the products table (products.coin_amount). Since 2026-12-05 the internal rate is Rp67,5 per Diamond
  * (migration 2026_12_10_120000): Rp9.900 = 146, Rp24.900 = 368, Rp49.900 = 739, Rp99.900 = 1.480. Check costs before
  * changing packs or shop prices: Midtrans fee per method, tax, the coach's fee per session, and the AI cost of the
@@ -19,6 +20,7 @@ return [
     'rate_log' => [
         ['date' => '2026-12-08', 'rate_idr' => 113.0, 'note' => 'Paket Diamond pertama: Rp9.900 = 88 sampai Rp99.900 = 1.088 (sekitar Rp92-113 per Diamond).'],
         ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Keputusan Farhan: 1 Diamond = Rp67,5. Harga paket tetap, jumlah Diamond dinaikkan (146 / 368 / 739 / 1.480).'],
+        ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Isi Diamond sesukamu + diskon volume 5/10/15/20% mulai 300/750/1.500/3.000 Diamond; isi paket mengikuti kurva yang sama (388 / 821 / 1.741).'],
         ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Tambah paket receh Rp5.000 (74 Diamond) dan Rp15.000 (222 Diamond) agar mentee bisa jajan receh Rp5rb-Rp25rb.'],
     ],
 
@@ -42,6 +44,30 @@ return [
     // Revisi 2026-12-05 (Farhan): a mentee whose report (Laporkan / Bantuan) is marked fixed gets this many Diamond,
     // once per ticket (reference support_ticket:{id}:fixed, SupportTicketService::updateStatus()).
     'report_fixed_reward' => 1,
+
+    // Isi Diamond sesukamu (keputusan Farhan 2026-12-05): the mentee picks any amount with a slider or a number. One
+    // Diamond is worth rate_idr at the base; bigger amounts get the volume discount of the highest tier reached
+    // ("makin banyak, makin murah"). Price = ceil(diamonds x rate x (100 - discount) / 100 / round_to) x round_to,
+    // always recalculated on the server (PricingService::coinQuote()). The fixed packs follow the same curve
+    // (migration 2026_12_12_110000) so a pack is never dearer than the same amount picked by hand.
+    'custom' => [
+        'enabled' => true,
+        // Product row the custom orders are attached to (not listed as a pack).
+        'product_code' => 'diamond_custom',
+        // Smallest amount: about Rp5.000, the smallest pack (Midtrans fees eat smaller payments).
+        'min' => 74,
+        'max' => 15000,
+        'round_to' => 100,
+        // Volume discount (percent) from this many Diamond; highest tier reached wins.
+        'tiers' => [
+            ['from' => 300, 'discount' => 5],
+            ['from' => 750, 'discount' => 10],
+            ['from' => 1500, 'discount' => 15],
+            ['from' => 3000, 'discount' => 20],
+        ],
+        // Quick picks shown under the slider.
+        'presets' => [100, 300, 750, 1500, 3000],
+    ],
 
     // Tag shown on each pack in Toko, cheapest first (never a rate or a "bonus" number).
     'pack_tags' => ['Receh', 'Starter', 'Pas buat coba', 'Paling laris', 'Favorit', 'Paling hemat'],

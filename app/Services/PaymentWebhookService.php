@@ -272,9 +272,10 @@ class PaymentWebhookService implements PaymentWebhookServiceInterface
             $order->paid_at = now();
             $order->save();
 
-            // A Koin Skular pack credits the wallet once per order (reference order:{id}); a plan activates Pro.
+            // A Diamond order credits the wallet once per order (reference order:{id}): the hand-picked amount stored
+            // on the order, else the pack's amount. A plan activates Pro.
             if ($order->product->isCoinPack()) {
-                app(CoinServiceInterface::class)->credit($order->user, (int) $order->product->coin_amount, 'topup', 'order:'.$order->id);
+                app(CoinServiceInterface::class)->credit($order->user, (int) ($order->coin_amount ?? $order->product->coin_amount), 'topup', 'order:'.$order->id);
             } else {
                 $this->subscriptions->activate($order->user, $order->product, $order->paid_at);
             }

@@ -166,6 +166,48 @@ class CheckoutService implements CheckoutServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function startCustomCoins(User $user, int $diamonds, bool $reuse_pending = true): Order
+    {
+        $quote = $this->pricing->coinQuote($diamonds);
+        $product = $this->pricing->product((string) config('coins.custom.product_code', 'diamond_custom'));
+
+        if ($quote === null || $product === null) {
+            throw PaymentException::customDiamondUnavailable();
+        }
+
+        $this->tracker->track(ActivityName::CheckoutStarted, ['product' => $product->code, 'diamonds' => $diamonds], $user);
+
+        $reusable = ! $reuse_pending ? null : Order::query()
+            ->where('user_id', $user->id)
+            ->where('product_id', $product->id)
+            ->where('coin_amount', $diamonds)
+            ->where('amount', $quote['price'])
+            ->where('status', OrderStatus::Pending)
+            ->whereNotNull('snap_token')
+            ->where('created_at', '>=', now()->subMinutes(self::REUSE_MINUTES))
+            ->latest('id')
+            ->first();
+
+        if ($reusable instanceof Order) {
+            return $reusable;
+        }
+
+        $order = Order::query()->create([
+            'order_id' => 'SKL-'.now()->format('ymd').'-'.Str::upper(Str::random(8)),
+            'user_id' => $user->id,
+            'product_id' => $product->id,
+            'amount' => $quote['price'],
+            'discount_amount' => 0,
+            'coin_amount' => $diamonds,
+            'status' => OrderStatus::Pending,
+        ]);
+
+        return $this->withSnapToken($order, $user, $product);
+    }
+
+    /**
      * Ask Midtrans for the Snap token of a new order; a failure marks the order failed.
      *
      * @throws PaymentException When Midtrans cannot start the payment.

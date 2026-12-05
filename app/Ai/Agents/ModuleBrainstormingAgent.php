@@ -2,6 +2,7 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\ControlsReasoning;
 use App\Data\PracticeFieldData;
 use App\Enums\PracticeFieldType;
 use App\Models\Module;
@@ -10,6 +11,7 @@ use App\Models\Scholarship;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Promptable;
 
@@ -21,8 +23,9 @@ use Laravel\Ai\Promptable;
  * answers into a helpful, honest draft structure.
  */
 #[Timeout(25)]
-class ModuleBrainstormingAgent implements Agent, HasStructuredOutput
+class ModuleBrainstormingAgent implements Agent, HasProviderOptions, HasStructuredOutput
 {
+    use ControlsReasoning;
     use Promptable;
 
     /**

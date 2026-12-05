@@ -3,11 +3,11 @@
 @props(['cost' => null])
 
 @php
-    $cost ??= (int) config('journey.ai.diamond_cost', 1);
+    $cost ??= (int) config('journey.ai.diamond_cost', 3);
 @endphp
 
 @if ($cost > 0)
     <span {{ $attributes->class('inline-flex items-center gap-0.5 rounded-full bg-white/85 px-1.5 py-0.5 text-[11px] leading-none font-extrabold text-sky-ink ring-1 ring-sky/25') }} title="{{ __(':n Diamond', ['n' => $cost]) }}" data-test="ai-diamond-cost">
-        <x-icons.diamond class="size-3.5" /><span class="num">{{ $cost }}</span>
+        <x-icons.diamond class="size-3.5" :glint="false" /><span class="num">{{ $cost }}</span>
     </span>
 @endif

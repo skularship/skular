@@ -35,4 +35,19 @@ interface PricingServiceInterface
      * @return Collection<int, Product>
      */
     public function coinPacks(): Collection;
+
+    /**
+     * Price a hand-picked amount of Diamond with the volume discount (config coins.custom), or null when the custom
+     * amount is switched off or out of range.
+     *
+     * @return array{diamonds: int, price: int, normal_price: int, discount_percent: int}|null
+     */
+    public function coinQuote(int $diamonds): ?array;
+
+    /**
+     * Get the custom-amount settings the Toko slider needs (same numbers the server prices with).
+     *
+     * @return array{enabled: bool, min: int, max: int, rate: float, round_to: int, tiers: list<array{from: int, discount: int}>, presets: list<int>}
+     */
+    public function coinCustomSettings(): array;
 }

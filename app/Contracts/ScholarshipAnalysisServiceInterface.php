@@ -22,4 +22,13 @@ interface ScholarshipAnalysisServiceInterface
      * @return bool True when the scholarship has special steps afterwards.
      */
     public function analyze(Scholarship $scholarship): bool;
+
+    /**
+     * Rebuild the AI steps of a "Hanya informasi" scholarship from the selection stages its research just found
+     * (revisi 2026-12-05 malam). Steps the team wrote are never touched: nothing happens when any step is not from
+     * the AI, when the scholarship is "Sudah dipelajari", or when the research found no stages.
+     *
+     * @return bool True when the steps were (re)built from the research.
+     */
+    public function syncFromResearch(Scholarship $scholarship): bool;
 }

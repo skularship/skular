@@ -2,6 +2,7 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\ControlsReasoning;
 use App\Data\PracticeFieldData;
 use App\Models\Module;
 use App\Models\PracticeForm;
@@ -9,6 +10,7 @@ use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Promptable;
 
@@ -16,8 +18,9 @@ use Laravel\Ai\Promptable;
  * Learning evaluator that grades a practice submission against the module rubric.
  */
 #[Timeout(self::TIMEOUT_SECONDS)]
-class PracticeFeedbackAgent implements Agent, HasStructuredOutput
+class PracticeFeedbackAgent implements Agent, HasProviderOptions, HasStructuredOutput
 {
+    use ControlsReasoning;
     use Promptable;
 
     /**

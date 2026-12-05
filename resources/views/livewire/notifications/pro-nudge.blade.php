@@ -1,4 +1,4 @@
-{{-- Pro nudge pop-up (App\Livewire\Notifications\ProNudge, revisi 2026-12-07), non-Pro mentees only, never on Toko.
+{{-- Pro nudge pop-up (App\Livewire\Notifications\ProNudge, revisi 2026-12-07), non-Pro mentees only, never on Toko, profiling or a timed test runner. It sits above the report button (quick-report) and waits while a guided tour is open.
      The browser keeps the clock in localStorage (skular.nudge.last) so the interval survives page changes, and asks
      after a full-screen celebration closes (skular:celebrate-closed, i.e. a finished step). The code, its percent and
      expiry come from the server. Data: $offer, $active, $interval_ms. --}}
@@ -10,7 +10,9 @@
             tick() {
                 const last = Number(localStorage.getItem('skular.nudge.last') || 0);
                 if (! last) { localStorage.setItem('skular.nudge.last', String(Date.now())); return; }
-                if (Date.now() - last >= this.every && document.visibilityState === 'visible') {
+                // QC 2026-12-05: never on top of a guided tour (it waits for the next tick instead).
+                const touring = Array.from(document.querySelectorAll('[data-test=product-tour]')).some((tour) => tour.getClientRects().length > 0);
+                if (Date.now() - last >= this.every && document.visibilityState === 'visible' && ! touring) {
                     localStorage.setItem('skular.nudge.last', String(Date.now()));
                     $wire.nudge('timer');
                 }
@@ -19,14 +21,14 @@
                 navigator.clipboard?.writeText(code).then(() => { this.copied = true; setTimeout(() => this.copied = false, 1800); });
             },
         }"
-        x-init="tick(); const timer = setInterval(() => tick(), 15000); document.addEventListener('livewire:navigating', () => clearInterval(timer), { once: true })"
+        x-init="setTimeout(() => tick(), 3000); const timer = setInterval(() => tick(), 15000); document.addEventListener('livewire:navigating', () => clearInterval(timer), { once: true })"
         x-on:skular:celebrate-closed.window="localStorage.setItem('skular.nudge.last', String(Date.now())); setTimeout(() => $wire.nudge('step'), 700)"
     @endif
     data-test="pro-nudge"
 >
     @if ($active && $offer)
         <aside
-            class="sk-pop-in fixed end-3 bottom-24 z-40 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-[24px] bg-navy text-white shadow-[0_6px_0_var(--color-brand-line),0_24px_60px_-20px_rgb(9_9_11/0.5)] lg:end-6 lg:bottom-6"
+            class="sk-pop-in fixed end-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+9rem)] z-40 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-[24px] bg-navy text-white shadow-[0_6px_0_var(--color-brand-line),0_24px_60px_-20px_rgb(9_9_11/0.5)] lg:end-6 lg:bottom-[5.5rem]"
             role="dialog"
             aria-label="{{ __('Diskon Pro buat kamu') }}"
             wire:key="nudge-{{ $offer['code'] }}"

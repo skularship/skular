@@ -11,7 +11,8 @@ use Livewire\Component;
 
 /**
  * Small "Tampilan" card (revisi 2026-12-05) used in Pengaturan and on the Profil Diri page: a three-stop slider
- * for the text size (Kecil, Sedang, Besar; applied at once on <html data-density>) and the "Tur otomatis" switch.
+ * for the text size (Kecil, Sedang, Besar; applied at once on <html data-density>), the "Tur otomatis" switch and
+ * (revisi 2026-12-05) the "Banner promo" switch.
  */
 class DisplayPreferences extends Component
 {
@@ -26,6 +27,11 @@ class DisplayPreferences extends Component
     public bool $tours_enabled = true;
 
     /**
+     * Whether promo banners and the Pro offer pop-up show.
+     */
+    public bool $promo_banner_enabled = true;
+
+    /**
      * Load the stored preferences.
      */
     public function mount(): void
@@ -34,6 +40,7 @@ class DisplayPreferences extends Component
 
         $this->density = UiDensity::forUser($user);
         $this->tours_enabled = $user->tours_enabled !== false;
+        $this->promo_banner_enabled = $user->promo_banner_enabled !== false;
     }
 
     /**
@@ -57,6 +64,17 @@ class DisplayPreferences extends Component
     public function updatedToursEnabled(bool $value, UserPreferenceServiceInterface $preferences): void
     {
         $preferences->setToursEnabled($this->user(), $value);
+    }
+
+    /**
+     * Save the promo banner switch; the page reloads its banners on the next navigation.
+     *
+     * @param  bool  $value  Posted switch value.
+     */
+    public function updatedPromoBannerEnabled(bool $value, UserPreferenceServiceInterface $preferences): void
+    {
+        $preferences->setPromoBannerEnabled($this->user(), $value);
+        $this->dispatch('promo-banner-toggled', enabled: $value);
     }
 
     /**

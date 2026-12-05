@@ -2,11 +2,13 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\ControlsReasoning;
 use App\Models\TryoutQuestion;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Promptable;
 
@@ -16,8 +18,9 @@ use Laravel\Ai\Promptable;
  * rewrites the essay. Model and provider come from config/ai.php only.
  */
 #[Timeout(self::TIMEOUT_SECONDS)]
-class WritingAssessmentAgent implements Agent, HasStructuredOutput
+class WritingAssessmentAgent implements Agent, HasProviderOptions, HasStructuredOutput
 {
+    use ControlsReasoning;
     use Promptable;
 
     /**

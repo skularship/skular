@@ -65,7 +65,7 @@ class Hub extends Component
                 continue;
             }
 
-            [$note, $example, $grad, $tag] = $copy[$exam->value] ?? [__('Simulasi lengkap dengan timer.'), '', 'sk-grad-ocean', __('Try Out')];
+            [$note, $example, $grad, $tag] = $copy[$exam->value];
             $count = (int) ($packages[$exam->value] ?? 0);
 
             $cards[] = [

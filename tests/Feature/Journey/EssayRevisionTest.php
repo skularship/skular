@@ -124,7 +124,7 @@ test('switching back to blocks keeps both texts', function () {
 });
 
 test('the essay editor is Pro: a free mentee sees a sample under the cloud and cannot send anything', function () {
-    config(['plans.free.essay' => false]);
+    config(['plans.free.essay' => false, 'pricing.enabled' => true]);
     $user = essayMentee();
     $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $user->id]);
 

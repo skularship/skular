@@ -38,6 +38,9 @@ const VARIANTS = ['up', 'scale', 'left', 'blur', 'right'];
 /** Elements already armed once (a morph may strip their classes; do not re-hide them). @type {WeakSet<Element>} */
 const armed = new WeakSet();
 
+/** Elements auto-reveal measured and left alone (containers, too big/small). @type {WeakSet<Element>} */
+const skipped = new WeakSet();
+
 /** @type {IntersectionObserver|null} */
 let revealObserver = null;
 
@@ -133,20 +136,34 @@ function scanAutoReveal(root) {
 
     const viewport = window.innerHeight;
     const candidates = Array.from(root.querySelectorAll(AUTO_CANDIDATES)).filter((element) => {
-        if (armed.has(element) || element.closest('[data-no-reveal], .fixed, .sticky, [role="dialog"], .sk-rise, .sk-pop')) {
+        if (armed.has(element) || skipped.has(element)) {
+            return false;
+        }
+
+        if (element.closest('[data-no-reveal], .fixed, .sticky, [role="dialog"], .sk-rise, .sk-pop')) {
+            skipped.add(element);
+
             return false;
         }
 
         const rect = element.getBoundingClientRect();
+        const fits = rect.height > 24 && rect.height < viewport * 1.15 && rect.width > 60;
 
-        return rect.height > 24 && rect.height < viewport * 1.15 && rect.width > 60;
+        // Revisi 2026-12-05 (perf): an element measured once with a real size is never measured again, so later
+        // scans (after Livewire updates) only read layout for new elements. Hidden ones (0 height) are retried.
+        if (!fits && rect.height > 0) {
+            skipped.add(element);
+        }
+
+        return fits;
     });
 
     // The deepest matches win, so cards inside a grid can come in one after another.
     const leaves = candidates.filter((element) => !candidates.some((other) => other !== element && element.contains(other)));
+    const leafSet = new Set(leaves);
 
     leaves.forEach((element, index) => {
-        const siblings = element.parentElement ? Array.from(element.parentElement.children).filter((child) => leaves.includes(child)) : [];
+        const siblings = element.parentElement ? Array.from(element.parentElement.children).filter((child) => leafSet.has(child)) : [];
         const order = Math.max(0, siblings.indexOf(element));
         const variant = siblings.length > 2 ? (index % 2 ? 'scale' : 'up') : VARIANTS[index % VARIANTS.length];
         arm(element, variant, order % 5);
@@ -175,7 +192,13 @@ function initAutoReveal() {
 
     window.setTimeout(() => window.requestAnimationFrame(() => scanAutoReveal(root)), 80);
 
-    autoRevealMutations = new MutationObserver(() => {
+    autoRevealMutations = new MutationObserver((records) => {
+        // Revisi 2026-12-05 (perf): text-only changes (x-text on a slider, a ticking timer) never add cards, so they
+        // do not trigger a scan with layout reads.
+        if (!records.some((record) => Array.from(record.addedNodes).some((node) => node.nodeType === Node.ELEMENT_NODE))) {
+            return;
+        }
+
         window.clearTimeout(autoRevealTimer);
         autoRevealTimer = window.setTimeout(() => scanAutoReveal(root), 160);
     });
@@ -376,8 +399,13 @@ document.addEventListener('alpine:init', () => {
             }
         };
 
+        // Revisi 2026-12-05 (perf): the box is measured once per hover, not on every pointer move (each read after
+        // the tilt's own style writes forced a layout).
+        /** @type {DOMRect|null} */
+        let rect = null;
+
         const move = (event) => {
-            const rect = element.getBoundingClientRect();
+            rect ??= element.getBoundingClientRect();
 
             if (rect.width === 0 || rect.height === 0) {
                 return;
@@ -385,12 +413,17 @@ document.addEventListener('alpine:init', () => {
 
             targetX = Math.max(-0.5, Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5));
             targetY = Math.max(-0.5, Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5));
-            hovering = true;
-            element.style.setProperty('--glare', isHolo ? '0.95' : '0.6');
+
+            if (!hovering) {
+                hovering = true;
+                element.style.setProperty('--glare', isHolo ? '0.95' : '0.6');
+            }
+
             ensureFrame();
         };
 
         const leave = () => {
+            rect = null;
             hovering = false;
             targetX = 0;
             targetY = 0;

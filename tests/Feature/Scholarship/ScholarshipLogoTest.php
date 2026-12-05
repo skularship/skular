@@ -117,7 +117,10 @@ test('mentees see the logo on the card and the detail page, always with the not-
     $scholarship->forceFill(['logo_path' => 'scholarship-logos/1-abc.png', 'logo_source' => 'ai', 'logo_fetched_at' => now()])->save();
     $logo_html = 'src="'.Storage::disk('public')->url('scholarship-logos/1-abc.png').'"';
 
+    // The list starts on the mentee's profile filters; the factory scholarship may be for another jenjang.
     Livewire::actingAs($mentee)->test(Index::class)
+        ->set('level', '')
+        ->set('scope', '')
         ->set('include_closed', true)
         ->assertSeeHtml($logo_html)
         ->assertSeeHtml('data-test="scholarship-logo-disclaimer"')
