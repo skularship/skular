@@ -553,10 +553,10 @@
     @endif
 
     @if (filled($scholarship->note))
-        <x-ui.card variant="teal" class="flex flex-col gap-2">
-            <h2 class="text-lg font-black text-brand-ink">{{ __('Catatan') }}</h2>
+        {{-- Revisi 2026-12-05: folded by default, so the page stays clean. --}}
+        <x-ui.fold :title="__('Catatan')" icon="document-text" tone="ocean" data-test="scholarship-note">
             <p class="text-sm leading-relaxed whitespace-pre-line text-zinc-600">{{ $scholarship->note }}</p>
-        </x-ui.card>
+        </x-ui.fold>
     @endif
 
     {{-- "Informasi Tidak Akurat?": mentees flag wrong data; admins review it in Filament (ScholarshipInfoReports). --}}
