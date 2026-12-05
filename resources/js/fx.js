@@ -25,6 +25,9 @@ let followed = null;
 /** @type {number} */
 let followFrame = 0;
 
+/** Last pointer position seen by the follow effect. @type {{x: number, y: number}} */
+let lastPointer = { x: 0, y: 0 };
+
 /**
  * Whether the device has a fine pointer (mouse/trackpad).
  *
@@ -73,22 +76,30 @@ const onPointerMove = (event) => {
         return;
     }
 
-    const rect = element.getBoundingClientRect();
-
-    if (rect.width > MAX_FOLLOW.w || rect.height > MAX_FOLLOW.h) {
-        return;
-    }
-
-    element.classList.add('sk-fx-follow');
+    lastPointer = { x: event.clientX, y: event.clientY };
 
     if (followFrame !== 0) {
         return;
     }
 
+    // Revisi 2026-12-05 (perf): layout is read once per frame inside the frame callback, not on every pointer event.
     followFrame = window.requestAnimationFrame(() => {
         followFrame = 0;
-        const x = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-        const y = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        const element = followed;
+
+        if (element === null) {
+            return;
+        }
+
+        const rect = element.getBoundingClientRect();
+
+        if (rect.width > MAX_FOLLOW.w || rect.height > MAX_FOLLOW.h) {
+            return;
+        }
+
+        element.classList.add('sk-fx-follow');
+        const x = (lastPointer.x - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const y = (lastPointer.y - (rect.top + rect.height / 2)) / (rect.height / 2);
         const reach = Math.min(7, Math.max(3, rect.width / 22));
 
         element.style.setProperty('--fx-tx', `${(x * reach).toFixed(2)}px`);

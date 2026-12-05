@@ -35,7 +35,7 @@
         </x-actions.link-button>
     </div>
 
-    <section class="sk-grad-ocean relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail">
+    <section class="sk-grad-ocean sk-text-lift relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail">
         <div class="relative h-36 overflow-hidden sm:h-44">
             <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
             <span class="absolute inset-0 bg-brand-teal-deep/30" aria-hidden="true"></span>

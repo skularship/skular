@@ -1,9 +1,10 @@
 {{-- Diamond Skular (revisi 2026-12-08): a brilliant-cut gem drawn from brand teal tokens, one tone per facet so it reads
      as cut glass at any size, plus a small glint that twinkles (.sk-diamond__glint, off under reduced motion).
+     Revisi 2026-12-05 (perf): the facet gleam only runs on glinting diamonds ([data-gleam]) and pauses off screen.
      Props: glint (bool, default true). Size it with a class, e.g. <x-icons.diamond class="size-5" />. --}}
 @props(['glint' => true])
 
-<svg viewBox="0 0 32 32" aria-hidden="true" {{ $attributes->class(['sk-diamond shrink-0']) }}>
+<svg viewBox="0 0 32 32" aria-hidden="true" @if ($glint) data-gleam @endif {{ $attributes->class(['sk-diamond shrink-0']) }}>
     <polygon class="sk-diamond__facet" style="--f-delay: 0s" points="3,12 9,5 12,12" fill="var(--color-brand-teal-light)" />
     <polygon class="sk-diamond__facet" style="--f-delay: 0.18s" points="9,5 16,5 12,12" fill="var(--color-brand-teal-soft)" />
     <polygon class="sk-diamond__facet" style="--f-delay: 0.36s" points="12,12 16,5 20,12" fill="#fff" />
