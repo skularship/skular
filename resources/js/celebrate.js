@@ -48,18 +48,12 @@ function render(data) {
     rays.className = 'sk-celebrate__rays';
     const burst = document.createElement('div');
     burst.className = 'sk-celebrate__burst';
-    overlay.append(rays, burst);
+    const burst2 = document.createElement('div');
+    burst2.className = 'sk-celebrate__burst sk-celebrate__burst--secondary';
+    overlay.append(rays, burst, burst2);
 
-    for (let i = 0; i < 36; i += 1) {
-        const bit = document.createElement('span');
-        bit.className = 'sk-celebrate__bit';
-        bit.style.left = `${(i * 37) % 100}%`;
-        bit.style.setProperty('--d', `${(i % 9) * 0.09}s`);
-        bit.style.setProperty('--x', `${((i * 53) % 160) - 80}px`);
-        bit.style.setProperty('--r', `${(i * 97) % 720}deg`);
-        bit.style.backgroundColor = `var(${BITS[i % BITS.length]})`;
-        overlay.appendChild(bit);
-    }
+    // 3D-projected physics confetti cannons (auto-disabled under prefers-reduced-motion).
+    window.skularParticles?.celebrateBurst?.({ count: 64, colors: BITS });
 
     const card = document.createElement('div');
     card.className = 'sk-celebrate__card';

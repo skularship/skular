@@ -279,11 +279,13 @@ document.addEventListener('alpine:init', () => {
             );
             const inner = exit(anchor);
             const edge = Math.max(inner + 1, exit(card));
+            const nx = Math.max(-0.5, Math.min(0.5, (x - card.left) / Math.max(1, card.width) - 0.5));
+            const ny = Math.max(-0.5, Math.min(0.5, (y - card.top) / Math.max(1, card.height) - 0.5));
 
-            this.apply(Math.min(1, Math.max(0, (edge - distance) / (edge - inner))));
+            this.apply(Math.min(1, Math.max(0, (edge - distance) / (edge - inner))), nx, ny);
         },
 
-        apply(progress) {
+        apply(progress, nx = 0, ny = 0) {
             this.progress = progress;
             window.cancelAnimationFrame(this.frame);
             this.frame = window.requestAnimationFrame(() => {
@@ -291,6 +293,10 @@ document.addEventListener('alpine:init', () => {
                 const overlay = this.overlay();
                 overlay?.style.setProperty('--p', progress.toFixed(3));
                 overlay?.style.setProperty('--pe', eased.toFixed(3));
+                overlay?.style.setProperty('--peek-rx', `${(-ny * 8 * eased).toFixed(2)}deg`);
+                overlay?.style.setProperty('--peek-ry', `${(nx * 8 * eased).toFixed(2)}deg`);
+                overlay?.style.setProperty('--mx', `${((nx + 0.5) * 100).toFixed(1)}%`);
+                overlay?.style.setProperty('--my', `${((ny + 0.5) * 100).toFixed(1)}%`);
                 overlay?.classList.toggle('is-live', progress >= 0.5);
                 this.card().style.opacity = String(Math.max(0, 1 - progress * 1.4).toFixed(3));
             });

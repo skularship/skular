@@ -12,6 +12,18 @@
             const id = Date.now() + Math.random();
             this.gains.push({ id, text: '+' + amount + ' ' + unit });
             setTimeout(() => this.gains = this.gains.filter((g) => g.id !== id), 1600);
+            const rect = this.$el.getBoundingClientRect();
+            window.skularParticles?.burst?.({
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2,
+                count: unit === 'Diamond' ? 26 : 16,
+                speed: 320,
+                life: 1.4,
+                colors: unit === 'Diamond'
+                    ? ['--color-brand-teal-light', '--color-brand-teal', '#fff']
+                    : ['--color-brand-amber', '--color-brand-orange', '--color-brand-gold'],
+                shapes: ['diamond', 'circle'],
+            });
         },
     }"
     x-init="

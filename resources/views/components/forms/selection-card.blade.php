@@ -49,7 +49,7 @@
 
     $icon_classes = 'flex shrink-0 items-center justify-center rounded-xl bg-brand-cream-deep text-brand-teal transition duration-200 ease-out group-data-[selected=true]:bg-brand-gold group-data-[selected=true]:text-brand-ink motion-reduce:transition-none';
 
-    $title_classes = 'block font-display text-[0.9375rem] font-bold text-zinc-800 transition-colors duration-200 group-data-[selected=true]:text-brand-ink';
+    $title_classes = 'block break-words font-display text-[0.9375rem] leading-snug font-bold text-zinc-800 transition-colors duration-200 group-data-[selected=true]:text-brand-ink';
 
     $description_classes = 'mt-0.5 block text-xs leading-relaxed text-zinc-500 transition-colors duration-200 group-data-[selected=true]:text-brand-ink/75';
 

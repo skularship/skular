@@ -325,29 +325,88 @@ document.addEventListener('alpine:init', () => {
         });
     });
 
-    Alpine.directive('tilt', (element, { expression }, { cleanup }) => {
+    Alpine.directive('tilt', (element, { value, expression }, { cleanup }) => {
         if (prefersReducedMotion() || isTouch()) {
             return;
         }
 
-        const max = Math.min(Number(expression) || 4, 4);
-        element.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        const max = Math.min(Math.max(Number(expression) || 7, 2), 14);
+        const isHolo = value === 'holo';
+        element.classList.add('sk-tilt');
+
+        if (isHolo) {
+            element.classList.add('sk-tilt--holo');
+        }
+
+        let targetX = 0;
+        let targetY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let hovering = false;
+        let frame = 0;
+
+        const render = () => {
+            currentX += (targetX - currentX) * 0.16;
+            currentY += (targetY - currentY) * 0.16;
+
+            element.style.setProperty('--rx', `${(-currentY * max).toFixed(2)}deg`);
+            element.style.setProperty('--ry', `${(currentX * max).toFixed(2)}deg`);
+            element.style.setProperty('--mx', `${((currentX + 0.5) * 100).toFixed(1)}%`);
+            element.style.setProperty('--my', `${((currentY + 0.5) * 100).toFixed(1)}%`);
+
+            const settled = !hovering && Math.abs(currentX) < 0.002 && Math.abs(currentY) < 0.002;
+
+            if (settled) {
+                currentX = 0;
+                currentY = 0;
+                element.style.setProperty('--rx', '0deg');
+                element.style.setProperty('--ry', '0deg');
+                element.style.setProperty('--glare', '0');
+                frame = 0;
+
+                return;
+            }
+
+            frame = window.requestAnimationFrame(render);
+        };
+
+        const ensureFrame = () => {
+            if (frame === 0) {
+                frame = window.requestAnimationFrame(render);
+            }
+        };
 
         const move = (event) => {
             const rect = element.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            element.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
-        };
-        const leave = () => {
-            element.style.transform = '';
+
+            if (rect.width === 0 || rect.height === 0) {
+                return;
+            }
+
+            targetX = Math.max(-0.5, Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5));
+            targetY = Math.max(-0.5, Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5));
+            hovering = true;
+            element.style.setProperty('--glare', isHolo ? '0.95' : '0.6');
+            ensureFrame();
         };
 
-        element.addEventListener('mousemove', move);
-        element.addEventListener('mouseleave', leave);
+        const leave = () => {
+            hovering = false;
+            targetX = 0;
+            targetY = 0;
+            element.style.setProperty('--glare', '0');
+            ensureFrame();
+        };
+
+        element.addEventListener('pointermove', move, { passive: true });
+        element.addEventListener('pointerleave', leave);
         cleanup(() => {
-            element.removeEventListener('mousemove', move);
-            element.removeEventListener('mouseleave', leave);
+            if (frame !== 0) {
+                window.cancelAnimationFrame(frame);
+            }
+
+            element.removeEventListener('pointermove', move);
+            element.removeEventListener('pointerleave', leave);
         });
     });
 
@@ -356,8 +415,9 @@ document.addEventListener('alpine:init', () => {
             return;
         }
 
-        element._skDepth = Number(expression) || 10;
-        element.style.transition = 'translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        element._skDepth = Number(expression) || 12;
+        element.style.transition = 'translate 0.55s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        element.style.willChange = 'translate';
 
         if (parallaxLayers.size === 0) {
             window.addEventListener('mousemove', onParallaxMove, { passive: true });
@@ -378,17 +438,20 @@ document.addEventListener('alpine:init', () => {
             return;
         }
 
+        // Prevent fx.js global button follow from fighting over `translate`.
+        element.dataset.fx = 'none';
+
         const move = (event) => {
             const rect = element.getBoundingClientRect();
             const x = event.clientX - (rect.left + rect.width / 2);
             const y = event.clientY - (rect.top + rect.height / 2);
-            element.style.translate = `${(x * 0.12).toFixed(1)}px ${(y * 0.18).toFixed(1)}px`;
+            element.style.translate = `${(x * 0.14).toFixed(1)}px ${(y * 0.2).toFixed(1)}px`;
         };
         const leave = () => {
             element.style.translate = '0 0';
         };
 
-        element.style.transition = 'translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        element.style.transition = 'translate 0.32s cubic-bezier(0.22, 1.4, 0.36, 1)';
         element.addEventListener('mousemove', move);
         element.addEventListener('mouseleave', leave);
         cleanup(() => {

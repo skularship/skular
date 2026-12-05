@@ -26,6 +26,7 @@
         left: 0,
         timer: null,
         verdict: null,
+        lastChoice: null,
         best: Number(localStorage.getItem('skular.game.best') || 0),
         pick(mode) {
             this.mode = mode;
@@ -48,6 +49,7 @@
         },
         ask() {
             this.verdict = null;
+            this.lastChoice = null;
             this.left = this.limit;
             clearInterval(this.timer);
             this.timer = setInterval(() => {
@@ -58,6 +60,7 @@
         answer(choice) {
             if (this.verdict !== null || ! this.current) { return; }
             clearInterval(this.timer);
+            this.lastChoice = choice;
             const right = choice === this.current.answer;
             this.verdict = right ? 'right' : (choice === null ? 'late' : 'wrong');
             if (right) {
@@ -66,6 +69,9 @@
                 this.score += 10 + Math.round(this.left) + Math.min(this.combo - 1, 5) * 5;
                 this.line = this.praise[Math.floor(Math.random() * this.praise.length)];
                 this.$sfx(this.combo >= 3 ? 'star' : 'check');
+                if (this.combo >= 3) {
+                    window.skularParticles?.burst?.({ count: 24, speed: 420, colors: ['--color-brand-amber', '--color-brand-orange', '--color-leaf'] });
+                }
             } else {
                 this.combo = 0; this.hearts--;
                 this.line = choice === null ? 'Waktunya habis!' : this.oops[Math.floor(Math.random() * this.oops.length)];
@@ -113,11 +119,13 @@
 
         <div class="grid gap-4 sm:grid-cols-2">
             {{-- Skular Arena --}}
-            <a href="{{ route('game.arena') }}" class="sk-card group overflow-hidden border-2 border-brand-line bg-white transition-transform duration-200 hover:-translate-y-1 sm:col-span-2" data-test="arena-card" data-sfx="next">
+            <a href="{{ route('game.arena') }}" x-data x-tilt="3.5" class="sk-card group overflow-hidden border-2 border-brand-line bg-white transition-transform duration-200 hover:-translate-y-1 sm:col-span-2" data-test="arena-card" data-sfx="next">
                 <div class="sk-gp bg-navy" x-data="{ seen: false }" x-intersect:enter="seen = true; $refs.clip.play().catch(() => {})" x-intersect:leave="$refs.clip.pause()">
                     <video x-ref="clip" class="absolute inset-0 size-full object-cover" src="{{ asset('games/previews/arena.mp4') }}" poster="{{ asset('games/previews/arena.jpg') }}" muted loop playsinline preload="none" aria-hidden="true" data-test="arena-preview"></video>
-                    <span class="absolute start-3 top-3 rounded-full bg-navy/60 px-2.5 py-1 font-display text-[11px] font-black text-gold">{{ __('BARU · GAME 3D') }}</span>
-                    <span class="absolute end-3 top-3 grid size-8 place-items-center rounded-full bg-navy/60 text-white" aria-hidden="true"><x-icons.app-icon name="play" variant="s" class="size-4" /></span>
+                    <span class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy/75 to-transparent" aria-hidden="true"></span>
+                    <span class="absolute start-3 top-3 rounded-full bg-navy/70 px-2.5 py-1 font-display text-[11px] font-black text-gold backdrop-blur-xs">{{ __('BARU · GAME 3D') }}</span>
+                    <span class="absolute start-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-navy/75 px-2.5 py-1 font-display text-[11px] font-extrabold text-white/95 backdrop-blur-xs">{{ __('5v5 War · Wanara & Gardu') }}</span>
+                    <span class="absolute end-3 top-3 grid size-8 place-items-center rounded-full bg-navy/70 text-white backdrop-blur-xs" aria-hidden="true"><x-icons.app-icon name="play" variant="s" class="size-4" /></span>
                 </div>
                 <div class="flex items-center gap-3 p-4">
                     <div class="min-w-0 flex-1">
@@ -196,9 +204,151 @@
             @endif
         </div>
         <p class="text-center text-xs text-zinc-400">{{ __('Tombol keyboard saat main: B = Benar, M = Mitos, Enter = lanjut') }}</p>
+
+        {{-- Coming Soon Games Gallery + Dynamic Previews + Real Database Wishlist Voting --}}
+        @if (! empty($upcoming))
+            <section class="mt-4 flex flex-col gap-4" data-test="upcoming-games">
+                <div class="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                        <p class="font-display text-xs font-black tracking-wide text-brand-orange uppercase">{{ __('Segera Hadir · Vote Game Berikutnya') }}</p>
+                        <h2 class="font-display text-2xl font-black text-brand-ink">{{ __('Game Skular yang Lagi Dirancang') }}</h2>
+                        <p class="mt-0.5 text-sm text-zinc-600">{{ __('Klik Daftar Wishlist di game yang paling kamu tunggu. Yang paling banyak ditunggu bakal kita garap duluan!') }}</p>
+                    </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    @foreach ($upcoming as $item)
+                        @php
+                            $slug = $item['slug'];
+                            $is_wished = in_array($slug, $wishlisted, true);
+                            $wait_count = $wishlist_counts[$slug] ?? 0;
+                        @endphp
+                        <article
+                            wire:key="upcoming-{{ $slug }}"
+                            class="sk-card sk-lift group relative flex flex-col overflow-hidden border-2 border-brand-line bg-white"
+                            x-data
+                            x-tilt="5"
+                            data-test="upcoming-card-{{ $slug }}"
+                        >
+                            {{-- Dynamic 3D Gameplay Preview Stage (Blender 3D render + live animated gameplay overlay) --}}
+                            <div class="sk-gp sk-coming-stage relative bg-navy" aria-hidden="true">
+                                <img
+                                    src="{{ asset($item['image']) }}"
+                                    alt=""
+                                    width="640"
+                                    height="360"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="sk-coming-bg absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                />
+                                <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-ink/75 via-brand-ink/10 to-brand-ink/30"></span>
+
+                                {{-- Live game-specific animated HUD / action teaser --}}
+                                @switch($item['scene'])
+                                    @case('gts')
+                                        <span class="sk-cg-speedline" style="--y: 28%; --d: 0s"></span>
+                                        <span class="sk-cg-speedline" style="--y: 62%; --d: 0.45s"></span>
+                                        <span class="sk-cg-radar absolute end-3 bottom-3 grid size-11 place-items-center rounded-full border-2 border-brand-teal-light/70 bg-brand-ink/70">
+                                            <span class="sk-cg-radar__sweep"></span>
+                                            <span class="size-1.5 rounded-full bg-brand-amber"></span>
+                                        </span>
+                                        <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/70 px-2 py-0.5 font-display text-[10px] font-black tracking-wide text-brand-amber backdrop-blur-xs">MISI KOTA · 128 KM/H</span>
+                                        @break
+                                    @case('shooting')
+                                        <span class="sk-cg-crosshair absolute top-1/2 left-1/2 grid size-12 place-items-center rounded-full border-2 border-coral/90">
+                                            <span class="size-2 rounded-full bg-brand-amber shadow-[0_0_12px_var(--color-brand-amber)]"></span>
+                                        </span>
+                                        <span class="sk-cg-hitmark absolute top-[34%] left-[48%] font-display text-xs font-black text-brand-amber">+100 HEADSHOT!</span>
+                                        <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/70 px-2 py-0.5 font-display text-[10px] font-black text-brand-teal-light">AMMO 24/30</span>
+                                        @break
+                                    @case('run')
+                                        <span class="sk-cg-speedline" style="--y: 20%; --d: 0.1s"></span>
+                                        <span class="sk-cg-speedline" style="--y: 50%; --d: 0.4s"></span>
+                                        <span class="sk-cg-speedline" style="--y: 78%; --d: 0.7s"></span>
+                                        <span class="sk-cg-coin absolute top-[46%] left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full sk-grad-sunrise font-display text-xs font-black text-brand-ink shadow-md">◆</span>
+                                        <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/70 px-2 py-0.5 font-display text-[10px] font-black text-brand-amber">SPEED x2.4 · 1,420M</span>
+                                        @break
+                                    @case('zombie')
+                                        <span class="sk-cg-plasma absolute top-[54%] left-[22%] size-3.5 rounded-full bg-brand-amber shadow-[0_0_16px_var(--color-brand-amber)]"></span>
+                                        <span class="sk-cg-plasma absolute top-[36%] left-[22%] size-3 rounded-full bg-brand-teal-light shadow-[0_0_14px_var(--color-brand-teal-light)]" style="animation-delay: 0.75s"></span>
+                                        <span class="absolute start-3 bottom-3 rounded-lg bg-coral/85 px-2 py-0.5 font-display text-[10px] font-black text-white">WAVE 5 · PERTAHANKAN!</span>
+                                        @break
+                                    @case('openworld')
+                                        <span class="sk-cg-ping absolute top-[34%] left-[28%] rounded-full bg-white/95 px-2 py-0.5 font-display text-[9px] font-black text-brand-teal-deep shadow">Nadia · Online</span>
+                                        <span class="sk-cg-ping absolute top-[52%] right-[16%] rounded-full bg-brand-amber px-2 py-0.5 font-display text-[9px] font-black text-brand-ink shadow" style="animation-delay: 0.9s">Party 4/4</span>
+                                        <span class="absolute start-3 bottom-3 flex items-center gap-1.5 rounded-lg bg-brand-ink/70 px-2 py-0.5 font-display text-[10px] font-black text-leaf-soft"><span class="size-2 animate-pulse rounded-full bg-leaf"></span>CO-OP WORLD</span>
+                                        @break
+                                    @case('combat')
+                                        <div class="absolute inset-x-3 top-10 flex items-center gap-2">
+                                            <span class="h-2 flex-1 overflow-hidden rounded-full bg-white/25"><span class="sk-cg-hp-l block h-full rounded-full bg-brand-teal-light"></span></span>
+                                            <span class="font-display text-[10px] font-black text-brand-amber">KO</span>
+                                            <span class="h-2 flex-1 overflow-hidden rounded-full bg-white/25"><span class="sk-cg-hp-r block h-full origin-right rounded-full bg-coral"></span></span>
+                                        </div>
+                                        <span class="sk-cg-clash absolute top-1/2 left-1/2 size-14 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand-amber/90"></span>
+                                        <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/75 px-2 py-0.5 font-display text-[10px] font-black text-brand-amber">12 HIT COMBO!</span>
+                                        @break
+                                    @case('skocer')
+                                        <span class="sk-cg-ball absolute bottom-[28%] left-[22%] grid size-6 place-items-center rounded-full bg-white font-display text-[10px] shadow-[0_0_16px_var(--color-brand-amber)]">⚽</span>
+                                        <span class="sk-cg-goal absolute top-[26%] right-[16%] rounded-lg bg-brand-amber px-2 py-0.5 font-display text-xs font-black text-brand-ink shadow">GOOOAL!</span>
+                                        <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/70 px-2 py-0.5 font-display text-[10px] font-black text-white">3v3 STREET</span>
+                                        @break
+                                @endswitch
+
+                                {{-- Top badges --}}
+                                <span class="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-ink/75 px-2.5 py-1 font-display text-[10px] font-black tracking-wide text-brand-amber backdrop-blur-xs">
+                                    <x-icons.app-icon name="clock" variant="s" class="size-3" /> {{ __('COMING SOON') }}
+                                </span>
+                                <span class="absolute end-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 font-display text-[10px] font-black text-brand-ink shadow-xs">
+                                    {{ $item['genre'] }}
+                                </span>
+                            </div>
+
+                            {{-- Card Body + Wishlist Action + Real Waitlist Counter --}}
+                            <div class="sk-z-1 flex flex-1 flex-col justify-between gap-3 p-4">
+                                <div>
+                                    <h3 class="font-display text-lg leading-snug font-black text-brand-ink">{{ $item['title'] }}</h3>
+                                    <p class="mt-1 text-sm leading-relaxed text-zinc-600">{{ $item['tagline'] }}</p>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 border-t border-brand-line/70 pt-3">
+                                    <p class="flex items-center gap-1.5 font-display text-xs font-extrabold text-zinc-600" data-test="wishlist-count-{{ $slug }}">
+                                        <span class="inline-flex size-2 rounded-full {{ $wait_count > 0 ? 'bg-leaf animate-pulse' : 'bg-zinc-300' }}" aria-hidden="true"></span>
+                                        <span class="num text-sm font-black text-brand-ink">{{ number_format($wait_count, 0, ',', '.') }}</span>
+                                        {{ __('menunggu') }}
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        wire:click="toggleWishlist('{{ $slug }}')"
+                                        wire:loading.attr="disabled"
+                                        x-on:click="if (! {{ $is_wished ? 'true' : 'false' }}) { const r = $el.getBoundingClientRect(); window.skularParticles?.burst?.({ x: r.left + r.width / 2, y: r.top + r.height / 2, count: 18, speed: 300, life: 1.1, colors: ['--color-brand-amber', '--color-coral', '--color-leaf'], shapes: ['diamond', 'circle'] }); }"
+                                        data-sfx="none"
+                                        data-test="wishlist-btn-{{ $slug }}"
+                                        @class([
+                                            'sk-btn-3d inline-flex h-10 items-center gap-1.5 rounded-2xl px-4 font-display text-xs font-black transition',
+                                            'sk-btn--teal' => $is_wished,
+                                            'sk-btn--primary' => ! $is_wished,
+                                        ])
+                                    >
+                                        <x-icons.app-icon :name="$is_wished ? 'check' : 'heart'" variant="s" class="size-4" />
+                                        {{ $is_wished ? __('Di Wishlist') : __('Daftar Wishlist') }}
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+        @endif
     </div>
 
-    <section x-show="phase !== 'start'" x-cloak class="sk-card relative mx-auto w-full max-w-2xl overflow-hidden border-2 border-brand-line bg-white p-5 sm:p-7" data-tour="game-board">
+    <section
+        x-show="phase !== 'start'"
+        x-cloak
+        class="sk-card relative mx-auto w-full max-w-2xl overflow-hidden border-2 border-brand-line bg-white p-5 sm:p-7"
+        x-bind:class="{ 'sk-game-shake': verdict === 'wrong' || verdict === 'late' }"
+        data-tour="game-board"
+    >
         <button type="button" x-show="phase === 'end'" x-on:click="phase = 'start'" data-sfx="back" class="mb-3 inline-flex items-center gap-1 font-display text-sm font-bold text-zinc-500 hover:text-brand-ink">
             <x-icons.app-icon name="arrow-left" class="size-4" /> {{ __('Semua game') }}
         </button>
@@ -207,7 +357,7 @@
             <div class="flex items-center justify-between gap-3 font-display text-sm font-extrabold">
                 <span class="flex items-center gap-1" aria-label="{{ __('Nyawa') }}">
                     <template x-for="i in maxHearts" :key="i">
-                        <x-icons.app-icon name="heart" variant="s" class="size-6 transition" x-bind:class="i <= hearts ? 'text-coral' : 'text-zinc-200'" />
+                        <x-icons.app-icon name="heart" variant="s" class="size-6 transition-all duration-300" x-bind:class="i <= hearts ? 'scale-100 text-coral' : 'scale-75 text-zinc-200'" />
                     </template>
                 </span>
                 <span class="sk-glass-pill rounded-full px-3 py-1 text-brand-ink">{{ __('Level') }} <span class="num" x-text="level"></span></span>
@@ -218,10 +368,17 @@
                 <div class="h-full origin-left rounded-full sk-grad-leaf transition-transform duration-100 ease-linear" x-bind:style="'transform: scaleX(' + (left / limit) + ')'"></div>
             </div>
 
-            <div class="flex min-h-40 flex-col justify-center gap-2 text-center">
+            <div
+                class="flex min-h-40 flex-col justify-center gap-2 rounded-2xl p-3 text-center transition-transform"
+                x-bind:class="{
+                    'sk-game-swipe-right': verdict !== null && lastChoice === true,
+                    'sk-game-swipe-left': verdict !== null && lastChoice === false,
+                    'sk-game-card-in': verdict === null,
+                }"
+            >
                 <p class="font-display text-xs font-bold text-zinc-400"><span class="num" x-text="index + 1"></span> / <span class="num" x-text="deck.length"></span></p>
                 <p class="text-xl leading-snug font-semibold text-brand-ink sm:text-2xl" x-text="current?.text" data-test="game-statement"></p>
-                <p x-show="combo >= 2" x-cloak class="sk-pop-in font-display text-sm font-black text-tangerine-ink">{{ __('Kombo') }} <span class="num" x-text="combo"></span>x</p>
+                <p x-show="combo >= 2" x-cloak class="sk-pop-in font-display text-sm font-black text-tangerine-ink" x-bind:class="{ 'sk-combo-fire': combo >= 3 }">{{ __('Kombo') }} <span class="num" x-text="combo"></span>x</p>
             </div>
 
             <div x-show="verdict === null" class="grid grid-cols-2 gap-3">

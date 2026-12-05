@@ -1,27 +1,68 @@
-{{-- Cloud divider of the Daftar path (revisi 2026-12-04 malam): soft clouds drifting slowly, fading at the top and
-     bottom, that separate the shared story steps from the steps of one scholarship. The path line runs behind them.
-     Decorative; the label is the only content. Motion stops with prefers-reduced-motion. Prop: label. --}}
+{{-- Volumetric cloud divider of the Daftar path: 3 atmospheric depth planes (far mist, sculpted sunlit cumulus,
+     near translucent wisps) drifting smoothly at parallax speeds, with a multi-stop cubic fade on top, bottom,
+     and sides so there is never a hard cut edge. Motion stops under prefers-reduced-motion. Prop: label. --}}
 @props([
     'label',
 ])
 
 @php
-    $cloud = 'M26 52C12 52 6 42 10 34C4 24 14 14 26 18C30 6 48 2 58 12C66 2 86 4 90 18C104 16 114 28 108 38C114 48 104 54 96 52Z';
+    $uid = 'sk-cd-'.substr(md5((string) $label), 0, 6);
+    $cumulus = 'M16 58C6 58 2 50 6 42C2 32 12 22 24 25C29 10 49 4 63 14C73 4 94 7 99 22C114 20 126 32 119 45C124 54 114 60 104 58Z';
+    $wisp = 'M10 34C4 34 2 28 7 24C8 16 20 12 30 16C38 8 56 8 64 17C74 15 84 22 80 30C82 35 74 36 68 34Z';
 @endphp
 
-<div {{ $attributes->class(['sk-clouds pointer-events-none']) }} data-test="path-clouds">
-    <div class="sk-clouds__layer sk-clouds__layer--back" aria-hidden="true">
-        @foreach ([[96, 14], [70, 2], [110, 20], [80, 6], [92, 12]] as [$width, $top])
-            <svg viewBox="0 0 120 60" class="shrink-0 fill-brand-cream-deep" style="width: {{ $width }}px; margin-top: {{ $top }}px"><path d="{{ $cloud }}" /></svg>
-        @endforeach
-    </div>
-    <div class="sk-clouds__layer sk-clouds__layer--front" aria-hidden="true">
-        @foreach ([[120, 44], [88, 60], [132, 40], [100, 56]] as [$width, $top])
-            <svg viewBox="0 0 120 60" class="shrink-0 fill-white stroke-brand-line" stroke-width="1.5" style="width: {{ $width }}px; margin-top: {{ $top }}px"><path d="{{ $cloud }}" /></svg>
+<div {{ $attributes->class(['sk-clouds sk-clouds--volumetric pointer-events-none']) }} data-test="path-clouds">
+    {{-- Soft atmospheric mist bank so top & bottom blend seamlessly into the warm page surface. --}}
+    <div class="sk-clouds__mist" aria-hidden="true"></div>
+
+    {{-- Far layer: soft large translucent clouds moving slowly. --}}
+    <div class="sk-clouds__layer sk-clouds__layer--far" aria-hidden="true">
+        @foreach ([[150, 2], [118, 16], [164, 6], [132, 18]] as [$width, $top])
+            <svg viewBox="0 0 130 66" class="shrink-0" style="width: {{ $width }}px; margin-top: {{ $top }}px">
+                <defs>
+                    <linearGradient id="{{ $uid }}-f{{ $loop->index }}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                        <stop offset="68%" stop-color="var(--color-brand-cream-deep)" stop-opacity="0.88" />
+                        <stop offset="100%" stop-color="var(--color-brand-teal-soft)" stop-opacity="0.55" />
+                    </linearGradient>
+                </defs>
+                <path d="{{ $cumulus }}" fill="url(#{{ $uid }}-f{{ $loop->index }})" />
+            </svg>
         @endforeach
     </div>
 
-    <p class="sk-clouds__label relative mx-auto w-fit max-w-[88%] truncate rounded-full border-2 border-brand-line bg-white px-4 py-1.5 text-center font-display text-[0.8125rem] font-extrabold text-brand-teal-deep shadow-[0_3px_0_var(--color-brand-line)]">
+    {{-- Mid layer: sculpted cumulus with sunlit crown & soft teal-mist shadow underneath. --}}
+    <div class="sk-clouds__layer sk-clouds__layer--back" aria-hidden="true">
+        @foreach ([[124, 22], [96, 10], [136, 26], [108, 14], [116, 20]] as [$width, $top])
+            <svg viewBox="0 0 130 66" class="shrink-0 drop-shadow-[0_6px_12px_rgb(28_95_115/0.09)]" style="width: {{ $width }}px; margin-top: {{ $top }}px">
+                <defs>
+                    <linearGradient id="{{ $uid }}-m{{ $loop->index }}" x1="0.2" y1="0" x2="0.4" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="62%" stop-color="#fdfbf4" />
+                        <stop offset="100%" stop-color="var(--color-brand-teal-soft)" stop-opacity="0.82" />
+                    </linearGradient>
+                </defs>
+                <path d="{{ $cumulus }}" fill="url(#{{ $uid }}-m{{ $loop->index }})" />
+            </svg>
+        @endforeach
+    </div>
+
+    {{-- Front layer: delicate foreground wisps drifting faster for realistic depth parallax. --}}
+    <div class="sk-clouds__layer sk-clouds__layer--front" aria-hidden="true">
+        @foreach ([[140, 44], [104, 56], [148, 38], [116, 52]] as [$width, $top])
+            <svg viewBox="0 0 90 40" class="shrink-0 drop-shadow-[0_8px_16px_rgb(28_95_115/0.08)]" style="width: {{ $width }}px; margin-top: {{ $top }}px">
+                <defs>
+                    <linearGradient id="{{ $uid }}-n{{ $loop->index }}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                        <stop offset="100%" stop-color="var(--color-brand-cream)" stop-opacity="0.85" />
+                    </linearGradient>
+                </defs>
+                <path d="{{ $wisp }}" fill="url(#{{ $uid }}-n{{ $loop->index }})" />
+            </svg>
+        @endforeach
+    </div>
+
+    <p class="sk-clouds__label relative mx-auto w-fit max-w-[88%] truncate rounded-full border-2 border-white/90 bg-white/95 px-4 py-1.5 text-center font-display text-[0.8125rem] font-extrabold text-brand-teal-deep shadow-[0_4px_0_var(--color-brand-line),0_12px_24px_-10px_rgb(28_95_115/0.28)] backdrop-blur-sm">
         {{ $label }}
     </p>
 </div>

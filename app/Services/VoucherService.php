@@ -28,7 +28,7 @@ class VoucherService implements VoucherServiceInterface
      *
      * @var array<int, string>
      */
-    public const GACHA_SOURCES = ['gacha', 'tebak'];
+    public const GACHA_SOURCES = ['gacha', 'tebak', 'tap', 'hold', 'timing'];
 
     /**
      * {@inheritDoc}
@@ -67,7 +67,7 @@ class VoucherService implements VoucherServiceInterface
      */
     public function spin(User $user, string $game): array
     {
-        $game = in_array($game, ['gacha', 'tebak'], true) ? $game : 'gacha';
+        $game = in_array($game, self::GACHA_SOURCES, true) ? $game : 'gacha';
 
         return DB::transaction(function () use ($user, $game): array {
             User::query()->whereKey($user->id)->lockForUpdate()->first();

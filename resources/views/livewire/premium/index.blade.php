@@ -176,30 +176,31 @@
                     @endforeach
                 </ul>
 
-                {{-- Logo in a halo with a speech bubble; the small bubbles around it are decoration only --}}
+                {{-- Blender 3D Pro Emblem in an animated 3D orbital halo with floating feature badges --}}
                 <div class="relative mx-auto mt-6 hidden w-full max-w-md justify-center pt-16 pb-4 sm:flex sm:pt-14 lg:mt-8">
-                    <div class="relative">
-                        <span class="pointer-events-none absolute -inset-4 rounded-full border-2 border-dashed border-brand-teal-light/40 sm:-inset-5" aria-hidden="true"></span>
+                    <div class="relative" x-data x-tilt="8">
+                        <span class="sk-think-spin pointer-events-none absolute -inset-5 rounded-full border-2 border-dashed border-brand-teal-light/45 sm:-inset-6" style="animation-duration: 24s" aria-hidden="true"></span>
+                        <span class="sk-think-spin pointer-events-none absolute -inset-9 rounded-full border border-brand-gold/30 sm:-inset-10" style="animation-duration: 34s; animation-direction: reverse" aria-hidden="true"></span>
 
-                        <div class="relative flex size-44 items-center justify-center rounded-full bg-radial from-brand-amber-soft from-40% to-warm-cream shadow-[inset_0_0_0_1px_rgb(242_201_76/0.25)] sm:size-56 lg:size-64">
-                            <img src="{{ asset('skular-logo.png') }}" width="530" height="222" alt="Skular" decoding="async" class="h-auto w-[66%]" />
+                        <div class="relative flex size-48 items-center justify-center rounded-full bg-radial from-brand-amber-soft from-30% via-warm-cream to-white/70 shadow-[inset_0_0_0_1.5px_rgb(242_201_76/0.4),0_24px_48px_-20px_rgb(28_95_115/0.35)] sm:size-56 lg:size-64">
+                            <img src="{{ asset('images/3d/pro-emblem.webp') }}" width="512" height="512" alt="Skular Pro 3D" decoding="async" class="sk-z-2 sk-float h-auto w-[84%] drop-shadow-[0_18px_22px_rgb(28_95_115/0.32)]" />
                         </div>
 
-                        <span class="absolute top-6 -start-9 flex size-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-brand-teal shadow-xs sm:-start-11 sm:size-12" aria-hidden="true">
+                        <span class="sk-z-1 sk-bob absolute top-5 -start-9 flex size-11 items-center justify-center rounded-2xl border border-brand-teal/20 bg-white text-brand-teal shadow-md sm:-start-11 sm:size-12" aria-hidden="true">
                             <x-icons.app-icon name="document-text" class="size-5" />
                         </span>
-                        <span class="absolute bottom-3 -start-6 flex size-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-brand-orange shadow-xs sm:-start-8 sm:size-11" aria-hidden="true">
+                        <span class="sk-z-1 sk-bob sk-bob--slow absolute bottom-3 -start-6 flex size-10 items-center justify-center rounded-2xl border border-brand-orange/25 bg-white text-brand-orange shadow-md sm:-start-8 sm:size-11" aria-hidden="true">
                             <x-icons.app-icon name="bell-alert" class="size-5" />
                         </span>
-                        <span class="absolute -end-8 bottom-8 flex size-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-brand-teal-deep shadow-xs sm:-end-10 sm:size-12" aria-hidden="true">
+                        <span class="sk-z-1 sk-bob absolute -end-8 bottom-8 flex size-11 items-center justify-center rounded-2xl border border-brand-teal-deep/20 bg-white text-brand-teal-deep shadow-md sm:-end-10 sm:size-12" style="animation-delay: -1.4s" aria-hidden="true">
                             <x-icons.app-icon name="academic-cap" class="size-5" />
                         </span>
-                        <span class="absolute -top-3 start-6 size-3 rounded-full bg-brand-amber" aria-hidden="true"></span>
-                        <span class="absolute -end-3 top-1/2 size-2.5 rounded-full bg-brand-teal-light" aria-hidden="true"></span>
-                        <span class="absolute -bottom-4 start-1/2 size-2 rounded-full bg-brand-orange/70" aria-hidden="true"></span>
+                        <span class="sk-sparkle-twinkle absolute -top-3 start-6 size-3.5 rounded-full bg-brand-amber shadow-[0_0_12px_var(--color-brand-amber)]" aria-hidden="true"></span>
+                        <span class="sk-sparkle-twinkle absolute -end-3 top-1/2 size-3 rounded-full bg-brand-teal-light shadow-[0_0_12px_var(--color-brand-teal-light)]" style="--tw-delay: 1.1s" aria-hidden="true"></span>
+                        <span class="sk-sparkle-twinkle absolute -bottom-4 start-1/2 size-2.5 rounded-full bg-brand-orange/85" style="--tw-delay: 2.1s" aria-hidden="true"></span>
                     </div>
 
-                    <p class="absolute top-0 end-0 max-w-[11.5rem] rounded-2xl rounded-bl-md border border-zinc-200 bg-white px-3.5 py-2 text-xs leading-snug font-medium text-zinc-700 shadow-xs sm:max-w-[14rem] sm:px-4 sm:text-sm">
+                    <p class="sk-bob sk-bob--slow absolute top-0 end-0 max-w-[12rem] rounded-2xl rounded-bl-md border border-brand-gold/40 bg-white/95 px-3.5 py-2 font-display text-xs leading-snug font-extrabold text-brand-ink shadow-md backdrop-blur-sm sm:max-w-[14.5rem] sm:px-4 sm:text-sm">
                         {{ __('Isi datanya sekali, sisanya Skular yang rapikan.') }}
                     </p>
                 </div>
@@ -369,13 +370,154 @@
                     @endauth
 
                     @auth
-                        @if ($current && $final_total < $current->amount)
-                            <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-brand-ink px-4 py-3 text-white" data-test="final-total">
-                                <span class="font-display text-sm font-bold">{{ __('Total bayar') }}</span>
-                                <span class="text-end">
-                                    <s class="num block text-xs text-white/60">{{ Rupiah::format($current->amount) }}</s>
-                                    <span class="num font-display text-xl font-black text-brand-amber">{{ Rupiah::format($final_total) }}</span>
-                                </span>
+                        @php
+                            $has_launch_layer = (bool) ($current?->is_launching);
+                            $has_code_layer = $promo_discount > 0 || $voucher_discount > 0;
+                            $has_boost_layer = $boost_discount > 0;
+                            $discount_level = ($has_launch_layer ? 1 : 0) + ($has_code_layer ? 1 : 0) + ($has_boost_layer ? 1 : 0);
+                            $total_saved = $current ? max(0, $current->amount - $final_total) : 0;
+                            $tier_badge = match (true) {
+                                $discount_level >= 3 => ['label' => __('LV. 3 · MAX COMBO! MEGA HEMAT'), 'tone' => 'sk-stack-lv3'],
+                                $discount_level === 2 => ['label' => __('LV. 2 · DOUBLE STACK!'), 'tone' => 'sk-stack-lv2'],
+                                default => ['label' => __('LV. 1 · DISKON AKTIF'), 'tone' => 'sk-stack-lv1'],
+                            };
+                        @endphp
+
+                        {{-- 3D Shatter Price Card & Discount Stack Level System: when any discount attaches or stacks,
+                             the old card shatters into 12 flying 3D shards with SFX (shatter + powerup) & particle burst! --}}
+                        @if ($current && ($final_total < $current->amount || $discount_level > 0))
+                            <div
+                                class="relative mt-4"
+                                x-data="{
+                                    total: {{ (int) $final_total }},
+                                    shownTotal: {{ (int) $final_total }},
+                                    level: {{ $discount_level }},
+                                    shattering: false,
+                                    reduce: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                                    shards: [
+                                        { clip: 'polygon(0 0, 34% 0, 26% 48%, 0 42%)', sx: '-64px', sy: '-42px', sz: '60px', rx: '35deg', ry: '-45deg', rz: '-24deg', d: '0ms' },
+                                        { clip: 'polygon(34% 0, 68% 0, 60% 44%, 26% 48%)', sx: '-6px', sy: '-58px', sz: '80px', rx: '48deg', ry: '18deg', rz: '14deg', d: '20ms' },
+                                        { clip: 'polygon(68% 0, 100% 0, 100% 46%, 60% 44%)', sx: '68px', sy: '-40px', sz: '65px', rx: '30deg', ry: '52deg', rz: '28deg', d: '35ms' },
+                                        { clip: 'polygon(0 42%, 26% 48%, 22% 100%, 0 100%)', sx: '-72px', sy: '46px', sz: '50px', rx: '-36deg', ry: '-40deg', rz: '-32deg', d: '15ms' },
+                                        { clip: 'polygon(26% 48%, 60% 44%, 66% 100%, 22% 100%)', sx: '4px', sy: '60px', sz: '75px', rx: '-44deg', ry: '12deg', rz: '-10deg', d: '40ms' },
+                                        { clip: 'polygon(60% 44%, 100% 46%, 100% 100%, 66% 100%)', sx: '76px', sy: '48px', sz: '58px', rx: '-32deg', ry: '44deg', rz: '26deg', d: '25ms' },
+                                    ],
+                                    triggerShatter(newTotal, newLevel) {
+                                        const baseAmount = {{ (int) ($current?->amount ?? $final_total) }};
+                                        const from = this.shownTotal === newTotal && baseAmount > newTotal ? baseAmount : this.shownTotal;
+                                        this.total = newTotal;
+                                        this.level = newLevel;
+                                        if (this.reduce) { this.shownTotal = newTotal; return; }
+                                        this.shattering = false;
+                                        this.$nextTick(() => {
+                                            this.shattering = true;
+                                            window.skularSfx?.play?.('shatter');
+                                            if (newLevel >= 2) {
+                                                setTimeout(() => window.skularSfx?.play?.('powerup'), 170);
+                                            }
+                                            const rect = this.$el.getBoundingClientRect();
+                                            window.skularParticles?.burst?.({
+                                                x: rect.left + rect.width / 2,
+                                                y: rect.top + rect.height / 2,
+                                                count: newLevel >= 3 ? 54 : (newLevel === 2 ? 36 : 22),
+                                                speed: 440,
+                                                life: 1.5,
+                                                colors: newLevel >= 3
+                                                    ? ['--color-brand-amber', '--color-brand-gold', '--color-coral', '#fff']
+                                                    : ['--color-brand-teal-light', '--color-brand-amber', '#fff'],
+                                                shapes: ['diamond', 'rect'],
+                                            });
+                                            const start = performance.now();
+                                            const roll = (now) => {
+                                                const p = Math.min(1, (now - start) / 620);
+                                                this.shownTotal = Math.round(from + (newTotal - from) * (1 - Math.pow(1 - p, 3)));
+                                                if (p < 1) requestAnimationFrame(roll);
+                                            };
+                                            requestAnimationFrame(roll);
+                                            setTimeout(() => this.shattering = false, 820);
+                                        });
+                                    },
+                                    syncTotal(nextTotal, nextLevel) {
+                                        if (nextTotal === this.total && nextLevel === this.level) {
+                                            return;
+                                        }
+                                        if (nextTotal < this.total || nextLevel > this.level) {
+                                            this.triggerShatter(nextTotal, nextLevel);
+                                        } else {
+                                            this.total = nextTotal;
+                                            this.shownTotal = nextTotal;
+                                            this.level = nextLevel;
+                                        }
+                                    },
+                                }"
+                                x-on:skular:discount-shatter.window="triggerShatter({{ (int) $final_total }}, {{ $discount_level }})"
+                            >
+                                {{-- Keyed Livewire-to-Alpine sync beacon: mounts a fresh node whenever final_total or discount_level changes --}}
+                                <span
+                                    class="sr-only"
+                                    aria-hidden="true"
+                                    wire:key="shatter-sync-{{ (int) $final_total }}-{{ $discount_level }}"
+                                    x-init="syncTotal({{ (int) $final_total }}, {{ $discount_level }})"
+                                ></span>
+
+                                {{-- 3D Shattering Glass/Gold Shards Overlay --}}
+                                <div x-show="shattering" x-cloak class="sk-shatter-stage pointer-events-none absolute -inset-1 z-20" aria-hidden="true">
+                                    <div class="sk-shatter-flash absolute inset-0 rounded-2xl bg-white"></div>
+                                    <template x-for="(s, idx) in shards" :key="idx">
+                                        <span
+                                            class="sk-shard absolute inset-0 rounded-2xl"
+                                            :style="`clip-path:${s.clip};--sx:${s.sx};--sy:${s.sy};--sz:${s.sz};--srx:${s.rx};--sry:${s.ry};--srz:${s.rz};animation-delay:${s.d}`"
+                                        ></span>
+                                    </template>
+                                </div>
+
+                                {{-- Revealed Discounted Card --}}
+                                <div
+                                    @class([
+                                        'relative overflow-hidden rounded-2xl p-4 text-white transition-all',
+                                        $tier_badge['tone'],
+                                    ])
+                                    :class="shattering && 'sk-shatter-reveal'"
+                                    x-tilt="{{ $discount_level >= 3 ? 8 : 5 }}"
+                                    data-test="final-total"
+                                >
+                                    <span class="sk-gacha-shine pointer-events-none absolute inset-0 opacity-45" aria-hidden="true"></span>
+
+                                    <div class="relative flex flex-wrap items-center justify-between gap-2">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/18 px-2.5 py-0.5 font-display text-[0.6875rem] font-black tracking-wide text-brand-amber backdrop-blur-xs">
+                                            <x-icons.app-icon name="sparkles" variant="s" class="size-3.5" />
+                                            {{ $tier_badge['label'] }}
+                                        </span>
+                                        @if ($total_saved > 0)
+                                            <span class="num rounded-full bg-leaf px-2 py-0.5 font-display text-[0.6875rem] font-black text-white shadow-xs">
+                                                {{ __('Hemat :amount', ['amount' => Rupiah::format($total_saved)]) }}
+                                            </span>
+                                        @endif
+                                    </div>
+
+                                    {{-- 3-Slot Visual Discount Stack Meter --}}
+                                    <div class="relative mt-2.5 grid grid-cols-3 gap-1.5 text-center font-display text-[0.65rem] font-extrabold">
+                                        <span @class(['rounded-lg px-1.5 py-1 transition', 'bg-brand-amber text-brand-ink shadow-xs' => $has_launch_layer, 'bg-white/10 text-white/50' => ! $has_launch_layer])>
+                                            {{ $has_launch_layer ? '✓ ' : '' }}{{ __('Promo') }}
+                                        </span>
+                                        <span @class(['rounded-lg px-1.5 py-1 transition', 'bg-brand-amber text-brand-ink shadow-xs' => $has_code_layer, 'bg-white/10 text-white/50' => ! $has_code_layer])>
+                                            {{ $has_code_layer ? '✓ ' : '' }}{{ __('Voucher/Ref') }}
+                                        </span>
+                                        <span @class(['rounded-lg px-1.5 py-1 transition', 'bg-brand-amber text-brand-ink shadow-xs' => $has_boost_layer, 'bg-white/10 text-white/50' => ! $has_boost_layer])>
+                                            {{ $has_boost_layer ? '✓ ' : '' }}{{ __('Lucky Draw') }}
+                                        </span>
+                                    </div>
+
+                                    <div class="relative mt-3 flex items-end justify-between gap-3 border-t border-white/15 pt-2.5">
+                                        <span class="font-display text-sm font-bold text-white/90">{{ __('Total bayar') }}</span>
+                                        <span class="text-end">
+                                            @if ($final_total < $current->amount)
+                                                <s class="num block text-xs text-white/60">{{ Rupiah::format($current->amount) }}</s>
+                                            @endif
+                                            <span class="num font-display text-2xl leading-none font-black text-brand-amber drop-shadow" x-text="'Rp' + Number(shownTotal).toLocaleString('id-ID')">{{ Rupiah::format($final_total) }}</span>
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         @endif
                     @endauth
@@ -393,7 +535,7 @@
                         x-on:click="loading = true"
                         x-on:livewire:error.window="loading = false"
                         data-test="premium-checkout"
-                        class="shadow-card mt-3 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-brand-amber px-6 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal disabled:opacity-60"
+                        class="sk-btn-3d sk-btn--primary sk-cta-shine relative mt-3 inline-flex min-h-13 w-full items-center justify-center gap-2 overflow-hidden rounded-full px-6 font-display text-base font-black text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal disabled:opacity-60"
                     >
                         {{ __('Ambil :months bulan', ['months' => $current?->months]) }}
                         <x-icons.app-icon name="arrow-right" class="size-4" />
@@ -501,10 +643,10 @@
             <p class="mt-1 text-sm text-zinc-600">{{ __('Selama :days hari ini, ini usahamu. Sayang banget kalau berhenti di tengah jalan.', ['days' => $effort['days']]) }}</p>
             <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
                 @foreach ($effort['items'] as $item)
-                    <div class="sk-card flex flex-col items-center gap-2 border-2 border-brand-line bg-white px-3 py-4 text-center" style="animation-delay: {{ $loop->index * 80 }}ms">
-                        <span @class(['grid size-11 place-items-center rounded-2xl text-white', ['sk-grad-ocean', 'sk-grad-coral', 'sk-grad-leaf', 'sk-grad-berry', 'sk-grad-night'][$loop->index % 5]])><x-icons.app-icon :name="$item['icon']" class="size-6" /></span>
-                        <span class="num font-display text-3xl font-black text-brand-ink">{{ $item['value'] }}</span>
-                        <span class="font-display text-xs font-bold text-zinc-500">{{ $item['label'] }}</span>
+                    <div class="sk-card sk-lift flex flex-col items-center gap-2 border-2 border-brand-line bg-white px-3 py-4 text-center" x-data x-tilt="7" style="animation-delay: {{ $loop->index * 80 }}ms">
+                        <span @class(['sk-z-1 grid size-11 place-items-center rounded-2xl text-white shadow-sm', ['sk-grad-ocean', 'sk-grad-coral', 'sk-grad-leaf', 'sk-grad-berry', 'sk-grad-night'][$loop->index % 5]])><x-icons.app-icon :name="$item['icon']" class="size-6" /></span>
+                        <span class="sk-z-1 num font-display text-3xl font-black text-brand-ink" x-data="skularCountUp({{ (int) $item['value'] }}, 900)">{{ $item['value'] }}</span>
+                        <span class="sk-z-1 font-display text-xs font-bold text-zinc-500">{{ $item['label'] }}</span>
                     </div>
                 @endforeach
             </div>
@@ -524,8 +666,8 @@
                 <span class="absolute top-6 bottom-6 start-6 w-0.5 bg-brand-teal-light/60 md:top-6 md:start-12 md:end-12 md:bottom-auto md:h-0.5 md:w-auto" aria-hidden="true"></span>
 
                 @foreach ($journey as $step)
-                    <li class="relative flex gap-4 md:flex-col md:gap-0">
-                        <span class="flex size-12 shrink-0 items-center justify-center rounded-full border-4 border-warm-cream {{ $step['tone'] }}">
+                    <li class="sk-lift relative flex gap-4 rounded-2xl p-2 md:flex-col md:gap-0">
+                        <span class="flex size-12 shrink-0 items-center justify-center rounded-full border-4 border-warm-cream shadow-sm {{ $step['tone'] }}">
                             <x-icons.app-icon :name="$step['icon']" class="size-5" />
                         </span>
                         <span class="md:mt-4">
@@ -542,37 +684,37 @@
     <section class="mx-auto w-full max-w-5xl px-4 pb-12 sm:px-6">
         <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Gini cara kerjanya') }}</h2>
 
-        <div class="mt-6 rounded-[2rem] border border-zinc-200 bg-white p-5 sm:p-6">
+        <div class="mt-6 rounded-[2rem] border border-zinc-200 bg-white p-5 shadow-card sm:p-6">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="text-lg font-bold text-zinc-900">{{ __('Satu profil, banyak beasiswa') }}</h3>
                 <span class="text-xs font-bold text-zinc-500">{{ __('CONTOH') }}</span>
             </div>
 
             <div class="mt-4 grid items-center gap-3 rounded-3xl bg-brand-amber-soft/50 p-3 sm:grid-cols-[9rem_1fr] sm:gap-4 sm:p-4">
-                <div class="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 sm:flex-col sm:items-start">
-                    <x-icons.app-icon name="user-circle" class="size-7 text-brand-teal" />
-                    <p class="text-sm leading-tight font-bold text-zinc-800">{{ __('Profil dan berkasmu') }}</p>
+                <div class="sk-lift flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs sm:flex-col sm:items-start" x-data x-tilt="6">
+                    <x-icons.app-icon name="user-circle" class="sk-z-1 size-7 text-brand-teal" />
+                    <p class="sk-z-1 text-sm leading-tight font-bold text-zinc-800">{{ __('Profil dan berkasmu') }}</p>
                 </div>
 
                 <div class="flex flex-col gap-2.5">
-                    <div class="rounded-2xl border border-zinc-200 bg-white px-4 py-3">
-                        <p class="flex items-center gap-2 text-sm text-zinc-600"><x-icons.app-icon name="clipboard-document-check" class="size-4" /> {{ __('Checklist berkas') }}</p>
+                    <div class="sk-lift rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
+                        <p class="flex items-center gap-2 text-sm text-zinc-600"><x-icons.app-icon name="clipboard-document-check" class="size-4 text-brand-teal" /> {{ __('Checklist berkas') }}</p>
                         <p class="mt-0.5 text-sm font-bold text-zinc-900">{{ __('Beasiswa S2 luar negeri') }}</p>
                         <span class="mt-2 flex items-center gap-2 text-xs font-semibold text-brand-teal-deep">
-                            <span class="h-1.5 flex-1 rounded-full bg-zinc-100"><span class="block h-full w-2/3 rounded-full bg-brand-teal"></span></span>
+                            <span class="h-2 flex-1 overflow-hidden rounded-full bg-zinc-100"><span class="sk-bar-fill sk-grad-ocean block h-full origin-left rounded-full" style="transform: scaleX(0.67)"></span></span>
                             {{ __('4 dari 6 siap') }}
                         </span>
                     </div>
-                    <div class="rounded-2xl border border-zinc-200 bg-white px-4 py-3">
-                        <p class="flex items-center gap-2 text-sm text-zinc-600"><x-icons.app-icon name="folder-open" class="size-4" /> {{ __('Setoran Berkas') }}</p>
+                    <div class="sk-lift rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
+                        <p class="flex items-center gap-2 text-sm text-zinc-600"><x-icons.app-icon name="folder-open" class="size-4 text-leaf" /> {{ __('Setoran Berkas') }}</p>
                         <p class="mt-0.5 text-sm font-bold text-zinc-900">{{ __('CV, ijazah, transkrip') }}</p>
                         <p class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-emerald-700"><x-icons.app-icon name="check" class="size-3.5" /> {{ __('Dipakai ulang untuk beasiswa lain') }}</p>
                     </div>
-                    <div class="rounded-2xl border border-zinc-200 bg-white px-4 py-3">
-                        <p class="flex items-center gap-2 text-sm text-zinc-600"><x-icons.app-icon name="bell-alert" class="size-4" /> {{ __('Pengingat') }}</p>
+                    <div class="sk-lift rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
+                        <p class="flex items-center gap-2 text-sm text-zinc-600"><x-icons.app-icon name="bell-alert" class="size-4 text-brand-orange" /> {{ __('Pengingat') }}</p>
                         <p class="mt-0.5 flex items-center gap-2 text-sm font-bold text-zinc-900">
                             {{ __('Deadline beasiswa S1 dalam negeri') }}
-                            <span class="shrink-0 rounded-full bg-brand-peach-soft px-2 py-0.5 text-xs font-bold whitespace-nowrap text-brand-orange">H-7</span>
+                            <span class="shrink-0 animate-pulse rounded-full bg-brand-peach-soft px-2 py-0.5 text-xs font-bold whitespace-nowrap text-brand-orange">H-7</span>
                         </p>
                     </div>
                 </div>
@@ -596,7 +738,7 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-100">
                     @foreach ($compare as [$feature, $free, $pro, $soon])
-                        <tr>
+                        <tr class="transition-colors hover:bg-brand-cream/45">
                             <td class="px-4 py-5 text-sm text-zinc-800 sm:px-6 sm:text-base">
                                 {{ $feature }}
                                 @if ($soon)
@@ -665,10 +807,10 @@
 
         <div class="mt-6 flex flex-col gap-3">
             @foreach ($faqs as [$question, $answer])
-                <details class="group rounded-3xl border border-zinc-200 bg-white px-5 py-4 open:border-brand-teal-light/60">
+                <details class="sk-accordion group rounded-3xl border border-zinc-200 bg-white px-5 py-4 open:border-brand-teal-light/60">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-zinc-900">
                         {{ $question }}
-                        <x-icons.app-icon name="chevron-down" class="size-4 shrink-0 text-zinc-500 transition group-open:rotate-180" />
+                        <x-icons.app-icon name="chevron-down" class="size-4 shrink-0 text-zinc-500 transition-transform duration-200 group-open:rotate-180" />
                     </summary>
                     <p class="mt-3 text-sm leading-relaxed text-zinc-600">{{ $answer }}</p>
                 </details>
@@ -678,15 +820,15 @@
 
     {{-- Closing call --}}
     <section class="px-4 sm:px-6">
-        <div class="shadow-card relative mx-auto flex w-full max-w-3xl flex-col items-start gap-5 overflow-hidden rounded-[2.5rem] bg-brand-teal-deep px-6 py-10 text-white sm:px-12">
-            <span class="pointer-events-none absolute -top-10 -end-10 size-40 rounded-full bg-brand-teal" aria-hidden="true"></span>
-            <h2 class="relative text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{{ __('Deadline beasiswa nggak nunggu. Kamu siap?') }}</h2>
-            <p class="relative text-brand-teal-soft">{{ __('Paket yang kamu pilih ada di kartu harga. Lanjut dari sini juga bisa, ya.') }}</p>
-            <button type="button" wire:click="checkout" class="shadow-card relative inline-flex min-h-13 items-center gap-2 rounded-full bg-brand-amber px-6 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold">
+        <div class="sk-grad-ocean shadow-card relative mx-auto flex w-full max-w-3xl flex-col items-start gap-5 overflow-hidden rounded-[2.5rem] px-6 py-10 text-white sm:px-12" x-data x-tilt="4">
+            <span class="sk-bob pointer-events-none absolute -top-10 -end-10 size-44 rounded-full bg-white/12" aria-hidden="true"></span>
+            <h2 class="sk-z-1 relative text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{{ __('Deadline beasiswa nggak nunggu. Kamu siap?') }}</h2>
+            <p class="sk-z-1 relative text-brand-teal-soft">{{ __('Paket yang kamu pilih ada di kartu harga. Lanjut dari sini juga bisa, ya.') }}</p>
+            <button type="button" wire:click="checkout" class="sk-btn-3d sk-btn--primary sk-cta-shine sk-z-1 relative inline-flex min-h-13 items-center gap-2 overflow-hidden rounded-full px-6 font-display text-base font-black text-brand-ink">
                 {{ __('Ambil :months bulan', ['months' => $current?->months]) }}
                 <x-icons.app-icon name="arrow-right" class="size-4" />
             </button>
-            <p class="relative text-xs text-brand-teal-soft" data-test="premium-consent">
+            <p class="sk-z-1 relative text-xs text-brand-teal-soft" data-test="premium-consent">
                 {{ __('Dengan membayar, kamu menyetujui') }}
                 <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener" class="font-semibold underline underline-offset-2">{{ __('Syarat & Ketentuan') }}</a>
                 {{ __('dan') }}
@@ -719,7 +861,7 @@
                 >
                     <x-icons.app-icon name="chat-bubble-oval-left-ellipsis" class="size-6" />
                 </a>
-                <button type="button" wire:click="checkout" class="shadow-card inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand-amber px-5 text-base font-bold text-brand-ink transition-colors hover:bg-brand-gold">
+                <button type="button" wire:click="checkout" class="sk-btn-3d sk-btn--primary sk-cta-shine relative inline-flex min-h-12 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-5 font-display text-base font-black text-brand-ink">
                     {{ __('Ambil :months bulan', ['months' => $current?->months]) }}
                     <span class="hidden font-semibold text-brand-ink/70 sm:inline">&middot; {{ $current ? Rupiah::format($current->monthly) : '' }}/bln</span>
                     <x-icons.app-icon name="arrow-right" class="size-4" />

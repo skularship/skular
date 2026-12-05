@@ -10,7 +10,7 @@
 @endphp
 
 <details {{ $attributes->class([
-    'group rounded-2xl border border-brand-teal/12 bg-white/90 shadow-card transition-colors open:border-brand-teal/30',
+    'sk-accordion group rounded-2xl border border-brand-teal/12 bg-white/90 shadow-card transition-colors open:border-brand-teal/30',
 ]) }}>
     <summary class="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl px-5 py-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-warm-cream sm:px-6 [&::-webkit-details-marker]:hidden">
         <span class="min-w-0">

@@ -150,6 +150,7 @@
 
                 <div
                     wire:key="stack-{{ $primary?->id }}"
+                    x-tilt="4"
                     @class([
                         'sk-grad-ocean relative overflow-hidden rounded-[26px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]',
                         $switch_direction === 'up' ? 'sk-stack-up' : 'sk-stack-down',

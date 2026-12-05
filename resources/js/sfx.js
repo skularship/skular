@@ -355,6 +355,50 @@ const SOUNDS = {
         noise({ dur: 0.16, from: 800, to: 5000, vol: 0.09 });
         tone({ freq: jitter(988), type: 'triangle', at: 0.06, dur: 0.08, vol: 0.18 });
     },
+    /** Crystalline 3D card shatter when a new discount breaks through the old price. */
+    shatter: () => {
+        // Low impact punch
+        tone({ freq: 145, type: 'triangle', dur: 0.14, vol: 0.42, slide: 0.35, attack: 0.002 });
+        // Crisp glass-burst noise
+        noise({ dur: 0.24, from: 2200, to: 7600, vol: 0.24, q: 1.4 });
+        // Scattering crystal shards (high bell pings)
+        [1864, 2489, 2093, 2960, 3520].forEach((freq, i) => {
+            tone({ freq: jitter(freq, 0.07), type: 'sine', at: 0.02 + i * 0.032, dur: 0.14, vol: 0.16, slide: 0.92, attack: 0.002 });
+        });
+    },
+    /** Rising heroic fanfare for stacked discount level-up (Level 2 & Level 3 MAX COMBO). */
+    powerup: () => {
+        noise({ dur: 0.32, from: 900, to: 5400, vol: 0.12 });
+        [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((freq, i) => {
+            tone({ freq, type: i >= 3 ? 'sine' : 'triangle', at: i * 0.055, dur: 0.34, vol: 0.22 });
+        });
+    },
+    /** Rapid energy charge hit for Tap Cepat & Tahan Aura gacha modes. */
+    charge_tick: () => {
+        tone({ freq: jitter(620, 0.14), type: 'triangle', dur: 0.055, vol: 0.26, slide: 1.45, attack: 0.003 });
+        tone({ freq: jitter(1240, 0.14), type: 'sine', at: 0.015, dur: 0.05, vol: 0.14 });
+    },
+    /** Crisp critical lock chime for Tepat Waktu (Timing Lock) gacha. */
+    critical: () => {
+        noise({ dur: 0.18, from: 1800, to: 6200, vol: 0.16 });
+        tone({ freq: 1046.5, type: 'triangle', dur: 0.16, vol: 0.34, attack: 0.002 });
+        tone({ freq: 1567.98, type: 'sine', at: 0.045, dur: 0.22, vol: 0.28 });
+        tone({ freq: 2093.0, type: 'sine', at: 0.09, dur: 0.28, vol: 0.22 });
+    },
+    /** 3D Treasure chest open creak + shimmering chord. */
+    chest_open: () => {
+        tone({ freq: 190, type: 'sawtooth', dur: 0.16, vol: 0.14, slide: 1.4 });
+        noise({ dur: 0.28, from: 1400, to: 6800, vol: 0.14 });
+        [659.25, 880, 1174.66, 1567.98].forEach((freq, i) => {
+            tone({ freq, type: 'sine', at: 0.08 + i * 0.05, dur: 0.28, vol: 0.2 });
+        });
+    },
+    /** Warm heart-pop chime for joining a game wishlist. */
+    wishlist: () => {
+        tone({ freq: 659.25, type: 'sine', dur: 0.1, vol: 0.3, slide: 1.15 });
+        tone({ freq: 987.77, type: 'triangle', at: 0.07, dur: 0.18, vol: 0.28 });
+        tone({ freq: 1318.51, type: 'sine', at: 0.13, dur: 0.2, vol: 0.18 });
+    },
 };
 
 /** Timestamp of the last sound played. @type {number} */

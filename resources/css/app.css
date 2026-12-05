@@ -1772,22 +1772,30 @@
 }
 
 @keyframes skular-stack-down {
-    from {
+    0% {
         opacity: 0;
-        transform: translate3d(0, 1.75rem, 0) scale(0.94);
+        transform: perspective(1000px) translate3d(0, 2.25rem, -60px) rotateX(-14deg) scale(0.92);
     }
-    to {
+    65% {
+        opacity: 1;
+        transform: perspective(1000px) translate3d(0, -0.2rem, 8px) rotateX(2deg) scale(1.01);
+    }
+    100% {
         opacity: 1;
         transform: none;
     }
 }
 
 @keyframes skular-stack-up {
-    from {
+    0% {
         opacity: 0;
-        transform: translate3d(0, -1.75rem, 0) scale(0.94);
+        transform: perspective(1000px) translate3d(0, -2.25rem, -60px) rotateX(14deg) scale(0.92);
     }
-    to {
+    65% {
+        opacity: 1;
+        transform: perspective(1000px) translate3d(0, 0.2rem, 8px) rotateX(-2deg) scale(1.01);
+    }
+    100% {
         opacity: 1;
         transform: none;
     }
@@ -1846,13 +1854,17 @@
 }
 
 @keyframes skular-badge-in {
-    from {
+    0% {
         opacity: 0;
-        transform: scale(0.3) rotate(-12deg);
+        transform: perspective(800px) scale(0.25) rotateY(-540deg) rotateZ(-14deg);
     }
-    to {
+    70% {
         opacity: 1;
-        transform: none;
+        transform: perspective(800px) scale(1.08) rotateY(16deg) rotateZ(4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(800px) scale(1) rotateY(0deg) rotateZ(0deg);
     }
 }
 
@@ -2218,15 +2230,30 @@ html[data-density='large'] {
 .sk-peek {
     --p: 0;
     --pe: 0;
+    --peek-rx: 0deg;
+    --peek-ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
     position: fixed;
     z-index: 70;
     transform-origin: var(--peek-origin, top left);
     opacity: min(1, calc(var(--p) * 1.6));
-    transform: scale(calc(var(--peek-from, 0.7) + (1 - var(--peek-from, 0.7)) * var(--pe)));
+    transform: perspective(1000px) rotateX(var(--peek-rx)) rotateY(var(--peek-ry)) scale(calc(var(--peek-from, 0.7) + (1 - var(--peek-from, 0.7)) * var(--pe)));
     transition:
         transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
         opacity 0.16s ease-out;
     pointer-events: none;
+}
+
+.sk-peek::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / 0.32), transparent 58%);
+    opacity: var(--pe);
+    transition: opacity 0.2s ease;
 }
 
 /* Clickable once it is mostly open, so the card's own buttons stay reachable while it is faint. */
@@ -2466,11 +2493,19 @@ html[data-density='large'] {
 /* Slanted corner ribbon ("FITUR UNGGULAN"). */
 .sk-ribbon {
     position: absolute;
-    top: 14px;
-    right: -38px;
-    width: 160px;
+    top: 22px;
+    right: -48px;
+    z-index: 2;
+    width: 196px;
+    padding: 4px 0;
     rotate: 35deg;
     text-align: center;
+    background-image: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-gold) 55%, var(--color-brand-orange));
+    color: var(--color-brand-ink);
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
     box-shadow: 0 3px 0 var(--color-brand-gold-edge);
 }
 
@@ -2901,3 +2936,856 @@ html[data-density='large'] {
         opacity: 0;
     }
 }
+
+/* ==========================================================================
+   Spatial 3D & Motion Upgrade (Phase 1-4): true 3D tilt + specular/holo glare,
+   3D opening doors, multi-depth SVG illustrations, smooth accordions, 3D Gacha
+   chest/orb/foil card, 3D celebration medallion, game swipe/shake, 3D arc
+   matching and diamond facet gleam. Brand tokens only; all off under
+   prefers-reduced-motion: reduce.
+   ========================================================================== */
+
+/* 1. True 3D Spatial Tilt + Specular / Holographic Glare (driven by motion.js x-tilt). */
+.sk-tilt {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    --glare: 0;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+    will-change: transform;
+}
+
+.sk-tilt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at var(--mx) var(--my),
+        rgb(255 255 255 / 0.34) 0%,
+        color-mix(in oklab, var(--color-brand-amber) 14%, transparent) 30%,
+        transparent 64%
+    );
+    opacity: var(--glare);
+    transition: opacity 0.25s ease;
+}
+
+.sk-tilt--holo::after {
+    background:
+        radial-gradient(
+            circle at var(--mx) var(--my),
+            rgb(255 255 255 / 0.58) 0%,
+            color-mix(in oklab, var(--color-brand-amber) 36%, transparent) 24%,
+            color-mix(in oklab, var(--color-brand-teal-light) 28%, transparent) 46%,
+            color-mix(in oklab, var(--color-coral) 22%, transparent) 66%,
+            transparent 82%
+        );
+    mix-blend-mode: overlay;
+}
+
+.sk-z-1 {
+    transform: translateZ(18px);
+}
+
+.sk-z-2 {
+    transform: translateZ(34px);
+}
+
+/* 2. Smooth native <details> accordion & [data-fold] content reveal. */
+@supports (interpolate-size: allow-keywords) {
+    details.sk-accordion {
+        interpolate-size: allow-keywords;
+    }
+
+    details.sk-accordion::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow-y: clip;
+        transition:
+            block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.26s ease,
+            content-visibility 0.32s allow-discrete;
+    }
+
+    details.sk-accordion[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+    }
+}
+
+details.sk-accordion[open] > *:not(summary) {
+    animation: sk-fade-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3. Landing Page: 3D opening doors (#pintu-heading). */
+.sk-door-frame {
+    position: relative;
+    perspective: 520px;
+    border-radius: 999px 999px 6px 6px;
+    background: radial-gradient(circle at 50% 65%, color-mix(in oklab, var(--color-brand-amber) 85%, white), var(--color-brand-orange) 65%, var(--color-brand-teal-deep));
+    box-shadow: inset 0 0 18px color-mix(in oklab, var(--color-brand-amber) 65%, white);
+}
+
+.sk-door-frame--dim {
+    background: rgb(255 255 255 / 0.12);
+    box-shadow: none;
+}
+
+.sk-door {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: end center;
+    padding-bottom: 0.75rem;
+    border-radius: inherit;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.5s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-reveal.is-in .sk-door--open {
+        transform: rotateY(-46deg);
+        transition-delay: var(--door-delay, 220ms);
+    }
+
+    .sk-door-frame:hover .sk-door {
+        transform: rotateY(-64deg);
+        transition-delay: 0ms;
+    }
+}
+
+/* 4. Landing Page: multi-layer SVG illustration motion & interactive cards. */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-fan-l {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: sk-fan-l 6s ease-in-out infinite;
+    }
+
+    .sk-fan-c {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: sk-fan-c 5.2s ease-in-out infinite;
+    }
+
+    .sk-fan-r {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: sk-fan-r 6.4s ease-in-out infinite;
+    }
+
+    .sk-plane-glide {
+        animation: sk-plane-glide 5.5s ease-in-out infinite;
+    }
+
+    .sk-sparkle-twinkle {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: sk-sparkle-twinkle 3.2s ease-in-out infinite;
+        animation-delay: var(--tw-delay, 0s);
+    }
+
+    .sk-flag-wave {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: sk-flag-wave 2.6s ease-in-out infinite;
+    }
+
+    .sk-cap-bob {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: sk-cap-bob 5.8s ease-in-out infinite;
+    }
+
+    .sk-compare-row:hover .sk-compare-arrow {
+        transform: translateX(4px) scale(1.1);
+    }
+}
+
+.sk-compare-arrow {
+    transition: transform 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes sk-fan-l {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(-4px, -7px, 0) rotate(-3.5deg); }
+}
+
+@keyframes sk-fan-c {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -11px, 0); }
+}
+
+@keyframes sk-fan-r {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(4px, -6px, 0) rotate(3.5deg); }
+}
+
+@keyframes sk-plane-glide {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(10px, -10px, 0) rotate(-4deg); }
+}
+
+@keyframes sk-sparkle-twinkle {
+    0%, 100% { opacity: 0.45; transform: scale(0.75) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.18) rotate(22deg); }
+}
+
+@keyframes sk-flag-wave {
+    0%, 100% { transform: skewY(0deg) scaleX(1); }
+    50% { transform: skewY(-5deg) scaleX(0.94); }
+}
+
+@keyframes sk-cap-bob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(0, -5px, 0) rotate(-3deg); }
+}
+
+/* 5. Celebration secondary shockwave ring & metallic badge sheen. */
+.sk-celebrate__burst--secondary {
+    border-color: var(--color-brand-teal-light);
+    border-width: 3px;
+}
+
+.sk-celebrate__badge {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-celebrate__burst--secondary {
+        animation: skular-burst 1.8s 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sk-celebrate__badge::after {
+        content: '';
+        position: absolute;
+        inset: -20%;
+        background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.72) 50%, transparent 65%);
+        transform: translateX(-140%);
+        animation: sk-badge-shine 2.8s 0.8s ease-in-out infinite;
+        pointer-events: none;
+    }
+}
+
+/* 6. Gacha / Lucky Draw 3D: orbiting rings, 3D chest lid & 2-sided 3D holographic card. */
+.sk-gacha-orb-wrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    perspective: 700px;
+}
+
+.sk-gacha-ring {
+    position: absolute;
+    width: 12.5rem;
+    height: 12.5rem;
+    border-radius: 9999px;
+    border: 2.5px solid color-mix(in oklab, var(--color-brand-amber) 65%, transparent);
+    pointer-events: none;
+}
+
+.sk-gacha-ring--2 {
+    width: 14.5rem;
+    height: 14.5rem;
+    border-style: dashed;
+    border-color: color-mix(in oklab, var(--color-brand-teal-light) 70%, transparent);
+}
+
+.sk-gacha-chest {
+    position: relative;
+    perspective: 600px;
+    transform-style: preserve-3d;
+}
+
+.sk-gacha-chest__lid {
+    position: absolute;
+    inset-inline: -3px;
+    top: -4px;
+    height: 36%;
+    border-radius: 14px 14px 4px 4px;
+    background: linear-gradient(180deg, var(--color-brand-amber), var(--color-brand-gold));
+    border-bottom: 3px solid var(--color-brand-gold-edge);
+    transform-origin: top center;
+    transition: transform 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
+    pointer-events: none;
+}
+
+.sk-gacha-chest:hover .sk-gacha-chest__lid {
+    transform: rotateX(-38deg);
+}
+
+.sk-gacha-card-scene {
+    perspective: 1100px;
+}
+
+.sk-gacha-card-3d {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.sk-gacha-card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.sk-gacha-card-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: radial-gradient(circle at 50% 35%, var(--color-brand-teal-light), var(--color-brand-teal-deep));
+    border: 3px solid var(--color-brand-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-gacha-ring--1 {
+        animation: sk-gacha-ring-1 2.2s linear infinite;
+    }
+
+    .sk-gacha-ring--2 {
+        animation: sk-gacha-ring-2 3.1s linear infinite;
+    }
+
+    .sk-gacha-stage[data-phase='charge'] .sk-gacha-ring--1 {
+        animation-duration: 0.9s;
+    }
+
+    .sk-gacha-stage[data-phase='charge'] .sk-gacha-ring--2 {
+        animation-duration: 1.3s;
+    }
+
+    .sk-gacha-card-flip-in {
+        animation: sk-gacha-card-3d-flip 0.95s cubic-bezier(0.18, 0.89, 0.32, 1.18) backwards;
+    }
+}
+
+@keyframes sk-gacha-ring-1 {
+    from { transform: rotateX(70deg) rotateY(-18deg) rotateZ(0deg); }
+    to { transform: rotateX(70deg) rotateY(-18deg) rotateZ(360deg); }
+}
+
+@keyframes sk-gacha-ring-2 {
+    from { transform: rotateX(68deg) rotateY(28deg) rotateZ(360deg); }
+    to { transform: rotateX(68deg) rotateY(28deg) rotateZ(0deg); }
+}
+
+@keyframes sk-gacha-card-3d-flip {
+    0% { opacity: 0; transform: rotateY(540deg) scale(0.32) translateY(40px); }
+    65% { opacity: 1; transform: rotateY(-12deg) scale(1.06) translateY(-6px); }
+    100% { opacity: 1; transform: rotateY(0deg) scale(1) translateY(0); }
+}
+
+/* 7. Game 3D swipe, wrong-answer shake, heart break & combo aura. */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-game-card-in {
+        animation: sk-game-card-in 0.36s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+    }
+
+    .sk-game-swipe-right {
+        animation: sk-game-swipe-right 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .sk-game-swipe-left {
+        animation: sk-game-swipe-left 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .sk-game-shake {
+        animation: sk-game-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .sk-combo-fire {
+        animation: sk-combo-fire 0.9s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes sk-game-card-in {
+    from { opacity: 0; transform: perspective(800px) translate3d(0, 18px, -30px) rotateX(10deg) scale(0.95); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes sk-game-swipe-right {
+    to { transform: perspective(800px) translate3d(26px, -4px, 12px) rotateY(-10deg) rotateZ(3deg); }
+}
+
+@keyframes sk-game-swipe-left {
+    to { transform: perspective(800px) translate3d(-26px, -4px, 12px) rotateY(10deg) rotateZ(-3deg); }
+}
+
+@keyframes sk-game-shake {
+    15%, 45%, 75% { transform: translate3d(-7px, 0, 0) rotate(-1deg); }
+    30%, 60%, 90% { transform: translate3d(7px, 0, 0) rotate(1deg); }
+}
+
+@keyframes sk-combo-fire {
+    from { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+    to { transform: scale(1.1); filter: drop-shadow(0 4px 10px color-mix(in oklab, var(--color-brand-orange) 55%, transparent)); }
+}
+
+/* 8. Diamond 3D facet gleam & 3D arc matching chips. */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-diamond__facet {
+        animation: sk-diamond-facet 3.6s ease-in-out infinite;
+        animation-delay: var(--f-delay, 0s);
+    }
+
+    .sk-match-chip {
+        animation: sk-match-arc 2.2s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+    }
+}
+
+@keyframes sk-diamond-facet {
+    0%, 72%, 100% { filter: brightness(1); }
+    82% { filter: brightness(1.38); }
+    92% { filter: brightness(1.08); }
+}
+
+@keyframes sk-match-arc {
+    0% {
+        opacity: 0;
+        transform: perspective(600px) translate3d(0, 8px, -24px) rotateY(-24deg) scale(0.82);
+    }
+    18% {
+        opacity: 1;
+        transform: perspective(600px) translate3d(calc(var(--travel, 140px) * 0.22), calc(var(--lift, -14px) - 10px), 16px) rotateY(-6deg) scale(1.05);
+    }
+    55% {
+        opacity: 1;
+        transform: perspective(600px) translate3d(calc(var(--travel, 140px) * 0.62), calc(var(--lift, -14px) - 14px), 24px) rotateY(8deg) scale(1.06);
+    }
+    100% {
+        opacity: 0;
+        transform: perspective(600px) translate3d(var(--travel, 140px), 4px, -30px) rotateY(28deg) scale(0.5);
+    }
+}
+
+/* 9. Realistic Volumetric Multi-Layer Clouds (smooth cubic fade top, bottom, and sides). */
+.sk-clouds--volumetric {
+    -webkit-mask-image:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgb(0 0 0 / 0.14) 10%,
+            rgb(0 0 0 / 0.55) 24%,
+            black 40%,
+            black 62%,
+            rgb(0 0 0 / 0.55) 78%,
+            rgb(0 0 0 / 0.14) 91%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to right,
+            transparent 0%,
+            rgb(0 0 0 / 0.45) 12%,
+            black 24%,
+            black 76%,
+            rgb(0 0 0 / 0.45) 88%,
+            transparent 100%
+        );
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgb(0 0 0 / 0.14) 10%,
+            rgb(0 0 0 / 0.55) 24%,
+            black 40%,
+            black 62%,
+            rgb(0 0 0 / 0.55) 78%,
+            rgb(0 0 0 / 0.14) 91%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to right,
+            transparent 0%,
+            rgb(0 0 0 / 0.45) 12%,
+            black 24%,
+            black 76%,
+            rgb(0 0 0 / 0.45) 88%,
+            transparent 100%
+        );
+    mask-composite: intersect;
+}
+
+.sk-clouds__mist {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(70% 52% at 28% 52%, rgb(255 255 255 / 0.85), transparent 72%),
+        radial-gradient(65% 48% at 72% 48%, color-mix(in oklab, var(--color-brand-cream) 90%, white), transparent 74%),
+        linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-brand-cream) 72%, white) 48%, transparent);
+    pointer-events: none;
+}
+
+.sk-clouds__layer--far {
+    opacity: 0.72;
+}
+
+.sk-veil--volumetric {
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 0.12) 12%,
+        rgb(0 0 0 / 0.52) 28%,
+        rgb(0 0 0 / 0.88) 48%,
+        black 68%,
+        black 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 0.12) 12%,
+        rgb(0 0 0 / 0.52) 28%,
+        rgb(0 0 0 / 0.88) 48%,
+        black 68%,
+        black 100%
+    );
+}
+
+.sk-veil__mist {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(85% 65% at 22% 95%, white 35%, transparent 78%),
+        radial-gradient(80% 62% at 78% 92%, color-mix(in oklab, var(--color-brand-cream) 80%, white) 32%, transparent 76%),
+        linear-gradient(to bottom, transparent 0%, rgb(255 255 255 / 0.62) 45%, rgb(255 255 255 / 0.96) 82%, white 100%);
+}
+
+.sk-veil__bank {
+    position: absolute;
+    left: -12%;
+    width: 124%;
+    bottom: -4%;
+    height: 78%;
+    pointer-events: none;
+}
+
+.sk-veil__bank--far {
+    bottom: 6%;
+    opacity: 0.78;
+}
+
+.sk-veil__bank--mid {
+    bottom: -2%;
+    opacity: 0.94;
+}
+
+.sk-veil__bank--near {
+    bottom: -10%;
+    height: 62%;
+    opacity: 0.96;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-clouds__layer--far {
+        animation: sk-cloud-drift 38s ease-in-out infinite alternate;
+    }
+
+    .sk-veil__bank--far {
+        animation: sk-cloud-drift 28s ease-in-out infinite alternate;
+    }
+
+    .sk-veil__bank--mid {
+        animation: sk-cloud-drift 20s ease-in-out infinite alternate-reverse;
+    }
+
+    .sk-veil__bank--near {
+        animation: sk-cloud-drift 14s ease-in-out infinite alternate;
+    }
+}
+
+/* 10. 3D Price Shatter Transition, Stacked Discount Tiers & Glossy Checkout CTA. */
+.sk-stack-lv1 {
+    background: linear-gradient(135deg, var(--color-brand-teal-deep), var(--color-brand-ink));
+    border: 1.5px solid color-mix(in oklab, var(--color-brand-teal-light) 45%, transparent);
+    box-shadow: 0 14px 32px -16px color-mix(in oklab, var(--color-brand-teal-deep) 65%, transparent);
+}
+
+.sk-stack-lv2 {
+    background: linear-gradient(135deg, color-mix(in oklab, var(--color-coral) 72%, var(--color-brand-ink)), var(--color-brand-ink) 78%);
+    border: 2px solid color-mix(in oklab, var(--color-brand-orange) 75%, transparent);
+    box-shadow:
+        0 0 24px -6px color-mix(in oklab, var(--color-brand-orange) 55%, transparent),
+        0 16px 36px -14px rgb(27 27 24 / 0.55);
+}
+
+.sk-stack-lv3 {
+    background: linear-gradient(135deg, color-mix(in oklab, var(--color-brand-gold) 45%, var(--color-brand-ink)), var(--color-brand-teal-deep) 52%, var(--color-brand-ink) 100%);
+    border: 2px solid var(--color-brand-amber);
+    box-shadow:
+        0 0 34px -4px color-mix(in oklab, var(--color-brand-amber) 72%, transparent),
+        0 18px 40px -12px rgb(27 27 24 / 0.65);
+}
+
+.sk-shatter-stage {
+    perspective: 900px;
+    transform-style: preserve-3d;
+}
+
+.sk-shard {
+    background: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-teal-light) 48%, var(--color-brand-ink) 100%);
+    border: 1px solid rgb(255 255 255 / 0.65);
+    box-shadow: inset 0 0 12px rgb(255 255 255 / 0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-shard {
+        animation: sk-shard-fly 0.76s cubic-bezier(0.16, 0.88, 0.28, 1) forwards;
+    }
+
+    .sk-shatter-flash {
+        animation: sk-gacha-flash 0.36s ease-out forwards;
+    }
+
+    .sk-shatter-reveal {
+        animation: sk-shatter-reveal 0.58s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+    }
+
+    .sk-cta-shine::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 32%, rgb(255 255 255 / 0.55) 50%, transparent 68%);
+        transform: translateX(-130%);
+        animation: sk-badge-shine 3.6s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    .sk-gacha-tremble {
+        animation: sk-gacha-tremble 0.11s linear infinite alternate;
+    }
+}
+
+@keyframes sk-shard-fly {
+    0% {
+        opacity: 0.96;
+        transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--sx), var(--sy), var(--sz)) rotateX(var(--srx)) rotateY(var(--sry)) rotateZ(var(--srz)) scale(0.45);
+    }
+}
+
+@keyframes sk-shatter-reveal {
+    0% {
+        transform: perspective(900px) scale(0.84) rotateX(14deg);
+        filter: brightness(1.35);
+    }
+    60% {
+        transform: perspective(900px) scale(1.03) rotateX(-2deg);
+        filter: brightness(1.06);
+    }
+    100% {
+        transform: none;
+        filter: none;
+    }
+}
+
+@keyframes sk-gacha-tremble {
+    from { transform: translate3d(-3px, 2px, 0) rotate(-2deg); }
+    to { transform: translate3d(3px, -2px, 0) rotate(2deg); }
+}
+
+/* 11. Coming Soon Games: live animated gameplay HUD overlays over Blender/3D key art. */
+.sk-coming-stage {
+    overflow: hidden;
+}
+
+.sk-cg-speedline {
+    position: absolute;
+    top: var(--y, 40%);
+    left: -30%;
+    width: 38%;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85), var(--color-brand-amber));
+}
+
+.sk-cg-radar {
+    overflow: hidden;
+}
+
+.sk-cg-radar__sweep {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg, color-mix(in oklab, var(--color-brand-teal-light) 70%, transparent) 0deg 65deg, transparent 65deg 360deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-coming-bg {
+        animation: sk-coming-kenburns 14s ease-in-out infinite alternate;
+    }
+
+    .sk-cg-speedline {
+        animation: sk-cg-speed 1.2s linear var(--d, 0s) infinite;
+    }
+
+    .sk-cg-radar__sweep {
+        animation: sk-think-spin 2.2s linear infinite;
+    }
+
+    .sk-cg-crosshair {
+        animation: sk-cg-crosshair 3.4s ease-in-out infinite;
+    }
+
+    .sk-cg-hitmark {
+        animation: sk-cg-hitmark 3.4s ease-out infinite;
+    }
+
+    .sk-cg-coin {
+        animation: sk-cg-coin 1.8s ease-in-out infinite;
+    }
+
+    .sk-cg-plasma {
+        animation: sk-cg-plasma 1.5s linear infinite;
+    }
+
+    .sk-cg-ping {
+        animation: sk-bob 3.2s ease-in-out infinite;
+    }
+
+    .sk-cg-hp-l {
+        animation: sk-cg-hp 4s ease-in-out infinite;
+    }
+
+    .sk-cg-hp-r {
+        animation: sk-cg-hp 4s ease-in-out 0.6s infinite;
+    }
+
+    .sk-cg-clash {
+        animation: sk-cg-clash 1.6s ease-out infinite;
+    }
+
+    .sk-cg-ball {
+        animation: sk-cg-ball 2.4s cubic-bezier(0.25, 0.7, 0.4, 1) infinite;
+    }
+
+    .sk-cg-goal {
+        animation: sk-cg-goal 2.4s ease-out infinite;
+    }
+}
+
+@keyframes sk-coming-kenburns {
+    from { transform: scale(1) translate3d(0, 0, 0); }
+    to { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+}
+
+@keyframes sk-cg-speed {
+    from { transform: translateX(0); opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { transform: translateX(420%); opacity: 0; }
+}
+
+@keyframes sk-cg-crosshair {
+    0%, 100% { transform: translate(-70%, -45%) scale(1.1); }
+    35% { transform: translate(-20%, -60%) scale(0.92); }
+    65% { transform: translate(-48%, -50%) scale(0.84); }
+}
+
+@keyframes sk-cg-hitmark {
+    0%, 58% { opacity: 0; transform: translateY(8px) scale(0.75); }
+    66%, 86% { opacity: 1; transform: translateY(-6px) scale(1.08); }
+    100% { opacity: 0; transform: translateY(-16px) scale(1); }
+}
+
+@keyframes sk-cg-coin {
+    0%, 100% { transform: translate(-50%, 0) rotateY(0deg); }
+    50% { transform: translate(-50%, -14px) rotateY(180deg); }
+}
+
+@keyframes sk-cg-plasma {
+    0% { transform: translateX(0) scale(0.7); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(190px) scale(1.15); opacity: 0; }
+}
+
+@keyframes sk-cg-hp {
+    0%, 25% { transform: scaleX(1); }
+    55%, 75% { transform: scaleX(0.45); }
+    100% { transform: scaleX(1); }
+}
+
+@keyframes sk-cg-clash {
+    0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.75); }
+}
+
+@keyframes sk-cg-ball {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0; }
+    12% { opacity: 1; }
+    65% { transform: translate(155px, -58px) scale(0.82) rotate(360deg); opacity: 1; }
+    100% { transform: translate(185px, -42px) scale(0.65) rotate(540deg); opacity: 0; }
+}
+
+@keyframes sk-cg-goal {
+    0%, 58% { opacity: 0; transform: scale(0.5) rotate(-8deg); }
+    68%, 88% { opacity: 1; transform: scale(1.08) rotate(-4deg); }
+    100% { opacity: 0; transform: scale(0.95) rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-tilt,
+    .sk-tilt::after,
+    .sk-door,
+    .sk-fan-l,
+    .sk-fan-c,
+    .sk-fan-r,
+    .sk-plane-glide,
+    .sk-sparkle-twinkle,
+    .sk-flag-wave,
+    .sk-cap-bob,
+    .sk-gacha-ring,
+    .sk-gacha-chest__lid,
+    .sk-gacha-card-flip-in,
+    .sk-gacha-tremble,
+    .sk-game-card-in,
+    .sk-game-swipe-right,
+    .sk-game-swipe-left,
+    .sk-game-shake,
+    .sk-combo-fire,
+    .sk-diamond__facet,
+    .sk-celebrate__burst--secondary,
+    .sk-celebrate__badge::after,
+    .sk-clouds__layer--far,
+    .sk-veil__bank,
+    .sk-shard,
+    .sk-shatter-flash,
+    .sk-shatter-reveal,
+    .sk-cta-shine::after,
+    .sk-coming-bg,
+    .sk-cg-speedline,
+    .sk-cg-radar__sweep,
+    .sk-cg-crosshair,
+    .sk-cg-hitmark,
+    .sk-cg-coin,
+    .sk-cg-plasma,
+    .sk-cg-ping,
+    .sk-cg-hp-l,
+    .sk-cg-hp-r,
+    .sk-cg-clash,
+    .sk-cg-ball,
+    .sk-cg-goal {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .sk-tilt::after,
+    .sk-cta-shine::after {
+        opacity: 0 !important;
+    }
+}
+

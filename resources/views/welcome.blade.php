@@ -362,7 +362,7 @@
                                 <p class="mt-4 max-w-lg text-[1.0625rem] leading-relaxed font-medium text-zinc-700 sm:text-lg">{{ __($feature['text']) }}</p>
                             </div>
 
-                            <figure class="mx-auto w-full max-w-sm rounded-[36px] p-6 sm:max-w-md sm:p-8 {{ $feature['wash'] }}" x-data x-reveal:scale>
+                            <figure class="mx-auto w-full max-w-sm rounded-[36px] p-6 sm:max-w-md sm:p-8 {{ $feature['wash'] }}" x-data x-reveal:scale x-tilt="6">
                                 @include('partials.landing-art', ['art' => $feature['art']])
                             </figure>
                         </article>
@@ -376,11 +376,16 @@
                     <ul class="mx-auto flex max-w-md justify-center gap-2.5 sm:gap-4" aria-hidden="true">
                         @foreach (range(1, 5) as $door)
                             <li
-                                class="grid h-16 w-11 place-items-end justify-center rounded-t-full pb-3 sm:h-20 sm:w-14 {{ $door <= 2 ? 'bg-white/15' : 'sk-grad-sunrise shadow-[0_6px_0_0_var(--color-brand-gold-edge)]' }}"
+                                class="sk-door-frame h-16 w-11 sm:h-20 sm:w-14 {{ $door <= 2 ? 'sk-door-frame--dim' : '' }}"
                                 x-data
                                 x-reveal:up="{{ $door }}"
                             >
-                                <span class="size-2 rounded-full {{ $door <= 2 ? 'bg-white/40' : 'bg-brand-ink/70' }}"></span>
+                                <span
+                                    class="sk-door {{ $door <= 2 ? 'bg-white/15' : 'sk-door--open sk-grad-sunrise shadow-[0_6px_0_0_var(--color-brand-gold-edge)]' }}"
+                                    style="--door-delay: {{ 160 + $door * 110 }}ms"
+                                >
+                                    <span class="size-2 rounded-full {{ $door <= 2 ? 'bg-white/40' : 'bg-brand-ink/70' }}"></span>
+                                </span>
                             </li>
                         @endforeach
                     </ul>
@@ -408,9 +413,9 @@
 
                     <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                         @foreach ($fiveSteps as $index => $step)
-                            <li class="sk-card flex gap-4 p-5 lg:flex-col lg:gap-3" x-data x-reveal="{{ $index }}">
-                                <span class="num grid size-11 shrink-0 place-items-center rounded-2xl font-display text-lg font-black text-white {{ $step['grad'] }}" aria-hidden="true">{{ $index + 1 }}</span>
-                                <div>
+                            <li class="sk-card sk-lift flex gap-4 p-5 lg:flex-col lg:gap-3" x-data x-reveal="{{ $index }}" x-tilt="7">
+                                <span class="sk-z-1 num grid size-11 shrink-0 place-items-center rounded-2xl font-display text-lg font-black text-white {{ $step['grad'] }}" aria-hidden="true">{{ $index + 1 }}</span>
+                                <div class="sk-z-1">
                                     <h3 class="font-display text-lg leading-tight font-black text-ink">{{ __($step['title']) }}</h3>
                                     <p class="mt-1 text-[0.9375rem] leading-relaxed text-zinc-700">{{ __($step['line']) }}</p>
                                 </div>
@@ -431,12 +436,12 @@
 
                     <ul class="mt-10 flex flex-col gap-3">
                         @foreach ($compare as $index => [$before, $after])
-                            <li class="grid items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-3" x-data x-reveal="{{ $index }}">
+                            <li class="sk-compare-row grid items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-3" x-data x-reveal="{{ $index }}">
                                 <p class="rounded-[20px] bg-brand-cream px-5 py-4 text-[0.9375rem] text-zinc-600 line-through decoration-brand-sand">{{ __($before) }}</p>
-                                <span class="sk-grad-sunrise mx-auto grid size-10 place-items-center rounded-full text-ink" aria-hidden="true">
+                                <span class="sk-compare-arrow sk-grad-sunrise mx-auto grid size-10 place-items-center rounded-full text-ink" aria-hidden="true">
                                     <x-icons.app-icon name="arrow-right" class="size-[18px] rotate-90 sm:rotate-0" />
                                 </span>
-                                <p class="rounded-[20px] bg-leaf-soft px-5 py-4 font-display font-extrabold text-leaf-ink">{{ __($after) }}</p>
+                                <p class="sk-lift rounded-[20px] bg-leaf-soft px-5 py-4 font-display font-extrabold text-leaf-ink">{{ __($after) }}</p>
                             </li>
                         @endforeach
                     </ul>
@@ -445,19 +450,19 @@
                         <p class="font-display text-lg font-black text-ink">{{ __('Latihanmu dinilai pakai label, bukan angka') }}</p>
                         <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             @foreach ($scoreLabels as $item)
-                                <div class="rounded-[20px] border-2 border-brand-line p-4">
-                                    <dt class="font-display font-black text-ink">{{ __($item['label']) }}</dt>
-                                    <dd class="mt-1 text-sm text-zinc-700">{{ __($item['hint']) }}</dd>
+                                <div class="sk-lift rounded-[20px] border-2 border-brand-line bg-white p-4" x-data x-tilt="6">
+                                    <dt class="sk-z-1 font-display font-black text-ink">{{ __($item['label']) }}</dt>
+                                    <dd class="sk-z-1 mt-1 text-sm text-zinc-700">{{ __($item['hint']) }}</dd>
                                 </div>
                             @endforeach
                         </dl>
                     </div>
 
-                    <div class="sk-grad-ocean mt-8 flex items-center gap-4 rounded-[26px] p-6 text-white" x-data x-reveal>
-                        <span class="sk-grad-sunrise grid size-12 shrink-0 place-items-center rounded-2xl text-ink" aria-hidden="true">
+                    <div class="sk-grad-ocean mt-8 flex items-center gap-4 rounded-[26px] p-6 text-white" x-data x-reveal x-tilt="4">
+                        <span class="sk-z-1 sk-grad-sunrise grid size-12 shrink-0 place-items-center rounded-2xl text-ink" aria-hidden="true">
                             <x-icons.app-icon name="pencil-square" class="size-6" />
                         </span>
-                        <p class="font-display text-lg font-black sm:text-xl">{{ __('AI boleh bantu merapikan. Ceritanya tetap kamu yang tulis.') }}</p>
+                        <p class="sk-z-1 font-display text-lg font-black sm:text-xl">{{ __('AI boleh bantu merapikan. Ceritanya tetap kamu yang tulis.') }}</p>
                     </div>
                 </div>
             </section>

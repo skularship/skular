@@ -4,14 +4,14 @@
 @props(['glint' => true])
 
 <svg viewBox="0 0 32 32" aria-hidden="true" {{ $attributes->class(['sk-diamond shrink-0']) }}>
-    <polygon points="3,12 9,5 12,12" fill="var(--color-brand-teal-light)" />
-    <polygon points="9,5 16,5 12,12" fill="var(--color-brand-teal-soft)" />
-    <polygon points="12,12 16,5 20,12" fill="#fff" />
-    <polygon points="16,5 23,5 20,12" fill="var(--color-brand-teal-soft)" />
-    <polygon points="23,5 29,12 20,12" fill="var(--color-brand-teal)" />
-    <polygon points="3,12 12,12 16,29" fill="var(--color-brand-teal)" />
-    <polygon points="12,12 20,12 16,29" fill="var(--color-brand-teal-light)" />
-    <polygon points="20,12 29,12 16,29" fill="var(--color-brand-teal-deep)" />
+    <polygon class="sk-diamond__facet" style="--f-delay: 0s" points="3,12 9,5 12,12" fill="var(--color-brand-teal-light)" />
+    <polygon class="sk-diamond__facet" style="--f-delay: 0.18s" points="9,5 16,5 12,12" fill="var(--color-brand-teal-soft)" />
+    <polygon class="sk-diamond__facet" style="--f-delay: 0.36s" points="12,12 16,5 20,12" fill="#fff" />
+    <polygon class="sk-diamond__facet" style="--f-delay: 0.54s" points="16,5 23,5 20,12" fill="var(--color-brand-teal-soft)" />
+    <polygon class="sk-diamond__facet" style="--f-delay: 0.72s" points="23,5 29,12 20,12" fill="var(--color-brand-teal)" />
+    <polygon class="sk-diamond__facet" style="--f-delay: 0.25s" points="3,12 12,12 16,29" fill="var(--color-brand-teal)" />
+    <polygon class="sk-diamond__facet" style="--f-delay: 0.45s" points="12,12 20,12 16,29" fill="var(--color-brand-teal-light)" />
+    <polygon class="sk-diamond__facet" style="--f-delay: 0.65s" points="20,12 29,12 16,29" fill="var(--color-brand-teal-deep)" />
     <polygon points="3,12 9,5 23,5 29,12 16,29" fill="none" stroke="var(--color-brand-teal-deep)" stroke-width="1.1" stroke-linejoin="round" />
     <path d="M3 12h26" stroke="var(--color-brand-teal-deep)" stroke-width=".6" opacity=".55" />
     @if ($glint)
