@@ -208,7 +208,7 @@ final class SettingRegistry
         $plans = [];
         $out = [
             new D('pricing.enabled', 'toko', 'Toko', 'Toko dan pembayaran aktif', D::TYPE_BOOLEAN, money: true, help: 'Nyalakan hanya bila kunci Midtrans production sudah terpasang.', cost: 'Mematikan Toko menghentikan semua pembelian.'),
-            new D('pricing.launching_until', 'toko', 'Toko', 'Promo launching berakhir', D::TYPE_DATETIME, money: true, help: 'Kosongkan untuk mematikan promo. Tanggal ini tampil ke pengunjung, jadi harus tanggal sungguhan.', nullable: true, cost: 'Selama promo, paket dijual dengan harga launching.'),
+            new D('pricing.launching_until', 'toko', 'Toko', 'Promo launching berakhir', D::TYPE_DATETIME, money: true, help: 'Sejak 2026-12-05 diskon launching dihapus (harga launching semua paket kosong); yang berlaku diskon bertumpuk kode voucher + Lucky Draw. Tanggal ini hanya berpengaruh bila ada paket yang diberi harga launching lagi.', nullable: true, cost: 'Selama promo, paket dijual dengan harga launching.'),
             new D('pricing.social_proof_min', 'toko', 'Toko', 'Tampilkan jumlah mentee mulai dari', D::TYPE_INTEGER, help: 'Di bawah angka ini kalimat "N+ pejuang beasiswa" disembunyikan.', min: 0, max: 100000),
             new D('coins.pack_tags', 'toko', 'Paket Diamond', 'Label paket (dari yang termurah)', D::TYPE_LIST, help: 'Tanpa kurs Rupiah atau angka bonus.', min: 1, max: 8, max_length: 30),
         ];
@@ -227,7 +227,7 @@ final class SettingRegistry
             if ($is_pack) {
                 $out[] = new D("product:{$product->code}:coin_amount", 'toko', $section, "{$name}: jumlah Diamond", D::TYPE_INTEGER, money: true, min: 1, max: 100000, cost: 'Makin banyak Diamond per Rupiah, makin murah harga Tukar Diamond yang sebenarnya.');
             } else {
-                $out[] = new D("product:{$product->code}:price_launching", 'toko', $section, "{$name}: harga launching (Rp)", D::TYPE_INTEGER, money: true, help: 'Kosongkan bila paket ini tidak ikut promo.', min: 1000, max: 10000000, nullable: true);
+                $out[] = new D("product:{$product->code}:price_launching", 'toko', $section, "{$name}: harga launching (Rp)", D::TYPE_INTEGER, money: true, help: 'Kosong sejak 2026-12-05 (diskon launching dihapus). Mengisinya menghidupkan lagi promo launching untuk paket ini.', min: 1000, max: 10000000, nullable: true);
             }
 
             $out[] = new D("product:{$product->code}:is_active", 'toko', $section, "{$name}: dijual", D::TYPE_BOOLEAN, money: true);

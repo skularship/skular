@@ -49,7 +49,7 @@ class ProductForm
                             ->minValue(1000)
                             ->disabled()
                             ->dehydrated(false)
-                            ->helperText('Dipakai hanya selama promo launching berjalan. '.'Ubah lewat Pengaturan Situs > Toko & Diamond (berlaku setelah persetujuan ganda).'),
+                            ->helperText('Kosong sejak 2026-12-05 (diskon launching dihapus, diganti diskon bertumpuk kode voucher + Lucky Draw). '.'Ubah lewat Pengaturan Situs > Toko & Diamond (berlaku setelah persetujuan ganda).'),
                         TextInput::make('duration_days')
                             ->label('Lama aktif (hari)')
                             ->required()
