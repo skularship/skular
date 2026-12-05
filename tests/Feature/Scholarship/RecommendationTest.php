@@ -134,7 +134,8 @@ test('a mentee can change which chosen scholarship is primary', function () {
         ->call('toggle', $first->id)
         ->call('toggle', $second->id)
         ->call('makePrimary', $second->id)
-        ->assertSeeHtml('data-test="make-primary"');
+        ->assertSeeHtml('data-test="make-primary"')
+        ->assertSeeHtml('data-test="mine-detail"');
 
     expect($this->mentee->scholarshipApplications()->where('is_primary', true)->value('scholarship_id'))->toBe($second->id)
         ->and($this->mentee->scholarshipApplications()->where('is_primary', true)->count())->toBe(1);

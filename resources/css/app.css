@@ -2262,9 +2262,10 @@ html[data-density='large'] {
     transform-origin: var(--peek-origin, top left);
     opacity: min(1, calc(var(--p) * 1.6));
     transform: perspective(1000px) rotateX(var(--peek-rx)) rotateY(var(--peek-ry)) scale(calc(var(--peek-from, 0.7) + (1 - var(--peek-from, 0.7)) * var(--pe)));
+    /* Revisi 2026-12-05: slower and softer, so the preview never startles. */
     transition:
-        transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
-        opacity 0.16s ease-out;
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease-out;
     pointer-events: none;
 }
 
@@ -2286,7 +2287,7 @@ html[data-density='large'] {
 
 /* The card fades while its zoomed twin takes over (opacity set by fx.js skPeek), so it reads as one card. */
 .sk-peek-source {
-    transition: opacity 0.16s ease-out;
+    transition: opacity 0.35s ease-out;
 }
 
 /* "Unlocked" Pro badge and the padlock that breaks when tapped (fx.js skUnlock). */
@@ -2492,7 +2493,7 @@ html[data-density='large'] {
 
     .sk-peek {
         transform: none;
-        transition: opacity 0.12s linear;
+        transition: opacity 0.2s linear;
     }
 }
 

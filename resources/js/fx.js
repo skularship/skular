@@ -162,10 +162,11 @@ document.addEventListener('alpine:init', () => {
     const Alpine = window.Alpine;
 
     /**
-     * Scholarship card preview (revisi 2026-12-08): the card itself zooms out in place into a bigger twin with more
-     * info, driven by the pointer. Close to the name or logo it is fully open; moving away fades and shrinks it
-     * smoothly, in proportion to how far the pointer is toward the edge of the normal-size card in that direction;
-     * once the pointer leaves the normal-size card it is back to normal. Phones open it with a long press.
+     * Scholarship card preview (revisi 2026-12-08, calmer in revisi 2026-12-05): the card itself zooms out in place
+     * into a bigger twin with more info. It opens only after the pointer rests on the name or logo for a moment
+     * (hover intent, so passing over a card does nothing), grows slowly and smoothly, stays open while the pointer is
+     * on the card or on the preview (so its "Lihat detail" link can be clicked), and closes softly a moment after the
+     * pointer has left both. Phones open it with a long press and close it with a tap outside.
      * Transform/opacity only (app.css .sk-peek); reduced motion only fades.
      */
     Alpine.data('skPeek', () => ({
@@ -174,8 +175,9 @@ document.addEventListener('alpine:init', () => {
         style: '',
         uid: `peek-${Math.random().toString(36).slice(2, 9)}`,
         anchor: null,
-        rect: null,
         timer: null,
+        intent: null,
+        closing: null,
         frame: 0,
         progress: 0,
         onMove: null,
@@ -186,13 +188,21 @@ document.addEventListener('alpine:init', () => {
                 return;
             }
 
-            this.anchor = event.currentTarget;
+            const target = event.currentTarget;
 
-            if (!this.open) {
-                this.show();
+            if (this.open) {
+                window.clearTimeout(this.closing);
+
+                return;
             }
 
-            this.track(event);
+            // Hover intent: the pointer has to rest on the name/logo before the preview opens.
+            window.clearTimeout(this.intent);
+            this.intent = window.setTimeout(() => {
+                this.anchor = target;
+                this.show();
+            }, 450);
+            target.addEventListener('pointerleave', () => window.clearTimeout(this.intent), { once: true });
         },
 
         press(event) {
@@ -203,8 +213,7 @@ document.addEventListener('alpine:init', () => {
                 this.held = true;
                 this.anchor = target;
                 this.show();
-                this.apply(1);
-            }, 420);
+            }, 450);
         },
 
         cancelPress() {
@@ -229,10 +238,13 @@ document.addEventListener('alpine:init', () => {
             const originX = anchor.left + anchor.width / 2 - left;
             const originY = anchor.top + anchor.height / 2 - top;
 
-            this.rect = rect;
             this.style = `left:${left}px;top:${top}px;width:${width}px;--peek-from:${(rect.width / width).toFixed(3)};--peek-origin:${originX.toFixed(0)}px ${originY.toFixed(0)}px`;
             this.open = true;
             card.classList.add('sk-peek-source');
+
+            // Start from the card's size, then let the CSS transition grow it slowly on the next frames.
+            this.apply(0);
+            window.requestAnimationFrame(() => window.requestAnimationFrame(() => this.apply(1)));
 
             this.onMove = (event) => this.track(event);
             this.onScroll = () => this.hide();
@@ -241,64 +253,46 @@ document.addEventListener('alpine:init', () => {
         },
 
         track(event) {
-            if (!this.open || this.held || !this.rect || !this.anchor) {
+            if (!this.open || this.held) {
                 return;
             }
 
-            const card = this.rect;
-            const x = event.clientX;
-            const y = event.clientY;
+            const inside = (element, margin) => {
+                if (!element) {
+                    return false;
+                }
 
-            // Outside the normal-size card: back to normal.
-            if (x < card.left || x > card.right || y < card.top || y > card.bottom) {
-                this.hide();
+                const box = element.getBoundingClientRect();
 
-                return;
-            }
+                return event.clientX >= box.left - margin && event.clientX <= box.right + margin
+                    && event.clientY >= box.top - margin && event.clientY <= box.bottom + margin;
+            };
 
-            const anchor = this.anchor.getBoundingClientRect();
-            const ax = anchor.left + anchor.width / 2;
-            const ay = anchor.top + anchor.height / 2;
-            const dx = x - ax;
-            const dy = y - ay;
-            const distance = Math.hypot(dx, dy);
-
-            if (distance === 0) {
-                this.apply(1);
+            if (inside(this.card(), 12) || inside(this.overlay(), 12)) {
+                window.clearTimeout(this.closing);
+                this.closing = null;
 
                 return;
             }
 
-            // Along the ray from the name/logo centre through the pointer: where it leaves the name/logo box and
-            // where it leaves the normal-size card. Inside the name/logo = fully open, at the card edge = closed.
-            const ux = dx / distance;
-            const uy = dy / distance;
-            const exit = (box) => Math.min(
-                ux > 0 ? (box.right - ax) / ux : ux < 0 ? (box.left - ax) / ux : Infinity,
-                uy > 0 ? (box.bottom - ay) / uy : uy < 0 ? (box.top - ay) / uy : Infinity,
-            );
-            const inner = exit(anchor);
-            const edge = Math.max(inner + 1, exit(card));
-            const nx = Math.max(-0.5, Math.min(0.5, (x - card.left) / Math.max(1, card.width) - 0.5));
-            const ny = Math.max(-0.5, Math.min(0.5, (y - card.top) / Math.max(1, card.height) - 0.5));
-
-            this.apply(Math.min(1, Math.max(0, (edge - distance) / (edge - inner))), nx, ny);
+            // Left both: close softly after a short grace, unless the pointer comes back.
+            if (this.closing === null) {
+                this.closing = window.setTimeout(() => {
+                    this.closing = null;
+                    this.hide();
+                }, 280);
+            }
         },
 
-        apply(progress, nx = 0, ny = 0) {
+        apply(progress) {
             this.progress = progress;
             window.cancelAnimationFrame(this.frame);
             this.frame = window.requestAnimationFrame(() => {
-                const eased = 1 - (1 - progress) ** 3;
                 const overlay = this.overlay();
                 overlay?.style.setProperty('--p', progress.toFixed(3));
-                overlay?.style.setProperty('--pe', eased.toFixed(3));
-                overlay?.style.setProperty('--peek-rx', `${(-ny * 8 * eased).toFixed(2)}deg`);
-                overlay?.style.setProperty('--peek-ry', `${(nx * 8 * eased).toFixed(2)}deg`);
-                overlay?.style.setProperty('--mx', `${((nx + 0.5) * 100).toFixed(1)}%`);
-                overlay?.style.setProperty('--my', `${((ny + 0.5) * 100).toFixed(1)}%`);
+                overlay?.style.setProperty('--pe', progress.toFixed(3));
                 overlay?.classList.toggle('is-live', progress >= 0.5);
-                this.card().style.opacity = String(Math.max(0, 1 - progress * 1.4).toFixed(3));
+                this.card().style.opacity = progress >= 0.5 ? '0' : '';
             });
         },
 
@@ -307,6 +301,8 @@ document.addEventListener('alpine:init', () => {
                 return;
             }
 
+            window.clearTimeout(this.closing);
+            this.closing = null;
             window.removeEventListener('pointermove', this.onMove);
             window.removeEventListener('scroll', this.onScroll);
             this.held = false;
@@ -318,7 +314,7 @@ document.addEventListener('alpine:init', () => {
                     card.classList.remove('sk-peek-source');
                     card.style.opacity = '';
                 }
-            }, prefersReducedMotion() ? 0 : 200);
+            }, prefersReducedMotion() ? 0 : 420);
         },
     }));
 
