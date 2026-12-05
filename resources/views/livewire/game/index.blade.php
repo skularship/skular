@@ -4,7 +4,10 @@
      best opens the full-screen celebration (resources/js/celebrate.js). Keys: B = Benar, M = Mitos, Enter = lanjut.
      Two modes: "Benar atau Mitos?" (tips) and "Kuis Beasiswa" (built from the scholarship data, only when there is
      enough); each keeps its own best round. Revisi 2026-12-07: the page opens as a gallery where every game (Skular
-     Arena, Benar atau Mitos?, Kuis Beasiswa) has a looping preview in front; the board shows once a round starts. --}}
+     Arena, Benar atau Mitos?, Kuis Beasiswa) has a looping preview in front; the board shows once a round starts.
+     Revisi 2026-12-05: more game juice: 3-2-1 countdown, BENAR/MITOS stamp on the card, floating points, breaking
+     heart, low-time pulse, level-up banner with burst, combo ring, and a result screen with stars and a rolling score
+     (all CSS transform/opacity, off under prefers-reduced-motion). --}}
 <div
     class="mx-auto flex w-full max-w-4xl flex-col gap-5"
     x-data="{
@@ -27,6 +30,14 @@
         timer: null,
         verdict: null,
         lastChoice: null,
+        countdown: 0,
+        gained: 0,
+        fx: 0,
+        levelFx: 0,
+        lostHeart: 0,
+        shownScore: 0,
+        stars: 0,
+        reduce: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         best: Number(localStorage.getItem('skular.game.best') || 0),
         pick(mode) {
             this.mode = mode;
@@ -43,9 +54,21 @@
         start() {
             this.deck = [...this.all].sort(() => Math.random() - 0.5).slice(0, this.roundSize);
             this.index = 0; this.hearts = this.maxHearts; this.score = 0; this.combo = 0; this.bestCombo = 0;
-            this.correct = 0; this.newBest = false; this.phase = 'play';
-            this.$sfx('next');
-            this.ask();
+            this.correct = 0; this.newBest = false; this.phase = 'play'; this.lostHeart = 0; this.stars = 0; this.levelFx = 0;
+            this.verdict = null;
+            this.left = this.limit;
+            clearInterval(this.timer);
+            if (this.reduce) { this.$sfx('next'); this.ask(); return; }
+            {{-- A short 3-2-1 so the first statement never catches the mentee off guard. --}}
+            this.countdown = 3;
+            this.$sfx('tap');
+            this.timer = setInterval(() => {
+                this.countdown--;
+                if (this.countdown > 0) { this.$sfx('tap'); return; }
+                clearInterval(this.timer);
+                this.$sfx('next');
+                this.ask();
+            }, 550);
         },
         ask() {
             this.verdict = null;
@@ -63,17 +86,25 @@
             this.lastChoice = choice;
             const right = choice === this.current.answer;
             this.verdict = right ? 'right' : (choice === null ? 'late' : 'wrong');
+            this.fx++;
             if (right) {
+                const levelBefore = this.level;
                 this.combo++; this.correct++;
                 this.bestCombo = Math.max(this.bestCombo, this.combo);
-                this.score += 10 + Math.round(this.left) + Math.min(this.combo - 1, 5) * 5;
+                this.gained = 10 + Math.round(this.left) + Math.min(this.combo - 1, 5) * 5;
+                this.score += this.gained;
+                if (this.level > levelBefore) {
+                    this.levelFx++;
+                    setTimeout(() => this.$sfx('unlock'), 260);
+                    window.skularParticles?.burst?.({ count: 40, speed: 520, colors: ['--color-brand-amber', '--color-brand-teal-light', '--color-coral', '#fff'], shapes: ['diamond', 'rect'] });
+                }
                 this.line = this.praise[Math.floor(Math.random() * this.praise.length)];
                 this.$sfx(this.combo >= 3 ? 'star' : 'check');
                 if (this.combo >= 3) {
                     window.skularParticles?.burst?.({ count: 24, speed: 420, colors: ['--color-brand-amber', '--color-brand-orange', '--color-leaf'] });
                 }
             } else {
-                this.combo = 0; this.hearts--;
+                this.combo = 0; this.lostHeart = this.hearts; this.hearts--;
                 this.line = choice === null ? 'Waktunya habis!' : this.oops[Math.floor(Math.random() * this.oops.length)];
                 this.$sfx('uncheck');
             }
@@ -87,6 +118,20 @@
         finish() {
             clearInterval(this.timer);
             this.phase = 'end';
+            const ratio = this.deck.length ? this.correct / this.deck.length : 0;
+            this.stars = ratio >= 0.9 ? 3 : (ratio >= 0.6 ? 2 : (ratio > 0 ? 1 : 0));
+            {{-- The final score rolls up from zero. --}}
+            this.shownScore = this.reduce ? this.score : 0;
+            if (! this.reduce) {
+                const target = this.score;
+                const begin = performance.now();
+                const roll = (now) => {
+                    const p = Math.min(1, (now - begin) / 900);
+                    this.shownScore = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                    if (p < 1) { requestAnimationFrame(roll); }
+                };
+                requestAnimationFrame(roll);
+            }
             // Revisi 2026-12-08: a finished round counts for the daily mission and gives a little EXP (capped on the server).
             window.dispatchEvent(new CustomEvent('skular:mission', { detail: 'game' }));
             if (this.score > this.best) {
@@ -101,7 +146,7 @@
             }
         },
         key(event) {
-            if (this.phase !== 'play') { return; }
+            if (this.phase !== 'play' || this.countdown > 0) { return; }
             const k = event.key.toLowerCase();
             if (this.verdict === null && k === 'b') { this.answer(true); }
             if (this.verdict === null && k === 'm') { this.answer(false); }
@@ -364,7 +409,9 @@
             <div class="flex items-center justify-between gap-3 font-display text-sm font-extrabold">
                 <span class="flex items-center gap-1" aria-label="{{ __('Nyawa') }}">
                     <template x-for="i in maxHearts" :key="i">
-                        <x-icons.app-icon name="heart" variant="s" class="size-6 transition-all duration-300" x-bind:class="i <= hearts ? 'scale-100 text-coral' : 'scale-75 text-zinc-200'" />
+                        <span class="inline-grid">
+                            <x-icons.app-icon name="heart" variant="s" class="size-6 transition-all duration-300" x-bind:class="[i <= hearts ? 'scale-100 text-coral' : 'scale-75 text-zinc-200', i === lostHeart && i > hearts ? 'sk-game-heart-break' : '']" />
+                        </span>
                     </template>
                 </span>
                 <span class="sk-glass-pill rounded-full px-3 py-1 text-brand-ink">{{ __('Level') }} <span class="num" x-text="level"></span></span>
@@ -372,12 +419,37 @@
             </div>
 
             <div class="h-2.5 overflow-hidden rounded-full bg-brand-line" aria-hidden="true">
-                <div class="h-full origin-left rounded-full sk-grad-leaf transition-transform duration-100 ease-linear" x-bind:style="'transform: scaleX(' + (left / limit) + ')'"></div>
+                <div class="h-full origin-left rounded-full transition-transform duration-100 ease-linear" x-bind:class="left / limit < 0.3 && verdict === null ? 'sk-grad-coral sk-game-timer-low' : 'sk-grad-leaf'" x-bind:style="'transform: scaleX(' + (left / limit) + ')'"></div>
             </div>
 
+            <div class="relative">
+            {{-- 3-2-1 before the first statement. --}}
+            <div x-show="countdown > 0" x-cloak class="absolute inset-0 z-20 grid place-items-center rounded-2xl bg-white/90" aria-live="polite" data-test="game-countdown">
+                <template x-for="n in [countdown]" :key="n">
+                    <span class="sk-game-count num font-display text-7xl font-black text-brand-ink" x-text="n"></span>
+                </template>
+            </div>
+            {{-- Stamp and floating points, re-mounted on every answer so the animation plays again. --}}
+            <template x-for="k in (verdict !== null ? [fx] : [])" :key="'stamp' + k">
+                <span
+                    class="sk-game-stamp pointer-events-none absolute end-2 top-1 z-10 rounded-xl border-[3px] px-3 py-0.5 font-display text-lg font-black tracking-wide"
+                    x-bind:class="current?.answer ? 'border-leaf bg-leaf-soft text-leaf-ink' : 'border-coral bg-coral-soft text-coral-ink'"
+                    x-text="current?.answer ? @js(__('BENAR')) : @js(__('MITOS'))"
+                    data-test="game-stamp"
+                ></span>
+            </template>
+            <template x-for="k in (verdict === 'right' ? [fx] : [])" :key="'pts' + k">
+                <span class="sk-game-float pointer-events-none absolute top-1/2 left-1/2 z-10 num font-display text-3xl font-black text-leaf-ink" x-text="'+' + gained"></span>
+            </template>
+            <template x-for="k in (levelFx > 0 ? [levelFx] : [])" :key="'lv' + k">
+                <span class="sk-game-levelup pointer-events-none absolute top-2 left-1/2 z-20 rounded-full sk-grad-sunrise px-4 py-1.5 font-display text-base font-black whitespace-nowrap text-brand-ink shadow-lg" data-test="game-levelup">
+                    {{ __('Level naik!') }} <span class="num" x-text="'Lv. ' + level"></span>
+                </span>
+            </template>
             <div
                 class="flex min-h-40 flex-col justify-center gap-2 rounded-2xl p-3 text-center transition-transform"
                 x-bind:class="{
+                    'sk-game-combo-ring': combo >= 3 && verdict === null,
                     'sk-game-swipe-right': verdict !== null && lastChoice === true,
                     'sk-game-swipe-left': verdict !== null && lastChoice === false,
                     'sk-game-card-in': verdict === null,
@@ -387,8 +459,9 @@
                 <p class="text-xl leading-snug font-semibold text-brand-ink sm:text-2xl" x-text="current?.text" data-test="game-statement"></p>
                 <p x-show="combo >= 2" x-cloak class="sk-pop-in font-display text-sm font-black text-tangerine-ink" x-bind:class="{ 'sk-combo-fire': combo >= 3 }">{{ __('Kombo') }} <span class="num" x-text="combo"></span>x</p>
             </div>
+            </div>
 
-            <div x-show="verdict === null" class="grid grid-cols-2 gap-3">
+            <div x-show="verdict === null" class="grid grid-cols-2 gap-3" x-bind:class="countdown > 0 && 'pointer-events-none opacity-60'">
                 <button type="button" x-on:click="answer(true)" data-sfx="none" class="sk-btn-3d sk-btn--teal flex min-h-16 items-center justify-center rounded-2xl font-display text-lg font-black" data-test="game-true">{{ __('Benar') }}</button>
                 <button type="button" x-on:click="answer(false)" data-sfx="none" class="sk-btn-3d sk-btn--danger flex min-h-16 items-center justify-center rounded-2xl font-display text-lg font-black" data-test="game-myth">{{ __('Mitos') }}</button>
             </div>
@@ -406,7 +479,18 @@
         {{-- End --}}
         <div x-show="phase === 'end'" x-cloak class="flex flex-col items-center gap-3 py-4 text-center" data-test="game-end">
             <p class="font-display text-sm font-extrabold text-zinc-500" x-text="hearts > 0 ? 'Ronde selesai!' : 'Nyawamu habis!'"></p>
-            <p class="num font-display text-6xl font-black text-brand-ink" x-text="score"></p>
+            <div class="flex items-end gap-2" aria-label="{{ __('Bintang ronde') }}" data-test="game-stars">
+                <template x-for="i in 3" :key="'star' + i + '-' + stars + '-' + score">
+                    <x-icons.app-icon
+                        name="star"
+                        variant="s"
+                        class="sk-game-star"
+                        x-bind:class="[i <= stars ? 'text-brand-amber' : 'text-zinc-200', i === 2 ? 'size-14' : 'size-10']"
+                        x-bind:style="'--star-delay: ' + (i * 160) + 'ms'"
+                    />
+                </template>
+            </div>
+            <p class="num font-display text-6xl font-black text-brand-ink" x-text="shownScore"></p>
             <p class="text-[0.9375rem] text-zinc-600">
                 <span class="num" x-text="correct"></span> {{ __('benar dari') }} <span class="num" x-text="index + 1"></span> {{ __('kalimat') }} ·
                 {{ __('kombo terpanjang') }} <span class="num" x-text="bestCombo"></span>
