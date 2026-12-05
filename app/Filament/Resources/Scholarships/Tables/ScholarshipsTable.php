@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Scholarships\Tables;
 
+use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\ScholarshipKnowledge;
@@ -44,6 +45,25 @@ class ScholarshipsTable
                         $record->analysis_status === 'done' => 'Tahapan AI, perlu dicek',
                         default => 'Menunggu dipilih mentee',
                     }),
+                // Revisi 2026-12-05: who wrote the berkas checklist; "Coming soon" needs the team.
+                TextColumn::make('research_status')
+                    ->label('Checklist berkas')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        ScholarshipResearchServiceInterface::STATUS_ADMIN => 'Disusun tim',
+                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'Coming soon, perlu disusun',
+                        'done' => 'AI (bersumber)',
+                        'processing' => 'AI sedang riset',
+                        'failed' => 'AI gagal',
+                        default => 'Belum diriset',
+                    })
+                    ->color(fn (?string $state): string => match ($state) {
+                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED, 'failed' => 'danger',
+                        ScholarshipResearchServiceInterface::STATUS_ADMIN, 'done' => 'success',
+                        default => 'gray',
+                    })
+                    ->placeholder('Belum diriset')
+                    ->toggleable(),
                 TextColumn::make('funding_type')
                     ->label('Pendanaan')
                     ->badge()
@@ -124,6 +144,14 @@ class ScholarshipsTable
                 SelectFilter::make('funding_type')
                     ->label('Pendanaan')
                     ->options(FundingType::options()),
+                SelectFilter::make('research_status')
+                    ->label('Checklist berkas')
+                    ->options([
+                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'Coming soon, perlu disusun',
+                        ScholarshipResearchServiceInterface::STATUS_ADMIN => 'Disusun tim',
+                        'done' => 'AI (bersumber)',
+                        'failed' => 'AI gagal',
+                    ]),
                 SelectFilter::make('status')
                     ->label('Status')
                     ->options(ScholarshipStatus::options()),
