@@ -390,7 +390,7 @@
                         @endforeach
 
                         {{-- Max: more scholarships at once, not for sale yet (coming soon behind thick clouds). --}}
-                        <x-ui.coming-soon :title="__('Skular Max')" :text="__('Sampai :n beasiswa sekaligus. Lagi diracik, sabar ya.', ['n' => $limits['max']])" class="min-h-40" data-test="plan-max">
+                        <x-ui.coming-soon :title="__('Skular Max')" :text="__('Sampai :n beasiswa sekaligus. Lagi diracik, sabar ya.', ['n' => $limits['max']])" data-test="plan-max">
                             <p class="font-display text-lg font-black text-brand-ink">{{ __('Max') }} · {{ __(':n beasiswa', ['n' => $limits['max']]) }}</p>
                             <p class="mt-1 text-sm text-zinc-600">{{ __('Semua fitur Pro, slot beasiswa lebih banyak.') }}</p>
                         </x-ui.coming-soon>
