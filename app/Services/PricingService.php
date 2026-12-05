@@ -68,8 +68,68 @@ class PricingService implements PricingServiceInterface
         return Product::query()
             ->where('is_active', true)
             ->whereNotNull('coin_amount')
+            ->where('code', '!=', (string) config('coins.custom.product_code', 'diamond_custom'))
             ->orderBy('price_normal')
             ->get();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function coinQuote(int $diamonds): ?array
+    {
+        $settings = $this->coinCustomSettings();
+
+        if (! $settings['enabled'] || $diamonds < $settings['min'] || $diamonds > $settings['max']) {
+            return null;
+        }
+
+        $discount = 0;
+
+        foreach ($settings['tiers'] as $tier) {
+            if ($diamonds >= $tier['from']) {
+                $discount = max($discount, $tier['discount']);
+            }
+        }
+
+        $round = static fn (float $value): int => (int) (ceil(round($value, 4) / $settings['round_to']) * $settings['round_to']);
+
+        return [
+            'diamonds' => $diamonds,
+            'price' => $round($diamonds * $settings['rate'] * (100 - $discount) / 100),
+            'normal_price' => $round($diamonds * $settings['rate']),
+            'discount_percent' => $discount,
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function coinCustomSettings(): array
+    {
+        $tiers = array_values(collect((array) config('coins.custom.tiers', []))
+            ->filter(fn (mixed $tier): bool => is_array($tier) && is_numeric($tier['from'] ?? null) && is_numeric($tier['discount'] ?? null))
+            ->map(fn (array $tier): array => ['from' => max(1, (int) $tier['from']), 'discount' => min(90, max(0, (int) $tier['discount']))])
+            ->sortBy('from')
+            ->all());
+
+        $min = max(1, (int) config('coins.custom.min', 74));
+        $max = max($min, (int) config('coins.custom.max', 15000));
+        $rate = (float) config('coins.rate_idr', 67.5);
+        $product = $this->product((string) config('coins.custom.product_code', 'diamond_custom'));
+
+        return [
+            'enabled' => (bool) config('coins.custom.enabled', false) && $rate > 0 && $product !== null,
+            'min' => $min,
+            'max' => $max,
+            'rate' => $rate,
+            'round_to' => max(1, (int) config('coins.custom.round_to', 100)),
+            'tiers' => $tiers,
+            'presets' => array_values(collect((array) config('coins.custom.presets', []))
+                ->map(fn (mixed $value): int => (int) $value)
+                ->filter(fn (int $value): bool => $value >= $min && $value <= $max)
+                ->all()),
+        ];
     }
 
     /**

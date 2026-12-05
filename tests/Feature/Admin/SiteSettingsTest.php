@@ -19,6 +19,9 @@ use Livewire\Livewire;
 beforeEach(function () {
     $this->seed(RoleSeeder::class);
     config(['site_settings.money_approvals' => 2]);
+
+    // Data migrations (price changes decided by Farhan) log their own applied rows; start each test from a clean log.
+    SiteSettingChange::query()->delete();
 });
 
 function settingsAdmin(AdminRole $role): User

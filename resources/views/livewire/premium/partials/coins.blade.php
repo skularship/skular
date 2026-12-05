@@ -1,6 +1,9 @@
 {{-- Diamond Skular packs in Toko (revisi 2026-12-08, dulu Koin). Abstract prices on purpose: each pack shows its
-     Diamond and its price only, with a tag from config('coins.pack_tags'), never a rate or a "bonus" number. Sold at
-     the normal price (no voucher, referral or gacha); the webhook credits the wallet. --}}
+     Diamond and its price only, with a tag from config('coins.pack_tags'), never a rate. Sold at the normal price (no
+     voucher, referral or gacha); the webhook credits the wallet.
+     Revisi 2026-12-05: "Isi sesukamu" lets the mentee pick any amount (slider or number). The slider prices it in the
+     browser with the same numbers as PricingService::coinQuote() for instant feedback, but only the amount is sent and
+     the server prices it again. Bigger amounts show the true volume discount ("Hemat N%"). --}}
 @use('App\Support\Rupiah')
 
 @if ($coin_packs->isNotEmpty())
@@ -20,7 +23,93 @@
         </div>
         <p class="mt-1 text-sm text-white/70">{{ __('Buat item di Skular Arena dan layanan tambahan: bantuan AI ekstra, event privat, sampai private coaching.') }}</p>
 
-        <div class="mt-4 grid grid-cols-2 gap-2.5">
+        @if ($coin_error)
+            <p class="mt-3 rounded-2xl bg-white px-4 py-2 text-sm font-semibold text-red-700" role="alert" data-test="coin-error">{{ $coin_error }}</p>
+        @endif
+
+        @if ($coin_custom['enabled'])
+            @php
+                $custom_start = collect($coin_custom['presets'])->first(fn (int $value): bool => $value >= 300) ?? $coin_custom['min'];
+            @endphp
+            <div
+                class="mt-4 rounded-[22px] bg-white p-4 text-brand-ink"
+                data-test="coin-custom"
+                x-data="{
+                    min: {{ $coin_custom['min'] }},
+                    max: {{ $coin_custom['max'] }},
+                    rate: {{ $coin_custom['rate'] }},
+                    roundTo: {{ $coin_custom['round_to'] }},
+                    tiers: @js($coin_custom['tiers']),
+                    amount: {{ $custom_start }},
+                    get clamped() { const n = Math.round(Number(this.amount) || 0); return Math.min(this.max, Math.max(this.min, n)) },
+                    get valid() { const n = Number(this.amount); return Number.isFinite(n) && n >= this.min && n <= this.max },
+                    discountFor(n) { return this.tiers.reduce((d, t) => n >= t.from ? Math.max(d, t.discount) : d, 0) },
+                    get discount() { return this.discountFor(this.clamped) },
+                    round(v) { return Math.ceil(Math.round(v * 10000) / 10000 / this.roundTo) * this.roundTo },
+                    get price() { return this.round(this.clamped * this.rate * (100 - this.discount) / 100) },
+                    get normal() { return this.round(this.clamped * this.rate) },
+                    get nextTier() { return this.tiers.find((t) => t.from > this.clamped && t.discount > this.discount) || null },
+                    get slider() { return Math.round(1000 * Math.log(this.clamped / this.min) / Math.log(this.max / this.min)) },
+                    set slider(p) {
+                        const raw = this.min * Math.pow(this.max / this.min, Number(p) / 1000);
+                        const step = raw >= 3000 ? 50 : (raw >= 300 ? 10 : 1);
+                        this.amount = Math.min(this.max, Math.max(this.min, Math.round(raw / step) * step));
+                    },
+                    rp(v) { return 'Rp' + Math.round(v).toLocaleString('id-ID') },
+                    num(v) { return Math.round(v).toLocaleString('id-ID') },
+                }"
+            >
+                <div class="flex items-center justify-between gap-2">
+                    <p class="font-display text-sm font-black">{{ __('Isi sesukamu') }}</p>
+                    <span class="rounded-full bg-leaf-soft px-2.5 py-0.5 font-display text-xs font-black text-leaf-ink" x-show="discount > 0" x-cloak data-test="coin-custom-discount">
+                        <span x-text="'{{ __('Hemat') }} ' + discount + '%'"></span>
+                    </span>
+                </div>
+
+                <div class="mt-3 flex items-center gap-3">
+                    <x-icons.diamond class="size-9 shrink-0" :glint="false" />
+                    <label class="sr-only" for="coin-custom-amount">{{ __('Jumlah Diamond') }}</label>
+                    <input id="coin-custom-amount" type="number" inputmode="numeric" x-model.number="amount" :min="min" :max="max" step="1"
+                        class="sk-field num w-full min-w-0 font-display text-2xl font-black" data-test="coin-custom-amount" />
+                </div>
+
+                <label class="sr-only" for="coin-custom-slider">{{ __('Geser jumlah Diamond') }}</label>
+                <input id="coin-custom-slider" type="range" min="0" max="1000" step="1" x-model.number="slider"
+                    class="sk-range mt-4 w-full" data-sfx="none" />
+
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                    @foreach ($coin_custom['presets'] as $preset)
+                        <button type="button" x-on:click="amount = {{ $preset }}" data-sfx="select"
+                            class="num rounded-full border-2 px-3 py-1 font-display text-xs font-black transition"
+                            :class="clamped === {{ $preset }} ? 'border-navy bg-navy text-white' : 'border-brand-line text-zinc-700 hover:border-navy'">
+                            {{ number_format($preset, 0, ',', '.') }}
+                        </button>
+                    @endforeach
+                </div>
+
+                <p class="mt-3 min-h-5 text-xs font-semibold text-leaf-ink" x-show="valid && nextTier" x-cloak>
+                    <span x-text="nextTier ? '{{ __('Tambah') }} ' + num(nextTier.from - clamped) + ' {{ __('Diamond lagi biar hemat') }} ' + nextTier.discount + '%' : ''"></span>
+                </p>
+                <p class="mt-3 text-xs font-semibold text-red-600" x-show="! valid" x-cloak>
+                    {{ __('Pilih antara :min dan :max Diamond ya.', ['min' => number_format($coin_custom['min'], 0, ',', '.'), 'max' => number_format($coin_custom['max'], 0, ',', '.')]) }}
+                </p>
+
+                <div class="mt-3 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="num text-xs text-zinc-500 line-through" x-show="discount > 0" x-cloak x-text="rp(normal)"></p>
+                        <p class="num font-display text-2xl font-black" x-text="rp(price)" data-test="coin-custom-price"></p>
+                    </div>
+                    <x-actions.button type="button" x-on:click="valid && $wire.buyCustomCoins(clamped)" x-bind:disabled="! valid" wire:loading.attr="disabled" wire:target="buyCustomCoins" data-sfx="select" data-test="coin-custom-buy">
+                        <span wire:loading.remove wire:target="buyCustomCoins">{{ __('Beli') }}</span>
+                        <span wire:loading wire:target="buyCustomCoins">{{ __('Membuka...') }}</span>
+                    </x-actions.button>
+                </div>
+            </div>
+
+            <p class="mt-4 font-display text-xs font-black text-white/60">{{ __('Atau pilih paket') }}</p>
+        @endif
+
+        <div class="mt-2 grid grid-cols-2 gap-2.5">
             @foreach ($coin_packs as $pack)
                 <button type="button" wire:click="buyCoins('{{ $pack->code }}')" wire:loading.attr="disabled" data-sfx="select" data-test="coin-pack-{{ $pack->code }}"
                     class="relative flex flex-col items-center gap-1 rounded-2xl border-2 border-white/15 bg-white/5 px-3 py-3.5 text-center transition hover:border-gold hover:bg-white/10 disabled:opacity-60">

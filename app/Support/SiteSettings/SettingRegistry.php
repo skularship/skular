@@ -213,7 +213,14 @@ final class SettingRegistry
             new D('coins.pack_tags', 'toko', 'Paket Diamond', 'Label paket (dari yang termurah)', D::TYPE_LIST, help: 'Tanpa kurs Rupiah atau angka bonus.', min: 1, max: 8, max_length: 30),
         ];
 
+        $custom_code = (string) config('coins.custom.product_code', 'diamond_custom');
+
         foreach ($products as $product) {
+            // The custom top-up row only carries orders; its price comes from the volume settings below.
+            if ($product->code === $custom_code) {
+                continue;
+            }
+
             $is_pack = $product->coin_amount !== null;
             $section = $is_pack ? 'Harga paket Diamond' : 'Harga paket Pro';
             $name = $product->name.($product->is_active ? '' : ' (nonaktif)');
@@ -235,6 +242,17 @@ final class SettingRegistry
 
         if ($plans !== []) {
             $out[] = new D('pricing.default_plan', 'toko', 'Toko', 'Paket yang terpilih otomatis', D::TYPE_SELECT, options: $plans);
+        }
+
+        $section = 'Isi Diamond sesukamu';
+        $out[] = new D('coins.custom.enabled', 'toko', $section, 'Mentee bisa isi jumlah Diamond sendiri', D::TYPE_BOOLEAN, money: true);
+        $out[] = new D('coins.custom.min', 'toko', $section, 'Jumlah paling sedikit', D::TYPE_INTEGER, money: true, help: 'Sekitar Rp5.000 agar biaya Midtrans tidak memakan pembayaran.', min: 1, max: 100000);
+        $out[] = new D('coins.custom.max', 'toko', $section, 'Jumlah paling banyak', D::TYPE_INTEGER, money: true, min: 1, max: 1000000);
+
+        foreach ((array) config('coins.custom.tiers', []) as $index => $tier) {
+            $label = 'Diskon volume '.((int) $index + 1);
+            $out[] = new D("coins.custom.tiers.{$index}.from", 'toko', $section, "{$label}: mulai dari (Diamond)", D::TYPE_INTEGER, money: true, min: 1, max: 1000000);
+            $out[] = new D("coins.custom.tiers.{$index}.discount", 'toko', $section, "{$label}: diskon (%)", D::TYPE_INTEGER, money: true, min: 0, max: 50, cost: '1 Diamond = Rp67,5 di dasar. Harga setelah diskon tetap harus di atas biaya AI per bantuan (3 Diamond).');
         }
 
         $out[] = new D('coins.retake.tryout', 'toko', 'Ulangi paket pakai Diamond', 'Harga ulangi satu paket Try Out (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Satu attempt ulang memakai penilaian AI Writing/Speaking berbayar.');

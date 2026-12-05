@@ -26,6 +26,17 @@ class PaymentException extends RuntimeException
     }
 
     /**
+     * The hand-picked Diamond amount is switched off or out of range.
+     */
+    public static function customDiamondUnavailable(): self
+    {
+        $min = number_format((int) config('coins.custom.min', 74), 0, ',', '.');
+        $max = number_format((int) config('coins.custom.max', 15000), 0, ',', '.');
+
+        return new self("Pilih jumlah Diamond antara {$min} dan {$max} ya.");
+    }
+
+    /**
      * A Midtrans notification did not carry a valid signature.
      */
     public static function invalidSignature(): self

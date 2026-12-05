@@ -31,4 +31,13 @@ interface CheckoutServiceInterface
      * @throws PaymentException When the pack is not for sale or Midtrans cannot start the payment.
      */
     public function startCoins(User $user, string $product_code, bool $reuse_pending = true): Order;
+
+    /**
+     * Create (or reuse a recent identical) pending order for a hand-picked amount of Diamond. The price comes from
+     * PricingServiceInterface::coinQuote() (volume discount included); no referral, voucher or gacha. The amount is
+     * stored on the order (orders.coin_amount) and credited once by the webhook.
+     *
+     * @throws PaymentException When the amount is out of range, custom amounts are off, or Midtrans cannot start.
+     */
+    public function startCustomCoins(User $user, int $diamonds, bool $reuse_pending = true): Order;
 }

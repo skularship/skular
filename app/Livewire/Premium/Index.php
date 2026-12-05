@@ -50,6 +50,9 @@ class Index extends Component
 
     public ?string $error = null;
 
+    /** Error of a Diamond purchase, shown inside the Diamond section. */
+    public ?string $coin_error = null;
+
     #[Url(as: 'kode', except: '')]
     public string $promo = '';
 
@@ -153,7 +156,7 @@ class Index extends Component
      */
     public function buyCoins(string $code, CheckoutServiceInterface $checkout, ConsentServiceInterface $consents): void
     {
-        $this->error = null;
+        $this->coin_error = null;
         $user = $this->signedIn();
 
         if (! $user->hasVerifiedEmail()) {
@@ -165,7 +168,36 @@ class Index extends Component
         try {
             $order = $checkout->startCoins($user, $code, reuse_pending: ! $this->needs_fresh_order);
         } catch (PaymentException $exception) {
-            $this->error = $exception->getMessage();
+            $this->coin_error = $exception->getMessage();
+
+            return;
+        }
+
+        $this->needs_fresh_order = false;
+        $consents->record($user, [LegalDocument::Terms, LegalDocument::Refund], ConsentSource::Checkout);
+
+        $this->dispatch('open-snap', token: $order->snap_token, finish_url: route('payment.status', $order));
+    }
+
+    /**
+     * Buy a hand-picked amount of Diamond (revisi 2026-12-05): the slider only sends the amount; the server prices it
+     * with the volume discount and the webhook credits exactly that amount.
+     */
+    public function buyCustomCoins(int $diamonds, CheckoutServiceInterface $checkout, ConsentServiceInterface $consents): void
+    {
+        $this->coin_error = null;
+        $user = $this->signedIn();
+
+        if (! $user->hasVerifiedEmail()) {
+            $this->redirect(route('verification.notice'));
+
+            return;
+        }
+
+        try {
+            $order = $checkout->startCustomCoins($user, $diamonds, reuse_pending: ! $this->needs_fresh_order);
+        } catch (PaymentException $exception) {
+            $this->coin_error = $exception->getMessage();
 
             return;
         }
@@ -310,6 +342,7 @@ class Index extends Component
             ],
             'pro_until' => $user?->proSubscription?->active_until,
             'coin_packs' => $pricing->coinPacks(),
+            'coin_custom' => $pricing->coinCustomSettings(),
             'coin_balance' => $user instanceof User ? (int) $user->coin_balance : 0,
         ]);
 
