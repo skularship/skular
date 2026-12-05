@@ -77,3 +77,14 @@ test('a part save cheers and the last part opens the personal celebration', func
             && str_contains($params['lines'][0], 'Kelas kebun')
             && str_contains($params['lines'][0], 'Rani'));
 });
+
+test('the finished experience screen keeps adding experiences as the main action, with Jagoan beside it', function () {
+    $user = User::factory()->profiled()->create();
+    JourneyExperience::factory()->count((int) config('journey.min_experiences', 5))->for($user)->create();
+    $experience = JourneyExperience::query()->where('user_id', $user->id)->latest('id')->firstOrFail();
+
+    Livewire::actingAs($user)
+        ->test(ExperienceEditor::class, ['experience' => $experience, 'part' => 'selesai'])
+        ->assertSeeHtml('data-test="experience-done-add"')
+        ->assertSeeHtml('data-test="experience-done-jagoan"');
+});

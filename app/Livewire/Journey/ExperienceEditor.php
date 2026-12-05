@@ -316,7 +316,7 @@ class ExperienceEditor extends Component
             lines: [
                 __('Jujur, cerita ":name" ini bahan esai yang kuat, :first.', ['name' => str((string) $experience->name)->limit(48), 'first' => $first_name]),
                 $done >= $min
-                    ? __('Bhap! Kamu udah bisa pilih jagoan sekarang.')
+                    ? __('Bhap! Jagoan udah kebuka. Makin banyak cerita, makin kuat esaimu, gas tambah lagi!')
                     : __('Asek, tinggal :left lagi buat buka pilih jagoan.', ['left' => $min - $done]),
             ],
             badge: 'star',
