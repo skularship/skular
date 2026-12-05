@@ -100,10 +100,13 @@
                     <x-actions.link-button href="#checklist-berkas" iconTrailing="arrow-down" data-test="go-checklist">
                         {{ __('Centang berkasmu dulu') }}
                     </x-actions.link-button>
+                    <x-actions.button type="button" variant="outline" icon="academic-cap" wire:click="study" data-test="study-scholarship">
+                        {{ __('Pelajari') }}
+                    </x-actions.button>
                 @elseif ($application)
-                    <x-actions.link-button :href="route('dashboard')" wire:navigate iconTrailing="arrow-right" data-test="continue-preparation">
-                        {{ __('Lanjutkan Persiapan') }}
-                    </x-actions.link-button>
+                    <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
+                        {{ __('Pelajari') }}
+                    </x-actions.button>
                 @elseif (! $is_open)
                     <x-actions.button type="button" disabled icon="lock-closed">
                         {{ __('Pendaftaran ditutup') }}
@@ -113,14 +116,20 @@
                         {{ __('Kuota :count beasiswa penuh', ['count' => $max_selections]) }}
                     </x-actions.button>
                 @elseif ($documents !== [])
-                    <x-actions.link-button href="#checklist-berkas" iconTrailing="arrow-down" data-test="go-checklist">
+                    <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
+                        {{ __('Pelajari') }}
+                    </x-actions.button>
+                    <x-actions.link-button href="#checklist-berkas" variant="outline" iconTrailing="arrow-down" data-test="go-checklist">
                         {{ __('Cek berkasnya dulu') }}
                     </x-actions.link-button>
                     <x-actions.button type="button" variant="outline" icon="plus" wire:click="addToSelection" loading="scholarship.save" data-test="add-selection">
                         {{ __('Masukkan ke Pilihanku') }}
                     </x-actions.button>
                 @else
-                    <x-actions.button type="button" icon="plus" wire:click="addToSelection" loading="scholarship.save" data-test="add-selection">
+                    <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
+                        {{ __('Pelajari') }}
+                    </x-actions.button>
+                    <x-actions.button type="button" variant="outline" icon="plus" wire:click="addToSelection" loading="scholarship.save" data-test="add-selection">
                         {{ __('Masukkan ke Pilihanku') }}
                     </x-actions.button>
                     <span class="text-xs text-white/80">{{ __('Sisa :count slot pilihan.', ['count' => $remaining_slots]) }}</span>

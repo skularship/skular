@@ -272,18 +272,52 @@ class Show extends Component
         /** @var User $user */
         $user = Auth::user();
 
-        $application = $this->application($user);
-
-        if ($application instanceof ScholarshipApplication) {
+        if ($this->application($user) instanceof ScholarshipApplication) {
             $this->dispatch('toast', variant: 'info', text: __('Beasiswa ini sudah ada di daftarmu.'));
 
             return;
         }
 
+        if ($this->select($user, $application_service)) {
+            $this->dispatch('toast', variant: 'success', text: __('Beasiswa berhasil ditambahkan ke daftar persiapanmu.'));
+        }
+    }
+
+    /**
+     * "Pelajari" (revisi 2026-12-05): tick the scholarship into Pilihanku when it is not there yet, make it the
+     * scholarship Daftar draws the path for, and open its steps. The cap and open window are checked as above.
+     */
+    public function study(ScholarshipApplicationServiceInterface $application_service): void
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        if (! $this->application($user) instanceof ScholarshipApplication && ! $this->select($user, $application_service)) {
+            return;
+        }
+
+        $application = $this->application($user);
+
+        if (! $application instanceof ScholarshipApplication) {
+            return;
+        }
+
+        $application_service->setPrimary($user, $application);
+        $this->smallWin(__('Yuk mulai langkahnya!'));
+        $this->redirectRoute('dashboard', navigate: true);
+    }
+
+    /**
+     * Add this scholarship to the selection after the server-side checks; errors land on "selection".
+     *
+     * @return bool Whether it was added.
+     */
+    private function select(User $user, ScholarshipApplicationServiceInterface $application_service): bool
+    {
         if (! $this->scholarship->isOpen()) {
             $this->addError('selection', __('Pendaftaran beasiswa ini sudah ditutup.'));
 
-            return;
+            return false;
         }
 
         if ($application_service->hasReachedLimit($user)) {
@@ -291,7 +325,7 @@ class Show extends Component
                 'count' => $application_service->maxSelections($user),
             ]));
 
-            return;
+            return false;
         }
 
         $added = $application_service->select($user, [$this->scholarship->id]);
@@ -299,7 +333,7 @@ class Show extends Component
         if ($added === 0) {
             $this->addError('selection', __('Beasiswa ini tidak bisa ditambahkan saat ini.'));
 
-            return;
+            return false;
         }
 
         app(ActivityTrackerInterface::class)->track(ActivityName::ScholarshipsSelected, [
@@ -307,7 +341,7 @@ class Show extends Component
             'from' => 'detail',
         ], $user);
 
-        $this->dispatch('toast', variant: 'success', text: __('Beasiswa berhasil ditambahkan ke daftar persiapanmu.'));
+        return true;
     }
 
     /**

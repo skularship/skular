@@ -185,7 +185,24 @@ test('an already selected scholarship shows the continue call to action', functi
 
     Livewire::actingAs($this->mentee)
         ->test(Show::class, ['scholarship' => $scholarship])
-        ->assertSee('Lanjutkan Persiapan');
+        ->assertSeeHtml('data-test="study-scholarship"')
+        ->call('study')
+        ->assertRedirect(route('dashboard'));
+});
+
+test('pelajari ticks the scholarship into pilihanku and opens its steps', function () {
+    $scholarship = catalogScholarship('Beasiswa Langsung Pelajari');
+
+    Livewire::actingAs($this->mentee)
+        ->test(Show::class, ['scholarship' => $scholarship])
+        ->call('study')
+        ->assertHasNoErrors()
+        ->assertRedirect(route('dashboard'));
+
+    $application = $this->mentee->scholarshipApplications()->where('scholarship_id', $scholarship->id)->first();
+
+    expect($application)->not->toBeNull()
+        ->and($application->is_primary)->toBeTrue();
 });
 
 test('funding has its own filter apart from the study destination', function () {
