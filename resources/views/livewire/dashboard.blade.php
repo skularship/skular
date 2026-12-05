@@ -175,7 +175,8 @@
                         data-sfx="none"
                         data-test="stack-peek"
                     >
-                        <span class="block max-w-[85%] truncate">{{ $peek->scholarship?->scholarship_name }}</span>
+                        {{-- QC 2026-12-05: only the first peek is tall enough for a name; the deepest one stays a plain edge. --}}
+                        <span @class(['block max-w-[85%] truncate', 'sr-only' => $depth === 2])>{{ $peek->scholarship?->scholarship_name }}</span>
                     </button>
                 @endforeach
 

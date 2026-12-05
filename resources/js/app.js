@@ -237,46 +237,58 @@ document.addEventListener('DOMContentLoaded', centerActiveModuleStep);
 document.addEventListener('livewire:navigated', centerActiveModuleStep);
 
 /**
- * Surface failed Livewire requests on the learning player.
+ * Show one friendly toast when a Livewire request fails (revisi QC 2026-12-05). Livewire would otherwise open a
+ * full-screen modal with the raw error page (e.g. "upstream request failed" from the gateway), which looks broken
+ * to mentees. The module player keeps its own message; elsewhere a generic one is used. Throttled so a failing
+ * poll does not stack toasts.
  *
- * `wire:loading` already clears itself when a request fails, so the missing
- * piece is telling the mentee what happened and that the same action can be
- * retried. The copy comes from the player element so it stays translatable.
- *
- * Dispatches the global `toast` event, shape: {detail: {variant: string, text: string}}.
- *
+ * @param {number} status
  * @returns {void}
  */
-const showLearningRequestError = () => {
-    const player = document.querySelector('[data-learning-player]');
-
-    if (player === null) {
+let lastRequestErrorAt = 0;
+const showRequestError = (status) => {
+    if (Date.now() - lastRequestErrorAt < 8000) {
         return;
     }
 
-    window.dispatchEvent(new CustomEvent('toast', {
-        detail: {
-            variant: 'warning',
-            text: player.dataset.requestErrorMessage ?? '',
-        },
-    }));
+    lastRequestErrorAt = Date.now();
+    const player = document.querySelector('[data-learning-player]');
+    let text = player?.dataset.requestErrorMessage || 'Koneksi lagi lambat. Coba lagi sebentar ya.';
+
+    if (status === 429) {
+        text = 'Pelan-pelan dulu ya, coba lagi sebentar.';
+    } else if (status === 403) {
+        text = 'Aksi ini belum terbuka untuk akunmu.';
+    } else if (status === 404) {
+        text = 'Halaman ini sudah berubah. Muat ulang ya.';
+    }
+
+    window.dispatchEvent(new CustomEvent('toast', { detail: { variant: 'warning', text } }));
 };
 
 /**
- * Register the Livewire request hook that reports failed requests.
+ * Register the global Livewire request interceptor. 419 (session expired) keeps Livewire's own reload prompt.
  *
  * @returns {void}
  */
-const initLearningRequestFeedback = () => {
-    window.Livewire.hook('request', ({ fail }) => {
-        fail(() => showLearningRequestError());
+const initRequestFeedback = () => {
+    window.Livewire.interceptRequest(({ onError, onFailure }) => {
+        onError(({ response, preventDefault }) => {
+            if (response.status === 419) {
+                return;
+            }
+
+            preventDefault();
+            showRequestError(response.status);
+        });
+        onFailure(() => showRequestError(0));
     });
 };
 
 if (typeof window.Livewire === 'undefined') {
-    document.addEventListener('livewire:init', initLearningRequestFeedback, { once: true });
+    document.addEventListener('livewire:init', initRequestFeedback, { once: true });
 } else {
-    initLearningRequestFeedback();
+    initRequestFeedback();
 }
 
 // Last browser errors for the "Laporkan" button (revisi 2026-12-05): kept in memory only, sent only when the mentee

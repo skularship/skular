@@ -171,7 +171,7 @@
             x-transition:leave="transition duration-700 ease-in"
             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
             x-transition:leave-end="opacity-0 translate-y-6 scale-0"
-            class="sk-report-hint pointer-events-auto relative origin-bottom-right rounded-2xl border border-brand-line bg-white px-3.5 py-2.5 text-start shadow-[0_18px_40px_-20px_rgb(27_27_24/0.55)] motion-reduce:transition-none"
+            class="sk-report-hint pointer-events-auto absolute end-14 bottom-0 w-max origin-right rounded-2xl border border-brand-line bg-white px-3.5 py-2.5 text-start shadow-[0_18px_40px_-20px_rgb(27_27_24/0.55)] motion-reduce:transition-none"
             data-sfx="select"
             data-test="quick-report-hint"
         >
@@ -179,8 +179,8 @@
                 <span class="grid size-7 shrink-0 place-items-center rounded-full bg-coral-soft text-coral-ink"><x-icons.app-icon name="flag" variant="s" class="size-3.5" /></span>
                 <span class="font-display text-[13px] leading-tight font-extrabold text-brand-ink">{{ __('Ada masalah?') }} <span class="text-brand-teal-deep">{{ __('Laporkan!') }}</span></span>
             </span>
-            {{-- Little tail pointing at the button below. --}}
-            <span class="absolute -bottom-1.5 end-4 size-3 rotate-45 border-e border-b border-brand-line bg-white" aria-hidden="true"></span>
+            {{-- Little tail pointing at the button on the right (QC 2026-12-05: beside the button so the Mentor button above never covers it). --}}
+            <span class="absolute top-1/2 -end-1.5 size-3 -translate-y-1/2 rotate-45 border-e border-t border-brand-line bg-white" aria-hidden="true"></span>
         </button>
     @endif
 
