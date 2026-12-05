@@ -494,7 +494,7 @@
                             <div class="sk-gacha-card sk-gacha-card-face relative flex h-56 w-44 flex-col items-center justify-center gap-1 overflow-hidden rounded-[24px]" :data-tier="tier" :class="tier === 'zonk' ? 'text-brand-ink' : 'text-white'">
                                 <span class="sk-gacha-shine pointer-events-none absolute inset-0" x-show="tier !== 'zonk'" aria-hidden="true"></span>
                                 <span class="sk-z-1 font-display text-xs font-black tracking-widest opacity-85" x-text="tier === 'zonk' ? 'COBA LAGI' : 'DISKON'"></span>
-                                <span class="sk-z-2 num font-display text-6xl font-black drop-shadow" x-text="tier === 'zonk' ? ':(' : result + '%'"></span>
+                                <span class="sk-z-2 num font-display text-6xl font-black" x-text="tier === 'zonk' ? ':(' : result + '%'"></span>
                                 <span class="sk-z-1 font-display text-[0.6875rem] font-black" x-show="tier !== 'zonk'">{{ __('TAMBAHAN · STACK') }}</span>
                             </div>
                             <div class="sk-gacha-card-back grid place-items-center rounded-[24px]" aria-hidden="true">

@@ -2104,11 +2104,8 @@ html[data-density='large'] {
    Revisi 2026-12-06: global effects (resources/js/fx.js).
    ========================================================================== */
 
-/* Contrast: light text gets a soft dark shadow so it stays readable on bright gradients and photos. */
-.text-white,
-[class*='text-white/'],
-.text-brand-gold,
-.text-brand-amber,
+/* Contrast (revisi 2026-12-05, Farhan): text that already contrasts with its background (light on dark, dark on light)
+   gets NO shadow. Only text placed on a photo or a bright gradient opts in with .sk-text-pop / .sk-text-pop--strong. */
 .sk-text-pop {
     text-shadow:
         0 1px 2px rgb(9 9 11 / 0.3),

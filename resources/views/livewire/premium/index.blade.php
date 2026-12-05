@@ -514,7 +514,7 @@
                                             @if ($final_total < $current->amount)
                                                 <s class="num block text-xs text-white/60">{{ Rupiah::format($current->amount) }}</s>
                                             @endif
-                                            <span class="num font-display text-2xl leading-none font-black text-brand-amber drop-shadow" x-text="'Rp' + Number(shownTotal).toLocaleString('id-ID')">{{ Rupiah::format($final_total) }}</span>
+                                            <span class="num font-display text-2xl leading-none font-black text-brand-amber" x-text="'Rp' + Number(shownTotal).toLocaleString('id-ID')">{{ Rupiah::format($final_total) }}</span>
                                         </span>
                                     </div>
                                 </div>
