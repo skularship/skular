@@ -64,3 +64,14 @@ it('builds promo slides with the gacha offer only for non-Pro mentees', function
     Subscription::query()->create(['user_id' => $this->mentee->id, 'plan' => 'pro_1bln', 'active_until' => now()->addMonth()]);
     expect($kinds($this->mentee->fresh()))->not->toContain('gacha')->toContain('arena');
 });
+
+it('mixes the promo slides: Try Out, Tes IQ, Pilihanku and the quiz game, Diamond only with a balance', function (): void {
+    \App\Models\Tryout::factory()->withIeltsSections()->create();
+    $kinds = fn (User $user): array => array_column(app(PromoBannerServiceInterface::class)->slides($user), 'kind');
+
+    expect($kinds($this->mentee))->toContain('tryout', 'iq', 'beasiswa', 'kuis')->not->toContain('diamond');
+
+    $this->mentee->forceFill(['coin_balance' => 40])->save();
+
+    expect($kinds($this->mentee->fresh()))->toContain('diamond');
+});
