@@ -6,6 +6,7 @@ use App\Filament\Resources\Notices\NoticeResource;
 use App\Filament\Resources\Notices\Pages\CreateNotice;
 use App\Livewire\Notifications\Bell;
 use App\Models\Notice;
+use App\Models\Tryout;
 use App\Models\User;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
@@ -65,6 +66,9 @@ test('Toko stays hidden while Premium is switched off', function () {
 });
 
 test('Latihan lists every practice with an example result', function () {
+    // A Try Out card only links to its list once a Try Out of that exam exists.
+    Tryout::factory()->withIeltsSections()->create();
+
     $this->actingAs($this->mentee)
         ->get(route('practice.index'))
         ->assertOk()
