@@ -4,7 +4,7 @@
 <div x-data="{ hidden: sessionStorage.getItem('skular.billboard.hidden') === '1' }">
     @if ($items->isNotEmpty())
         <section
-            x-data="skBillboard({{ $items->count() }})"
+            x-data="skBillboard({{ $items->count() }}, 5200, 'notices')"
             x-show="! hidden"
             x-on:mouseenter="paused = true"
             x-on:mouseleave="paused = false"

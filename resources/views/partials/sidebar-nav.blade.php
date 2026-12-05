@@ -80,7 +80,10 @@
 @endif
 
 {{-- Revisi 2026-12-07: running promo card right above the account (Lucky Draw, testimonials, Skular Arena). --}}
-<livewire:notifications.promo-banner variant="sidebar" :key="$mobile ? 'promo-sidebar-mobile' : 'promo-sidebar'" />
+{{-- Revisi 2026-12-05: persisted across wire:navigate so the card does not restart on every page. --}}
+@persist($mobile ? 'promo-sidebar-mobile' : 'promo-sidebar')
+    <livewire:notifications.promo-banner variant="sidebar" :key="$mobile ? 'promo-sidebar-mobile' : 'promo-sidebar'" />
+@endpersist
 
 <div class="border-t border-brand-line pt-3">
     @if ($user?->canAccessPanel(filament()->getPanel('admin')))

@@ -8,7 +8,7 @@
         @if ($variant === 'sidebar')
             <div x-data="{ hidden: sessionStorage.getItem('skular.promo.sidebar') === '1' }" x-show="! hidden">
             <section
-                x-data="skBillboard({{ count($slides) }}, 5600)"
+                x-data="skBillboard({{ count($slides) }}, 5600, 'promo-sidebar')"
                 x-on:mouseenter="paused = true"
                 x-on:mouseleave="paused = false"
                 class="relative mb-3 overflow-hidden rounded-[22px] bg-navy text-white shadow-[0_4px_0_var(--color-brand-line)]"
@@ -61,7 +61,7 @@
             </div>
         @else
             <section
-                x-data="skBillboard({{ count($slides) }}, 4800)"
+                x-data="skBillboard({{ count($slides) }}, 4800, 'promo-top')"
                 x-on:mouseenter="paused = true"
                 x-on:mouseleave="paused = false"
                 class="relative h-10 w-[22rem] max-w-full overflow-hidden rounded-xl border border-brand-line bg-white"

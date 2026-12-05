@@ -82,7 +82,9 @@
                     {{-- Desktop top row (revisi 2026-12-05): notifications at the top right, like a small inbox;
                          revisi 2026-12-07: a running promo banner next to the bell. --}}
                     <div class="mb-4 hidden items-center justify-end gap-2 lg:flex" data-no-reveal>
-                        <livewire:notifications.promo-banner variant="top" />
+                        @persist('promo-top')
+                            <livewire:notifications.promo-banner variant="top" />
+                        @endpersist
                         <livewire:wallet.badge :key="'wallet-desktop'" />
                         <livewire:notifications.bell />
                     </div>

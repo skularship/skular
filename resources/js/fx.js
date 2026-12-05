@@ -404,25 +404,66 @@ document.addEventListener('alpine:init', () => {
      * @param {number} count Number of slides.
      * @param {number} every Milliseconds per slide.
      */
-    Alpine.data('skBillboard', (count = 1, every = 5200) => ({
+    Alpine.data('skBillboard', (count = 1, every = 5200, memory = '') => ({
         now: 0,
         paused: false,
         ticker: null,
+        starter: null,
 
         init() {
             if (count < 2) {
                 return;
             }
 
-            this.ticker = window.setInterval(() => {
-                if (!this.paused && document.visibilityState === 'visible') {
-                    this.go(this.now + 1);
-                }
-            }, every);
+            // Revisi 2026-12-05: a board with a memory key carries on where it was after a page change
+            // (sessionStorage: the slide and when it was shown), without replaying the slide-in.
+            let first_delay = every;
+            const saved = this.recall();
+
+            if (saved !== null) {
+                const elapsed = Math.max(0, Date.now() - saved.at);
+                this.$el.setAttribute('data-still', '');
+                this.now = (saved.now + Math.floor(elapsed / every)) % count;
+                first_delay = every - (elapsed % every);
+                window.requestAnimationFrame(() => window.requestAnimationFrame(() => this.$el.removeAttribute('data-still')));
+            }
+
+            this.starter = window.setTimeout(() => {
+                this.tick();
+                this.ticker = window.setInterval(() => this.tick(), every);
+            }, first_delay);
+        },
+
+        tick() {
+            if (!this.paused && document.visibilityState === 'visible') {
+                this.go(this.now + 1);
+            }
+        },
+
+        recall() {
+            if (memory === '') {
+                return null;
+            }
+
+            try {
+                const saved = JSON.parse(window.sessionStorage.getItem(`skular.board.${memory}`) ?? 'null');
+
+                return saved && Number.isInteger(saved.now) && Number.isFinite(saved.at) ? saved : null;
+            } catch {
+                return null;
+            }
         },
 
         go(index) {
             this.now = (index + count) % count;
+
+            if (memory !== '') {
+                try {
+                    window.sessionStorage.setItem(`skular.board.${memory}`, JSON.stringify({ now: this.now, at: Date.now() }));
+                } catch {
+                    // Private mode without storage: the board simply starts over on the next page.
+                }
+            }
         },
 
         pos(index) {
@@ -434,6 +475,7 @@ document.addEventListener('alpine:init', () => {
         },
 
         destroy() {
+            window.clearTimeout(this.starter);
             window.clearInterval(this.ticker);
         },
     }));
