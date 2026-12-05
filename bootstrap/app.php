@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\BlockAbusiveBots;
 use App\Http\Middleware\EnsureLegalConsent;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ShowUnderConstruction;
@@ -22,6 +23,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
+
+        // Revisi 2026-12-05: AI crawlers and scrapers are refused on the web pages (config/bots.php). Webhooks and
+        // /up are outside the web group.
+        $middleware->web(append: [BlockAbusiveBots::class]);
 
         // The cookie banner choice is written by resources/js/cookie-consent.js,
         // so it must stay readable (unencrypted). Keep in sync with config/legal.php.
