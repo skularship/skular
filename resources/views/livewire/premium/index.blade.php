@@ -603,6 +603,9 @@
                         {{ __('Tanya lewat WhatsApp') }}
                     </a>
 
+                    {{-- Revisi 2026-12-05: a real quote right at the moment of paying (only active + permitted rows). --}}
+                    <x-premium.testimonial-rotator :items="array_slice($testimonials, 0, 6)" class="mt-4" />
+
                     <p class="mt-3 text-center text-xs leading-relaxed text-zinc-500" data-test="premium-consent">
                         {{ __('Dengan membayar, kamu menyetujui') }}
                         <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener" class="font-semibold underline underline-offset-2">{{ __('Syarat & Ketentuan') }}</a>
@@ -849,8 +852,9 @@
                                             <span class="grid size-10 shrink-0 place-items-center rounded-full font-display text-sm font-black text-white {{ $tones[($loop->index + $row_index) % count($tones)] }}" aria-hidden="true">{{ mb_strtoupper(mb_substr($testimonial['name'], 0, 1)) }}</span>
                                             <span class="min-w-0">
                                                 <span class="block truncate font-bold text-zinc-900">{{ $testimonial['name'] }}</span>
-                                                @if ($testimonial['context'] || $testimonial['source'])
-                                                    <span class="block truncate text-xs text-zinc-500">{{ collect([$testimonial['context'], $testimonial['source']])->filter()->implode(', ') }}</span>
+                                                @if ($testimonial['context'])
+                                                    {{-- The source column is an internal note (e.g. which form row), so only the context is public. --}}
+                                                    <span class="block truncate text-xs text-zinc-500">{{ $testimonial['context'] }}</span>
                                                 @endif
                                             </span>
                                         </figcaption>

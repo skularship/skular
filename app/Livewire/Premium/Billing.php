@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Premium;
 
+use App\Contracts\PremiumShowcaseServiceInterface;
 use App\Contracts\ReferralServiceInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -27,7 +28,7 @@ class Billing extends Component
      *
      * @return View The livewire.premium.billing view.
      */
-    public function render(ReferralServiceInterface $referrals): View
+    public function render(ReferralServiceInterface $referrals, PremiumShowcaseServiceInterface $showcase): View
     {
         $user = Auth::user();
 
@@ -36,6 +37,7 @@ class Billing extends Component
             'has_pro' => $user->hasPro(),
             'subscription' => $user->proSubscription,
             'orders' => $user->orders()->with('product')->latest('id')->limit(20)->get(),
+            'testimonials' => $showcase->testimonials(6),
         ]);
     }
 }

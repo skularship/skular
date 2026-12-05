@@ -11,7 +11,10 @@ use Illuminate\Database\Seeder;
  * Nobody has given permission yet, so every row is stored with has_permission = false and is_active = false: the Toko
  * page shows none of them until the team collects permission and switches the row on in Filament (Testimoni). Names
  * are shortened (first name + initial) until the owner agrees on how to be named. Category B/C quotes describe the
- * process, never a pass. Safe to run again: rows are matched on their quote.
+ * process, never a pass. Category A is labelled "Mentee BU 2026" because no pass is verified yet (knowledge doc rule 4):
+ * the team changes it to "Awardee BU 2026" in Filament once the proof of passing is in. A10 ("Be The Best") is left out
+ * until a longer quote arrives. Safe to run again: rows are matched on their quote. Production gets the rows through
+ * the migration 2026_12_10_130000_seed_knowledge_testimonials.
  */
 class TestimonialKnowledgeSeeder extends Seeder
 {
@@ -21,15 +24,15 @@ class TestimonialKnowledgeSeeder extends Seeder
     public function run(): void
     {
         $rows = [
-            ['A01', 'Tegar S.', 'Awardee BU 2026 · Politeknik Negeri Batam, D4', 'Terima kasih sebanyak-banyaknya untuk AU yang sudah jadi penuntun saya di seleksi BU 2026. Saya belajar dari nol, mencoba berkali-kali, dengan doa dan restu orang tua. Terima kasih Mas Farhan sudah membimbing saya dan ratusan mentee lainnya, juga para mentor keren. AU sudah jadi saksi perjalanan BU saya. GACOR!'],
-            ['A02', 'Fariqa M.', 'Awardee BU 2026 · Universitas Pendidikan Indonesia (UPI), S1', 'Makasih banyak kakak-kakak mentor! Jujur aku termasuk yang kurang rajin, tapi kakak-kakak beneran bikinin langkah demi langkah supaya aku tetap on track. Yang kurang rajin kayak aku aja lolos, apalagi yang serius? Mantap pisan! Oh ya, aku ikut dari awal banget, bukan menjelang pendaftaran.'],
-            ['A03', 'Muhammad A.', 'Awardee BU 2026 · Politeknik Elektronika Negeri Surabaya (PENS), D4', 'Sangat terbantu, terutama saat merancang motivation letter: kata apa yang boleh dipakai, bagaimana membuat hook, sampai alur seleksinya. Memang deg-degan, tapi saya jadi merasakan berjuang untuk sesuatu yang benar-benar saya inginkan. Terima kasih kakak-kakak pengajar.'],
-            ['A04', 'Zahara Z.', 'Awardee BU 2026 · Universitas Hasanuddin, S1', 'Terbantu banget, apalagi aku yang benar-benar buta soal esai dan wawancara. Semuanya sudah bagus, dari mentornya sampai penjelasannya. Oke banget!'],
-            ['A05', 'Putu A.', 'Awardee BU 2026 · Institut Agama Hindu Negeri Mpu Kuturan, S1', 'Jujur sangat terbantu dan benar-benar terharu, mulai dari belajar menulis esai sampai tahap wawancara. Terima kasih kakak-kakak.'],
-            ['A06', 'Fauzal M.', 'Awardee BU 2026 · Universitas Pekalongan, S1', 'Terbantu. Saya dapat wawasan langsung dari awardee BU lewat Webinar Awardee Menginspirasi, jadi informasinya akurat. Saya juga membeli template esai dan prediksi pertanyaan wawancara.'],
-            ['A07', 'Zafira A.', 'Awardee BU 2026 · IPB University, D4', 'Terbantu banget. Infonya selalu gercep, aku bahkan tahu pengumuman tahap 2 dari Akademi Unggulan.'],
-            ['A08', 'Arika R.', 'Awardee BU 2026 · Universitas Malikussaleh, S1', 'Terbantu banget, makasih banyak atas masukannya selama ini.'],
-            ['A09', 'Tina R.', 'Awardee BU 2026 · Universitas Syiah Kuala (FKH), S1', 'Aku merasa terbantu, makasih ya kak!'],
+            ['A01', 'Tegar S.', 'Mentee BU 2026 · Politeknik Negeri Batam, D4', 'Terima kasih sebanyak-banyaknya untuk AU yang sudah jadi penuntun saya di seleksi BU 2026. Saya belajar dari nol, mencoba berkali-kali, dengan doa dan restu orang tua. Terima kasih Mas Farhan sudah membimbing saya dan ratusan mentee lainnya, juga para mentor keren. AU sudah jadi saksi perjalanan BU saya. GACOR!'],
+            ['A02', 'Fariqa M.', 'Mentee BU 2026 · Universitas Pendidikan Indonesia (UPI), S1', 'Makasih banyak kakak-kakak mentor! Jujur aku termasuk yang kurang rajin, tapi kakak-kakak beneran bikinin langkah demi langkah supaya aku tetap on track. Yang kurang rajin kayak aku aja lolos, apalagi yang serius? Mantap pisan! Oh ya, aku ikut dari awal banget, bukan menjelang pendaftaran.'],
+            ['A03', 'Muhammad A.', 'Mentee BU 2026 · Politeknik Elektronika Negeri Surabaya (PENS), D4', 'Sangat terbantu, terutama saat merancang motivation letter: kata apa yang boleh dipakai, bagaimana membuat hook, sampai alur seleksinya. Memang deg-degan, tapi saya jadi merasakan berjuang untuk sesuatu yang benar-benar saya inginkan. Terima kasih kakak-kakak pengajar.'],
+            ['A04', 'Zahara Z.', 'Mentee BU 2026 · Universitas Hasanuddin, S1', 'Terbantu banget, apalagi aku yang benar-benar buta soal esai dan wawancara. Semuanya sudah bagus, dari mentornya sampai penjelasannya. Oke banget!'],
+            ['A05', 'Putu A.', 'Mentee BU 2026 · Institut Agama Hindu Negeri Mpu Kuturan, S1', 'Jujur sangat terbantu dan benar-benar terharu, mulai dari belajar menulis esai sampai tahap wawancara. Terima kasih kakak-kakak.'],
+            ['A06', 'Fauzal M.', 'Mentee BU 2026 · Universitas Pekalongan, S1', 'Terbantu. Saya dapat wawasan langsung dari awardee BU lewat Webinar Awardee Menginspirasi, jadi informasinya akurat. Saya juga membeli template esai dan prediksi pertanyaan wawancara.'],
+            ['A07', 'Zafira A.', 'Mentee BU 2026 · IPB University, D4', 'Terbantu banget. Infonya selalu gercep, aku bahkan tahu pengumuman tahap 2 dari Akademi Unggulan.'],
+            ['A08', 'Arika R.', 'Mentee BU 2026 · Universitas Malikussaleh, S1', 'Terbantu banget, makasih banyak atas masukannya selama ini.'],
+            ['A09', 'Tina R.', 'Mentee BU 2026 · Universitas Syiah Kuala (FKH), S1', 'Aku merasa terbantu, makasih ya kak!'],
             ['B01', 'Muhammad K.', 'Pejuang BU 2026 · Universitas Gadjah Mada, D4', 'Selama di sini aku dapat banyak insight tanpa merasa digurui. Terima kasih Kak Farhan untuk kesan pertama yang sangat mengesankan, dari pengenalan Akademi Unggulan, para mentornya, sampai Kak Farhan sendiri. Semoga platform ini terus berkembang dan menebar manfaat.'],
             ['B02', 'M. I.', 'Pejuang BU 2026 · Universitas Indonesia, S1', 'Aku sangat dibantu Akademi Unggulan dalam menyusun esai dan sesi wawancara 1-on-1. Aku percaya pasti ada hikmahnya.'],
             ['B03', 'Haani K.', 'Pejuang BU 2026 · Universitas Negeri Padang, S1', 'Untuk esai aku terbantu banget, sampai bisa lolos tahap pertama, padahal ini pertama kalinya aku menulis esai seperti ini. Kekuranganku di wawancara: kurang latihan dan pikiran tiba-tiba kosong.'],

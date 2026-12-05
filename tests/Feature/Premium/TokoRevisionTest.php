@@ -4,6 +4,7 @@ use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\Testimonial;
 use App\Models\User;
+use Database\Seeders\TestimonialKnowledgeSeeder;
 use Illuminate\Support\Facades\Cache;
 
 beforeEach(function () {
@@ -81,4 +82,36 @@ test('a freshly paid order opens the purchase celebration on the status page', f
 
     $this->actingAs($buyer)->get(route('payment.status', $order))->assertOk()
         ->assertDontSee('payment-celebrate', false);
+});
+
+test('the payment moments show a rotating real testimonial, never one without permission or its internal source', function () {
+    Testimonial::factory()->create(['name' => 'Fariqa M.', 'quote' => 'Langkah demi langkahnya bikin aku tetap on track.', 'source' => 'Form testimoni BU 2026 (A02)']);
+    Testimonial::factory()->create(['name' => 'Tanpa Izin', 'has_permission' => false]);
+    $mentee = User::factory()->create();
+
+    $this->actingAs($mentee)->get(route('premium'))->assertOk()
+        ->assertSee('data-test="testimonial-rotator"', false)
+        ->assertSee('Langkah demi langkahnya bikin aku tetap on track.')
+        ->assertDontSee('Tanpa Izin')
+        ->assertDontSee('Form testimoni BU 2026 (A02)');
+
+    $this->actingAs($mentee)->get(route('payment.index'))->assertOk()
+        ->assertSee('data-test="testimonial-rotator"', false)
+        ->assertSeeText('tetap bisa digabung dengan voucher dan Lucky Draw');
+});
+
+test('without permitted testimonials the payment pages show no testimonial card', function () {
+    Testimonial::factory()->create(['is_active' => false]);
+
+    $this->actingAs(User::factory()->create())->get(route('payment.index'))->assertOk()
+        ->assertDontSee('data-test="testimonial-rotator"', false);
+});
+
+test('the knowledge testimonials arrive switched off and are not duplicated on a second run', function () {
+    (new TestimonialKnowledgeSeeder)->run();
+    (new TestimonialKnowledgeSeeder)->run();
+
+    expect(Testimonial::query()->count())->toBe(35)
+        ->and(Testimonial::query()->where('is_active', true)->orWhere('has_permission', true)->count())->toBe(0)
+        ->and(Testimonial::query()->where('context', 'like', 'Awardee%')->count())->toBe(0);
 });

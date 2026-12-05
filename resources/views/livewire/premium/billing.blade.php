@@ -1,4 +1,5 @@
-{{-- "Paket dan Tagihan" (App\Livewire\Premium\Billing): current Pro plan and transaction history. --}}
+{{-- "Paket dan Tagihan" (App\Livewire\Premium\Billing): current Pro plan and transaction history. Revisi 2026-12-05:
+     mentees without Pro also see a rotating real testimonial (active + permitted rows only). --}}
 @use('App\Support\Rupiah')
 
 <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 py-6">
@@ -25,10 +26,14 @@
         @endif
     </x-ui.card>
 
+    @unless ($has_pro)
+        <x-premium.testimonial-rotator :items="$testimonials" />
+    @endunless
+
     <x-ui.card class="flex flex-col gap-2" data-test="billing-referral">
         <h2 class="font-bold text-zinc-900">{{ __('Kode referralmu') }}</h2>
         <p class="text-2xl font-extrabold text-brand-teal">{{ $referral_code }}</p>
-        <p class="text-sm text-zinc-600">{{ __('Bagikan ke teman. Mereka dapat diskon 10% untuk paket Pro 12 bulan selama harga launching. Kamu tidak bisa memakai kodemu sendiri.') }}</p>
+        <p class="text-sm text-zinc-600">{{ __('Bagikan ke teman. Mereka dapat diskon 10% untuk paket Pro 12 bulan, dan tetap bisa digabung dengan voucher dan Lucky Draw. Kamu tidak bisa memakai kodemu sendiri.') }}</p>
     </x-ui.card>
 
     <x-ui.card padding="none" class="overflow-hidden" data-test="billing-history">
