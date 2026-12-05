@@ -11,6 +11,7 @@ use App\Contracts\BrainstormingSessionServiceInterface;
 use App\Contracts\CheckoutServiceInterface;
 use App\Contracts\CoinServiceInterface;
 use App\Contracts\ConsentServiceInterface;
+use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\ContentOverrideServiceInterface;
 use App\Contracts\CvServiceInterface;
 use App\Contracts\DiamondShopServiceInterface;
@@ -90,6 +91,7 @@ use App\Services\BrainstormingSessionService;
 use App\Services\CheckoutService;
 use App\Services\CoinService;
 use App\Services\ConsentService;
+use App\Services\DocumentExampleService;
 use App\Services\ContentOverrideService;
 use App\Services\CvService;
 use App\Services\DiamondShopService;
@@ -298,6 +300,7 @@ class AppServiceProvider extends ServiceProvider
     protected function registerServiceBindings(): void
     {
         $this->app->bind(ActivityTrackerInterface::class, ActivityTracker::class);
+        $this->app->scoped(DocumentExampleServiceInterface::class, DocumentExampleService::class);
         $this->app->bind(AiFeedbackServiceInterface::class, AiFeedbackService::class);
         $this->app->bind(CheckoutServiceInterface::class, CheckoutService::class);
         $this->app->bind(ConsentServiceInterface::class, ConsentService::class);

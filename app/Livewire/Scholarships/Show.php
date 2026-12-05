@@ -3,6 +3,7 @@
 namespace App\Livewire\Scholarships;
 
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
@@ -319,6 +320,7 @@ class Show extends Component
         ScholarshipMatchingServiceInterface $matching_service,
         ScholarshipResearchServiceInterface $research,
         ScholarshipAnalysisServiceInterface $analysis,
+        DocumentExampleServiceInterface $examples,
     ): View {
         /** @var User $user */
         $user = Auth::user();
@@ -330,7 +332,11 @@ class Show extends Component
             : null;
 
         $application = $this->application($user);
-        $documents = $this->scholarship->research_documents ?? [];
+        // One shared example picture per kind of document (KTP, KK, rapor, ...), matched by the checklist name.
+        $documents = array_map(
+            fn (array $document): array => [...$document, 'visual' => $examples->forName((string) ($document['name'] ?? ''))],
+            $this->scholarship->research_documents ?? [],
+        );
         $next_refresh = $research->nextRefreshAt($this->scholarship);
 
         return view('livewire.scholarships.show', [

@@ -188,7 +188,7 @@
             <ul class="grid gap-2" data-test="document-list">
                 @foreach ($documents as $document)
                     @php $checked = in_array($document['key'], $have, true); @endphp
-                    <li wire:key="doc-{{ $document['key'] }}" x-data="{ source: false, example: false }" @class(['rounded-[18px] border-2 transition', 'border-brand-teal/40 bg-brand-teal-soft/40' => $checked, 'border-brand-line bg-white' => ! $checked])>
+                    <li wire:key="doc-{{ $document['key'] }}" x-data="{ source: false, example: false, visual: false }" @class(['rounded-[18px] border-2 transition', 'border-brand-teal/40 bg-brand-teal-soft/40' => $checked, 'border-brand-line bg-white' => ! $checked])>
                         <div class="flex items-start gap-3 p-3">
                             <input type="checkbox" id="doc-{{ $document['key'] }}" value="{{ $document['key'] }}" wire:model.live="have" data-sfx="check" class="mt-1 size-5 shrink-0 rounded-md border-2 border-brand-line text-brand-teal focus:ring-brand-teal" data-test="document-check" />
                             <div class="min-w-0 flex-1">
@@ -200,6 +200,11 @@
                                     <p class="mt-0.5 text-sm text-zinc-600">{{ $document['detail'] }}</p>
                                 @endif
                                 <div class="mt-1.5 flex flex-wrap gap-1.5">
+                                    @if ($document['visual'] ?? null)
+                                        <button type="button" x-on:click="visual = ! visual" data-sfx="select" class="inline-flex items-center gap-1 rounded-full bg-sky-soft px-2.5 py-0.5 font-display text-[0.6875rem] font-extrabold text-sky-ink" data-test="document-visual-toggle">
+                                            <x-icons.app-icon name="photo" class="size-3.5" />{{ __('Lihat contoh') }}
+                                        </button>
+                                    @endif
                                     @if (filled($document['example']))
                                         <button type="button" x-on:click="example = ! example" data-sfx="select" class="inline-flex items-center gap-1 rounded-full bg-honey-soft px-2.5 py-0.5 font-display text-[0.6875rem] font-extrabold text-honey-ink">
                                             <x-icons.app-icon name="light-bulb" class="size-3.5" />{{ __('Contoh') }}
@@ -209,6 +214,17 @@
                                         <x-icons.app-icon name="magnifying-glass" class="size-3.5" />{{ __('Cek sumber') }}
                                     </button>
                                 </div>
+                                @if ($document['visual'] ?? null)
+                                    <figure x-cloak x-show="visual" x-transition.opacity class="mt-2 overflow-hidden rounded-xl border border-brand-line bg-zinc-50 p-2" data-test="document-visual">
+                                        <a href="{{ $document['visual']['image_url'] }}" target="_blank" rel="noopener">
+                                            <img src="{{ $document['visual']['image_url'] }}" alt="{{ $document['visual']['alt'] }}" loading="lazy" class="mx-auto max-h-72 w-auto rounded-lg">
+                                        </a>
+                                        <figcaption class="mt-1.5 text-xs text-zinc-600">
+                                            <span class="font-bold">{{ __('Contoh :title (fiktif)', ['title' => $document['visual']['title']]) }}.</span>
+                                            {{ $document['visual']['note'] }}
+                                        </figcaption>
+                                    </figure>
+                                @endif
                                 <p x-cloak x-show="example" x-transition.opacity class="mt-2 rounded-xl bg-honey-soft/60 px-3 py-2 text-sm text-zinc-700">{{ $document['example'] }}</p>
                                 <p x-cloak x-show="source" x-transition.opacity class="mt-2 rounded-xl bg-zinc-50 px-3 py-2 text-xs text-zinc-600">
                                     @if (filled($document['source_url']))

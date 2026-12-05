@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Track;
 
+use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
@@ -95,6 +96,8 @@ class Berkas extends Component
         return view('livewire.track.berkas', [
             'application' => $application,
             'research' => $research,
+            // Shared example picture per kind of document (KTP, KK, rapor, ...), matched by the item label.
+            'visuals' => collect($items)->mapWithKeys(fn (array $item): array => [$item['id'] => app(DocumentExampleServiceInterface::class)->forName((string) $item['label'])])->all(),
             'items' => $items,
             'groups' => $groups,
             'ready' => count(array_filter($items, fn (array $item): bool => $item['status'] === 'siap')),

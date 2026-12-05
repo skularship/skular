@@ -70,6 +70,8 @@
                     @foreach ($group['items'] as $item)
                         @php
                             $sample = $research[mb_strtolower(trim($item['label']))] ?? null;
+                            $visual = $visuals[$item['id']] ?? null;
+                            $has_sample = ($sample !== null && filled($sample['example'])) || $visual !== null;
                             $is_ready = $item['status'] === 'siap';
                         @endphp
                         <li wire:key="berkas-{{ $item['id'] }}" id="berkas-{{ $item['id'] }}" x-data="{ sample: false }" @class(['scroll-mt-28 rounded-[20px] border-2 bg-white p-3.5 transition', 'border-leaf/40' => $is_ready, 'border-line' => ! $is_ready]) data-test="berkas-item">
@@ -88,7 +90,7 @@
                                     <p @class(['font-display text-[15px] font-bold text-ink', 'line-through decoration-leaf/60' => $is_ready && $item['item_id'] !== null])>{{ $item['label'] }}</p>
                                     <p class="truncate text-xs text-muted">{{ $sample['detail'] ?? $item['source'] }}</p>
                                 </div>
-                                @if ($sample !== null && filled($sample['example']))
+                                @if ($has_sample)
                                     <button type="button" x-on:click="sample = ! sample" data-sfx="select" class="shrink-0 rounded-full bg-honey-soft px-2.5 py-1 font-display text-[11px] font-extrabold text-honey-ink" data-test="berkas-sample">{{ __('Contoh') }}</button>
                                 @endif
                                 @if ($item['item_id'] !== null && ! $is_ready)
@@ -101,13 +103,25 @@
                                     <x-ui.pill variant="honey">{{ __('Menunggu') }}</x-ui.pill>
                                 @endif
                             </div>
-                            @if ($sample !== null && filled($sample['example']))
-                                {{-- A sample of a good document (from the scholarship research), so the mentee knows what "done" looks like. --}}
-                                <div x-cloak x-show="sample" x-transition.opacity class="mt-3 flex gap-3 rounded-2xl bg-honey-soft/50 p-3">
-                                    <span class="grid h-14 w-11 shrink-0 place-items-center rounded-md border border-line bg-white shadow-sm" aria-hidden="true"><x-icons.app-icon name="document-text" class="size-5 text-honey-ink" /></span>
+                            @if ($has_sample)
+                                {{-- A sample of a good document: the shared fictional picture (Contoh Berkas) and the tip from the
+                                     scholarship research, so the mentee knows what "done" looks like. --}}
+                                <div x-cloak x-show="sample" x-transition.opacity class="mt-3 flex flex-col gap-3 rounded-2xl bg-honey-soft/50 p-3 sm:flex-row">
+                                    @if ($visual !== null)
+                                        <a href="{{ $visual['image_url'] }}" target="_blank" rel="noopener" class="shrink-0" data-test="berkas-visual">
+                                            <img src="{{ $visual['image_url'] }}" alt="{{ $visual['alt'] }}" loading="lazy" class="max-h-48 w-auto rounded-lg border border-line bg-white sm:max-w-56">
+                                        </a>
+                                    @else
+                                        <span class="grid h-14 w-11 shrink-0 place-items-center rounded-md border border-line bg-white shadow-sm" aria-hidden="true"><x-icons.app-icon name="document-text" class="size-5 text-honey-ink" /></span>
+                                    @endif
                                     <div class="min-w-0 text-sm text-body">
                                         <p class="font-display text-xs font-extrabold text-honey-ink">{{ __('Contoh berkas yang oke') }}</p>
-                                        <p class="mt-0.5">{{ $sample['example'] }}</p>
+                                        @if ($sample !== null && filled($sample['example']))
+                                            <p class="mt-0.5">{{ $sample['example'] }}</p>
+                                        @endif
+                                        @if ($visual !== null && filled($visual['note']))
+                                            <p class="mt-0.5 text-xs text-muted">{{ $visual['note'] }} {{ __('(Gambar fiktif, hanya contoh.)') }}</p>
+                                        @endif
                                     </div>
                                 </div>
                             @endif
