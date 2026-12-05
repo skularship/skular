@@ -388,7 +388,7 @@
                         <span class="sk-z-1 sk-grad-sunrise grid size-12 shrink-0 place-items-center rounded-2xl text-ink" aria-hidden="true">
                             <x-icons.app-icon name="pencil-square" class="size-6" />
                         </span>
-                        <p class="sk-z-1 font-display text-lg font-black sm:text-xl">{{ __('Ceritamu, gayamu. Skular yang bikin kamu siap tempur, beasiswanya tinggal kamu ketuk.') }}</p>
+                        <p class="sk-z-1 font-display text-lg font-black sm:text-xl">{{ __('Setiap perjalanan itu unik. Biar Skular bantu menyusunnya, saatnya kamu meraih beasiswa impian.') }}</p>
                     </div>
                 </div>
             </section>
