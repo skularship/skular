@@ -15,13 +15,13 @@ use Illuminate\Support\Str;
 /**
  * Creates referral codes and validates them at checkout.
  *
- * Rules: only the 12 month plan while launching pricing runs, 10% of the launching
- * price, never your own code, and an account can use a referral code once.
+ * Rules (revisi 2026-12-05): only the 12 month plan, 10% of the current price, never your own code, and an
+ * account can use a referral code once. It stacks with a voucher code and the gacha discount (CheckoutService).
  */
 class ReferralService implements ReferralServiceInterface
 {
     /**
-     * Discount in percent, taken from the price after the launching discount.
+     * Discount in percent, taken from the current price (the first layer of the discount stack).
      */
     public const PERCENT = 10;
 
@@ -75,8 +75,8 @@ class ReferralService implements ReferralServiceInterface
             throw PaymentException::promoInvalid(__('Kamu tidak bisa memakai kodemu sendiri.'));
         }
 
-        if ($quote->code !== self::ELIGIBLE_PLAN || ! $quote->is_launching) {
-            throw PaymentException::promoInvalid(__('Kode referral hanya untuk paket 12 bulan selama harga launching.'));
+        if ($quote->code !== self::ELIGIBLE_PLAN) {
+            throw PaymentException::promoInvalid(__('Kode referral hanya untuk paket 12 bulan.'));
         }
 
         $already_used = Order::query()

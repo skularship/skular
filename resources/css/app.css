@@ -3625,6 +3625,26 @@ details.sk-accordion[open] > *:not(summary) {
     .sk-gacha-tremble {
         animation: sk-gacha-tremble 0.11s linear infinite alternate;
     }
+
+    /* Revisi 2026-12-05: discount layers light up one by one (referral, voucher code, Lucky Draw). */
+    .sk-stack-slot.is-on {
+        animation: sk-stack-slot-pop 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) var(--slot-delay, 0ms) both;
+    }
+}
+
+@keyframes sk-stack-slot-pop {
+    0% {
+        opacity: 0.4;
+        transform: translateY(6px) scale(0.82);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 @keyframes sk-shard-fly {

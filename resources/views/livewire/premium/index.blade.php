@@ -395,14 +395,14 @@
                     @auth
                         @include('livewire.premium.partials.vouchers')
 
-                        @if ($current?->code === 'pro_12bln' && $current->is_launching && ! $picked_voucher)
+                        @if ($current?->code === 'pro_12bln')
                             <div class="mt-4 rounded-2xl border border-zinc-200 bg-warm-cream/60 p-3.5" data-test="premium-promo">
                                 <label for="promo" class="text-sm font-semibold text-zinc-700">{{ __('Punya kode referral?') }}</label>
                                 <input id="promo" type="text" wire:model.live.debounce.500ms="promo" maxlength="20" autocomplete="off" placeholder="{{ __('Contoh: K7M2QPX') }}" class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 focus:border-brand-teal focus:ring-brand-teal" />
                                 @if ($promo_error)
                                     <p class="mt-1.5 text-sm text-red-600" data-test="promo-error">{{ $promo_error }}</p>
                                 @elseif ($promo_discount > 0)
-                                    <p class="mt-1.5 text-sm font-semibold text-brand-teal" data-test="promo-ok">{{ __('Diskon :amount. Total jadi :total.', ['amount' => Rupiah::format($promo_discount), 'total' => Rupiah::format($current->amount - $promo_discount)]) }}</p>
+                                    <p class="mt-1.5 text-sm font-semibold text-brand-teal" data-test="promo-ok">{{ __('Diskon referral :amount. Bisa digabung dengan voucher dan Lucky Draw.', ['amount' => Rupiah::format($promo_discount)]) }}</p>
                                 @endif
                             </div>
                         @endif
@@ -411,12 +411,20 @@
                     @auth
                         @php
                             $has_launch_layer = (bool) ($current?->is_launching);
-                            $has_code_layer = $promo_discount > 0 || $voucher_discount > 0;
+                            // Revisi 2026-12-05: referral, voucher code and Lucky Draw are separate layers that all stack.
+                            $has_referral_layer = $promo_discount > 0;
+                            $has_code_layer = $voucher_discount > 0;
                             $has_boost_layer = $boost_discount > 0;
-                            $discount_level = ($has_launch_layer ? 1 : 0) + ($has_code_layer ? 1 : 0) + ($has_boost_layer ? 1 : 0);
+                            $discount_level = ($has_launch_layer ? 1 : 0) + ($has_referral_layer ? 1 : 0) + ($has_code_layer ? 1 : 0) + ($has_boost_layer ? 1 : 0);
+                            $stack_layers = array_values(array_filter([
+                                $has_launch_layer ? ['key' => 'launch', 'label' => __('Promo'), 'on' => true, 'amount' => 0] : null,
+                                ['key' => 'referral', 'label' => __('Referral'), 'on' => $has_referral_layer, 'amount' => $promo_discount],
+                                ['key' => 'voucher', 'label' => __('Kode Diskon'), 'on' => $has_code_layer, 'amount' => $voucher_discount],
+                                ['key' => 'boost', 'label' => __('Lucky Draw'), 'on' => $has_boost_layer, 'amount' => $boost_discount],
+                            ]));
                             $total_saved = $current ? max(0, $current->amount - $final_total) : 0;
                             $tier_badge = match (true) {
-                                $discount_level >= 3 => ['label' => __('LV. 3 · MAX COMBO! MEGA HEMAT'), 'tone' => 'sk-stack-lv3'],
+                                $discount_level >= 3 => ['label' => __('LV. 3 · TRIPLE STACK! MEGA HEMAT'), 'tone' => 'sk-stack-lv3'],
                                 $discount_level === 2 => ['label' => __('LV. 2 · DOUBLE STACK!'), 'tone' => 'sk-stack-lv2'],
                                 default => ['label' => __('LV. 1 · DISKON AKTIF'), 'tone' => 'sk-stack-lv1'],
                             };
@@ -534,17 +542,22 @@
                                         @endif
                                     </div>
 
-                                    {{-- 3-Slot Visual Discount Stack Meter --}}
-                                    <div class="relative mt-2.5 grid grid-cols-3 gap-1.5 text-center font-display text-[0.65rem] font-extrabold">
-                                        <span @class(['rounded-lg px-1.5 py-1 transition', 'bg-brand-amber text-brand-ink shadow-xs' => $has_launch_layer, 'bg-white/10 text-white/50' => ! $has_launch_layer])>
-                                            {{ $has_launch_layer ? '✓ ' : '' }}{{ __('Promo') }}
-                                        </span>
-                                        <span @class(['rounded-lg px-1.5 py-1 transition', 'bg-brand-amber text-brand-ink shadow-xs' => $has_code_layer, 'bg-white/10 text-white/50' => ! $has_code_layer])>
-                                            {{ $has_code_layer ? '✓ ' : '' }}{{ __('Voucher/Ref') }}
-                                        </span>
-                                        <span @class(['rounded-lg px-1.5 py-1 transition', 'bg-brand-amber text-brand-ink shadow-xs' => $has_boost_layer, 'bg-white/10 text-white/50' => ! $has_boost_layer])>
-                                            {{ $has_boost_layer ? '✓ ' : '' }}{{ __('Lucky Draw') }}
-                                        </span>
+                                    {{-- Discount stack meter: each active layer lights up one after another (staged animation),
+                                         with its own amount, so the mentee sees referral, voucher code and Lucky Draw add up. --}}
+                                    <div @class(['relative mt-2.5 grid gap-1.5 text-center font-display text-[0.65rem] font-extrabold', 'grid-cols-4' => count($stack_layers) === 4, 'grid-cols-3' => count($stack_layers) !== 4]) data-test="discount-stack">
+                                        @foreach ($stack_layers as $layer_index => $layer)
+                                            <span
+                                                @class(['sk-stack-slot rounded-lg px-1.5 py-1 transition', 'is-on bg-brand-amber text-brand-ink shadow-xs' => $layer['on'], 'bg-white/10 text-white/50' => ! $layer['on']])
+                                                style="--slot-delay: {{ $layer_index * 180 }}ms"
+                                                wire:key="stack-slot-{{ $layer['key'] }}-{{ $layer['on'] ? (int) $layer['amount'] : 'off' }}"
+                                                data-test="discount-layer-{{ $layer['key'] }}"
+                                            >
+                                                <span class="block">{{ $layer['on'] ? '✓ ' : '' }}{{ $layer['label'] }}</span>
+                                                @if ($layer['on'] && $layer['amount'] > 0)
+                                                    <span class="num block text-[0.6rem] font-black opacity-80">-{{ Rupiah::format($layer['amount']) }}</span>
+                                                @endif
+                                            </span>
+                                        @endforeach
                                     </div>
 
                                     <div class="relative mt-3 flex items-end justify-between gap-3 border-t border-white/15 pt-2.5">

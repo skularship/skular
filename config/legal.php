@@ -49,8 +49,9 @@ return [
         ],
         'terms' => [
             // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).
-            'version' => '1.1',
-            'effective_at' => '2026-12-06',
+            // 1.2 (2026-12-05): referral no longer needs launching pricing and stacks with voucher and Lucky Draw.
+            'version' => '1.2',
+            'effective_at' => '2026-12-05',
         ],
         'cookies' => [
             'version' => '1.0',

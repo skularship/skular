@@ -44,6 +44,6 @@ return [
         ],
     ],
 
-    // A claimed voucher and a referral code cannot be combined in one order (the gacha discount always stacks).
-    'stack_with_referral' => false,
+    // Revisi 2026-12-05: a claimed voucher and a referral code stack in one order (the gacha discount always stacks).
+    'stack_with_referral' => true,
 ];

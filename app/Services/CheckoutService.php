@@ -64,10 +64,12 @@ class CheckoutService implements CheckoutServiceInterface
         $has_promo = $promo_code !== null && trim($promo_code) !== '';
         $voucher = null;
 
-        if ($has_promo && $voucher_id !== null && ! (bool) config('voucher.stack_with_referral', false)) {
+        if ($has_promo && $voucher_id !== null && ! (bool) config('voucher.stack_with_referral', true)) {
             throw PaymentException::promoInvalid(__('Pilih salah satu ya: kode referral atau voucher.'));
         }
 
+        // Revisi 2026-12-05 (keputusan Farhan): referral, voucher code and gacha are different discounts and stack,
+        // always in this order and each on what is left: referral 10%, then the voucher, then the gacha boost.
         if ($has_promo) {
             ['code' => $referral, 'discount' => $discount] = $this->referrals->apply($user, (string) $promo_code, $quote);
             $amount -= $discount;

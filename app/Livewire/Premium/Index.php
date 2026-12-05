@@ -177,16 +177,6 @@ class Index extends Component
     }
 
     /**
-     * A referral code and a voucher are not combined: typing a code drops the picked voucher.
-     */
-    public function updatedPromo(): void
-    {
-        if (trim($this->promo) !== '') {
-            $this->voucher_id = null;
-        }
-    }
-
-    /**
      * Claim a published voucher code; the new voucher is picked right away.
      */
     public function claimVoucher(VoucherServiceInterface $vouchers): void
@@ -236,10 +226,6 @@ class Index extends Component
     public function useVoucher(?int $voucher_id = null): void
     {
         $this->voucher_id = $voucher_id;
-
-        if ($voucher_id !== null) {
-            $this->promo = '';
-        }
     }
 
     /**
@@ -278,9 +264,6 @@ class Index extends Component
             $this->voucher_id = null;
         }
 
-        $voucher_discount = $picked instanceof UserVoucher && ($quote_for_voucher = $pricing->quote($this->selected)) !== null
-            ? $vouchers->discount($picked, $quote_for_voucher->amount)
-            : 0;
         $promo_discount = 0;
         $promo_error = null;
         $boost = $user instanceof User ? $vouchers->bestBoost($user) : null;
@@ -295,9 +278,12 @@ class Index extends Component
             }
         }
 
-        // Discounts in the same order as CheckoutService::start(): referral or voucher first, then the gacha boost.
+        // Discounts stack in the same order as CheckoutService::start(): referral, then the voucher, then the gacha
+        // boost, each on what is left.
         $base_amount = $pricing->quote($this->selected)->amount ?? 0;
-        $after_first = max(0, $base_amount - ($promo_discount > 0 ? $promo_discount : $voucher_discount));
+        $after_referral = max(0, $base_amount - $promo_discount);
+        $voucher_discount = $picked instanceof UserVoucher ? $vouchers->discount($picked, $after_referral) : 0;
+        $after_first = max(0, $after_referral - $voucher_discount);
         $boost_discount = $boost instanceof UserVoucher ? $vouchers->discount($boost, $after_first) : 0;
 
         $view = view('livewire.premium.index', [
