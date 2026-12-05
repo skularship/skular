@@ -14,6 +14,17 @@ use App\Models\User;
 interface ScholarshipResearchServiceInterface
 {
     /**
+     * research_status of a checklist written by the team in Filament: shown as is, never replaced by the AI.
+     */
+    public const STATUS_ADMIN = 'admin';
+
+    /**
+     * research_status when the AI found no document it could trace to an accountable source: mentees see
+     * "Coming soon" until the team writes the checklist.
+     */
+    public const STATUS_UNVERIFIED = 'unverified';
+
+    /**
      * Whether the scholarship has no research yet (or a failed/stalled one that may run again).
      */
     public function needsResearch(Scholarship $scholarship): bool;

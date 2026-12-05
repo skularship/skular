@@ -16,6 +16,8 @@ use App\Models\User;
 use App\Support\PublicUrl;
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
+use Illuminate\Http\Client\Pool;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -26,10 +28,21 @@ use Throwable;
  * files, then saves them on the scholarship (research_* columns) for every mentee. One run per scholarship at a time
  * (Cache::lock); a closed tab does not stop it (ignore_user_abort). The page is fetched only over http(s) to a
  * public address (no internal hosts), and file links are only kept when they were really on that page.
+ *
+ * Revisi 2026-12-05 (Farhan: "banyak salahnya"): several sources are read (the official page plus up to
+ * `extra_pages` requirement/guide pages it links to on the same site), the agent checks every document against
+ * the sources itself, and the server checks again that each quote is really in the source it names. Only
+ * documents with such a quote are kept. With no accountable document at all the status becomes "unverified" and
+ * the mentee sees "Coming soon": the team writes the checklist in Filament (status "admin", never overwritten).
  */
 class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 {
     use ExtractsStructuredResponse;
+
+    /**
+     * Words in a same-site link (address or text) that mark a page worth reading as a second source.
+     */
+    private const SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'berkas', 'dokumen', 'document', 'panduan', 'pedoman', 'juknis', 'guide', 'faq', 'how-to-apply', 'cara-daftar', 'pendaftaran', 'registration', 'apply', 'ketentuan'];
 
     /**
      * Words that mark a link as an official file worth showing.
@@ -92,12 +105,21 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 return $scholarship->research_documents !== null && $scholarship->research_documents !== [];
             }
 
+            // A checklist written by the team is never replaced by the AI.
+            if ($scholarship->research_status === self::STATUS_ADMIN) {
+                return $scholarship->research_documents !== null && $scholarship->research_documents !== [];
+            }
+
             $scholarship->forceFill(['research_status' => 'processing', 'research_started_at' => CarbonImmutable::now()])->saveQuietly();
 
             [$page, $links, $page_read, $html] = $this->readOfficialPage((string) $scholarship->link);
 
             // Revisi 2026-12-05: the same page also gives the scholarship logo, unless the team already set one.
             $this->logos->captureFromHtml($scholarship, $html, (string) $scholarship->link);
+
+            // Several sources: the official page (S1) plus requirement/guide pages it links to on the same site.
+            $sources = $page_read ? [['id' => 'S1', 'url' => (string) $scholarship->link, 'text' => $page]] : [];
+            $sources = [...$sources, ...$this->readSubpages($html, (string) $scholarship->link, count($sources) + 1)];
             $reports = $this->pendingReports($scholarship);
             $started_at = microtime(true);
 
@@ -106,7 +128,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 $model = AiConfiguration::analysisModel();
                 $agent = new ScholarshipResearchAgent(
                     $this->facts($scholarship),
-                    $page,
+                    $sources,
                     $links,
                     array_values(array_map(fn (ScholarshipInfoReport $report): string => trim($report->field->label().': '.$report->suggested_value.' '.(string) $report->note), $reports)),
                 );
@@ -124,19 +146,14 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 return false;
             }
 
-            $documents = $this->documents($payload, (string) $scholarship->link, $page);
+            $documents = $this->documents($payload, $sources);
 
-            if ($documents === []) {
-                $scholarship->forceFill(['research_status' => 'failed'])->saveQuietly();
-
-                return false;
-            }
-
+            // Not one document could be traced to a source: show "Coming soon" instead of a guess (the team writes it).
             $updates = [
                 'research_documents' => $documents,
                 'research_files' => $this->files($payload, $links),
-                'research_sources' => $this->sources($scholarship, $page_read, count($reports)),
-                'research_status' => 'done',
+                'research_sources' => $this->sources($scholarship, $page_read, $sources, count($reports)),
+                'research_status' => $documents === [] ? self::STATUS_UNVERIFIED : 'done',
                 'researched_at' => CarbonImmutable::now(),
             ];
 
@@ -170,7 +187,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 'duration_ms' => (int) round((microtime(true) - $started_at) * 1000),
             ]);
 
-            return true;
+            return $documents !== [];
         } finally {
             $lock->release();
         }
@@ -181,7 +198,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      */
     public function canRefresh(Scholarship $scholarship, User $user): bool
     {
-        if (! $this->enabled() || $this->isRunning($scholarship)) {
+        if (! $this->enabled() || $this->isRunning($scholarship) || $scholarship->research_status === self::STATUS_ADMIN) {
             return false;
         }
 
@@ -271,12 +288,104 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
         $html = mb_substr($response->body(), 0, 600000);
         $links = $this->fileLinks($html, $url);
+        $text = $this->plainText($html);
+
+        return [mb_substr($text, 0, (int) config('ai.scholarship_research.page_chars', 12000)), $links, $text !== '', $html];
+    }
+
+    /**
+     * Read up to `extra_pages` same-site pages the official page links to that look like requirement or guide pages,
+     * in parallel (redirects off, public addresses only, HTML only).
+     *
+     * @return array<int, array{id: string, url: string, text: string}>
+     */
+    private function readSubpages(string $html, string $base, int $first_number): array
+    {
+        $limit = (int) config('ai.scholarship_research.extra_pages', 2);
+        $host = mb_strtolower((string) parse_url($base, PHP_URL_HOST));
+
+        if ($limit < 1 || $html === '' || $host === '') {
+            return [];
+        }
+
+        preg_match_all('#<a\s[^>]*href=["\']([^"\'\#]+)["\'][^>]*>(.*?)</a>#is', $html, $matches, PREG_SET_ORDER);
+
+        $urls = [];
+
+        foreach ($matches as $match) {
+            $url = $this->absoluteUrl(trim(html_entity_decode($match[1])), $base);
+
+            if ($url === null || $this->sameUrl($url, $base) || in_array($url, $urls, true)) {
+                continue;
+            }
+
+            $path = mb_strtolower((string) parse_url($url, PHP_URL_PATH));
+            $haystack = mb_strtolower($url.' '.strip_tags($match[2]));
+
+            if (mb_strtolower((string) parse_url($url, PHP_URL_HOST)) !== $host
+                || preg_match('/\.(pdf|docx?|xlsx?|pptx?|zip|rar|jpe?g|png|gif|webp|mp4)$/', $path) === 1
+                || ! array_any(self::SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint))
+                || ! $this->isPublicUrl($url)) {
+                continue;
+            }
+
+            $urls[] = $url;
+
+            if (count($urls) >= $limit) {
+                break;
+            }
+        }
+
+        if ($urls === []) {
+            return [];
+        }
+
+        try {
+            $responses = Http::pool(fn (Pool $pool): array => array_map(
+                fn (string $url) => $pool->as($url)
+                    ->timeout((int) config('ai.scholarship_research.extra_page_timeout_seconds', 5))
+                    ->withOptions(['allow_redirects' => false])
+                    ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; SkularBot/1.0; +https://skularship.com)', 'Accept' => 'text/html,application/xhtml+xml', 'Accept-Language' => 'id,en;q=0.8'])
+                    ->get($url),
+                $urls,
+            ));
+        } catch (Throwable) {
+            return [];
+        }
+
+        $pages = [];
+
+        foreach ($urls as $url) {
+            $response = $responses[$url] ?? null;
+
+            if (! $response instanceof Response || ! $response->successful() || ! str_contains(strtolower((string) $response->header('Content-Type')), 'html')) {
+                continue;
+            }
+
+            $text = $this->plainText(mb_substr($response->body(), 0, 400000));
+
+            if ($text !== '') {
+                $pages[] = [
+                    'id' => 'S'.($first_number + count($pages)),
+                    'url' => $url,
+                    'text' => mb_substr($text, 0, (int) config('ai.scholarship_research.extra_page_chars', 5000)),
+                ];
+            }
+        }
+
+        return $pages;
+    }
+
+    /**
+     * Readable text of an HTML page (scripts, styles, menus and footers dropped).
+     */
+    private function plainText(string $html): string
+    {
         $text = (string) preg_replace('#<(script|style|noscript|svg|nav|footer)[^>]*>.*?</\1>#is', ' ', $html);
         $text = html_entity_decode(strip_tags((string) preg_replace('#<(br|/p|/li|/h\d|/tr|/div)[^>]*>#i', "\n", $text)), ENT_QUOTES | ENT_HTML5);
         $text = (string) preg_replace('/[ \t\x{00A0}]+/u', ' ', $text);
-        $text = trim((string) preg_replace('/\n\s*\n+/u', "\n", $text));
 
-        return [mb_substr($text, 0, (int) config('ai.scholarship_research.page_chars', 12000)), $links, $text !== '', $html];
+        return trim((string) preg_replace('/\n\s*\n+/u', "\n", $text));
     }
 
     /**
@@ -353,29 +462,34 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     }
 
     /**
-     * Validate the documents the agent proposed.
+     * Keep only the documents the server can trace to a source (revisi 2026-12-05): the quote the agent copied must
+     * really be in the text of the source it names (whitespace and case ignored), or failing that in any source
+     * read. A document without such a quote is dropped, never shown as a guess.
      *
      * @param  array<string, mixed>  $payload
-     *                                         A document counts as "from the official page" only when the server can check it: the quote the model copied is
-     *                                         really in the page text (whitespace and case ignored), or the model gave the official URL itself. Anything else
-     *                                         is marked as a pattern of similar scholarships, never as sourced.
-     * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote: string|null}>
+     * @param  array<int, array{id: string, url: string, text: string}>  $sources
+     * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string, source_quote: string}>
      */
-    private function documents(array $payload, string $official, string $page = ''): array
+    private function documents(array $payload, array $sources): array
     {
-        $haystack = $this->normalize($page);
+        $haystacks = [];
+
+        foreach ($sources as $source) {
+            $haystacks[$source['id']] = ['url' => $source['url'], 'text' => $this->normalize($source['text'])];
+        }
 
         $documents = [];
         $max = (int) config('ai.scholarship_research.max_documents', 16);
 
         foreach ((array) ($payload['documents'] ?? []) as $document) {
-            if (! is_array($document) || count($documents) >= $max) {
+            if (! is_array($document) || count($documents) >= $max || $haystacks === []) {
                 continue;
             }
 
             $name = $this->text($document['name'] ?? null, 80);
+            $quote = $this->text($document['source_quote'] ?? null, 300);
 
-            if ($name === null) {
+            if ($name === null || $quote === null || str_word_count($quote) < 2) {
                 continue;
             }
 
@@ -385,10 +499,19 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 continue;
             }
 
-            $source = $this->text($document['source_url'] ?? null, 500);
-            $quote = $this->text($document['source_quote'] ?? null, 300);
-            $quote_found = $quote !== null && $haystack !== '' && str_word_count($quote) >= 2 && str_contains($haystack, $this->normalize($quote));
-            $url_given = $source !== null && $official !== '' && $this->sameUrl($source, $official);
+            $needle = $this->normalize($quote);
+            $claimed = is_string($document['source_id'] ?? null) ? strtoupper(trim($document['source_id'])) : '';
+            $found = isset($haystacks[$claimed]) && str_contains($haystacks[$claimed]['text'], $needle) ? $claimed : null;
+
+            foreach ($haystacks as $id => $haystack) {
+                if ($found === null && str_contains($haystack['text'], $needle)) {
+                    $found = $id;
+                }
+            }
+
+            if ($found === null) {
+                continue;
+            }
 
             $documents[$key] = [
                 'key' => $key,
@@ -396,9 +519,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 'detail' => $this->text($document['detail'] ?? null, 300),
                 'required' => ($document['required'] ?? true) !== false,
                 'example' => $this->text($document['example'] ?? null, 300),
-                // Only the official page itself is accepted as a source link: the model cannot invent one.
-                'source_url' => $official !== '' && ($quote_found || $url_given) ? $official : null,
-                'source_quote' => $quote_found ? $quote : null,
+                'source_url' => $haystacks[$found]['url'],
+                'source_quote' => $quote,
             ];
         }
 
@@ -444,9 +566,10 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     /**
      * Where the research came from (shown behind "Cek sumber").
      *
+     * @param  array<int, array{id: string, url: string, text: string}>  $read
      * @return array<int, array{label: string, url: string|null, note: string, read?: bool}>
      */
-    private function sources(Scholarship $scholarship, bool $page_read, int $reports): array
+    private function sources(Scholarship $scholarship, bool $page_read, array $read, int $reports): array
     {
         $sources = [];
 
@@ -454,9 +577,15 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             $sources[] = [
                 'label' => 'Situs resmi penyelenggara',
                 'url' => (string) $scholarship->link,
-                'note' => $page_read ? 'Dibaca langsung oleh AI.' : 'Belum bisa dibaca otomatis (situsnya menolak dibaca mesin atau butuh JavaScript), jadi AI memakai info tim dan pola beasiswa sejenis.',
+                'note' => $page_read ? 'Dibaca langsung oleh AI.' : 'Belum bisa dibaca otomatis (situsnya menolak dibaca mesin atau butuh JavaScript).',
                 'read' => $page_read,
             ];
+        }
+
+        foreach ($read as $source) {
+            if (! $this->sameUrl($source['url'], (string) $scholarship->link)) {
+                $sources[] = ['label' => 'Halaman resmi terkait', 'url' => $source['url'], 'note' => 'Dibaca AI untuk cek ulang syarat dan berkas.'];
+            }
         }
 
         $sources[] = ['label' => 'Data beasiswa dari tim Skular', 'url' => null, 'note' => 'Jenjang, syarat, dan tanggal yang diisi tim.'];

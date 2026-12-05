@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Contracts\ScholarshipImageServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
+use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
@@ -66,7 +67,7 @@ use Illuminate\Support\Facades\Storage;
  * @property array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null}>|null $research_documents Berkas checklist found by the AI.
  * @property array<int, array{label: string, url: string|null, note: string}>|null $research_sources What the AI read ("Cek sumber").
  * @property array<int, array{title: string, url: string, kind: string}>|null $research_files Official files (guidebook, juknis).
- * @property string|null $research_status processing | done | failed, null = never researched.
+ * @property string|null $research_status processing | done | failed | unverified (no accountable source, "Coming soon") | admin (written by the team, never replaced), null = never researched.
  * @property CarbonImmutable|null $research_started_at
  * @property CarbonImmutable|null $researched_at "Last updated" of the AI research.
  * @property CarbonImmutable|null $created_at
@@ -159,6 +160,34 @@ class Scholarship extends Model
             if ($scholarship->isDirty('logo_path') && ! $scholarship->isDirty('logo_fetched_at')) {
                 $scholarship->logo_source = filled($scholarship->logo_path) ? ScholarshipLogoServiceInterface::SOURCE_ADMIN : null;
                 $scholarship->logo_source_url = null;
+            }
+
+            // Revisi 2026-12-05: a berkas checklist saved from the admin form (the research service always sets the
+            // status in the same save) belongs to the team: the AI never replaces it. Emptying it lets the AI
+            // research again.
+            if ($scholarship->isDirty('research_documents') && ! $scholarship->isDirty('research_status')) {
+                $documents = [];
+
+                foreach (array_values($scholarship->research_documents ?? []) as $document) {
+                    $name = trim((string) ($document['name'] ?? ''));
+
+                    if ($name === '') {
+                        continue;
+                    }
+
+                    $documents[] = [
+                        'key' => filled($document['key'] ?? null) ? (string) $document['key'] : substr(md5(mb_strtolower($name)), 0, 10),
+                        'name' => mb_substr($name, 0, 80),
+                        'detail' => filled($document['detail'] ?? null) ? (string) $document['detail'] : null,
+                        'required' => (bool) ($document['required'] ?? true),
+                        'example' => filled($document['example'] ?? null) ? (string) $document['example'] : null,
+                        'source_url' => filled($document['source_url'] ?? null) ? (string) $document['source_url'] : null,
+                        'source_quote' => filled($document['source_quote'] ?? null) ? (string) $document['source_quote'] : null,
+                    ];
+                }
+
+                $scholarship->research_documents = $documents;
+                $scholarship->research_status = $documents === [] ? null : ScholarshipResearchServiceInterface::STATUS_ADMIN;
             }
         });
 

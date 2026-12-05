@@ -164,6 +164,15 @@
             <div wire:init="runResearch" wire:poll.6s.keep-alive data-test="research-waiting">
                 <x-ui.thinking lines="berkas" scene="scan" :title="__('Lagi kepoin berkas beasiswa ini…')" :note="__('Santai, kamu boleh buka tab lain. Hasilnya tetap kesimpen buat kamu.')" />
             </div>
+        @elseif ($documents === [] && $research_status === \App\Contracts\ScholarshipResearchServiceInterface::STATUS_UNVERIFIED)
+            {{-- Revisi 2026-12-05: no accountable source, so no guessed list: the team writes it. --}}
+            <div class="flex items-start gap-3 rounded-[20px] border-2 border-dashed border-brand-teal/30 bg-brand-teal-soft/40 p-4" data-test="research-coming-soon">
+                <span class="grid size-10 shrink-0 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon name="clock" variant="s" class="size-5" /></span>
+                <div>
+                    <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Coming soon: checklist berkasnya lagi disusun tim Skular') }}</p>
+                    <p class="mt-0.5 text-sm text-zinc-600">{{ __('AI kami belum nemu sumber resmi yang bisa dipertanggungjawabkan, jadi kami nggak mau nebak. Sementara, cek situs resminya dulu ya.') }}</p>
+                </div>
+            </div>
         @elseif ($documents === [])
             <div class="flex flex-col gap-3 rounded-[20px] border-2 border-dashed border-brand-line bg-brand-cream/60 p-4 sm:flex-row sm:items-center sm:justify-between" data-test="research-empty">
                 <p class="text-sm text-zinc-600">{{ __('Daftar berkasnya belum ketemu. Sementara, intip situs resminya dulu ya.') }}</p>
@@ -176,15 +185,19 @@
                 $official_source = collect($research_sources)->first(fn ($source) => array_key_exists('read', $source));
                 $sourced_count = count(array_filter($documents, fn ($document) => filled($document['source_url'] ?? null)));
             @endphp
-            @if (! $scholarship->isLearned() && $official_source !== null)
+            @if ((! $scholarship->isLearned() && $official_source !== null) || $research_status === \App\Contracts\ScholarshipResearchServiceInterface::STATUS_ADMIN)
                 <div @class([
                     'flex items-start gap-2 rounded-[16px] px-3 py-2 text-xs',
-                    'bg-leaf-soft text-leaf-ink' => $official_source['read'] && $sourced_count > 0,
-                    'bg-honey-soft text-honey-ink' => ! ($official_source['read'] && $sourced_count > 0),
+                    'bg-leaf-soft text-leaf-ink' => $research_status === 'admin' || $sourced_count > 0,
+                    'bg-honey-soft text-honey-ink' => ! ($research_status === 'admin' || $sourced_count > 0),
                 ]) data-test="research-basis">
-                    <x-icons.app-icon :name="$official_source['read'] && $sourced_count > 0 ? 'check-badge' : 'exclamation-triangle'" class="mt-0.5 size-4 shrink-0" />
+                    <x-icons.app-icon :name="$research_status === 'admin' || $sourced_count > 0 ? 'check-badge' : 'exclamation-triangle'" class="mt-0.5 size-4 shrink-0" />
                     <span>
-                        @if (! $official_source['read'])
+                        @if ($research_status === \App\Contracts\ScholarshipResearchServiceInterface::STATUS_ADMIN)
+                            {{ __('Daftar ini disusun dan dicek tim Skular.') }}
+                        @elseif ($sourced_count === count($documents))
+                            {{ __('Semua berkas di bawah ketemu di sumber resmi dan sudah dicek ulang (lihat "Cek sumber").') }}
+                        @elseif (! $official_source['read'])
                             {{ __('Situs resminya belum bisa dibaca otomatis, jadi daftar ini perkiraan AI dari data tim dan beasiswa sejenis. Cocokkan dengan situs resminya ya.') }}
                         @elseif ($sourced_count === 0)
                             {{ __('Situs resminya terbaca, tapi belum menyebut berkas satu per satu. Daftar ini perkiraan dari beasiswa sejenis.') }}

@@ -343,6 +343,7 @@ class Show extends Component
             'documents' => $documents,
             'research_files' => $this->scholarship->research_files ?? [],
             'research_sources' => $this->scholarship->research_sources ?? [],
+            'research_status' => $this->scholarship->research_status,
             'researching' => $research->needsResearch($this->scholarship) || $research->isRunning($this->scholarship),
             'can_refresh' => $research->canRefresh($this->scholarship, $user),
             'next_refresh' => $next_refresh === null ? null : CarbonImmutable::instance($next_refresh),

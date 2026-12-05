@@ -78,6 +78,11 @@ return [
         // Page fetch + agent timeout (40s) must stay under the 60s request limit.
         'page_timeout_seconds' => 8,
         'page_chars' => 12000,
+        // Revisi 2026-12-05: up to this many requirement/guide pages on the same site are read too (in parallel,
+        // within page_timeout + this timeout + agent timeout < 60s). Each adds ~1.5k input tokens per run.
+        'extra_pages' => 2,
+        'extra_page_timeout_seconds' => 5,
+        'extra_page_chars' => 5000,
         'max_documents' => 16,
         'max_files' => 6,
     ],

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Scholarships\Schemas;
 
 use App\Contracts\ScholarshipImageServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
+use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
@@ -223,6 +224,37 @@ class ScholarshipForm
                                             ->columnSpanFull(),
                                     ])
                                     ->columns(3)
+                                    ->columnSpanFull(),
+                                // Revisi 2026-12-05: the berkas checklist mentees see. The AI fills it only with
+                                // documents it can quote from an official source; when it cannot, mentees see
+                                // "Coming soon" and the team writes it here. Once saved here, the AI never replaces it.
+                                Section::make('Checklist berkas (yang dilihat mentee)')
+                                    ->description(fn (?Scholarship $record): string => match ($record?->research_status) {
+                                        ScholarshipResearchServiceInterface::STATUS_ADMIN => 'Disusun tim. AI tidak akan menimpa daftar ini. Kosongkan semua baris bila ingin AI meriset ulang.',
+                                        ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'COMING SOON di mentee: AI tidak menemukan sumber resmi yang bisa dipertanggungjawabkan. Tolong susun daftarnya di sini.',
+                                        'done' => 'Disusun AI dari sumber resmi (tiap berkas punya kutipan). Edit atau tambah baris bila perlu; setelah disimpan, daftar ini jadi milik tim.',
+                                        default => 'Belum diriset. AI akan menyusunnya saat detail beasiswa pertama kali dibuka, atau isi sendiri di sini.',
+                                    })
+                                    ->schema([
+                                        Repeater::make('research_documents')
+                                            ->hiddenLabel()
+                                            ->schema([
+                                                Hidden::make('key'),
+                                                Hidden::make('source_quote'),
+                                                TextInput::make('name')->label('Nama berkas')->required()->maxLength(80),
+                                                Toggle::make('required')->label('Wajib')->default(true)->inline(false),
+                                                Textarea::make('detail')->label('Keterangan (format, legalisir, ukuran)')->rows(2)->maxLength(300)->columnSpanFull(),
+                                                TextInput::make('example')->label('Contoh')->maxLength(300),
+                                                TextInput::make('source_url')->label('Sumber (link resmi)')->url()->maxLength(500),
+                                            ])
+                                            ->columns(2)
+                                            ->collapsible()
+                                            ->reorderable()
+                                            ->itemLabel(fn (array $state): string => trim((string) ($state['name'] ?? '')) !== '' ? (string) $state['name'] : 'Berkas baru')
+                                            ->addActionLabel('Tambah berkas')
+                                            ->defaultItems(0),
+                                    ])
+                                    ->collapsible()
                                     ->columnSpanFull(),
                             ])
                             ->columns(4),
