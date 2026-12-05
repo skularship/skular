@@ -8,6 +8,7 @@ use App\Contracts\JourneyServiceInterface;
 use App\Contracts\XpServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Concerns\WritesWithAiHelp;
+use App\Models\JourneyAiDraft;
 use App\Models\JourneyExperience;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -18,9 +19,9 @@ use Livewire\Component;
 
 /**
  * One experience, one screen at a time (/kenali-diri/pengalaman/{experience}/{part}),
- * ESTAFET ExperienceView: kategori, info, then Situasi, Tugas (written
- * alone), Aksi, Hasil, Pelajaran (AI may tidy after the mentee writes), then a
- * small win screen. "/kenali-diri/pengalaman/baru" reuses an empty experience
+ * ESTAFET ExperienceView: kategori, info, then Situasi, Tugas, Aksi, Hasil,
+ * Pelajaran (the mentee writes or talks first; "Rapikan AI" tidies the story and
+ * moves what belongs to a later part there), then a small win screen. "/kenali-diri/pengalaman/baru" reuses an empty experience
  * or starts a new one.
  */
 #[Title('Kenali diri')]
@@ -59,6 +60,12 @@ class ExperienceEditor extends Component
      * Whether the level is typed by the mentee ("Lainnya").
      */
     public bool $level_other = false;
+
+    /**
+     * Name of the earlier part whose sorted story moved text into this screen (the panel shows it), or ''.
+     */
+    #[Locked]
+    public string $carried_from = '';
 
     /**
      * Open an experience screen, or start a new experience.
@@ -105,7 +112,67 @@ class ExperienceEditor extends Component
         if (isset(JourneyExperience::PART_COLUMNS[$part])) {
             $this->answer = $experience->part($part);
             $this->restoreMeter($experience->assist[$part]['ai_draft_id'] ?? null);
+            $this->offerCarriedText($experience);
         }
+    }
+
+    /**
+     * Show the text a "Rapikan AI" on an earlier part moved here, while this part is still empty. It is only offered:
+     * the mentee takes it with "Pakai sebagai dasar" and keeps editing before saving.
+     */
+    private function offerCarriedText(JourneyExperience $experience): void
+    {
+        if (trim($this->answer) !== '') {
+            return;
+        }
+
+        $draft = app(JourneyAiServiceInterface::class)->carriedDraft($this->currentUser(), $experience, $this->part);
+
+        if (! $draft instanceof JourneyAiDraft) {
+            return;
+        }
+
+        $from = (string) ($draft->facts['from'] ?? '');
+
+        $this->ai_draft_id = $draft->id;
+        $this->ai_text = $draft->body;
+        $this->ai_kind = 'tidy';
+        $this->carried_from = (string) (app(JourneyContentServiceInterface::class)->experienceQuestion($from)['name'] ?? $from);
+    }
+
+    /**
+     * Once the mentee takes a sorted tidy as their base, keep its moved text for the later parts.
+     */
+    protected function afterUsingAiText(JourneyAiDraft $draft): void
+    {
+        $this->carried_from = '';
+
+        if ($draft->kind !== 'tidy') {
+            return;
+        }
+
+        $parts = app(JourneyAiServiceInterface::class)->keepCarriedParts($this->currentUser(), $this->experience(), $draft);
+
+        if ($parts !== []) {
+            $content = app(JourneyContentServiceInterface::class);
+            $names = collect($parts)->map(fn (string $part): string => (string) ($content->experienceQuestion($part)['name'] ?? $part))->join(', ', ' dan ');
+
+            $this->smallWin(__('Sebagian ceritamu dipindah ke bagian :parts. Nanti tinggal kamu cek.', ['parts' => $names]));
+        }
+    }
+
+    /**
+     * Hide the AI panel (also a moved text the mentee does not want).
+     */
+    public function closeAiPanel(): void
+    {
+        $this->ai_draft_id = null;
+        $this->ai_text = '';
+        $this->ai_kind = '';
+        $this->ai_sources = [];
+        $this->ai_notes = [];
+        $this->ai_error = null;
+        $this->carried_from = '';
     }
 
     /**
@@ -168,7 +235,7 @@ class ExperienceEditor extends Component
     }
 
     /**
-     * Ask AI to tidy the mentee's own text (Aksi, Hasil, Pelajaran).
+     * Ask AI to tidy and sort the mentee's own story for this STAR+L part (moved text goes to later parts).
      */
     public function requestTidy(): void
     {

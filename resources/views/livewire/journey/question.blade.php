@@ -146,7 +146,7 @@
         </div>
 
         <x-ui.cta-bar data-tour="cta">
-            @if (($question['mode'] ?? 'M1') === 'M2')
+            @if (! ($question['no_tidy'] ?? false) && (! in_array($question['mode'] ?? 'M1', ['M3', 'M4'], true) || $answer_mode === 'self'))
                 <x-actions.button variant="outline" size="lg" icon="sparkles" wire:click="requestTidy" loading="ai.tidy" data-sfx="ai" data-test="request-tidy">
                     <span class="hidden sm:inline">{{ __('Rapikan AI') }}</span><span class="sm:hidden">{{ __('AI') }}</span>
                     <x-ui.diamond-cost class="ml-1" />

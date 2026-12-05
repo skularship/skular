@@ -52,7 +52,8 @@ interface JourneyAiServiceInterface
     public function tidyAnswer(User $user, string $key, string $text): JourneyAiDraft;
 
     /**
-     * Tidy the mentee's own text for an M2 STAR+L part (aksi, hasil, pelajaran).
+     * Tidy and sort the mentee's own story for any STAR+L part: text for this part, moved text for LATER parts in
+     * facts.carry, earlier-part content dropped.
      *
      * @param  User  $user  The mentee.
      * @param  JourneyExperience  $experience  The experience.
@@ -63,6 +64,19 @@ interface JourneyAiServiceInterface
      * @throws JourneyAiException
      */
     public function tidyExperiencePart(User $user, JourneyExperience $experience, string $part, string $text): JourneyAiDraft;
+
+    /**
+     * The mentee used a sorted tidy as the base of their answer: keep its moved text as "carry" drafts of the later
+     * parts (journey_ai_drafts kind carry, never an answer). No AI call, no Diamond.
+     *
+     * @return array<int, string> The parts that received moved text.
+     */
+    public function keepCarriedParts(User $user, JourneyExperience $experience, JourneyAiDraft $draft): array;
+
+    /**
+     * The newest moved text waiting for a STAR+L part of this experience, or null.
+     */
+    public function carriedDraft(User $user, JourneyExperience $experience, string $part): ?JourneyAiDraft;
 
     /**
      * Draft one essay block from the mentee's Profil Diri answers.

@@ -147,7 +147,8 @@ class JourneyAiService implements JourneyAiServiceInterface
     }
 
     /**
-     * Tidy the mentee's own text for an M2 question.
+     * Tidy the mentee's own text (revisi 2026-12-05: every question the mentee writes or talks through, not only M2,
+     * unless the question sets no_tidy).
      *
      * @param  User  $user  The mentee.
      * @param  string  $key  Question key.
@@ -160,7 +161,7 @@ class JourneyAiService implements JourneyAiServiceInterface
     {
         $question = $this->content->question($key);
 
-        if ($question === null || ($question['mode'] ?? 'M1') !== 'M2') {
+        if ($question === null || ($question['no_tidy'] ?? false)) {
             throw new JourneyAiException('Pertanyaan ini dijawab sendiri ya.');
         }
 
@@ -185,13 +186,15 @@ class JourneyAiService implements JourneyAiServiceInterface
     }
 
     /**
-     * Tidy the mentee's own text for an M2 STAR+L part.
+     * Tidy and sort the mentee's own story for one STAR+L part (revisi 2026-12-05: every part, often a long voice
+     * "curhat"). The model keeps what belongs to this part, moves what belongs to a LATER part into the draft's
+     * facts.carry, and drops what belongs to an earlier part. Nothing is written into the experience here.
      *
      * @param  User  $user  The mentee.
      * @param  JourneyExperience  $experience  The experience.
-     * @param  string  $part  Part key.
+     * @param  string  $part  Part key (situasi, tugas, aksi, hasil, pelajaran).
      * @param  string  $text  The mentee's text.
-     * @return JourneyAiDraft The suggestion.
+     * @return JourneyAiDraft The suggestion (facts.carry holds the moved parts).
      *
      * @throws JourneyAiException
      */
@@ -201,29 +204,90 @@ class JourneyAiService implements JourneyAiServiceInterface
             throw new JourneyAiException('Pengalaman tidak ditemukan.');
         }
 
-        $question = $this->content->experienceQuestion($part);
+        $parts = array_keys(JourneyExperience::PART_COLUMNS);
+        $index = array_search($part, $parts, true);
 
-        if (($question['mode'] ?? 'M1') !== 'M2') {
-            throw new JourneyAiException('Bagian ini ditulis sendiri ya, karena hanya kamu yang tahu kejadiannya.');
+        if (! is_int($index)) {
+            throw new JourneyAiException('Bagian ini ditulis sendiri ya.');
         }
+
+        $question = $this->content->experienceQuestion($part);
 
         $this->assertWritten($text, (int) ($question['min_chars'] ?? config('journey.ai.tidy_min_chars', 40)));
 
-        $facts = array_values(array_filter([
-            ['label' => 'Kegiatan', 'text' => trim(($experience->name ?? '').' sebagai '.($experience->role ?? ''))],
-            ['label' => 'Situasi', 'text' => $experience->part('situasi')],
-            ['label' => 'Tugas', 'text' => $experience->part('tugas')],
-        ], fn (array $fact): bool => trim($fact['text']) !== '' && trim($fact['text']) !== 'sebagai'));
+        // Earlier parts tell the model what is "already written" (so it can drop repeats); later parts are where it may move text.
+        $facts = [['label' => 'Kegiatan', 'text' => trim(($experience->name ?? '').' sebagai '.($experience->role ?? ''))]];
 
-        $agent = new JourneyWritingAgent(
+        foreach (array_slice($parts, 0, $index) as $earlier) {
+            $facts[] = ['label' => 'Sudah ditulis di '.$earlier, 'text' => $experience->part($earlier)];
+        }
+
+        $facts = array_values(array_filter($facts, fn (array $fact): bool => trim($fact['text']) !== '' && trim($fact['text']) !== 'sebagai'));
+        $later = array_slice($parts, $index + 1);
+
+        $agent = (new JourneyWritingAgent(
             task: 'tidy',
             title: (string) ($question['title'] ?? $part),
             help: (string) ($question['help'] ?? ''),
             facts: $facts,
             mentee_text: $text,
-        );
+        ))->sortingStarl($part, $later);
 
-        return $this->run($user, $agent, 'experience', $experience->id.'.'.$part, 'tidy', array_column($facts, 'label'), false, $text);
+        return $this->run($user, $agent, 'experience', $experience->id.'.'.$part, 'tidy', array_column($facts, 'label'), false, $text, $later);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function keepCarriedParts(User $user, JourneyExperience $experience, JourneyAiDraft $draft): array
+    {
+        if ($draft->user_id !== $user->id || $experience->user_id !== $user->id || $draft->kind !== 'tidy'
+            || ! str_starts_with($draft->subject_key, $experience->id.'.')) {
+            return [];
+        }
+
+        $from = (string) str($draft->subject_key)->after('.');
+        $parts = array_keys(JourneyExperience::PART_COLUMNS);
+        $later = array_slice($parts, ((int) array_search($from, $parts, true)) + 1);
+        $kept = [];
+
+        foreach ($draft->carry() as $part => $text) {
+            if (! in_array($part, $later, true) || trim($text) === '') {
+                continue;
+            }
+
+            JourneyAiDraft::query()->create([
+                'user_id' => $user->id,
+                'subject_type' => 'experience',
+                'subject_key' => $experience->id.'.'.$part,
+                'kind' => 'carry',
+                'body' => mb_substr($text, 0, self::MAX_TEXT_LENGTH),
+                // The mentee's own story stays the "own words" source, so the meter never counts it as copied.
+                'facts' => ['original' => $draft->ownText(), 'from' => $from],
+            ]);
+
+            $kept[] = $part;
+        }
+
+        return $kept;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function carriedDraft(User $user, JourneyExperience $experience, string $part): ?JourneyAiDraft
+    {
+        if ($experience->user_id !== $user->id || ! isset(JourneyExperience::PART_COLUMNS[$part])) {
+            return null;
+        }
+
+        return JourneyAiDraft::query()
+            ->where('user_id', $user->id)
+            ->where('subject_type', 'experience')
+            ->where('subject_key', $experience->id.'.'.$part)
+            ->where('kind', 'carry')
+            ->latest('id')
+            ->first();
     }
 
     /**
@@ -480,10 +544,11 @@ class JourneyAiService implements JourneyAiServiceInterface
      *
      * @param  array<int, mixed>  $facts  Facts used (labels are stored).
      * @param  string  $original  The mentee's own text for a tidy request.
+     * @param  array<int, string>  $carry_parts  STAR+L parts a "sort" may move text into (kept in facts.carry).
      *
      * @throws JourneyAiException
      */
-    private function run(User $user, JourneyWritingAgent $agent, string $subject_type, string $subject_key, string $kind, array $facts, bool $no_numbers = false, string $original = ''): JourneyAiDraft
+    private function run(User $user, JourneyWritingAgent $agent, string $subject_type, string $subject_key, string $kind, array $facts, bool $no_numbers = false, string $original = '', array $carry_parts = []): JourneyAiDraft
     {
         if (! $this->reserve($user)) {
             throw new JourneyAiException('Jatah bantuan AI hari ini sudah habis. Kamu tetap bisa menulis sendiri, dan jatahnya terisi lagi besok.');
@@ -550,6 +615,18 @@ class JourneyAiService implements JourneyAiServiceInterface
             $facts,
         ));
 
+        // Moved text only for the allowed LATER parts; one text per part, never back into an earlier part.
+        $carry = [];
+
+        foreach ((array) ($payload['carry'] ?? []) as $item) {
+            $part = is_array($item) ? ($item['part'] ?? null) : null;
+            $carried = is_array($item) && is_string($item['text'] ?? null) ? $this->clean($item['text'], $no_numbers) : '';
+
+            if (is_string($part) && in_array($part, $carry_parts, true) && $carried !== '') {
+                $carry[$part] = trim(($carry[$part] ?? '').' '.$carried);
+            }
+        }
+
         return JourneyAiDraft::query()->create([
             'user_id' => $user->id,
             'subject_type' => $subject_type,
@@ -561,6 +638,7 @@ class JourneyAiService implements JourneyAiServiceInterface
                 'notes' => $notes,
                 'suggestions' => $suggestions,
                 'original' => mb_substr(trim($original), 0, 6000),
+                'carry' => $carry,
             ], fn (mixed $value): bool => $value !== '' && $value !== []),
         ]);
     }

@@ -174,7 +174,7 @@
             @if ($voice)
                 <p class="mt-2 flex items-start gap-1.5 text-xs text-muted" data-test="voice-note">
                     <x-icons.app-icon name="microphone" class="mt-px size-3.5" />
-                    {{ __('Ngomong aja kayak curhat ke teman, nanti teksnya kamu rapikan sendiri. Gratis: suara diubah jadi teks oleh browsermu, Skular cuma menerima teksnya. Mau ceritanya dirapikan otomatis? Pakai Rapikan AI (:n Diamond).', ['n' => (int) config('journey.ai.diamond_cost', 3)]) }}
+                    {{ __('Ngomong aja kayak curhat ke teman, cerita apa aja. Gratis: suara diubah jadi teks oleh browsermu, Skular cuma menerima teksnya. Mau dirapikan dan dipilah otomatis? Pakai Rapikan AI (:n Diamond).', ['n' => (int) config('journey.ai.diamond_cost', 3)]) }}
                 </p>
             @endif
 
@@ -233,7 +233,11 @@
 
             @if ($ai_text !== '' && $ai_kind === 'tidy')
                 <div class="mt-4 rounded-2xl bg-sky-soft p-4" data-test="tidy-panel">
-                    <p class="font-display text-xs font-bold text-sky-ink">{{ __('Versi rapi, tanpa fakta baru') }}</p>
+                    @if (filled($carried_from ?? ''))
+                        <p class="font-display text-xs font-bold text-sky-ink" data-test="carried-from">{{ __('Lanjutan ceritamu dari bagian :part, sudah dipilah AI', ['part' => $carried_from]) }}</p>
+                    @else
+                        <p class="font-display text-xs font-bold text-sky-ink">{{ __('Versi rapi, tanpa fakta baru') }}</p>
+                    @endif
                     <p class="mt-1 text-[15px] leading-relaxed whitespace-pre-line text-ink">{{ $ai_text }}</p>
                     <div class="mt-3 flex flex-wrap gap-2">
                         <x-actions.button size="xs" variant="teal" wire:click="rewriteWithOwnStyle">{{ __('Pakai sebagai dasar') }}</x-actions.button>

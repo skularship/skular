@@ -18,9 +18,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $user_id
  * @property string $subject_type question | experience | essay
  * @property string $subject_key
- * @property string $kind draft | tidy
+ * @property string $kind draft | tidy | carry (text a STAR+L tidy moved into a later part, revisi 2026-12-05)
  * @property string $body
- * @property array{sources?: array<int, string>, notes?: array<int, string>, original?: string, suggestions?: array<int, string>}|null $facts Labels of the mentee facts used, short notes for the mentee, and (tidy) the mentee's own text that was tidied.
+ * @property array{sources?: array<int, string>, notes?: array<int, string>, original?: string, suggestions?: array<int, string>, carry?: array<string, string>, from?: string}|null $facts Labels of the mentee facts used, short notes for the mentee, and (tidy) the mentee's own text that was tidied.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user
@@ -68,6 +68,16 @@ class JourneyAiDraft extends Model
     public function sources(): array
     {
         return array_values($this->facts['sources'] ?? []);
+    }
+
+    /**
+     * Text a STAR+L sort moved into later parts, keyed by part.
+     *
+     * @return array<string, string>
+     */
+    public function carry(): array
+    {
+        return array_filter($this->facts['carry'] ?? [], fn (string $text): bool => trim($text) !== '');
     }
 
     /**
