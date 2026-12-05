@@ -1,8 +1,7 @@
 {{-- Skular Arena (App\Livewire\Game\Arena, revisi 2026-12-07): the 3D battle game from public/games/arena fills the
-     whole screen (layouts.fullscreen). A small overlay holds the exit, Koin/XP, top up, and the browser full-screen
-     toggle; it folds into one button so it never covers the game HUD for long. The game reads and changes Koin
+     whole screen (layouts.fullscreen). A small overlay holds the exit, Diamond/EXP, top up, and the browser full-screen
+     toggle; it folds into one button so it never covers the game HUD for long. The game reads and changes Diamond
      Skular only through ArenaWalletController (session auth). --}}
-@use('App\Support\Rupiah')
 
 <div
     class="fixed inset-0 bg-navy"
@@ -14,8 +13,10 @@
             const el = document.documentElement;
             if (document.fullscreenElement) { document.exitFullscreen?.(); } else { el.requestFullscreen?.().catch(() => {}); }
         },
+        {{-- The game has its own music: the site ambient music pauses here and comes back on leaving. --}}
+        destroy() { window.dispatchEvent(new CustomEvent('skular-audio-resume', { detail: { reason: 'arena' } })); },
     }"
-    x-init="setTimeout(() => open = false, 6000); document.addEventListener('fullscreenchange', () => full = !! document.fullscreenElement)"
+    x-init="window.dispatchEvent(new CustomEvent('skular-audio-suspend', { detail: { reason: 'arena' } })); setTimeout(() => open = false, 6000); document.addEventListener('fullscreenchange', () => full = !! document.fullscreenElement)"
 >
     <iframe
         src="{{ asset('games/arena/index.html') }}"
@@ -45,16 +46,16 @@
                 <x-icons.app-icon name="arrow-left" class="size-4" /> {{ __('Keluar') }}
             </a>
             <span class="inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-display text-xs font-black" data-test="arena-coins">
-                <x-icons.app-icon name="currency-dollar" variant="s" class="size-4 text-honey" />
-                <span class="num">{{ number_format($state['coins'], 0, ',', '.') }}</span> {{ __('Koin') }}
+                <x-icons.diamond class="size-4" :glint="false" />
+                <span class="num">{{ number_format($state['coins'], 0, ',', '.') }}</span> {{ __('Diamond') }}
             </span>
             <span class="inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-display text-xs font-black">
                 <x-icons.app-icon name="bolt" variant="s" class="size-4 text-tangerine" />
-                <span class="num">{{ number_format($state['xp'], 0, ',', '.') }}</span> XP
+                <span class="num">{{ number_format($state['xp'], 0, ',', '.') }}</span> EXP
             </span>
             @if (config('pricing.enabled'))
-                <a href="{{ route('premium').'#koin' }}" wire:navigate data-test="arena-topup" class="inline-flex h-8 items-center gap-1 rounded-full bg-honey px-3 font-display text-xs font-black text-ink">
-                    <x-icons.app-icon name="plus" class="size-3.5" /> {{ __('Isi Koin') }}
+                <a href="{{ route('premium').'#diamond' }}" wire:navigate data-test="arena-topup" class="inline-flex h-8 items-center gap-1 rounded-full bg-honey px-3 font-display text-xs font-black text-ink">
+                    <x-icons.app-icon name="plus" class="size-3.5" /> {{ __('Isi Diamond') }}
                 </a>
             @endif
             <button type="button" x-on:click="toggleFull()" data-sfx="none" class="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 font-display text-xs font-black text-white hover:bg-white/20">
@@ -63,8 +64,7 @@
                 <span x-text="full ? @js(__('Keluar layar penuh')) : @js(__('Layar penuh'))"></span>
             </button>
             <p class="basis-full px-2 pb-0.5 text-[10px] leading-snug text-white/60">
-                {{ __('1 Koin = :rp. Main sampai selesai dapat XP (maks :n match/hari), Koin gratis maks :free/hari.', [
-                    'rp' => Rupiah::format($rupiah_per_coin),
+                {{ __('Main sampai selesai dapat EXP (maks :n match/hari), Diamond gratis dari game maks :free/hari.', [
                     'n' => (int) config('coins.arena.xp_matches_per_day', 5),
                     'free' => (int) config('coins.arena.daily_free_coins', 60),
                 ]) }}

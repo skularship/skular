@@ -1,5 +1,5 @@
-// Ekonomi Emas (mata uang main), Koin Skular (mata uang premium, saldo di server lewat wallet.js), dan Serpihan.
-// Semua angka di sini. Isi Koin hanya lewat Toko Skular (Midtrans); webhook server yang menambah saldo.
+// Ekonomi Emas (mata uang main), Diamond Skular (mata uang premium, saldo di server lewat wallet.js), dan Serpihan.
+// Semua angka di sini. Isi Diamond hanya lewat Toko Skular (Midtrans); webhook server yang menambah saldo.
 import { openTopUp, walletOnline } from './wallet.js';
 import { HEROES, HERO_IDS, FREE_HEROES, EMBLEMS, HERO_3D } from './config.js';
 import { PR, saveProfile } from './profile.js';
@@ -86,7 +86,7 @@ function rollOne(C) {
   if (pityHit && kind !== 'spesial' && kind !== 'hero') kind = Math.random() < 0.5 ? 'spesial' : 'hero';
   if (C.pity) PR.pity = kind === 'spesial' || kind === 'hero' || kind === 'premium' ? 0 : (PR.pity || 0) + 1;
   if (kind === 'koin') { const v = ri(300, 900); PR.koin += v; return { t: `+${v} Emas`, kind }; }
-  if (kind === 'berlian') { const v = C.ber ? ri(3000, 9000) : ri(1000, 3000); PR.koin += v; return { t: `+${v} Emas`, kind }; } // Peti tidak pernah mengeluarkan Koin Skular (uang asli).
+  if (kind === 'berlian') { const v = C.ber ? ri(3000, 9000) : ri(1000, 3000); PR.koin += v; return { t: `+${v} Emas`, kind }; } // Peti tidak pernah mengeluarkan Diamond Skular (uang asli).
   if (kind === 'serpihan') { const v = C.ber ? ri(15, 40) : ri(5, 15); PR.serpihan = (PR.serpihan || 0) + v; return { t: `+${v} Serpihan`, kind }; }
   if (kind === 'hero') {
     const h = rnd(HERO_IDS.filter(x => !FREE_HEROES.includes(x)));
@@ -103,14 +103,14 @@ export function openChest(id, n = 1) {
   if (C.ber) PR.berlian -= cost; else PR.koin -= cost;
   const out = Array.from({ length: n }, () => rollOne(C)); PR.chestsOpened = (PR.chestsOpened || 0) + n; saveProfile(); return { out };
 }
-// Peti hadiah (login, pass): dibuka tanpa memotong Koin, karena Koin sekarang uang asli di server.
+// Peti hadiah (login, pass): dibuka tanpa memotong Diamond, karena Diamond sekarang uang asli di server.
 export function freeChest(id, n = 1) {
   const C = CHESTS.find(c => c.id === id); const out = Array.from({ length: n }, () => rollOne(C));
   PR.chestsOpened = (PR.chestsOpened || 0) + n; saveProfile(); return { out };
 }
 
 // ---------- Hadiah harian (7 hari, berulang) ----------
-export const LOGIN = [{ t: '300 Emas', koin: 300 }, { t: '20 Serpihan', serpihan: 20 }, { t: '600 Emas', koin: 600 }, { t: '10 Koin', ber: 10 }, { t: '40 Serpihan', serpihan: 40 }, { t: '1.000 Emas', koin: 1000 }, { t: 'Peti Permata', chest: 'permata' }];
+export const LOGIN = [{ t: '300 Emas', koin: 300 }, { t: '20 Serpihan', serpihan: 20 }, { t: '600 Emas', koin: 600 }, { t: '10 Diamond', ber: 10 }, { t: '40 Serpihan', serpihan: 40 }, { t: '1.000 Emas', koin: 1000 }, { t: 'Peti Permata', chest: 'permata' }];
 export function loginState() { const L = PR.login || { day: 0, last: null }; return { day: L.day % 7, ready: L.last !== today(), L }; }
 export function claimLogin() {
   const { day, ready } = loginState(); if (!ready) return null; const R = LOGIN[day];
@@ -121,8 +121,8 @@ export function claimLogin() {
 
 // ---------- Pass Musim (30 tingkat, gratis + premium) ----------
 export const PASS = { tiers: 30, xpPer: 100, premiumBer: 299, plusBer: 699, season: 'Musim Seleksi 1' };
-const passFree = t => t % 5 === 0 ? { t: '50 Serpihan', serpihan: 50 } : t % 3 === 0 ? { t: '5 Koin', ber: 5 } : { t: `${200 + t * 20} Emas`, koin: 200 + t * 20 };
-const passPrem = t => t === 30 ? { t: 'Bingkai Musim + Skin Spesial pilihan', frame: 'fr-musim', skinPick: 1 } : t % 10 === 0 ? { t: 'Peti Permata x3', chest: 3 } : t % 5 === 0 ? { t: 'Recall Musim', fx: 'rc-musim' } : t % 2 === 0 ? { t: '25 Koin', ber: 25 } : { t: '40 Serpihan', serpihan: 40 };
+const passFree = t => t % 5 === 0 ? { t: '50 Serpihan', serpihan: 50 } : t % 3 === 0 ? { t: '5 Diamond', ber: 5 } : { t: `${200 + t * 20} Emas`, koin: 200 + t * 20 };
+const passPrem = t => t === 30 ? { t: 'Bingkai Musim + Skin Spesial pilihan', frame: 'fr-musim', skinPick: 1 } : t % 10 === 0 ? { t: 'Peti Permata x3', chest: 3 } : t % 5 === 0 ? { t: 'Recall Musim', fx: 'rc-musim' } : t % 2 === 0 ? { t: '25 Diamond', ber: 25 } : { t: '40 Serpihan', serpihan: 40 };
 export const passReward = (t, prem) => prem ? passPrem(t) : passFree(t);
 export const passTier = () => Math.min(PASS.tiers, Math.floor((PR.pass?.xp || 0) / PASS.xpPer));
 export function addPassXp(x) { PR.pass = { xp: 0, prem: false, got: {}, ...(PR.pass || {}) }; PR.pass.xp += x; }
@@ -148,12 +148,12 @@ export function flashSale() {
   const it = pool[seed % pool.length]; const n = new Date(); return { id: it.id, it, kind: it.hero ? 'skin' : 'hero', ends: new Date(n.getFullYear(), n.getMonth(), n.getDate(), 23, 59, 59) };
 }
 
-// ---------- Isi Koin (uang asli: WADAH, belum aktif) ----------
-// Harga contoh dalam Rupiah. Cek biaya sebelum aktif: potongan payment gateway / app store (15-30%), pajak, dan harga per Koin.
+// ---------- Isi Diamond (uang asli: WADAH, belum aktif) ----------
+// Harga contoh dalam Rupiah. Cek biaya sebelum aktif: potongan payment gateway / app store (15-30%), pajak, dan harga per Diamond.
 export const TOPUP = [
-  // Sama dengan paket Koin di Toko Skular (tabel products, coin_amount). 1 Koin = Rp100, bonus di paket besar.
-  { id: 'koin_100', ber: 100, idr: 10000 }, { id: 'koin_260', ber: 260, idr: 25000, tag: 'Bonus 10' },
-  { id: 'koin_550', ber: 550, idr: 50000, tag: 'Populer · Bonus 50' }, { id: 'koin_1150', ber: 1150, idr: 100000, tag: 'Bonus 150' },
+  // Sama dengan paket Diamond di Toko Skular (tabel products, coin_amount). Harga sengaja tidak ditampilkan di game.
+  { id: 'diamond_88', ber: 88, tag: 'Starter' }, { id: 'diamond_238', ber: 238, tag: 'Pas buat coba' },
+  { id: 'diamond_498', ber: 498, tag: 'Paling laris' }, { id: 'diamond_1088', ber: 1088, tag: 'Paling hemat' },
 ];
 export const firstBonus = () => false; // Bonus sudah ada di paketnya; tidak ada bonus 2x pembelian pertama.
 export function requestPayment(pkgId) {

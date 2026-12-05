@@ -1,11 +1,11 @@
-// v0.13 Animasi hadiah "mewah": beli hero/skin, isi Koin, buka peti, klaim misi/harian/pass.
+// v0.13 Animasi hadiah "mewah": beli hero/skin, isi Diamond, buka peti, klaim misi/harian/pass.
 // celebrate({ title, sub, img, amount, cur, tier, big, list }) — big: layar penuh (ketuk untuk lanjut), kecil: kilat 1,2 dtk.
 import { SFX } from './audio.js';
 
 const COL = { premium: ['#fff3b0', '#ffc83a', '#c77800'], spesial: ['#f0d0ff', '#b46bff', '#6a1fc0'], elit: ['#c8ecff', '#4fb0ff', '#1f5fc0'], hero: ['#fff0c0', '#ffb02e', '#c05a00'], ber: ['#d8f4ff', '#59c3ff', '#1f6fd8'], koin: ['#fff4c0', '#ffd34a', '#c08a00'], biasa: ['#ffffff', '#cfd8e6', '#7a8aa0'] };
 const CUR_IC = {
   koin: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd34a" stroke="#a86e00" stroke-width="2"/><path d="M12 6v12M9 9h5a2 2 0 010 4h-4a2 2 0 000 4h5" stroke="#a86e00" stroke-width="1.8" fill="none"/></svg>',
-  ber: '<svg viewBox="0 0 24 24"><path d="M12 2l9 7-9 13L3 9z" fill="#59c3ff" stroke="#1f6fd8" stroke-width="1.5"/><path d="M3 9h18M12 2l-4 7 4 13 4-13z" stroke="#d8f4ff" stroke-width="1" fill="none" opacity=".8"/></svg>',
+  ber: '<svg viewBox="0 0 32 32"><polygon points="3,12 9,5 12,12" fill="#56a5b2"/><polygon points="9,5 16,5 12,12" fill="#d8ebef"/><polygon points="12,12 16,5 20,12" fill="#fff"/><polygon points="16,5 23,5 20,12" fill="#d8ebef"/><polygon points="23,5 29,12 20,12" fill="#277c93"/><polygon points="3,12 12,12 16,29" fill="#277c93"/><polygon points="12,12 20,12 16,29" fill="#56a5b2"/><polygon points="20,12 29,12 16,29" fill="#1c5f73"/><polygon points="3,12 9,5 23,5 29,12 16,29" fill="none" stroke="#1c5f73" stroke-width="1.1" stroke-linejoin="round"/></svg>',
   serpihan: '<svg viewBox="0 0 24 24"><path d="M12 2l6 6-6 14-6-14z" fill="#c79bff" stroke="#6a1fc0" stroke-width="1.5"/></svg>',
 };
 let el = null, closeT = 0;

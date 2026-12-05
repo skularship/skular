@@ -1,0 +1,126 @@
+<?php
+
+use App\Contracts\CoinServiceInterface;
+use App\Contracts\JourneyAiServiceInterface;
+use App\Contracts\MissionServiceInterface;
+use App\Contracts\PricingServiceInterface;
+use App\Contracts\XpServiceInterface;
+use App\Livewire\Wallet\Badge;
+use App\Livewire\Wallet\Index;
+use App\Models\CoinTransaction;
+use App\Models\DiamondRedemption;
+use App\Models\User;
+use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
+
+beforeEach(function () {
+    $this->mentee = User::factory()->create();
+    $this->missions = app(MissionServiceInterface::class);
+});
+
+test('the wallet badge shows Diamond and EXP on every mentee page', function () {
+    app(CoinServiceInterface::class)->credit($this->mentee, 37, 'admin');
+    app(XpServiceInterface::class)->award($this->mentee, 'answer:x', 20);
+
+    $this->actingAs($this->mentee)->get(route('dashboard'))
+        ->assertOk()
+        ->assertSeeHtml('data-test="wallet-badge"')
+        ->assertSeeHtml('data-test="wallet-diamonds">37<');
+});
+
+test('a mission is claimable only after the action and pays XP once', function () {
+    expect(collect($this->missions->missions($this->mentee))->firstWhere('key', 'langkah')['done'])->toBeFalse();
+
+    expect(fn () => $this->missions->claim($this->mentee, 'langkah'))->toThrow(ValidationException::class);
+
+    app(XpServiceInterface::class)->award($this->mentee, 'experience:1:info', 5);
+
+    $first = $this->missions->claim($this->mentee, 'langkah');
+    $second = $this->missions->claim($this->mentee, 'langkah');
+
+    expect($first['xp'])->toBe((int) config('coins.missions.langkah.xp'))
+        ->and($second)->toBe(['xp' => 0, 'diamonds' => 0, 'bonus' => 0]);
+});
+
+test('claiming every mission of the day always gives a small Diamond bonus, once', function () {
+    config(['coins.mission_diamond.chance' => 0, 'coins.all_missions_bonus' => ['min' => 2, 'max' => 2]]);
+
+    app(XpServiceInterface::class)->award($this->mentee, 'answer:a', 10);
+    $this->missions->record($this->mentee, 'game');
+    $this->missions->record($this->mentee, 'browse');
+
+    $this->missions->claim($this->mentee, 'langkah');
+    $this->missions->claim($this->mentee, 'main');
+    $last = $this->missions->claim($this->mentee, 'pilihanku');
+
+    expect($last['bonus'])->toBe(2)
+        ->and(app(CoinServiceInterface::class)->balance($this->mentee))->toBe(2)
+        ->and(CoinTransaction::query()->where('reference', 'mission:all:'.now()->toDateString())->count())->toBe(1);
+});
+
+test('browser reports are capped per day and unknown kinds give nothing', function () {
+    config(['coins.xp.game_rounds_per_day' => 2, 'coins.xp.game_round' => 5]);
+
+    $added = collect(range(1, 4))->map(fn () => $this->missions->record($this->mentee, 'game'))->all();
+
+    expect($added)->toBe([5, 5, 0, 0])
+        ->and($this->missions->record($this->mentee, 'browse'))->toBe((int) config('coins.xp.browse'))
+        ->and($this->missions->record($this->mentee, 'browse'))->toBe(0)
+        ->and($this->missions->record($this->mentee, 'hack'))->toBe(0);
+});
+
+test('the badge claims a mission from its panel', function () {
+    app(XpServiceInterface::class)->award($this->mentee, 'answer:b', 10);
+
+    Livewire::actingAs($this->mentee)->test(Badge::class)
+        ->call('open')
+        ->assertSeeHtml('data-test="mission-claim-langkah"')
+        ->call('claim', 'langkah')
+        ->assertDispatched('small-win');
+
+    expect(collect($this->missions->missions($this->mentee))->firstWhere('key', 'langkah')['claimed'])->toBeTrue();
+});
+
+test('the Diamond shop spends Diamond, adds AI help for today, and refuses without enough Diamond', function () {
+    $cost = (int) config('coins.shop.ai_boost.cost');
+    $before = app(JourneyAiServiceInterface::class)->remaining($this->mentee);
+
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('redeem', 'ai_boost')
+        ->assertDispatched('toast', variant: 'warning');
+
+    expect(DiamondRedemption::query()->count())->toBe(0);
+
+    app(CoinServiceInterface::class)->credit($this->mentee, $cost + 3, 'admin');
+
+    Livewire::actingAs($this->mentee)->test(Index::class)->call('redeem', 'ai_boost');
+
+    expect(app(CoinServiceInterface::class)->balance($this->mentee))->toBe(3)
+        ->and(app(JourneyAiServiceInterface::class)->remaining($this->mentee))->toBe($before + (int) config('coins.shop.ai_boost.amount'))
+        ->and(DiamondRedemption::query()->sole()->status)->toBe(DiamondRedemption::STATUS_DONE);
+});
+
+test('a coaching request stays pending for the team', function () {
+    app(CoinServiceInterface::class)->credit($this->mentee, 5000, 'admin');
+
+    Livewire::actingAs($this->mentee)->test(Index::class)->call('redeem', 'coaching')->assertDispatched('celebrate');
+
+    expect(DiamondRedemption::query()->sole()->status)->toBe(DiamondRedemption::STATUS_PENDING)
+        ->and(app(CoinServiceInterface::class)->balance($this->mentee))->toBe(5000 - (int) config('coins.shop.coaching.cost'));
+});
+
+test('Diamond packs never show a rupiah rate per Diamond', function () {
+    config(['pricing.enabled' => true]);
+
+    expect(app(PricingServiceInterface::class)->coinPacks()->pluck('code')->all())
+        ->toBe(['diamond_88', 'diamond_238', 'diamond_498', 'diamond_1088']);
+
+    $this->actingAs($this->mentee)->get(route('premium'))
+        ->assertOk()
+        ->assertSee('Isi Diamond')
+        ->assertDontSee('1 Koin')
+        ->assertDontSee('1 Diamond =')
+        ->assertDontSee('bonus');
+
+    $this->actingAs($this->mentee)->get(route('diamond.index'))->assertOk()->assertSee('Tukar Diamond');
+});

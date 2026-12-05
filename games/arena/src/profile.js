@@ -1,4 +1,4 @@
-// Profil pemain: Emas, Koin, level akun, riwayat battle, misi belajar. Disimpan di perangkat (localStorage).
+// Profil pemain: Emas, Diamond, level akun, riwayat battle, misi belajar. Disimpan di perangkat (localStorage).
 // Nanti dipindah ke server saat online. Rumus hadiah mengikuti RANCANGAN-v06.md bagian 5.
 const STORE = 'skular.profile';
 import { reportMatch } from './wallet.js';
@@ -44,7 +44,7 @@ export function saveProfile() { try { localStorage.setItem(STORE, JSON.stringify
 export const expNeed = lv => 200 + lv * 60;
 function rollDay() { if (PR.daily.date !== today()) PR.daily = { date: today(), koin: 0, firstWin: false }; }
 
-// Misi Belajar: satu hari dihitung kalau ada minimal 1 soal benar. 7 hari berturut-turut = +10 Koin.
+// Misi Belajar: satu hari dihitung kalau ada minimal 1 soal benar. 7 hari berturut-turut = +10 Diamond.
 export function noteCorrect() {
   const L = PR.learn, d = today(); L.correct++;
   if (L.last === d) return null;
@@ -75,7 +75,7 @@ export function awardMatch({ win, rate, mvp, quizOk, diff, hid, k, d, a, dur, ch
   let ber = 0; const berLines = [];
   if (win && !PR.daily.firstWin) { PR.daily.firstWin = true; ber += 2; berLines.push(['Menang pertama hari ini', 2]); }
   if (win && mvp && diff >= 4) { ber += 3; berLines.push([`MVP di ${D.n}`, 3]); }
-  // Tantangan (tingkat 7-10): berhasil pertama kali = Koin besar + buka tingkat berikutnya
+  // Tantangan (tingkat 7-10): berhasil pertama kali = Diamond besar + buka tingkat berikutnya
   let unlock = 0;
   if (ch && D.ch) { const first = !PR.chClear[diff]; PR.chClear[diff] = (PR.chClear[diff] || 0) + 1; const b = first ? D.ch.ber : Math.round(D.ch.ber / 5); ber += b; berLines.push([first ? `Tantangan ${D.n} pertama kali` : `Tantangan ${D.n}`, b]); if (diff >= (PR.tier || TIER_OPEN) && diff < TIER_MAX) { PR.tier = diff + 1; unlock = PR.tier; } }
   PR.koin += koin; PR.berlian += ber; PR.daily.koin += koin;

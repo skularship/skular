@@ -1,5 +1,5 @@
-// Dompet Koin Skular. Di dalam Skular, mata uang premium game ("Berlian" lama) = Koin Skular di server
-// (1 Koin = Rp100, isi ulang di Toko Skular). Server satu-satunya sumber saldo: hadiah gratis dari game dibatasi
+// Dompet Diamond Skular. Di dalam Skular, mata uang premium game ("Berlian" lama) = Diamond Skular di server
+// (1 Diamond = Rp100, isi ulang di Toko Skular). Server satu-satunya sumber saldo: hadiah gratis dari game dibatasi
 // per hari di server, belanja dicek saldo di server. Di luar Skular (mis. npm run dev tanpa login) dompet lokal.
 // Sengaja tanpa import supaya tidak ada import melingkar dengan profile.js.
 const API = '/game/arena/';
@@ -23,7 +23,7 @@ function note(msg) {
 }
 function sync(delta) {
   W.q = W.q.then(() => post(delta > 0 ? 'earn' : 'spend', { amount: Math.abs(delta), item: 'arena' })).then(r => {
-    if (delta > 0 && r && typeof r.added === 'number' && r.added < delta) note(r.added > 0 ? `+${r.added} Koin (batas hadiah Koin harian tercapai)` : 'Batas hadiah Koin harian tercapai. Besok lagi ya!');
+    if (delta > 0 && r && typeof r.added === 'number' && r.added < delta) note(r.added > 0 ? `+${r.added} Diamond (batas hadiah Diamond harian tercapai)` : 'Batas hadiah Diamond harian tercapai. Besok lagi ya!');
     if (delta < 0 && r && r.error) note(r.error);
     return take(r);
   }).catch(() => {});
@@ -52,8 +52,8 @@ export function reportMatch() {
   W.q = W.q.then(() => post('match', { match_id: id })).then(take).catch(() => {});
 }
 
-// Isi Koin: buka Toko Skular (bagian Koin) di halaman utama, bukan di dalam frame game.
+// Isi Diamond: buka Toko Skular (bagian Diamond) di halaman utama, bukan di dalam frame game.
 export function openTopUp() {
-  const url = '/premium#koin';
+  const url = '/premium#diamond';
   try { (window.top || window).location.href = url; } catch (e) { window.location.href = url; }
 }

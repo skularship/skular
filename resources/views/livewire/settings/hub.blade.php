@@ -1,5 +1,5 @@
 {{-- "Pengaturan" (App\Livewire\Settings\Hub): a short, grouped list of everything outside the Daftar path and the
-     scholarships, then the sound switch and "Keluar". Group titles are editable by Admin Product ("ui:pengaturan.*"). --}}
+     scholarships, then Suara & musik (SFX, ambient music, own songs) and "Keluar". Group titles are editable by Admin Product ("ui:pengaturan.*"). --}}
 <div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
     <header class="flex items-center gap-4">
         <x-display.avatar :initials="$user->initials()" :name="$user->name" class="size-14 text-lg" />
@@ -36,10 +36,7 @@
 
     <livewire:settings.display-preferences />
 
-    <section class="sk-card flex items-center justify-between gap-3 border border-brand-line bg-white px-4 py-3">
-        <span class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Efek suara') }}</span>
-        <x-ui.sound-toggle />
-    </section>
+    @include('livewire.settings.partials.sound-music')
 
     <form method="POST" action="{{ route('logout') }}">
         @csrf

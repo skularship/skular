@@ -68,12 +68,12 @@ class JourneyAiService implements JourneyAiServiceInterface
      */
     public function remaining(User $user): int
     {
-        $used = JourneyAiUsage::query()
+        $usage = JourneyAiUsage::query()
             ->where('user_id', $user->id)
             ->where('usage_date', now()->startOfDay())
-            ->value('used');
+            ->first(['used', 'bonus']);
 
-        return max(0, $this->limit() - (int) $used);
+        return max(0, $this->limit() + (int) $usage?->bonus - (int) $usage?->used);
     }
 
     /**
@@ -584,7 +584,8 @@ class JourneyAiService implements JourneyAiServiceInterface
 
             $usage = JourneyAiUsage::query()->whereKey($usage->getKey())->lockForUpdate()->firstOrFail();
 
-            if ($usage->used >= $limit) {
+            // Extra requests bought in the Diamond shop count for this day only.
+            if ($usage->used >= $limit + $usage->bonus) {
                 return false;
             }
 

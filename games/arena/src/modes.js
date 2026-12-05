@@ -41,7 +41,7 @@ const SEASON_DAYS = 30;
 export function rankInfo() {
   const R = PR.rank || (PR.rank = { t: 1, st: 0, gigih: 0, best: 1, season: 1, start: dayNum() });
   if (dayNum() - R.start >= SEASON_DAYS) { // akhir musim: hadiah + turun 2 tingkat
-    const ber = R.best * 10; PR.berlian += ber; PR.seasonMsg = `Musim ${R.season} selesai! Rank terbaik ${DIFFS[R.best].n}: +${ber} Koin.`;
+    const ber = R.best * 10; PR.berlian += ber; PR.seasonMsg = `Musim ${R.season} selesai! Rank terbaik ${DIFFS[R.best].n}: +${ber} Diamond.`;
     Object.assign(R, { t: Math.max(1, R.t - 2), st: 0, best: Math.max(1, R.t - 2), season: R.season + 1, start: dayNum(), gigih: 0 }); saveProfile();
   }
   return { ...R, need: R.t >= 10 ? Infinity : NEED(R.t), n: DIFFS[R.t].n, daysLeft: SEASON_DAYS - (dayNum() - R.start) };

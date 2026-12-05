@@ -31,7 +31,6 @@ class Arena extends Component
 
         return view('livewire.game.arena', [
             'state' => $arena->state($user),
-            'rupiah_per_coin' => (int) config('coins.rupiah_per_coin', 100),
         ]);
     }
 }

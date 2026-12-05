@@ -52,13 +52,13 @@ class ProductForm
                             ->integer()
                             ->minValue(0)
                             ->maxValue(1100)
-                            ->helperText('Paket Koin: isi 0.'),
+                            ->helperText('Paket Diamond: isi 0.'),
                         TextInput::make('coin_amount')
-                            ->label('Jumlah Koin (paket Koin Skular)')
+                            ->label('Jumlah Diamond (paket Diamond Skular)')
                             ->integer()
                             ->minValue(1)
                             ->nullable()
-                            ->helperText('Kosongkan untuk paket Pro. Diisi = paket isi Koin (1 Koin = Rp100, cek biaya sebelum mengubah bonus).'),
+                            ->helperText('Kosongkan untuk paket Pro. Diisi = paket isi Diamond. Harga sengaja abstrak (tanpa kurs per Diamond); cek biaya sebelum mengubah.'),
                         Toggle::make('is_active')
                             ->label('Dijual')
                             ->helperText('Matikan untuk menyembunyikan paket dari halaman harga dan menolak pembelian baru.'),

@@ -21,6 +21,46 @@ const STORAGE_KEY = 'skular.sfx.v1';
 /** Master gain: quiet on purpose. @type {number} */
 const MASTER_VOLUME = 0.3;
 
+/** localStorage key of the SFX volume, 0..1 (revisi 2026-12-08, Pengaturan > Suara & musik). @type {string} */
+const VOLUME_KEY = 'skular.sfx.volume';
+
+/** Volume chosen by the visitor (multiplies MASTER_VOLUME). @type {number} */
+let volume = 1;
+
+try {
+    const stored = Number.parseFloat(window.localStorage.getItem(VOLUME_KEY) ?? '1');
+    volume = Number.isFinite(stored) ? Math.min(1, Math.max(0, stored)) : 1;
+} catch {
+    volume = 1;
+}
+
+/**
+ * Current SFX volume (0..1).
+ *
+ * @returns {number}
+ */
+export const getVolume = () => volume;
+
+/**
+ * Change the SFX volume and remember it.
+ *
+ * @param {number} value 0..1
+ * @returns {void}
+ */
+export function setVolume(value) {
+    volume = Math.min(1, Math.max(0, Number(value) || 0));
+
+    try {
+        window.localStorage.setItem(VOLUME_KEY, String(volume));
+    } catch {
+        // Not remembered, but applied now.
+    }
+
+    if (master) {
+        master.gain.value = MASTER_VOLUME * volume;
+    }
+}
+
 /** Sounds allowed inside a quiet scope. @type {string[]} */
 const QUIET_SOUNDS = ['tap', 'select'];
 
@@ -91,6 +131,8 @@ export function onMuteChange(listener) {
  */
 export function suspend(reason) {
     suspensions.add(reason);
+    // The ambient music (ambient.js) pauses too, e.g. while Speaking records.
+    window.dispatchEvent(new CustomEvent('skular-audio-suspend', { detail: { reason } }));
 }
 
 /**
@@ -101,6 +143,7 @@ export function suspend(reason) {
  */
 export function resume(reason) {
     suspensions.delete(reason);
+    window.dispatchEvent(new CustomEvent('skular-audio-resume', { detail: { reason } }));
 }
 
 /**
@@ -122,7 +165,7 @@ function audio() {
 
         context = new AudioContextClass();
         master = context.createGain();
-        master.gain.value = MASTER_VOLUME;
+        master.gain.value = MASTER_VOLUME * volume;
         const compressor = context.createDynamicsCompressor();
         master.connect(compressor).connect(context.destination);
     }
@@ -465,7 +508,7 @@ export function installGlobalSfx() {
     });
 }
 
-window.skularSfx = { play, isMuted, setMuted, onMuteChange, suspend, resume };
+window.skularSfx = { play, isMuted, setMuted, onMuteChange, suspend, resume, getVolume, setVolume };
 
 installGlobalSfx();
 

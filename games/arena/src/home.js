@@ -1,5 +1,5 @@
 // Home ala ML (tata letak dari referensi/Interface Home Screen.jpeg, isi dan gambar orisinal):
-// profil kiri atas, Emas + Koin kanan atas, menu kiri, hero 3D di tengah, riwayat battle kanan,
+// profil kiri atas, Emas + Diamond kanan atas, menu kiri, hero 3D di tengah, riwayat battle kanan,
 // bar bawah (Persiapan, Hero, Koleksi, Inventori) + Mode + MAIN. Juga layar hasil dengan rincian hadiah.
 import { G } from './game.js';
 import { HEROES, EMBLEMS, HERO_IDS, SPELLS, SPELL_OF, EMBLEM_OF, ITEMS, itemDesc } from './config.js';
@@ -35,7 +35,7 @@ export const DIFF_INFO = [null,
 const SV = (p, vb = '0 0 24 24') => `<svg viewBox="${vb}" aria-hidden="true">${p}</svg>`;
 export const IC = {
   koin: SV('<circle cx="12" cy="12" r="10" fill="#f7c23a" stroke="#a86b00" stroke-width="1.6"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#fff3b0" stroke-width="1.4"/><path d="M12 8v8M9.6 10.2h4.8" stroke="#a86b00" stroke-width="1.6" stroke-linecap="round"/>'),
-  ber: SV('<circle cx="12" cy="12" r="10" fill="#14b8a6" stroke="#0b6f66" stroke-width="1.4"/><circle cx="12" cy="12" r="7" fill="none" stroke="#a7f3e8" stroke-width="1"/><path d="M14.8 8.6c-.6-.8-1.7-1.2-2.9-1.2-1.6 0-2.8.8-2.8 2.1 0 2.8 5.9 1.6 5.9 4.4 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.5-3.1-1.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'),
+  ber: SV('<polygon points="3,12 9,5 12,12" fill="#56a5b2"/><polygon points="9,5 16,5 12,12" fill="#d8ebef"/><polygon points="12,12 16,5 20,12" fill="#fff"/><polygon points="16,5 23,5 20,12" fill="#d8ebef"/><polygon points="23,5 29,12 20,12" fill="#277c93"/><polygon points="3,12 12,12 16,29" fill="#277c93"/><polygon points="12,12 20,12 16,29" fill="#56a5b2"/><polygon points="20,12 29,12 16,29" fill="#1c5f73"/><polygon points="3,12 9,5 23,5 29,12 16,29" fill="none" stroke="#1c5f73" stroke-width="1.1" stroke-linejoin="round"/>', '0 0 32 32'),
   toko: SV('<path d="M4 8h16l-1.4 12H5.4z" fill="#ffd76a" stroke="#7a4b00" stroke-width="1.3"/><path d="M8.5 8V6a3.5 3.5 0 017 0v2" fill="none" stroke="#fff" stroke-width="1.6"/>'),
   misi: SV('<path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z" fill="#7fe0c4"/><path d="M21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="#4fbf9f"/><path d="M12 5v15" stroke="#1d5c4b" stroke-width="1.2"/>'),
   event: SV('<path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ff9ad0" stroke="#a3326e" stroke-width="1.1"/>'),
@@ -60,7 +60,7 @@ export function buildHome(play) {
     <button class="hm-prof" id="hmProf"><img id="hmAv" alt=""><div><b><span id="hmName"></span> ${IC.pen}</b><div class="hm-lv"><span>Lv <i id="hmLv"></i></span><u><i id="hmExp"></i></u></div><div class="hm-rank" id="hmRank"></div></div></button>
     <div class="hm-cur">
       <div class="chip">${IC.koin}<b id="hmKoin"></b></div>
-      <div class="chip">${IC.ber}<b id="hmBer"></b><button id="hmBerPlus" title="Isi Koin">+</button></div>
+      <div class="chip">${IC.ber}<b id="hmBer"></b><button id="hmBerPlus" title="Isi Diamond">+</button></div>
       <button class="hm-ic" data-p="stat" title="Statistik">${IC.stat}</button>
       <button class="hm-ic" id="lobSet" title="Pengaturan">${IC.gear}</button>
     </div>
@@ -216,8 +216,8 @@ function renderPanel() {
   } else if (panel === 'koleksi') {
     renderKoleksi(B, IC, redraw, hToast);
   } else if (panel === 'inventori') {
-    B.innerHTML = `<div class="st-grid"><div>${IC.koin}<b>${fmtN(PR.koin)}</b><small>Emas</small></div><div>${IC.ber}<b>${fmtN(PR.berlian)}</b><small>Koin</small></div><div><b>${PR.owned.length}</b><small>Hero</small></div><div><b>${PR.skins.length}</b><small>Skin</small></div><div><b>◆${fmtN(PR.serpihan || 0)}</b><small>Serpihan</small></div><div><b>${Object.keys(EMBLEMS).map(k => emblemLv(k)).join('/')}</b><small>Lv Emblem</small></div></div>
-      <p class="hm-note">Emas didapat tiap battle (menang 120, kalah 60, plus performa dan soal benar, dikali kesulitan; batas ${fmtN(DAILY_KOIN_CAP)} per hari). Koin jarang: menang pertama hari ini +2, MVP di Sulit/Mustahil +3, streak belajar 7 hari +10.</p>`;
+    B.innerHTML = `<div class="st-grid"><div>${IC.koin}<b>${fmtN(PR.koin)}</b><small>Emas</small></div><div>${IC.ber}<b>${fmtN(PR.berlian)}</b><small>Diamond</small></div><div><b>${PR.owned.length}</b><small>Hero</small></div><div><b>${PR.skins.length}</b><small>Skin</small></div><div><b>◆${fmtN(PR.serpihan || 0)}</b><small>Serpihan</small></div><div><b>${Object.keys(EMBLEMS).map(k => emblemLv(k)).join('/')}</b><small>Lv Emblem</small></div></div>
+      <p class="hm-note">Emas didapat tiap battle (menang 120, kalah 60, plus performa dan soal benar, dikali kesulitan; batas ${fmtN(DAILY_KOIN_CAP)} per hari). Diamond jarang: menang pertama hari ini +2, MVP di Sulit/Mustahil +3, streak belajar 7 hari +10.</p>`;
   } else if (panel === 'mode') {
     const top = PR.tier || 7, cur = PR.mode || 'klasik', RK = rankInfo(), A = arcadeToday(), C = customCfg();
     const cards = `<div class="mc-row">${MODES.map(m => `<button class="mc ${cur === m.id ? 'on' : ''}" data-m="${m.id}" style="--mc:${m.c}">${modeArt(m.id)}<b>${m.n}</b><small>${m.id === 'arcade' ? A.n : m.id === 'ranked' ? RK.n : ''}</small></button>`).join('')}</div><p class="hm-note">${MODES.find(m => m.id === cur).d}</p>`;
@@ -225,7 +225,7 @@ function renderPanel() {
     if (cur === 'ranked') {
       const pips = RK.t >= 10 ? `<b class="rk-st">★ ${RK.st}</b>` : `<span class="rk-pips">${Array.from({ length: RK.need }, (_, i) => `<i class="${i < RK.st ? 'f' : ''}">★</i>`).join('')}</span>`;
       body = `<div class="rk"><div class="rk-emb">${rankEmblem(RK.t, 84)}</div><div><small>Musim ${RK.season} · sisa ${RK.daysLeft} hari</small><b>${RK.n}</b>${pips}<div class="rk-g"><span>Poin Gigih</span><u><i style="width:${Math.min(100, RK.gigih)}%"></i></u><small>${RK.gigih}/100 melindungi 1 bintang</small></div></div></div>
-        <p class="hm-note">Bot lawan mengikuti rank (${RK.n}). Rank terbaik musim ini: ${DIFF[RK.best].n}, hadiah akhir musim ${RK.best * 10} Koin. Prajurit dan Elit tidak kehilangan bintang.</p>`;
+        <p class="hm-note">Bot lawan mengikuti rank (${RK.n}). Rank terbaik musim ini: ${DIFF[RK.best].n}, hadiah akhir musim ${RK.best * 10} Diamond. Prajurit dan Elit tidak kehilangan bintang.</p>`;
     } else if (cur === 'klasik' || cur === 'komando') {
       body = `${cur === 'komando' ? `<div class="fun-steps"><div><i>${modeArt('komando')}</i><b>GANTI HERO</b><small>kapan saja</small></div><div><i class="lv4">4</i><b>MULAI LV 4</b><small>semua skill</small></div><div><i>${rankEmblem(8, 44)}</i><b>JADI LORD</b><small>60 detik</small></div></div>` : ''}<div class="md-list">${DIFF.slice(1).map((D, k) => { const i = k + 1, lock = i > top; return `<button class="md v t${Math.min(i, 8)} ${S.diff === i ? 'on' : ''} ${lock ? 'lock' : ''}" data-d="${i}" ${lock ? 'disabled' : ''} title="${tierInfo(D, i, lock).replace(/<[^>]+>/g, '').replace(/"/g, "'")}">${rankEmblem(i, 46)}<b>${lock ? '🔒 ' : ''}${D.n}${PR.chClear && PR.chClear[i] ? ' ✔' : ''}${D.ch ? '<em class="chg">TANTANGAN</em>' : ''}</b>${diffMeter(i)}<span>🪙x${D.koin}${D.ch ? ` · ${IC.ber}${D.ch.ber}` : ''}</span></button>`; }).join('')}</div>`;
     } else if (cur === 'custom') {
@@ -256,7 +256,7 @@ function renderMiniQuiz(el) {
     const ok = quizState.opts[+b.dataset.i].ok;
     el.querySelectorAll('.opt').forEach((x, i) => { x.disabled = true; if (quizState.opts[i].ok) x.classList.add('ok'); }); if (!ok) b.classList.add('no');
     let msg = ok ? '✅ Benar!' : '❌ Belum tepat.';
-    if (ok) { const r = noteCorrect(); if (r) msg += ` Streak ${r.streak} hari.${r.bonus ? ` +${r.bonus} Koin!` : ''}`; }
+    if (ok) { const r = noteCorrect(); if (r) msg += ` Streak ${r.streak} hari.${r.bonus ? ` +${r.bonus} Diamond!` : ''}`; }
     SFX(ok ? 'levelup' : 'click');
     $('#msFb').innerHTML = `<div class="fb">${msg} ${Q.e}</div><button class="play sm" id="msNext">SOAL LAIN</button>`;
     $('#msNext').onclick = () => { quizState = { Q: pickQuiz(DIFF[S.diff].q) }; renderPanel(); };
@@ -276,7 +276,7 @@ export function showResult(onHome, onAgain) {
   const loop = `<div class="rs-loop">${rk ? `<div class="lp rk ${rk.up ? 'gd' : ''}"><b>${RK.n} ${RK.t >= 10 ? '★' + RK.st : '★' + RK.st + '/' + RK.need}</b><small>${rk.lines.join(' · ')}</small></div>` : ''}
     <div class="lp"><b>Mastery ${HEROES[P.hid].n} Lv ${am.mast.lv}${am.mast.up ? ' ▲' : ''}</b><small>${am.mast.t} · ${am.mast.p}${am.mast.next ? '/' + am.mast.next : ''}</small></div>
     ${am.streak >= 2 ? `<div class="lp hot"><b>🔥 ${am.streak} menang beruntun</b><small>+${am.streakKoin} Emas bonus</small></div>` : ''}
-    <div class="lp ${am.chest ? 'gd' : ''}"><b>${am.chest ? '🎁 Peti Battle terbuka!' : `🎁 Peti Battle: ${am.chestLeft} match lagi`}</b><small>${am.chest ? (am.chest.koin ? `+${am.chest.koin} Emas` : am.chest.ber ? `+${am.chest.ber} Koin` : `+${am.chest.serpihan} Serpihan`) : 'Isi: Emas, Serpihan, atau Koin'}</small></div>
+    <div class="lp ${am.chest ? 'gd' : ''}"><b>${am.chest ? '🎁 Peti Battle terbuka!' : `🎁 Peti Battle: ${am.chestLeft} match lagi`}</b><small>${am.chest ? (am.chest.koin ? `+${am.chest.koin} Emas` : am.chest.ber ? `+${am.chest.ber} Diamond` : `+${am.chest.serpihan} Serpihan`) : 'Isi: Emas, Serpihan, atau Diamond'}</small></div>
     ${am.done.length ? `<div class="lp gd"><b>✔ Misi selesai</b><small>${am.done.join(', ')} · ambil di Misi</small></div>` : ''}</div>`;
   const stars = Math.max(1, Math.round(rate / 16 * 5));
   const row = h => `<tr class="${h.isP ? 'me' : ''}"><td><img src="${PORT[h.hid + h.variant]}"><span class="nm">${h.name}${h === best ? ' <span class="mvp">MVP</span>' : ''}<small>Lv ${h.lv} · ${Math.round(h.dmgDealt / 1000)}k dmg · ${rates.get(h).toFixed(1)}</small></span></td><td class="kda">${h.k}/${h.d}/${h.a}</td><td class="gd">🪙 ${Math.round(h.goldTotal)}</td></tr>`;

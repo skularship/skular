@@ -53,6 +53,7 @@ use App\Livewire\Tryout\Show as TryoutShow;
 use App\Livewire\Tryout\Theory as TryoutTheory;
 use App\Livewire\Twibbon\Generator;
 use App\Livewire\Vault\Index as VaultIndex;
+use App\Livewire\Wallet\Index as DiamondIndex;
 use Illuminate\Support\Facades\Route;
 
 // Under construction switch (UNDER_CONSTRUCTION, config/app.php). Read once
@@ -140,6 +141,8 @@ Route::middleware($under_construction_middleware)->group(function () {
         // Main menus Latihan and Game (revisi 2026-12-05).
         Route::livewire('latihan', PracticeHub::class)->name('practice.index');
         Route::livewire('game', GameIndex::class)->name('game.index');
+        // Diamond Skular (revisi 2026-12-08): missions, Diamond shop for extra services, and top-up.
+        Route::livewire('diamond', DiamondIndex::class)->name('diamond.index');
         // Skular Arena (revisi 2026-12-06): the frame page and the JSON wallet the game calls (Koin Skular, XP).
         Route::livewire('game/arena', GameArena::class)->name('game.arena');
         Route::middleware('throttle:90,1')->group(function () {

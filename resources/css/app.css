@@ -2216,33 +2216,27 @@ html[data-density='large'] {
 
 /* Scholarship card preview that grows out of the card (fx.js skPeek, teleported to <body>). */
 .sk-peek {
+    --p: 0;
+    --pe: 0;
     position: fixed;
     z-index: 70;
     transform-origin: var(--peek-origin, top left);
+    opacity: min(1, calc(var(--p) * 1.6));
+    transform: scale(calc(var(--peek-from, 0.7) + (1 - var(--peek-from, 0.7)) * var(--pe)));
     transition:
-        transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
-        opacity 0.22s ease;
-}
-
-.sk-peek[data-state='closed'] {
-    opacity: 0;
-    transform: scale(var(--peek-from, 0.7));
+        transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.16s ease-out;
     pointer-events: none;
 }
 
-.sk-peek[data-state='open'] {
-    opacity: 1;
-    transform: scale(1);
+/* Clickable once it is mostly open, so the card's own buttons stay reachable while it is faint. */
+.sk-peek.is-live {
+    pointer-events: auto;
 }
 
-/* The source card shrinks back a little while its big twin is open. */
+/* The card fades while its zoomed twin takes over (opacity set by fx.js skPeek), so it reads as one card. */
 .sk-peek-source {
-    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease;
-}
-
-.sk-peek-source.is-peeking {
-    transform: scale(0.98);
-    opacity: 0.55;
+    transition: opacity 0.16s ease-out;
 }
 
 /* "Unlocked" Pro badge and the padlock that breaks when tapped (fx.js skUnlock). */
@@ -2443,7 +2437,8 @@ html[data-density='large'] {
     }
 
     .sk-peek {
-        transition: none;
+        transform: none;
+        transition: opacity 0.12s linear;
     }
 }
 
@@ -2785,5 +2780,124 @@ html[data-density='large'] {
     .sk-gp__combo {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* Diamond Skular (revisi 2026-12-08): the gem twinkles now and then, floats gently on big surfaces, and "+n EXP /
+   Diamond" bubbles rise from the wallet badge. Transform/opacity only; off under reduced motion. */
+.sk-diamond__glint {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sk-diamond-glint 3.6s ease-in-out infinite;
+}
+
+.sk-diamond--float {
+    animation: sk-diamond-float 4.5s ease-in-out infinite;
+    filter: drop-shadow(0 6px 10px rgb(28 95 115 / 0.35));
+}
+
+.sk-wallet-gain {
+    animation: sk-wallet-gain 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes sk-diamond-glint {
+    0%, 70%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+    80% { opacity: 1; transform: scale(1) rotate(45deg); }
+    90% { opacity: 0.6; transform: scale(0.7) rotate(90deg); }
+}
+
+@keyframes sk-diamond-float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+@keyframes sk-wallet-gain {
+    0% { opacity: 0; transform: translate(-50%, 4px) scale(0.7); }
+    20% { opacity: 1; transform: translate(-50%, -14px) scale(1.08); }
+    100% { opacity: 0; transform: translate(-50%, -40px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-diamond__glint,
+    .sk-diamond--float,
+    .sk-wallet-gain {
+        animation: none !important;
+    }
+
+    .sk-diamond__glint {
+        opacity: 0;
+    }
+}
+
+/* Cek kecocokan (revisi 2026-12-08): the progress bar fills in config('loading.matching_ms'); after it the result badge
+   pops with a ring and sparks (resources/js/congrats.js adds .is-congrats for a moment). */
+.sk-match-progress {
+    transform: scaleX(0);
+    animation-name: sk-match-progress;
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+    animation-fill-mode: forwards;
+}
+
+.sk-congrats-target {
+    position: relative;
+}
+
+.sk-congrats-target.is-congrats {
+    animation: sk-congrats-pop 0.9s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.sk-congrats-spark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 9999px;
+    pointer-events: none;
+    animation: sk-congrats-spark 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+.sk-congrats-ring {
+    position: absolute;
+    inset: -6px;
+    border: 3px solid var(--color-brand-gold);
+    border-radius: 9999px;
+    pointer-events: none;
+    animation: sk-congrats-ring 0.9s ease-out forwards;
+}
+
+@keyframes sk-match-progress {
+    to { transform: scaleX(1); }
+}
+
+@keyframes sk-congrats-pop {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.28) rotate(-4deg); }
+    60% { transform: scale(0.94) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes sk-congrats-spark {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.4); }
+}
+
+@keyframes sk-congrats-ring {
+    0% { opacity: 0.9; transform: scale(0.8); }
+    100% { opacity: 0; transform: scale(1.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-match-progress {
+        animation: none;
+        transform: scaleX(1);
+    }
+
+    .sk-congrats-target.is-congrats,
+    .sk-congrats-spark,
+    .sk-congrats-ring {
+        animation: none !important;
+        opacity: 0;
     }
 }

@@ -13,10 +13,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $user_id
  * @property CarbonImmutable $usage_date
  * @property int $used
+ * @property int $bonus Extra requests bought with Diamond for this day.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
-#[Fillable(['user_id', 'usage_date', 'used'])]
+#[Fillable(['user_id', 'usage_date', 'used', 'bonus'])]
 class JourneyAiUsage extends Model
 {
     /**
@@ -29,6 +30,7 @@ class JourneyAiUsage extends Model
         return [
             'usage_date' => 'date',
             'used' => 'integer',
+            'bonus' => 'integer',
         ];
     }
 }

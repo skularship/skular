@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Koin Skular wallet (revisi 2026-12-06). The balance column is the fast read; the ledger is the audit trail. Both
+ * Diamond Skular wallet (revisi 2026-12-06, renamed from Koin 2026-12-08). The balance column is the fast read; the ledger is the audit trail. Both
  * change in one transaction under a lock on the user row.
  */
 class CoinService implements CoinServiceInterface
@@ -59,7 +59,7 @@ class CoinService implements CoinServiceInterface
             }
 
             if ($locked->coin_balance < $amount) {
-                throw ValidationException::withMessages(['coins' => __('Koin kamu belum cukup. Isi dulu di Toko ya.')]);
+                throw ValidationException::withMessages(['coins' => __('Diamond kamu belum cukup. Kumpulkan dari misi atau isi di Toko ya.')]);
             }
 
             $balance = $locked->coin_balance - $amount;

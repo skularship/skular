@@ -28,11 +28,17 @@ import './voice-dictation';
 // Click sounds synthesised with Web Audio (window.skularSfx, Alpine $sfx), see resources/js/sfx.js.
 import './sfx';
 
+// Calm ambient music, set in Pengaturan > Suara & musik (window.skularAmbient), see resources/js/ambient.js.
+import './ambient';
+
 // Small wins after every save, check or finished step (window.skularSmallWin, Livewire "small-win"), see resources/js/small-win.js.
 import './small-win';
 
 // Full-screen game-like celebration after long tasks and purchases (window.skularCelebrate, Livewire "celebrate").
 import './celebrate';
+
+// Congrats pop on a result badge after the matching animation (window.skularCongrats).
+import './congrats';
 
 // Two-way scroll reveal, page transition and pointer effects (x-reveal, x-scrub, ...), see resources/js/motion.js.
 import { prefersReducedMotion } from './motion';

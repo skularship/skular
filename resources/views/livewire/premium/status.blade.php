@@ -9,7 +9,7 @@
             <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Pembayaran berhasil') }}</h1>
             <p class="text-zinc-600">
                 @if ($order->product->isCoinPack())
-                    {{ __(':coins Koin Skular masuk dompetmu. Pakai di Skular Arena ya!', ['coins' => number_format((int) $order->product->coin_amount, 0, ',', '.')]) }}
+                    {{ __(':coins Diamond masuk dompetmu. Pakai di Skular Arena atau tukar layanan tambahan ya!', ['coins' => number_format((int) $order->product->coin_amount, 0, ',', '.')]) }}
                 @elseif ($pro_until)
                     {{ __('Pro aktif sampai :date.', ['date' => $pro_until->locale('id')->translatedFormat('j F Y')]) }}
                 @else

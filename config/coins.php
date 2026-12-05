@@ -1,25 +1,93 @@
 <?php
 
 /**
- * Koin Skular (revisi 2026-12-06): one paid currency for the whole app, first used in the Skular Arena game (it
- * replaces the game's "Berlian"). Every balance change goes through CoinServiceInterface on the server.
+ * Diamond Skular (revisi 2026-12-08, dulu "Koin"): one paid currency for the whole app, used in Skular Arena and in
+ * the Diamond shop (extra AI help, private event seat, private coaching). Every balance change goes through
+ * CoinServiceInterface on the server; code and tables keep the "coin" names (users.coin_balance, coin_transactions).
  *
- * Rate: 1 Koin = Rp100 (easy math for mentees: 60 Koin = Rp6.000). Packs live in the products table
- * (products.coin_amount, seeded by the 2026_12_06_130000 migration): Rp10.000 = 100, Rp25.000 = 260,
- * Rp50.000 = 550, Rp100.000 = 1.150. Check costs before changing them: Midtrans fee per method, tax, and that
- * bonus Koin are a real discount on the same Rp100 rate.
+ * Pricing is abstract on purpose (keputusan Farhan 2026-12-08): the UI never shows a rupiah-per-Diamond rate. Packs
+ * live in the products table (products.coin_amount, seeded by 2026_12_08_100000): Rp9.900 = 88, Rp24.900 = 238,
+ * Rp49.900 = 498, Rp99.900 = 1.088 (about Rp92-113 per Diamond). Check costs before changing packs or shop prices:
+ * Midtrans fee per method, tax, the coach's fee per session, and the AI cost of the extra requests.
  */
 return [
-    'rupiah_per_coin' => 100,
-
-    // Skular Arena: free Koin the game may add per account per day (login streak, season, chests, missions).
+    // Skular Arena: free Diamond the game may add per account per day (login streak, season, chests, missions).
     // The game runs in the browser, so whatever it reports is capped here.
     'arena' => [
         'daily_free_coins' => 60,
         // XP Skular for one finished match, and how many matches a day give XP.
         'xp_per_match' => 10,
         'xp_matches_per_day' => 5,
-        // Largest single spend the game may ask for (the most expensive item is a 899 Koin skin).
+        // Largest single spend the game may ask for (the most expensive item is a 899 Diamond skin).
         'max_spend' => 2000,
+    ],
+
+    // Tag shown on each pack in Toko, cheapest first (never a rate or a "bonus" number).
+    'pack_tags' => ['Starter', 'Pas buat coba', 'Paling laris', 'Paling hemat'],
+
+    // Daily missions (App\Services\MissionService). A mission is done when the mentee earned XP today from one of the
+    // listed source prefixes; claiming gives the XP below and sometimes a few Diamond (rare on purpose).
+    'missions' => [
+        'langkah' => [
+            'title' => 'Isi satu bagian persiapanmu',
+            'hint' => 'Cerita pengalaman, jawaban, esai, atau skor tes.',
+            'xp' => 15,
+            'route' => 'dashboard',
+            'sources' => ['experience:', 'answer:', 'essay:', 'jagoan', 'test:', 'stage:', 'submitted:'],
+        ],
+        'main' => [
+            'title' => 'Main satu ronde game',
+            'hint' => 'Benar atau Mitos, Kuis Beasiswa, atau Skular Arena.',
+            'xp' => 10,
+            'route' => 'game.index',
+            'sources' => ['game:', 'arena:'],
+        ],
+        'pilihanku' => [
+            'title' => 'Tengok beasiswa pilihanmu',
+            'hint' => 'Gulir sampai bagian Pilihanku di menu Beasiswa.',
+            'xp' => 5,
+            'route' => 'scholarships.index',
+            'sources' => ['browse:'],
+        ],
+    ],
+
+    // Chance (percent) that claiming one mission also gives Diamond, and how many.
+    'mission_diamond' => ['chance' => 12, 'min' => 1, 'max' => 3],
+
+    // Claiming every mission of the day always gives this (small, but sure).
+    'all_missions_bonus' => ['min' => 1, 'max' => 2],
+
+    // XP for small actions reported by the browser (capped on the server).
+    'xp' => [
+        'browse' => 5,
+        'game_round' => 5,
+        'game_rounds_per_day' => 3,
+    ],
+
+    // Diamond shop. type ai_quota adds today's Kenali Diri AI requests; type request opens a ticket the team handles
+    // in Filament (Pembayaran > Tukar Diamond). Check the real cost of each item before changing a price.
+    'shop' => [
+        'ai_boost' => [
+            'title' => 'Tambahan 5 bantuan AI',
+            'description' => 'Kuota Rapikan/Bantu AI di Kenali Diri naik 5 untuk hari ini.',
+            'cost' => 45,
+            'type' => 'ai_quota',
+            'amount' => 5,
+            'icon' => 'sparkles',
+        ],
+        'private_event' => [
+            'title' => 'Kursi event privat',
+            'description' => 'Satu kursi di sesi kecil bareng mentor. Tim Skular menghubungimu untuk jadwalnya.',
+            'cost' => 350,
+            'type' => 'request',
+            'icon' => 'calendar-days',
+        ],
+        'coaching' => [
+            'title' => 'Private coaching 1:1',
+            'description' => 'Sesi 30 menit bareng coach untuk bedah esai atau wawancaramu.',
+            'cost' => 1200,
+            'type' => 'request',
+            'icon' => 'academic-cap',
+        ],
     ],
 ];

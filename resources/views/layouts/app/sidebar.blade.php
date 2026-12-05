@@ -64,10 +64,11 @@
                         <x-icons.app-icon name="bars-2" class="size-5" />
                     </button>
 
-                    <div class="flex flex-1 justify-center">
+                    <div class="flex min-w-0 flex-1 justify-center max-[400px]:hidden">
                         <x-brand.app-logo href="{{ route('dashboard') }}" wire:navigate />
                     </div>
 
+                    <livewire:wallet.badge :key="'wallet-mobile'" />
                     <livewire:notifications.bell />
 
                     <x-navigation.user-menu :show-name="false" />
@@ -78,6 +79,7 @@
                          revisi 2026-12-07: a running promo banner next to the bell. --}}
                     <div class="mb-4 hidden items-center justify-end gap-2 lg:flex" data-no-reveal>
                         <livewire:notifications.promo-banner variant="top" />
+                        <livewire:wallet.badge :key="'wallet-desktop'" />
                         <livewire:notifications.bell />
                     </div>
 

@@ -32,10 +32,10 @@ it('gives XP for a few arena matches a day, once per match', function () {
 });
 
 it('keeps coin packs out of the Pro plans and credits coins once when paid', function () {
-    $pack = Product::query()->where('code', 'koin_100')->firstOrFail();
+    $pack = Product::query()->where('code', 'diamond_88')->firstOrFail();
     $user = User::factory()->create();
 
-    expect(app(PricingServiceInterface::class)->quotes()->keys()->all())->not->toContain('koin_100');
+    expect(app(PricingServiceInterface::class)->quotes()->keys()->all())->not->toContain('diamond_88');
 
     $order = Order::query()->create([
         'order_id' => 'SKL-TEST-KOIN',
@@ -50,6 +50,6 @@ it('keeps coin packs out of the Pro plans and credits coins once when paid', fun
     app(PaymentWebhookService::class)->process(PaymentEvent::query()->create(['order_id' => $order->order_id, 'payload' => $payload]));
     app(PaymentWebhookService::class)->process(PaymentEvent::query()->create(['order_id' => $order->order_id, 'payload' => $payload]));
 
-    expect(app(CoinServiceInterface::class)->balance($user))->toBe(100)
+    expect(app(CoinServiceInterface::class)->balance($user))->toBe(88)
         ->and($user->refresh()->hasPro())->toBeFalse();
 });
