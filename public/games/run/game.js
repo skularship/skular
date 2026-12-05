@@ -305,23 +305,43 @@
         return z + Math.max(d.gapMin, d.gapBase - Math.min(4.5, distance / 380));
     }
 
-    async function startGame() {
+    function setDifficulty(key) {
+        if (!DIFFS[key]) return;
+        difficulty = key;
+        document.querySelectorAll('#menu-diff [data-diff]').forEach((b) => b.classList.toggle('active', b.dataset.diff === key));
+    }
+
+    /** resume: a snapshot from arcade.pendingRun() to continue a paused run (progress kept, fresh track, 3-2-1). */
+    async function startGame(resume = null) {
         elMenu.classList.add('hidden');
         elGo.classList.add('hidden');
         elScoreBanner.style.display = 'block';
         elBoardBtn.style.display = 'inline-flex';
+        arcade.clearRun();
 
         boardTimer = arcade.equipped() === 'cyber_scholar' ? 18 : 0;
         jetpackTimer = 0; feverTimer = 0;
-        if (armed.boost_board && arcade.qty('boost_board') > 0 && await arcade.consume('boost_board')) { boardTimer = 22; sfx.play('shield'); }
-        armed.boost_board = false;
-        if (armed.boost_headstart && arcade.qty('boost_headstart') > 0 && await arcade.consume('boost_headstart')) { jetpackTimer = 6.5; feverTimer = 6.5; sfx.play('levelup'); }
-        armed.boost_headstart = false;
+        if (resume) {
+            setDifficulty(resume.difficulty);
+            boardTimer = Number(resume.board) || 0; feverTimer = Number(resume.fever) || 0;
+        } else {
+            if (armed.boost_board && arcade.qty('boost_board') > 0 && await arcade.consume('boost_board')) { boardTimer = 22; sfx.play('shield'); }
+            armed.boost_board = false;
+            if (armed.boost_headstart && arcade.qty('boost_headstart') > 0 && await arcade.consume('boost_headstart')) { jetpackTimer = 6.5; feverTimer = 6.5; sfx.play('levelup'); }
+            armed.boost_headstart = false;
+        }
 
         score = 0; distance = 0; coinsRun = 0; quizCorrect = 0;
         usedFreeRevive = false; invuln = 0; magnetTimer = 0;
         chaserDist = 3.2; stumblesLeft = curDiff().stumbles;
         nextQuizDist = 190;
+        if (resume) {
+            score = Number(resume.score) || 0; distance = Number(resume.distance) || 0; coinsRun = Number(resume.coins) || 0;
+            quizCorrect = Number(resume.quiz_correct) || 0; usedFreeRevive = !!resume.used_free_revive;
+            stumblesLeft = Number.isFinite(resume.stumbles) ? resume.stumbles : stumblesLeft;
+            nextQuizDist = Math.max(distance + 60, Number(resume.next_quiz) || 0);
+            magnetTimer = Number(resume.magnet) || 0;
+        }
         entities.length = 0; particles.length = 0; popups.length = 0; shockwaves.length = 0;
         seedEnvironment();
 
@@ -330,6 +350,12 @@
         let z = 20;
         for (let i = 0; i < 5; i++) z = spawnPattern(z);
         nextSpawnZ = z;
+        if (resume) {
+            mode = 'paused';
+            renderHUD(arcade.getState());
+            await arcade.countdown();
+            invuln = 1.5;
+        }
         mode = 'play';
         Music.start();
         renderHUD(arcade.getState());
@@ -367,6 +393,7 @@
 
         shake = 18; sfx.play('hit'); spawnBurst(W * 0.5, H * 0.78, '#ff5e6c', 26);
         Music.stop();
+        arcade.clearRun();
 
         if (score >= 80 && !usedFreeRevive) {
             mode = 'quiz';
@@ -383,6 +410,7 @@
         }
 
         mode = 'over'; elBoardBtn.style.display = 'none'; sfx.play('gameover');
+        arcade.clearRun();
         const finalScore = Math.floor(score);
         const res = await arcade.finishRun(finalScore, { distance: Math.floor(distance), coins: coinsRun, quiz_correct: quizCorrect, diff: difficulty });
         document.getElementById('go-score').textContent = finalScore.toLocaleString('id-ID');
@@ -1026,8 +1054,27 @@
         else if (k === 'b') activateBoard();
     });
 
-    document.getElementById('btn-play').onclick = startGame;
-    document.getElementById('btn-again').onclick = startGame;
+    document.getElementById('btn-play').onclick = () => startGame();
+    document.getElementById('btn-again').onclick = () => startGame();
+
+    // Resume (revisi 2026-12-05): keep the run while it is playable; offer it back after a sudden exit.
+    arcade.trackRun(() => ((mode === 'play' || mode === 'paused') && score > 0 ? {
+        score, distance, coins: coinsRun, quiz_correct: quizCorrect, used_free_revive: usedFreeRevive,
+        stumbles: stumblesLeft, next_quiz: nextQuizDist, magnet: magnetTimer, board: boardTimer, fever: feverTimer, difficulty,
+    } : null));
+    // Switching app/tab pauses the run; coming back counts 3-2-1 before it moves again.
+    document.addEventListener('visibilitychange', async () => {
+        if (document.hidden && mode === 'play') { mode = 'paused'; Music.stop(); return; }
+        if (!document.hidden && mode === 'paused' && elGo.classList.contains('hidden')) {
+            await arcade.countdown();
+            if (mode === 'paused') { invuln = Math.max(invuln, 1.2); mode = 'play'; Music.start(); }
+        }
+    });
+    const pending = arcade.pendingRun();
+    if (pending) {
+        arcade.askResume({ text: `Larimu ${Math.floor(Number(pending.distance) || 0)}m dengan skor ${Math.floor(Number(pending.score) || 0).toLocaleString('id-ID')} (${(DIFFS[pending.difficulty] || DIFFS.easy).label}) masih tersimpan. Lanjut dari situ atau mulai dari awal?` })
+            .then((keep) => { if (keep) startGame(pending); });
+    }
     elBoardBtn.onclick = activateBoard;
     document.getElementById('btn-shop').onclick = document.getElementById('btn-menu-shop').onclick = document.getElementById('btn-go-shop').onclick = () => arcade.openShop();
     document.getElementById('btn-lb').onclick = document.getElementById('btn-menu-lb').onclick = document.getElementById('btn-go-lb').onclick = () => arcade.openLeaderboard();

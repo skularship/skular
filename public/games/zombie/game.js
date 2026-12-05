@@ -306,6 +306,7 @@
         const unlockKey = rewardDrop.unlock;
         rewardDrop = null;
         mode = 'victory';
+        arcade.clearRun();
         Music.stop();
         sfx.play('quiz_ok');
         const res = await arcade.finishRun(score + 200, { stage: curStage().id, kills, quiz_correct: quizCorrect, diff: difficulty });
@@ -348,6 +349,7 @@
 
     async function handleHouseBreach() {
         Music.stop();
+        arcade.clearRun();
         if (score >= 40 && !usedFreeRevive) {
             mode = 'quiz';
             const out = await arcade.askQuiz({ badge: 'SELAMATKAN RUMAH!', allowDiamondRevive: true, seconds: 7 });
@@ -368,16 +370,31 @@
         elGo.classList.remove('hidden');
     }
 
-    async function startStage() {
+    /**
+     * resume: a snapshot from arcade.pendingRun() to continue a paused level (plants, zombies, sun and score kept;
+     * peas and suns still on the ground are dropped), then 3-2-1 before the zombies walk again.
+     */
+    async function startStage(resume = null) {
+        if (resume && STAGES[resume.stage_idx]) {
+            stageIdx = resume.stage_idx;
+            if (DIFFS[resume.difficulty]) {
+                difficulty = resume.difficulty;
+                document.querySelectorAll('#menu-diff [data-diff]').forEach((b) => b.classList.toggle('active', b.dataset.diff === difficulty));
+            }
+            renderStagePicker();
+        }
         layoutGrid();
         elMenu.classList.add('hidden'); elVictory.classList.add('hidden'); elGo.classList.add('hidden');
         elTop.style.display = 'flex'; elProgress.style.display = 'flex';
+        arcade.clearRun();
 
         let extraSun = 0; nukeCharges = 0;
-        if (armed.boost_drone && arcade.qty('boost_drone') > 0 && await arcade.consume('boost_drone')) extraSun = 150;
-        armed.boost_drone = false;
-        if (armed.boost_nuke && arcade.qty('boost_nuke') > 0 && await arcade.consume('boost_nuke')) nukeCharges = 1;
-        armed.boost_nuke = false;
+        if (!resume) {
+            if (armed.boost_drone && arcade.qty('boost_drone') > 0 && await arcade.consume('boost_drone')) extraSun = 150;
+            armed.boost_drone = false;
+            if (armed.boost_nuke && arcade.qty('boost_nuke') > 0 && await arcade.consume('boost_nuke')) nukeCharges = 1;
+            armed.boost_nuke = false;
+        }
         elNuke.style.display = nukeCharges > 0 ? 'inline-flex' : 'none';
 
         const st = curStage(), d = curDiff();
@@ -390,6 +407,7 @@
         plants.length = 0; zombies.length = 0; peas.length = 0; suns.length = 0; particles.length = 0; debris.length = 0; popups.length = 0;
         mowers.length = 0;
         st.activeRows.forEach((r) => mowers.push({ row: r, x: gridX - 28, active: false, used: false, pool: isPoolRow(r) }));
+        if (resume) restoreRun(resume);
 
         // On Level 1-2+, give 1 starter Sunflower in Santai mode so pace is cozy!
         if (difficulty === 'easy' && st.plants.includes('sunflower')) {
@@ -409,12 +427,50 @@
         });
 
         bannerText = `LEVEL ${st.id}`;
-        bannerTimer = 1.9;
-        mode = 'play';
-        Music.start();
+        bannerTimer = resume ? 0 : 1.9;
         updateProgressBar();
         renderSeedBar();
+        if (resume) {
+            elNuke.style.display = nukeCharges > 0 ? 'inline-flex' : 'none';
+            mode = 'paused';
+            renderHUD(arcade.getState());
+            await arcade.countdown();
+        }
+        mode = 'play';
+        Music.start();
         renderHUD(arcade.getState());
+    }
+
+    /** Plain copy of the level in grid units, so it fits again after a resize. Null when nothing to resume. */
+    function snapshotRun() {
+        if ((mode !== 'play' && mode !== 'paused') || rewardDrop) return null;
+        if (spawnedCount === 0 && plants.length === 0) return null;
+        return {
+            stage_idx: stageIdx, difficulty, sun, score, kills, spawned: spawnedCount, spawn_timer: spawnTimer,
+            sky_sun_timer: skySunTimer, quiz_cd: quizCd, overdrive: overdriveTimer, quiz_correct: quizCorrect,
+            used_free_revive: usedFreeRevive, nukes: nukeCharges, seed_cds: { ...seedCds },
+            plants: plants.map((p) => ({ ...p })),
+            zombies: zombies.map((z) => ({ ...z, gx: (z.x - gridX) / cellW })),
+            mowers: mowers.map((m) => ({ row: m.row, used: m.used || m.active, pool: m.pool })),
+        };
+    }
+
+    function restoreRun(r) {
+        sun = Number(r.sun) || 0; score = Number(r.score) || 0; kills = Number(r.kills) || 0;
+        spawnedCount = Number(r.spawned) || 0; spawnTimer = Number(r.spawn_timer) || curDiff().spawnGap;
+        skySunTimer = Number(r.sky_sun_timer) || 5; quizCd = Number(r.quiz_cd) || 0; overdriveTimer = Number(r.overdrive) || 0;
+        quizCorrect = Number(r.quiz_correct) || 0; usedFreeRevive = !!r.used_free_revive; nukeCharges = Number(r.nukes) || 0;
+        Object.keys(PLANT_DEFS).forEach((k) => { seedCds[k] = Number(r.seed_cds?.[k]) || 0; });
+        plants.length = 0;
+        (r.plants || []).forEach((p) => { if (PLANT_DEFS[p.key] && isRowActive(p.row)) plants.push({ ...p }); });
+        zombies.length = 0;
+        (r.zombies || []).forEach((z) => {
+            if (!isRowActive(z.row)) return;
+            const { gx, ...rest } = z;
+            zombies.push({ ...rest, x: gridX + Number(gx) * cellW });
+        });
+        const used = new Set((r.mowers || []).filter((m) => m.used).map((m) => m.row));
+        mowers.forEach((m) => { if (used.has(m.row)) m.used = true; });
     }
 
     function collectSunAt(px, py) {
@@ -1099,8 +1155,8 @@
         }
     });
 
-    document.getElementById('btn-play').onclick = startStage;
-    document.getElementById('btn-again').onclick = startStage;
+    document.getElementById('btn-play').onclick = () => startStage();
+    document.getElementById('btn-again').onclick = () => startStage();
     document.getElementById('btn-next-stage').onclick = () => {
         if (stageIdx < STAGES.length - 1) stageIdx++;
         renderStagePicker();
@@ -1112,4 +1168,20 @@
     document.getElementById('btn-shop').onclick = document.getElementById('btn-menu-shop').onclick = () => arcade.openShop();
     document.getElementById('btn-lb').onclick = document.getElementById('btn-menu-lb').onclick = () => arcade.openLeaderboard();
     elMute.onclick = () => { sfx.toggleMute(); renderHUD(arcade.getState()); };
+
+    // Resume (revisi 2026-12-05): keep the level while it is playable; offer it back after a sudden exit.
+    arcade.trackRun(snapshotRun);
+    // Switching app/tab pauses the level; coming back counts 3-2-1 before the zombies walk again.
+    document.addEventListener('visibilitychange', async () => {
+        if (document.hidden && mode === 'play') { mode = 'paused'; Music.stop(); return; }
+        if (!document.hidden && mode === 'paused' && elGo.classList.contains('hidden')) {
+            await arcade.countdown();
+            if (mode === 'paused') { mode = 'play'; Music.start(); }
+        }
+    });
+    const pending = arcade.pendingRun();
+    if (pending && STAGES[pending.stage_idx]) {
+        arcade.askResume({ text: `Level ${STAGES[pending.stage_idx].id} (${(DIFFS[pending.difficulty] || DIFFS.easy).label}) dengan ${(pending.plants || []).length} tanaman dan skor ${Number(pending.score) || 0} masih tersimpan. Lanjut dari situ atau mulai dari awal?` })
+            .then((keep) => { if (keep) startStage(pending); });
+    }
 })();

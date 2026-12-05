@@ -7,7 +7,9 @@
      Arena, Benar atau Mitos?, Kuis Beasiswa) has a looping preview in front; the board shows once a round starts.
      Revisi 2026-12-05: more game juice: 3-2-1 countdown, BENAR/MITOS stamp on the card, floating points, breaking
      heart, low-time pulse, level-up banner with burst, combo ring, and a result screen with stars and a rolling score
-     (all CSS transform/opacity, off under prefers-reduced-motion). --}}
+     (all CSS transform/opacity, off under prefers-reduced-motion). Revisi 2026-12-05 (lanjutkan ronde): a round in
+     progress is kept in localStorage (skular.game.run, 24 jam) after each question, so a mentee who leaves suddenly
+     sees "Ronde tadi masih terjeda" and can continue (the question that was on screen is skipped) or start new. --}}
 <div
     class="mx-auto flex w-full max-w-4xl flex-col gap-5"
     x-data="{
@@ -51,11 +53,51 @@
         get current() { return this.deck[this.index] ?? null },
         get level() { return 1 + Math.floor(this.correct / 5) },
         get limit() { return Math.max(5, this.seconds - (this.level - 1)) },
+        saved: null,
+        init() {
+            try {
+                const s = JSON.parse(localStorage.getItem('skular.game.run') || 'null');
+                if (s && Array.isArray(s.deck) && s.deck.length && Date.now() - Number(s.saved_at || 0) < 86400000) { this.saved = s; }
+                else { localStorage.removeItem('skular.game.run'); }
+            } catch (e) { localStorage.removeItem('skular.game.run'); }
+        },
+        save() {
+            if (this.phase !== 'play' || ! this.deck.length) { return; }
+            try {
+                localStorage.setItem('skular.game.run', JSON.stringify({
+                    saved_at: Date.now(), mode: this.mode, deck: this.deck, index: this.index, hearts: this.hearts,
+                    score: this.score, combo: this.combo, bestCombo: this.bestCombo, correct: this.correct,
+                }));
+            } catch (e) {}
+        },
+        dropSaved() {
+            localStorage.removeItem('skular.game.run');
+            this.saved = null;
+        },
+        resume() {
+            const s = this.saved;
+            if (! s) { return; }
+            this.dropSaved();
+            this.mode = s.mode === 'kuis' ? 'kuis' : 'mitos';
+            this.best = Number(localStorage.getItem(this.bestKey) || 0);
+            this.deck = s.deck; this.index = Number(s.index) || 0; this.hearts = Math.max(0, Number(s.hearts) || 0);
+            this.score = Number(s.score) || 0; this.combo = Number(s.combo) || 0; this.bestCombo = Number(s.bestCombo) || 0;
+            this.correct = Number(s.correct) || 0;
+            this.newBest = false; this.phase = 'play'; this.lostHeart = 0; this.stars = 0; this.levelFx = 0; this.verdict = null;
+            {{-- The question that was on screen when the round paused was already seen: go on with the next one. --}}
+            if (this.hearts <= 0 || this.index + 1 >= this.deck.length) { this.finish(); return; }
+            this.index++;
+            this.go();
+        },
         start() {
+            this.dropSaved();
             this.deck = [...this.all].sort(() => Math.random() - 0.5).slice(0, this.roundSize);
             this.index = 0; this.hearts = this.maxHearts; this.score = 0; this.combo = 0; this.bestCombo = 0;
             this.correct = 0; this.newBest = false; this.phase = 'play'; this.lostHeart = 0; this.stars = 0; this.levelFx = 0;
             this.verdict = null;
+            this.go();
+        },
+        go() {
             this.left = this.limit;
             clearInterval(this.timer);
             if (this.reduce) { this.$sfx('next'); this.ask(); return; }
@@ -79,6 +121,7 @@
                 this.left = Math.max(0, this.left - 0.1);
                 if (this.left <= 0) { this.answer(null); }
             }, 100);
+            this.save();
         },
         answer(choice) {
             if (this.verdict !== null || ! this.current) { return; }
@@ -108,6 +151,7 @@
                 this.line = choice === null ? 'Waktunya habis!' : this.oops[Math.floor(Math.random() * this.oops.length)];
                 this.$sfx('uncheck');
             }
+            this.save();
         },
         next() {
             if (this.hearts <= 0 || this.index + 1 >= this.deck.length) { this.finish(); return; }
@@ -118,6 +162,7 @@
         finish() {
             clearInterval(this.timer);
             this.phase = 'end';
+            this.dropSaved();
             const ratio = this.deck.length ? this.correct / this.deck.length : 0;
             this.stars = ratio >= 0.9 ? 3 : (ratio >= 0.6 ? 2 : (ratio > 0 ? 1 : 0));
             {{-- The final score rolls up from zero. --}}
@@ -161,6 +206,28 @@
          recorded gameplay clip (muted, loops only while visible); the quiz games run small CSS scenes. --}}
     <div x-show="phase === 'start'" class="flex flex-col gap-4" data-test="game-start">
         <h1 class="font-display text-3xl font-black text-brand-ink">{{ __('Game') }}</h1>
+
+        {{-- A round left halfway (closed tab, sudden exit) waits here, paused. --}}
+        <template x-if="saved">
+            <div class="sk-card flex flex-col gap-3 border-2 border-brand-amber/40 bg-honey-soft p-4 sm:flex-row sm:items-center sm:justify-between" data-test="game-resume">
+                <div class="flex items-center gap-3">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-brand-amber shadow-sm"><x-icons.app-icon name="pause" variant="s" class="size-6" /></span>
+                    <div>
+                        <p class="font-display text-base font-black text-brand-ink">{{ __('Ronde tadi masih terjeda') }}</p>
+                        <p class="text-sm text-zinc-600">
+                            <span x-text="saved.mode === 'kuis' ? @js(__('Kuis Beasiswa')) : @js(__('Benar atau Mitos?'))"></span>
+                            · {{ __('soal') }} <span class="num" x-text="(Number(saved.index) + 1) + '/' + saved.deck.length"></span>
+                            · {{ __('skor') }} <span class="num" x-text="saved.score"></span>
+                            · <span class="num" x-text="saved.hearts"></span> {{ __('nyawa') }}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <x-actions.button type="button" x-on:click="resume()" data-sfx="next" data-test="game-resume-continue">{{ __('Lanjutkan') }}</x-actions.button>
+                    <x-actions.button type="button" variant="outline" x-on:click="dropSaved()" data-sfx="back" data-test="game-resume-new">{{ __('Mulai baru') }}</x-actions.button>
+                </div>
+            </div>
+        </template>
 
         <div class="grid gap-4 sm:grid-cols-2">
             {{-- Skular Arena --}}

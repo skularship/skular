@@ -198,23 +198,40 @@
         }
     }
 
-    async function startGame() {
+    function setDifficulty(key) {
+        if (!DIFFS[key]) return;
+        difficulty = key;
+        document.querySelectorAll('#menu-diff [data-diff]').forEach((b) => b.classList.toggle('active', b.dataset.diff === key));
+    }
+
+    /** resume: a snapshot from arcade.pendingRun() to continue a paused run (score kept, fresh pipes, tap to go). */
+    async function startGame(resume = null) {
         elMenu.classList.add('hidden');
         elGo.classList.add('hidden');
         elScoreBanner.style.display = 'block';
+        arcade.clearRun();
 
         shieldActive = false; slowmoActive = false;
-        if (armed.boost_shield && arcade.qty('boost_shield') > 0 && await arcade.consume('boost_shield')) { shieldActive = true; sfx.play('shield'); }
-        armed.boost_shield = false;
-        if (armed.boost_slowmo && arcade.qty('boost_slowmo') > 0 && await arcade.consume('boost_slowmo')) slowmoActive = true;
-        armed.boost_slowmo = false;
+        if (resume) {
+            setDifficulty(resume.difficulty);
+            shieldActive = !!resume.shield; slowmoActive = !!resume.slowmo;
+        } else {
+            if (armed.boost_shield && arcade.qty('boost_shield') > 0 && await arcade.consume('boost_shield')) { shieldActive = true; sfx.play('shield'); }
+            armed.boost_shield = false;
+            if (armed.boost_slowmo && arcade.qty('boost_slowmo') > 0 && await arcade.consume('boost_slowmo')) slowmoActive = true;
+            armed.boost_slowmo = false;
+        }
 
         score = 0; streak = 0; quizCorrect = 0; usedFreeRevive = false; rainbowTimer = 0; invulnTimer = 0; pipeCount = 0;
+        if (resume) {
+            score = Number(resume.score) || 0; streak = Number(resume.streak) || 0; quizCorrect = Number(resume.quiz_correct) || 0;
+            usedFreeRevive = !!resume.used_free_revive; pipeCount = Number(resume.pipe_count) || 0;
+        }
         pipes.length = 0; rings.length = 0; particles.length = 0; feathers.length = 0; popups.length = 0; shockwaves.length = 0;
         bird.x = Math.min(W * 0.28, 220); bird.y = H * 0.46; bird.vy = 0; bird.rot = 0; bird.trail = [];
         bird.squashX = 1; bird.squashY = 1;
         bird.r = arcade.equipped() === 'hantu_bijak' ? 15 : 17;
-        elScoreNum.textContent = '0'; elScoreSub.style.display = 'none';
+        elScoreNum.textContent = String(score); elScoreSub.style.display = 'none';
         const sp = Math.max(curDiff().spacing, Math.min(350, W * 0.46));
         for (let i = 0; i < 4; i++) spawnPipe(W + 220 + i * sp);
         mode = 'ready';
@@ -248,6 +265,7 @@
         }
         shake = 16; sfx.play('hit'); spawnParticles(bird.x, bird.y, '#ff5e6c', 22, 260);
         Music.stop();
+        arcade.clearRun();
 
         if (score >= 3 && !usedFreeRevive) {
             mode = 'quiz';
@@ -262,6 +280,7 @@
             }
         }
         mode = 'over'; sfx.play('gameover');
+        arcade.clearRun();
         const res = await arcade.finishRun(score, { quiz_correct: quizCorrect, streak });
         document.getElementById('go-score').textContent = String(score);
         document.getElementById('go-best').textContent = String(res.best_score ?? Math.max(score, arcade.getState().best_score || 0));
@@ -721,8 +740,19 @@
             e.preventDefault(); flap();
         }
     });
-    document.getElementById('btn-play').onclick = startGame;
-    document.getElementById('btn-again').onclick = startGame;
+    document.getElementById('btn-play').onclick = () => startGame();
+    document.getElementById('btn-again').onclick = () => startGame();
+
+    // Resume (revisi 2026-12-05): keep the run while it is playable; offer it back after a sudden exit.
+    arcade.trackRun(() => ((mode === 'play' || mode === 'ready') && score > 0 ? {
+        score, streak, quiz_correct: quizCorrect, used_free_revive: usedFreeRevive, pipe_count: pipeCount,
+        difficulty, shield: shieldActive, slowmo: slowmoActive,
+    } : null));
+    const pending = arcade.pendingRun();
+    if (pending) {
+        arcade.askResume({ text: `Skor ${pending.score} (${(DIFFS[pending.difficulty] || DIFFS.easy).label}) masih tersimpan. Lanjut dari situ atau mulai dari awal?` })
+            .then((keep) => { if (keep) startGame(pending); });
+    }
     document.getElementById('btn-shop').onclick = document.getElementById('btn-menu-shop').onclick = document.getElementById('btn-go-shop').onclick = () => arcade.openShop();
     document.getElementById('btn-lb').onclick = document.getElementById('btn-menu-lb').onclick = document.getElementById('btn-go-lb').onclick = () => arcade.openLeaderboard();
     elMute.onclick = () => { sfx.toggleMute(); renderHUD(arcade.getState()); };

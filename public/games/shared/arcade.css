@@ -460,3 +460,35 @@ html, body {
     opacity: 0;
     transform: translate(-50%, 10px);
 }
+
+/* Resume countdown (revisi 2026-12-05) */
+.arc-countdown {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: grid;
+    place-items: center;
+    font-size: 120px;
+    font-weight: 900;
+    color: var(--sk-gold);
+    text-shadow: 0 8px 0 #b4690e, 0 18px 40px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+.arc-countdown.hidden {
+    display: none;
+}
+
+.arc-countdown.pop {
+    animation: arc-count-pop 0.6s ease-out;
+}
+
+@keyframes arc-count-pop {
+    from { transform: scale(1.6); opacity: 0; }
+    30% { opacity: 1; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arc-countdown.pop { animation: none; }
+}

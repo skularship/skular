@@ -645,7 +645,116 @@ window.SkularArcade = (function () {
             });
         }
 
+        // Resume (revisi 2026-12-05): a run in progress is kept on this device so a mentee who leaves suddenly
+        // (closes the tab, taps Keluar, switches app) can pick it up again, paused, or start a new game.
+        // The snapshot is local only: rewards still come from finishRun(), which the server caps.
+        const RUN_KEY = `skular-arcade-run:${gameSlug}`;
+        const RUN_TTL_MS = 24 * 60 * 60 * 1000;
+        let snapshotFn = null;
+        let lastSaved = 0;
+
+        function saveRun() {
+            if (!snapshotFn) return;
+            let data = null;
+            try { data = snapshotFn(); } catch { data = null; }
+            if (!data) return;
+            try {
+                localStorage.setItem(RUN_KEY, JSON.stringify({ v: 1, saved_at: Date.now(), data }));
+                lastSaved = Date.now();
+            } catch {}
+        }
+
+        function clearRun() {
+            try { localStorage.removeItem(RUN_KEY); } catch {}
+        }
+
+        function pendingRun() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(RUN_KEY) || 'null');
+                if (!raw || !raw.data || Date.now() - Number(raw.saved_at || 0) > RUN_TTL_MS) { clearRun(); return null; }
+                return raw.data;
+            } catch {
+                clearRun();
+                return null;
+            }
+        }
+
+        /**
+         * Keep a snapshot of the run while it is playable. fn returns a plain object, or null when there is
+         * nothing worth resuming (menu, game over, a revive question after a crash).
+         */
+        function trackRun(fn) {
+            snapshotFn = fn;
+            setInterval(() => { if (Date.now() - lastSaved > 1200) saveRun(); }, 1500);
+            window.addEventListener('pagehide', saveRun);
+            document.addEventListener('visibilitychange', () => { if (document.hidden) saveRun(); });
+        }
+
+        function ensureResumeModal() {
+            if (document.getElementById('arc-resume-modal')) return;
+            const wrap = document.createElement('div');
+            wrap.innerHTML = `
+                <div id="arc-resume-modal" class="arc-overlay hidden">
+                    <div class="arc-card" style="text-align:center">
+                        <span class="arc-item__perk" style="font-size:12px;padding:4px 12px">PERMAINAN TERJEDA</span>
+                        <h2 class="arc-title" id="arc-resume-title" style="margin-top:12px">Lanjut main yang tadi?</h2>
+                        <p class="arc-sub" id="arc-resume-text"></p>
+                        <div class="arc-quiz-opts" style="margin-top:16px">
+                            <button type="button" class="arc-btn arc-btn--primary" id="arc-resume-yes">Lanjutkan</button>
+                            <button type="button" class="arc-btn arc-btn--ghost" id="arc-resume-no">Main baru</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="arc-count" class="arc-countdown hidden"></div>
+            `;
+            document.body.appendChild(wrap);
+        }
+
+        /** Ask whether to continue the paused run. Resolves true (continue) or false (new game). */
+        function askResume({ title = 'Lanjut main yang tadi?', text = '' } = {}) {
+            ensureResumeModal();
+            const modal = document.getElementById('arc-resume-modal');
+            document.getElementById('arc-resume-title').textContent = title;
+            document.getElementById('arc-resume-text').textContent = text;
+            modal.classList.remove('hidden');
+            return new Promise((resolve) => {
+                const done = (keep) => {
+                    modal.classList.add('hidden');
+                    sfx.play(keep ? 'buy' : 'lane');
+                    if (!keep) clearRun();
+                    resolve(keep);
+                };
+                document.getElementById('arc-resume-yes').onclick = () => done(true);
+                document.getElementById('arc-resume-no').onclick = () => done(false);
+            });
+        }
+
+        /** Big 3-2-1 before a paused run moves again, so the mentee is ready. */
+        function countdown(from = 3) {
+            ensureResumeModal();
+            const el = document.getElementById('arc-count');
+            el.classList.remove('hidden');
+            return new Promise((resolve) => {
+                let n = from;
+                const step = () => {
+                    if (n <= 0) { el.classList.add('hidden'); resolve(); return; }
+                    el.textContent = String(n);
+                    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+                    sfx.play('lane');
+                    n--;
+                    setTimeout(step, 700);
+                };
+                step();
+            });
+        }
+
         return {
+            trackRun,
+            saveRun,
+            clearRun,
+            pendingRun,
+            askResume,
+            countdown,
             sfx,
             drawText: drawGameText,
             toast,
