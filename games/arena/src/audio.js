@@ -20,6 +20,22 @@ async function loadAll() {
   for (const [name, files] of Object.entries(manifest)) for (const f of [].concat(files.files || files)) jobs.push(
     fetch('sfx/' + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ctx.decodeAudioData(b)).then(buf => { (buffers[name] = buffers[name] || []).push(buf); }).catch(() => {}));
   await Promise.all(jobs);
+  if (wantAmbient) ambient(true);
+}
+// Suara menu/lobi ikut bunyi sejak sentuhan pertama (dulu AudioContext baru dibuat saat match dimulai).
+if (typeof document !== 'undefined') for (const ev of ['pointerdown', 'keydown', 'touchstart']) document.addEventListener(ev, () => initAudio(), { capture: true, passive: true });
+export function hasSfx(name) { return !!manifest[name]; }
+// Skill tanpa file sendiri memakai suara terdekat menurut bentuk skill-nya, bukan bunyi sintetis generik.
+export function skillSfx(S, key) {
+  const own = 'sk_' + (S.sfx || key);
+  if (hasSfx(own)) return own;
+  if (S.ult) return S.waves || S.hits ? 'volley' : S.aim === 'circle' ? 'meteor' : 'slam';
+  if (S.heal || S.shield || S.parry) return 'heal';
+  if (S.aim === 'dash') return 'sk_arka0';
+  if (S.aim === 'cone') return S.waves ? 'volley' : 'swing';
+  if (S.aim === 'line') return S.proj ? (/orb|staff|gem|frost/.test(S.ic || '') ? 'magic' : 'bow') : 'swing';
+  if (S.aim === 'circle') return S.slow || S.stun ? 'frost' : 'boom_s';
+  return 'sk_arka1';
 }
 export function SFX(name, pos) {
   if (!enabled || !ctx || ctx.state !== 'running') return;
@@ -36,8 +52,9 @@ export function SFX(name, pos) {
   }
   synth(name, vol);
 }
-let ambSrc = null, ambGain = null;
+let ambSrc = null, ambGain = null, wantAmbient = false;
 export function ambient(on) {
+  wantAmbient = !!on;
   if (!ctx) return;
   if (ambSrc) { try { ambSrc.stop(); } catch (e) {} ambSrc = null; }
   const list = buffers.ambient; if (!on || !list || !enabled) return;

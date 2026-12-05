@@ -25,3 +25,9 @@ menyentuh Koin/XP di server.
   server (`config/coins.php`). Peti dan hadiah tidak boleh mengeluarkan Koin dengan peluang acak.
 - Isi Koin hanya lewat Toko Skular (`openTopUp()`); jangan membuat jalur pembayaran di dalam game.
 - Belajar tetap jadi jeda (kuis beasiswa), bukan penghalang main.
+
+## Suara (revisi 2026-12-07)
+- AudioContext dibuat pada sentuhan/tombol pertama di mana pun (`audio.js`), jadi bunyi menu/lobi ikut keluar.
+- Skill tanpa file suara sendiri memakai `skillSfx()` (suara terdekat menurut bentuk skill), bukan bunyi sintetis.
+  Hero/skill baru: tambahkan `sfx: '...'` di `config.js` atau entri `sk_{hero}{i}` di `public/games/arena/sfx/manifest.json`.
+- Preview video galeri ada di `public/games/previews/arena.mp4`; rekam ulang bila tampilan game berubah banyak.

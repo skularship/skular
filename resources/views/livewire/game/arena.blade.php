@@ -1,49 +1,74 @@
-{{-- Skular Arena (App\Livewire\Game\Arena): the 3D battle game from public/games/arena in a frame. The game reads and
-     changes Koin Skular only through ArenaWalletController (session auth); this page shows the wallet, a full-screen
-     button and the link to top up in Toko. --}}
+{{-- Skular Arena (App\Livewire\Game\Arena, revisi 2026-12-07): the 3D battle game from public/games/arena fills the
+     whole screen (layouts.fullscreen). A small overlay holds the exit, Koin/XP, top up, and the browser full-screen
+     toggle; it folds into one button so it never covers the game HUD for long. The game reads and changes Koin
+     Skular only through ArenaWalletController (session auth). --}}
 @use('App\Support\Rupiah')
 
-<div class="mx-auto flex w-full max-w-6xl flex-col gap-3" data-test="arena-page" x-data="{ full: false }">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-            <x-actions.link-button :href="route('game.index')" wire:navigate variant="outline" icon="arrow-left" data-sfx="back">{{ __('Game') }}</x-actions.link-button>
-            <h1 class="font-display text-xl font-black text-brand-ink">{{ __('Skular Arena') }}</h1>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-            <span class="sk-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-display text-sm font-black text-brand-ink" data-test="arena-coins">
+<div
+    class="fixed inset-0 bg-navy"
+    data-test="arena-page"
+    x-data="{
+        open: true,
+        full: false,
+        toggleFull() {
+            const el = document.documentElement;
+            if (document.fullscreenElement) { document.exitFullscreen?.(); } else { el.requestFullscreen?.().catch(() => {}); }
+        },
+    }"
+    x-init="setTimeout(() => open = false, 6000); document.addEventListener('fullscreenchange', () => full = !! document.fullscreenElement)"
+>
+    <iframe
+        src="{{ asset('games/arena/index.html') }}"
+        title="{{ __('Skular Arena') }}"
+        class="block h-dvh w-screen border-0"
+        allow="fullscreen; autoplay"
+        data-sfx="none"
+        data-test="arena-frame"
+        x-on:load="$el.focus()"
+    ></iframe>
+
+    <div class="pointer-events-none fixed start-2 top-2 z-30 flex items-start gap-2 sm:start-3 sm:top-3">
+        <button
+            type="button"
+            x-on:click="open = ! open"
+            data-sfx="none"
+            class="sk-glass-dark pointer-events-auto grid size-10 place-items-center rounded-full text-white shadow-lg"
+            x-bind:aria-expanded="open.toString()"
+            aria-label="{{ __('Menu Arena') }}"
+        >
+            <x-icons.app-icon name="bars-3" class="size-5" x-show="! open" />
+            <x-icons.app-icon name="x-mark" class="size-5" x-show="open" x-cloak />
+        </button>
+
+        <div x-show="open" x-transition.opacity.scale.origin.top.left class="sk-glass-dark pointer-events-auto flex flex-wrap items-center gap-2 rounded-[18px] p-1.5 pe-2 shadow-lg">
+            <a href="{{ route('game.index') }}" wire:navigate data-sfx="back" class="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 font-display text-xs font-black text-white hover:bg-white/20">
+                <x-icons.app-icon name="arrow-left" class="size-4" /> {{ __('Keluar') }}
+            </a>
+            <span class="inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-display text-xs font-black" data-test="arena-coins">
                 <x-icons.app-icon name="currency-dollar" variant="s" class="size-4 text-honey" />
                 <span class="num">{{ number_format($state['coins'], 0, ',', '.') }}</span> {{ __('Koin') }}
             </span>
-            <span class="sk-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-display text-sm font-black text-brand-ink">
+            <span class="inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-display text-xs font-black">
                 <x-icons.app-icon name="bolt" variant="s" class="size-4 text-tangerine" />
                 <span class="num">{{ number_format($state['xp'], 0, ',', '.') }}</span> XP
             </span>
             @if (config('pricing.enabled'))
-                <x-actions.link-button :href="route('premium').'#koin'" icon="plus" data-test="arena-topup">{{ __('Isi Koin') }}</x-actions.link-button>
+                <a href="{{ route('premium').'#koin' }}" wire:navigate data-test="arena-topup" class="inline-flex h-8 items-center gap-1 rounded-full bg-honey px-3 font-display text-xs font-black text-ink">
+                    <x-icons.app-icon name="plus" class="size-3.5" /> {{ __('Isi Koin') }}
+                </a>
             @endif
+            <button type="button" x-on:click="toggleFull()" data-sfx="none" class="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 font-display text-xs font-black text-white hover:bg-white/20">
+                <x-icons.app-icon name="arrows-pointing-out" class="size-4" x-show="! full" />
+                <x-icons.app-icon name="arrows-pointing-in" class="size-4" x-show="full" x-cloak />
+                <span x-text="full ? @js(__('Keluar layar penuh')) : @js(__('Layar penuh'))"></span>
+            </button>
+            <p class="basis-full px-2 pb-0.5 text-[10px] leading-snug text-white/60">
+                {{ __('1 Koin = :rp. Main sampai selesai dapat XP (maks :n match/hari), Koin gratis maks :free/hari.', [
+                    'rp' => Rupiah::format($rupiah_per_coin),
+                    'n' => (int) config('coins.arena.xp_matches_per_day', 5),
+                    'free' => (int) config('coins.arena.daily_free_coins', 60),
+                ]) }}
+            </p>
         </div>
     </div>
-
-    <div class="relative overflow-hidden rounded-[22px] border-2 border-brand-line bg-navy" x-bind:class="full ? 'fixed inset-0 z-50 rounded-none border-0' : ''">
-        <iframe
-            src="{{ asset('games/arena/index.html') }}"
-            title="{{ __('Skular Arena') }}"
-            class="block h-[calc(100dvh-11rem)] min-h-[26rem] w-full"
-            x-bind:class="full ? 'h-dvh' : ''"
-            allow="fullscreen; autoplay"
-            data-sfx="none"
-            data-test="arena-frame"
-        ></iframe>
-        <button type="button" x-on:click="full = ! full" data-sfx="none"
-            class="sk-glass-dark absolute end-3 bottom-3 rounded-full px-3 py-1.5 font-display text-xs font-black text-white"
-            x-text="full ? @js(__('Tutup layar penuh')) : @js(__('Layar penuh'))"></button>
-    </div>
-
-    <p class="text-xs text-zinc-500">
-        {{ __('1 Koin = :rp. Koin dipakai untuk skin, peti, dan pass di Arena. Main sampai selesai dapat XP Skular (maks :n match per hari). Hadiah Koin gratis dari game maks :free Koin per hari.', [
-            'rp' => Rupiah::format($rupiah_per_coin),
-            'n' => (int) config('coins.arena.xp_matches_per_day', 5),
-            'free' => (int) config('coins.arena.daily_free_coins', 60),
-        ]) }}
-    </p>
 </div>

@@ -4,7 +4,7 @@ import { G, dist, dealDamage, heal, slow, stun, enemiesIn, targetable, moveTowar
 import { S as SET } from './settings.js';
 import { slide, blocked } from './nav.js';
 import * as FX from './fx.js';
-import { SFX } from './audio.js';
+import { SFX, skillSfx } from './audio.js';
 
 export const skillOf = (u, i) => u.lordForm ? LORD_SK[i] : u.car ? CAR_SK[i] : HEROES[u.hid].sk[i];
 export function skillReady(u, i) {
@@ -83,7 +83,7 @@ export function castSkill(u, i, aim) {
   const dmg = power(u, S, i), col = HEROES[u.hid].col;
   u.lastCast = { i, t: G.t, x: A.x, z: A.z };
   const key = u.lordForm ? 'lord' + i : u.car ? 'car' + i : u.hid + i; CUR = S; const n0 = G.objs.length;
-  SFX('sk_' + (S.sfx || key), u);
+  SFX(skillSfx(S, key), u);
   switch (key) {
     case 'arka0': u.dash = { dx: A.dx, dz: A.dz, left: S.range, spd: 32, w: S.w, hit: new Set(), dmg, i }; FX.dashStart(u, col, A.dx, A.dz, S.range); break;
     case 'arka1': {

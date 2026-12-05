@@ -6,14 +6,16 @@ use App\Contracts\ArenaServiceInterface;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
  * Skular Arena (route game.arena, revisi 2026-12-06): the original 3D battle game built from games/arena and served
- * from public/games/arena, shown in a frame inside the app. The game talks to ArenaWalletController for Koin Skular
- * and XP; this page only shows the wallet and the frame.
+ * from public/games/arena, shown full screen (revisi 2026-12-07: no app shell, no embedded card). The game talks to
+ * ArenaWalletController for Koin Skular and XP; this page only adds a small exit/wallet overlay.
  */
+#[Layout('layouts.fullscreen')]
 #[Title('Skular Arena')]
 class Arena extends Component
 {
