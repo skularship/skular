@@ -50,7 +50,12 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     /**
      * Words in a same-site link (address or text) that mark a page worth reading as a second source.
      */
-    private const SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'berkas', 'dokumen', 'document', 'panduan', 'pedoman', 'juknis', 'guide', 'faq', 'how-to-apply', 'cara-daftar', 'pendaftaran', 'registration', 'apply', 'ketentuan'];
+    private const SUBPAGE_HINTS = ['kebijakan-umum', 'persyaratan', 'syarat', 'requirement', 'eligib', 'berkas', 'dokumen', 'document', 'panduan', 'pedoman', 'juknis', 'guide', 'faq', 'how-to-apply', 'cara-daftar', 'pendaftaran', 'registration', 'apply', 'ketentuan'];
+
+    /**
+     * Sub-page words that point at the requirements themselves (ranked above generic registration pages).
+     */
+    private const STRONG_SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'who-can-apply', 'berkas', 'dokumen', 'document', 'kebijakan-umum', 'ketentuan'];
 
     /**
      * Words that mark a line of a source as relevant for berkas and stages (the prompt keeps these lines first).
@@ -317,7 +322,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             return ['', [], false, ''];
         }
 
-        $html = mb_substr($response->body(), 0, 600000);
+        // Revisi 2026-12-05 malam: strip scripts and styles on the whole page first. Cutting first left a huge
+        // inline <style> unclosed (LPDP, ~700 KB), so its CSS was read as page text.
+        $html = $this->withoutCode(substr($response->body(), 0, 4000000));
         $links = $this->fileLinks($html, $url);
         $text = $this->plainText($html);
 
@@ -341,12 +348,17 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
         preg_match_all('#<a\s[^>]*href=["\']([^"\'\#]+)["\'][^>]*>(.*?)</a>#is', $html, $matches, PREG_SET_ORDER);
 
-        $urls = [];
+        // Revisi 2026-12-05 malam: candidates are ranked, not taken in page order: a page in the same section of the
+        // site (e.g. /scholarships/who-can-apply under /scholarships/) and a requirement-like name come first, so a
+        // sibling programme (/fellowships/...) or a generic page does not take the slot.
+        $section = rtrim((string) preg_replace('#/[^/]*$#', '/', mb_strtolower((string) parse_url($this->withoutLanguage($base), PHP_URL_PATH))), '/').'/';
+        $candidates = [];
 
-        foreach ($matches as $match) {
+        foreach ($matches as $order => $match) {
             $url = $this->absoluteUrl(trim(html_entity_decode($match[1])), $base);
 
-            if ($url === null || $this->sameUrl($url, $base) || in_array($url, $urls, true)) {
+            // The same page in another language (/en/..., /id/...) adds tokens, not facts.
+            if ($url === null || $this->sameUrl($url, $base) || isset($candidates[$url]) || $this->sameUrl($this->withoutLanguage($url), $this->withoutLanguage($base))) {
                 continue;
             }
 
@@ -355,15 +367,33 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             if (mb_strtolower((string) parse_url($url, PHP_URL_HOST)) !== $host
                 || preg_match('/\.(pdf|docx?|xlsx?|pptx?|zip|rar|jpe?g|png|gif|webp|mp4)$/', $path) === 1
-                || ! array_any(self::SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint))
-                || ! $this->isPublicUrl($url)) {
+                || preg_match('/(privasi|privacy|cookie|login|masuk|register-account)/', $path) === 1
+                || ! array_any(self::SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint))) {
                 continue;
             }
 
-            $urls[] = $url;
+            $strong = array_any(self::STRONG_SUBPAGE_HINTS, fn (string $hint): bool => str_contains($haystack, $hint));
+            $candidate_path = mb_strtolower((string) parse_url($this->withoutLanguage($url), PHP_URL_PATH));
+            $same_section = $section !== '/' && str_starts_with($candidate_path, $section);
 
+            // Deeper pages in another section belong to another programme of the same site.
+            if ($section !== '/' && ! $same_section && substr_count(trim($candidate_path, '/'), '/') > 0) {
+                continue;
+            }
+
+            $candidates[$url] = [($same_section ? 3 : 0) + ($strong ? 2 : 0), -$order];
+        }
+
+        uasort($candidates, fn (array $a, array $b): int => $b <=> $a);
+        $urls = [];
+
+        foreach (array_keys($candidates) as $url) {
             if (count($urls) >= $limit) {
                 break;
+            }
+
+            if ($this->isPublicUrl($url)) {
+                $urls[] = $url;
             }
         }
 
@@ -393,7 +423,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 continue;
             }
 
-            $text = $this->plainText(mb_substr($response->body(), 0, 400000));
+            $text = $this->plainText($this->withoutCode(substr($response->body(), 0, 4000000)));
 
             if ($text !== '') {
                 $pages[] = [
@@ -408,6 +438,20 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     }
 
     /**
+     * The page without scripts, styles, comments and drop-down option lists (a country picker is not content), also
+     * an unclosed script/style at the end, at most 600 KB.
+     */
+    private function withoutCode(string $html): string
+    {
+        foreach (['#<(script|style|noscript|template|select|datalist)\b[^>]*>.*?</\1\s*>#is', '#<!--.*?-->#s', '#<(script|style)\b.*$#is'] as $pattern) {
+            // A regex limit on a huge page returns null: keep the page as it was rather than lose it.
+            $html = preg_replace($pattern, ' ', $html) ?? $html;
+        }
+
+        return mb_substr($html, 0, 600000);
+    }
+
+    /**
      * Readable text of an HTML page (scripts, styles, menus and footers dropped).
      */
     private function plainText(string $html): string
@@ -415,6 +459,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $text = (string) preg_replace('#<(script|style|noscript|svg|nav|footer)[^>]*>.*?</\1>#is', ' ', $html);
         $text = html_entity_decode(strip_tags((string) preg_replace('#<(br|/p|/li|/h\d|/tr|/div)[^>]*>#i', "\n", $text)), ENT_QUOTES | ENT_HTML5);
         $text = (string) preg_replace('/[ \t\x{00A0}]+/u', ' ', $text);
+        // Cookie banners repeat on every page and never hold a requirement.
+        $text = (string) preg_replace('/^.*cookie.*$/mi', '', $text);
 
         return trim((string) preg_replace('/\n\s*\n+/u', "\n", $text));
     }
@@ -786,6 +832,14 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $text = mb_strtolower(str_replace(['“', '”', '‘', '’'], ['"', '"', "'", "'"], $text));
 
         return trim((string) preg_replace('/\s+/u', ' ', $text));
+    }
+
+    /**
+     * The address without a leading two-letter language segment (/en/, /id/).
+     */
+    private function withoutLanguage(string $url): string
+    {
+        return (string) preg_replace('#^(https?://[^/]+)/[a-z]{2}(?=/|$)#i', '$1', $url);
     }
 
     /**

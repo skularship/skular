@@ -143,6 +143,22 @@ test('only the relevant lines of a long page are sent to the AI', function () {
         && mb_strlen($prompt->prompt) < 3000);
 });
 
+test('a huge inline style, a country picker and the same page in another language never reach the AI', function () {
+    $css = '<style>'.str_repeat('.ant-input{display:none}', 30000).'</style>';
+    Http::fake([
+        '93.184.215.16/*' => Http::response('<html><head>'.$css.'</head><body><p>Persyaratan: unggah ijazah.</p><select><option>Afghanistan</option><option>Albania</option></select><a href="/en/beasiswa">English</a></body></html>', 200, ['Content-Type' => 'text/html']),
+    ]);
+    ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.16/beasiswa']);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+
+    ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Persyaratan: unggah ijazah.')
+        && ! str_contains($prompt->prompt, 'ant-input')
+        && ! str_contains($prompt->prompt, 'Afghanistan')
+        && ! str_contains($prompt->prompt, '<sumber id="S2"'));
+});
+
 test('when the AI finds nothing at all the mentee can search again instead of a guessed list', function () {
     $research = fakeResearch();
     $research['documents'] = [];
