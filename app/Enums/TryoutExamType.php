@@ -6,8 +6,9 @@ use App\Enums\Concerns\HasSelectOptions;
 use Filament\Support\Contracts\HasLabel;
 
 /**
- * Exam a Try Out simulates: IELTS Academic, TOEFL iBT (format 2026, band 1-6) and the digital SAT (Reading and
- * Writing + Math, 400-1600). An exam is offered only while config('tryout.enabled_exam_types') lists it.
+ * Exam a Try Out simulates: IELTS Academic, TOEFL iBT (format 2026, band 1-6), the digital SAT (Reading and
+ * Writing + Math, 400-1600), TOEFL ITP (310-677) and Tes Bakat Skolastik (gaya seleksi LPDP, skor 0-100 per subtes).
+ * An exam is offered only while config('tryout.enabled_exam_types') lists it.
  */
 enum TryoutExamType: string implements HasLabel
 {
@@ -16,6 +17,8 @@ enum TryoutExamType: string implements HasLabel
     case Ielts = 'ielts';
     case Toefl = 'toefl';
     case Sat = 'sat';
+    case ToeflItp = 'toefl_itp';
+    case Tbs = 'tbs';
 
     /**
      * Get the label shown to mentees and admins.
@@ -26,6 +29,8 @@ enum TryoutExamType: string implements HasLabel
             self::Ielts => 'IELTS Academic',
             self::Toefl => 'TOEFL iBT',
             self::Sat => 'SAT',
+            self::ToeflItp => 'TOEFL ITP',
+            self::Tbs => 'Tes Bakat Skolastik',
         };
     }
 
@@ -68,6 +73,8 @@ enum TryoutExamType: string implements HasLabel
             self::Ielts => [TryoutSkill::Listening, TryoutSkill::Reading, TryoutSkill::Writing, TryoutSkill::Speaking],
             self::Toefl => [TryoutSkill::Reading, TryoutSkill::Listening, TryoutSkill::Writing, TryoutSkill::Speaking],
             self::Sat => [TryoutSkill::Reading, TryoutSkill::Math],
+            self::ToeflItp => [TryoutSkill::Listening, TryoutSkill::Structure, TryoutSkill::Reading],
+            self::Tbs => [TryoutSkill::Verbal, TryoutSkill::Quantitative, TryoutSkill::Reasoning],
         };
     }
 
@@ -80,6 +87,8 @@ enum TryoutExamType: string implements HasLabel
             self::Ielts => 'IELTS',
             self::Toefl => 'TOEFL',
             self::Sat => 'SAT',
+            self::ToeflItp => 'TOEFL ITP',
+            self::Tbs => 'TBS',
         };
     }
 
@@ -90,7 +99,7 @@ enum TryoutExamType: string implements HasLabel
     {
         return match ($this) {
             self::Ielts, self::Toefl => 'band',
-            self::Sat => 'skor',
+            self::Sat, self::ToeflItp, self::Tbs => 'skor',
         };
     }
 }

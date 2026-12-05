@@ -24,7 +24,7 @@ class TryoutScoringService implements TryoutScoringServiceInterface
      * @param  array<int, TryoutScoringStrategyInterface>  $strategies  Every registered strategy.
      */
     public function __construct(
-        private readonly array $strategies = [new IeltsScoringStrategy, new ToeflScoringStrategy, new SatScoringStrategy],
+        private readonly array $strategies = [new IeltsScoringStrategy, new ToeflScoringStrategy, new SatScoringStrategy, new ToeflItpScoringStrategy, new TbsScoringStrategy],
     ) {}
 
     /**

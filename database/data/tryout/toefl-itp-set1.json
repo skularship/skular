@@ -1,0 +1,2990 @@
+{
+ "tryout": {
+  "code": "ITP-SET1",
+  "exam_type": "toefl_itp",
+  "title": "TOEFL ITP · Set 1 (Full Test)",
+  "slug": "toefl-itp-set-1",
+  "description": "Simulasi lengkap TOEFL ITP Level 1: Listening 50 soal, Structure and Written Expression 40 soal, Reading 50 soal. Skor estimasi 310-677 dengan pembahasan bahasa Indonesia.",
+  "instructions": "Seperti ujian asli: di Listening pertanyaan dibacakan di audio dan audio tidak diulang. Siapkan headset.",
+  "ordering": 4
+ },
+ "sections": [
+  {
+   "skill": "listening",
+   "duration_seconds": 2100,
+   "question_count": 50,
+   "questions_per_unit": 30,
+   "units": [
+    "IT1-LA",
+    "IT1-LB1",
+    "IT1-LB2",
+    "IT1-LC1",
+    "IT1-LC2",
+    "IT1-LC3"
+   ],
+   "instructions": "Part A 30 percakapan pendek, Part B 2 percakapan panjang, Part C 3 talk. Pertanyaan hanya dibacakan sekali."
+  },
+  {
+   "skill": "structure",
+   "duration_seconds": 1500,
+   "question_count": 40,
+   "questions_per_unit": 25,
+   "units": [
+    "IT1-S1",
+    "IT1-S2"
+   ],
+   "instructions": "Soal 1-15 lengkapi kalimat, soal 16-40 temukan bagian yang salah."
+  },
+  {
+   "skill": "reading",
+   "duration_seconds": 3300,
+   "question_count": 50,
+   "questions_per_unit": 10,
+   "units": [
+    "IT1-R1",
+    "IT1-R2",
+    "IT1-R3",
+    "IT1-R4",
+    "IT1-R5"
+   ],
+   "instructions": "5 teks, masing-masing 10 soal."
+  }
+ ],
+ "units": [
+  {
+   "code": "IT1-LA",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part A · Short conversations (1-30)",
+   "status": "published",
+   "transcript": "NARRATOR: Part A. Directions: In Part A you will hear short conversations between two people. After each conversation, you will hear a question about the conversation. The conversations and questions will not be repeated. After you hear a question, read the four possible answers and choose the best answer.\nNARRATOR: Number 1.\nWOMAN: I can't believe how long the line is at the cafeteria today.\nMAN: Why don't we just grab something from the vending machine instead?\nNARRATOR: What does the man suggest?\nNARRATOR: Number 2.\nMAN: Have you finished the reading for Professor Hall's class?\nWOMAN: I've barely started.\nNARRATOR: What does the woman mean?\nNARRATOR: Number 3.\nWOMAN: Could you lend me your notes from yesterday's lecture?\nMAN: I would if I hadn't left them at home.\nNARRATOR: What does the man imply?\nNARRATOR: Number 4.\nMAN: The bookstore is out of the textbook for chemistry.\nWOMAN: You might try the library. They usually keep a copy on reserve.\nNARRATOR: What does the woman suggest?\nNARRATOR: Number 5.\nWOMAN: Did you enjoy the concert last night?\nMAN: I wish I had stayed home.\nNARRATOR: What does the man mean?\nNARRATOR: Number 6.\nMAN: I'm thinking of taking five courses next semester.\nWOMAN: Isn't that a bit much, with your part-time job?\nNARRATOR: What does the woman imply?\nNARRATOR: Number 7.\nWOMAN: The heater in my apartment broke again.\nMAN: You should have the landlord take care of it this time.\nNARRATOR: What does the man suggest?\nNARRATOR: Number 8.\nMAN: Did Susan get the scholarship?\nWOMAN: Not only did she get it, but she also got a research grant.\nNARRATOR: What do we learn about Susan?\nNARRATOR: Number 9.\nWOMAN: I'm going to the post office. Do you need anything?\nMAN: Now that you mention it, could you pick up some stamps for me?\nNARRATOR: What does the man want?\nNARRATOR: Number 10.\nMAN: This math problem is impossible.\nWOMAN: Why don't you ask Jim? He's a whiz at math.\nNARRATOR: What does the woman say about Jim?\nNARRATOR: Number 11.\nWOMAN: Are you coming to the study group tonight?\nMAN: I wouldn't miss it for the world.\nNARRATOR: What does the man mean?\nNARRATOR: Number 12.\nMAN: The professor postponed the exam until next Friday.\nWOMAN: That's a relief. I need all the time I can get.\nNARRATOR: How does the woman feel?\nNARRATOR: Number 13.\nWOMAN: How was the job interview?\nMAN: It couldn't have gone better.\nNARRATOR: What does the man mean?\nNARRATOR: Number 14.\nMAN: Do you know where the biology lab is?\nWOMAN: It's in the basement of Taylor Hall, next to the elevators.\nNARRATOR: Where is the biology lab?\nNARRATOR: Number 15.\nWOMAN: I heard the museum is free on Sundays.\nMAN: It used to be, but they started charging last year.\nNARRATOR: What does the man say about the museum?\nNARRATOR: Number 16.\nMAN: Would you mind closing the window? It's getting cold.\nWOMAN: Not at all.\nNARRATOR: What will the woman probably do?\nNARRATOR: Number 17.\nWOMAN: I can't decide whether to major in history or economics.\nMAN: Why not talk to an advisor before you make up your mind?\nNARRATOR: What does the man suggest?\nNARRATOR: Number 18.\nMAN: The bus is late again.\nWOMAN: It's always late when it rains.\nNARRATOR: What does the woman imply?\nNARRATOR: Number 19.\nWOMAN: Did you remember to call the dentist?\nMAN: Oh no, it completely slipped my mind.\nNARRATOR: What does the man mean?\nNARRATOR: Number 20.\nMAN: Is Professor Lee's class difficult?\nWOMAN: Only if you don't keep up with the reading.\nNARRATOR: What does the woman mean?\nNARRATOR: Number 21.\nWOMAN: I'd like to buy this jacket, but it's a little too expensive.\nMAN: Wait until next week. Everything will be thirty percent off.\nNARRATOR: What does the man suggest?\nNARRATOR: Number 22.\nMAN: Have you seen my calculator?\nWOMAN: Isn't that it under your notebook?\nNARRATOR: What does the woman imply?\nNARRATOR: Number 23.\nWOMAN: The library closes at ten, doesn't it?\nMAN: On weekdays, yes, but on weekends it closes at six.\nNARRATOR: What does the man say?\nNARRATOR: Number 24.\nMAN: I've been trying to reach Tom all day.\nWOMAN: He's out of town until Thursday.\nNARRATOR: What does the woman say about Tom?\nNARRATOR: Number 25.\nWOMAN: That was the best lecture I've heard all year.\nMAN: You can say that again.\nNARRATOR: What does the man mean?\nNARRATOR: Number 26.\nMAN: Should I bring anything to the party?\nWOMAN: Just bring yourself.\nNARRATOR: What does the woman mean?\nNARRATOR: Number 27.\nWOMAN: My car wouldn't start this morning.\nMAN: So that's why you were late for class.\nNARRATOR: What does the man imply?\nNARRATOR: Number 28.\nMAN: Are you going to apply for the summer internship?\nWOMAN: I would if the deadline weren't tomorrow.\nNARRATOR: What does the woman imply?\nNARRATOR: Number 29.\nWOMAN: I'm exhausted. I've been studying since six this morning.\nMAN: Maybe you should take a break and get some fresh air.\nNARRATOR: What does the man suggest?\nNARRATOR: Number 30.\nMAN: Did you hand in the report?\nWOMAN: I'm still waiting for Mark to send me his section.\nNARRATOR: Why hasn't the woman submitted the report?\nNARRATOR: This is the end of Part A."
+  },
+  {
+   "code": "IT1-LB1",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part B · Conversation 1 (31-34)",
+   "status": "published",
+   "transcript": "NARRATOR: Part B. Directions: In this part of the test, you will hear longer conversations. After each conversation, you will hear several questions. Questions 31 through 34. Listen to a conversation between two students.\nMAN: Hi Lisa, are you going on the geology field trip this Saturday?\nWOMAN: I signed up, but I'm not sure what to bring. Do you know?\nMAN: Professor Grant said we need hiking boots, a notebook, and a hand lens for looking at rocks. Oh, and lunch, because we won't be back until five.\nWOMAN: Five? I thought it was a half-day trip.\nMAN: It used to be, but this year we're visiting two sites. In the morning we'll look at the river canyon, and after lunch we'll drive to an old quarry.\nWOMAN: A quarry? What will we do there?\nMAN: We're supposed to collect samples of limestone and look for fossils. The professor said the quarry is full of shells from an ancient sea.\nWOMAN: That sounds interesting. How are we getting there?\nMAN: The department is providing a bus. It leaves from the parking lot behind the science building at seven thirty.\nWOMAN: Seven thirty on a Saturday! Well, I guess I'll go to bed early on Friday.\nNARRATOR: Question 31. What are the speakers mainly discussing?\nNARRATOR: Question 32. Why will the trip last longer this year?\nNARRATOR: Question 33. What will the students look for at the quarry?\nNARRATOR: Question 34. Where will the bus leave from?"
+  },
+  {
+   "code": "IT1-LB2",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part B · Conversation 2 (35-38)",
+   "status": "published",
+   "transcript": "NARRATOR: Questions 35 through 38. Listen to a conversation between a student and a professor.\nMAN: Professor Diaz, do you have a minute? I wanted to talk about my research paper.\nWOMAN: Of course, Kevin. Have you chosen a topic?\nMAN: I was thinking of writing about the history of the internet.\nWOMAN: That's a very broad topic. You could write a whole book on it. You need to narrow it down.\nMAN: Maybe I could focus on how the internet changed education?\nWOMAN: Still quite broad. What about one specific change, like the growth of online courses in the last ten years?\nMAN: That's a good idea. I actually took an online course last summer.\nWOMAN: Then you could use your own experience as an example. Just make sure most of your sources are academic journals, not websites.\nMAN: How many sources do we need?\nWOMAN: At least eight, and the paper should be about fifteen pages. Bring me an outline by next Wednesday so I can check that you're on the right track.\nNARRATOR: Question 35. Why does the student go to see the professor?\nNARRATOR: Question 36. What does the professor say about his first topic?\nNARRATOR: Question 37. What kind of sources should the student mostly use?\nNARRATOR: Question 38. What must the student do by next Wednesday?"
+  },
+  {
+   "code": "IT1-LC1",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part C · Talk 1 (39-42)",
+   "status": "published",
+   "transcript": "NARRATOR: Part C. Directions: In this part of the test, you will hear several talks. After each talk, you will hear some questions. Questions 39 through 42. Listen to part of a lecture in a biology class.\nMAN: Today I'd like to talk about the monarch butterfly and its remarkable migration. Every autumn, millions of monarchs in Canada and the northern United States fly south to central Mexico, a journey of up to four thousand kilometers.\nMAN: What makes this migration so unusual is that no single butterfly completes the round trip. The butterflies that fly south in autumn are born at the end of summer and live for about eight months, much longer than the summer generations, which live only a few weeks.\nMAN: They spend the winter clustered together on fir trees in the mountains of Mexico. In spring, they begin flying north, lay eggs on milkweed plants, and die. It takes three or four generations to reach Canada again.\nMAN: Scientists believe the butterflies use the position of the sun to find their direction, and on cloudy days they may use the earth's magnetic field. Sadly, monarch numbers have fallen in recent decades, mainly because milkweed, the only plant their caterpillars eat, has been disappearing from farmland.\nNARRATOR: Question 39. What is the talk mainly about?\nNARRATOR: Question 40. What is unusual about the migration?\nNARRATOR: Question 41. How long do the butterflies born at the end of summer live?\nNARRATOR: Question 42. According to the speaker, why have monarch numbers fallen?"
+  },
+  {
+   "code": "IT1-LC2",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part C · Talk 2 (43-46)",
+   "status": "published",
+   "transcript": "NARRATOR: Questions 43 through 46. Listen to a talk given at a student orientation.\nWOMAN: Good afternoon, and welcome to the Writing Center orientation. I'm Rachel, one of the peer tutors. The Writing Center is located on the second floor of the library, and it's open from nine in the morning to eight in the evening, Monday through Thursday, and until five on Fridays.\nWOMAN: Our service is free for all students. You can make an appointment online, and each session lasts forty-five minutes. Please bring a printed copy of your assignment and the instructions from your professor.\nWOMAN: One thing I want to make clear: tutors will not edit or correct your paper for you. Instead, we'll help you organize your ideas, strengthen your arguments, and learn to find your own mistakes.\nWOMAN: We also run free workshops every Tuesday afternoon on topics such as citing sources and writing strong introductions. If you can't come in person, you can also book an online session by video.\nNARRATOR: Question 43. Where is the Writing Center?\nNARRATOR: Question 44. How long is each session?\nNARRATOR: Question 45. What will the tutors NOT do?\nNARRATOR: Question 46. When are the workshops held?"
+  },
+  {
+   "code": "IT1-LC3",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part C · Talk 3 (47-50)",
+   "status": "published",
+   "transcript": "NARRATOR: Questions 47 through 50. Listen to part of a lecture in an economics class.\nMAN: In today's class, we'll look at the origins of paper money. For thousands of years, people used coins made of metals such as gold, silver, and copper. But coins were heavy, and carrying large amounts was difficult and dangerous for merchants.\nMAN: The first true paper money appeared in China during the Song dynasty, around the eleventh century. At first, merchants left their heavy coins with trusted shops and received paper receipts, which they could exchange later. Eventually, the government took over and began printing official notes.\nMAN: When the explorer Marco Polo visited China in the thirteenth century, he was amazed that people accepted paper in exchange for goods. Europe did not use paper money widely until several hundred years later.\nMAN: However, paper money brought a new problem. When governments printed too many notes, prices rose quickly, a situation we now call inflation.\nNARRATOR: Question 47. What is the lecture mainly about?\nNARRATOR: Question 48. Why did merchants want an alternative to coins?\nNARRATOR: Question 49. Where did paper money first appear?\nNARRATOR: Question 50. What problem did printing too many notes cause?\nNARRATOR: This is the end of the Listening Comprehension section."
+  },
+  {
+   "code": "IT1-S1",
+   "exam_type": "toefl_itp",
+   "skill": "structure",
+   "title": "Structure · Petunjuk",
+   "status": "published",
+   "passage": "# Structure (soal 1-15)\n\nPilih kata atau frasa yang **melengkapi kalimat** dengan benar."
+  },
+  {
+   "code": "IT1-S2",
+   "exam_type": "toefl_itp",
+   "skill": "structure",
+   "title": "Written Expression · Petunjuk",
+   "status": "published",
+   "passage": "# Written Expression (soal 16-40)\n\nSetiap kalimat punya empat bagian bertanda **[A] [B] [C] [D]**. Pilih bagian yang **SALAH** dan harus diperbaiki agar kalimat benar."
+  },
+  {
+   "code": "IT1-R1",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 1",
+   "status": "published",
+   "passage": "# Passage 1 · Mangrove forests\n\nMangroves are trees that grow in salty water along tropical coastlines. Few plants can survive in such conditions, but mangroves have developed several remarkable adaptations. Some species filter salt through their roots, while others store it in older leaves, which later fall off. Many mangroves also have roots that rise above the mud like pencils. These roots allow the trees to breathe, because the mud in which they grow contains very little oxygen.\n\nMangrove forests are extremely valuable to coastal communities. Their dense roots slow down waves and reduce the damage caused by storms. After the Indian Ocean tsunami of 2004, villages protected by healthy mangroves generally suffered less damage than those without them. The roots also trap soil, which prevents coastlines from being washed away.\n\nIn addition, mangroves serve as nurseries for many kinds of fish, crabs, and shrimp. Young animals hide among the roots, where large predators cannot easily reach them. As a result, fishing communities near mangroves often catch more fish than those in other areas.\n\nMangroves also store large amounts of carbon, mostly in the soil beneath them. Some studies suggest that a hectare of mangrove forest can store several times more carbon than a hectare of tropical rainforest. Unfortunately, mangroves have been cleared in many countries to make room for shrimp farms, hotels, and ports. Indonesia, which has the largest area of mangroves in the world, has started large replanting programs to restore what has been lost."
+  },
+  {
+   "code": "IT1-R2",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 2",
+   "status": "published",
+   "passage": "# Passage 2 · The first hot-air balloon flights\n\nIn 1783, two French brothers, Joseph-Michel and Jacques-Étienne Montgolfier, astonished the world by sending a balloon into the sky. The brothers came from a family of paper makers, and they had noticed that paper bags rose when they were filled with hot air from a fire. They believed, incorrectly, that the smoke itself contained a special gas that made objects rise.\n\nTheir first public demonstration took place in June 1783 in the town of Annonay. The balloon, made of cloth lined with paper, rose to a height of about two thousand meters and stayed in the air for around ten minutes. News of the event spread quickly, and the brothers were invited to Paris to show their invention to King Louis XVI.\n\nIn September of the same year, they launched a balloon at Versailles carrying three passengers: a sheep, a duck, and a rooster. The animals landed safely after a flight of about eight minutes, proving that living creatures could survive at height. Two months later, in November 1783, two men made the first free flight in a hot-air balloon over Paris. They traveled about nine kilometers in roughly twenty-five minutes, feeding the fire with straw to keep the air hot.\n\nBallooning quickly became fashionable. Scientists used balloons to study the atmosphere, and later, armies used them to observe enemy positions. Today, hot-air balloons are used mainly for sport and tourism, but they remain a reminder of the first time humans left the ground."
+  },
+  {
+   "code": "IT1-R3",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 3",
+   "status": "published",
+   "passage": "# Passage 3 · Why we yawn\n\nAlmost every animal with a backbone yawns, from fish to elephants, yet scientists still do not fully agree on why. For many years, the most popular explanation was that yawning brings more oxygen into the body. However, experiments in the 1980s showed that people did not yawn more when they breathed air with less oxygen, nor did they yawn less when they were given extra oxygen. This theory has therefore been largely abandoned.\n\nA more recent idea is that yawning helps to cool the brain. When we yawn, we take in a large amount of air and stretch the jaw, which increases blood flow to the head. Supporters of this theory point out that people yawn more often in moderate temperatures than in very hot or very cold conditions. In hot weather, the air is too warm to cool the brain, and in cold weather, cooling is not necessary.\n\nYawning is also contagious. Seeing, hearing, or even reading about yawning can make a person yawn. Interestingly, contagious yawning appears to be linked to empathy, the ability to understand the feelings of others. People are more likely to yawn after a family member or friend yawns than after a stranger does. Young children under the age of about four rarely catch yawns, which some researchers believe is because their social skills are still developing.\n\nWhatever its purpose, yawning is clearly an ancient behavior. Researchers have observed it even in babies before they are born."
+  },
+  {
+   "code": "IT1-R4",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 4",
+   "status": "published",
+   "passage": "# Passage 4 · Tides\n\nAnyone who has spent a day at the beach has noticed that the level of the sea rises and falls. These regular changes are called tides. Most coastlines experience two high tides and two low tides approximately every twenty-four hours and fifty minutes.\n\nTides are caused mainly by the gravitational pull of the moon. The moon pulls on the earth's oceans, causing the water on the side of the earth facing the moon to bulge outward. At the same time, a second bulge forms on the opposite side of the earth. As the earth rotates, each coastline passes through both bulges, which explains why there are two high tides each day.\n\nThe sun also affects the tides, although its influence is less than half that of the moon because it is so much farther away. When the sun, the moon, and the earth are in a straight line, during the full moon and the new moon, their forces combine to produce especially high and low tides, known as spring tides. The name has nothing to do with the season; it comes from the idea of the water \"springing up.\" When the sun and the moon are at right angles to each other, their forces partly cancel out, producing smaller tides called neap tides.\n\nThe shape of the coastline also matters. In narrow bays, the water can be squeezed upward, creating very large tides. The Bay of Fundy in Canada has the highest tides in the world, with a difference of up to sixteen meters between high and low water."
+  },
+  {
+   "code": "IT1-R5",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 5",
+   "status": "published",
+   "passage": "# Passage 5 · The origins of the public library\n\nLibraries have existed for thousands of years, but for most of history they were not open to everyone. Ancient libraries, such as the famous library of Alexandria, were used mainly by scholars, priests, and government officials. In medieval Europe, books were copied by hand in monasteries and were so valuable that they were often chained to the shelves.\n\nThe invention of the printing press in the fifteenth century made books much cheaper, but most people still could not afford to buy many of them. In the eighteenth century, \"subscription libraries\" became popular in Britain and North America. Members paid a yearly fee and could borrow books from a shared collection. Benjamin Franklin helped to found one of the first of these in Philadelphia in 1731.\n\nThe modern public library, free and open to all, developed in the nineteenth century. In Britain, the Public Libraries Act of 1850 allowed towns to use local taxes to build libraries. Supporters argued that libraries would encourage working people to educate themselves and would offer a better alternative to spending evenings in bars. In the United States, the businessman Andrew Carnegie gave money to build more than 1,600 public libraries, on the condition that local towns paid for books and staff.\n\nToday, public libraries offer much more than books. Many provide free internet access, language classes, and spaces where people can study or meet. In this way, they continue the nineteenth-century idea that knowledge should be available to everyone."
+  }
+ ],
+ "questions": [
+  {
+   "id": "IT1-L01",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 1\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man suggest?\" \"Why don't we ...?\" adalah pola saran. Ia menyarankan mengambil makanan dari vending machine.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Getting food from a machine",
+    "Waiting in line a little longer",
+    "Eating at a restaurant downtown",
+    "Skipping lunch today"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L02",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 2\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman mean?\" \"Barely\" = hampir tidak. \"I've barely started\" artinya baru sedikit sekali yang dibaca.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "She has finished the reading.",
+    "She started the class late.",
+    "She does not like Professor Hall.",
+    "She has done very little of the reading."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L03",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 3\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man imply?\" Kalimat pengandaian \"I would if I hadn't left them at home\" berarti kenyataannya catatan tertinggal di rumah, jadi tidak bisa dipinjamkan sekarang.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He will lend her the notes now.",
+    "He did not attend the lecture.",
+    "He does not have the notes with him.",
+    "He never takes notes."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L04",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 4\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman suggest?\" \"You might try the library\" = saran mencoba ke perpustakaan.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Buying the book online",
+    "Checking the library",
+    "Dropping the chemistry course",
+    "Borrowing her book"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L05",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 5\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" \"I wish I had stayed home\" = menyesal datang. Ia datang, tapi tidak menikmatinya. Pilihan B dan C pengecoh kata \"stayed home\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "He did not enjoy the concert.",
+    "He did not go to the concert.",
+    "He stayed home all night.",
+    "He wants to go again."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L06",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 6\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman imply?\" Pertanyaan negatif \"Isn't that a bit much ...?\" menyiratkan pendapat: lima mata kuliah terlalu berat bersama kerja paruh waktu.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The courses are easy.",
+    "He should quit his job.",
+    "She is also taking five courses.",
+    "Five courses may be too many for him."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L07",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 7\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man suggest?\" Pola causative \"have someone do something\": minta pemilik apartemen memperbaikinya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Fixing it herself",
+    "Buying a new heater",
+    "Asking the landlord to repair it",
+    "Moving to a new apartment"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L08",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 8\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What do we learn about Susan?\" \"Not only ... but also\" = keduanya. Ia mendapat beasiswa DAN dana riset. Awalan \"Not\" sering menjebak seolah-olah jawabannya negatif.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "She did not get the scholarship.",
+    "She got both a scholarship and a grant.",
+    "She applied for a grant only.",
+    "She will apply again next year."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L09",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 9\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man want?\" \"Could you pick up some stamps for me?\" = minta dibelikan perangko.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Some stamps",
+    "To go to the post office with her",
+    "To mail a package",
+    "Nothing at all"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L10",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 10\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman say about Jim?\" Idiom \"a whiz at\" = sangat jago di suatu bidang.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "He failed math last year.",
+    "He has the same problem.",
+    "He is very busy.",
+    "He is very good at math."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L11",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 11\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" Idiom \"wouldn't miss it for the world\" = pasti datang, tidak mau melewatkannya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He cannot come.",
+    "He is traveling tonight.",
+    "He will definitely come.",
+    "He has not decided yet."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L12",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 12\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"How does the woman feel?\" \"That's a relief\" = lega, karena ia butuh waktu belajar lebih banyak.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Disappointed",
+    "Relieved",
+    "Confused",
+    "Angry"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L13",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 13\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" \"Couldn't have gone better\" = tidak mungkin lebih baik lagi, artinya sangat lancar. Bentuk negatif + perbandingan sering dibaca terbalik.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The interview went very well.",
+    "The interview went badly.",
+    "The interview was canceled.",
+    "He was late for the interview."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L14",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 14\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Where is the biology lab?\" Disebut jelas: \"in the basement of Taylor Hall\". B mencampur kata yang terdengar (elevators) dengan tempat yang salah.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "On the top floor of Taylor Hall",
+    "Across from the elevators in the library",
+    "Next to the library",
+    "In the basement of Taylor Hall"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L15",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 15\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man say about the museum?\" \"It used to be\" = dulu begitu, sekarang tidak lagi. Sejak tahun lalu berbayar.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "It is still free on Sundays.",
+    "It is closed on Sundays.",
+    "It is no longer free on Sundays.",
+    "It opened last year."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L16",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 16\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What will the woman probably do?\" Jawaban \"Not at all\" untuk \"Would you mind ...?\" berarti \"tidak keberatan\", jadi ia akan menutup jendela.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Leave the room",
+    "Close the window",
+    "Open the window wider",
+    "Turn on the fan"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L17",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 17\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man suggest?\" \"Why not ...?\" = saran. \"Make up your mind\" = memutuskan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Consulting an advisor",
+    "Choosing history",
+    "Taking both majors",
+    "Deciding quickly"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L18",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 18\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman imply?\" Bus selalu telat saat hujan, berarti hujan menyebabkan keterlambatan.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The bus is usually on time in the rain.",
+    "The bus has been canceled.",
+    "She prefers to walk.",
+    "Rain often delays the bus."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L19",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 19\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" Idiom \"slip my mind\" = lupa.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He hurt his head.",
+    "He has already called.",
+    "He forgot to call.",
+    "The dentist called him."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L20",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 20\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman mean?\" \"Keep up with\" = mengikuti secara rutin. Kelasnya sulit hanya kalau bacaan tidak diikuti.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "The class is always hard.",
+    "The class is manageable if you do the reading regularly.",
+    "There is no reading in the class.",
+    "She has never taken the class."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L21",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 21\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man suggest?\" Minggu depan diskon 30%, jadi ia menyarankan menunggu obral.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Waiting for a sale",
+    "Buying the jacket now",
+    "Looking in another store",
+    "Buying a cheaper jacket"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L22",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 22\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman imply?\" Pertanyaan negatif \"Isn't that it ...?\" sebenarnya memberi tahu: kalkulatornya di bawah buku catatan.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "She borrowed the calculator.",
+    "He should buy a new one.",
+    "She has not seen it.",
+    "The calculator is under his notebook."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L23",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 23\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man say?\" Hari kerja jam 10, akhir pekan jam 6, jadi lebih awal saat akhir pekan.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "The library always closes at ten.",
+    "The library is closed on weekends.",
+    "The library closes earlier on weekends.",
+    "The library opens at six."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L24",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 24\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman say about Tom?\" \"Out of town until Thursday\" = sedang ke luar kota sampai Kamis.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "He moved to another town.",
+    "He is away until Thursday.",
+    "He called on Thursday.",
+    "He is sick."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L25",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 25\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" Idiom \"You can say that again\" = setuju sekali, bukan minta diulang.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "He agrees with her.",
+    "He wants her to repeat it.",
+    "He did not hear the lecture.",
+    "He disliked the lecture."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L26",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 26\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman mean?\" \"Just bring yourself\" = cukup datang saja, tidak perlu membawa apa-apa.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "He should bring food.",
+    "He should bring a friend.",
+    "The party is canceled.",
+    "He does not need to bring anything."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L27",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 27\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man imply?\" \"So that's why ...\" = jadi itu alasannya. Ia baru paham penyebab keterlambatannya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He did not notice she was late.",
+    "He drove her to class.",
+    "He now understands why she was late.",
+    "His car also broke down."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L28",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 28\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman imply?\" Pengandaian \"I would if the deadline weren't tomorrow\" = kenyataannya tenggatnya besok, jadi ia kemungkinan tidak mendaftar.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "She will apply today.",
+    "She probably will not apply because there is too little time.",
+    "She has already applied.",
+    "The deadline is next month."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L29",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 29\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man suggest?\" \"Take a break and get some fresh air\" = istirahat di luar sebentar.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Resting outside for a while",
+    "Going to sleep early",
+    "Studying longer",
+    "Starting to study at six"
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L30",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 30\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Why hasn't the woman submitted the report?\" Ia masih menunggu bagian Mark, jadi laporan belum lengkap.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "She lost it.",
+    "She forgot about it.",
+    "The deadline changed.",
+    "Mark has not sent his part yet."
+   ],
+   "unit": "IT1-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "IT1-L31",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 31\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What are the speakers mainly discussing?\" Seluruh percakapan membahas persiapan field trip geologi hari Sabtu. Pertanyaan \"mainly discussing\" = topik utama.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "A hiking club",
+    "A history lecture",
+    "A geology field trip",
+    "A summer job"
+   ],
+   "unit": "IT1-LB1",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "IT1-L32",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 32\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Why will the trip last longer this year?\" \"This year we're visiting two sites\": ngarai sungai pagi hari dan tambang batu siang hari.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "The bus is slower.",
+    "Two sites will be visited.",
+    "The professor will arrive late.",
+    "The weather will be bad."
+   ],
+   "unit": "IT1-LB1",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "IT1-L33",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 33\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What will the students look for at the quarry?\" \"Collect samples of limestone and look for fossils.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Fossils",
+    "Gold",
+    "Rare plants",
+    "Water sources"
+   ],
+   "unit": "IT1-LB1",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "IT1-L34",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 34\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Where will the bus leave from?\" \"It leaves from the parking lot behind the science building at seven thirty.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The library",
+    "The quarry",
+    "The professor's house",
+    "The parking lot behind the science building"
+   ],
+   "unit": "IT1-LB1",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "IT1-L35",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 35\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Why does the student go to see the professor?\" \"I wanted to talk about my research paper\", lalu mereka membahas topiknya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "To register for a course",
+    "To ask for a grade change",
+    "To discuss his paper topic",
+    "To return a book"
+   ],
+   "unit": "IT1-LB2",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "IT1-L36",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 36\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the professor say about his first topic?\" \"That's a very broad topic ... You need to narrow it down.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "It is too narrow.",
+    "It is too broad.",
+    "It is boring.",
+    "Another student chose it."
+   ],
+   "unit": "IT1-LB2",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "IT1-L37",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 37\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What kind of sources should the student mostly use?\" \"Make sure most of your sources are academic journals, not websites.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Academic journals",
+    "Newspapers",
+    "Websites",
+    "Interviews"
+   ],
+   "unit": "IT1-LB2",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "IT1-L38",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 38\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What must the student do by next Wednesday?\" \"Bring me an outline by next Wednesday.\" Angka 15 adalah jumlah halaman, bukan sumber (pengecoh).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Finish the paper",
+    "Find fifteen sources",
+    "Take an online course",
+    "Bring an outline"
+   ],
+   "unit": "IT1-LB2",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "IT1-L39",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 39\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What is the talk mainly about?\" Kalimat pembuka: \"the monarch butterfly and its remarkable migration\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "How to grow milkweed",
+    "Trees in Mexico",
+    "The migration of monarch butterflies",
+    "Insects of Canada"
+   ],
+   "unit": "IT1-LC1",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L40",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 40\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What is unusual about the migration?\" \"No single butterfly completes the round trip\": butuh 3-4 generasi untuk kembali.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "It happens every ten years.",
+    "No single butterfly makes the whole round trip.",
+    "The butterflies fly only at night.",
+    "The butterflies travel west."
+   ],
+   "unit": "IT1-LC1",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L41",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 41,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 41\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"How long do the butterflies born at the end of summer live?\" \"Live for about eight months\". \"A few weeks\" adalah umur generasi musim panas.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "About eight months",
+    "A few weeks",
+    "A few days",
+    "Several years"
+   ],
+   "unit": "IT1-LC1",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L42",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 42,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 42\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"According to the speaker, why have monarch numbers fallen?\" \"Mainly because milkweed ... has been disappearing from farmland.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Cold winters",
+    "Air pollution",
+    "Too many predators",
+    "Loss of milkweed plants"
+   ],
+   "unit": "IT1-LC1",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L43",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 43,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 43\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Where is the Writing Center?\" \"Located on the second floor of the library.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "In the student union",
+    "In the science building",
+    "On the second floor of the library",
+    "Next to the cafeteria"
+   ],
+   "unit": "IT1-LC2",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L44",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 44,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 44\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"How long is each session?\" \"Each session lasts forty-five minutes.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "30 minutes",
+    "45 minutes",
+    "One hour",
+    "90 minutes"
+   ],
+   "unit": "IT1-LC2",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L45",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 45,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 45\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What will the tutors NOT do?\" \"Tutors will not edit or correct your paper for you.\" Perhatikan kata NOT di pertanyaan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Edit the paper for the student",
+    "Help students organize ideas",
+    "Help strengthen arguments",
+    "Teach students to find mistakes"
+   ],
+   "unit": "IT1-LC2",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L46",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 46,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 46\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"When are the workshops held?\" \"Free workshops every Tuesday afternoon\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Monday mornings",
+    "Every weekend",
+    "Friday evenings",
+    "Tuesday afternoons"
+   ],
+   "unit": "IT1-LC2",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L47",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 47,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 47\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What is the lecture mainly about?\" \"We'll look at the origins of paper money.\" Marco Polo hanya contoh pendukung.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "How coins are made",
+    "The life of Marco Polo",
+    "The history of paper money",
+    "Modern banking"
+   ],
+   "unit": "IT1-LC3",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L48",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 48,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 48\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Why did merchants want an alternative to coins?\" \"Coins were heavy, and carrying large amounts was difficult and dangerous\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Coins were illegal.",
+    "Coins were too heavy to carry in large amounts.",
+    "Coins broke easily.",
+    "Coins were too small."
+   ],
+   "unit": "IT1-LC3",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L49",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 49,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 49\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Where did paper money first appear?\" \"The first true paper money appeared in China during the Song dynasty\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "China",
+    "Europe",
+    "Italy",
+    "India"
+   ],
+   "unit": "IT1-LC3",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-L50",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 50,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 50\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What problem did printing too many notes cause?\" \"Prices rose quickly, a situation we now call inflation.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Lower taxes",
+    "A shortage of paper",
+    "Fewer merchants",
+    "Rising prices"
+   ],
+   "unit": "IT1-LC3",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "IT1-S01",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "_____ ocean on Earth, the Pacific covers about one third of the planet's surface.",
+   "pembahasan": "Kalimat sudah punya subjek (the Pacific) dan kata kerja (covers). Bagian kosong hanya keterangan tambahan (appositive) tanpa kata kerja: \"The largest ocean on Earth\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The largest",
+    "It is the largest",
+    "Is the largest",
+    "Which the largest"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S02",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The human heart _____ about 100,000 times a day.",
+   "pembahasan": "Kalimat butuh kata kerja utama untuk subjek tunggal \"The human heart\": beats. B salah karena subjek ganda (heart + it).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "beating",
+    "it beats",
+    "to beat",
+    "beats"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S03",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Not until the nineteenth century _____ widely used in factories.",
+   "pembahasan": "Kalimat diawali \"Not until ...\" wajib inversi: kata kerja bantu sebelum subjek, \"were steam engines\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "steam engines were",
+    "steam engines",
+    "were steam engines",
+    "when steam engines were"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S04",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bamboo is one of the fastest-growing plants, _____ up to one meter in a single day.",
+   "pembahasan": "Setelah koma butuh frasa keterangan (reduced clause): \"growing up to one meter\". Kalimat utama sudah lengkap.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "grows",
+    "growing",
+    "it grows",
+    "has grown"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S05",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The more you practice a language, _____ you become.",
+   "pembahasan": "Pola perbandingan ganda: \"The more ..., the more ...\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "the more fluent",
+    "more fluent",
+    "the fluent",
+    "fluent more"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S06",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Coffee, _____ originated in Ethiopia, is now grown in more than fifty countries.",
+   "pembahasan": "Klausa sisipan di antara koma memakai \"which\" (bukan \"that\"), dan berfungsi sebagai subjek \"originated\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "it",
+    "that it",
+    "what",
+    "which"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S07",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Neither the students nor the teacher _____ aware of the change in schedule.",
+   "pembahasan": "\"Neither ... nor ...\" mengikuti subjek terdekat, yaitu \"the teacher\" (tunggal): was.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "were being",
+    "have been",
+    "was",
+    "are"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S08",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Earthquakes occur _____ large pieces of the earth's crust suddenly move.",
+   "pembahasan": "Setelah bagian kosong ada klausa lengkap (subjek + kata kerja), jadi butuh konjungsi: when. \"During/because of/despite\" diikuti kata benda.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "during",
+    "when",
+    "because of",
+    "despite"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S09",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "_____ in 1636, Harvard is the oldest university in the United States.",
+   "pembahasan": "Frasa partisip pasif di awal kalimat: \"Founded in 1636\" (didirikan). \"Founding\" berarti aktif, tidak cocok.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Founded",
+    "It was founded",
+    "Founding",
+    "Was founded"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S10",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Penguins cannot fly, _____ they are excellent swimmers.",
+   "pembahasan": "Dua klausa yang berlawanan (tidak bisa terbang vs perenang hebat): but.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "and so",
+    "or",
+    "because",
+    "but"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S11",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "It was in 1969 _____ humans first walked on the moon.",
+   "pembahasan": "Pola kalimat penekanan (cleft sentence): \"It was ... that ...\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "when",
+    "which",
+    "that",
+    "and"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S12",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Most plants need sunlight, water, and nutrients _____.",
+   "pembahasan": "Menyatakan tujuan: \"to + kata kerja dasar\" (to grow = untuk tumbuh).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "for grow",
+    "to grow",
+    "growing",
+    "grows"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S13",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The Amazon River carries more water _____ any other river in the world.",
+   "pembahasan": "Perbandingan \"more ... than\". \"Then\" (lalu) sering jadi pengecoh karena bunyinya mirip.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "than",
+    "as",
+    "then",
+    "that"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S14",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Only after the data had been checked _____ published.",
+   "pembahasan": "Kalimat diawali \"Only after ...\" memakai inversi pada klausa utama: \"were the results published\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "the results were",
+    "results were",
+    "the results",
+    "were the results"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S15",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Honey never spoils _____ its low water content and high acidity.",
+   "pembahasan": "Setelahnya frasa kata benda (its low water content), jadi pakai \"because of\". \"Because\" butuh klausa lengkap.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "because",
+    "although",
+    "because of",
+    "since of"
+   ],
+   "unit": "IT1-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "IT1-S16",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The [A: results] of the experiment [B: was] published [C: in] a [D: well-known] journal.\n\nBagian mana yang SALAH?",
+   "pembahasan": "Subjek \"The results\" jamak, jadi \"were published\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "results",
+    "B": "was",
+    "C": "in",
+    "D": "well-known"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S17",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Mount Everest [A: is] the [B: most highest] mountain [C: above] sea level [D: in the world].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"High\" sudah memakai bentuk -est: \"highest\". \"Most highest\" adalah superlatif ganda.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "is",
+    "B": "most highest",
+    "C": "above",
+    "D": "in the world"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S18",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "She [A: has lived] [B: in] Jakarta [C: since] [D: five years].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Untuk durasi pakai \"for five years\". \"Since\" untuk titik waktu (since 2020).",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "has lived",
+    "B": "in",
+    "C": "since",
+    "D": "five years"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S19",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Every [A: students] in the class [B: must] submit [C: the] assignment [D: by] Friday.\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Every\" diikuti kata benda tunggal: every student.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "students",
+    "B": "must",
+    "C": "the",
+    "D": "by"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S20",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Dolphins are [A: known] for their intelligence [B: and] [C: its] ability [D: to communicate].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Merujuk ke \"dolphins\" (jamak): their ability.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "known",
+    "B": "and",
+    "C": "its",
+    "D": "to communicate"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S21",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The library [A: offers] books, magazines, [B: and] [C: it has] newspapers [D: for] students.\n\nBagian mana yang SALAH?",
+   "pembahasan": "Struktur paralel: daftar tiga kata benda \"books, magazines, and newspapers\". \"It has\" merusak paralelisme.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "offers",
+    "B": "and",
+    "C": "it has",
+    "D": "for"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S22",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Water [A: boils] at 100 degrees Celsius [B: at] sea level, [C: but] at higher altitudes it [D: boil] at lower temperatures.\n\nBagian mana yang SALAH?",
+   "pembahasan": "Subjek \"it\" tunggal: it boils.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": {
+    "A": "boils",
+    "B": "at",
+    "C": "but",
+    "D": "boil"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S23",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The [A: informations] in the report [B: was] [C: carefully] [D: checked].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Information\" kata benda tak terhitung, tidak memakai -s.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "informations",
+    "B": "was",
+    "C": "carefully",
+    "D": "checked"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S24",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: Despite] the rain was heavy, the game [B: continued] [C: until] the [D: end].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Setelahnya klausa lengkap (the rain was heavy), jadi pakai \"Although\". \"Despite\" diikuti kata benda (despite the heavy rain).",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "Despite",
+    "B": "continued",
+    "C": "until",
+    "D": "end"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S25",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The professor asked the students [A: to read] the chapter, [B: answer] the questions, and [C: writing] a [D: short] summary.\n\nBagian mana yang SALAH?",
+   "pembahasan": "Paralel dengan \"to read ..., answer ..., and write ...\". \"Writing\" merusak pola.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "to read",
+    "B": "answer",
+    "C": "writing",
+    "D": "short"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S26",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Tigers are the [A: largest] [B: members] of the cat family, [C: weigh] up to 300 kilograms [D: in some cases].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Setelah koma butuh frasa keterangan: \"weighing up to 300 kilograms\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "largest",
+    "B": "members",
+    "C": "weigh",
+    "D": "in some cases"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S27",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "He [A: has already] [B: went] to the bank [C: to] deposit [D: his] salary.\n\nBagian mana yang SALAH?",
+   "pembahasan": "Present perfect: has + V3, jadi \"has already gone\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "has already",
+    "B": "went",
+    "C": "to",
+    "D": "his"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S28",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The number of students [A: who] study abroad [B: have] increased [C: significantly] [D: in recent years].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"The number of ...\" tunggal: has increased. (Beda dengan \"A number of ...\" yang jamak.)",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "who",
+    "B": "have",
+    "C": "significantly",
+    "D": "in recent years"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S29",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: Although] vitamins are important, [B: taking] too [C: many] of them can be [D: harmfully].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Setelah \"be\" butuh kata sifat: harmful, bukan kata keterangan harmfully.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": {
+    "A": "Although",
+    "B": "taking",
+    "C": "many",
+    "D": "harmfully"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S30",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Coral reefs [A: provide] [B: a] home for thousands of species [C: of] fish [D: and others] marine animals.\n\nBagian mana yang SALAH?",
+   "pembahasan": "Sebelum kata benda jamak dipakai \"other\" (tanpa -s): other marine animals.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": {
+    "A": "provide",
+    "B": "a",
+    "C": "of",
+    "D": "and others"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S31",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The city [A: was] [B: found] in the twelfth century [C: by] traders [D: from] the north.\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Found\" (menemukan) berbeda dengan \"found/founded\" (mendirikan). Bentuk pasif mendirikan: was founded.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "was",
+    "B": "found",
+    "C": "by",
+    "D": "from"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S32",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: Each of] the paintings in the gallery [B: are] [C: protected] by [D: glass].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Each of ...\" selalu tunggal: is protected.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Each of",
+    "B": "are",
+    "C": "protected",
+    "D": "glass"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S33",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Electric cars produce [A: less] pollution [B: than] cars that [C: runs] on [D: gasoline].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"That\" merujuk ke \"cars\" (jamak): cars that run.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "less",
+    "B": "than",
+    "C": "runs",
+    "D": "gasoline"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S34",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The [A: children] were [B: so] excited [C: that] they could not [D: slept].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Setelah modal \"could not\" pakai kata kerja dasar: sleep.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": {
+    "A": "children",
+    "B": "so",
+    "C": "that",
+    "D": "slept"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S35",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Scientists [A: have discovered] that sleep [B: help] the brain [C: to store] memories [D: effectively].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Subjek \"sleep\" tunggal: sleep helps.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "have discovered",
+    "B": "help",
+    "C": "to store",
+    "D": "effectively"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S36",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The [A: ancient] Egyptians built pyramids [B: as] tombs for [C: theirs] [D: kings].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Sebelum kata benda pakai kata ganti kepemilikan \"their\". \"Theirs\" berdiri sendiri tanpa kata benda.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "ancient",
+    "B": "as",
+    "C": "theirs",
+    "D": "kings"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S37",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: Because] its long neck, the giraffe [B: can] reach leaves [C: that] other animals [D: cannot].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Its long neck\" adalah frasa kata benda, jadi pakai \"Because of\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "Because",
+    "B": "can",
+    "C": "that",
+    "D": "cannot"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S38",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Mathematics [A: are] a subject [B: that] many students [C: find] [D: challenging].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Nama bidang ilmu berakhiran -s (mathematics, economics, physics) dianggap tunggal: is.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "are",
+    "B": "that",
+    "C": "find",
+    "D": "challenging"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S39",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The new bridge is [A: twice] [B: as] long [C: than] the old [D: one].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Pola \"twice as long as\". \"As ... than\" adalah campuran pola yang salah.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "twice",
+    "B": "as",
+    "C": "than",
+    "D": "one"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-S40",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Rarely [A: a student does] finish the exam [B: before] the [C: time] [D: is up].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Kata negatif \"Rarely\" di awal kalimat memicu inversi: \"Rarely does a student finish\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "a student does",
+    "B": "before",
+    "C": "time",
+    "D": "is up"
+   },
+   "unit": "IT1-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "IT1-R01",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the passage mainly about?",
+   "pembahasan": "Paragraf 1 adaptasi mangrove, paragraf 2-4 manfaatnya. Tsunami dan tambak udang hanya contoh.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "How to plant mangroves",
+    "The features and value of mangrove forests",
+    "Shrimp farming in Indonesia",
+    "The 2004 tsunami"
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R02",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to paragraph 1, why do some mangrove roots rise above the mud?",
+   "pembahasan": "\"These roots allow the trees to breathe, because the mud ... contains very little oxygen.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "To allow the trees to breathe",
+    "To collect rainwater",
+    "To catch fish",
+    "To store salt"
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R03",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"dense\" in paragraph 2 is closest in meaning to",
+   "pembahasan": "Akar yang \"dense\" bisa memperlambat ombak: rapat/tebal = thick.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "tall",
+    "dry",
+    "weak",
+    "thick"
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R04",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the passage say about villages after the 2004 tsunami?",
+   "pembahasan": "\"Villages protected by healthy mangroves generally suffered less damage\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "All villages were destroyed equally.",
+    "Mangroves caused more damage.",
+    "Villages with healthy mangroves generally suffered less damage.",
+    "Villages moved away from the coast."
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R05",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"them\" in paragraph 3 refers to",
+   "pembahasan": "\"Young animals hide among the roots, where large predators cannot easily reach them\": yang tidak bisa dijangkau adalah hewan muda.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "fishing communities",
+    "young animals",
+    "large predators",
+    "roots"
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R06",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why are mangroves called \"nurseries\"?",
+   "pembahasan": "Nursery = tempat membesarkan anak. Paragraf 3: hewan muda bersembunyi di antara akar.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Young sea animals live and hide there.",
+    "People grow vegetables in them.",
+    "They grow very quickly.",
+    "They are planted by children."
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R07",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, where is most of the carbon in mangrove forests stored?",
+   "pembahasan": "\"Mostly in the soil beneath them.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "In the leaves",
+    "In the air",
+    "In the water",
+    "In the soil"
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R08",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which of the following is NOT mentioned as a reason mangroves have been cleared?",
+   "pembahasan": "Teks menyebut shrimp farms, hotels, and ports. Sawah tidak disebut.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Shrimp farms",
+    "Hotels",
+    "Rice fields",
+    "Ports"
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R09",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"restore\" in paragraph 4 is closest in meaning to",
+   "pembahasan": "Program tanam ulang untuk \"restore what has been lost\" = mengembalikan.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "sell",
+    "bring back",
+    "measure",
+    "protect"
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R10",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "It can be inferred from the passage that Indonesia",
+   "pembahasan": "Indonesia memulai program tanam ulang besar, artinya menganggap mangrove layak dilindungi. Pilihan lain bertentangan atau tidak disebut.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "considers mangroves worth protecting",
+    "has no mangrove forests left",
+    "banned all shrimp farms",
+    "has the smallest mangrove area in Asia"
+   ],
+   "unit": "IT1-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R11",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the main topic of the passage?",
+   "pembahasan": "Teks menceritakan penerbangan balon udara pertama tahun 1783.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The life of King Louis XVI",
+    "Modern balloon tourism",
+    "How paper is made",
+    "The early history of hot-air balloons"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R12",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How did the Montgolfier brothers get the idea for the balloon?",
+   "pembahasan": "\"They had noticed that paper bags rose when they were filled with hot air from a fire.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "From reading a book",
+    "By watching birds",
+    "By noticing paper bags rise above a fire",
+    "From the king"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R13",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"incorrectly\" in paragraph 1 suggests that the brothers",
+   "pembahasan": "Mereka mengira asap mengandung gas khusus. Kata \"incorrectly\" menandakan anggapan itu salah (yang benar: udara panas lebih ringan).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "understood the science perfectly",
+    "had a wrong idea about why the balloon rose",
+    "were not interested in science",
+    "used a special gas"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R14",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How long did the balloon stay in the air at Annonay?",
+   "pembahasan": "\"Stayed in the air for around ten minutes.\" 25 menit adalah penerbangan manusia pertama.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "About ten minutes",
+    "About two minutes",
+    "About twenty-five minutes",
+    "About one hour"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R15",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why were animals sent up in the September flight?",
+   "pembahasan": "\"Proving that living creatures could survive at height.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "To entertain the king",
+    "To make the balloon heavier",
+    "Because the brothers were afraid",
+    "To test whether living creatures could survive at height"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R16",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"They\" in paragraph 3 (\"They traveled about nine kilometers\") refers to",
+   "pembahasan": "Kalimat sebelumnya: \"two men made the first free flight\". Mereka yang menempuh 9 km.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "the animals",
+    "the brothers",
+    "the two men",
+    "the scientists"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R17",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How did the passengers keep the air in the balloon hot?",
+   "pembahasan": "\"Feeding the fire with straw to keep the air hot.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "By using gas",
+    "By burning straw",
+    "By using the sun",
+    "By closing the balloon"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R18",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "When did the first free flight carrying people take place?",
+   "pembahasan": "\"Two months later, in November 1783\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "November 1783",
+    "September 1783",
+    "June 1783",
+    "In 1784"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R19",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"fashionable\" in paragraph 4 is closest in meaning to",
+   "pembahasan": "Ballooning \"quickly became fashionable\" = cepat populer/tren.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "dangerous",
+    "forbidden",
+    "expensive",
+    "popular"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R20",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, what are hot-air balloons mainly used for today?",
+   "pembahasan": "\"Today, hot-air balloons are used mainly for sport and tourism\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Military observation",
+    "Studying the atmosphere",
+    "Sport and tourism",
+    "Carrying goods"
+   ],
+   "unit": "IT1-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R21",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the passage mainly about?",
+   "pembahasan": "Teks membahas beberapa teori kenapa kita menguap.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "How animals sleep",
+    "Different explanations for yawning",
+    "The dangers of low oxygen",
+    "Child development"
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R22",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What happened to the oxygen theory of yawning?",
+   "pembahasan": "Eksperimen tahun 1980-an tidak mendukungnya, \"This theory has therefore been largely abandoned.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "It has been largely abandoned.",
+    "It was proven correct.",
+    "It was replaced by the empathy theory only.",
+    "It is still the most popular."
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R23",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"abandoned\" in paragraph 1 is closest in meaning to",
+   "pembahasan": "Teori yang ditinggalkan = given up.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "published",
+    "tested",
+    "improved",
+    "given up"
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R24",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the brain-cooling theory, why do people yawn less in very hot weather?",
+   "pembahasan": "\"In hot weather, the air is too warm to cool the brain\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "They are too tired.",
+    "They drink more water.",
+    "The air is too warm to cool the brain.",
+    "Their jaws are stiff."
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R25",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"contagious\" in paragraph 3 is closest in meaning to",
+   "pembahasan": "Menguap \"menular\": melihat orang menguap membuat kita ikut menguap.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "dangerous",
+    "easily spread to others",
+    "very loud",
+    "rare"
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R26",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, people are more likely to catch a yawn from",
+   "pembahasan": "\"More likely to yawn after a family member or friend yawns than after a stranger\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "family members or friends",
+    "strangers",
+    "animals",
+    "children under four"
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R27",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why do some researchers think young children rarely catch yawns?",
+   "pembahasan": "\"Because their social skills are still developing.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "They sleep more.",
+    "They do not see adults yawn.",
+    "They breathe faster.",
+    "Their social skills are still developing."
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R28",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which of the following is NOT mentioned as a way to trigger a contagious yawn?",
+   "pembahasan": "Teks menyebut seeing, hearing, reading. Mencium makanan tidak disebut.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Seeing someone yawn",
+    "Hearing someone yawn",
+    "Smelling food",
+    "Reading about yawning"
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R29",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The author mentions babies before they are born in order to",
+   "pembahasan": "Kalimat sebelumnya: \"yawning is clearly an ancient behavior\". Contoh bayi dalam kandungan mendukung bahwa menguap sangat alami/purba.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "prove the oxygen theory",
+    "show that yawning is a very old, natural behavior",
+    "explain empathy",
+    "describe a medical problem"
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R30",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which statement would the author most likely agree with?",
+   "pembahasan": "Kalimat pertama: \"scientists still do not fully agree on why\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The purpose of yawning is still debated.",
+    "Scientists fully understand yawning.",
+    "Only humans yawn.",
+    "Yawning is caused by boredom only."
+   ],
+   "unit": "IT1-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R31",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the passage mainly discuss?",
+   "pembahasan": "Teks menjelaskan penyebab pasang surut, spring tides, neap tides, dan pengaruh bentuk pantai.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Ocean animals",
+    "Beaches in Canada",
+    "The phases of the moon",
+    "The causes and types of tides"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R32",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How often do most coastlines have two high tides?",
+   "pembahasan": "\"Two high tides and two low tides approximately every twenty-four hours and fifty minutes.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Every 12 hours",
+    "Once a week",
+    "About every 24 hours and 50 minutes",
+    "Twice a month"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R33",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, what mainly causes tides?",
+   "pembahasan": "\"Tides are caused mainly by the gravitational pull of the moon.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "The earth's rotation alone",
+    "The gravitational pull of the moon",
+    "Strong winds",
+    "The temperature of the water"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R34",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"bulge\" in paragraph 2 is closest in meaning to",
+   "pembahasan": "Air \"bulge outward\" = menggembung keluar.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "swell outward",
+    "freeze",
+    "disappear",
+    "sink"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R35",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why is the sun's effect on tides weaker than the moon's?",
+   "pembahasan": "\"Because it is so much farther away.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The sun is smaller.",
+    "The sun only shines during the day.",
+    "The sun moves faster.",
+    "The sun is much farther away."
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R36",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "When do spring tides occur?",
+   "pembahasan": "Saat bulan purnama dan bulan baru, ketiganya segaris. Namanya tidak berhubungan dengan musim semi (pengecoh A).",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Only in the spring season",
+    "When the sun and moon are at right angles",
+    "When the sun, moon, and earth are in a straight line",
+    "Only in narrow bays"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R37",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"their\" in paragraph 3 (\"their forces partly cancel out\") refers to",
+   "pembahasan": "\"When the sun and the moon are at right angles to each other, their forces ...\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "the tides",
+    "the sun and the moon",
+    "the coastlines",
+    "the seasons"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R38",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What are neap tides?",
+   "pembahasan": "Neap tides terjadi saat matahari dan bulan membentuk sudut siku-siku sehingga gayanya saling mengurangi.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Smaller tides when the forces partly cancel out",
+    "The highest tides of the year",
+    "Tides caused by storms",
+    "Tides in the Bay of Fundy"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R39",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why does the author mention the Bay of Fundy?",
+   "pembahasan": "Paragraf terakhir membahas pengaruh bentuk pantai; Bay of Fundy adalah contoh pasang tertinggi.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "To show that tides are dangerous",
+    "To describe a famous beach",
+    "To explain neap tides",
+    "To give an example of how coastline shape can create very large tides"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R40",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "It can be inferred from the passage that the highest tides on a coastline occur",
+   "pembahasan": "Spring tides (tertinggi) terjadi saat bulan purnama dan bulan baru.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "when the moon is not visible at all times",
+    "only in winter",
+    "during the full moon and new moon",
+    "every afternoon"
+   ],
+   "unit": "IT1-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R41",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 41,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the main purpose of the passage?",
+   "pembahasan": "Teks menelusuri perpustakaan dari khusus kalangan tertentu hingga terbuka untuk semua.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "To explain how books are printed",
+    "To describe how libraries became open to everyone",
+    "To praise Benjamin Franklin",
+    "To compare British and American taxes"
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R42",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 42,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, who mainly used ancient libraries?",
+   "pembahasan": "\"Used mainly by scholars, priests, and government officials.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Scholars, priests, and officials",
+    "Children",
+    "Merchants",
+    "Farmers"
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R43",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 43,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why were books in medieval Europe chained to the shelves?",
+   "pembahasan": "\"So valuable that they were often chained to the shelves.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Shelves were weak.",
+    "They were very heavy.",
+    "People were not allowed to read.",
+    "They were very valuable."
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R44",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 44,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How did subscription libraries work?",
+   "pembahasan": "\"Members paid a yearly fee and could borrow books from a shared collection.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Books were free for everyone.",
+    "The king paid for the books.",
+    "Members paid a yearly fee to borrow books.",
+    "Only scholars could join."
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R45",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 45,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"found\" in paragraph 2 is closest in meaning to",
+   "pembahasan": "\"Found a library\" = mendirikan (establish), bukan bentuk lampau \"find\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "discover",
+    "establish",
+    "lose",
+    "visit"
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R46",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 46,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What did the Public Libraries Act of 1850 allow?",
+   "pembahasan": "\"Allowed towns to use local taxes to build libraries.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Towns to use local taxes to build libraries",
+    "Libraries to charge fees",
+    "Churches to own libraries",
+    "Free books for students"
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R47",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 47,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to supporters of public libraries in Britain, libraries would",
+   "pembahasan": "\"Would encourage working people to educate themselves\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "make towns richer immediately",
+    "reduce taxes",
+    "replace schools",
+    "encourage working people to educate themselves"
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R48",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 48,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What condition did Andrew Carnegie set for his donations?",
+   "pembahasan": "\"On the condition that local towns paid for books and staff.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Libraries had to be named after him.",
+    "Only adults could use the libraries.",
+    "Local towns had to pay for books and staff.",
+    "The libraries had to charge a fee."
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R49",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 49,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which of the following is NOT mentioned as a modern library service?",
+   "pembahasan": "Teks menyebut internet, kelas bahasa, ruang belajar/bertemu. Makan gratis tidak disebut.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Free internet access",
+    "Free meals",
+    "Study spaces",
+    "Language classes"
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "IT1-R50",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 50,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "It can be inferred that the author believes modern libraries",
+   "pembahasan": "Kalimat terakhir: \"they continue the nineteenth-century idea that knowledge should be available to everyone.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "continue the idea that knowledge should be open to all",
+    "have lost their original purpose",
+    "should charge fees again",
+    "are less important than before"
+   ],
+   "unit": "IT1-R5",
+   "tipe": "Reading Comprehension"
+  }
+ ],
+ "media": {
+  "units": {
+   "IT1-LA": {
+    "audio": "itp1-listening-1.mp3",
+    "duration": 326
+   },
+   "IT1-LB1": {
+    "audio": "itp1-listening-2.mp3",
+    "duration": 90
+   },
+   "IT1-LB2": {
+    "audio": "itp1-listening-3.mp3",
+    "duration": 80
+   },
+   "IT1-LC1": {
+    "audio": "itp1-listening-4.mp3",
+    "duration": 93
+   },
+   "IT1-LC2": {
+    "audio": "itp1-listening-5.mp3",
+    "duration": 76
+   },
+   "IT1-LC3": {
+    "audio": "itp1-listening-6.mp3",
+    "duration": 83
+   }
+  },
+  "questions": {}
+ }
+}

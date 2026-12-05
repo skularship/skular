@@ -1,0 +1,2109 @@
+{
+ "tryout": {
+  "code": "TBS-SET1",
+  "exam_type": "tbs",
+  "title": "Tes Bakat Skolastik · Set 1 (gaya seleksi LPDP)",
+  "slug": "tes-bakat-skolastik-set-1",
+  "description": "Simulasi Tes Bakat Skolastik: Verbal, Kuantitatif, dan Penalaran (masing-masing 30 soal) dengan pembahasan langkah demi langkah. Skor latihan 0-100 per subtes.",
+  "instructions": "Format mengikuti pola umum seleksi beasiswa pemerintah. Format dan ambang lolos asli ditetapkan penyelenggara tiap tahun, jadi cek panduan seleksi terbaru.",
+  "ordering": 5
+ },
+ "sections": [
+  {
+   "skill": "verbal",
+   "duration_seconds": 1500,
+   "question_count": 30,
+   "questions_per_unit": 8,
+   "units": [
+    "TB1-V1",
+    "TB1-V2",
+    "TB1-V3",
+    "TB1-V4",
+    "TB1-V5"
+   ],
+   "instructions": "Sinonim, antonim, analogi, dan pemahaman bacaan."
+  },
+  {
+   "skill": "quantitative",
+   "duration_seconds": 2100,
+   "question_count": 30,
+   "questions_per_unit": 10,
+   "units": [
+    "TB1-K1",
+    "TB1-K2",
+    "TB1-K3",
+    "TB1-K4"
+   ],
+   "instructions": "Deret angka, aritmetika, soal cerita, dan perbandingan kuantitatif. Siapkan kertas coretan."
+  },
+  {
+   "skill": "reasoning",
+   "duration_seconds": 1800,
+   "question_count": 30,
+   "questions_per_unit": 10,
+   "units": [
+    "TB1-P1",
+    "TB1-P2",
+    "TB1-P3",
+    "TB1-F1",
+    "TB1-F2",
+    "TB1-F3",
+    "TB1-F4",
+    "TB1-F5",
+    "TB1-F6",
+    "TB1-P4"
+   ],
+   "instructions": "Logika, penalaran analitis, figural (gambar), dan penalaran kritis."
+  }
+ ],
+ "units": [
+  {
+   "code": "TB1-V1",
+   "exam_type": "tbs",
+   "skill": "verbal",
+   "title": "Sinonim",
+   "status": "published"
+  },
+  {
+   "code": "TB1-V2",
+   "exam_type": "tbs",
+   "skill": "verbal",
+   "title": "Antonim",
+   "status": "published"
+  },
+  {
+   "code": "TB1-V3",
+   "exam_type": "tbs",
+   "skill": "verbal",
+   "title": "Analogi",
+   "status": "published"
+  },
+  {
+   "code": "TB1-V4",
+   "exam_type": "tbs",
+   "skill": "verbal",
+   "title": "Bacaan 1 · Bonus demografi",
+   "status": "published",
+   "passage": "# Bonus demografi: berkah atau beban?\n\nIndonesia diperkirakan mengalami puncak bonus demografi pada dekade 2030-an, yaitu saat jumlah penduduk usia produktif (15-64 tahun) jauh lebih besar daripada penduduk usia tidak produktif. Kondisi ini dapat mempercepat pertumbuhan ekonomi karena lebih banyak orang bekerja dan membayar pajak, sementara **beban tanggungan** relatif kecil.\n\nNamun, bonus demografi bukan jaminan kemakmuran. Jika penduduk usia produktif tidak memiliki keterampilan yang dibutuhkan pasar kerja, yang muncul justru pengangguran dalam jumlah besar. Karena itu, banyak ahli menekankan pentingnya investasi pada pendidikan, kesehatan, dan pelatihan vokasi sejak sekarang.\n\nPengalaman beberapa negara Asia Timur menunjukkan bahwa bonus demografi menjadi berkah bila disertai kebijakan yang tepat. Sebaliknya, beberapa negara lain melewatkan kesempatan ini dan kini menghadapi penduduk yang menua sebelum sempat menjadi sejahtera."
+  },
+  {
+   "code": "TB1-V5",
+   "exam_type": "tbs",
+   "skill": "verbal",
+   "title": "Bacaan 2 · Mikroplastik",
+   "status": "published",
+   "passage": "# Mikroplastik di sekitar kita\n\nMikroplastik adalah partikel plastik berukuran kurang dari lima milimeter. Partikel ini berasal dari pecahan sampah plastik besar, serat pakaian sintetis yang terlepas saat dicuci, dan butiran kecil dalam beberapa produk kosmetik.\n\nKarena ukurannya sangat kecil, mikroplastik sulit disaring oleh instalasi pengolahan air dan akhirnya masuk ke sungai serta laut. Penelitian telah menemukan mikroplastik di dalam ikan, garam dapur, bahkan air minum kemasan.\n\nDampaknya bagi kesehatan manusia masih terus diteliti, tetapi para ilmuwan khawatir partikel ini dapat membawa zat kimia berbahaya ke dalam tubuh. Beberapa negara telah melarang butiran mikro dalam kosmetik. Langkah lain yang disarankan antara lain memasang filter pada mesin cuci dan mengurangi penggunaan plastik sekali pakai."
+  },
+  {
+   "code": "TB1-K1",
+   "exam_type": "tbs",
+   "skill": "quantitative",
+   "title": "Deret angka · Petunjuk",
+   "status": "published",
+   "passage": "# Petunjuk Kuantitatif\n\nPilih satu jawaban yang paling tepat. Boleh memakai kertas coretan; kalkulator tidak tersedia di seleksi asli."
+  },
+  {
+   "code": "TB1-K2",
+   "exam_type": "tbs",
+   "skill": "quantitative",
+   "title": "Aritmetika dan aljabar · Petunjuk",
+   "status": "published",
+   "passage": "# Petunjuk Kuantitatif\n\nPilih satu jawaban yang paling tepat. Boleh memakai kertas coretan; kalkulator tidak tersedia di seleksi asli."
+  },
+  {
+   "code": "TB1-K3",
+   "exam_type": "tbs",
+   "skill": "quantitative",
+   "title": "Soal cerita · Petunjuk",
+   "status": "published",
+   "passage": "# Petunjuk Kuantitatif\n\nPilih satu jawaban yang paling tepat. Boleh memakai kertas coretan; kalkulator tidak tersedia di seleksi asli."
+  },
+  {
+   "code": "TB1-K4",
+   "exam_type": "tbs",
+   "skill": "quantitative",
+   "title": "Perbandingan kuantitatif · Petunjuk",
+   "status": "published",
+   "passage": "# Petunjuk Kuantitatif\n\nPilih satu jawaban yang paling tepat. Boleh memakai kertas coretan; kalkulator tidak tersedia di seleksi asli.\n\nBandingkan P dan Q, lalu pilih:\n\n- **A** P lebih besar dari Q\n- **B** P lebih kecil dari Q\n- **C** P sama dengan Q\n- **D** hubungan P dan Q tidak dapat ditentukan"
+  },
+  {
+   "code": "TB1-P1",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran logis · Petunjuk",
+   "status": "published",
+   "passage": "# Petunjuk Penalaran\n\nPilih satu jawaban yang paling tepat. Pada soal logika, kerjakan hanya berdasarkan pernyataan yang diberikan, bukan pengetahuan umummu."
+  },
+  {
+   "code": "TB1-P2",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran analitis · Urutan wawancara",
+   "status": "published",
+   "passage": "# Penalaran analitis · Urutan wawancara\n\nLima peserta seleksi, yaitu **P, Q, R, S, dan T**, diwawancarai satu per satu secara berurutan. Aturannya:\n\n1. R diwawancarai sebelum P.\n2. S diwawancarai tepat setelah Q.\n3. T bukan yang pertama dan bukan yang terakhir.\n4. P bukan yang terakhir."
+  },
+  {
+   "code": "TB1-P3",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran analitis · Peringkat nilai",
+   "status": "published",
+   "passage": "# Penalaran analitis · Peringkat nilai\n\nEmpat sahabat, yaitu **Ani, Budi, Citra, dan Dedi**, membandingkan nilai tes mereka (tidak ada nilai yang sama):\n\n- Nilai Citra lebih tinggi daripada Ani.\n- Nilai Budi lebih rendah daripada Ani.\n- Nilai Dedi lebih tinggi daripada Citra."
+  },
+  {
+   "code": "TB1-F1",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran figural 1",
+   "status": "published"
+  },
+  {
+   "code": "TB1-F2",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran figural 2",
+   "status": "published"
+  },
+  {
+   "code": "TB1-F3",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran figural 3",
+   "status": "published"
+  },
+  {
+   "code": "TB1-F4",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran figural 4",
+   "status": "published"
+  },
+  {
+   "code": "TB1-F5",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran figural 5",
+   "status": "published"
+  },
+  {
+   "code": "TB1-F6",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran figural 6",
+   "status": "published"
+  },
+  {
+   "code": "TB1-P4",
+   "exam_type": "tbs",
+   "skill": "reasoning",
+   "title": "Penalaran kritis · Petunjuk",
+   "status": "published",
+   "passage": "# Petunjuk Penalaran\n\nPilih satu jawaban yang paling tepat. Pada soal logika, kerjakan hanya berdasarkan pernyataan yang diberikan, bukan pengetahuan umummu."
+  }
+ ],
+ "questions": [
+  {
+   "id": "TB1-V01",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sinonim kata EKSPLISIT adalah ...",
+   "pembahasan": "Eksplisit = dinyatakan secara jelas/terang-terangan. Lawannya implisit (tersirat), jadi A adalah jebakan antonim.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "tersirat",
+    "rumit",
+    "tegas dan terang-terangan",
+    "terbatas",
+    "sementara"
+   ],
+   "unit": "TB1-V1",
+   "tipe": "Sinonim"
+  },
+  {
+   "id": "TB1-V02",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sinonim kata KONKLUSI adalah ...",
+   "pembahasan": "Konklusi = kesimpulan (dari bahasa Inggris conclusion).",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "pendahuluan",
+    "gagasan",
+    "pertanyaan",
+    "perbandingan",
+    "kesimpulan"
+   ],
+   "unit": "TB1-V1",
+   "tipe": "Sinonim"
+  },
+  {
+   "id": "TB1-V03",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sinonim kata AMBIGU adalah ...",
+   "pembahasan": "Ambigu = dapat ditafsirkan lebih dari satu makna.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "sangat jelas",
+    "bermakna ganda",
+    "bersemangat",
+    "berlebihan",
+    "tidak sopan"
+   ],
+   "unit": "TB1-V1",
+   "tipe": "Sinonim"
+  },
+  {
+   "id": "TB1-V04",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sinonim kata PROAKTIF adalah ...",
+   "pembahasan": "Proaktif = bertindak lebih dulu sebelum diminta atau sebelum masalah muncul. C adalah makna reaktif.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "menunggu perintah",
+    "tidak peduli",
+    "bereaksi setelah ada masalah",
+    "mengambil inisiatif lebih dulu",
+    "bekerja sendirian"
+   ],
+   "unit": "TB1-V1",
+   "tipe": "Sinonim"
+  },
+  {
+   "id": "TB1-V05",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sinonim kata KREDIBEL adalah ...",
+   "pembahasan": "Kredibel = dapat dipercaya. Terkenal atau berpengalaman belum tentu kredibel.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "dapat dipercaya",
+    "mahal",
+    "terkenal",
+    "berpengalaman",
+    "berpendidikan"
+   ],
+   "unit": "TB1-V1",
+   "tipe": "Sinonim"
+  },
+  {
+   "id": "TB1-V06",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sinonim kata ESENSIAL adalah ...",
+   "pembahasan": "Esensial = sangat penting, mendasar (hakiki). Tambahan dan opsional adalah lawannya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "tambahan",
+    "mewah",
+    "mendasar",
+    "umum",
+    "opsional"
+   ],
+   "unit": "TB1-V1",
+   "tipe": "Sinonim"
+  },
+  {
+   "id": "TB1-V07",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Lawan kata (antonim) OPTIMIS adalah ...",
+   "pembahasan": "Optimis = berpandangan baik terhadap masa depan; lawannya pesimis.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "yakin",
+    "gigih",
+    "realistis",
+    "semangat",
+    "pesimis"
+   ],
+   "unit": "TB1-V2",
+   "tipe": "Antonim"
+  },
+  {
+   "id": "TB1-V08",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Lawan kata (antonim) KONVERGEN adalah ...",
+   "pembahasan": "Konvergen = menuju satu titik (memusat); lawannya divergen = menyebar. A adalah sinonim (jebakan).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "memusat",
+    "divergen (menyebar)",
+    "sejajar",
+    "tetap",
+    "searah"
+   ],
+   "unit": "TB1-V2",
+   "tipe": "Antonim"
+  },
+  {
+   "id": "TB1-V09",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Lawan kata (antonim) ABSTRAK adalah ...",
+   "pembahasan": "Abstrak = tidak berwujud; lawannya konkret = nyata, berwujud.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "teoretis",
+    "rumit",
+    "samar",
+    "konkret",
+    "umum"
+   ],
+   "unit": "TB1-V2",
+   "tipe": "Antonim"
+  },
+  {
+   "id": "TB1-V10",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Lawan kata (antonim) DEFISIT adalah ...",
+   "pembahasan": "Defisit = kekurangan (pengeluaran > pemasukan); lawannya surplus = kelebihan. Impas berarti seimbang, bukan lawan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "surplus",
+    "kerugian",
+    "utang",
+    "anggaran",
+    "impas"
+   ],
+   "unit": "TB1-V2",
+   "tipe": "Antonim"
+  },
+  {
+   "id": "TB1-V11",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Lawan kata (antonim) STATIS adalah ...",
+   "pembahasan": "Statis = tidak bergerak/tetap; lawannya dinamis = terus bergerak/berubah.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "diam",
+    "stabil",
+    "dinamis",
+    "lambat",
+    "kaku"
+   ],
+   "unit": "TB1-V2",
+   "tipe": "Antonim"
+  },
+  {
+   "id": "TB1-V12",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Lawan kata (antonim) TEMPORER adalah ...",
+   "pembahasan": "Temporer = sementara; lawannya permanen = tetap.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "cepat",
+    "singkat",
+    "darurat",
+    "baru",
+    "permanen"
+   ],
+   "unit": "TB1-V2",
+   "tipe": "Antonim"
+  },
+  {
+   "id": "TB1-V13",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pilih pasangan kata yang hubungannya sama:\nDOKTER : STETOSKOP = ...",
+   "pembahasan": "Hubungan: profesi dan alat kerjanya. Dokter memakai stetoskop, pelukis memakai kuas. \"Penulis : buku\" adalah profesi dan hasil karya, bukan alat.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "guru : murid",
+    "pelukis : kuas",
+    "petani : sawah",
+    "penulis : buku",
+    "pilot : bandara"
+   ],
+   "unit": "TB1-V3",
+   "tipe": "Analogi"
+  },
+  {
+   "id": "TB1-V14",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pilih pasangan kata yang hubungannya sama:\nAIR : HAUS = ...",
+   "pembahasan": "Hubungan: sesuatu yang menghilangkan suatu keadaan. Air menghilangkan haus, makanan menghilangkan lapar.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "api : panas",
+    "tidur : malam",
+    "obat : dokter",
+    "makanan : lapar",
+    "lampu : terang"
+   ],
+   "unit": "TB1-V3",
+   "tipe": "Analogi"
+  },
+  {
+   "id": "TB1-V15",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pilih pasangan kata yang hubungannya sama:\nKEPOMPONG : KUPU-KUPU = ...",
+   "pembahasan": "Hubungan: tahap perkembangan dan bentuk dewasanya (metamorfosis). Kecebong berkembang menjadi katak.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "kecebong : katak",
+    "telur : sarang",
+    "bunga : buah",
+    "ulat : daun",
+    "anak : sekolah"
+   ],
+   "unit": "TB1-V3",
+   "tipe": "Analogi"
+  },
+  {
+   "id": "TB1-V16",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pilih pasangan kata yang hubungannya sama:\nPENA : MENULIS = ...",
+   "pembahasan": "Hubungan: alat dan fungsinya (kata kerja). Gunting untuk memotong. \"Kamera : foto\" adalah alat dan hasil.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "buku : membaca",
+    "kertas : melipat",
+    "gunting : memotong",
+    "meja : belajar",
+    "kamera : foto"
+   ],
+   "unit": "TB1-V3",
+   "tipe": "Analogi"
+  },
+  {
+   "id": "TB1-V17",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pilih pasangan kata yang hubungannya sama:\nGURU : SEKOLAH = ...",
+   "pembahasan": "Hubungan: profesi dan tempat kerjanya. Hakim bekerja di pengadilan. Pasien bukan profesi.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "sopir : mobil",
+    "pasien : rumah sakit",
+    "polisi : pencuri",
+    "koki : makanan",
+    "hakim : pengadilan"
+   ],
+   "unit": "TB1-V3",
+   "tipe": "Analogi"
+  },
+  {
+   "id": "TB1-V18",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pilih pasangan kata yang hubungannya sama:\nDETIK : MENIT = ...",
+   "pembahasan": "Hubungan: 60 satuan kecil = 1 satuan besar. 60 detik = 1 menit, 60 menit = 1 jam. Pilihan lain tidak berkelipatan 60.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "jam : hari",
+    "menit : jam",
+    "hari : tahun",
+    "minggu : bulan",
+    "tahun : abad"
+   ],
+   "unit": "TB1-V3",
+   "tipe": "Analogi"
+  },
+  {
+   "id": "TB1-V19",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pilih pasangan kata yang hubungannya sama:\nBUKU : PERPUSTAKAAN = ...",
+   "pembahasan": "Hubungan: benda dan tempat koleksinya. Lukisan dikoleksi di galeri.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "pohon : daun",
+    "guru : kelas",
+    "uang : dompet kosong",
+    "lukisan : galeri",
+    "surat : pena"
+   ],
+   "unit": "TB1-V3",
+   "tipe": "Analogi"
+  },
+  {
+   "id": "TB1-V20",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pilih pasangan kata yang hubungannya sama:\nRAJIN : PANDAI = ...",
+   "pembahasan": "Hubungan: sebab-akibat. Rajin menyebabkan pandai, hemat menyebabkan kaya. \"Malas : rajin\" adalah lawan kata.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "hemat : kaya",
+    "malas : rajin",
+    "tinggi : besar",
+    "sakit : dokter",
+    "cepat : lari"
+   ],
+   "unit": "TB1-V3",
+   "tipe": "Analogi"
+  },
+  {
+   "id": "TB1-V21",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Gagasan utama bacaan tersebut adalah ...",
+   "pembahasan": "Paragraf 2 dan 3 menegaskan bonus demografi bukan jaminan dan menjadi berkah bila ada kebijakan yang tepat. A bertentangan dengan teks.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Indonesia pasti makmur pada 2030-an.",
+    "Negara Asia Timur lebih maju dari Indonesia.",
+    "Bonus demografi bermanfaat hanya bila disiapkan dengan kebijakan yang tepat.",
+    "Penduduk usia produktif membayar pajak lebih banyak.",
+    "Pengangguran tidak bisa dihindari."
+   ],
+   "unit": "TB1-V4",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V22",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Makna \"beban tanggungan\" dalam bacaan adalah ...",
+   "pembahasan": "Konteks kalimat membandingkan usia produktif dan tidak produktif. Beban tanggungan = penduduk tidak produktif (anak dan lansia) yang dibiayai penduduk produktif.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "utang negara",
+    "jumlah pengangguran",
+    "pajak yang dibayar pekerja",
+    "biaya pendidikan",
+    "penduduk usia tidak produktif yang ditanggung penduduk usia produktif"
+   ],
+   "unit": "TB1-V4",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V23",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Menurut bacaan, apa risiko bila penduduk usia produktif tidak punya keterampilan yang dibutuhkan?",
+   "pembahasan": "Paragraf 2: \"yang muncul justru pengangguran dalam jumlah besar.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Pajak naik",
+    "Pengangguran dalam jumlah besar",
+    "Penduduk menua lebih cepat",
+    "Investasi asing meningkat",
+    "Jumlah penduduk berkurang"
+   ],
+   "unit": "TB1-V4",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V24",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pernyataan yang SESUAI dengan bacaan adalah ...",
+   "pembahasan": "Paragraf 2: ahli menekankan investasi pendidikan, kesehatan, dan vokasi \"sejak sekarang\". E salah karena usia produktif 15-64.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Semua negara Asia Timur gagal memanfaatkan bonus demografi.",
+    "Pelatihan vokasi tidak penting.",
+    "Bonus demografi Indonesia sudah berakhir.",
+    "Investasi pendidikan dan kesehatan perlu dimulai sejak sekarang.",
+    "Penduduk usia 65 tahun ke atas termasuk usia produktif."
+   ],
+   "unit": "TB1-V4",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V25",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sikap penulis terhadap bonus demografi adalah ...",
+   "pembahasan": "Penulis menyebut potensi positif (paragraf 1) sekaligus syarat dan risikonya (paragraf 2-3): optimis yang berhati-hati.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "optimis tetapi mengingatkan perlunya persiapan",
+    "menolak sepenuhnya",
+    "tidak peduli",
+    "yakin pasti berhasil",
+    "menyalahkan pemerintah"
+   ],
+   "unit": "TB1-V4",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V26",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Menurut bacaan, mikroplastik adalah ...",
+   "pembahasan": "Kalimat pertama memberi definisinya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "plastik yang bisa terurai",
+    "bahan kosmetik alami",
+    "partikel plastik berukuran kurang dari lima milimeter",
+    "sampah plastik besar di laut",
+    "serat kapas"
+   ],
+   "unit": "TB1-V5",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V27",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Yang TIDAK disebut sebagai sumber mikroplastik adalah ...",
+   "pembahasan": "Teks hanya menyebut sampah plastik besar, serat pakaian sintetis (lepas saat dicuci), dan butiran kosmetik. Ban tidak disebut.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "pecahan sampah plastik besar",
+    "serat pakaian sintetis",
+    "butiran dalam kosmetik",
+    "serat yang terlepas saat mencuci",
+    "ban kendaraan yang aus"
+   ],
+   "unit": "TB1-V5",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V28",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Mengapa mikroplastik dapat masuk ke sungai dan laut?",
+   "pembahasan": "Paragraf 2: \"Karena ukurannya sangat kecil, mikroplastik sulit disaring ...\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Sengaja dibuang ke laut",
+    "Ukurannya terlalu kecil untuk disaring instalasi pengolahan air",
+    "Terbawa angin dari pabrik",
+    "Dimakan ikan di darat",
+    "Larut dalam air"
+   ],
+   "unit": "TB1-V5",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V29",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pernyataan yang sesuai dengan bacaan adalah ...",
+   "pembahasan": "Paragraf 3: \"Dampaknya bagi kesehatan manusia masih terus diteliti\". A terlalu pasti, B dan E bertentangan.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Mikroplastik terbukti menyebabkan kanker.",
+    "Air minum kemasan bebas mikroplastik.",
+    "Semua negara melarang kosmetik.",
+    "Dampak mikroplastik bagi kesehatan manusia masih diteliti.",
+    "Mikroplastik hanya ada di laut."
+   ],
+   "unit": "TB1-V5",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-V30",
+   "exam_type": "tbs",
+   "subtes": "verbal",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Judul lain yang paling tepat untuk bacaan tersebut adalah ...",
+   "pembahasan": "Teks membahas asal (paragraf 1), penyebaran (paragraf 2), dan upaya mengurangi (paragraf 3).",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Mikroplastik: Asal, Penyebaran, dan Upaya Mengatasinya",
+    "Cara Membuat Kosmetik Alami",
+    "Sejarah Plastik di Dunia",
+    "Manfaat Ikan bagi Kesehatan",
+    "Teknologi Mesin Cuci Modern"
+   ],
+   "unit": "TB1-V5",
+   "tipe": "Pemahaman bacaan"
+  },
+  {
+   "id": "TB1-Q01",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bilangan berikutnya dari deret: 2, 5, 10, 17, 26, ...",
+   "pembahasan": "Selisihnya +3, +5, +7, +9 (bilangan ganjil naik). Berikutnya +11: 26 + 11 = 37.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "35",
+    "39",
+    "37",
+    "36",
+    "41"
+   ],
+   "unit": "TB1-K1",
+   "tipe": "Deret angka"
+  },
+  {
+   "id": "TB1-Q02",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bilangan berikutnya dari deret: 3, 6, 12, 24, ...",
+   "pembahasan": "Setiap suku dikali 2: 24 × 2 = 48.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "36",
+    "72",
+    "30",
+    "42",
+    "48"
+   ],
+   "unit": "TB1-K1",
+   "tipe": "Deret angka"
+  },
+  {
+   "id": "TB1-Q03",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bilangan berikutnya dari deret: 1, 1, 2, 3, 5, 8, ...",
+   "pembahasan": "Deret Fibonacci: suku = jumlah dua suku sebelumnya. 5 + 8 = 13.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "11",
+    "13",
+    "12",
+    "14",
+    "16"
+   ],
+   "unit": "TB1-K1",
+   "tipe": "Deret angka"
+  },
+  {
+   "id": "TB1-Q04",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bilangan berikutnya dari deret: 100, 95, 85, 70, ...",
+   "pembahasan": "Selisihnya -5, -10, -15, lalu -20: 70 - 20 = 50.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "55",
+    "60",
+    "45",
+    "50",
+    "40"
+   ],
+   "unit": "TB1-K1",
+   "tipe": "Deret angka"
+  },
+  {
+   "id": "TB1-Q05",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bilangan berikutnya dari deret: 2, 3, 5, 7, 11, 13, ...",
+   "pembahasan": "Deret bilangan prima. Setelah 13, prima berikutnya 17 (15 bukan prima: 3 × 5).",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "17",
+    "15",
+    "19",
+    "16",
+    "14"
+   ],
+   "unit": "TB1-K1",
+   "tipe": "Deret angka"
+  },
+  {
+   "id": "TB1-Q06",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bilangan berikutnya dari deret: 4, 9, 16, 25, ...",
+   "pembahasan": "Bilangan kuadrat: 2², 3², 4², 5², lalu 6² = 36.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "30",
+    "34",
+    "36",
+    "49",
+    "32"
+   ],
+   "unit": "TB1-K1",
+   "tipe": "Deret angka"
+  },
+  {
+   "id": "TB1-Q07",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bilangan berikutnya dari deret: 5, 7, 11, 19, 35, ...",
+   "pembahasan": "Selisihnya +2, +4, +8, +16 (dikali 2), lalu +32: 35 + 32 = 67.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "51",
+    "53",
+    "70",
+    "63",
+    "67"
+   ],
+   "unit": "TB1-K1",
+   "tipe": "Deret angka"
+  },
+  {
+   "id": "TB1-Q08",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Bilangan berikutnya dari deret: 1, 4, 2, 8, 4, 16, ...",
+   "pembahasan": "Pola bergantian ×4 lalu ÷2: 1×4=4, 4÷2=2, 2×4=8, 8÷2=4, 4×4=16, 16÷2=8.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "32",
+    "8",
+    "12",
+    "20",
+    "6"
+   ],
+   "unit": "TB1-K1",
+   "tipe": "Deret angka"
+  },
+  {
+   "id": "TB1-Q09",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "25% dari 480 adalah ...",
+   "pembahasan": "25% = 1/4. 480 ÷ 4 = 120.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "100",
+    "96",
+    "140",
+    "120",
+    "125"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q10",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "0,75 × 64 = ...",
+   "pembahasan": "0,75 = 3/4. 64 ÷ 4 × 3 = 48.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "48",
+    "46",
+    "42",
+    "52",
+    "56"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q11",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika 3x - 7 = 2x + 5, maka x = ...",
+   "pembahasan": "Pindahkan: 3x - 2x = 5 + 7, jadi x = 12.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "2",
+    "10",
+    "12",
+    "-2",
+    "6"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q12",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "√144 + 3² = ...",
+   "pembahasan": "√144 = 12 dan 3² = 9. 12 + 9 = 21.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "18",
+    "27",
+    "24",
+    "15",
+    "21"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q13",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "2/5 + 3/10 = ...",
+   "pembahasan": "Samakan penyebut: 4/10 + 3/10 = 7/10. Jangan menjumlahkan penyebut (5/15 salah).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "5/15",
+    "7/10",
+    "1/2",
+    "6/10",
+    "5/10"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q14",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika a = 3 dan b = -2, nilai a² - 2ab + b² = ...",
+   "pembahasan": "a² - 2ab + b² = (a - b)² = (3 - (-2))² = 5² = 25.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "1",
+    "5",
+    "13",
+    "25",
+    "-11"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q15",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Rata-rata 5 bilangan adalah 14. Setelah ditambah satu bilangan, rata-ratanya menjadi 15. Bilangan yang ditambahkan adalah ...",
+   "pembahasan": "Jumlah awal 5 × 14 = 70. Jumlah baru 6 × 15 = 90. Bilangan baru = 90 - 70 = 20.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "20",
+    "16",
+    "18",
+    "15",
+    "21"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q16",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "15% dari x adalah 45. Nilai x = ...",
+   "pembahasan": "x = 45 ÷ 0,15 = 300.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "250",
+    "350",
+    "300",
+    "450",
+    "675"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q17",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "(2⁵ × 2³) ÷ 2⁶ = ...",
+   "pembahasan": "Pangkat dijumlah saat dikali (5 + 3 = 8) dan dikurangi saat dibagi (8 - 6 = 2). 2² = 4.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "2",
+    "1",
+    "8",
+    "16",
+    "4"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q18",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "1,2 jam sama dengan ...",
+   "pembahasan": "1,2 × 60 = 72 menit. Jebakan umum: 1,2 jam dibaca 1 jam 20 menit (salah, itu 1,33 jam).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "1 jam 20 menit",
+    "72 menit",
+    "62 menit",
+    "80 menit",
+    "102 menit"
+   ],
+   "unit": "TB1-K2",
+   "tipe": "Aritmetika dan aljabar"
+  },
+  {
+   "id": "TB1-Q19",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Harga baju Rp200.000 mendapat diskon 20%, lalu diskon lagi 10% dari harga setelah diskon pertama. Harga akhirnya ...",
+   "pembahasan": "200.000 × 0,8 = 160.000, lalu × 0,9 = 144.000. Diskon bertingkat tidak sama dengan diskon 30% (Rp140.000).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Rp140.000",
+    "Rp160.000",
+    "Rp150.000",
+    "Rp144.000",
+    "Rp136.000"
+   ],
+   "unit": "TB1-K3",
+   "tipe": "Soal cerita"
+  },
+  {
+   "id": "TB1-Q20",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Mobil melaju 60 km/jam. Waktu untuk menempuh 150 km adalah ...",
+   "pembahasan": "Waktu = jarak ÷ kecepatan = 150 ÷ 60 = 2,5 jam = 2 jam 30 menit.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "2 jam 30 menit",
+    "2 jam 15 menit",
+    "2 jam",
+    "2 jam 50 menit",
+    "3 jam"
+   ],
+   "unit": "TB1-K3",
+   "tipe": "Soal cerita"
+  },
+  {
+   "id": "TB1-Q21",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sebuah pekerjaan selesai dalam 10 hari oleh 6 orang. Jika dikerjakan 4 orang dengan kecepatan yang sama, pekerjaan selesai dalam ...",
+   "pembahasan": "Perbandingan berbalik nilai: 6 × 10 = 60 hari-orang. 60 ÷ 4 = 15 hari.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "12 hari",
+    "18 hari",
+    "15 hari",
+    "8 hari",
+    "20 hari"
+   ],
+   "unit": "TB1-K3",
+   "tipe": "Soal cerita"
+  },
+  {
+   "id": "TB1-Q22",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Uang A dan B berbanding 3 : 5 dengan jumlah Rp640.000. Uang B adalah ...",
+   "pembahasan": "Total bagian 3 + 5 = 8. Satu bagian = 640.000 ÷ 8 = 80.000. Uang B = 5 × 80.000 = 400.000.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "Rp240.000",
+    "Rp320.000",
+    "Rp380.000",
+    "Rp420.000",
+    "Rp400.000"
+   ],
+   "unit": "TB1-K3",
+   "tipe": "Soal cerita"
+  },
+  {
+   "id": "TB1-Q23",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Umur ayah sekarang 3 kali umur anaknya. Sepuluh tahun lagi, umur ayah 2 kali umur anaknya. Umur anak sekarang adalah ...",
+   "pembahasan": "Misal anak = a, ayah = 3a. 3a + 10 = 2(a + 10), jadi 3a + 10 = 2a + 20, a = 10.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "8 tahun",
+    "10 tahun",
+    "12 tahun",
+    "15 tahun",
+    "20 tahun"
+   ],
+   "unit": "TB1-K3",
+   "tipe": "Soal cerita"
+  },
+  {
+   "id": "TB1-Q24",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Kolam berukuran 12 m × 5 m × 1,5 m diisi penuh air. Volume airnya ... liter.",
+   "pembahasan": "Volume = 12 × 5 × 1,5 = 90 m³. 1 m³ = 1.000 liter, jadi 90.000 liter.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "9.000",
+    "900.000",
+    "900",
+    "90.000",
+    "75.000"
+   ],
+   "unit": "TB1-K3",
+   "tipe": "Soal cerita"
+  },
+  {
+   "id": "TB1-Q25",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Tabungan Rp2.000.000 mendapat bunga tunggal 6% per tahun. Setelah 2 tahun, jumlah tabungan menjadi ...",
+   "pembahasan": "Bunga tunggal per tahun = 6% × 2.000.000 = 120.000. Dua tahun = 240.000. Total 2.240.000. (2.247.200 adalah bunga majemuk.)",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Rp2.240.000",
+    "Rp2.120.000",
+    "Rp2.247.200",
+    "Rp2.360.000",
+    "Rp2.200.000"
+   ],
+   "unit": "TB1-K3",
+   "tipe": "Soal cerita"
+  },
+  {
+   "id": "TB1-Q26",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Dari 40 siswa, 24 menyukai matematika, 18 menyukai fisika, dan 8 menyukai keduanya. Banyak siswa yang tidak menyukai keduanya adalah ...",
+   "pembahasan": "Yang menyukai minimal satu = 24 + 18 - 8 = 34. Tidak menyukai keduanya = 40 - 34 = 6.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "4",
+    "8",
+    "6",
+    "10",
+    "14"
+   ],
+   "unit": "TB1-K3",
+   "tipe": "Soal cerita"
+  },
+  {
+   "id": "TB1-Q27",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "P = 30% dari 50\nQ = 50% dari 30",
+   "pembahasan": "P = 15 dan Q = 15. Ingat: a% dari b selalu sama dengan b% dari a.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "P lebih besar dari Q",
+    "P lebih kecil dari Q",
+    "P sama dengan Q",
+    "Hubungan P dan Q tidak dapat ditentukan"
+   ],
+   "unit": "TB1-K4",
+   "tipe": "Perbandingan kuantitatif"
+  },
+  {
+   "id": "TB1-Q28",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "x > 0\nP = x²\nQ = x",
+   "pembahasan": "Bila x = 2, P > Q. Bila x = 0,5, P < Q. Bila x = 1, sama. Karena bisa berubah, tidak dapat ditentukan.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "P lebih besar dari Q",
+    "P lebih kecil dari Q",
+    "P sama dengan Q",
+    "Hubungan P dan Q tidak dapat ditentukan"
+   ],
+   "unit": "TB1-K4",
+   "tipe": "Perbandingan kuantitatif"
+  },
+  {
+   "id": "TB1-Q29",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "P = 2/3\nQ = 0,67",
+   "pembahasan": "2/3 = 0,666... yang sedikit lebih kecil dari 0,67.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "P lebih besar dari Q",
+    "P lebih kecil dari Q",
+    "P sama dengan Q",
+    "Hubungan P dan Q tidak dapat ditentukan"
+   ],
+   "unit": "TB1-K4",
+   "tipe": "Perbandingan kuantitatif"
+  },
+  {
+   "id": "TB1-Q30",
+   "exam_type": "tbs",
+   "subtes": "quantitative",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "P = jumlah sudut dalam segitiga\nQ = 2 × 90°",
+   "pembahasan": "Jumlah sudut segitiga 180°, dan 2 × 90° = 180°.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "P lebih besar dari Q",
+    "P lebih kecil dari Q",
+    "P sama dengan Q",
+    "Hubungan P dan Q tidak dapat ditentukan"
+   ],
+   "unit": "TB1-K4",
+   "tipe": "Perbandingan kuantitatif"
+  },
+  {
+   "id": "TB1-R01",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Semua dokter adalah lulusan universitas.\nSebagian lulusan universitas bekerja di luar negeri.\nKesimpulan yang tepat adalah ...",
+   "pembahasan": "Lulusan yang bekerja di luar negeri bisa saja bukan dokter. Jadi tidak ada kesimpulan pasti tentang dokter. B adalah jebakan paling umum.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Semua dokter bekerja di luar negeri.",
+    "Sebagian dokter bekerja di luar negeri.",
+    "Tidak dapat dipastikan apakah ada dokter yang bekerja di luar negeri.",
+    "Tidak ada dokter yang bekerja di luar negeri.",
+    "Semua lulusan universitas adalah dokter."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R02",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Semua penerima beasiswa wajib menulis laporan semester.\nRina adalah penerima beasiswa.\nKesimpulan yang tepat adalah ...",
+   "pembahasan": "Silogisme langsung: semua E wajib B, Rina adalah E, maka Rina wajib B. A tidak bisa dipastikan (wajib belum tentu sudah).",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "Rina sudah menulis laporan.",
+    "Rina mungkin menulis laporan semester.",
+    "Rina tidak wajib menulis laporan.",
+    "Semua yang menulis laporan adalah penerima beasiswa.",
+    "Rina wajib menulis laporan semester."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R03",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika hujan turun, jalan menjadi basah.\nJalan tidak basah.\nKesimpulan yang tepat adalah ...",
+   "pembahasan": "Modus tollens: jika p maka q; bukan q; maka bukan p.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Hujan turun.",
+    "Hujan tidak turun.",
+    "Jalan kering karena panas.",
+    "Mungkin hujan turun.",
+    "Tidak dapat disimpulkan."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R04",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika Andi belajar dengan rajin, ia lulus seleksi.\nAndi tidak lulus seleksi.\nKesimpulan yang tepat adalah ...",
+   "pembahasan": "Modus tollens lagi: akibatnya tidak terjadi, jadi sebabnya juga tidak terjadi.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Andi belajar dengan rajin.",
+    "Seleksinya terlalu sulit.",
+    "Andi akan mendaftar lagi.",
+    "Andi tidak belajar dengan rajin.",
+    "Tidak dapat disimpulkan."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R05",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika Sinta rajin berlatih, ia menang lomba.\nSinta menang lomba.\nKesimpulan yang tepat adalah ...",
+   "pembahasan": "Ini jebakan \"membenarkan akibat\". Sinta bisa menang karena sebab lain, jadi tidak bisa dipastikan ia rajin berlatih.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Belum tentu Sinta rajin berlatih.",
+    "Sinta tidak rajin berlatih.",
+    "Sinta rajin berlatih.",
+    "Sinta akan berhenti berlatih.",
+    "Semua pemenang rajin berlatih."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R06",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Semua A adalah B.\nTidak ada B yang C.\nKesimpulan yang tepat adalah ...",
+   "pembahasan": "A seluruhnya di dalam B, dan B sama sekali tidak beririsan dengan C. Maka A juga tidak beririsan dengan C.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Semua C adalah A.",
+    "Sebagian A adalah C.",
+    "Tidak ada A yang C.",
+    "Semua B adalah A.",
+    "Sebagian C adalah B."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R07",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Ingkaran (negasi) dari \"Semua peserta hadir tepat waktu\" adalah ...",
+   "pembahasan": "Negasi \"semua\" adalah \"ada/beberapa ... tidak\". Cukup satu peserta yang tidak tepat waktu untuk membantah pernyataan.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "Semua peserta tidak hadir tepat waktu.",
+    "Semua peserta terlambat.",
+    "Tidak ada peserta yang hadir.",
+    "Sebagian peserta hadir tepat waktu.",
+    "Ada peserta yang tidak hadir tepat waktu."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R08",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Ingkaran dari \"Jika ia lulus, maka ia mendapat beasiswa\" adalah ...",
+   "pembahasan": "Negasi dari \"jika p maka q\" adalah \"p dan bukan q\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Jika ia tidak lulus, ia tidak mendapat beasiswa.",
+    "Ia lulus dan tidak mendapat beasiswa.",
+    "Ia tidak lulus atau mendapat beasiswa.",
+    "Jika ia mendapat beasiswa, ia lulus.",
+    "Ia tidak lulus dan mendapat beasiswa."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R09",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pernyataan yang setara dengan \"Jika belajar, maka nilainya baik\" adalah ...",
+   "pembahasan": "Kontraposisi (bukan q maka bukan p) selalu setara dengan pernyataan asal. A dan B tidak setara.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Jika nilainya baik, maka ia belajar.",
+    "Jika tidak belajar, maka nilainya tidak baik.",
+    "Ia belajar dan nilainya baik.",
+    "Jika nilainya tidak baik, maka ia tidak belajar.",
+    "Ia tidak belajar atau nilainya tidak baik."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R10",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Sebagian peserta tes adalah guru.\nSemua guru gemar membaca.\nKesimpulan yang tepat adalah ...",
+   "pembahasan": "Peserta yang guru pasti gemar membaca, jadi minimal sebagian peserta gemar membaca.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Sebagian peserta tes gemar membaca.",
+    "Semua peserta tes gemar membaca.",
+    "Tidak ada peserta tes yang gemar membaca.",
+    "Semua yang gemar membaca adalah guru.",
+    "Sebagian guru bukan peserta tes."
+   ],
+   "unit": "TB1-P1",
+   "tipe": "Penalaran logis"
+  },
+  {
+   "id": "TB1-R11",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Siapa yang diwawancarai terakhir?",
+   "pembahasan": "Terakhir bukan P (aturan 4), bukan T (aturan 3), bukan Q (karena S harus setelah Q), bukan R (R harus sebelum P). Maka S.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+   ],
+   "unit": "TB1-P2",
+   "tipe": "Penalaran analitis"
+  },
+  {
+   "id": "TB1-R12",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Siapa yang diwawancarai pertama?",
+   "pembahasan": "S terakhir, Q keempat. Urutan 1-3 diisi P, R, T. T bukan pertama dan R sebelum P, jadi R pertama.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+   ],
+   "unit": "TB1-P2",
+   "tipe": "Penalaran analitis"
+  },
+  {
+   "id": "TB1-R13",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Q diwawancarai pada urutan ke ...",
+   "pembahasan": "S terakhir (urutan 5) dan S tepat setelah Q, jadi Q urutan 4.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "unit": "TB1-P2",
+   "tipe": "Penalaran analitis"
+  },
+  {
+   "id": "TB1-R14",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika T diwawancarai tepat sebelum Q, siapa yang diwawancarai pada urutan kedua?",
+   "pembahasan": "T tepat sebelum Q berarti T urutan 3. Urutannya R, P, T, Q, S. Urutan kedua adalah P.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+   ],
+   "unit": "TB1-P2",
+   "tipe": "Penalaran analitis"
+  },
+  {
+   "id": "TB1-R15",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Siapa yang nilainya paling tinggi?",
+   "pembahasan": "Urutkan: Dedi > Citra > Ani > Budi. Dedi tertinggi.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Ani",
+    "Budi",
+    "Citra",
+    "Dedi",
+    "Tidak dapat ditentukan"
+   ],
+   "unit": "TB1-P3",
+   "tipe": "Penalaran analitis"
+  },
+  {
+   "id": "TB1-R16",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Siapa yang nilainya paling rendah?",
+   "pembahasan": "Budi lebih rendah dari Ani, dan Ani paling rendah di antara yang lain. Budi terendah.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Ani",
+    "Budi",
+    "Citra",
+    "Dedi",
+    "Tidak dapat ditentukan"
+   ],
+   "unit": "TB1-P3",
+   "tipe": "Penalaran analitis"
+  },
+  {
+   "id": "TB1-R17",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pernyataan yang PASTI benar adalah ...",
+   "pembahasan": "Citra > Ani > Budi, jadi Citra pasti lebih tinggi dari Budi.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Ani lebih tinggi dari Citra.",
+    "Citra lebih tinggi dari Budi.",
+    "Budi lebih tinggi dari Dedi.",
+    "Ani tertinggi kedua.",
+    "Citra terendah."
+   ],
+   "unit": "TB1-P3",
+   "tipe": "Penalaran analitis"
+  },
+  {
+   "id": "TB1-R18",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika Eka ikut membandingkan dan nilainya di antara Ani dan Citra, Eka berada di peringkat ke berapa dari atas?",
+   "pembahasan": "Urutan baru: Dedi, Citra, Eka, Ani, Budi. Eka peringkat 3.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "unit": "TB1-P3",
+   "tipe": "Penalaran analitis"
+  },
+  {
+   "id": "TB1-R19",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Gambar berikutnya dalam pola adalah ...",
+   "pembahasan": "Panah berputar 45° searah jarum jam setiap langkah: atas, kanan atas, kanan, kanan bawah, lalu bawah (180°).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Gambar A",
+    "Gambar B",
+    "Gambar C",
+    "Gambar D"
+   ],
+   "unit": "TB1-F1",
+   "tipe": "Penalaran figural"
+  },
+  {
+   "id": "TB1-R20",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Gambar berikutnya dalam pola adalah ...",
+   "pembahasan": "Jumlah titik bertambah satu setiap langkah: 1, 2, 3, 4, lalu 5.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Gambar A",
+    "Gambar B",
+    "Gambar C",
+    "Gambar D"
+   ],
+   "unit": "TB1-F2",
+   "tipe": "Penalaran figural"
+  },
+  {
+   "id": "TB1-R21",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Gambar berikutnya dalam pola adalah ...",
+   "pembahasan": "Jumlah sisi bertambah satu: segitiga, segi empat, segi lima, segi enam, lalu segi tujuh.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Gambar A",
+    "Gambar B",
+    "Gambar C",
+    "Gambar D"
+   ],
+   "unit": "TB1-F3",
+   "tipe": "Penalaran figural"
+  },
+  {
+   "id": "TB1-R22",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Gambar berikutnya dalam pola adalah ...",
+   "pembahasan": "Kotak berwarna berpindah searah jarum jam: kiri atas, kanan atas, kanan bawah, kiri bawah, lalu kembali ke kiri atas.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Gambar A",
+    "Gambar B",
+    "Gambar C",
+    "Gambar D"
+   ],
+   "unit": "TB1-F4",
+   "tipe": "Penalaran figural"
+  },
+  {
+   "id": "TB1-R23",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Gambar mana yang berbeda dari yang lain?",
+   "pembahasan": "Tiga gambar adalah huruf L yang diputar. Gambar C adalah cerminan (dibalik), bukan putaran, sehingga tidak bisa didapat hanya dengan memutar.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Gambar A",
+    "Gambar B",
+    "Gambar C",
+    "Gambar D"
+   ],
+   "unit": "TB1-F5",
+   "tipe": "Penalaran figural"
+  },
+  {
+   "id": "TB1-R24",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Gambar berikutnya dalam pola adalah ...",
+   "pembahasan": "Ukuran lingkaran berulang kecil, sedang, besar. Setelah kecil, sedang, berikutnya besar.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Gambar A",
+    "Gambar B",
+    "Gambar C",
+    "Gambar D"
+   ],
+   "unit": "TB1-F6",
+   "tipe": "Penalaran figural"
+  },
+  {
+   "id": "TB1-R25",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Pemerintah kota menaikkan tarif parkir di pusat kota. Sebulan kemudian, jumlah penumpang bus kota naik 15%, sementara rute dan tarif bus tidak berubah.\nKesimpulan yang paling mungkin adalah ...",
+   "pembahasan": "Faktor lain (rute, tarif bus) tetap, jadi perubahan yang paling masuk akal adalah efek tarif parkir.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Kenaikan tarif parkir mendorong sebagian pengendara beralih ke bus.",
+    "Bus kota menjadi lebih murah.",
+    "Jumlah penduduk kota naik 15%.",
+    "Pusat kota menjadi sepi.",
+    "Tarif parkir tidak berpengaruh apa pun."
+   ],
+   "unit": "TB1-P4",
+   "tipe": "Penalaran kritis"
+  },
+  {
+   "id": "TB1-R26",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Peserta kelas persiapan lulus seleksi 70%, sedangkan yang tidak ikut kelas lulus 40%. Klaim: \"Kelas persiapan meningkatkan peluang lulus.\"\nPernyataan yang paling MEMPERLEMAH klaim tersebut adalah ...",
+   "pembahasan": "Bila pesertanya memang sudah lebih pintar sejak awal, perbedaan kelulusan bisa karena itu, bukan karena kelasnya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Kelas persiapan berlangsung tiga bulan.",
+    "Kelas persiapan diadakan secara online.",
+    "Peserta kelas persiapan memang sudah punya nilai akademik lebih tinggi sebelum ikut kelas.",
+    "Biaya kelas persiapan cukup mahal.",
+    "Tingkat kelulusan tahun lalu lebih rendah."
+   ],
+   "unit": "TB1-P4",
+   "tipe": "Penalaran kritis"
+  },
+  {
+   "id": "TB1-R27",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "\"Karena perpustakaan kampus kini buka 24 jam, minat baca mahasiswa pasti meningkat.\"\nAsumsi yang mendasari pernyataan tersebut adalah ...",
+   "pembahasan": "Argumen hanya masuk akal bila jam buka adalah penghambat utama minat baca.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "Mahasiswa tidak suka membaca.",
+    "Biaya perpustakaan gratis.",
+    "Perpustakaan memiliki banyak buku baru.",
+    "Mahasiswa lebih suka belajar malam hari di rumah.",
+    "Selama ini mahasiswa kurang membaca karena jam buka perpustakaan terbatas."
+   ],
+   "unit": "TB1-P4",
+   "tipe": "Penalaran kritis"
+  },
+  {
+   "id": "TB1-R28",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika hari ini Rabu, 100 hari lagi adalah hari ...",
+   "pembahasan": "100 ÷ 7 = 14 minggu sisa 2 hari. Rabu + 2 hari = Jumat.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Kamis",
+    "Jumat",
+    "Sabtu",
+    "Minggu",
+    "Senin"
+   ],
+   "unit": "TB1-P4",
+   "tipe": "Penalaran kritis"
+  },
+  {
+   "id": "TB1-R29",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Besar sudut terkecil antara jarum jam dan jarum menit pada pukul 03.30 adalah ...",
+   "pembahasan": "Jarum menit di angka 6 (180°). Jarum jam bergerak 0,5° per menit: 90° + 15° = 105°. Selisih 180° - 105° = 75°.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "60°",
+    "105°",
+    "90°",
+    "75°",
+    "45°"
+   ],
+   "unit": "TB1-P4",
+   "tipe": "Penalaran kritis"
+  },
+  {
+   "id": "TB1-R30",
+   "exam_type": "tbs",
+   "subtes": "reasoning",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Jika BUKU ditulis CVLV, maka PENA ditulis ...",
+   "pembahasan": "Setiap huruf digeser satu ke depan: B→C, U→V, K→L, U→V. Jadi P→Q, E→F, N→O, A→B: QFOB.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "QFOB",
+    "OFMB",
+    "QDOZ",
+    "PFNB",
+    "QFNB"
+   ],
+   "unit": "TB1-P4",
+   "tipe": "Penalaran kritis"
+  }
+ ],
+ "media": {
+  "units": {
+   "TB1-F1": {
+    "image": "tbs1-fig-1.png"
+   },
+   "TB1-F2": {
+    "image": "tbs1-fig-2.png"
+   },
+   "TB1-F3": {
+    "image": "tbs1-fig-3.png"
+   },
+   "TB1-F4": {
+    "image": "tbs1-fig-4.png"
+   },
+   "TB1-F5": {
+    "image": "tbs1-fig-5.png"
+   },
+   "TB1-F6": {
+    "image": "tbs1-fig-6.png"
+   }
+  },
+  "questions": {}
+ }
+}

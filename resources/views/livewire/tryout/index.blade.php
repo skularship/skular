@@ -1,4 +1,4 @@
-{{-- Try Out list (App\Livewire\Tryout\Index): hero (IELTS, TOEFL iBT, SAT), then one card per published Try Out with its subtests,
+{{-- Try Out list (App\Livewire\Tryout\Index): hero (IELTS, TOEFL iBT, SAT, TOEFL ITP, Tes Bakat Skolastik), then one card per published Try Out with its subtests,
      total duration, labels (Versi uji / Pro) and the mentee's attempt status. Data: cards (tryout, attempt, in_progress). --}}
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-8">
     <section class="relative overflow-hidden rounded-[28px] bg-brand-teal-deep px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10" data-tour="tryout-hero">
@@ -6,11 +6,11 @@
         <div class="relative max-w-2xl">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
                 <x-icons.app-icon name="academic-cap" class="size-3.5" />
-                {{ __('Simulasi tes bahasa') }}
+                {{ __('Simulasi tes bahasa & bakat skolastik') }}
             </span>
-            <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ __('Try Out IELTS, TOEFL & SAT') }}</h1>
+            <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ __('Try Out IELTS, TOEFL, SAT & TBS') }}</h1>
             <p class="mt-3 text-base text-white/85">
-                {{ __('Simulasi lengkap dengan format mirip aslinya. Listening dan Reading langsung dikoreksi, Writing dan Speaking dinilai AI, dan tiap soal punya pembahasan berbahasa Indonesia. Skor estimasi bisa kamu lihat gratis.') }}
+                {{ __('Simulasi lengkap dengan format mirip aslinya. Soal pilihan ganda dan isian langsung dikoreksi, Writing dan Speaking dinilai AI, dan tiap soal punya pembahasan berbahasa Indonesia. Skor estimasi bisa kamu lihat gratis.') }}
             </p>
 
             <div class="mt-6 flex flex-wrap gap-2">

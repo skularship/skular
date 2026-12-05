@@ -13,7 +13,7 @@
 
 return [
     // Exams offered to admins and mentees (revisi 2026-12-06: TOEFL iBT format 2026 and the digital SAT open).
-    'enabled_exam_types' => ['ielts', 'toefl', 'sat'],
+    'enabled_exam_types' => ['ielts', 'toefl', 'sat', 'toefl_itp', 'tbs'],
 
     // D2: admins choose the number of options freely; A to D is ideal.
     'options' => ['recommended' => 4, 'min' => 2],
@@ -63,6 +63,19 @@ return [
     */
     'sat' => [
         'percent_scores' => [98 => 800, 95 => 770, 92 => 740, 88 => 710, 84 => 680, 80 => 650, 75 => 620, 70 => 590, 65 => 560, 60 => 530, 55 => 500, 50 => 480, 45 => 460, 40 => 440, 35 => 410, 30 => 390, 25 => 360, 20 => 330, 15 => 300, 10 => 270, 5 => 240, 0 => 200],
+    ],
+
+    /*
+    | TOEFL ITP Level 1 (ToeflItpScoringStrategy): jumlah benar => skor konversi per section, total = jumlah x 10 / 3
+    | (310-677). Tabel perkiraan dari pola konversi yang umum dipakai lembaga persiapan; bukan tabel resmi ETS.
+    | Section yang lebih pendek dari aslinya diskalakan dulu ke jumlah soal asli (50/40/50).
+    */
+    'toefl_itp' => [
+        'conversion' => [
+            'listening' => [50 => 68, 49 => 67, 48 => 66, 47 => 65, 46 => 63, 45 => 62, 44 => 61, 43 => 60, 42 => 59, 41 => 58, 40 => 57, 39 => 57, 38 => 56, 37 => 55, 36 => 54, 35 => 54, 34 => 53, 33 => 52, 32 => 52, 31 => 51, 30 => 51, 29 => 50, 28 => 49, 27 => 49, 26 => 48, 25 => 48, 24 => 47, 23 => 47, 22 => 46, 21 => 45, 20 => 45, 19 => 44, 18 => 43, 17 => 42, 16 => 41, 15 => 41, 14 => 39, 13 => 38, 12 => 37, 11 => 35, 10 => 33, 9 => 32, 8 => 32, 0 => 31],
+            'structure' => [40 => 68, 39 => 67, 38 => 65, 37 => 63, 36 => 61, 35 => 60, 34 => 58, 33 => 57, 32 => 56, 31 => 55, 30 => 54, 29 => 53, 28 => 52, 27 => 51, 26 => 50, 25 => 49, 24 => 48, 23 => 47, 22 => 46, 21 => 45, 20 => 44, 19 => 43, 18 => 42, 17 => 41, 16 => 40, 15 => 40, 14 => 38, 13 => 37, 12 => 36, 11 => 35, 10 => 33, 9 => 31, 0 => 31],
+            'reading' => [50 => 67, 49 => 66, 48 => 65, 47 => 63, 46 => 61, 45 => 60, 44 => 59, 43 => 58, 42 => 57, 41 => 56, 40 => 55, 39 => 54, 38 => 54, 37 => 53, 36 => 52, 35 => 52, 34 => 51, 33 => 50, 32 => 49, 31 => 48, 30 => 48, 29 => 47, 28 => 46, 27 => 46, 26 => 45, 25 => 44, 24 => 43, 23 => 43, 22 => 42, 21 => 41, 20 => 40, 19 => 39, 18 => 38, 17 => 37, 16 => 36, 15 => 35, 14 => 34, 13 => 32, 12 => 31, 0 => 31],
+        ],
     ],
 
     'writing' => [
@@ -124,5 +137,5 @@ return [
         ],
     ],
 
-    'disclaimer' => 'Latihan tidak resmi, tidak berafiliasi dengan IELTS, IDP, British Council, Cambridge, ETS (TOEFL), atau College Board (SAT). Skor adalah estimasi latihan.',
+    'disclaimer' => 'Latihan tidak resmi, tidak berafiliasi dengan IELTS, IDP, British Council, Cambridge, ETS (TOEFL iBT dan TOEFL ITP), College Board (SAT), atau penyelenggara seleksi beasiswa (Tes Bakat Skolastik). Skor adalah estimasi latihan; ambang lolos ditetapkan penyelenggara.',
 ];

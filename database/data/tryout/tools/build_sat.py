@@ -17,7 +17,9 @@ def balance(index, opts, key, why):
     order[src], order[dst] = order[dst], order[src]
     new_opts = [opts[order[i]] for i in range(len(opts))]
     old_to_new = {letters[order[i]]: letters[i] for i in range(len(opts))}
-    why = re.sub(r'\b([A-D])\b', lambda m: old_to_new.get(m.group(1), m.group(1)), why)
+    # Only letters outside quotes are option letters ("A few weeks" inside a quote is English text).
+    pieces = why.split('"')
+    why = '"'.join(piece if i % 2 else re.sub(r'\b([A-D])\b', lambda m: old_to_new.get(m.group(1), m.group(1)), piece) for i, piece in enumerate(pieces))
     return new_opts, target, why
 
 

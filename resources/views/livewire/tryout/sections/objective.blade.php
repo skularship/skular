@@ -3,10 +3,12 @@
      "Teks | Soal" tab switch. Answers lock once sent, so the number panel only shows progress (D9).
      Data: question (view array, no key), answered, total, skill, type, mode, show_block_intro + header data. --}}
 @php
-    $is_reading = $skill === \App\Enums\TryoutSkill::Reading;
+    $unit = $question['unit'] ?? null;
+    // Reading layout also for a Tes Bakat Skolastik Verbal reading text (a unit with a passage).
+    $is_reading = $skill === \App\Enums\TryoutSkill::Reading
+        || ($skill === \App\Enums\TryoutSkill::Verbal && filled($unit['passage'] ?? null));
     $is_listening = $skill === \App\Enums\TryoutSkill::Listening;
     $skill_label ??= $skill->getLabel();
-    $unit = $question['unit'] ?? null;
     $sequence = $question['sequence'] ?? ($answered + 1);
     $progress = $total > 0 ? (int) round($answered / $total * 100) : 0;
     $unanswered = max(0, $total - $answered);
@@ -88,7 +90,7 @@
                             <x-tryout.audio-player :unit="$unit" :label="__('Bagian :n · Audio', ['n' => $unit['block_number']])" />
                         </div>
                     @elseif (filled($unit['passage'] ?? null))
-                        {{-- SAT Math: the reference sheet of the module, folded like in the real app. --}}
+                        {{-- SAT Math reference sheet / TOEFL ITP and TBS directions, folded like in the real app. --}}
                         <details class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card" data-test="math-reference">
                             <summary class="cursor-pointer font-display text-sm font-extrabold text-brand-teal">{{ $unit['title'] }}</summary>
                             <div class="mt-3 text-[15px] leading-[1.7] text-zinc-800"><x-learning.rich-content :content="$unit['passage']" /></div>

@@ -66,6 +66,17 @@ Aksen: British English (mix in one Australian voice where a second speaker of th
 | WOMAN | Adult British female, warm and clear (receptionist / coordinator / student). | _isi_ |
 | MAN2 | Second male voice, Australian accent. | _isi_ |
 
+### TOEFL_ITP
+
+Aksen: North American English, classic TOEFL ITP style: clear, slightly slower than natural, neutral tone.
+
+| Tag | Karakter | Suara Gemini dipilih |
+|---|---|---|
+| NARRATOR | Neutral American male announcer; also reads every spoken question ("What does the woman mean?"). | _isi_ |
+| MAN | American male: student in dialogues, professor in Part C lectures. | _isi_ |
+| WOMAN | American female: student, professor, or tutor; friendly and clear. | _isi_ |
+| MAN2 | Second American male voice. | _isi_ |
+
 ### TOEFL
 
 Aksen: North American English, natural campus tone.
@@ -85,6 +96,12 @@ Aksen: North American English, natural campus tone.
 | `ielts1-listening-2.mp3` | IELTS Academic · Set 1 (Full Test) | Part 2 · Ashford Wildlife Park | 104 detik |
 | `ielts1-listening-3.mp3` | IELTS Academic · Set 1 (Full Test) | Part 3 · Project on urban gardens | 120 detik |
 | `ielts1-listening-4.mp3` | IELTS Academic · Set 1 (Full Test) | Part 4 · Lecture: the history of salt | 112 detik |
+| `itp1-listening-1.mp3` | TOEFL ITP · Set 1 (Full Test) | Part A · Short conversations (1-30) | 326 detik |
+| `itp1-listening-2.mp3` | TOEFL ITP · Set 1 (Full Test) | Part B · Conversation 1 (31-34) | 90 detik |
+| `itp1-listening-3.mp3` | TOEFL ITP · Set 1 (Full Test) | Part B · Conversation 2 (35-38) | 80 detik |
+| `itp1-listening-4.mp3` | TOEFL ITP · Set 1 (Full Test) | Part C · Talk 1 (39-42) | 93 detik |
+| `itp1-listening-5.mp3` | TOEFL ITP · Set 1 (Full Test) | Part C · Talk 2 (43-46) | 76 detik |
+| `itp1-listening-6.mp3` | TOEFL ITP · Set 1 (Full Test) | Part C · Talk 3 (47-50) | 83 detik |
 | `toefl1-listening-1.mp3` | TOEFL iBT (format 2026) · Set 1 | Listen and Choose a Response | 32 detik |
 | `toefl1-listening-2.mp3` | TOEFL iBT (format 2026) · Set 1 | Listen to a Conversation | 55 detik |
 | `toefl1-listening-3.mp3` | TOEFL iBT (format 2026) · Set 1 | Listen to an Announcement | 27 detik |
@@ -265,6 +282,302 @@ NARRATOR: That is the end of Part 4. You now have time to check your answers.
 - Soal 38: **railways** (juga diterima: railway, trains)
 - Soal 39: **chemical**
 - Soal 40: **processed**
+
+### `itp1-listening-1.mp3`
+
+- Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LA`: Part A · Short conversations (1-30)
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+
+```text
+NARRATOR: Part A. Directions: In Part A you will hear short conversations between two people. After each conversation, you will hear a question about the conversation. The conversations and questions will not be repeated. After you hear a question, read the four possible answers and choose the best answer.
+NARRATOR: Number 1.
+WOMAN: I can't believe how long the line is at the cafeteria today.
+MAN: Why don't we just grab something from the vending machine instead?
+NARRATOR: What does the man suggest?
+NARRATOR: Number 2.
+MAN: Have you finished the reading for Professor Hall's class?
+WOMAN: I've barely started.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 3.
+WOMAN: Could you lend me your notes from yesterday's lecture?
+MAN: I would if I hadn't left them at home.
+NARRATOR: What does the man imply?
+NARRATOR: Number 4.
+MAN: The bookstore is out of the textbook for chemistry.
+WOMAN: You might try the library. They usually keep a copy on reserve.
+NARRATOR: What does the woman suggest?
+NARRATOR: Number 5.
+WOMAN: Did you enjoy the concert last night?
+MAN: I wish I had stayed home.
+NARRATOR: What does the man mean?
+NARRATOR: Number 6.
+MAN: I'm thinking of taking five courses next semester.
+WOMAN: Isn't that a bit much, with your part-time job?
+NARRATOR: What does the woman imply?
+NARRATOR: Number 7.
+WOMAN: The heater in my apartment broke again.
+MAN: You should have the landlord take care of it this time.
+NARRATOR: What does the man suggest?
+NARRATOR: Number 8.
+MAN: Did Susan get the scholarship?
+WOMAN: Not only did she get it, but she also got a research grant.
+NARRATOR: What do we learn about Susan?
+NARRATOR: Number 9.
+WOMAN: I'm going to the post office. Do you need anything?
+MAN: Now that you mention it, could you pick up some stamps for me?
+NARRATOR: What does the man want?
+NARRATOR: Number 10.
+MAN: This math problem is impossible.
+WOMAN: Why don't you ask Jim? He's a whiz at math.
+NARRATOR: What does the woman say about Jim?
+NARRATOR: Number 11.
+WOMAN: Are you coming to the study group tonight?
+MAN: I wouldn't miss it for the world.
+NARRATOR: What does the man mean?
+NARRATOR: Number 12.
+MAN: The professor postponed the exam until next Friday.
+WOMAN: That's a relief. I need all the time I can get.
+NARRATOR: How does the woman feel?
+NARRATOR: Number 13.
+WOMAN: How was the job interview?
+MAN: It couldn't have gone better.
+NARRATOR: What does the man mean?
+NARRATOR: Number 14.
+MAN: Do you know where the biology lab is?
+WOMAN: It's in the basement of Taylor Hall, next to the elevators.
+NARRATOR: Where is the biology lab?
+NARRATOR: Number 15.
+WOMAN: I heard the museum is free on Sundays.
+MAN: It used to be, but they started charging last year.
+NARRATOR: What does the man say about the museum?
+NARRATOR: Number 16.
+MAN: Would you mind closing the window? It's getting cold.
+WOMAN: Not at all.
+NARRATOR: What will the woman probably do?
+NARRATOR: Number 17.
+WOMAN: I can't decide whether to major in history or economics.
+MAN: Why not talk to an advisor before you make up your mind?
+NARRATOR: What does the man suggest?
+NARRATOR: Number 18.
+MAN: The bus is late again.
+WOMAN: It's always late when it rains.
+NARRATOR: What does the woman imply?
+NARRATOR: Number 19.
+WOMAN: Did you remember to call the dentist?
+MAN: Oh no, it completely slipped my mind.
+NARRATOR: What does the man mean?
+NARRATOR: Number 20.
+MAN: Is Professor Lee's class difficult?
+WOMAN: Only if you don't keep up with the reading.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 21.
+WOMAN: I'd like to buy this jacket, but it's a little too expensive.
+MAN: Wait until next week. Everything will be thirty percent off.
+NARRATOR: What does the man suggest?
+NARRATOR: Number 22.
+MAN: Have you seen my calculator?
+WOMAN: Isn't that it under your notebook?
+NARRATOR: What does the woman imply?
+NARRATOR: Number 23.
+WOMAN: The library closes at ten, doesn't it?
+MAN: On weekdays, yes, but on weekends it closes at six.
+NARRATOR: What does the man say?
+NARRATOR: Number 24.
+MAN: I've been trying to reach Tom all day.
+WOMAN: He's out of town until Thursday.
+NARRATOR: What does the woman say about Tom?
+NARRATOR: Number 25.
+WOMAN: That was the best lecture I've heard all year.
+MAN: You can say that again.
+NARRATOR: What does the man mean?
+NARRATOR: Number 26.
+MAN: Should I bring anything to the party?
+WOMAN: Just bring yourself.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 27.
+WOMAN: My car wouldn't start this morning.
+MAN: So that's why you were late for class.
+NARRATOR: What does the man imply?
+NARRATOR: Number 28.
+MAN: Are you going to apply for the summer internship?
+WOMAN: I would if the deadline weren't tomorrow.
+NARRATOR: What does the woman imply?
+NARRATOR: Number 29.
+WOMAN: I'm exhausted. I've been studying since six this morning.
+MAN: Maybe you should take a break and get some fresh air.
+NARRATOR: What does the man suggest?
+NARRATOR: Number 30.
+MAN: Did you hand in the report?
+WOMAN: I'm still waiting for Mark to send me his section.
+NARRATOR: Why hasn't the woman submitted the report?
+NARRATOR: This is the end of Part A.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 1 (Question 1 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Getting food from a machine
+- Soal 2 (Question 2 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She has done very little of the reading.
+- Soal 3 (Question 3 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He does not have the notes with him.
+- Soal 4 (Question 4 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Checking the library
+- Soal 5 (Question 5 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He did not enjoy the concert.
+- Soal 6 (Question 6 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Five courses may be too many for him.
+- Soal 7 (Question 7 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Asking the landlord to repair it
+- Soal 8 (Question 8 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She got both a scholarship and a grant.
+- Soal 9 (Question 9 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Some stamps
+- Soal 10 (Question 10 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He is very good at math.
+- Soal 11 (Question 11 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He will definitely come.
+- Soal 12 (Question 12 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Relieved
+- Soal 13 (Question 13 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The interview went very well.
+- Soal 14 (Question 14 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): In the basement of Taylor Hall
+- Soal 15 (Question 15 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It is no longer free on Sundays.
+- Soal 16 (Question 16 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Close the window
+- Soal 17 (Question 17 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Consulting an advisor
+- Soal 18 (Question 18 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Rain often delays the bus.
+- Soal 19 (Question 19 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He forgot to call.
+- Soal 20 (Question 20 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The class is manageable if you do the reading regularly.
+- Soal 21 (Question 21 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Waiting for a sale
+- Soal 22 (Question 22 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The calculator is under his notebook.
+- Soal 23 (Question 23 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The library closes earlier on weekends.
+- Soal 24 (Question 24 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He is away until Thursday.
+- Soal 25 (Question 25 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He agrees with her.
+- Soal 26 (Question 26 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He does not need to bring anything.
+- Soal 27 (Question 27 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He now understands why she was late.
+- Soal 28 (Question 28 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She probably will not apply because there is too little time.
+- Soal 29 (Question 29 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Resting outside for a while
+- Soal 30 (Question 30 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Mark has not sent his part yet.
+
+### `itp1-listening-2.mp3`
+
+- Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LB1`: Part B · Conversation 1 (31-34)
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+
+```text
+NARRATOR: Part B. Directions: In this part of the test, you will hear longer conversations. After each conversation, you will hear several questions. Questions 31 through 34. Listen to a conversation between two students.
+MAN: Hi Lisa, are you going on the geology field trip this Saturday?
+WOMAN: I signed up, but I'm not sure what to bring. Do you know?
+MAN: Professor Grant said we need hiking boots, a notebook, and a hand lens for looking at rocks. Oh, and lunch, because we won't be back until five.
+WOMAN: Five? I thought it was a half-day trip.
+MAN: It used to be, but this year we're visiting two sites. In the morning we'll look at the river canyon, and after lunch we'll drive to an old quarry.
+WOMAN: A quarry? What will we do there?
+MAN: We're supposed to collect samples of limestone and look for fossils. The professor said the quarry is full of shells from an ancient sea.
+WOMAN: That sounds interesting. How are we getting there?
+MAN: The department is providing a bus. It leaves from the parking lot behind the science building at seven thirty.
+WOMAN: Seven thirty on a Saturday! Well, I guess I'll go to bed early on Friday.
+NARRATOR: Question 31. What are the speakers mainly discussing?
+NARRATOR: Question 32. Why will the trip last longer this year?
+NARRATOR: Question 33. What will the students look for at the quarry?
+NARRATOR: Question 34. Where will the bus leave from?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 31 (Question 31 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): A geology field trip
+- Soal 32 (Question 32 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Two sites will be visited.
+- Soal 33 (Question 33 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Fossils
+- Soal 34 (Question 34 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The parking lot behind the science building
+
+### `itp1-listening-3.mp3`
+
+- Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LB2`: Part B · Conversation 2 (35-38)
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+
+```text
+NARRATOR: Questions 35 through 38. Listen to a conversation between a student and a professor.
+MAN: Professor Diaz, do you have a minute? I wanted to talk about my research paper.
+WOMAN: Of course, Kevin. Have you chosen a topic?
+MAN: I was thinking of writing about the history of the internet.
+WOMAN: That's a very broad topic. You could write a whole book on it. You need to narrow it down.
+MAN: Maybe I could focus on how the internet changed education?
+WOMAN: Still quite broad. What about one specific change, like the growth of online courses in the last ten years?
+MAN: That's a good idea. I actually took an online course last summer.
+WOMAN: Then you could use your own experience as an example. Just make sure most of your sources are academic journals, not websites.
+MAN: How many sources do we need?
+WOMAN: At least eight, and the paper should be about fifteen pages. Bring me an outline by next Wednesday so I can check that you're on the right track.
+NARRATOR: Question 35. Why does the student go to see the professor?
+NARRATOR: Question 36. What does the professor say about his first topic?
+NARRATOR: Question 37. What kind of sources should the student mostly use?
+NARRATOR: Question 38. What must the student do by next Wednesday?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 35 (Question 35 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): To discuss his paper topic
+- Soal 36 (Question 36 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It is too broad.
+- Soal 37 (Question 37 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Academic journals
+- Soal 38 (Question 38 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Bring an outline
+
+### `itp1-listening-4.mp3`
+
+- Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LC1`: Part C · Talk 1 (39-42)
+- Speaker: MAN, NARRATOR (casting TOEFL_ITP)
+
+```text
+NARRATOR: Part C. Directions: In this part of the test, you will hear several talks. After each talk, you will hear some questions. Questions 39 through 42. Listen to part of a lecture in a biology class.
+MAN: Today I'd like to talk about the monarch butterfly and its remarkable migration. Every autumn, millions of monarchs in Canada and the northern United States fly south to central Mexico, a journey of up to four thousand kilometers.
+MAN: What makes this migration so unusual is that no single butterfly completes the round trip. The butterflies that fly south in autumn are born at the end of summer and live for about eight months, much longer than the summer generations, which live only a few weeks.
+MAN: They spend the winter clustered together on fir trees in the mountains of Mexico. In spring, they begin flying north, lay eggs on milkweed plants, and die. It takes three or four generations to reach Canada again.
+MAN: Scientists believe the butterflies use the position of the sun to find their direction, and on cloudy days they may use the earth's magnetic field. Sadly, monarch numbers have fallen in recent decades, mainly because milkweed, the only plant their caterpillars eat, has been disappearing from farmland.
+NARRATOR: Question 39. What is the talk mainly about?
+NARRATOR: Question 40. What is unusual about the migration?
+NARRATOR: Question 41. How long do the butterflies born at the end of summer live?
+NARRATOR: Question 42. According to the speaker, why have monarch numbers fallen?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 39 (Question 39 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The migration of monarch butterflies
+- Soal 40 (Question 40 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): No single butterfly makes the whole round trip.
+- Soal 41 (Question 41 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): About eight months
+- Soal 42 (Question 42 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Loss of milkweed plants
+
+### `itp1-listening-5.mp3`
+
+- Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LC2`: Part C · Talk 2 (43-46)
+- Speaker: NARRATOR, WOMAN (casting TOEFL_ITP)
+
+```text
+NARRATOR: Questions 43 through 46. Listen to a talk given at a student orientation.
+WOMAN: Good afternoon, and welcome to the Writing Center orientation. I'm Rachel, one of the peer tutors. The Writing Center is located on the second floor of the library, and it's open from nine in the morning to eight in the evening, Monday through Thursday, and until five on Fridays.
+WOMAN: Our service is free for all students. You can make an appointment online, and each session lasts forty-five minutes. Please bring a printed copy of your assignment and the instructions from your professor.
+WOMAN: One thing I want to make clear: tutors will not edit or correct your paper for you. Instead, we'll help you organize your ideas, strengthen your arguments, and learn to find your own mistakes.
+WOMAN: We also run free workshops every Tuesday afternoon on topics such as citing sources and writing strong introductions. If you can't come in person, you can also book an online session by video.
+NARRATOR: Question 43. Where is the Writing Center?
+NARRATOR: Question 44. How long is each session?
+NARRATOR: Question 45. What will the tutors NOT do?
+NARRATOR: Question 46. When are the workshops held?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 43 (Question 43 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): On the second floor of the library
+- Soal 44 (Question 44 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): 45 minutes
+- Soal 45 (Question 45 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Edit the paper for the student
+- Soal 46 (Question 46 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Tuesday afternoons
+
+### `itp1-listening-6.mp3`
+
+- Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LC3`: Part C · Talk 3 (47-50)
+- Speaker: MAN, NARRATOR (casting TOEFL_ITP)
+
+```text
+NARRATOR: Questions 47 through 50. Listen to part of a lecture in an economics class.
+MAN: In today's class, we'll look at the origins of paper money. For thousands of years, people used coins made of metals such as gold, silver, and copper. But coins were heavy, and carrying large amounts was difficult and dangerous for merchants.
+MAN: The first true paper money appeared in China during the Song dynasty, around the eleventh century. At first, merchants left their heavy coins with trusted shops and received paper receipts, which they could exchange later. Eventually, the government took over and began printing official notes.
+MAN: When the explorer Marco Polo visited China in the thirteenth century, he was amazed that people accepted paper in exchange for goods. Europe did not use paper money widely until several hundred years later.
+MAN: However, paper money brought a new problem. When governments printed too many notes, prices rose quickly, a situation we now call inflation.
+NARRATOR: Question 47. What is the lecture mainly about?
+NARRATOR: Question 48. Why did merchants want an alternative to coins?
+NARRATOR: Question 49. Where did paper money first appear?
+NARRATOR: Question 50. What problem did printing too many notes cause?
+NARRATOR: This is the end of the Listening Comprehension section.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 47 (Question 47 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The history of paper money
+- Soal 48 (Question 48 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Coins were too heavy to carry in large amounts.
+- Soal 49 (Question 49 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): China
+- Soal 50 (Question 50 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Rising prices
 
 ### `toefl1-listening-1.mp3`
 

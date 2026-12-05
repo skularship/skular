@@ -11,8 +11,8 @@ dipakai di materi atau iklan; format tes berubah cukup sering (contoh: TOEFL iBT
 | 1 | IELTS Academic | LPDP luar negeri, Australia Awards, Chevening (syarat kampus), GKS, Erasmus, hampir semua kampus UK/AU/EU | Try Out penuh (engine + 1 set lengkap) |
 | 1 | TOEFL iBT (format 2026) | LPDP, Fulbright, kampus AS/EU, GKS | Try Out penuh (1 set, format baru) |
 | 1 | SAT (digital) | Beasiswa S1 luar negeri (AS, beberapa Asia: NUS/NTU/HKU, KAUST Gifted), IISMA tidak | Try Out penuh (1 set, versi linear) |
-| 2 | TOEFL ITP | LPDP dalam negeri, BPI, beasiswa kampus dalam negeri, seleksi internal kampus | Rencana berikutnya (murah dibuat: semua pilihan ganda) |
-| 2 | Tes Bakat Skolastik / TPA (gaya LPDP, Bappenas) | Seleksi LPDP, beasiswa Bappenas/ kementerian | Rencana (sangat relevan, semua pilihan ganda) |
+| 2 | TOEFL ITP | LPDP dalam negeri, BPI, beasiswa kampus dalam negeri, seleksi internal kampus | Try Out penuh (1 set, 140 soal, 310-677) |
+| 2 | Tes Bakat Skolastik / TPA (gaya LPDP, Bappenas) | Seleksi LPDP, beasiswa Bappenas/ kementerian | Try Out penuh (1 set, 90 soal, skor latihan 0-300) |
 | 3 | Duolingo English Test | Kampus AS/UK tertentu, beberapa beasiswa kampus | Cukup materi + contoh soal |
 | 3 | GRE General | S2/S3 AS (Fulbright kadang minta), beberapa program Eropa | Nanti (Verbal + Quant pilihan ganda bisa pakai engine) |
 | 3 | GMAT Focus | MBA (LPDP MBA, Chevening MBA lewat kampus) | Nanti |
@@ -117,8 +117,8 @@ seleksi dalam negeri dan LPDP yang volumenya paling besar, dan bentuknya 100% pi
 ## 4. Rekomendasi pengembangan
 
 1. **Selesai sekarang:** IELTS, TOEFL iBT 2026, SAT; masing-masing 1 set lengkap + pembahasan bahasa Indonesia.
-2. **Berikutnya (biaya AI nol):** TOEFL ITP dan Tes Bakat Skolastik. Semua pilihan ganda, cocok untuk akun Gratis
-   sebagai pintu masuk.
+2. **Selesai (biaya AI nol):** TOEFL ITP (`toefl-itp-set1.json`) dan Tes Bakat Skolastik (`tbs-set1.json`). Semua
+   pilihan ganda, cocok untuk akun Gratis sebagai pintu masuk.
 3. **Konten:** tambah set kedua tiap tes sebelum promosi besar (mentee yang mengulang akan melihat soal yang sama).
 4. **Biaya:** Writing/Speaking memakai AI per percobaan. Cek biaya per Try Out (IELTS/TOEFL = 2 panggilan Writing +
    1 Speaking) terhadap harga Pro sebelum membuka akses gratis lebih luas.

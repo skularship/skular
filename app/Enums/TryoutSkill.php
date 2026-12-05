@@ -7,8 +7,8 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 
 /**
- * One subtest of a Try Out. Listening and Reading are objective (auto scored,
- * adaptive per question); Writing and Speaking are assessed by AI.
+ * One subtest of a Try Out. Listening, Reading, Math, Structure (TOEFL ITP) and the three Tes Bakat Skolastik
+ * subtests are objective (auto scored); Writing and Speaking are assessed by AI.
  */
 enum TryoutSkill: string implements HasColor, HasLabel
 {
@@ -19,6 +19,10 @@ enum TryoutSkill: string implements HasColor, HasLabel
     case Writing = 'writing';
     case Speaking = 'speaking';
     case Math = 'math';
+    case Structure = 'structure';
+    case Verbal = 'verbal';
+    case Quantitative = 'quantitative';
+    case Reasoning = 'reasoning';
 
     /**
      * Get the label shown to mentees and admins.
@@ -31,6 +35,10 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Writing => 'Writing',
             self::Speaking => 'Speaking',
             self::Math => 'Math',
+            self::Structure => 'Structure & Written Expression',
+            self::Verbal => 'Verbal',
+            self::Quantitative => 'Kuantitatif',
+            self::Reasoning => 'Penalaran',
         };
     }
 
@@ -44,7 +52,10 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Reading => 'success',
             self::Writing => 'warning',
             self::Speaking => 'danger',
-            self::Math => 'gray',
+            self::Math, self::Quantitative => 'gray',
+            self::Structure => 'primary',
+            self::Verbal => 'success',
+            self::Reasoning => 'warning',
         };
     }
 
@@ -53,7 +64,7 @@ enum TryoutSkill: string implements HasColor, HasLabel
      */
     public function isObjective(): bool
     {
-        return in_array($this, [self::Listening, self::Reading, self::Math], true);
+        return ! in_array($this, [self::Writing, self::Speaking], true);
     }
 
     /**
@@ -66,7 +77,10 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Reading => 'book-open',
             self::Writing => 'pencil-square',
             self::Speaking => 'microphone',
-            self::Math => 'calculator',
+            self::Math, self::Quantitative => 'calculator',
+            self::Structure => 'pencil-square',
+            self::Verbal => 'book-open',
+            self::Reasoning => 'puzzle-piece',
         };
     }
 
@@ -80,6 +94,8 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Writing => 2,
             self::Speaking => 3,
             self::Math => 44,
+            self::Structure => 40,
+            self::Verbal, self::Quantitative, self::Reasoning => 30,
         };
     }
 
@@ -93,6 +109,8 @@ enum TryoutSkill: string implements HasColor, HasLabel
             self::Reading, self::Writing => 60,
             self::Speaking => 14,
             self::Math => 70,
+            self::Structure => 25,
+            self::Verbal, self::Quantitative, self::Reasoning => 30,
         };
     }
 

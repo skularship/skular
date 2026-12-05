@@ -107,3 +107,19 @@ def save(name, data):
     with open(os.path.join(ROOT, name), 'w') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print('saved', name, len(data['questions']), 'questions')
+
+
+def balance(index, opts, key, why):
+    """Move the right answer to a spread-out letter (real tests balance A-D) and fix letters named in the explanation."""
+    import re as _re
+    letters = 'ABCDEFGH'[:len(opts)]
+    target = letters[(index * 7 + 1) % len(opts)]
+    order = list(range(len(opts)))
+    src, dst = letters.index(key), letters.index(target)
+    order[src], order[dst] = order[dst], order[src]
+    new_opts = [opts[order[i]] for i in range(len(opts))]
+    old_to_new = {letters[order[i]]: letters[i] for i in range(len(opts))}
+    # Only letters outside quotes are option letters ("A few weeks" inside a quote is English text).
+    pieces = why.split('"')
+    why = '"'.join(piece if i % 2 else _re.sub(r'\b([A-E])\b', lambda m: old_to_new.get(m.group(1), m.group(1)), piece) for i, piece in enumerate(pieces))
+    return new_opts, target, why

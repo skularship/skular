@@ -26,6 +26,13 @@ CASTING = {
         'WOMAN': 'American female: advisor / announcer / student, friendly and clear.',
         'MAN2': 'Second American male voice.',
     },
+    'toefl_itp': {
+        'accent': 'North American English, classic TOEFL ITP style: clear, slightly slower than natural, neutral tone.',
+        'NARRATOR': 'Neutral American male announcer; also reads every spoken question ("What does the woman mean?").',
+        'MAN': 'American male: student in dialogues, professor in Part C lectures.',
+        'WOMAN': 'American female: student, professor, or tutor; friendly and clear.',
+        'MAN2': 'Second American male voice.',
+    },
 }
 DEFAULT_CASTING = {'accent': 'Neutral international English.', 'NARRATOR': 'Neutral announcer.', 'MAN': 'Adult male.', 'WOMAN': 'Adult female.', 'MAN2': 'Second male voice.'}
 
