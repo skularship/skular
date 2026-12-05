@@ -1,8 +1,10 @@
 <?php
 
 use App\Contracts\AdaptiveQuestionSelectorInterface;
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\TryoutAnswerServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
+use App\Contracts\TryoutCatalogServiceInterface;
 use App\Enums\TryoutAttemptStatus;
 use App\Enums\TryoutMode;
 use App\Enums\TryoutSectionStatus;
@@ -16,6 +18,7 @@ use App\Models\TryoutAnswer;
 use App\Models\TryoutQuestion;
 use App\Models\User;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
 
 beforeEach(function () {
     $this->user = User::factory()->create();
@@ -221,14 +224,14 @@ test('completing every subtest completes the attempt', function () {
 
 test('gratis may buy one more attempt of a package with diamond', function () {
     config(['pricing.enabled' => true, 'coins.retake.tryout' => 120]);
-    $catalog = app(\App\Contracts\TryoutCatalogServiceInterface::class);
-    $coins = app(\App\Contracts\CoinServiceInterface::class);
+    $catalog = app(TryoutCatalogServiceInterface::class);
+    $coins = app(CoinServiceInterface::class);
 
     $attempt = $this->attempts->start($this->user, $this->tryout, TryoutMode::Practice);
     $this->attempts->complete($attempt);
 
     expect($catalog->canBuyRetake($this->user, $this->tryout))->toBeTrue()
-        ->and(fn () => $catalog->buyRetake($this->user, $this->tryout))->toThrow(\Illuminate\Validation\ValidationException::class);
+        ->and(fn () => $catalog->buyRetake($this->user, $this->tryout))->toThrow(ValidationException::class);
 
     $coins->credit($this->user, 150, 'admin', 'test:retake');
 

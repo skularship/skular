@@ -391,10 +391,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      * Validate the documents the agent proposed.
      *
      * @param  array<string, mixed>  $payload
-     * A document counts as "from the official page" only when the server can check it: the quote the model copied is
-     * really in the page text (whitespace and case ignored), or the model gave the official URL itself. Anything else
-     * is marked as a pattern of similar scholarships, never as sourced.
-     *
+     *                                         A document counts as "from the official page" only when the server can check it: the quote the model copied is
+     *                                         really in the page text (whitespace and case ignored), or the model gave the official URL itself. Anything else
+     *                                         is marked as a pattern of similar scholarships, never as sourced.
      * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote: string|null}>
      */
     private function documents(array $payload, string $official, string $page = ''): array

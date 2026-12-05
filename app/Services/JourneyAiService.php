@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use App\Contracts\CoinServiceInterface;
 use App\Ai\Agents\EssayDraftAgent;
 use App\Ai\Agents\JourneyWritingAgent;
 use App\Ai\AiConfiguration;
 use App\Concerns\ExtractsStructuredResponse;
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;

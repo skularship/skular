@@ -6,11 +6,11 @@ use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\EventServiceInterface;
 use App\Contracts\PremiumShowcaseServiceInterface;
 use App\Contracts\PricingServiceInterface;
+use App\Contracts\PromoBannerServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\TryoutCatalogServiceInterface;
 use App\Data\PriceQuote;
 use App\Enums\TryoutAttemptStatus;
-use App\Contracts\PromoBannerServiceInterface;
 use App\Models\User;
 use Illuminate\Support\Str;
 

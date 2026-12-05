@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
-use App\Http\Controllers\TryoutMediaController;
 use App\Enums\ContentStatus;
 use App\Enums\TryoutExamType;
 use App\Enums\TryoutQuestionType;
 use App\Enums\TryoutSkill;
+use App\Http\Controllers\TryoutMediaController;
 use Carbon\CarbonImmutable;
 use Database\Factories\TryoutQuestionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -17,7 +17,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * One question of the Try Out bank. The key, accepted answers, outline and

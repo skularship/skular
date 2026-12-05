@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use App\Http\Controllers\TryoutMediaController;
 use App\Enums\ContentStatus;
 use App\Enums\TryoutExamType;
 use App\Enums\TryoutSkill;
+use App\Http\Controllers\TryoutMediaController;
 use Carbon\CarbonImmutable;
 use Database\Factories\TryoutUnitFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;

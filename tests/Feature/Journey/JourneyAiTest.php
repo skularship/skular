@@ -1,6 +1,7 @@
 <?php
 
 use App\Ai\Agents\JourneyWritingAgent;
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\OriginalityCheckerInterface;
@@ -147,7 +148,7 @@ test('an AI request costs one Diamond, refused without balance, refunded when th
     config(['journey.ai.diamond_cost' => 1]);
     $user = aiReadyMentee();
     $service = app(JourneyAiServiceInterface::class);
-    $coins = app(\App\Contracts\CoinServiceInterface::class);
+    $coins = app(CoinServiceInterface::class);
 
     JourneyWritingAgent::fake()->preventStrayPrompts();
     expect(fn () => $service->draftAnswer($user, 'ikigai.suka'))->toThrow(JourneyAiException::class, 'Diamond');
