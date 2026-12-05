@@ -129,9 +129,12 @@ interface SiteSettingServiceInterface
     public function canApprove(User $user, SiteSettingChange $change): bool;
 
     /**
-     * How many different approvers a money change needs.
+     * How many different approvers a money change needs right now: the target from config, but never more than
+     * the approvers that exist (the proposer excluded), so one approver is enough until a second one is added.
+     *
+     * @param  SiteSettingChange|null  $change  The proposal, to leave its proposer out of the count.
      */
-    public function approvalsRequired(): int;
+    public function approvalsRequired(?SiteSettingChange $change = null): int;
 
     /**
      * Number of money proposals waiting for approval.

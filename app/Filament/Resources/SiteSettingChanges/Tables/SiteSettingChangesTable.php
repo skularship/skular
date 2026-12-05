@@ -58,7 +58,7 @@ class SiteSettingChangesTable
                     ->trueColor('danger')->falseColor('gray'),
                 TextColumn::make('status')->label('Status')->badge()
                     ->formatStateUsing(fn (SiteSettingChange $record): string => $record->status === SiteSettingChange::STATUS_PENDING
-                        ? 'Menunggu ('.$record->approvals->count().'/'.$service->approvalsRequired().')'
+                        ? 'Menunggu ('.$record->approvals->count().'/'.$service->approvalsRequired($record).')'
                         : $record->statusLabel())
                     ->color(fn (string $state): string => match ($state) {
                         SiteSettingChange::STATUS_APPLIED => 'success',

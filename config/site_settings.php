@@ -7,7 +7,9 @@
 |
 | Admin Product changes the settings listed in App\Support\SiteSettings\SettingRegistry from /admin without code.
 | Money settings wait for the double approval: this many different approvers (Super Admin or Co-Admin, never the
-| proposer) must approve before the change takes effect. These values are not editable from the admin themselves.
+| proposer) must approve before the change takes effect, capped by the approvers that exist: with one Super Admin and
+| no Co-Admin yet one approval is enough, and it becomes two as soon as a second approver is added (Farhan's decision
+| 2026-12-05). These values are not editable from the admin themselves.
 |
 */
 

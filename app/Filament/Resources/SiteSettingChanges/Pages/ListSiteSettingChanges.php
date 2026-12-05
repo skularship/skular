@@ -23,7 +23,9 @@ class ListSiteSettingChanges extends ListRecords
     {
         $required = app(SiteSettingServiceInterface::class)->approvalsRequired();
 
-        return "Perubahan uang berlaku setelah {$required} orang berbeda menyetujui. Pengusul tidak bisa menyetujui usulannya sendiri, dan usulan otomatis kedaluwarsa bila nilainya sudah berubah sebelum disetujui.";
+        $who = $required === 1 ? '1 penyetuju (sementara hanya ada satu Super Admin/Co-Admin; otomatis jadi 2 begitu ada penyetuju kedua)' : "{$required} orang berbeda";
+
+        return "Perubahan uang berlaku setelah disetujui {$who}. Pengusul tidak bisa menyetujui usulannya sendiri, dan usulan otomatis kedaluwarsa bila nilainya sudah berubah sebelum disetujui.";
     }
 
     /**

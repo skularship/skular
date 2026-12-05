@@ -93,7 +93,7 @@ class SiteSettings extends Page
     {
         $required = app(SiteSettingServiceInterface::class)->approvalsRequired();
 
-        return "Ubah isi dan aturan situs tanpa coding. Pengaturan biasa langsung berlaku. Pengaturan bertanda \"Persetujuan ganda\" (harga, Diamond, voucher, batas paket, kuota AI) baru berlaku setelah disetujui {$required} orang berbeda (Super Admin/Co-Admin).";
+        return "Ubah isi dan aturan situs tanpa coding. Pengaturan biasa langsung berlaku. Pengaturan bertanda \"Persetujuan ganda\" (harga, Diamond, voucher, batas paket, kuota AI) baru berlaku setelah disetujui {$required} orang (Super Admin/Co-Admin, bukan pengusul).";
     }
 
     /**

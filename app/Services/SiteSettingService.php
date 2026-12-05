@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\SiteSettingServiceInterface;
+use App\Enums\AdminRole;
 use App\Exceptions\SiteSettingException;
 use App\Models\Product;
 use App\Models\SiteSetting;
@@ -12,6 +13,7 @@ use App\Models\User;
 use App\Support\SiteSettings\SettingDefinition;
 use App\Support\SiteSettings\SettingRegistry;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -19,7 +21,8 @@ use Throwable;
 /**
  * Pengaturan Situs (revisi 2026-12-05). Stored overrides are put into the runtime config at boot, so every feature
  * keeps reading config() as before. Normal settings take effect at once; money settings wait until
- * config('site_settings.money_approvals') different approvers (never the proposer) agreed, and are refused as
+ * approvalsRequired() different approvers (never the proposer) agreed: the config target, capped by the approvers
+ * that exist (Farhan's decision 2026-12-05: one approver until a Co-Admin joins, then two automatically), and are refused as
  * "Kedaluwarsa" when the live value changed in the meantime. Every change is logged in site_setting_changes.
  */
 class SiteSettingService implements SiteSettingServiceInterface
@@ -287,7 +290,7 @@ class SiteSettingService implements SiteSettingServiceInterface
 
             $count = SiteSettingApproval::query()->where('site_setting_change_id', $locked->id)->count();
 
-            if ($count < $this->approvalsRequired()) {
+            if ($count < $this->approvalsRequired($locked)) {
                 return $locked;
             }
 
@@ -419,9 +422,18 @@ class SiteSettingService implements SiteSettingServiceInterface
     /**
      * {@inheritDoc}
      */
-    public function approvalsRequired(): int
+    public function approvalsRequired(?SiteSettingChange $change = null): int
     {
-        return max(1, (int) config('site_settings.money_approvals', 2));
+        $target = max(1, (int) config('site_settings.money_approvals', 2));
+
+        $approvers = User::query()
+            ->whereHas('roles', fn (Builder $role): Builder => $role
+                ->where('name', AdminRole::SuperAdmin->value)
+                ->orWhereHas('permissions', fn (Builder $permission): Builder => $permission->where('name', 'Approve:SiteSettingChange')))
+            ->when($change?->proposed_by !== null, fn (Builder $query): Builder => $query->whereKeyNot($change?->proposed_by))
+            ->count();
+
+        return max(1, min($target, $approvers));
     }
 
     /**

@@ -110,6 +110,25 @@ test('a money change waits for two different approvers and the proposer can neve
         ->and($done->approvals()->count())->toBe(2);
 });
 
+test('with a single approver one approval is enough, and a second approver makes it two automatically', function () {
+    $proposer = settingsAdmin(AdminRole::AdminProduct);
+    $super = settingsAdmin(AdminRole::SuperAdmin);
+
+    siteSettings()->save($proposer, ['coins.shop.coaching.cost' => 1500], 'Fee coach naik jadi Rp150.000 per sesi.');
+    $first = SiteSettingChange::query()->sole();
+
+    expect(siteSettings()->approvalsRequired($first))->toBe(1)
+        ->and(siteSettings()->approve($super, $first)->status)->toBe(SiteSettingChange::STATUS_APPLIED)
+        ->and(config('coins.shop.coaching.cost'))->toBe(1500);
+
+    settingsAdmin(AdminRole::CoAdmin);
+    siteSettings()->save($proposer, ['coins.shop.coaching.cost' => 1600], 'Fee coach naik lagi bulan depan.');
+    $second = SiteSettingChange::query()->where('status', SiteSettingChange::STATUS_PENDING)->sole();
+
+    expect(siteSettings()->approvalsRequired($second))->toBe(2)
+        ->and(siteSettings()->approve($super, $second)->status)->toBe(SiteSettingChange::STATUS_PENDING);
+});
+
 test('admin product and staff cannot approve money changes', function () {
     $proposer = settingsAdmin(AdminRole::CoAdmin);
     siteSettings()->save($proposer, ['voucher.spins_per_day' => 2], 'Kurangi Lucky Draw biar margin aman.');
@@ -124,6 +143,7 @@ test('admin product and staff cannot approve money changes', function () {
 
 test('a product price goes live only after approval and the shop quote follows', function () {
     $proposer = settingsAdmin(AdminRole::AdminProduct);
+    [$super, $co_admin] = [settingsAdmin(AdminRole::SuperAdmin), settingsAdmin(AdminRole::CoAdmin)];
     $before = Product::query()->where('code', 'pro_1bln')->value('price_normal');
 
     siteSettings()->save($proposer, ['product:pro_1bln:price_normal' => 45000], 'Harga bulanan disesuaikan riset kompetitor.');
@@ -131,8 +151,8 @@ test('a product price goes live only after approval and the shop quote follows',
     expect(Product::query()->where('code', 'pro_1bln')->value('price_normal'))->toBe($before);
 
     $change = SiteSettingChange::query()->sole();
-    siteSettings()->approve(settingsAdmin(AdminRole::SuperAdmin), $change);
-    siteSettings()->approve(settingsAdmin(AdminRole::CoAdmin), $change);
+    siteSettings()->approve($super, $change);
+    siteSettings()->approve($co_admin, $change);
 
     expect(Product::query()->where('code', 'pro_1bln')->value('price_normal'))->toBe(45000)
         ->and(app(PricingServiceInterface::class)->quote('pro_1bln')->amount)->toBe(45000);
@@ -151,10 +171,11 @@ test('a proposal turns stale when the live value moved before the last approval'
     siteSettings()->save($proposer, ['product:pro_1bln:price_normal' => 45000], 'Harga bulanan disesuaikan riset kompetitor.');
     $change = SiteSettingChange::query()->sole();
 
+    [$super, $co_admin] = [settingsAdmin(AdminRole::SuperAdmin), settingsAdmin(AdminRole::CoAdmin)];
     Product::query()->where('code', 'pro_1bln')->update(['price_normal' => 52000]);
 
-    siteSettings()->approve(settingsAdmin(AdminRole::SuperAdmin), $change);
-    $result = siteSettings()->approve(settingsAdmin(AdminRole::CoAdmin), $change);
+    siteSettings()->approve($super, $change);
+    $result = siteSettings()->approve($co_admin, $change);
 
     expect($result->status)->toBe(SiteSettingChange::STATUS_STALE)
         ->and(Product::query()->where('code', 'pro_1bln')->value('price_normal'))->toBe(52000);
@@ -194,8 +215,9 @@ test('reverting a normal change applies at once, reverting a money change needs 
 
     siteSettings()->save($editor, ['voucher.spin_weights' => [['percent' => 0, 'weight' => 50], ['percent' => 5, 'weight' => 50]]], 'Lucky Draw lebih hemat bulan ini.');
     $money = SiteSettingChange::query()->where('key', 'voucher.spin_weights')->sole();
-    siteSettings()->approve(settingsAdmin(AdminRole::SuperAdmin), $money);
-    siteSettings()->approve(settingsAdmin(AdminRole::CoAdmin), $money);
+    [$super, $co_admin] = [settingsAdmin(AdminRole::SuperAdmin), settingsAdmin(AdminRole::CoAdmin)];
+    siteSettings()->approve($super, $money);
+    siteSettings()->approve($co_admin, $money);
 
     expect(config('voucher.spin_weights'))->toBe([0 => 50, 5 => 50]);
 
