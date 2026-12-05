@@ -75,6 +75,10 @@
                 </header>
 
                 <main data-page-root data-auto-reveal class="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:p-8 lg:pt-5">
+                    @if (request()->routeIs('journey.*', 'jalur.*'))
+                        {{-- Ambience zone (revisi 2026-12-05): the calm music only plays inside the langkah pages. --}}
+                        <span hidden data-ambient-zone></span>
+                    @endif
                     {{-- Desktop top row (revisi 2026-12-05): notifications at the top right, like a small inbox;
                          revisi 2026-12-07: a running promo banner next to the bell. --}}
                     <div class="mb-4 hidden items-center justify-end gap-2 lg:flex" data-no-reveal>

@@ -5,13 +5,15 @@
  * and "Hujan pelan" (soft rain over a low pad). Mentees can add their own songs; the files stay in this browser
  * (IndexedDB `skular-music`), are never uploaded, and play in a loop as a playlist.
  *
- * Rules: off by default, never starts on page load (it waits for the first tap or key after being switched on),
- * keeps playing across wire:navigate, pauses while the SFX are suspended (Speaking recording) and resumes after.
- * Settings live in localStorage `skular.ambient.v1` ({ on, volume, track }). API: window.skularAmbient.
+ * Rules (revisi 2026-12-05, keputusan Farhan): on by default at 20% with "Tenang", but it only plays inside the
+ * langkah pages (a page marks itself with `[data-ambient-zone]`, see layouts/app/sidebar) and stops everywhere else.
+ * It never starts on page load (browsers need a first tap or key), keeps playing across wire:navigate between langkah
+ * pages, pauses while the SFX are suspended (Speaking recording, Listening audio) and resumes after.
+ * Settings live in localStorage `skular.ambient.v2` ({ on, volume, track }). API: window.skularAmbient.
  */
 
 /** localStorage key of the settings. @type {string} */
-const STORAGE_KEY = 'skular.ambient.v1';
+const STORAGE_KEY = 'skular.ambient.v2';
 
 /** IndexedDB database and store for the mentee's own songs. */
 const DB_NAME = 'skular-music';
@@ -41,7 +43,7 @@ const BELLS = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66];
 const PAD_SECONDS = 9;
 
 /** @type {{on: boolean, volume: number, track: string}} */
-let settings = { on: false, volume: 0.35, track: 'tenang' };
+let settings = { on: true, volume: 0.2, track: 'tenang' };
 
 try {
     settings = { ...settings, ...JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}') };
@@ -404,12 +406,21 @@ async function loadOwn() {
 }
 
 /**
+ * Whether the current page is a langkah page (music only plays there).
+ *
+ * @returns {boolean}
+ */
+function inZone() {
+    return document.querySelector('[data-ambient-zone]') !== null;
+}
+
+/**
  * Start the chosen music.
  *
  * @returns {void}
  */
 function start() {
-    if (playing || suspendedBy.size > 0) {
+    if (playing || suspendedBy.size > 0 || !inZone()) {
         return;
     }
 
@@ -529,6 +540,21 @@ const firstGesture = () => {
 };
 window.addEventListener('pointerdown', firstGesture, { once: true, passive: true });
 window.addEventListener('keydown', firstGesture, { once: true });
+
+// Entering or leaving a langkah page through wire:navigate starts or stops the music.
+document.addEventListener('livewire:navigated', () => {
+    if (!inZone()) {
+        if (playing) {
+            stop();
+        }
+
+        return;
+    }
+
+    if (settings.on && navigator.userActivation?.hasBeenActive !== false) {
+        start();
+    }
+});
 
 window.addEventListener('skular-audio-suspend', (event) => {
     suspendedBy.add(event.detail?.reason ?? 'other');

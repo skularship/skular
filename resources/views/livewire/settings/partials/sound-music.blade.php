@@ -17,7 +17,7 @@
         <div class="flex items-center justify-between gap-3">
             <div>
                 <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Musik ambience') }}</p>
-                <p class="text-xs text-zinc-500">{{ __('Musik tenang biar fokus. Mulai setelah kamu tap di halaman mana pun.') }}</p>
+                <p class="text-xs text-zinc-500">{{ __('Musik tenang biar fokus, hanya diputar di dalam langkah persiapan (Kenali diri dan Jalur).') }}</p>
             </div>
             <button type="button" x-on:click="toggle()" role="switch" x-bind:aria-checked="on ? 'true' : 'false'" data-sfx="select"
                 class="relative h-7 w-12 shrink-0 rounded-full transition" x-bind:class="on ? 'bg-brand-teal' : 'bg-brand-sand'" aria-label="{{ __('Musik ambience') }}" data-test="ambient-toggle">
