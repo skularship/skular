@@ -3,7 +3,7 @@
 @props(['cost' => null])
 
 @php
-    $cost ??= (int) config('journey.ai.diamond_cost', 1);
+    $cost ??= (int) config('journey.ai.diamond_cost', 3);
 @endphp
 
 @if ($cost > 0)

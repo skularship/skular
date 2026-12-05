@@ -174,7 +174,7 @@
             @if ($voice)
                 <p class="mt-2 flex items-start gap-1.5 text-xs text-muted" data-test="voice-note">
                     <x-icons.app-icon name="microphone" class="mt-px size-3.5" />
-                    {{ __('Ngomong aja kayak curhat ke teman, nanti teksnya kamu rapikan sendiri. Gratis: suara diubah jadi teks oleh browsermu, Skular cuma menerima teksnya. Mau ceritanya dirapikan otomatis? Pakai Rapikan AI (:n Diamond).', ['n' => (int) config('journey.ai.diamond_cost', 1)]) }}
+                    {{ __('Ngomong aja kayak curhat ke teman, nanti teksnya kamu rapikan sendiri. Gratis: suara diubah jadi teks oleh browsermu, Skular cuma menerima teksnya. Mau ceritanya dirapikan otomatis? Pakai Rapikan AI (:n Diamond).', ['n' => (int) config('journey.ai.diamond_cost', 3)]) }}
                 </p>
             @endif
 

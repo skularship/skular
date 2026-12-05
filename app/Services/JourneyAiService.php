@@ -72,7 +72,7 @@ class JourneyAiService implements JourneyAiServiceInterface
      */
     public function diamondCost(): int
     {
-        $cost = config('journey.ai.diamond_cost', 1);
+        $cost = config('journey.ai.diamond_cost', 3);
 
         return is_numeric($cost) ? max(0, (int) $cost) : 1;
     }
