@@ -101,3 +101,29 @@ test('a mentee removes an experience from the list without losing the row, and j
     $other = journeyMentee();
     expect(fn () => $journey->deleteExperience($other, $experiences[1]->id))->toThrow(ModelNotFoundException::class);
 });
+
+test('each step starts with an overview of what the mentee will make, then lets them jump between parts', function () {
+    $user = journeyMentee();
+
+    // Locked step: the overview can be peeked at, without a start button.
+    $this->actingAs($user)->get(route('journey.step', ['step' => 'l2']))->assertOk()
+        ->assertSeeHtml('data-test="step-overview-visual"')
+        ->assertSee('Titik temu')
+        ->assertSee('Kekuatan')
+        ->assertSeeHtml('data-test="step-locked"')
+        ->assertDontSeeHtml('data-test="step-overview-start"');
+
+    JourneyExperience::factory()->count(5)->for($user)->create();
+    app(JourneyServiceInterface::class)->setChampions($user, JourneyExperience::query()->where('user_id', $user->id)->pluck('id')->take(3)->all());
+
+    $this->actingAs($user)->get(route('journey.step', ['step' => 'l2']))->assertOk()
+        ->assertSee('Mulai!')
+        ->assertSee(route('journey.question', ['key' => 'ikigai.suka']), false);
+
+    $this->actingAs($user)->get(route('journey.question', ['key' => 'ikigai.kuasai']))->assertOk()
+        ->assertSeeHtml('data-test="question-steps"')
+        ->assertSee(route('journey.question', ['key' => 'swot.s']), false)
+        ->assertSeeHtml('data-test="question-swipe"');
+
+    $this->actingAs($user)->get(route('journey.step', ['step' => 'zz']))->assertNotFound();
+});

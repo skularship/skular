@@ -648,8 +648,17 @@ class JourneyService implements JourneyServiceInterface
             return $total > 0 ? (int) floor($answered / $total * 100) : 0;
         };
 
-        // First unanswered question of the given steps, so a tap resumes where the mentee stopped.
+        // First unanswered question of the given steps, so a tap resumes where the mentee stopped. A step nobody has
+        // started yet opens its overview first (revisi 2026-12-05: see what you will make, then "Mulai!").
         $resume = function (array $step_keys, string $fallback) use ($steps, $answers): string {
+            $first_step = $step_keys[0] ?? null;
+            $untouched = $first_step !== null && collect(array_keys($steps[$first_step]['questions'] ?? []))
+                ->every(fn (string $key): bool => trim($answers[$key] ?? '') === '');
+
+            if ($untouched) {
+                return route('journey.step', ['step' => $first_step]);
+            }
+
             foreach ($step_keys as $step_key) {
                 foreach (array_keys($steps[$step_key]['questions'] ?? []) as $key) {
                     if (trim($answers[$key] ?? '') === '') {

@@ -207,7 +207,8 @@ test('each step opens after the one it needs is done', function () {
         ->and($states['esai'])->toBe('open')
         ->and($states['wawancara'])->toBe('open')
         ->and($wawancara['shared'])->toBeTrue()
-        ->and($wawancara['url'])->toBe(route('journey.question', ['key' => 'wawancara.perkenalan']));
+        // An untouched step opens its overview first (revisi 2026-12-05).
+        ->and($wawancara['url'])->toBe(route('journey.step', ['step' => 'l5']));
 });
 
 test('a locked step can be peeked at and says how to open it', function () {

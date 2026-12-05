@@ -170,7 +170,11 @@ class Question extends Component
                 'l5' => 'wawancara',
                 default => null,
             },
-            'back' => $index > 0 ? route('journey.question', ['key' => $keys[$index - 1]]) : route('journey.index'),
+            'back' => $index > 0 ? route('journey.question', ['key' => $keys[$index - 1]]) : route('journey.step', ['step' => $question['step']]),
+            // Revisi 2026-12-05: sub-steps can be jumped between (tap a segment, the arrows, or swipe) without saving.
+            'prev_url' => $index > 0 ? route('journey.question', ['key' => $keys[$index - 1]]) : null,
+            'next_url' => isset($keys[$index + 1]) ? route('journey.question', ['key' => $keys[$index + 1]]) : null,
+            'overview_url' => route('journey.step', ['step' => $question['step']]),
             'save_label' => $index + 1 < count($keys) ? __('Lanjut') : __('Selesai langkah ini'),
             'ai_remaining' => $this->aiRemaining(),
             'content' => $content,
