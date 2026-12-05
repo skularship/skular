@@ -38,7 +38,7 @@
                                     <x-icons.app-icon :name="$slide['icon']" variant="s" class="size-9 text-white/90" />
                                 </span>
                             @endif
-                            <span class="relative font-display text-[0.6875rem] font-black tracking-wide text-gold uppercase">{{ $slide['label'] }}</span>
+                            <span class="relative sk-text-lift font-display text-[0.6875rem] font-black tracking-wide text-white/90 uppercase">{{ $slide['label'] }}</span>
                             <span @class(['relative font-display leading-tight font-black', 'text-[0.8125rem]' => $slide['kind'] === 'testimoni', 'text-[1.0625rem]' => $slide['kind'] !== 'testimoni'])>{{ $slide['title'] }}</span>
                             @if ($slide['body'])
                                 <span class="relative mt-0.5 truncate text-[0.6875rem] text-white/80">{{ $slide['body'] }}</span>
