@@ -5,9 +5,11 @@ namespace App\Ai\Concerns;
 use Laravel\Ai\Enums\Lab;
 
 /**
- * Turns off the model's hidden reasoning on OpenRouter unless config('ai.reasoning.enabled') is on (QC 2026-12-05).
- * Live measurements: the same request took 32 s with ~5.600 hidden reasoning tokens and 5-8 s without, so with
- * reasoning on the 40-60 s request budgets were hit at random. The model itself still comes from config/ai.php.
+ * Keeps OpenRouter calls fast (QC 2026-12-05): turns off the model's hidden reasoning unless
+ * config('ai.reasoning.enabled') is on, and asks OpenRouter to route to the fastest host of the same model
+ * (config('ai.reasoning.provider_sort'), default throughput). Live measurements: 32 s with ~5.600 hidden reasoning
+ * tokens vs 5-8 s without, and a slow host still took 29 s, vs 4-7 s with throughput routing. The model itself
+ * still comes from config/ai.php.
  */
 trait ControlsReasoning
 {
@@ -20,10 +22,15 @@ trait ControlsReasoning
     {
         $driver = $provider instanceof Lab ? $provider->value : $provider;
 
-        if ($driver !== Lab::OpenRouter->value || (bool) config('ai.reasoning.enabled', false)) {
+        if ($driver !== Lab::OpenRouter->value) {
             return [];
         }
 
-        return ['reasoning' => ['enabled' => false]];
+        $sort = (string) config('ai.reasoning.provider_sort', 'throughput');
+
+        return array_filter([
+            'reasoning' => (bool) config('ai.reasoning.enabled', false) ? null : ['enabled' => false],
+            'provider' => in_array($sort, ['throughput', 'latency', 'price'], true) ? ['sort' => $sort] : null,
+        ]);
     }
 }

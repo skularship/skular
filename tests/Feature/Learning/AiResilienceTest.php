@@ -62,15 +62,15 @@ test('no ai agent pins its own provider or model', function (string $agent) {
     JourneyWritingAgent::class,
 ]);
 
-test('every ai agent skips the hidden reasoning on OpenRouter unless it is turned on', function (string $agent) {
+test('every ai agent skips the hidden reasoning and asks for the fastest host on OpenRouter', function (string $agent) {
     $instance = (new ReflectionClass($agent))->newInstanceWithoutConstructor();
 
     expect($instance)->toBeInstanceOf(HasProviderOptions::class)
-        ->and($instance->providerOptions(Lab::OpenRouter))->toBe(['reasoning' => ['enabled' => false]])
-        ->and($instance->providerOptions('openrouter'))->toBe(['reasoning' => ['enabled' => false]])
+        ->and($instance->providerOptions(Lab::OpenRouter))->toBe(['reasoning' => ['enabled' => false], 'provider' => ['sort' => 'throughput']])
+        ->and($instance->providerOptions('openrouter'))->toBe(['reasoning' => ['enabled' => false], 'provider' => ['sort' => 'throughput']])
         ->and($instance->providerOptions(Lab::OpenAI))->toBe([]);
 
-    config(['ai.reasoning.enabled' => true]);
+    config(['ai.reasoning.enabled' => true, 'ai.reasoning.provider_sort' => '']);
 
     expect($instance->providerOptions(Lab::OpenRouter))->toBe([]);
 })->with([

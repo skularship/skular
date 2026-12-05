@@ -51,6 +51,8 @@ return [
 
     'reasoning' => [
         'enabled' => (bool) env('AI_REASONING_ENABLED', false),
+        // OpenRouter routing between hosts of the same model: throughput | latency | price | '' (OpenRouter default).
+        'provider_sort' => env('AI_PROVIDER_SORT', 'throughput'),
     ],
 
     /*
