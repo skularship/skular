@@ -1725,6 +1725,32 @@
         animation: skular-stack-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    /* Revisi 2026-12-05: the front card tucks back into the deck (next) or lifts away (previous) before the
+       next card rises from behind; the peeking cards move up one place. */
+    .sk-stack-leave-down {
+        transition: transform 0.22s cubic-bezier(0.55, 0, 0.75, 0.2), opacity 0.22s ease-in;
+        transform: perspective(1000px) translate3d(0, 1.75rem, -80px) rotateX(10deg) scale(0.9);
+        opacity: 0.2;
+    }
+
+    .sk-stack-leave-up {
+        transition: transform 0.22s cubic-bezier(0.55, 0, 0.75, 0.2), opacity 0.22s ease-in;
+        transform: perspective(1000px) translate3d(0, -1.5rem, 40px) rotateX(-8deg) scale(1.03);
+        opacity: 0;
+    }
+
+    .sk-deck-peek {
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    .sk-deck-peek:hover {
+        transform: translateY(0.25rem);
+    }
+
+    .sk-deck-peek.is-rising {
+        transform: translateY(-0.6rem) scale(1.02);
+    }
+
     .sk-scan {
         animation: skular-scan 1.8s ease-in-out infinite;
     }

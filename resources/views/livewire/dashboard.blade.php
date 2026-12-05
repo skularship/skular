@@ -133,20 +133,51 @@
                 $stack_count = $queue->count();
                 $benefit = $scholarship?->benefitLine();
             @endphp
+            @php
+                // Revisi 2026-12-05: the next picks peek behind the front card with their names, so the mentee sees
+                // at a glance that there are more scholarships in the deck.
+                $peeks = collect();
+                for ($offset = 1; $offset <= min(2, $stack_count - 1); $offset++) {
+                    $peeks->push($queue->values()[($stack_index + $offset) % $stack_count]);
+                }
+            @endphp
             <section
-                class="relative pb-4"
+                @class(['relative', 'pb-9' => $stack_count > 2, 'pb-6' => $stack_count === 2, 'pb-4' => $stack_count < 2])
                 data-tour="dashboard-hero"
                 data-test="scholarship-switcher"
-                x-data="{ start: null }"
+                x-data="{
+                    start: null,
+                    leaving: '',
+                    flip(delta) {
+                        if ({{ $stack_count }} < 2 || this.leaving !== '') { return; }
+                        this.leaving = delta < 0 ? 'up' : 'down';
+                        $sfx(delta < 0 ? 'back' : 'next');
+                        setTimeout(() => $wire.switchStep(delta).then(() => { this.leaving = '' }), 220);
+                    },
+                }"
                 x-on:touchstart.passive="start = $event.touches[0].clientY"
-                x-on:touchend="if (start !== null && Math.abs($event.changedTouches[0].clientY - start) > 48 && {{ $stack_count }} > 1) { $wire.switchStep($event.changedTouches[0].clientY < start ? 1 : -1) } start = null"
+                x-on:touchend="if (start !== null && Math.abs($event.changedTouches[0].clientY - start) > 48) { flip($event.changedTouches[0].clientY < start ? 1 : -1) } start = null"
             >
-                @if ($stack_count > 2)
-                    <span class="absolute inset-x-8 bottom-0 h-10 rounded-[26px] bg-brand-teal-deep/25" aria-hidden="true"></span>
-                @endif
-                @if ($stack_count > 1)
-                    <span class="absolute inset-x-4 bottom-2 h-10 rounded-[26px] bg-brand-teal-deep/45" aria-hidden="true"></span>
-                @endif
+                @foreach ($peeks->reverse() as $peek)
+                    @php $depth = $peeks->count() - $loop->index; @endphp
+                    <button
+                        type="button"
+                        x-on:click="flip(1)"
+                        wire:key="peek-{{ $peek->id }}-{{ $depth }}"
+                        @class([
+                            'sk-deck-peek absolute flex items-end justify-center overflow-hidden rounded-[26px] pb-1.5 text-center font-display text-[0.6875rem] font-extrabold text-white/85',
+                            'inset-x-4 bottom-1 h-16 bg-brand-teal-deep/70' => $depth === 1,
+                            'inset-x-9 -bottom-2 h-16 bg-brand-teal-deep/40' => $depth === 2,
+                        ])
+                        style="--deck-depth: {{ $depth }}"
+                        x-bind:class="leaving === 'down' ? 'is-rising' : ''"
+                        aria-label="{{ __('Lihat beasiswa berikutnya') }}"
+                        data-sfx="none"
+                        data-test="stack-peek"
+                    >
+                        <span class="block max-w-[85%] truncate">{{ $peek->scholarship?->scholarship_name }}</span>
+                    </button>
+                @endforeach
 
                 <div
                     wire:key="stack-{{ $primary?->id }}"
@@ -155,6 +186,7 @@
                         'sk-grad-ocean relative overflow-hidden rounded-[26px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]',
                         $switch_direction === 'up' ? 'sk-stack-up' : 'sk-stack-down',
                     ])
+                    x-bind:class="{ 'sk-stack-leave-down': leaving === 'down', 'sk-stack-leave-up': leaving === 'up' }"
                     data-test="stack-card"
                 >
                     <span class="absolute -top-14 -right-10 size-44 rounded-full bg-white/10" aria-hidden="true"></span>
@@ -164,7 +196,7 @@
                             <p class="font-display text-[0.8125rem] font-bold text-white/80">
                                 <x-edit.text key="ui:daftar.switcher.eyebrow" :default="__('Lagi kamu kejar')" :label="__('Daftar: label kartu ganti beasiswa')" />
                                 @if ($stack_count > 1)
-                                    <span class="num ms-1 rounded-full bg-white/15 px-2 py-0.5 text-xs">{{ $stack_index + 1 }}/{{ $stack_count }}</span>
+                                    <span class="num ms-1 rounded-full bg-white/15 px-2 py-0.5 text-xs" data-test="stack-count">{{ __(':count pilihanmu', ['count' => $stack_count]) }}</span>
                                 @endif
                             </p>
                             <h1 class="mt-1 text-[1.375rem] leading-tight font-black text-balance sm:text-2xl">{{ $scholarship?->scholarship_name }}</h1>
@@ -176,12 +208,14 @@
                         </div>
 
                         @if ($stack_count > 1)
-                            <div class="flex shrink-0 flex-col gap-1.5">
-                                <button type="button" wire:click="switchStep(-1)" data-sfx="none" class="grid size-10 place-items-center rounded-xl bg-white/15 transition hover:bg-white/25 active:scale-90" aria-label="{{ __('Beasiswa sebelumnya') }}" data-test="stack-up">
-                                    <x-icons.app-icon name="chevron-up" class="size-5" />
+                            {{-- Revisi 2026-12-05: bigger, labelled controls so it is clear there are more picks. --}}
+                            <div class="flex shrink-0 flex-col items-center gap-1 rounded-2xl bg-white/12 p-1 ring-1 ring-white/25">
+                                <button type="button" x-on:click="flip(-1)" data-sfx="none" class="sk-deck-btn grid size-11 place-items-center rounded-xl bg-white/20 transition hover:bg-white/35 active:scale-90" aria-label="{{ __('Beasiswa sebelumnya') }}" data-test="stack-up">
+                                    <x-icons.app-icon name="chevron-up" class="size-6" />
                                 </button>
-                                <button type="button" wire:click="switchStep(1)" data-sfx="none" class="grid size-10 place-items-center rounded-xl bg-white/15 transition hover:bg-white/25 active:scale-90" aria-label="{{ __('Beasiswa berikutnya') }}" data-test="stack-down">
-                                    <x-icons.app-icon name="chevron-down" class="size-5" />
+                                <span class="num font-display text-[0.6875rem] font-black text-white/90">{{ $stack_index + 1 }}/{{ $stack_count }}</span>
+                                <button type="button" x-on:click="flip(1)" data-sfx="none" class="sk-deck-btn grid size-11 place-items-center rounded-xl bg-white text-brand-teal-deep shadow-[0_3px_0_var(--color-brand-teal-deep)] transition hover:bg-white/90 active:scale-90" aria-label="{{ __('Beasiswa berikutnya') }}" data-test="stack-down">
+                                    <x-icons.app-icon name="chevron-down" class="size-6" />
                                 </button>
                             </div>
                         @endif
