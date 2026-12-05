@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * One experience in Kenali Diri Langkah 1 (Jejak Pengalaman), told with STAR+L.
@@ -35,6 +36,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property array<string, array{originality?: int|null, ai_draft_id?: int|null}>|null $assist
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
+ * @property CarbonImmutable|null $deleted_at Set when the mentee removes it from the list (soft delete, data kept).
  * @property-read User $user
  */
 #[Fillable([
@@ -59,6 +61,8 @@ class JourneyExperience extends Model
 {
     /** @use HasFactory<JourneyExperienceFactory> */
     use HasFactory;
+
+    use SoftDeletes;
 
     /**
      * STAR+L part key (route/config) to column name.

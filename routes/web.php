@@ -24,7 +24,6 @@ use App\Livewire\Iq\Result as IqResult;
 use App\Livewire\Iq\Runner as IqRunner;
 use App\Livewire\Journey\ExperienceEditor as JourneyExperienceEditor;
 use App\Livewire\Journey\Index as JourneyIndex;
-use App\Livewire\Journey\Jagoan as JourneyJagoan;
 use App\Livewire\Journey\PetaDiri as JourneyPetaDiri;
 use App\Livewire\Journey\ProfilDiri as JourneyProfilDiri;
 use App\Livewire\Journey\Question as JourneyQuestion;
@@ -109,7 +108,8 @@ Route::middleware($under_construction_middleware)->group(function () {
             ->whereNumber('experience')
             ->whereIn('part', [...JourneyExperienceEditor::PARTS, 'selesai'])
             ->name('journey.experience');
-        Route::livewire('kenali-diri/jagoan', JourneyJagoan::class)->name('journey.jagoan');
+        // Jagoan is picked on the Langkah 1 page itself (revisi 2026-12-07); the old URL keeps working.
+        Route::get('kenali-diri/jagoan', fn () => redirect()->to(route('journey.index').'#jagoan'))->name('journey.jagoan');
         Route::livewire('kenali-diri/peta-diri', JourneyPetaDiri::class)->name('journey.map');
         Route::livewire('kenali-diri/tanya/{key}', JourneyQuestion::class)->where('key', '[a-z_.]+')->name('journey.question');
         Route::livewire('profil-diri', JourneyProfilDiri::class)->name('profile.self');

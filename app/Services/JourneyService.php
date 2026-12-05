@@ -16,6 +16,7 @@ use App\Models\JourneyExperience;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -290,6 +291,35 @@ class JourneyService implements JourneyServiceInterface
         if (! $was_complete && $experience->isComplete()) {
             $this->xp->award($user, 'experience:'.$experience->id.':complete', (int) config('journey.xp.experience_complete', 20));
         }
+    }
+
+    /**
+     * Remove an experience (soft delete) and close the gap in the Jagoan order.
+     *
+     * @param  User  $user  The mentee.
+     * @param  int  $id  Experience id.
+     *
+     * @throws ModelNotFoundException When it is not the mentee's.
+     */
+    public function deleteExperience(User $user, int $id): void
+    {
+        DB::transaction(function () use ($user, $id): void {
+            $experience = JourneyExperience::query()->where('user_id', $user->id)->lockForUpdate()->findOrFail($id);
+            $was_champion = $experience->is_champion;
+
+            $experience->forceFill(['is_champion' => false, 'champion_position' => null])->save();
+            $experience->delete();
+
+            if (! $was_champion) {
+                return;
+            }
+
+            $champions = JourneyExperience::query()->where('user_id', $user->id)->where('is_champion', true)->orderBy('champion_position')->get();
+
+            foreach ($champions as $position => $champion) {
+                $champion->forceFill(['champion_position' => $position + 1])->save();
+            }
+        });
     }
 
     /**
@@ -640,7 +670,7 @@ class JourneyService implements JourneyServiceInterface
 
         if ($needs_story) {
             $shared = [
-                $this->leg('cerita', $snapshot->l1_done ? 100 : min(99, $l1_progress), $snapshot->complete_count >= $min ? route('journey.jagoan') : route('journey.index'), true, null, true),
+                $this->leg('cerita', $snapshot->l1_done ? 100 : min(99, $l1_progress), route('journey.index'), true, null, true),
                 $this->leg('nyambung', $snapshot->l2_done ? 100 : min(99, $percent(['l2'])), $resume(['l2'], route('journey.map')), $snapshot->l1_done, 'cerita', true),
                 $this->leg('mimpi', $mimpi_done ? 100 : min(99, $percent($mimpi_steps)), $resume($mimpi_steps, route('profile.self')), $snapshot->l2_done, 'nyambung', true),
             ];
@@ -798,7 +828,7 @@ class JourneyService implements JourneyServiceInterface
         }
 
         if ($snapshot->champions->count() < (int) config('journey.jagoan_min', 3)) {
-            return ['title' => 'Pilih 3-6 jagoanmu', 'note' => 'Pengalaman yang paling ingin kamu ceritakan.', 'url' => route('journey.jagoan'), 'label' => 'Lanjutkan', 'icon' => 'trophy'];
+            return ['title' => 'Pilih 3-6 jagoanmu', 'note' => 'Pengalaman yang paling ingin kamu ceritakan.', 'url' => route('journey.index').'#jagoan', 'label' => 'Lanjutkan', 'icon' => 'trophy'];
         }
 
         foreach (['l2' => 'Lanjutkan SWOT & Ikigai', 'l3a' => 'Temukan arahmu', 'l3b' => 'Susun rencana kontribusi'] as $step_key => $title) {

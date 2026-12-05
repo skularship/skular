@@ -58,7 +58,8 @@ test('jagoan and langkah 2 open once five experiences are complete', function ()
     $user = journeyMentee();
     JourneyExperience::factory()->count(5)->for($user)->create();
 
-    $this->actingAs($user)->get(route('journey.jagoan'))->assertOk()->assertSee('Pilih 3-6 jagoanmu');
+    $this->actingAs($user)->get(route('journey.jagoan'))->assertRedirect(route('journey.index').'#jagoan');
+    $this->actingAs($user)->get(route('journey.index'))->assertOk()->assertSee('Pilih 3-6 jagoanmu')->assertSeeHtml('data-test="jagoan-option"');
 
     $ids = JourneyExperience::query()->where('user_id', $user->id)->pluck('id')->take(3)->all();
     app(JourneyServiceInterface::class)->setChampions($user, $ids);
@@ -77,4 +78,23 @@ test('track pages render for the owner', function () {
     $this->actingAs($user)->get(route('jalur.esai', $application))->assertOk()->assertSee('Esaimu, per blok');
     $this->actingAs($user)->get(route('jalur.tes', $application))->assertOk()->assertSee('Rencana tes bahasa');
     $this->actingAs($user)->get(route('profile.self'))->assertOk();
+});
+
+test('a mentee removes an experience from the list without losing the row, and jagoan close the gap', function () {
+    $user = journeyMentee();
+    $experiences = JourneyExperience::factory()->count(5)->for($user)->create();
+    $journey = app(JourneyServiceInterface::class);
+    $journey->setChampions($user, $experiences->pluck('id')->take(3)->all());
+
+    \Livewire\Livewire::actingAs($user)
+        ->test(\App\Livewire\Journey\Index::class)
+        ->call('deleteExperience', $experiences[0]->id)
+        ->assertHasNoErrors();
+
+    expect(JourneyExperience::query()->where('user_id', $user->id)->count())->toBe(4)
+        ->and(JourneyExperience::withTrashed()->where('user_id', $user->id)->count())->toBe(5)
+        ->and(JourneyExperience::query()->where('user_id', $user->id)->where('is_champion', true)->orderBy('champion_position')->pluck('champion_position')->all())->toBe([1, 2]);
+
+    $other = journeyMentee();
+    expect(fn () => $journey->deleteExperience($other, $experiences[1]->id))->toThrow(\Illuminate\Database\Eloquent\ModelNotFoundException::class);
 });

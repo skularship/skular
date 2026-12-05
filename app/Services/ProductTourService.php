@@ -62,7 +62,7 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::KenaliDiri => [
                 ['[data-tour="hero"]', 'Kenali dirimu lewat cerita', 'Bahan esai dan wawancara terbaik datang dari pengalamanmu sendiri. Di sini kamu mengumpulkannya pelan-pelan.'],
                 ['[data-tour="experiences"]', 'Tulis 5 pengalaman', 'Pakai pola STAR+L: situasi, tugas, aksi, hasil, pelajaran. Satu bagian satu layar, jadi tidak terasa berat.'],
-                ['[data-tour="steps"]', 'Langkah berikutnya terbuka bertahap', 'Pilih 3-6 jagoan, lalu lanjut ke SWOT & Ikigai, kontribusi, dan latihan wawancara. AI bisa kasih draf dari jawabanmu sendiri, tapi kamu tetap nulis ulang pakai gayamu.'],
+                ['[data-tour="jagoan"]', 'Pilih jagoan di sini juga', 'Setelah 5 pengalaman lengkap, ketuk piala di kartu untuk memilih 3-6 jagoan. Salah tulis? Pengalaman bisa dihapus dari daftar.'],
                 ['[data-tour="cta"]', 'Mulai dari satu cerita', 'Tidak harus sempurna. Tulis dulu, rapikan nanti.'],
             ],
             ProductTour::Jalur => [

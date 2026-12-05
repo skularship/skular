@@ -99,6 +99,17 @@ interface JourneyServiceInterface
     public function savePart(User $user, JourneyExperience $experience, string $part, string $text, ?int $draft_id): void;
 
     /**
+     * Remove an experience from the mentee's list (soft delete: the row is kept). A Jagoan loses its place and the
+     * remaining Jagoan keep their order.
+     *
+     * @param  User  $user  The mentee.
+     * @param  int  $id  Experience id.
+     *
+     * @throws ModelNotFoundException When it is not the mentee's.
+     */
+    public function deleteExperience(User $user, int $id): void;
+
+    /**
      * Set the Jagoan (3-6 complete experiences, in order).
      *
      * @param  User  $user  The mentee.
