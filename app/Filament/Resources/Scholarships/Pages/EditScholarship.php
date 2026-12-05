@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Scholarships\Pages;
 
 use App\Filament\Actions\AnalyzeScholarshipAction;
+use App\Filament\Actions\FetchScholarshipLogoAction;
 use App\Filament\Actions\MarkScholarshipLearnedAction;
 use App\Filament\Resources\Scholarships\ScholarshipResource;
 use Filament\Actions\Action;
@@ -17,7 +18,7 @@ class EditScholarship extends EditRecord
     protected static string $resource = ScholarshipResource::class;
 
     /**
-     * Header actions: mark as learned, let the AI draft the steps, delete (refused when mentees picked it).
+     * Header actions: mark as learned, let the AI draft the steps, take the logo from the official site, delete (refused when mentees picked it).
      *
      * @return array<int, Action>
      */
@@ -26,6 +27,7 @@ class EditScholarship extends EditRecord
         return [
             MarkScholarshipLearnedAction::make(),
             AnalyzeScholarshipAction::make(),
+            FetchScholarshipLogoAction::make(),
             DeleteAction::make()
                 ->failureNotificationTitle('Beasiswa tidak bisa dihapus karena sudah dipilih mentee. Ubah statusnya menjadi ditutup.'),
         ];

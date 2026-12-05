@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Scholarships\Schemas;
 
 use App\Contracts\ScholarshipImageServiceInterface;
+use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
@@ -30,6 +31,7 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /**
@@ -108,7 +110,24 @@ class ScholarshipForm
                                     // The 5 MB upload is downscaled to a small WebP and
                                     // the original is discarded (see ScholarshipImageService).
                                     ->saveUploadedFileUsing(fn (TemporaryUploadedFile $file): string => app(ScholarshipImageServiceInterface::class)->store($file))
-                                    ->helperText('JPG, PNG, atau WebP, maksimal 5 MB. Otomatis diperkecil. Jangan unggah logo penyelenggara.')
+                                    ->helperText('JPG, PNG, atau WebP, maksimal 5 MB. Otomatis diperkecil. Untuk logo pakai kolom Logo beasiswa di bawah.')
+                                    ->columnSpanFull(),
+                                // Keputusan Farhan 2026-12-05: the AI takes the logo from the official page by default;
+                                // an upload here wins and is never replaced automatically (logo_source = admin).
+                                FileUpload::make('logo_path')
+                                    ->label('Logo beasiswa')
+                                    ->image()
+                                    ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])
+                                    ->maxSize(ScholarshipLogoServiceInterface::MAX_KB)
+                                    ->disk(ScholarshipLogoServiceInterface::DISK)
+                                    ->directory(ScholarshipLogoServiceInterface::DIRECTORY)
+                                    ->visibility('public')
+                                    ->saveUploadedFileUsing(fn (TemporaryUploadedFile $file): string => app(ScholarshipLogoServiceInterface::class)->storeUpload($file))
+                                    ->helperText(fn (?Scholarship $record): string => match ($record?->logo_source) {
+                                        ScholarshipLogoServiceInterface::SOURCE_AI => 'Diambil AI dari '.Str::limit((string) $record->logo_source_url, 80).'. Cek dulu; kalau salah, unggah logo yang benar atau hapus.',
+                                        ScholarshipLogoServiceInterface::SOURCE_ADMIN => 'Diunggah tim. AI tidak akan menggantinya.',
+                                        default => 'Kosong = AI mengambil logo dari situs resmi saat beasiswa diriset, atau klik "Ambil logo dari situs". PNG/JPG/WebP maks 1 MB, latar transparan lebih rapi. Logo tampil kecil untuk identifikasi, selalu dengan catatan Skular tidak berafiliasi.',
+                                    })
                                     ->columnSpanFull(),
                             ])
                             ->columns(2),

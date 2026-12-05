@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Ai\Agents\ScholarshipResearchAgent;
 use App\Ai\AiConfiguration;
 use App\Concerns\ExtractsStructuredResponse;
+use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\AiFailureReason;
 use App\Enums\ScholarshipKnowledge;
@@ -12,6 +13,7 @@ use App\Enums\ScholarshipRequirement;
 use App\Models\Scholarship;
 use App\Models\ScholarshipInfoReport;
 use App\Models\User;
+use App\Support\PublicUrl;
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Cache;
@@ -33,6 +35,11 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      * Words that mark a link as an official file worth showing.
      */
     private const FILE_HINTS = ['guide', 'panduan', 'pedoman', 'juknis', 'booklet', 'handbook', 'faq', 'peraturan', 'ketentuan', 'persyaratan', 'requirement', 'alur', 'timeline', 'jadwal', 'formulir', 'template'];
+
+    /**
+     * @param  ScholarshipLogoServiceInterface  $logos  Picks the scholarship logo from the page the research already read.
+     */
+    public function __construct(private ScholarshipLogoServiceInterface $logos) {}
 
     /**
      * {@inheritDoc}
@@ -87,7 +94,10 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             $scholarship->forceFill(['research_status' => 'processing', 'research_started_at' => CarbonImmutable::now()])->saveQuietly();
 
-            [$page, $links, $page_read] = $this->readOfficialPage((string) $scholarship->link);
+            [$page, $links, $page_read, $html] = $this->readOfficialPage((string) $scholarship->link);
+
+            // Revisi 2026-12-05: the same page also gives the scholarship logo, unless the team already set one.
+            $this->logos->captureFromHtml($scholarship, $html, (string) $scholarship->link);
             $reports = $this->pendingReports($scholarship);
             $started_at = microtime(true);
 
@@ -234,14 +244,14 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     }
 
     /**
-     * Fetch the official page as plain text and collect its file links.
+     * Fetch the official page as plain text and collect its file links; the raw HTML is returned too (logo lookup).
      *
-     * @return array{0: string, 1: array<int, array{title: string, url: string}>, 2: bool}
+     * @return array{0: string, 1: array<int, array{title: string, url: string}>, 2: bool, 3: string}
      */
     private function readOfficialPage(string $url): array
     {
         if (! $this->isPublicUrl($url)) {
-            return ['', [], false];
+            return ['', [], false, ''];
         }
 
         try {
@@ -252,11 +262,11 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; SkularBot/1.0; +https://skularship.com)', 'Accept' => 'text/html,application/xhtml+xml', 'Accept-Language' => 'id,en;q=0.8'])
                 ->get($url);
         } catch (Throwable) {
-            return ['', [], false];
+            return ['', [], false, ''];
         }
 
         if (! $response->successful() || ! str_contains(strtolower((string) $response->header('Content-Type')), 'html')) {
-            return ['', [], false];
+            return ['', [], false, ''];
         }
 
         $html = mb_substr($response->body(), 0, 600000);
@@ -266,7 +276,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $text = (string) preg_replace('/[ \t\x{00A0}]+/u', ' ', $text);
         $text = trim((string) preg_replace('/\n\s*\n+/u', "\n", $text));
 
-        return [mb_substr($text, 0, (int) config('ai.scholarship_research.page_chars', 12000)), $links, $text !== ''];
+        return [mb_substr($text, 0, (int) config('ai.scholarship_research.page_chars', 12000)), $links, $text !== '', $html];
     }
 
     /**
@@ -309,33 +319,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      */
     private function absoluteUrl(string $href, string $base): ?string
     {
-        if (preg_match('#^https?://#i', $href) === 1) {
-            return mb_substr($href, 0, 500);
-        }
-
-        if (str_starts_with($href, 'mailto:') || str_starts_with($href, 'javascript:') || str_starts_with($href, 'tel:')) {
-            return null;
-        }
-
-        $parts = parse_url($base);
-
-        if (! is_array($parts) || ! isset($parts['scheme'], $parts['host'])) {
-            return null;
-        }
-
-        $origin = $parts['scheme'].'://'.$parts['host'].(isset($parts['port']) ? ':'.$parts['port'] : '');
-
-        if (str_starts_with($href, '//')) {
-            return $parts['scheme'].':'.$href;
-        }
-
-        if (str_starts_with($href, '/')) {
-            return $origin.$href;
-        }
-
-        $dir = rtrim(dirname($parts['path'] ?? '/'), '/');
-
-        return $origin.$dir.'/'.$href;
+        return PublicUrl::resolve($href, $base);
     }
 
     /**
@@ -343,26 +327,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      */
     private function isPublicUrl(string $url): bool
     {
-        $parts = parse_url($url);
-
-        if (! is_array($parts) || ! in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true) || ! isset($parts['host'])) {
-            return false;
-        }
-
-        $host = $parts['host'];
-        $addresses = filter_var($host, FILTER_VALIDATE_IP) !== false ? [$host] : (gethostbynamel($host) ?: []);
-
-        if ($addresses === []) {
-            return false;
-        }
-
-        foreach ($addresses as $address) {
-            if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
-                return false;
-            }
-        }
-
-        return true;
+        return PublicUrl::isPublic($url);
     }
 
     /**

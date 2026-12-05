@@ -53,7 +53,7 @@
                     x-on:touchmove.passive="cancelPress()"
                     data-test="card-logo"
                 >
-                    <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
+                    <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_open" />
                 </div>
 
                 <div class="min-w-0 flex-1">

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\ScholarshipImageServiceInterface;
+use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
@@ -40,6 +41,10 @@ use Illuminate\Support\Facades\Storage;
  * @property int|null $estimated_quota
  * @property string|null $link
  * @property string|null $image_path Optional card image on the public disk (never an organiser logo).
+ * @property string|null $logo_path Scholarship logo on the public disk (ScholarshipLogoService), shown small with the "tidak berafiliasi" note.
+ * @property string|null $logo_source Who set the logo: ai | admin (an admin logo is never replaced automatically).
+ * @property string|null $logo_source_url Address the AI took the logo from, for the team to check.
+ * @property CarbonImmutable|null $logo_fetched_at When the AI last stored a logo.
  * @property CarbonImmutable|null $verification_date
  * @property string|null $note
  * @property array<int, string>|null $key_benefits
@@ -67,6 +72,7 @@ use Illuminate\Support\Facades\Storage;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read string|null $image_url Public URL of the card image, or null for the placeholder.
+ * @property-read string|null $logo_url Public URL of the scholarship logo, or null.
  * @property-read Cluster|null $cluster
  * @property-read Collection<int, ScholarshipApplication> $applications
  * @property-read Collection<int, Module> $templateModules
@@ -89,6 +95,10 @@ use Illuminate\Support\Facades\Storage;
     'estimated_quota',
     'link',
     'image_path',
+    'logo_path',
+    'logo_source',
+    'logo_source_url',
+    'logo_fetched_at',
     'verification_date',
     'note',
     'key_benefits',
@@ -143,6 +153,13 @@ class Scholarship extends Model
         // The cached requirement count drives "Syarat paling sedikit" without JSON functions in SQL.
         static::saving(function (Scholarship $scholarship): void {
             $scholarship->requirement_count = $scholarship->countRequirements();
+
+            // A logo saved from the admin form (not by the AI fetcher, which also stamps logo_fetched_at) belongs to
+            // the team from now on, so the AI never replaces it; clearing it lets the AI pick one again.
+            if ($scholarship->isDirty('logo_path') && ! $scholarship->isDirty('logo_fetched_at')) {
+                $scholarship->logo_source = filled($scholarship->logo_path) ? ScholarshipLogoServiceInterface::SOURCE_ADMIN : null;
+                $scholarship->logo_source_url = null;
+            }
         });
 
         static::saved(function (): void {
@@ -157,10 +174,18 @@ class Scholarship extends Model
 
                 app(ScholarshipImageServiceInterface::class)->delete(is_string($previous) ? $previous : null);
             }
+
+            if ($scholarship->wasChanged('logo_path') && is_string($previous_logo = $scholarship->getOriginal('logo_path')) && $previous_logo !== '') {
+                Storage::disk(ScholarshipLogoServiceInterface::DISK)->delete($previous_logo);
+            }
         });
 
         static::deleted(function (Scholarship $scholarship): void {
             app(ScholarshipImageServiceInterface::class)->delete($scholarship->image_path);
+
+            if (filled($scholarship->logo_path)) {
+                Storage::disk(ScholarshipLogoServiceInterface::DISK)->delete((string) $scholarship->logo_path);
+            }
 
             ContentCache::bump();
         });
@@ -201,6 +226,7 @@ class Scholarship extends Model
             'research_files' => 'array',
             'research_started_at' => 'immutable_datetime',
             'researched_at' => 'immutable_datetime',
+            'logo_fetched_at' => 'immutable_datetime',
         ];
     }
 
@@ -213,6 +239,18 @@ class Scholarship extends Model
     {
         return Attribute::get(fn (): ?string => filled($this->image_path)
             ? Storage::disk(ScholarshipImageServiceInterface::DISK)->url((string) $this->image_path)
+            : null);
+    }
+
+    /**
+     * Get the public URL of the scholarship logo, or null when there is none.
+     *
+     * @return Attribute<string|null, never>
+     */
+    protected function logoUrl(): Attribute
+    {
+        return Attribute::get(fn (): ?string => filled($this->logo_path)
+            ? Storage::disk(ScholarshipLogoServiceInterface::DISK)->url((string) $this->logo_path)
             : null);
     }
 

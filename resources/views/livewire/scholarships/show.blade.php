@@ -49,9 +49,18 @@
 
         <div class="relative flex flex-col gap-5 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
             <div class="min-w-0">
+                @if (filled($scholarship->logo_url))
+                    {{-- Keputusan Farhan 2026-12-05: the organiser logo only identifies the scholarship, always with the note below. --}}
+                    <span class="mb-3 grid size-14 place-items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm">
+                        <img src="{{ $scholarship->logo_url }}" alt="{{ __('Logo :name', ['name' => $scholarship->scholarship_name]) }}" width="256" height="256" class="max-h-full max-w-full object-contain" data-test="detail-logo">
+                    </span>
+                @endif
                 <h1 class="text-[1.75rem] leading-tight font-black break-words sm:text-4xl">{{ $scholarship->scholarship_name }}</h1>
                 @if (filled($scholarship->institution))
                     <p class="mt-1 text-sm text-white/80">{{ $scholarship->institution }}</p>
+                @endif
+                @if (filled($scholarship->logo_url))
+                    <p class="mt-1 text-xs text-white/70" data-test="scholarship-logo-note">{{ __('Logo milik penyelenggara, ditampilkan hanya untuk identifikasi. Skular tidak berafiliasi dengan penyelenggara beasiswa.') }}</p>
                 @endif
                 @if ($benefit)
                     <p class="mt-3 inline-flex items-center gap-2 rounded-2xl bg-white/15 px-3.5 py-2 font-display text-base font-extrabold text-brand-gold" data-test="detail-benefit">

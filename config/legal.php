@@ -50,7 +50,8 @@ return [
         'terms' => [
             // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).
             // 1.2 (2026-12-05): referral no longer needs launching pricing and stacks with voucher and Lucky Draw.
-            'version' => '1.2',
+            // 1.3 (2026-12-05): scholarship logos are shown for identification only; organisers can ask for removal.
+            'version' => '1.3',
             'effective_at' => '2026-12-05',
         ],
         'cookies' => [

@@ -27,6 +27,7 @@ class ScholarshipData extends Data
      * @param  int|null  $estimated_quota  Estimated awardees.
      * @param  string|null  $link  Link to the official source.
      * @param  string|null  $image_url  Public URL of the optional card image; null shows the branded placeholder.
+     * @param  string|null  $logo_url  Public URL of the scholarship logo (identification only, with the "tidak berafiliasi" note).
      * @param  ScholarshipStatus  $status  Admin status.
      * @param  bool  $is_open  Whether registration is open today.
      * @param  int|null  $days_remaining  Days until the deadline.
@@ -48,6 +49,7 @@ class ScholarshipData extends Data
         public ScholarshipStatus $status,
         public bool $is_open,
         public ?int $days_remaining,
+        public ?string $logo_url = null,
     ) {}
 
     /**
@@ -72,6 +74,7 @@ class ScholarshipData extends Data
             status: $scholarship->status,
             is_open: $scholarship->isOpen(),
             days_remaining: $scholarship->daysRemaining(),
+            logo_url: $scholarship->logo_url,
         );
     }
 }

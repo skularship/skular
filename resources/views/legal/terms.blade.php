@@ -87,6 +87,7 @@
 
         <x-legal.section id="layanan" :number="$number('layanan')" :title="$title('layanan')">
             <p>{{ __('Skular adalah platform persiapan beasiswa dan tidak berafiliasi dengan penyelenggara beasiswa mana pun. Pendaftaran beasiswa selalu gratis dan dilakukan di situs resmi penyelenggaranya.') }}</p>
+            <p>{{ __('Logo beasiswa yang tampil di Skular adalah milik penyelenggaranya masing-masing dan ditampilkan hanya untuk membantu kamu mengenali beasiswa tersebut, bukan tanda kerja sama. Penyelenggara yang ingin logonya tidak ditampilkan dapat menghubungi kami dan logonya akan kami turunkan.') }}</p>
             <ul>
                 <li>{{ __('Skular tidak menyeleksi penerima beasiswa dan tidak menjamin kamu lolos. Keputusan seleksi sepenuhnya ada di penyelenggara.') }}</li>
                 <li>{{ __('Info beasiswa di Skular (syarat, tanggal, tautan) kami rangkum dari sumber publik dan bisa berubah sewaktu-waktu. Selalu cek ke situs resmi penyelenggara sebelum mendaftar. Kamu bisa melaporkan info yang keliru lewat fitur laporan di halaman beasiswa.') }}</li>

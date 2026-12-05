@@ -408,6 +408,9 @@
                 {{ $scholarships->links() }}
             </div>
         @endif
+
+        {{-- Revisi 2026-12-05: cards may show the organiser logo, so the page always says what it means. --}}
+        <x-ui.disclaimer class="mt-4" :text="__('Logo beasiswa milik penyelenggaranya dan ditampilkan hanya untuk identifikasi. Skular tidak berafiliasi dengan penyelenggara beasiswa mana pun.')" align="start" data-test="scholarship-logo-disclaimer" />
     </section>
 
     {{-- Onboarding coach marks for this page (opens once; replay from /panduan). --}}

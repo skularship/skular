@@ -1,10 +1,13 @@
 {{--
-    Scholarship card image with a branded placeholder. Props: url (public image URL or null), alt, muted (grey out a closed scholarship).
-    The stored image is a downscaled WebP (max 512 px), loaded lazily inside a fixed-ratio box so the grid never shifts while loading.
-    The placeholder is a Skular illustration, never an organiser logo (AGENTS.md rule 10).
+    Scholarship card image with a branded placeholder. Props: url (public image URL or null), logo (public logo URL or null),
+    alt, muted (grey out a closed scholarship). The stored image is a downscaled WebP (max 512 px), loaded lazily inside a
+    fixed-ratio box so the grid never shifts while loading. Revisi 2026-12-05 (AGENTS.md rule 10): when a logo is given it
+    is shown contained on white, small, only to identify the scholarship, with the "tidak berafiliasi" note as its title;
+    the placeholder stays a Skular illustration.
 --}}
 @props([
     'url' => null,
+    'logo' => null,
     'alt' => '',
     'muted' => false,
 ])
@@ -13,7 +16,20 @@
     'relative h-full w-full overflow-hidden',
     'grayscale' => (bool) $muted,
 ]) }}>
-    @if (filled($url))
+    @if (filled($logo))
+        <div class="flex h-full w-full items-center justify-center bg-white p-1.5 ring-1 ring-brand-line ring-inset" data-test="scholarship-logo">
+            <img
+                src="{{ $logo }}"
+                alt="{{ $alt !== '' ? __('Logo :name', ['name' => $alt]) : __('Logo beasiswa') }}"
+                title="{{ __('Logo milik penyelenggara, hanya untuk identifikasi. Skular tidak berafiliasi.') }}"
+                width="256"
+                height="256"
+                loading="lazy"
+                decoding="async"
+                class="max-h-full max-w-full object-contain"
+            >
+        </div>
+    @elseif (filled($url))
         <img
             src="{{ $url }}"
             alt="{{ $alt }}"
