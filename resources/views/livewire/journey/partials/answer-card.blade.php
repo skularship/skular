@@ -42,6 +42,11 @@
                     ])
                 >
                     <x-icons.app-icon :name="$option_icon" class="size-[18px]" /> {{ $option_label }}
+                    @if ($option === 'ai')
+                        <x-ui.diamond-cost />
+                    @else
+                        <span class="rounded-full bg-leaf-soft px-1.5 py-0.5 text-[11px] leading-none font-extrabold text-leaf-ink">{{ __('Gratis') }}</span>
+                    @endif
                 </button>
             @endforeach
         </div>
@@ -74,11 +79,7 @@
                         <span class="num ml-auto text-xs font-semibold opacity-80">{{ __('Sisa :count hari ini', ['count' => $ai_remaining]) }}</span>
                     </div>
                     <div class="p-5">
-                        <div wire:loading.flex wire:target="{{ $draft_action }}" class="flex-col gap-2" aria-label="{{ __('Menyusun') }}">
-                            <span class="block h-3.5 w-full animate-pulse rounded-full bg-surface-alt"></span>
-                            <span class="block h-3.5 w-4/5 animate-pulse rounded-full bg-surface-alt"></span>
-                            <span class="block h-3.5 w-3/5 animate-pulse rounded-full bg-surface-alt"></span>
-                        </div>
+                        <x-loading.ai loading="ai.draft" :target="$draft_action" skeleton :skeleton-lines="3" />
 
                         <div wire:loading.remove wire:target="{{ $draft_action }}">
                             @if ($ai_text !== '' && $ai_kind === 'draft')
@@ -113,6 +114,7 @@
                                 </p>
                                 <x-actions.button class="mt-4" size="sm" variant="teal" icon="sparkles" wire:click="{{ $draft_action }}" :disabled="$ai_remaining < 1" data-sfx="ai" data-test="request-draft">
                                     {{ $mode === 'M4' ? __('Siapkan bahan') : __('Buatkan draf') }}
+                                    <x-ui.diamond-cost class="ml-1" />
                                 </x-actions.button>
                             @endif
                         </div>
@@ -172,7 +174,7 @@
             @if ($voice)
                 <p class="mt-2 flex items-start gap-1.5 text-xs text-muted" data-test="voice-note">
                     <x-icons.app-icon name="microphone" class="mt-px size-3.5" />
-                    {{ __('Ngomong aja kayak curhat ke teman, nanti teksnya kamu rapikan sendiri. Gratis: suara diubah jadi teks oleh browsermu, Skular cuma menerima teksnya dan tidak memakai kuota AI.') }}
+                    {{ __('Ngomong aja kayak curhat ke teman, nanti teksnya kamu rapikan sendiri. Gratis: suara diubah jadi teks oleh browsermu, Skular cuma menerima teksnya. Mau ceritanya dirapikan otomatis? Pakai Rapikan AI (:n Diamond).', ['n' => (int) config('journey.ai.diamond_cost', 1)]) }}
                 </p>
             @endif
 
@@ -240,10 +242,7 @@
                 </div>
             @endif
 
-            <div wire:loading.flex wire:target="{{ $tidy_action }}" class="mt-4 flex-col gap-2 rounded-2xl bg-sky-soft p-4">
-                <span class="block h-3 w-full animate-pulse rounded-full bg-white/70"></span>
-                <span class="block h-3 w-2/3 animate-pulse rounded-full bg-white/70"></span>
-            </div>
+            <x-loading.ai class="mt-4" loading="ai.tidy" :target="$tidy_action" skeleton />
 
             @if ($ai_error && ! ($uses_toggle && $answer_mode === 'ai'))
                 <p class="mt-3 rounded-xl bg-coral-soft px-3 py-2 text-[13px] font-semibold text-coral-ink" role="alert">{{ $ai_error }}</p>

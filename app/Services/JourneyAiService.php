@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\CoinServiceInterface;
 use App\Ai\Agents\EssayDraftAgent;
 use App\Ai\Agents\JourneyWritingAgent;
 use App\Ai\AiConfiguration;
@@ -19,6 +20,8 @@ use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 /**
@@ -28,7 +31,9 @@ use Throwable;
  * drafts only use facts the mentee already saved; results are stored in
  * journey_ai_drafts and never as answers; one daily quota per mentee is
  * reserved under a row lock before the model is called and given back when
- * the call fails.
+ * the call fails. Each request also costs config('journey.ai.diamond_cost')
+ * Diamond (revisi 2026-12-05: writing or speaking yourself stays free), taken
+ * before the call and refunded when it fails.
  */
 class JourneyAiService implements JourneyAiServiceInterface
 {
@@ -54,11 +59,23 @@ class JourneyAiService implements JourneyAiServiceInterface
     /**
      * @param  JourneyServiceInterface  $journey  Snapshot and prerequisites.
      * @param  JourneyContentServiceInterface  $content  Questions.
+     * @param  CoinServiceInterface  $coins  Diamond wallet (one AI request costs journey.ai.diamond_cost).
      */
     public function __construct(
         private readonly JourneyServiceInterface $journey,
         private readonly JourneyContentServiceInterface $content,
+        private readonly CoinServiceInterface $coins,
     ) {}
+
+    /**
+     * Diamond one AI request costs (0 = free).
+     */
+    public function diamondCost(): int
+    {
+        $cost = config('journey.ai.diamond_cost', 1);
+
+        return is_numeric($cost) ? max(0, (int) $cost) : 1;
+    }
 
     /**
      * Requests the mentee may still make today.
@@ -472,6 +489,7 @@ class JourneyAiService implements JourneyAiServiceInterface
             throw new JourneyAiException('Jatah bantuan AI hari ini sudah habis. Kamu tetap bisa menulis sendiri, dan jatahnya terisi lagi besok.');
         }
 
+        $charge = $this->charge($user);
         $started_at = microtime(true);
 
         try {
@@ -480,6 +498,7 @@ class JourneyAiService implements JourneyAiServiceInterface
             $payload = $this->structuredPayload($agent->prompt($agent->buildPrompt()));
         } catch (Throwable $exception) {
             $this->release($user);
+            $this->refund($user, $charge);
 
             Log::warning('Journey AI request failed', [
                 'subject_type' => $subject_type,
@@ -497,6 +516,7 @@ class JourneyAiService implements JourneyAiServiceInterface
 
         if ($text === '') {
             $this->release($user);
+            $this->refund($user, $charge);
 
             throw new JourneyAiException('AI belum memberi hasil yang bisa dipakai. Tulisanmu tetap aman, coba lagi ya.');
         }
@@ -593,6 +613,44 @@ class JourneyAiService implements JourneyAiServiceInterface
 
             return true;
         });
+    }
+
+    /**
+     * Take the Diamond for one request; gives the daily quota back and stops when the balance is too low.
+     *
+     * @return string|null Ledger reference of the charge (null when the request is free).
+     *
+     * @throws JourneyAiException
+     */
+    private function charge(User $user): ?string
+    {
+        $cost = $this->diamondCost();
+
+        if ($cost === 0) {
+            return null;
+        }
+
+        $reference = 'journey_ai:'.Str::uuid()->toString();
+
+        try {
+            $this->coins->debit($user, $cost, 'journey_ai', $reference);
+        } catch (ValidationException) {
+            $this->release($user);
+
+            throw new JourneyAiException("Bantuan AI butuh {$cost} Diamond, dan Diamond-mu belum cukup. Menulis atau bercerita pakai suara tetap gratis, atau isi Diamond dulu di Toko.");
+        }
+
+        return $reference;
+    }
+
+    /**
+     * Give the Diamond back after a failed call (once per charge).
+     */
+    private function refund(User $user, ?string $reference): void
+    {
+        if ($reference !== null) {
+            $this->coins->credit($user, $this->diamondCost(), 'journey_ai_refund', $reference.':refund');
+        }
     }
 
     /**

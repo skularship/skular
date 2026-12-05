@@ -76,6 +76,7 @@
             @if ($full_ready['ok'])
                 <x-actions.button size="sm" variant="outline" icon="sparkles" wire:click="requestFullDraft" loading="ai.draft" :disabled="$ai_remaining < 1" data-sfx="ai" data-test="request-full-draft">
                     {{ __('Isi dengan AI') }}
+                    <x-ui.diamond-cost class="ml-1" />
                 </x-actions.button>
             @endif
         </div>
@@ -286,6 +287,7 @@
     <x-ui.cta-bar>
         <x-actions.button variant="outline" size="lg" icon="sparkles" wire:click="requestTidy" loading="ai.tidy" data-sfx="ai" data-test="request-tidy">
             <span class="hidden sm:inline">{{ __('Rapikan AI') }}</span><span class="sm:hidden">{{ __('AI') }}</span>
+                    <x-ui.diamond-cost class="ml-1" />
         </x-actions.button>
         <x-actions.button variant="outline" size="lg" wire:click="saveBlock(false)" loading="save" data-sfx="none" data-test="essay-save">{{ __('Simpan') }}</x-actions.button>
         @if (collect($blocks)->every(fn ($saved_block): bool => (bool) $saved_block?->is_done) && count($blocks) >= count($essay['blocks']))

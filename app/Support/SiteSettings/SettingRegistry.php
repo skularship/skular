@@ -98,6 +98,7 @@ final class SettingRegistry
             new D('journey.cheers', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Kalimat perayaan kecil', D::TYPE_LIST, help: 'Muncul setelah tiap bagian STAR+L. Satu kalimat per baris.', min: 1, max: 20, max_length: 80),
             new D('journey.ai.tidy_min_chars', 'daftar', 'Bantuan AI menulis', 'Minimal huruf sebelum "Rapikan dengan AI"', D::TYPE_INTEGER, min: 10, max: 500),
             new D('journey.ai.essay_tidy_min_sentences', 'daftar', 'Bantuan AI menulis', 'Minimal kalimat esai sebelum dirapikan', D::TYPE_INTEGER, min: 1, max: 10),
+            new D('journey.ai.diamond_cost', 'daftar', 'Bantuan AI menulis', 'Diamond per Rapikan / Minta bantuan AI', D::TYPE_INTEGER, money: true, min: 0, max: 50, cost: '1 Diamond = Rp67,5 (config coins.rate_idr). Pastikan di atas biaya AI per panggilan.'),
             new D('journey.ai.daily_limit', 'daftar', 'Bantuan AI menulis', 'Kuota bantuan AI per mentee per hari', D::TYPE_INTEGER, money: true, min: 0, max: 200, cost: 'Tiap permintaan = 1 panggilan AI berbayar. Kuota x jumlah mentee aktif x biaya per panggilan = biaya harian maksimal.'),
             new D('journey.originality.target_percent', 'daftar', 'Meter "Kata-katamu"', 'Target kata sendiri (jawaban panjang, %)', D::TYPE_INTEGER, help: 'Hanya peringatan, tidak memblokir simpan.', min: 0, max: 100),
             new D('journey.originality.short_target_percent', 'daftar', 'Meter "Kata-katamu"', 'Target kata sendiri (jawaban pendek, %)', D::TYPE_INTEGER, min: 0, max: 100),

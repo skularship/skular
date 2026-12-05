@@ -44,6 +44,10 @@ return [
         'tidy_min_chars' => 40,
         // Essay blocks need this many sentences before tidying.
         'essay_tidy_min_sentences' => 3,
+        // Diamond per "Rapikan dengan AI" or "Minta bantuan AI" request (keputusan Farhan 2026-12-05: writing or
+        // speaking yourself is free, the AI shortcut costs Diamond). Charged before the call, refunded when it fails.
+        // 0 = free. Check the AI cost per request against config('coins.rate_idr') before changing it.
+        'diamond_cost' => 1,
     ],
 
     'originality' => [

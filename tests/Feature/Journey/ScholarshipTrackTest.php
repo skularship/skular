@@ -16,6 +16,9 @@ use Illuminate\Validation\ValidationException;
  * own, berkas progress is the same batched or one by one, and nobody can
  * write into another mentee's Jalur.
  */
+// AI requests cost Diamond since 2026-12-05; these tests cover the AI flow itself, the Diamond charge has its own tests.
+beforeEach(fn () => config(['journey.ai.diamond_cost' => 0]));
+
 test('an essay block is saved per jalur and a finished block cannot be empty', function () {
     $user = User::factory()->profiled()->create();
     $application = ScholarshipApplication::factory()->for($user)->create();

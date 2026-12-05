@@ -24,6 +24,11 @@ interface JourneyAiServiceInterface
     public function remaining(User $user): int;
 
     /**
+     * Diamond one "Rapikan dengan AI" / "Minta bantuan AI" request costs (0 = free).
+     */
+    public function diamondCost(): int;
+
+    /**
      * Draft (M3) or prepare material (M4) for a Langkah 2/3 question.
      *
      * @param  User  $user  The mentee.

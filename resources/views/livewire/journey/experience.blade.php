@@ -217,6 +217,7 @@
             @if (($question['mode'] ?? 'M1') === 'M2')
                 <x-actions.button variant="outline" size="lg" icon="sparkles" wire:click="requestTidy" loading="ai.tidy" data-sfx="ai" data-test="request-tidy">
                     <span class="hidden sm:inline">{{ __('Rapikan AI') }}</span><span class="sm:hidden">{{ __('AI') }}</span>
+                    <x-ui.diamond-cost class="ml-1" />
                 </x-actions.button>
             @endif
             <x-actions.button size="lg" class="flex-1" icon-trailing="arrow-right" wire:click="save" loading="save" data-sfx="next" data-test="save-answer">{{ $save_label }}</x-actions.button>

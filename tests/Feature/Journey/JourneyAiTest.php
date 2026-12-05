@@ -16,6 +16,9 @@ use App\Models\User;
  * the answer, quota reserved and given back on failure, and the "Kata-katamu"
  * meter only counting text copied from the AI.
  */
+// AI requests cost Diamond since 2026-12-05; these tests cover the AI flow itself, the Diamond charge has its own tests.
+beforeEach(fn () => config(['journey.ai.diamond_cost' => 0]));
+
 function aiReadyMentee(): User
 {
     $user = User::factory()->profiled()->create();
@@ -138,4 +141,26 @@ test('another mentee cannot use someone else draft', function () {
 
     expect($answer->journey_ai_draft_id)->toBeNull()
         ->and($answer->originality)->toBeNull();
+});
+
+test('an AI request costs one Diamond, refused without balance, refunded when the call fails', function () {
+    config(['journey.ai.diamond_cost' => 1]);
+    $user = aiReadyMentee();
+    $service = app(JourneyAiServiceInterface::class);
+    $coins = app(\App\Contracts\CoinServiceInterface::class);
+
+    JourneyWritingAgent::fake()->preventStrayPrompts();
+    expect(fn () => $service->draftAnswer($user, 'ikigai.suka'))->toThrow(JourneyAiException::class, 'Diamond');
+    expect(JourneyAiDraft::query()->count())->toBe(0)
+        ->and($service->remaining($user))->toBe((int) config('journey.ai.daily_limit'));
+
+    $coins->credit($user, 3, 'admin', 'test:seed');
+
+    JourneyWritingAgent::fake([['text' => 'Aku suka mengajar adik kelas.']])->preventStrayPrompts();
+    $service->draftAnswer($user, 'ikigai.suka');
+    expect($coins->balance($user->fresh()))->toBe(2);
+
+    JourneyWritingAgent::fake(fn () => throw new RuntimeException('provider down'))->preventStrayPrompts();
+    expect(fn () => $service->draftAnswer($user, 'ikigai.suka'))->toThrow(JourneyAiException::class);
+    expect($coins->balance($user->fresh()))->toBe(2);
 });

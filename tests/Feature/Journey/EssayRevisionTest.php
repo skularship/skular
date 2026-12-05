@@ -20,6 +20,9 @@ use Livewire\Livewire;
  * per block without percentages, and "Isi dengan AI" for the whole essay (opens after every experience and the
  * benang merah; stored as a draft with a paraphrase checklist, never as the essay).
  */
+// AI requests cost Diamond since 2026-12-05; these tests cover the AI flow itself, the Diamond charge has its own tests.
+beforeEach(fn () => config(['journey.ai.diamond_cost' => 0]));
+
 function essayMentee(bool $ready = true): User
 {
     $user = User::factory()->profiled()->create();
