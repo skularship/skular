@@ -65,6 +65,13 @@ const readCookie = (name) => {
 };
 
 /**
+ * Whether this page shows the cookie banner and the visitor has not answered it yet.
+ *
+ * @returns {boolean}
+ */
+export const awaitingCookieChoice = () => consentSettings() !== null && storedChoice() === null;
+
+/**
  * The stored analytics choice for the current policy version.
  *
  * @returns {'granted'|'denied'|null}
@@ -356,6 +363,9 @@ function cookieConsent() {
             } else {
                 analytics.disable();
             }
+
+            // Lets a waiting product tour start (it never covers the banner).
+            window.dispatchEvent(new CustomEvent('skular:cookie-choice', { detail: state }));
         },
     };
 }
