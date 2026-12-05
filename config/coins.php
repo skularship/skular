@@ -19,6 +19,7 @@ return [
     'rate_log' => [
         ['date' => '2026-12-08', 'rate_idr' => 113.0, 'note' => 'Paket Diamond pertama: Rp9.900 = 88 sampai Rp99.900 = 1.088 (sekitar Rp92-113 per Diamond).'],
         ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Keputusan Farhan: 1 Diamond = Rp67,5. Harga paket tetap, jumlah Diamond dinaikkan (146 / 368 / 739 / 1.480).'],
+        ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Tambah paket receh Rp5.000 (74 Diamond) dan Rp15.000 (222 Diamond) agar mentee bisa jajan receh Rp5rb-Rp25rb.'],
     ],
 
     // Skular Arena: free Diamond the game may add per account per day (login streak, season, chests, missions).
@@ -39,7 +40,7 @@ return [
     ],
 
     // Tag shown on each pack in Toko, cheapest first (never a rate or a "bonus" number).
-    'pack_tags' => ['Starter', 'Pas buat coba', 'Paling laris', 'Paling hemat'],
+    'pack_tags' => ['Receh', 'Starter', 'Pas buat coba', 'Paling laris', 'Favorit', 'Paling hemat'],
 
     // Daily missions (App\Services\MissionService). A mission is done when the mentee earned XP today from one of the
     // listed source prefixes; claiming gives the XP below and sometimes a few Diamond (rare on purpose).
