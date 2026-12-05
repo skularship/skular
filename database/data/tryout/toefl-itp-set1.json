@@ -2974,15 +2974,15 @@
    },
    "IT1-LC1": {
     "audio": "itp1-listening-4.mp3",
-    "duration": 93
+    "duration": 83
    },
    "IT1-LC2": {
     "audio": "itp1-listening-5.mp3",
-    "duration": 76
+    "duration": 78
    },
    "IT1-LC3": {
     "audio": "itp1-listening-6.mp3",
-    "duration": 83
+    "duration": 86
    }
   },
   "questions": {}

@@ -119,7 +119,7 @@
 
         <div class="grid gap-4 sm:grid-cols-2">
             {{-- Skular Arena --}}
-            <a href="{{ route('game.arena') }}" x-data x-tilt="3.5" class="sk-card group overflow-hidden border-2 border-brand-line bg-white transition-transform duration-200 hover:-translate-y-1 sm:col-span-2" data-test="arena-card" data-sfx="next">
+            <a href="{{ route('game.arena') }}" x-data x-tilt="3.5" class="sk-card group overflow-hidden border-2 border-brand-line bg-white sm:col-span-2" data-test="arena-card" data-sfx="next">
                 <div class="sk-gp bg-navy" x-data="{ seen: false }" x-intersect:enter="seen = true; $refs.clip.play().catch(() => {})" x-intersect:leave="$refs.clip.pause()">
                     <video x-ref="clip" class="absolute inset-0 size-full object-cover" src="{{ asset('games/previews/arena.mp4') }}" poster="{{ asset('games/previews/arena.jpg') }}" muted loop playsinline preload="none" aria-hidden="true" data-test="arena-preview"></video>
                     <span class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy/75 to-transparent" aria-hidden="true"></span>
@@ -225,21 +225,28 @@
                         @endphp
                         <article
                             wire:key="upcoming-{{ $slug }}"
-                            class="sk-card sk-lift group relative flex flex-col overflow-hidden border-2 border-brand-line bg-white"
+                            class="sk-card group relative flex flex-col overflow-hidden border-2 border-brand-line bg-white"
                             x-data
-                            x-tilt="5"
+                            x-tilt="4"
                             data-test="upcoming-card-{{ $slug }}"
                         >
-                            {{-- Dynamic 3D Gameplay Preview Stage (Blender 3D render + live animated gameplay overlay) --}}
-                            <div class="sk-gp sk-coming-stage relative bg-navy" aria-hidden="true">
+                            {{-- Dynamic 3D Gameplay Preview Stage (paused automatically when scrolled off-screen) --}}
+                            <div
+                                class="sk-gp sk-coming-stage relative bg-navy"
+                                x-data="{ active: true }"
+                                x-intersect:enter="active = true"
+                                x-intersect:leave="active = false"
+                                x-bind:data-active="active ? '1' : '0'"
+                                aria-hidden="true"
+                            >
                                 <img
                                     src="{{ asset($item['image']) }}"
                                     alt=""
-                                    width="640"
-                                    height="360"
+                                    width="720"
+                                    height="405"
                                     loading="lazy"
                                     decoding="async"
-                                    class="sk-coming-bg absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    class="sk-coming-bg absolute inset-0 size-full object-cover"
                                 />
                                 <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-ink/75 via-brand-ink/10 to-brand-ink/30"></span>
 
@@ -265,31 +272,31 @@
                                         <span class="sk-cg-speedline" style="--y: 20%; --d: 0.1s"></span>
                                         <span class="sk-cg-speedline" style="--y: 50%; --d: 0.4s"></span>
                                         <span class="sk-cg-speedline" style="--y: 78%; --d: 0.7s"></span>
-                                        <span class="sk-cg-coin absolute top-[46%] left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full sk-grad-sunrise font-display text-xs font-black text-brand-ink shadow-md">◆</span>
+                                        <span class="sk-cg-coin absolute top-[46%] left-1/2 grid size-7 place-items-center rounded-full sk-grad-sunrise font-display text-xs font-black text-brand-ink shadow-md">◆</span>
                                         <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/70 px-2 py-0.5 font-display text-[10px] font-black text-brand-amber">SPEED x2.4 · 1,420M</span>
                                         @break
                                     @case('zombie')
-                                        <span class="sk-cg-plasma absolute top-[54%] left-[22%] size-3.5 rounded-full bg-brand-amber shadow-[0_0_16px_var(--color-brand-amber)]"></span>
-                                        <span class="sk-cg-plasma absolute top-[36%] left-[22%] size-3 rounded-full bg-brand-teal-light shadow-[0_0_14px_var(--color-brand-teal-light)]" style="animation-delay: 0.75s"></span>
+                                        <span class="sk-cg-plasma absolute top-[54%] left-[18%] size-3.5 rounded-full bg-brand-amber shadow-[0_0_16px_var(--color-brand-amber)]"></span>
+                                        <span class="sk-cg-plasma absolute top-[36%] left-[18%] size-3.5 rounded-full bg-brand-teal-light shadow-[0_0_14px_var(--color-brand-teal-light)]" style="animation-delay: 0.75s"></span>
                                         <span class="absolute start-3 bottom-3 rounded-lg bg-coral/85 px-2 py-0.5 font-display text-[10px] font-black text-white">WAVE 5 · PERTAHANKAN!</span>
                                         @break
                                     @case('openworld')
-                                        <span class="sk-cg-ping absolute top-[34%] left-[28%] rounded-full bg-white/95 px-2 py-0.5 font-display text-[9px] font-black text-brand-teal-deep shadow">Nadia · Online</span>
+                                        <span class="sk-cg-ping absolute top-[34%] left-[24%] rounded-full bg-white/95 px-2 py-0.5 font-display text-[9px] font-black text-brand-teal-deep shadow">Nadia · Online</span>
                                         <span class="sk-cg-ping absolute top-[52%] right-[16%] rounded-full bg-brand-amber px-2 py-0.5 font-display text-[9px] font-black text-brand-ink shadow" style="animation-delay: 0.9s">Party 4/4</span>
                                         <span class="absolute start-3 bottom-3 flex items-center gap-1.5 rounded-lg bg-brand-ink/70 px-2 py-0.5 font-display text-[10px] font-black text-leaf-soft"><span class="size-2 animate-pulse rounded-full bg-leaf"></span>CO-OP WORLD</span>
                                         @break
                                     @case('combat')
                                         <div class="absolute inset-x-3 top-10 flex items-center gap-2">
-                                            <span class="h-2 flex-1 overflow-hidden rounded-full bg-white/25"><span class="sk-cg-hp-l block h-full rounded-full bg-brand-teal-light"></span></span>
+                                            <span class="h-2 flex-1 overflow-hidden rounded-full bg-white/25"><span class="sk-cg-hp-l block h-full origin-left rounded-full bg-brand-teal-light"></span></span>
                                             <span class="font-display text-[10px] font-black text-brand-amber">KO</span>
                                             <span class="h-2 flex-1 overflow-hidden rounded-full bg-white/25"><span class="sk-cg-hp-r block h-full origin-right rounded-full bg-coral"></span></span>
                                         </div>
-                                        <span class="sk-cg-clash absolute top-1/2 left-1/2 size-14 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand-amber/90"></span>
+                                        <span class="sk-cg-clash absolute top-1/2 left-1/2 size-14 rounded-full border-2 border-brand-amber/90"></span>
                                         <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/75 px-2 py-0.5 font-display text-[10px] font-black text-brand-amber">12 HIT COMBO!</span>
                                         @break
                                     @case('skocer')
-                                        <span class="sk-cg-ball absolute bottom-[28%] left-[22%] grid size-6 place-items-center rounded-full bg-white font-display text-[10px] shadow-[0_0_16px_var(--color-brand-amber)]">⚽</span>
-                                        <span class="sk-cg-goal absolute top-[26%] right-[16%] rounded-lg bg-brand-amber px-2 py-0.5 font-display text-xs font-black text-brand-ink shadow">GOOOAL!</span>
+                                        <span class="sk-cg-ball absolute bottom-[28%] left-[18%] grid size-6 place-items-center rounded-full bg-white font-display text-[10px] shadow-[0_0_16px_var(--color-brand-amber)]">⚽</span>
+                                        <span class="sk-cg-goal absolute top-[26%] right-[14%] rounded-lg bg-brand-amber px-2 py-0.5 font-display text-xs font-black text-brand-ink shadow">GOOOAL!</span>
                                         <span class="absolute start-3 bottom-3 rounded-lg bg-brand-ink/70 px-2 py-0.5 font-display text-[10px] font-black text-white">3v3 STREET</span>
                                         @break
                                 @endswitch

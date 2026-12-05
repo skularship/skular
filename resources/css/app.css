@@ -3595,142 +3595,168 @@ details.sk-accordion[open] > *:not(summary) {
     to { transform: translate3d(3px, -2px, 0) rotate(2deg); }
 }
 
-/* 11. Coming Soon Games: live animated gameplay HUD overlays over Blender/3D key art. */
+/* 11. Coming Soon Games: silky GPU-composited HUD overlays over 3D key art (paused off-screen). */
 .sk-coming-stage {
     overflow: hidden;
+    contain: layout paint;
+    container-type: inline-size;
+    isolation: isolate;
+}
+
+.sk-coming-stage[data-active='0'] * {
+    animation-play-state: paused !important;
+}
+
+.sk-coming-bg {
+    backface-visibility: hidden;
+    will-change: transform;
 }
 
 .sk-cg-speedline {
     position: absolute;
     top: var(--y, 40%);
-    left: -30%;
+    left: -35%;
     width: 38%;
     height: 2px;
     border-radius: 999px;
     background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85), var(--color-brand-amber));
+    will-change: transform, opacity;
 }
 
 .sk-cg-radar {
     overflow: hidden;
+    isolation: isolate;
 }
 
 .sk-cg-radar__sweep {
     position: absolute;
     inset: 0;
     background: conic-gradient(from 0deg, color-mix(in oklab, var(--color-brand-teal-light) 70%, transparent) 0deg 65deg, transparent 65deg 360deg);
+    will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .sk-coming-bg {
-        animation: sk-coming-kenburns 14s ease-in-out infinite alternate;
+        animation: sk-coming-kenburns 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
     }
 
     .sk-cg-speedline {
-        animation: sk-cg-speed 1.2s linear var(--d, 0s) infinite;
+        animation: sk-cg-speed 1.35s cubic-bezier(0.2, 0.6, 0.4, 1) var(--d, 0s) infinite;
     }
 
     .sk-cg-radar__sweep {
-        animation: sk-think-spin 2.2s linear infinite;
+        animation: sk-think-spin 2.4s linear infinite;
     }
 
     .sk-cg-crosshair {
-        animation: sk-cg-crosshair 3.4s ease-in-out infinite;
+        will-change: transform;
+        animation: sk-cg-crosshair 3.6s cubic-bezier(0.42, 0, 0.25, 1) infinite;
     }
 
     .sk-cg-hitmark {
-        animation: sk-cg-hitmark 3.4s ease-out infinite;
+        will-change: transform, opacity;
+        animation: sk-cg-hitmark 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .sk-cg-coin {
-        animation: sk-cg-coin 1.8s ease-in-out infinite;
+        will-change: transform;
+        animation: sk-cg-coin 2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     .sk-cg-plasma {
-        animation: sk-cg-plasma 1.5s linear infinite;
+        will-change: transform, opacity;
+        animation: sk-cg-plasma 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
     }
 
     .sk-cg-ping {
-        animation: sk-bob 3.2s ease-in-out infinite;
+        will-change: transform;
+        animation: sk-bob 3.4s ease-in-out infinite;
     }
 
     .sk-cg-hp-l {
-        animation: sk-cg-hp 4s ease-in-out infinite;
+        will-change: transform;
+        animation: sk-cg-hp 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     .sk-cg-hp-r {
-        animation: sk-cg-hp 4s ease-in-out 0.6s infinite;
+        will-change: transform;
+        animation: sk-cg-hp 4.2s cubic-bezier(0.4, 0, 0.2, 1) 0.7s infinite;
     }
 
     .sk-cg-clash {
-        animation: sk-cg-clash 1.6s ease-out infinite;
+        will-change: transform, opacity;
+        animation: sk-cg-clash 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
 
     .sk-cg-ball {
-        animation: sk-cg-ball 2.4s cubic-bezier(0.25, 0.7, 0.4, 1) infinite;
+        will-change: transform, opacity;
+        animation: sk-cg-ball 2.6s cubic-bezier(0.25, 0.75, 0.35, 1) infinite;
     }
 
     .sk-cg-goal {
-        animation: sk-cg-goal 2.4s ease-out infinite;
+        will-change: transform, opacity;
+        animation: sk-cg-goal 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 }
 
 @keyframes sk-coming-kenburns {
-    from { transform: scale(1) translate3d(0, 0, 0); }
-    to { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+    0% { transform: scale(1.01) translate3d(0, 0, 0); }
+    100% { transform: scale(1.075) translate3d(-1.2%, -0.8%, 0); }
 }
 
 @keyframes sk-cg-speed {
-    from { transform: translateX(0); opacity: 0; }
-    20% { opacity: 0.9; }
-    100% { transform: translateX(420%); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    18% { opacity: 0.85; }
+    85% { opacity: 0.7; }
+    100% { transform: translate3d(145cqw, 0, 0); opacity: 0; }
 }
 
 @keyframes sk-cg-crosshair {
-    0%, 100% { transform: translate(-70%, -45%) scale(1.1); }
-    35% { transform: translate(-20%, -60%) scale(0.92); }
-    65% { transform: translate(-48%, -50%) scale(0.84); }
+    0%, 100% { transform: translate3d(-72%, -46%, 0) scale(1.08); }
+    35% { transform: translate3d(-24%, -58%, 0) scale(0.94); }
+    64%, 76% { transform: translate3d(-50%, -50%, 0) scale(0.86); }
 }
 
 @keyframes sk-cg-hitmark {
-    0%, 58% { opacity: 0; transform: translateY(8px) scale(0.75); }
-    66%, 86% { opacity: 1; transform: translateY(-6px) scale(1.08); }
-    100% { opacity: 0; transform: translateY(-16px) scale(1); }
+    0%, 58% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.78); }
+    67%, 85% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1.06); }
+    100% { opacity: 0; transform: translate3d(0, -14px, 0) scale(1); }
 }
 
 @keyframes sk-cg-coin {
-    0%, 100% { transform: translate(-50%, 0) rotateY(0deg); }
-    50% { transform: translate(-50%, -14px) rotateY(180deg); }
+    0%, 100% { transform: translate3d(-50%, 0, 0) rotateY(0deg); }
+    50% { transform: translate3d(-50%, -12px, 0) rotateY(180deg); }
 }
 
 @keyframes sk-cg-plasma {
-    0% { transform: translateX(0) scale(0.7); opacity: 0; }
-    15% { opacity: 1; }
-    85% { opacity: 1; }
-    100% { transform: translateX(190px) scale(1.15); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+    14% { opacity: 1; }
+    82% { opacity: 1; }
+    100% { transform: translate3d(56cqw, 0, 0) scale(1.1); opacity: 0; }
 }
 
 @keyframes sk-cg-hp {
-    0%, 25% { transform: scaleX(1); }
-    55%, 75% { transform: scaleX(0.45); }
+    0%, 24% { transform: scaleX(1); }
+    56%, 76% { transform: scaleX(0.42); }
     100% { transform: scaleX(1); }
 }
 
 @keyframes sk-cg-clash {
-    0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); }
-    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.75); }
+    0% { opacity: 0.92; transform: translate3d(-50%, -50%, 0) scale(0.35); }
+    100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(1.7); }
 }
 
 @keyframes sk-cg-ball {
-    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 0; }
     12% { opacity: 1; }
-    65% { transform: translate(155px, -58px) scale(0.82) rotate(360deg); opacity: 1; }
-    100% { transform: translate(185px, -42px) scale(0.65) rotate(540deg); opacity: 0; }
+    64% { transform: translate3d(44cqw, -52px, 0) scale(0.84) rotate(360deg); opacity: 1; }
+    100% { transform: translate3d(54cqw, -36px, 0) scale(0.68) rotate(540deg); opacity: 0; }
 }
 
 @keyframes sk-cg-goal {
-    0%, 58% { opacity: 0; transform: scale(0.5) rotate(-8deg); }
-    68%, 88% { opacity: 1; transform: scale(1.08) rotate(-4deg); }
-    100% { opacity: 0; transform: scale(0.95) rotate(-4deg); }
+    0%, 58% { opacity: 0; transform: translate3d(0, 4px, 0) scale(0.6) rotate(-8deg); }
+    68%, 88% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.06) rotate(-4deg); }
+    100% { opacity: 0; transform: translate3d(0, -4px, 0) scale(0.96) rotate(-4deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
