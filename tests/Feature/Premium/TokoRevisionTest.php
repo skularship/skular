@@ -13,6 +13,8 @@ beforeEach(function () {
 });
 
 test('guests see the Toko page with a login banner, the best-value plan first and a price per day', function () {
+    Testimonial::query()->delete();
+
     $response = $this->get(route('premium'))->assertOk()
         ->assertSee('premium-login-banner', false)
         ->assertSeeText('Masuk dulu ke akunmu untuk berlangganan.')
@@ -101,17 +103,28 @@ test('the payment moments show a rotating real testimonial, never one without pe
 });
 
 test('without permitted testimonials the payment pages show no testimonial card', function () {
+    Testimonial::query()->delete();
     Testimonial::factory()->create(['is_active' => false]);
 
     $this->actingAs(User::factory()->create())->get(route('payment.index'))->assertOk()
         ->assertDontSee('data-test="testimonial-rotator"', false);
 });
 
-test('the knowledge testimonials arrive switched off and are not duplicated on a second run', function () {
-    (new TestimonialKnowledgeSeeder)->run();
+test('the BU 2026 testimonials are live with censored names, awardees labelled, minors still off', function () {
+    // Both data migrations ran in RefreshDatabase; running the seeder again adds nothing.
     (new TestimonialKnowledgeSeeder)->run();
 
-    expect(Testimonial::query()->count())->toBe(35)
-        ->and(Testimonial::query()->where('is_active', true)->orWhere('has_permission', true)->count())->toBe(0)
-        ->and(Testimonial::query()->where('context', 'like', 'Awardee%')->count())->toBe(0);
+    $knowledge = Testimonial::query()->where('source', 'like', 'Form testimoni BU 2026 (%')->get();
+    $shown = Testimonial::query()->shown()->pluck('name');
+
+    expect($knowledge)->toHaveCount(35)
+        ->and($shown)->toHaveCount(33)->toContain('Te*** S.')->not->toContain('Tegar S.')
+        ->and($knowledge->every(fn (Testimonial $row): bool => str_contains($row->name, '***')))->toBeTrue()
+        ->and($knowledge->filter(fn (Testimonial $row): bool => str_starts_with((string) $row->context, 'Awardee BU 2026'))->count())->toBe(9)
+        ->and($knowledge->filter(fn (Testimonial $row): bool => str_contains($row->source, '(C01)') || str_contains($row->source, '(C02)'))->every(fn (Testimonial $row): bool => ! $row->is_active))->toBeTrue();
+
+    $this->get(route('premium'))->assertOk()
+        ->assertSee('premium-testimonials', false)
+        ->assertSeeText('Te*** S.')
+        ->assertSeeText('Awardee BU 2026 · Politeknik Negeri Batam, D4');
 });
