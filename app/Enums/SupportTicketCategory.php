@@ -18,6 +18,8 @@ enum SupportTicketCategory: string implements HasLabel
     case Learning = 'learning';
     case Ai = 'ai';
     case Scholarship = 'scholarship';
+    case Design = 'design';
+    case Confusing = 'confusing';
     case Other = 'other';
 
     /**
@@ -34,6 +36,8 @@ enum SupportTicketCategory: string implements HasLabel
             self::Learning => 'Modul & materi belajar',
             self::Ai => 'Fitur AI (penilaian, Mentor, Brainstorming)',
             self::Scholarship => 'Data atau pilihan beasiswa',
+            self::Design => 'Kurang menarik',
+            self::Confusing => 'Terlalu ribet / bingung',
             self::Other => 'Lainnya',
         };
     }

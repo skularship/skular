@@ -269,3 +269,13 @@ if (typeof window.Livewire === 'undefined') {
 } else {
     initLearningRequestFeedback();
 }
+
+// Last browser errors for the "Laporkan" button (revisi 2026-12-05): kept in memory only, sent only when the mentee
+// sends a report (App\Livewire\Support\QuickReport).
+window.skularErrors = [];
+const rememberError = (message) => {
+    window.skularErrors.push(String(message).slice(0, 200));
+    window.skularErrors = window.skularErrors.slice(-5);
+};
+window.addEventListener('error', (event) => rememberError(event.message || 'error'));
+window.addEventListener('unhandledrejection', (event) => rememberError(event.reason?.message || event.reason || 'promise'));

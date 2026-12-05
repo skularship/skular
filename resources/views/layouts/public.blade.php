@@ -114,5 +114,9 @@
                 </div>
             </div>
         </footer>
+        {{-- Floating "Laporkan" button on every page for signed-in users (revisi 2026-12-05). --}}
+        @auth
+            <livewire:support.quick-report />
+        @endauth
     </body>
 </html>

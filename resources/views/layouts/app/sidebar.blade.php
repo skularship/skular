@@ -141,5 +141,9 @@
         @persist('toast')
             @include('partials.toast', ['above_mobile_nav' => true])
         @endpersist
+        {{-- Floating "Laporkan" button on every page for signed-in users (revisi 2026-12-05). --}}
+        @auth
+            <livewire:support.quick-report />
+        @endauth
     </body>
 </html>

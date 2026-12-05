@@ -28,7 +28,7 @@ class SupportTicketResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Pemantauan Mentee';
 
-    protected static ?string $navigationLabel = 'Tiket bantuan';
+    protected static ?string $navigationLabel = 'Aduan & tiket bantuan';
 
     protected static ?string $modelLabel = 'tiket bantuan';
 
