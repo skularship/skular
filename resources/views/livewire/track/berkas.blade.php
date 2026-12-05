@@ -4,7 +4,9 @@
      ("Tahapan khusus", from the team or the AI analysis; mentees never see which), then the berkas checklist.
      Revisi 2026-12-06: the checklist comes first with the administrative berkas on top (tick right here, a sample of
      a good document per item, "Setor" to Setoran Berkas); the info folds sit below. The primary button always points
-     at the next berkas still open, then at the next step. --}}
+     at the next berkas still open, then at the next step.
+     Revisi 2026-12-05 (Farhan): the deep preparation (sample of a good document, tip and detail per berkas) is Pro
+     ($deep); free mentees keep the list and the ticks, with a sample under the Pro cloud. --}}
 @php
     $tones = [
         'otomatis' => ['text-leaf-ink', 'bg-leaf-soft text-leaf'],
@@ -71,7 +73,7 @@
                         @php
                             $sample = $research[mb_strtolower(trim($item['label']))] ?? null;
                             $visual = $visuals[$item['id']] ?? null;
-                            $has_sample = ($sample !== null && filled($sample['example'])) || $visual !== null;
+                            $has_sample = $deep && (($sample !== null && filled($sample['example'])) || $visual !== null);
                             $is_ready = $item['status'] === 'siap';
                         @endphp
                         <li wire:key="berkas-{{ $item['id'] }}" id="berkas-{{ $item['id'] }}" x-data="{ sample: false }" @class(['scroll-mt-28 rounded-[20px] border-2 bg-white p-3.5 transition', 'border-leaf/40' => $is_ready, 'border-line' => ! $is_ready]) data-test="berkas-item">
@@ -88,7 +90,7 @@
                                 @endif
                                 <div class="min-w-0 flex-1">
                                     <p @class(['font-display text-[15px] font-bold text-ink', 'line-through decoration-leaf/60' => $is_ready && $item['item_id'] !== null])>{{ $item['label'] }}</p>
-                                    <p class="truncate text-xs text-muted">{{ $sample['detail'] ?? $item['source'] }}</p>
+                                    <p class="truncate text-xs text-muted">{{ $deep ? ($sample['detail'] ?? $item['source']) : $item['source'] }}</p>
                                 </div>
                                 @if ($has_sample)
                                     <button type="button" x-on:click="sample = ! sample" data-sfx="select" class="shrink-0 rounded-full bg-honey-soft px-2.5 py-1 font-display text-[11px] font-extrabold text-honey-ink" data-test="berkas-sample">{{ __('Contoh') }}</button>
@@ -131,6 +133,21 @@
             @endif
         </section>
     @endforeach
+
+    @unless ($deep)
+        {{-- Sample only: a made-up document tip, never the mentee's data. --}}
+        <x-premium.cloud-lock
+            class="relative mt-6 min-h-[17rem] overflow-hidden"
+            :title="__('Persiapan berkas mendalam ada di Pro')"
+            :text="__('Contoh berkas yang oke, detail format dan legalisir tiap berkas, plus setor sekali dipakai di semua jalur.')"
+            :cta="__('Buka Pro')"
+        >
+            <p class="font-display text-sm font-black text-honey-ink">{{ __('Contoh berkas yang oke · Transkrip nilai') }}</p>
+            <p class="mt-1 text-sm text-body">{{ __('Scan berwarna, 300 dpi, legalisir basah kampus maksimal 6 bulan terakhir. Nama file: Transkrip_NamaLengkap.pdf, di bawah 2 MB.') }}</p>
+            <p class="mt-3 font-display text-sm font-black text-honey-ink">{{ __('Contoh berkas yang oke · Surat rekomendasi') }}</p>
+            <p class="mt-1 text-sm text-body">{{ __('Dari dosen yang kenal kerjamu, sebut satu proyek nyata, ditandatangani dan berkop resmi...') }}</p>
+        </x-premium.cloud-lock>
+    @endunless
 
     <div class="mt-8 space-y-2.5" data-tour="berkas-intro">
         <p class="font-display text-[13px] font-bold text-muted">{{ __('Kenalan dulu sama beasiswanya') }}</p>

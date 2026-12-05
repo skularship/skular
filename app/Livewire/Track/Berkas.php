@@ -103,6 +103,8 @@ class Berkas extends Component
             'ready' => count(array_filter($items, fn (array $item): bool => $item['status'] === 'siap')),
             'others' => $user->scholarshipApplications()->whereKeyNot($application->id)->count(),
             'is_pro' => app(EntitlementServiceInterface::class)->can($user, 'checklist'),
+            // Revisi 2026-12-05: per-document samples, tips and details are Pro (plans.*.berkas_deep).
+            'deep' => app(EntitlementServiceInterface::class)->can($user, 'berkas_deep'),
         ]);
     }
 }

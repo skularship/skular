@@ -12,6 +12,7 @@ use App\Models\JourneyAiUsage;
 use App\Models\JourneyAnswer;
 use App\Models\JourneyExperience;
 use App\Models\ScholarshipApplication;
+use App\Models\Subscription;
 use App\Models\User;
 use Livewire\Livewire;
 
@@ -21,7 +22,8 @@ use Livewire\Livewire;
  * benang merah; stored as a draft with a paraphrase checklist, never as the essay).
  */
 // AI requests cost Diamond since 2026-12-05; these tests cover the AI flow itself, the Diamond charge has its own tests.
-beforeEach(fn () => config(['journey.ai.diamond_cost' => 0]));
+// The editor behaviour is tested here with the essay open for everyone; the Pro gate has its own tests below.
+beforeEach(fn () => config(['journey.ai.diamond_cost' => 0, 'plans.free.essay' => true]));
 
 function essayMentee(bool $ready = true): User
 {
@@ -119,4 +121,27 @@ test('switching back to blocks keeps both texts', function () {
 
     expect($application->fresh()->essay_canvas)->toBe('Kanvas lebih panjang.')
         ->and($application->fresh()->essay_mode)->toBe('blocks');
+});
+
+test('the essay editor is Pro: a free mentee sees a sample under the cloud and cannot send anything', function () {
+    config(['plans.free.essay' => false]);
+    $user = essayMentee();
+    $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $user->id]);
+
+    $this->actingAs($user)->get(route('jalur.esai', $application))->assertOk()
+        ->assertSeeHtml('data-test="essay-pro-locked"')
+        ->assertSeeHtml('data-test="pro-cloud"')
+        ->assertSeeHtml('data-test="why-esai"');
+
+    Livewire::actingAs($user)->test(Essay::class, ['application' => $application])
+        ->assertSet('pro_locked', true)
+        ->call('selectBlock', 'hook')
+        ->assertForbidden();
+
+    $pro = essayMentee();
+    Subscription::query()->create(['user_id' => $pro->id, 'plan' => 'pro_1bln', 'active_until' => now()->addMonth()]);
+    $pro_application = ScholarshipApplication::factory()->primary()->create(['user_id' => $pro->id]);
+
+    $this->actingAs($pro->fresh())->get(route('jalur.esai', $pro_application))->assertOk()
+        ->assertDontSeeHtml('data-test="essay-pro-locked"');
 });

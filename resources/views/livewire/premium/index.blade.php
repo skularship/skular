@@ -27,6 +27,7 @@
 
     $benefits = [
         ['image' => 'tracker', 'title' => __('Tracker dan pengingat deadline'), 'text' => __('Checklist berkas tiap beasiswa, plus pengingat email H-7, H-3, dan H-1.'), 'soon' => false],
+        ['image' => 'tracker', 'title' => __('Esai dan berkas mendalam'), 'text' => __('Editor esai per blok dengan tips, mode Kanvas, dan contoh esai asli yang disamarkan. Plus contoh berkas yang oke dan detail format tiap berkas.'), 'soon' => false],
         ['image' => 'video-live', 'title' => __('Live class dan rekaman'), 'text' => __('Ikut live class khusus Pro dan tonton semua rekamannya. Live class diadakan sesekali, jadwal diumumkan di halaman Event.'), 'soon' => false],
         ['image' => 'tryout-ielts', 'title' => __('Try Out IELTS lengkap'), 'text' => __('Kunci jawaban dan pembahasan tiap soal, mentor AI, teori IELTS yang dibaca di website, dan bisa mengulang Try Out. Skor dan band estimasi tetap gratis.'), 'soon' => false],
         ['image' => 'tes-iq', 'title' => __('Hasil Tes IQ Latihan'), 'text' => __('Skor dan kategori per subtes, kunci jawaban, pembahasan, materi, dan mentor AI. Soalnya tetap bisa kamu kerjakan gratis.'), 'soon' => false],
@@ -47,6 +48,9 @@
         [__('Profiling, rekomendasi, dan roadmap belajar'), true, true, false],
         [__('Setoran Berkas'), false, true, false],
         [__('Checklist berkas per beasiswa'), false, true, false],
+        [__('Daftar berkas tiap beasiswa (centang sendiri)'), true, true, false],
+        [__('Contoh berkas yang oke dan detail format tiap berkas'), false, true, false],
+        [__('Editor esai per blok, Kanvas, dan contoh esai'), false, true, false],
         [__('Reminder deadline lewat email (H-7, H-3, H-1)'), __('1 beasiswa'), true, false],
         [__('Live class khusus Pro dan rekamannya'), __('1 rekaman pratinjau'), true, false],
         [__('Try Out IELTS: skor, band estimasi, dan level'), true, true, false],
@@ -182,6 +186,7 @@
                 @php
                     $pops = [
                         ['icon' => 'clipboard-document-check', 'title' => __('Checklist berkas'), 'text' => __('per beasiswa, tinggal centang')],
+                        ['icon' => 'pencil-square', 'title' => __('Editor esai per blok'), 'text' => __('tips tiap blok dan mode Kanvas')],
                         ['icon' => 'bell-alert', 'title' => __('Pengingat deadline'), 'text' => __('H-7, H-3, H-1 ke emailmu')],
                         ['icon' => 'academic-cap', 'title' => __('Pembahasan Try Out'), 'text' => __('plus mentor AI dan teori')],
                         ['icon' => 'video-camera', 'title' => __('Live class Pro'), 'text' => __('dan semua rekamannya')],

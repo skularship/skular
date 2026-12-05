@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Track;
 
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
@@ -48,6 +49,13 @@ class Essay extends Component
     public int $application_id = 0;
 
     /**
+     * Revisi 2026-12-05 (Farhan): the essay editor is Pro (plans.*.essay). A locked page shows a sample under the
+     * Pro cloud and accepts no action.
+     */
+    #[Locked]
+    public bool $pro_locked = false;
+
+    /**
      * Block being written.
      */
     #[Locked]
@@ -83,6 +91,12 @@ class Essay extends Component
         abort_unless($application->user_id === $this->mentee()->id, 404);
 
         $this->application_id = $application->id;
+        $this->pro_locked = ! app(EntitlementServiceInterface::class)->can($this->mentee(), 'essay');
+
+        if ($this->pro_locked) {
+            return;
+        }
+
         $this->essay_mode = $application->essay_mode === 'canvas' ? 'canvas' : 'blocks';
 
         if ($this->essay_mode === 'canvas') {
@@ -95,6 +109,14 @@ class Essay extends Component
         $keys = array_keys((array) config('journey.essay.blocks', []));
         $this->active = collect($keys)->first(fn (string $key): bool => ! (($blocks[$key] ?? null)?->is_done)) ?? ($keys[0] ?? 'hook');
         $this->loadBlock();
+    }
+
+    /**
+     * A locked (non-Pro) page renders no editor, so any later request is refused: the essay stays Pro on the server.
+     */
+    public function hydrate(): void
+    {
+        abort_if($this->pro_locked, 403);
     }
 
     /**
@@ -357,6 +379,13 @@ class Essay extends Component
     {
         $user = $this->mentee();
         $application = $this->application();
+
+        if ($this->pro_locked) {
+            return view('livewire.track.essay-locked', [
+                'application' => $application,
+                'blocks' => (array) config('journey.essay.blocks', []),
+            ]);
+        }
         $content = app(JourneyContentServiceInterface::class);
         $essay = $content->essay();
         $blocks = app(ScholarshipTrackServiceInterface::class)->essayBlocks($application);

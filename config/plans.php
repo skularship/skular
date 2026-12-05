@@ -25,6 +25,10 @@ return [
         'tryout_free_attempts' => 1,
         // Tes IQ: questions are free; score, key, explanation, material and mentor need one paid access.
         'iq_premium' => false,
+        // Revisi 2026-12-05 (Farhan): deep berkas preparation (per-document sample, tip and detail) and the essay
+        // editor (/jalur/{application}/esai) are Pro; the basic berkas list and ticking stay free.
+        'berkas_deep' => false,
+        'essay' => false,
         'max_scholarships' => 2,
     ],
 
@@ -37,6 +41,8 @@ return [
         'tryout_theory' => true,
         'tryout_free_attempts' => null,
         'iq_premium' => true,
+        'berkas_deep' => true,
+        'essay' => true,
         'max_scholarships' => 7,
     ],
 
