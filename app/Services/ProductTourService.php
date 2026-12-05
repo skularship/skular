@@ -31,7 +31,7 @@ class ProductTourService implements ProductTourServiceInterface
                 [null, 'Selamat datang di Skular', 'Di sini kamu nyiapin banyak beasiswa sekaligus: temukan yang cocok, siapkan berkasnya sekali, lalu latihan sampai pede.'],
                 ['#manfaat', 'Tiga langkah, itu aja', 'Temukan beberapa beasiswa yang pas, siapkan berkasnya bareng kami, lalu latihan sampai siap wawancara.'],
                 ['#cek-kesiapan', 'Cek kesiapanmu dulu', 'Penasaran seberapa siap kamu sekarang? Cobain Profiling Kilat di sini tanpa perlu login.'],
-                ['#cara-kerja', 'Lima langkah, satu lintasan', 'Jejak pengalaman, SWOT & Ikigai, kontribusi, esai, lalu latihan wawancara. Ceritamu dipakai ulang buat semua beasiswa.'],
+                ['#beda', 'Kenapa Skular beda', 'Ceritamu disiapkan sekali, lalu dipakai ulang buat banyak beasiswa. AI cuma bantu merapikan, kamu yang nulis.'],
                 ['#mulai', 'Siap mulai?', 'Daftar gratis, isi Profil Diri, dan biar Skular yang urutin langkah persiapanmu.'],
             ],
             ProductTour::Scholarships => [
