@@ -1028,11 +1028,11 @@
   "units": {
    "TF1-L1": {
     "audio": "toefl1-listening-1.mp3",
-    "duration": 32
+    "duration": 51
    },
    "TF1-L2": {
     "audio": "toefl1-listening-2.mp3",
-    "duration": 55
+    "duration": 50
    },
    "TF1-L3": {
     "audio": "toefl1-listening-3.mp3",

@@ -2962,15 +2962,15 @@
   "units": {
    "IT1-LA": {
     "audio": "itp1-listening-1.mp3",
-    "duration": 326
+    "duration": 405
    },
    "IT1-LB1": {
     "audio": "itp1-listening-2.mp3",
-    "duration": 90
+    "duration": 152
    },
    "IT1-LB2": {
     "audio": "itp1-listening-3.mp3",
-    "duration": 80
+    "duration": 131
    },
    "IT1-LC1": {
     "audio": "itp1-listening-4.mp3",
