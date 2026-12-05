@@ -53,6 +53,30 @@ class DemoShowcaseSeeder extends Seeder
     public const EMAIL = 'admin@skular.test';
 
     /**
+     * Account filled by this run; defaults to the admin showcase, `skular:qc-account` points it at a test mentee.
+     */
+    private string $email = self::EMAIL;
+
+    private string $name = 'Farhan Ar Raziq';
+
+    private ?string $password = 'password';
+
+    /**
+     * Fill another account instead of the admin showcase.
+     *
+     * @param  string|null  $password  Null keeps the account's current password.
+     * @return $this
+     */
+    public function forAccount(string $email, string $name, ?string $password): static
+    {
+        $this->email = $email;
+        $this->name = $name;
+        $this->password = $password;
+
+        return $this;
+    }
+
+    /**
      * Seed the showcase account.
      */
     public function run(): void
@@ -80,10 +104,10 @@ class DemoShowcaseSeeder extends Seeder
     private function account(): User
     {
         $user = User::query()->updateOrCreate(
-            ['email' => self::EMAIL],
-            [
-                'name' => 'Farhan Ar Raziq',
-                'password' => 'password',
+            ['email' => $this->email],
+            array_filter([
+                'name' => $this->name,
+                'password' => $this->password,
                 'email_verified_at' => now(),
                 'level' => EducationLevel::S1,
                 'age' => 26,
@@ -94,7 +118,7 @@ class DemoShowcaseSeeder extends Seeder
                 'cluster_id' => Cluster::query()->where('name', 'pendidikan')->value('id') ?? Cluster::query()->value('id'),
                 'phone' => '081200000001',
                 'profile_completed_at' => now()->subDays(60),
-            ],
+            ], fn (mixed $value): bool => $value !== null),
         );
 
         $user->forceFill(['feedback_commitment_at' => now()->subDays(60), 'coin_balance' => max(320, $user->coin_balance)])->save();

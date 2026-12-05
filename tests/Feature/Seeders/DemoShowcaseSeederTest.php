@@ -28,3 +28,19 @@ it('fills the showcase account and can run twice', function (): void {
         ->and($snapshot->l3a_done)->toBeTrue()
         ->and(EssayBlock::query()->count())->toBeGreaterThan(0);
 });
+
+it('creates a finished QC mentee with many diamonds and leaves admin accounts alone', function (): void {
+    $this->seed([RoleSeeder::class, ClusterSeeder::class, ScholarshipSeeder::class, AdminUserSeeder::class]);
+
+    $this->artisan('skular:qc-account', ['--diamonds' => 5000])
+        ->expectsOutputToContain('Password :')
+        ->assertSuccessful();
+
+    $user = User::query()->where('email', 'qc.mentee@skular.test')->firstOrFail();
+
+    expect($user->coin_balance)->toBe(5000)
+        ->and($user->roles()->exists())->toBeFalse()
+        ->and(app(JourneyServiceInterface::class)->snapshot($user)->l1_done)->toBeTrue();
+
+    $this->artisan('skular:qc-account', ['email' => DemoShowcaseSeeder::EMAIL])->assertFailed();
+});

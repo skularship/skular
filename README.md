@@ -66,7 +66,7 @@ composer dev                        # http://localhost:8000
 
 > **Penting:** sebelum menjalankan `migrate`, `db:seed`, atau `tinker` yang menulis data, pastikan `DB_*` di `.env` Anda mengarah ke database lokal, bukan ke server bersama/production.
 
-**Akun hasil seed (khusus lokal).** `AdminUserSeeder` membuat `admin@skular.test` (super_admin), `coadmin@skular.test` (co_admin), dan `staff@skular.test` (staff_divisi). `DemoMenteeSeeder` membuat `mentee.baru@`, `mentee.progress@`, dan `mentee.lulus@skular.test` untuk menguji tiap tahap perjalanan mentee. Password ada di file seeder dan **hanya untuk development**; jangan menjalankan seeder akun di production. Login admin: `/admin/login`.
+**Akun hasil seed (khusus lokal).** `AdminUserSeeder` membuat `admin@skular.test` (super_admin), `coadmin@skular.test` (co_admin), dan `staff@skular.test` (staff_divisi). `DemoMenteeSeeder` membuat `mentee.baru@`, `mentee.progress@`, dan `mentee.lulus@skular.test` untuk menguji tiap tahap perjalanan mentee. Password ada di file seeder dan **hanya untuk development**; jangan menjalankan seeder akun di production. Login admin: `/admin/login`. **Akun uji coba mentee (lokal/staging):** `php artisan skular:qc-account` membuat `qc.mentee@skular.test` yang sudah menyelesaikan semua langkah (contoh kuat dan lemah), Pro aktif, dan 5.000 Diamond (`--diamonds=`), lalu mencetak password acak baru setiap dijalankan. Email akun admin ditolak agar akun admin tidak berubah; production butuh `--force`.
 
 ---
 
