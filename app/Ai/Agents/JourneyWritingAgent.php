@@ -58,12 +58,12 @@ class JourneyWritingAgent implements Agent, HasStructuredOutput
     /**
      * Maximum characters of one fact.
      */
-    private const MAX_FACT_LENGTH = 700;
+    private const MAX_FACT_LENGTH = 600;
 
     /**
      * Maximum characters across all facts.
      */
-    private const MAX_TOTAL_FACTS = 6000;
+    private const MAX_TOTAL_FACTS = 3500;
 
     /**
      * @param  string  $task  draft | tidy | material | essay.

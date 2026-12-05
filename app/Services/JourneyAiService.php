@@ -502,6 +502,14 @@ class JourneyAiService implements JourneyAiServiceInterface
             if ($source === 'answers') {
                 $keys = $answer_keys !== [] ? $answer_keys : array_keys($snapshot->answers);
 
+                // Revisi 2026-12-05 malam (efisiensi): without declared keys, answers of the same step go first so
+                // the bounded fact budget is spent on what this question builds on, not on the oldest answers.
+                if ($answer_keys === [] && $current_key !== null) {
+                    $step = $this->content->question($current_key)['step'] ?? null;
+                    usort($keys, fn (string $a, string $b): int => (int) (($this->content->question($b)['step'] ?? null) === $step)
+                        <=> (int) (($this->content->question($a)['step'] ?? null) === $step));
+                }
+
                 foreach ($keys as $key) {
                     if ($key === $current_key || trim($snapshot->answer($key)) === '') {
                         continue;
