@@ -17,7 +17,8 @@ test('guests see the Toko page with a login banner, the best-value plan first an
         ->assertSeeText('Masuk dulu ke akunmu untuk berlangganan.')
         ->assertSeeText('Paling hemat')
         ->assertSee('plan-per-day-pro_12bln', false)
-        ->assertSeeText('Lihat semua manfaat')
+        ->assertSee('data-test="premium-benefit-tryout-ielts"', false)
+        ->assertSee('premium-emblem-pop', false)
         ->assertDontSee('premium-countdown', false)
         ->assertDontSee('premium-testimonials', false)
         ->assertDontSee('premium-social-proof', false);
@@ -26,12 +27,12 @@ test('guests see the Toko page with a login banner, the best-value plan first an
     expect(strpos($html, 'data-test="plan-pro_12bln"'))->toBeLessThan(strpos($html, 'data-test="plan-pro_1bln"'));
 });
 
-test('the promo countdown shows only while the launching promo runs', function () {
+test('the launching countdown is gone with the launching discount (keputusan 2026-12-05)', function () {
     config(['pricing.launching_until' => now()->addDays(3)->toIso8601String()]);
 
     $this->get(route('premium'))->assertOk()
-        ->assertSee('premium-countdown', false)
-        ->assertSeeText('Harga promo tinggal');
+        ->assertDontSee('premium-countdown', false)
+        ->assertDontSeeText('Harga promo tinggal');
 });
 
 test('only active testimonials with the owner permission are shown', function () {

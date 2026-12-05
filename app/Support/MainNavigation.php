@@ -66,7 +66,8 @@ class MainNavigation
                 'icon' => 'shopping-bag',
                 'grad' => 'sk-grad-coral',
                 'pattern' => ['premium', 'payment.*'],
-                'phone' => false,
+                // Revisi 2026-12-05 (Farhan): Toko is in the phone bottom bar too (six items while Toko is on).
+                'phone' => true,
             ];
         }
 
@@ -84,7 +85,7 @@ class MainNavigation
     }
 
     /**
-     * Get the links of the phone bottom bar (at most five).
+     * Get the links of the phone bottom bar (five, or six while Toko is on).
      *
      * @return array<int, array{key: string, route: string, label: string, icon: string, grad: string, pattern: array<int, string>, phone: bool}>
      */

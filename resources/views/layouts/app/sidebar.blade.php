@@ -98,14 +98,15 @@
             </div>
         </div>
 
-        <!-- Mobile primary navigation: floating glass bar with five main menus (App\Support\MainNavigation::phoneLinks) -->
+        <!-- Mobile primary navigation: floating glass bar with the main menus (five, six with Toko) (App\Support\MainNavigation::phoneLinks) -->
         <nav
             class="sk-glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-[24px] lg:hidden"
             aria-label="{{ __('Navigasi cepat') }}"
             data-test="bottom-nav"
         >
-            <ul class="mx-auto grid h-[4.25rem] max-w-md grid-cols-5 gap-0.5 px-1.5">
-                @foreach (\App\Support\MainNavigation::phoneLinks() as $link)
+            @php $phone_links = \App\Support\MainNavigation::phoneLinks(); @endphp
+            <ul @class(['mx-auto grid h-[4.25rem] max-w-md gap-0.5 px-1.5', 'grid-cols-6' => count($phone_links) > 5, 'grid-cols-5' => count($phone_links) <= 5])>
+                @foreach ($phone_links as $link)
                     @php $is_active = request()->routeIs($link['pattern']); @endphp
 
                     <li class="py-1.5">

@@ -2746,6 +2746,34 @@ html[data-density='large'] {
     animation-delay: calc(var(--i, 0) * -1.3s);
 }
 
+.sk-gp__bar {
+    transform-origin: left;
+    transform: scaleX(var(--fill, 0.7));
+    animation: sk-gp-bar 4s ease-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.2s);
+}
+
+@keyframes sk-gp-bar {
+    0%, 6% { transform: scaleX(0); }
+    40%, 90% { transform: scaleX(var(--fill, 0.7)); }
+    100% { transform: scaleX(var(--fill, 0.7)); opacity: 0.6; }
+}
+
+/* Toko hero (revisi 2026-12-05, Farhan): clean pearl white with two faint brand glows and a hairline border, in place of
+   the pale pink. Brand tokens only. */
+.sk-toko-hero {
+    background-color: #fff;
+    background-image:
+        radial-gradient(60% 70% at 0% 0%, color-mix(in oklab, var(--color-brand-teal-soft), transparent 35%) 0%, transparent 70%),
+        radial-gradient(55% 60% at 100% 100%, color-mix(in oklab, var(--color-brand-amber-soft), transparent 45%) 0%, transparent 70%);
+    border: 1px solid var(--color-brand-line);
+}
+
+/* Pro feature cards: one card grows on hover/tap (index.blade.php), the scene plays inside. */
+.sk-pro-peek {
+    will-change: transform;
+}
+
 @keyframes sk-gp-card {
     0%, 8% { transform: translateY(14px) scale(0.94); opacity: 0; }
     14%, 44% { transform: translateY(0) scale(1); opacity: 1; }

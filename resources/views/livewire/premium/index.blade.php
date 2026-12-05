@@ -118,7 +118,7 @@
 >
     {{-- Top: two columns on desktop (hero + logo + feature list | price card); one column on phones in DOM order --}}
     <section @class([
-        'relative bg-brand-rose-soft',
+        'sk-toko-hero relative',
         'rounded-[28px] py-8 sm:py-10' => $in_app,
         'pt-10 pb-12 sm:pt-14 lg:pb-16' => ! $in_app,
     ]) data-tour="premium-hero">
@@ -176,33 +176,72 @@
                     @endforeach
                 </ul>
 
-                {{-- Blender 3D Pro Emblem in an animated 3D orbital halo with floating feature badges --}}
-                <div class="relative mx-auto mt-6 hidden w-full max-w-md justify-center pt-16 pb-4 sm:flex sm:pt-14 lg:mt-8">
-                    <div class="relative" x-data x-tilt="8">
-                        <span class="sk-think-spin pointer-events-none absolute -inset-5 rounded-full border-2 border-dashed border-brand-teal-light/45 sm:-inset-6" style="animation-duration: 24s" aria-hidden="true"></span>
-                        <span class="sk-think-spin pointer-events-none absolute -inset-9 rounded-full border border-brand-gold/30 sm:-inset-10" style="animation-duration: 34s; animation-direction: reverse" aria-hidden="true"></span>
+                {{-- Revisi 2026-12-05 (Farhan): the Pro emblem floats in a slow orbit and the Pro features pop up next to it one by
+                     one (clean cards, one at a time, every 2.6 s). Transform/opacity only; under reduced motion the
+                     first card stays and nothing loops. --}}
+                @php
+                    $pops = [
+                        ['icon' => 'clipboard-document-check', 'title' => __('Checklist berkas'), 'text' => __('per beasiswa, tinggal centang')],
+                        ['icon' => 'bell-alert', 'title' => __('Pengingat deadline'), 'text' => __('H-7, H-3, H-1 ke emailmu')],
+                        ['icon' => 'academic-cap', 'title' => __('Pembahasan Try Out'), 'text' => __('plus mentor AI dan teori')],
+                        ['icon' => 'video-camera', 'title' => __('Live class Pro'), 'text' => __('dan semua rekamannya')],
+                        ['icon' => 'chart-bar', 'title' => __('Hasil Tes IQ'), 'text' => __('kategori dan pembahasan')],
+                    ];
+                @endphp
+                <div
+                    class="relative mx-auto mt-6 flex w-full max-w-md justify-center pt-6 pb-20 sm:pt-8 lg:mt-8"
+                    x-data="{
+                        i: 0,
+                        total: {{ count($pops) }},
+                        timer: null,
+                        init() {
+                            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+                            this.timer = setInterval(() => { this.i = (this.i + 1) % this.total }, 2600);
+                        },
+                        destroy() { clearInterval(this.timer) },
+                    }"
+                    data-test="premium-emblem"
+                >
+                    <div class="relative" x-data x-tilt="6">
+                        <span class="sk-think-spin pointer-events-none absolute -inset-5 rounded-full border border-brand-teal/25 sm:-inset-6" style="animation-duration: 28s" aria-hidden="true"></span>
+                        <span class="sk-think-spin pointer-events-none absolute -inset-10 rounded-full border border-dashed border-brand-gold/30 sm:-inset-11" style="animation-duration: 40s; animation-direction: reverse" aria-hidden="true">
+                            <span class="absolute -top-1 start-1/2 size-2 -translate-x-1/2 rounded-full bg-brand-gold"></span>
+                        </span>
 
-                        <div class="relative flex size-48 items-center justify-center rounded-full bg-radial from-brand-amber-soft from-30% via-warm-cream to-white/70 shadow-[inset_0_0_0_1.5px_rgb(242_201_76/0.4),0_24px_48px_-20px_rgb(28_95_115/0.35)] sm:size-56 lg:size-64">
-                            <img src="{{ asset('images/3d/pro-emblem.webp') }}" width="512" height="512" alt="Skular Pro 3D" decoding="async" class="sk-z-2 sk-float h-auto w-[84%] drop-shadow-[0_18px_22px_rgb(28_95_115/0.32)]" />
+                        <div class="relative flex size-44 items-center justify-center rounded-full bg-white shadow-[inset_0_0_0_1px_var(--color-brand-line),0_30px_60px_-28px_rgb(28_95_115/0.45)] sm:size-52 lg:size-60">
+                            <img src="{{ asset('images/3d/pro-emblem.webp') }}" width="512" height="512" alt="Skular Pro" decoding="async" class="sk-float h-auto w-[82%] drop-shadow-[0_16px_20px_rgb(28_95_115/0.28)]" />
                         </div>
-
-                        <span class="sk-z-1 sk-bob absolute top-5 -start-9 flex size-11 items-center justify-center rounded-2xl border border-brand-teal/20 bg-white text-brand-teal shadow-md sm:-start-11 sm:size-12" aria-hidden="true">
-                            <x-icons.app-icon name="document-text" class="size-5" />
-                        </span>
-                        <span class="sk-z-1 sk-bob sk-bob--slow absolute bottom-3 -start-6 flex size-10 items-center justify-center rounded-2xl border border-brand-orange/25 bg-white text-brand-orange shadow-md sm:-start-8 sm:size-11" aria-hidden="true">
-                            <x-icons.app-icon name="bell-alert" class="size-5" />
-                        </span>
-                        <span class="sk-z-1 sk-bob absolute -end-8 bottom-8 flex size-11 items-center justify-center rounded-2xl border border-brand-teal-deep/20 bg-white text-brand-teal-deep shadow-md sm:-end-10 sm:size-12" style="animation-delay: -1.4s" aria-hidden="true">
-                            <x-icons.app-icon name="academic-cap" class="size-5" />
-                        </span>
-                        <span class="sk-sparkle-twinkle absolute -top-3 start-6 size-3.5 rounded-full bg-brand-amber shadow-[0_0_12px_var(--color-brand-amber)]" aria-hidden="true"></span>
-                        <span class="sk-sparkle-twinkle absolute -end-3 top-1/2 size-3 rounded-full bg-brand-teal-light shadow-[0_0_12px_var(--color-brand-teal-light)]" style="--tw-delay: 1.1s" aria-hidden="true"></span>
-                        <span class="sk-sparkle-twinkle absolute -bottom-4 start-1/2 size-2.5 rounded-full bg-brand-orange/85" style="--tw-delay: 2.1s" aria-hidden="true"></span>
                     </div>
 
-                    <p class="sk-bob sk-bob--slow absolute top-0 end-0 max-w-[12rem] rounded-2xl rounded-bl-md border border-brand-gold/40 bg-white/95 px-3.5 py-2 font-display text-xs leading-snug font-extrabold text-brand-ink shadow-md backdrop-blur-sm sm:max-w-[14.5rem] sm:px-4 sm:text-sm">
-                        {{ __('Isi datanya sekali, sisanya Skular yang rapikan.') }}
-                    </p>
+                    {{-- One feature card at a time, below-right of the emblem. --}}
+                    <div class="absolute inset-x-0 bottom-0 flex justify-center" aria-live="polite">
+                        @foreach ($pops as $index => $pop)
+                            <div
+                                x-show="i === {{ $index }}"
+                                @if ($index > 0) x-cloak @endif
+                                x-transition:enter="transition duration-500 ease-out"
+                                x-transition:enter-start="opacity-0 translate-y-3 scale-95"
+                                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                                x-transition:leave="transition duration-300 ease-in absolute"
+                                x-transition:leave-start="opacity-100"
+                                x-transition:leave-end="opacity-0 -translate-y-2"
+                                class="flex items-center gap-3 rounded-2xl border border-brand-line bg-white/95 py-2.5 ps-2.5 pe-4 shadow-[0_18px_40px_-24px_rgb(27_27_24/0.45)]"
+                                data-test="premium-emblem-pop"
+                            >
+                                <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-teal-soft text-brand-teal-deep"><x-icons.app-icon :name="$pop['icon']" class="size-5" /></span>
+                                <span class="min-w-0">
+                                    <span class="block font-display text-sm font-extrabold text-brand-ink">{{ $pop['title'] }}</span>
+                                    <span class="block text-xs text-zinc-500">{{ $pop['text'] }}</span>
+                                </span>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="absolute bottom-[-0.9rem] flex gap-1.5" aria-hidden="true">
+                        @foreach ($pops as $index => $pop)
+                            <span class="h-1 rounded-full transition-all duration-300" x-bind:class="i === {{ $index }} ? 'w-5 bg-brand-teal' : 'w-1.5 bg-brand-line'"></span>
+                        @endforeach
+                    </div>
                 </div>
             </div>
 
@@ -592,11 +631,24 @@
                     <p class="mt-1 text-sm text-zinc-600">{{ __('Fitur berlabel Coming Soon belum rilis, dan langsung terbuka saat rilis selama paketmu aktif.') }}</p>
                 @endif
 
-                <div x-data="{ more: false }">
-                <ul class="mt-5 divide-y divide-zinc-100 rounded-3xl border border-zinc-200 bg-white" data-test="premium-benefits">
+                {{-- Revisi 2026-12-05 (Farhan): each Pro feature is a card; hovering (or tapping on phones) grows the card and
+                     plays a sneak peek of the real screen with the same CSS scene engine as the Game gallery (.sk-gp,
+                     transform/opacity only, still under prefers-reduced-motion). The scenes only show sample content. --}}
+                <ul class="mt-5 grid gap-4 sm:grid-cols-2" data-test="premium-benefits">
                     @foreach ($benefits as $benefit)
-                        <li class="flex items-start gap-4 p-4 sm:items-center sm:gap-5 sm:px-5" @if ($loop->index >= 3) x-show="more" x-cloak x-transition.opacity @endif>
-                            @if (isset($benefit['image']))
+                        <li
+                            x-data="{ peek: false }"
+                            x-on:mouseenter="peek = true"
+                            x-on:mouseleave="peek = false"
+                            x-on:focusin="peek = true"
+                            x-on:focusout="peek = false"
+                            x-on:click="peek = ! peek"
+                            tabindex="0"
+                            x-bind:class="peek ? 'z-10 scale-[1.04] border-brand-teal/40 shadow-[0_28px_60px_-28px_rgb(28_95_115/0.55)]' : 'border-zinc-200 shadow-none'"
+                            class="sk-pro-peek group relative cursor-pointer overflow-hidden rounded-3xl border bg-white outline-none transition-[transform,box-shadow,border-color] duration-300 ease-out focus-visible:ring-2 focus-visible:ring-brand-teal motion-reduce:transition-none"
+                            data-test="premium-benefit-{{ $benefit['image'] }}"
+                        >
+                            <div class="relative aspect-[16/9] overflow-hidden bg-brand-teal-soft">
                                 <img
                                     src="{{ asset('images/pro/'.$benefit['image'].'.webp') }}"
                                     alt=""
@@ -604,14 +656,19 @@
                                     height="380"
                                     loading="lazy"
                                     decoding="async"
-                                    class="aspect-[600/380] w-20 shrink-0 rounded-xl object-cover sm:w-24"
+                                    x-bind:class="peek ? 'opacity-0 scale-105' : 'opacity-100'"
+                                    class="absolute inset-0 size-full object-cover transition-[opacity,transform] duration-300"
                                 />
-                            @else
-                                <span class="flex aspect-[600/380] w-20 shrink-0 items-center justify-center rounded-xl bg-brand-teal-soft text-brand-teal sm:w-24" aria-hidden="true">
-                                    <x-icons.app-icon :name="$benefit['icon']" class="size-8" />
+                                <div class="absolute inset-0 transition-opacity duration-300" x-bind:class="peek ? 'opacity-100' : 'opacity-0'" aria-hidden="true">
+                                    <template x-if="peek">
+                                        <div class="size-full">@include('livewire.premium.partials.pro-peek', ['scene' => $benefit['image']])</div>
+                                    </template>
+                                </div>
+                                <span class="absolute end-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 font-display text-[11px] font-black text-brand-teal-deep shadow-sm" x-bind:class="peek && 'opacity-0'">
+                                    <x-icons.app-icon name="play" variant="s" class="size-3" />{{ __('Intip') }}
                                 </span>
-                            @endif
-                            <div class="min-w-0">
+                            </div>
+                            <div class="p-4">
                                 <h3 class="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-bold text-zinc-900">
                                     {{ $benefit['title'] }}
                                     @if ($benefit['soon'])
@@ -623,13 +680,6 @@
                         </li>
                     @endforeach
                 </ul>
-                @if (count($benefits) > 3)
-                    <button type="button" x-show="! more" x-on:click="more = true" data-sfx="next" data-test="premium-benefits-more" class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white px-5 text-sm font-bold text-zinc-800 transition hover:border-brand-teal hover:text-brand-teal">
-                        {{ __('Lihat semua manfaat') }}
-                        <x-icons.app-icon name="chevron-down" class="size-4" />
-                    </button>
-                @endif
-                </div>
             </div>
         </div>
     </section>

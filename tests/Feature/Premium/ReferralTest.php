@@ -17,6 +17,10 @@ beforeEach(function () {
     ]);
 
     Http::fake(['app.sandbox.midtrans.com/*' => Http::response(['token' => 'snap-token'], 201)]);
+
+    // The launching discount was removed on 2026-12-05 (price_launching null); referral only works while a launching
+    // price runs, so these tests give the 12 month plan one again to keep the mechanism covered.
+    \App\Models\Product::query()->where('code', 'pro_12bln')->update(['price_normal' => 149000, 'price_launching' => 74500]);
 });
 
 test('every mentee gets one stable code', function () {
