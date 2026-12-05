@@ -135,8 +135,11 @@ test('the detail page shows the match label and reasons for a profiled mentee', 
     Livewire::actingAs(cardMentee())
         ->test(Show::class, ['scholarship' => $scholarship])
         ->assertSeeHtml('data-test="match-gate"')
-        ->assertDontSeeHtml('data-test="match-reasons"')
+        // Revisi 2026-12-05: ready with the page but hidden until the short animation reveals it in the browser.
+        ->assertSeeHtml('data-test="match-result-ready"')
+        ->assertDontSeeHtml('data-test="match-result-shown"')
         ->call('checkMatch')
+        ->assertSeeHtml('data-test="match-result-shown"')
         ->assertSeeHtml('data-test="match-reasons"')
         ->assertSeeText('Kecocokan dengan profilmu');
 });
@@ -146,7 +149,7 @@ test('the detail page hides match reasons for a scholarship outside the mentee l
 
     Livewire::actingAs(cardMentee())
         ->test(Show::class, ['scholarship' => $scholarship])
-        ->call('checkMatch')
+        ->assertSeeHtml('data-test="match-out-of-scope"')
         ->assertDontSeeHtml('data-test="match-reasons"');
 });
 

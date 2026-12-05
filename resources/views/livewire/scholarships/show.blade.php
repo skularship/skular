@@ -464,13 +464,35 @@
         </div>
     @endif
 
-    {{-- Match: a button first, then the matching animation, then the label and reasons (label only, never a score). --}}
-    @if (! $match && $can_match)
+    {{-- Match: a button first, then a short matching animation, then the label and reasons (label only, never a score).
+         Revisi 2026-12-05: the result is computed with the page and only revealed in the browser after the animation,
+         so it never waits behind a running AI research request ("ga selesai-selesai"). checkMatch() only remembers it. --}}
+    @if ($can_match && $match)
+        @php
+            $tier_variant = match ($match->tier->getColor()) {
+                'success' => 'success',
+                'warning' => 'warning',
+                default => 'info',
+            };
+        @endphp
         <div
-            x-data="{ matching: false, async match() { this.matching = true; window.skularSfx?.play?.('ai'); await new Promise((resolve) => setTimeout(resolve, {{ (int) config('loading.matching_ms', 6000) }})); window.sessionStorage.setItem('skular.match.congrats', '1'); await $wire.checkMatch(); } }"
-            data-test="match-gate"
+            x-data="{
+                revealed: @js($show_match),
+                matching: false,
+                match() {
+                    this.matching = true;
+                    window.skularSfx?.play?.('ai');
+                    setTimeout(() => {
+                        this.matching = false;
+                        this.revealed = true;
+                        this.$nextTick(() => this.$refs.tier && window.skularCongrats?.(this.$refs.tier));
+                        $wire.checkMatch();
+                    }, {{ (int) config('loading.matching_ms', 2500) }});
+                },
+            }"
+            data-test="match-area"
         >
-            <div x-show="! matching" class="flex flex-col gap-3 rounded-[22px] border-2 border-brand-line bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div x-show="! revealed && ! matching" @class(['flex flex-col gap-3 rounded-[22px] border-2 border-brand-line bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between', 'hidden' => $show_match]) data-test="match-gate">
                 <div class="flex items-center gap-3">
                     <x-ui.icon-badge icon="sparkles" tone="teal" />
                     <div>
@@ -483,49 +505,45 @@
             <div x-cloak x-show="matching">
                 <x-ui.matching :chips="$match_chips" :name="$scholarship->scholarship_name" />
             </div>
+            <div x-show="revealed" @if (! $show_match) x-cloak @endif data-test="{{ $show_match ? 'match-result-shown' : 'match-result-ready' }}">
+            <x-ui.card class="flex flex-col gap-4" data-test="match-reasons">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <x-ui.icon-badge icon="sparkles" tone="teal" />
+                        <h2 class="text-lg font-black text-brand-ink">{{ __('Kecocokan dengan profilmu') }}</h2>
+                    </div>
+
+                    <x-ui.pill :variant="$tier_variant" icon="sparkles" class="sk-congrats-target" x-ref="tier">{{ $match->tier->label() }}</x-ui.pill>
+                </div>
+
+                <ul class="grid gap-2 sm:grid-cols-2">
+                    @foreach ($match->reasons as $reason)
+                        <li class="flex items-start gap-2 rounded-2xl bg-zinc-50 px-4 py-3 text-sm">
+                            <x-icons.app-icon
+                                :name="$reason->satisfied ? 'check-circle' : 'exclamation-triangle'"
+                                class="mt-0.5 size-4 shrink-0 {{ $reason->satisfied ? 'text-emerald-500' : 'text-amber-500' }}"
+                            />
+
+                            <div>
+                                <span class="text-zinc-500">{{ $reason->label }}:</span>
+                                <span class="text-zinc-700">{{ $reason->detail }}</span>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            </x-ui.card>
+            </div>
         </div>
-    @elseif (! $match)
+    @elseif ($can_match)
+        <div class="flex items-center gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4" data-test="match-out-of-scope">
+            <x-icons.app-icon name="information-circle" class="size-5 shrink-0 text-zinc-400" />
+            <p class="text-sm text-zinc-600">{{ __('Beasiswa ini di luar jenjang di Profil Diri-mu, jadi kecocokannya belum bisa dicek.') }}</p>
+        </div>
+    @else
         <div class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="match-need-profile">
             <p class="text-sm text-zinc-600">{{ __('Lengkapi Profil Diri dulu biar kecocokanmu bisa dicek.') }}</p>
             <x-actions.link-button :href="route('profile.self')" wire:navigate variant="outline" iconTrailing="arrow-right">{{ __('Lengkapi profil') }}</x-actions.link-button>
         </div>
-    @endif
-
-    @if ($match)
-        @php
-            $tier_variant = match ($match->tier->getColor()) {
-                'success' => 'success',
-                'warning' => 'warning',
-                default => 'info',
-            };
-        @endphp
-
-        <x-ui.card class="flex flex-col gap-4" data-test="match-reasons">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <x-ui.icon-badge icon="sparkles" tone="teal" />
-                    <h2 class="text-lg font-black text-brand-ink">{{ __('Kecocokan dengan profilmu') }}</h2>
-                </div>
-
-                <x-ui.pill :variant="$tier_variant" icon="sparkles" class="sk-congrats-target" x-data x-init="if (window.sessionStorage.getItem('skular.match.congrats') === '1') { window.sessionStorage.removeItem('skular.match.congrats'); $nextTick(() => window.skularCongrats?.($el)); }">{{ $match->tier->label() }}</x-ui.pill>
-            </div>
-
-            <ul class="grid gap-2 sm:grid-cols-2">
-                @foreach ($match->reasons as $reason)
-                    <li class="flex items-start gap-2 rounded-2xl bg-zinc-50 px-4 py-3 text-sm">
-                        <x-icons.app-icon
-                            :name="$reason->satisfied ? 'check-circle' : 'exclamation-triangle'"
-                            class="mt-0.5 size-4 shrink-0 {{ $reason->satisfied ? 'text-emerald-500' : 'text-amber-500' }}"
-                        />
-
-                        <div>
-                            <span class="text-zinc-500">{{ $reason->label }}:</span>
-                            <span class="text-zinc-700">{{ $reason->detail }}</span>
-                        </div>
-                    </li>
-                @endforeach
-            </ul>
-        </x-ui.card>
     @endif
 
     @if ($scholarship->hasKeyBenefits())

@@ -325,9 +325,9 @@ class Show extends Component
         /** @var User $user */
         $user = Auth::user();
 
-        // The match label and reasons only make sense once the mentee finished profiling, and only show after the
-        // mentee asked for them (revisi 2026-12-06: a button first, then the matching animation).
-        $match = $this->show_match && $user->hasCompletedProfile()
+        // The match label and reasons only make sense once the mentee finished profiling. Revisi 2026-12-05: computed with
+        // the page (rule-based, no AI) and revealed in the browser after the short animation; show_match only remembers it.
+        $match = $user->hasCompletedProfile()
             ? $matching_service->matchOne(UserProfileData::fromUser($user->loadMissing('cluster')), $this->scholarship)
             : null;
 

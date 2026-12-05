@@ -121,7 +121,7 @@ final class SettingRegistry
         $ceiling = 12;
 
         return [
-            new D('loading.matching_ms', 'beasiswa', 'Cek kecocokan', 'Lama animasi cek kecocokan (milidetik)', D::TYPE_INTEGER, help: '5000-10000 terasa paling pas.', min: 2000, max: 15000),
+            new D('loading.matching_ms', 'beasiswa', 'Cek kecocokan', 'Lama animasi cek kecocokan (milidetik)', D::TYPE_INTEGER, help: '2000-4000 terasa pas. Lebih lama bikin mentee mengira macet.', min: 1500, max: 8000),
             new D('plans.free.max_scholarships', 'beasiswa', 'Batas Pilihanku per paket', 'Gratis', D::TYPE_INTEGER, money: true, min: 1, max: $ceiling, cost: 'Batas ini salah satu alasan upgrade ke Pro. Menaikkannya bisa menurunkan konversi.'),
             new D('plans.pro.max_scholarships', 'beasiswa', 'Batas Pilihanku per paket', 'Pro', D::TYPE_INTEGER, money: true, min: 1, max: $ceiling, cost: 'Tiap beasiswa memicu riset dan analisa AI. Cek biaya AI per beasiswa.'),
             new D('plans.max.max_scholarships', 'beasiswa', 'Batas Pilihanku per paket', 'Max (segera hadir)', D::TYPE_INTEGER, money: true, min: 1, max: $ceiling),
