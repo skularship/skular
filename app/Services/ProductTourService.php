@@ -112,6 +112,16 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-tour="game-board"]', 'Benar atau Mitos?', 'Baca satu kalimat, tebak benar atau mitos sebelum waktunya habis. Tiap jawaban langsung ada alasannya.'],
                 [null, 'Kejar rekormu', 'Kamu punya tiga nyawa. Jawab beruntun buat kombo. Rekor terbaikmu tersimpan di perangkat ini.'],
             ],
+            // Pro tour (revisi 2026-12-06): after buying or receiving Pro. Only features that exist in config/plans.php.
+            ProductTour::Pro => [
+                [null, 'Selamat datang di Pro! ✨', 'Ini yang sekarang kebuka buat kamu. Yuk kenalan bentar, cuma sebentar kok.'],
+                [null, 'Pilih sampai 7 beasiswa', 'Di menu Beasiswa kamu bisa mencentang sampai 7 beasiswa sekaligus, masing-masing dengan jalannya sendiri.'],
+                [null, 'Tulis esai bareng contoh', 'Langkah Tulis Esai / Motlet-mu sekarang terbuka penuh, lengkap dengan contoh dan mode Kanvas.'],
+                [null, 'Berkas sampai detail', 'Di Persiapkan Berkasnya, tiap berkas punya contoh dan detail formatnya. Simpan filenya di Setoran Berkas, plus pengingat deadline lewat email.'],
+                [null, 'Hasil Try Out lengkap', 'Skor estimasi, kunci, pembahasan, mode Pelajari soal, teori, dan mentor Try Out kebuka semua. Tes IQ Latihan juga.'],
+                [null, 'Soal Diamond', 'Pro berbayar beli fitur Diamond dengan harga Pro. Kalau Pro-mu hadiah dari tim (Pro Terbatas), harga Diamond-nya tetap harga biasa.'],
+                ['[data-test="bottom-nav"]', 'Gas mulai!', 'Mulai dari menu Daftar ya. Tur ini bisa kamu ulang kapan saja dari Pengaturan > Panduan.'],
+            ],
             ProductTour::Tracker => [
                 ['[data-test="application-card"]', 'Beasiswa Saya', 'Pantau status setiap beasiswa yang kamu pilih, dari persiapan sampai hasil.'],
                 ['[data-test="open-confirm"]', 'Konfirmasi pendaftaran', 'Sudah mendaftar di situs penyelenggara? Unggah bukti pendaftarannya di sini.'],

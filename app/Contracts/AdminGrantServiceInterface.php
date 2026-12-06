@@ -26,10 +26,24 @@ interface AdminGrantServiceInterface
      * @param  int  $days  Days of Pro to add (1-3650).
      * @param  string  $reason  Why (kept in the audit log).
      * @param  string|null  $batch  Shared id when part of a bulk grant.
+     * @param  bool  $limited  Pro Terbatas: every Pro feature, but Diamond at the non-Pro price.
      *
      * @throws ValidationException When the admin may not grant, or the input is invalid.
      */
-    public function grantPro(User $admin, User $user, int $days, string $reason, ?string $batch = null): Subscription;
+    public function grantPro(User $admin, User $user, int $days, string $reason, ?string $batch = null, bool $limited = false): Subscription;
+
+    /**
+     * Apply the grants queued for this mentee's email (pending_grants) once the account is verified: Pro (Terbatas)
+     * days, Diamond and the bell notices. Each queued grant is applied at most once.
+     *
+     * @return int How many queued grants were applied now.
+     */
+    public function applyPendingGrants(User $user): int;
+
+    /**
+     * Whether a subscription plan code is Pro Terbatas.
+     */
+    public function isLimitedPlan(?string $plan): bool;
 
     /**
      * Switch Pro off now. The subscription row and the mentee's data stay; buying again continues from today.

@@ -52,7 +52,9 @@ class NoticeService implements NoticeServiceInterface
             ]);
         }
 
-        $notices = Notice::query()->live()->latest('starts_at')->latest('id')->limit($limit)->get()
+        $notices = Notice::query()->live()
+            ->where(fn ($query) => $query->whereNull('user_id')->orWhere('user_id', $user->id))
+            ->latest('starts_at')->latest('id')->limit($limit)->get()
             ->sortByDesc(fn (Notice $notice): int => $notice->publishedAt()?->getTimestamp() ?? 0);
 
         foreach ($notices as $notice) {
@@ -86,7 +88,11 @@ class NoticeService implements NoticeServiceInterface
 
         // The bell renders on every page (twice: phone header and desktop row), so the publish windows of active
         // notices are cached and counted in PHP; Notice::booted() forgets the cache on every save or delete.
-        return collect($this->activeWindows())
+        $personal = Notice::query()->live()->where('user_id', $user->id)
+            ->when($user->notices_seen_at !== null, fn ($query) => $query->where('created_at', '>', $user->notices_seen_at))
+            ->count();
+
+        return $personal + collect($this->activeWindows())
             ->filter(fn (array $window): bool => ($window['start'] ?? $window['created']) <= $now
                 && ($window['end'] === null || $window['end'] >= $now)
                 && ($seen === null || ($window['start'] ?? $window['created']) > $seen))
@@ -103,6 +109,7 @@ class NoticeService implements NoticeServiceInterface
         /** @var array<int, array{start: int|null, created: int, end: int|null}> */
         return Cache::remember(self::CACHE_KEY, 300, fn (): array => Notice::query()
             ->where('is_active', true)
+            ->whereNull('user_id')
             ->where(fn ($query) => $query->whereNull('ends_at')->orWhere('ends_at', '>=', CarbonImmutable::now()))
             ->limit(200)
             ->get(['starts_at', 'created_at', 'ends_at'])

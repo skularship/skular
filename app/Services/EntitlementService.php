@@ -27,6 +27,14 @@ class EntitlementService implements EntitlementServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function isLimitedPro(User $user): bool
+    {
+        return $this->isPro($user) && $user->proSubscription?->plan === (string) config('plans.pro_limited.plan_code', 'pro_terbatas');
+    }
+
+    /**
      * Diamond price of something for this mentee: the configured price is the Pro price, a non-Pro mentee buys
      * "ketengan" at config('coins.non_pro_multiplier') times it.
      *
@@ -39,7 +47,8 @@ class EntitlementService implements EntitlementServiceInterface
             return 0;
         }
 
-        if ($user !== null && $this->isPro($user)) {
+        // Pro Terbatas (free Pro from the team) opens every feature but keeps the non-Pro Diamond price.
+        if ($user !== null && $this->isPro($user) && ! $this->isLimitedPro($user)) {
             return $base;
         }
 

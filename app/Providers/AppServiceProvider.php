@@ -200,7 +200,9 @@ use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use App\Models\User;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -234,6 +236,26 @@ class AppServiceProvider extends ServiceProvider
         $this->optimizeBladeComponents();
         $this->registerFilamentAssets();
         $this->bootDiamondShortfall();
+        $this->bootPendingGrants();
+    }
+
+    /**
+     * Grants queued for an email (pending_grants, e.g. Pro Terbatas batches) reach the mentee once the account is
+     * verified: right at creation (Google sign-in) or when the email is verified.
+     */
+    private function bootPendingGrants(): void
+    {
+        User::created(function (User $user): void {
+            if ($user->email_verified_at !== null) {
+                $this->app->make(AdminGrantServiceInterface::class)->applyPendingGrants($user);
+            }
+        });
+
+        Event::listen(Verified::class, function (Verified $event): void {
+            if ($event->user instanceof User) {
+                $this->app->make(AdminGrantServiceInterface::class)->applyPendingGrants($event->user);
+            }
+        });
     }
 
     /**

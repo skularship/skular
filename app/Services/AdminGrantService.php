@@ -5,7 +5,10 @@ namespace App\Services;
 use App\Contracts\AdminGrantServiceInterface;
 use App\Contracts\CoinServiceInterface;
 use App\Enums\AdminRole;
+use App\Enums\NoticeCategory;
 use App\Models\AdminGrant;
+use App\Models\Notice;
+use App\Models\PendingGrant;
 use App\Models\Subscription;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -30,6 +33,11 @@ class AdminGrantService implements AdminGrantServiceInterface
      */
     public const MANUAL_PLAN = 'manual';
 
+    /**
+     * Plan code of Pro Terbatas: free Pro from the team, without the Pro Diamond price (config plans.pro_limited).
+     */
+    public const LIMITED_PLAN = 'pro_terbatas';
+
     public function __construct(private readonly CoinServiceInterface $coins) {}
 
     /**
@@ -51,7 +59,7 @@ class AdminGrantService implements AdminGrantServiceInterface
      *
      * @throws ValidationException When the admin may not grant, or the input is invalid.
      */
-    public function grantPro(User $admin, User $user, int $days, string $reason, ?string $batch = null): Subscription
+    public function grantPro(User $admin, User $user, int $days, string $reason, ?string $batch = null, bool $limited = false): Subscription
     {
         $reason = $this->guard($admin, $reason);
 
@@ -59,26 +67,7 @@ class AdminGrantService implements AdminGrantServiceInterface
             throw ValidationException::withMessages(['days' => __('Isi 1 sampai 3.650 hari.')]);
         }
 
-        return DB::transaction(function () use ($admin, $user, $days, $reason, $batch): Subscription {
-            $subscription = Subscription::query()->where('user_id', $user->id)->lockForUpdate()->first()
-                ?? new Subscription(['user_id' => $user->id, 'plan' => self::MANUAL_PLAN]);
-            $now = CarbonImmutable::now();
-            $before = $subscription->exists ? CarbonImmutable::instance($subscription->active_until) : null;
-            $base = $before !== null && $before->greaterThan($now) ? $before : $now;
-
-            // A paid plan code stays when Pro is only extended; a fresh or expired subscription becomes "manual".
-            if ($before === null || $before->lessThanOrEqualTo($now)) {
-                $subscription->plan = self::MANUAL_PLAN;
-            }
-
-            $subscription->active_until = $base->addDays($days);
-            $subscription->save();
-            $user->unsetRelation('proSubscription');
-
-            $this->log($admin, $user, AdminGrant::TYPE_PRO_GRANT, $days, $reason, $batch, $before, $subscription->active_until);
-
-            return $subscription;
-        });
+        return $this->extendPro($admin, $user, $days, $reason, $batch, $limited);
     }
 
     /**
@@ -147,11 +136,121 @@ class AdminGrantService implements AdminGrantServiceInterface
         foreach ($recipients as $user) {
             if ($this->coins->credit($user, $amount, self::LEDGER_REASON, 'admin_gift:'.$batch) > 0) {
                 $this->log($admin, $user, AdminGrant::TYPE_DIAMOND, $amount, $reason, $batch);
+                $this->notifyDiamond($user, $amount);
                 $sent++;
             }
         }
 
         return $sent;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function applyPendingGrants(User $user): int
+    {
+        if ($user->email_verified_at === null || ! is_string($user->email) || $user->email === '') {
+            return 0;
+        }
+
+        $ids = PendingGrant::query()->where('email', mb_strtolower(trim($user->email)))->whereNull('applied_at')->pluck('id');
+        $applied = 0;
+
+        foreach ($ids as $id) {
+            $applied += DB::transaction(function () use ($id, $user): int {
+                $grant = PendingGrant::query()->whereKey($id)->whereNull('applied_at')->lockForUpdate()->first();
+
+                if ($grant === null) {
+                    return 0;
+                }
+
+                if (($grant->pro_days ?? 0) > 0) {
+                    $this->extendPro(null, $user, min(3650, (int) $grant->pro_days), $grant->reason, 'pending:'.$grant->id, $grant->pro_limited);
+                }
+
+                if (($grant->diamond ?? 0) > 0 && $this->coins->credit($user, (int) $grant->diamond, self::LEDGER_REASON, 'pending_grant:'.$grant->id) > 0) {
+                    $this->log(null, $user, AdminGrant::TYPE_DIAMOND, (int) $grant->diamond, $grant->reason, 'pending:'.$grant->id);
+                    $this->notifyDiamond($user, (int) $grant->diamond);
+                }
+
+                $grant->forceFill(['user_id' => $user->id, 'applied_at' => now()])->save();
+
+                return 1;
+            });
+        }
+
+        return $applied;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function isLimitedPlan(?string $plan): bool
+    {
+        return $plan === (string) config('plans.pro_limited.plan_code', self::LIMITED_PLAN);
+    }
+
+    /**
+     * Add Pro days under a lock, log it and put a notice in the mentee's bell.
+     *
+     * @param  User|null  $admin  Admin doing it, null for a queued grant applied by the system.
+     * @param  bool  $limited  Pro Terbatas (free, without the Pro Diamond price) instead of full manual Pro.
+     */
+    private function extendPro(?User $admin, User $user, int $days, string $reason, ?string $batch, bool $limited): Subscription
+    {
+        $subscription = DB::transaction(function () use ($admin, $user, $days, $reason, $batch, $limited): Subscription {
+            $subscription = Subscription::query()->where('user_id', $user->id)->lockForUpdate()->first()
+                ?? new Subscription(['user_id' => $user->id, 'plan' => self::MANUAL_PLAN]);
+            $now = CarbonImmutable::now();
+            $before = $subscription->exists ? CarbonImmutable::instance($subscription->active_until) : null;
+            $base = $before !== null && $before->greaterThan($now) ? $before : $now;
+
+            // A paid plan code stays when Pro is only extended; a fresh or expired subscription becomes "manual"
+            // (or Pro Terbatas). Pro Terbatas on top of active full Pro never lowers it.
+            if ($before === null || $before->lessThanOrEqualTo($now)) {
+                $subscription->plan = $limited ? (string) config('plans.pro_limited.plan_code', self::LIMITED_PLAN) : self::MANUAL_PLAN;
+            } elseif (! $limited && $this->isLimitedPlan($subscription->plan)) {
+                $subscription->plan = self::MANUAL_PLAN;
+            }
+
+            $subscription->active_until = $base->addDays($days);
+            $subscription->save();
+            $user->unsetRelation('proSubscription');
+
+            $this->log($admin, $user, AdminGrant::TYPE_PRO_GRANT, $days, $reason, $batch, $before, $subscription->active_until);
+
+            return $subscription;
+        });
+
+        $this->notify($user, __('Paket Pro sudah dikirim ke akunmu 🎉'), __('Pro aktif sampai :date. Yuk lihat apa aja yang kebuka!', [
+            'date' => $subscription->active_until->settings(['locale' => 'id'])->translatedFormat('j F Y'),
+        ]), route('dashboard'), __('Lihat'));
+
+        return $subscription;
+    }
+
+    /**
+     * Bell notice for Diamond from the team.
+     */
+    private function notifyDiamond(User $user, int $amount): void
+    {
+        $this->notify($user, __('Kamu dikirimi :n Diamond 💎', ['n' => number_format($amount, 0, ',', '.')]), __('Hadiah dari tim Skular, sudah masuk ke saldomu.'), route('diamond.index'), __('Cek saldo'));
+    }
+
+    /**
+     * Personal notice in the mentee's bell (notices.user_id).
+     */
+    private function notify(User $user, string $title, string $body, string $url, string $cta): void
+    {
+        Notice::query()->create([
+            'user_id' => $user->id,
+            'category' => NoticeCategory::Info,
+            'title' => mb_substr($title, 0, 120),
+            'body' => mb_substr($body, 0, 400),
+            'url' => $url,
+            'cta_label' => $cta,
+            'is_active' => true,
+        ]);
     }
 
     /**
@@ -177,10 +276,10 @@ class AdminGrantService implements AdminGrantServiceInterface
     /**
      * Write one audit row.
      */
-    private function log(User $admin, User $user, string $type, ?int $amount, string $reason, ?string $batch, mixed $before = null, mixed $after = null): void
+    private function log(?User $admin, User $user, string $type, ?int $amount, string $reason, ?string $batch, mixed $before = null, mixed $after = null): void
     {
         AdminGrant::query()->create([
-            'admin_id' => $admin->id,
+            'admin_id' => $admin?->id,
             'user_id' => $user->id,
             'type' => $type,
             'amount' => $amount,

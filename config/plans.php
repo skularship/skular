@@ -52,6 +52,13 @@ return [
         'max_scholarships' => 7,
     ],
 
+    // Pro Terbatas (keputusan Farhan 2026-12-06): Pro given for free by the team (subscriptions.plan "pro_terbatas").
+    // Every Pro feature opens, but Diamond is bought at the non-Pro price (EntitlementService::diamondPrice()).
+    'pro_limited' => [
+        'plan_code' => 'pro_terbatas',
+        'default_days' => 365,
+    ],
+
     // Max plan: shown as "Coming soon" in Toko, not sold yet.
     'max' => [
         'available' => false,

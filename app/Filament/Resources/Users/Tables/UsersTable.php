@@ -13,6 +13,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Support\Icons\Heroicon;
@@ -184,6 +185,17 @@ class UsersTable
     }
 
     /**
+     * Pro Terbatas switch: free Pro without the Pro Diamond price (keputusan Farhan 2026-12-06).
+     */
+    private static function limitedField(): Toggle
+    {
+        return Toggle::make('limited')
+            ->label('Pro Terbatas (gratis, tanpa harga Diamond Pro)')
+            ->helperText('Semua fitur Pro terbuka, tapi beli pakai Diamond tetap harga non-Pro.')
+            ->default(false);
+    }
+
+    /**
      * Turn Pro on / extend it, or switch it off, for one mentee.
      */
     private static function setProAction(): Action
@@ -210,6 +222,7 @@ class UsersTable
                     ->default(30)
                     ->required(fn (Get $get): bool => $get('mode') === 'grant')
                     ->visible(fn (Get $get): bool => $get('mode') === 'grant'),
+                self::limitedField()->visible(fn (Get $get): bool => $get('mode') === 'grant'),
                 self::reasonField(),
             ])
             ->action(function (User $record, array $data): void {
@@ -223,7 +236,7 @@ class UsersTable
                         return;
                     }
 
-                    $subscription = $grants->grantPro(self::admin(), $record, (int) $data['days'], (string) $data['reason']);
+                    $subscription = $grants->grantPro(self::admin(), $record, (int) $data['days'], (string) $data['reason'], null, (bool) ($data['limited'] ?? false));
                     Notification::make()->title('Pro aktif sampai '.$subscription->active_until->translatedFormat('d M Y H:i').'.')->success()->send();
                 } catch (ValidationException $exception) {
                     Notification::make()->title((string) collect($exception->errors())->flatten()->first())->warning()->send();
@@ -295,6 +308,7 @@ class UsersTable
             ->modalDescription(fn (Collection $records): string => 'Tiap mentee yang dipilih ('.$records->count().' orang) mendapat tambahan hari Pro; yang masih Pro menyambung dari tanggal berakhirnya.')
             ->schema([
                 TextInput::make('days')->label('Tambah berapa hari')->integer()->minValue(1)->maxValue(3650)->default(30)->required(),
+                self::limitedField(),
                 self::reasonField(),
             ])
             ->deselectRecordsAfterCompletion()
@@ -306,7 +320,7 @@ class UsersTable
 
                 try {
                     foreach ($records as $record) {
-                        $grants->grantPro($admin, $record, (int) $data['days'], (string) $data['reason'], $batch);
+                        $grants->grantPro($admin, $record, (int) $data['days'], (string) $data['reason'], $batch, (bool) ($data['limited'] ?? false));
                     }
 
                     Notification::make()->title("Pro +{$data['days']} hari untuk {$records->count()} mentee.")->success()->send();

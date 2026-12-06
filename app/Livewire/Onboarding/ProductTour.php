@@ -78,7 +78,8 @@ class ProductTour extends Component
         return view('livewire.onboarding.product-tour', [
             'key' => $tour->value,
             'steps' => array_map(fn (TourStepData $step): array => $step->toArray(), $tour_service->steps($tour)),
-            'auto_start' => $user instanceof User && $tour_service->shouldAutoStart($user, $tour),
+            // The Pro tour never opens by itself here: Notifications\GiftWelcome starts it after the celebration.
+            'auto_start' => $tour !== ProductTourEnum::Pro && $user instanceof User && $tour_service->shouldAutoStart($user, $tour),
         ]);
     }
 }

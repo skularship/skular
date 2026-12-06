@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Onboarding;
 
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\ProductTourServiceInterface;
 use App\Enums\ProductTour;
 use App\Models\User;
@@ -68,15 +69,18 @@ class Guide extends Component
 
     /**
      * Tours listed on the Panduan page: every tour except those of the retired module curriculum and the old
-     * recommendation page (now part of Beasiswa).
+     * recommendation page (now part of Beasiswa). The Pro tour is listed only while the mentee has Pro.
      *
      * @return array<int, ProductTour>
      */
     private function listedTours(): array
     {
+        $is_pro = app(EntitlementServiceInterface::class)->isPro($this->user());
+
         return array_values(array_filter(
             ProductTour::cases(),
-            fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module, ProductTour::Recommendation], true),
+            fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module, ProductTour::Recommendation], true)
+                && ($tour !== ProductTour::Pro || $is_pro),
         ));
     }
 

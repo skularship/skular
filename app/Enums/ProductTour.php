@@ -29,6 +29,7 @@ enum ProductTour: string implements HasLabel
     case Iq = 'iq';
     case Practice = 'practice';
     case Game = 'game';
+    case Pro = 'pro';
 
     /**
      * Get the Indonesian label shown on the Panduan page.
@@ -54,6 +55,7 @@ enum ProductTour: string implements HasLabel
             self::Iq => 'Coba Tes IQ Latihan',
             self::Practice => 'Pilih latihanmu',
             self::Game => 'Main Benar atau Mitos',
+            self::Pro => 'Kenalan sama Pro',
         };
     }
 
@@ -79,6 +81,7 @@ enum ProductTour: string implements HasLabel
             self::Iq => 'Latihan soal Numerik, Visuospasial, Verbal, Logika, dan Teks berwaktu. Ini latihan mandiri, bukan tes IQ resmi.',
             self::Practice => 'Semua latihan di satu menu: Try Out IELTS, Tes IQ Latihan, game, dan tes khusus beasiswa yang segera hadir.',
             self::Game => 'Tebak fakta seputar beasiswa dalam ronde dua menit. Tiga nyawa, kombo, dan rekor pribadimu.',
+            self::Pro => 'Semua yang kebuka setelah kamu Pro: hasil Try Out, esai, berkas mendalam, Setoran Berkas, dan lainnya.',
         };
     }
 
@@ -104,6 +107,7 @@ enum ProductTour: string implements HasLabel
             self::Iq => 'light-bulb',
             self::Practice => 'pencil-square',
             self::Game => 'puzzle-piece',
+            self::Pro => 'sparkles',
         };
     }
 
@@ -130,6 +134,7 @@ enum ProductTour: string implements HasLabel
             self::Iq => 'iq.index',
             self::Practice => 'practice.index',
             self::Game => 'game.index',
+            self::Pro => 'dashboard',
         };
     }
 }

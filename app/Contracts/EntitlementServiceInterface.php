@@ -20,6 +20,11 @@ interface EntitlementServiceInterface
     public function isPro(User $user): bool;
 
     /**
+     * Whether the mentee's active Pro is Pro Terbatas (free from the team): every Pro feature, non-Pro Diamond price.
+     */
+    public function isLimitedPro(User $user): bool;
+
+    /**
      * Diamond price of something for this mentee (revisi 2026-12-06 malam, Farhan): every configured Diamond price is
      * the Pro price; a non-Pro mentee may still buy "ketengan" at config('coins.non_pro_multiplier') times it
      * (default 2x, e.g. Rapikan AI 3 for Pro, 6 without Pro), rounded up.

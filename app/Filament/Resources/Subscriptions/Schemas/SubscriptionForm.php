@@ -37,7 +37,7 @@ class SubscriptionForm
                             ->disabledOn('edit'),
                         Select::make('plan')
                             ->label('Paket')
-                            ->options(fn (): array => [...Product::query()->whereNull('coin_amount')->pluck('name', 'code')->all(), AdminGrantService::MANUAL_PLAN => 'Manual (diberi admin)'])
+                            ->options(fn (): array => [...Product::query()->whereNull('coin_amount')->pluck('name', 'code')->all(), AdminGrantService::MANUAL_PLAN => 'Manual (diberi admin)', AdminGrantService::LIMITED_PLAN => 'Pro Terbatas (gratis dari tim)'])
                             ->required(),
                         DateTimePicker::make('active_until')
                             ->label('Aktif sampai')

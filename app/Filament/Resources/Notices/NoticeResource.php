@@ -14,6 +14,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 /**
@@ -49,6 +50,16 @@ class NoticeResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return NoticeForm::configure($schema);
+    }
+
+    /**
+     * Only team notices for everyone; personal gift notices (notices.user_id) are not edited here.
+     *
+     * @return Builder<Notice>
+     */
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->whereNull('user_id');
     }
 
     /**

@@ -140,6 +140,7 @@
 
         {{-- Revisi 2026-12-07: personal Pro discount pop-up for non-Pro mentees (every few minutes + after a step). --}}
         <livewire:notifications.pro-nudge />
+        <livewire:notifications.gift-welcome />
 
         @persist('toast')
             @include('partials.toast', ['above_mobile_nav' => true])

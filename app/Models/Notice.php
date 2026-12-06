@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Cache;
  * Filament (Konten Publik > Notifikasi). Visible while active and between its optional start and end.
  *
  * @property int $id
+ * @property int|null $user_id Personal notice for one mentee (gifts from the team); null = everyone.
  * @property NoticeCategory $category
  * @property string $title
  * @property string|null $body
@@ -28,7 +29,7 @@ use Illuminate\Support\Facades\Cache;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
-#[Fillable(['category', 'title', 'body', 'url', 'cta_label', 'is_active', 'starts_at', 'ends_at'])]
+#[Fillable(['user_id', 'category', 'title', 'body', 'url', 'cta_label', 'is_active', 'starts_at', 'ends_at'])]
 class Notice extends Model
 {
     /** @use HasFactory<NoticeFactory> */
