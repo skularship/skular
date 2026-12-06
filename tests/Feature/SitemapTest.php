@@ -4,6 +4,10 @@ use App\Enums\LegalDocument;
 use App\Models\Faq;
 use App\Support\Seo;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
+
+// Migration 2026_12_13_100300 seeds one published FAQ everywhere; these tests set up their own FAQs.
+beforeEach(fn () => DB::table('faqs')->delete());
 
 test('the sitemap returns valid xml', function () {
     $response = $this->get('/sitemap.xml')

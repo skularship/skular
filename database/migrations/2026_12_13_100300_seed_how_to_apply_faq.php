@@ -36,7 +36,7 @@ return new class extends Migration
                 ."3. Penuhi syaratnya bareng Skular: berkas, esai, skor tes, latihan wawancara.\n"
                 ."4. Ambil Paket Daftar: salin, unduh, atau simpan PDF semua hasilmu.\n"
                 ."5. Daftar di situs resmi beasiswanya, lalu tandai \"Aku sudah submit\" dan catat hasil tiap tahap.\n"
-                ."6. Mau daftar beasiswa lain? Cerita, benang merah, arah, dan berkas umummu kepakai lagi. Tinggal isi yang kurang.",
+                .'6. Mau daftar beasiswa lain? Cerita, benang merah, arah, dan berkas umummu kepakai lagi. Tinggal isi yang kurang.',
             'is_published' => true,
             'is_featured' => true,
             'sort_order' => 0,

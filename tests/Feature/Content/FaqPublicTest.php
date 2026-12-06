@@ -3,7 +3,11 @@
 use App\Livewire\Faq\Index;
 use App\Models\Faq;
 use App\Models\FaqCategory;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
+
+// Migration 2026_12_13_100300 seeds one published FAQ everywhere; these tests set up their own FAQs.
+beforeEach(fn () => DB::table('faqs')->delete());
 
 /**
  * Create a published FAQ in a fresh active category.

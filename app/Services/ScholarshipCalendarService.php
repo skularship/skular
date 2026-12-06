@@ -23,9 +23,10 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
         $months = [];
 
         foreach (range(1, 12) as $month) {
+            $date = CarbonImmutable::create($year, $month, 1)?->locale('id');
             $months[$month] = [
                 'month' => $month,
-                'label' => CarbonImmutable::create($year, $month, 1)->locale('id')->translatedFormat('F'),
+                'label' => $date instanceof CarbonImmutable ? $date->translatedFormat('F') : (string) $month,
                 'items' => [],
             ];
         }
@@ -70,6 +71,7 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
             }
         }
 
+        /** @var array<int, array{month: int, label: string, items: list<array{id: int, name: string, level: string, kind: string, day: int|null, is_mine: bool}>}> $months */
         foreach ($months as &$entry) {
             usort($entry['items'], fn (array $a, array $b): int => [$a['day'] ?? 99, $a['name']] <=> [$b['day'] ?? 99, $b['name']]);
         }

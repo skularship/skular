@@ -1,9 +1,9 @@
 <?php
 
 use App\Enums\AdminRole;
+use App\Models\MatchFeedback;
 use App\Models\Order;
 use App\Models\PageView;
-use App\Models\MatchFeedback;
 use App\Models\ScholarshipApplication;
 use App\Models\SupportTicket;
 use App\Models\User;
@@ -63,7 +63,7 @@ test('the sync sends visits, sign-ups, activations and purchases without persona
 
     $payload = json_encode(sentDashboardEvents());
     expect($payload)->not->toContain('Rahasia')->not->toContain('rahasia@contoh.id')
-        ->and($events['signup'][0]['id'])->not->toContain((string) $mentee->id);
+        ->and($events['signup'][0]['id'])->toMatch('/^signup_[0-9a-f]{24}$/')->not->toBe('signup_'.$mentee->id);
 
     Http::assertSent(fn (Request $request): bool => $request->hasHeader('Authorization', 'Bearer skw_test') && $request->url() === 'https://dashboard.test/api/ingest');
 
@@ -78,7 +78,7 @@ test('the sync sends visits, sign-ups, activations and purchases without persona
 
 test('a refused batch keeps the cursor so the next run sends it again', function () {
     Http::fake(['dashboard.test/*' => Http::response(['error' => 'Kunci integrasi salah.'], 401)]);
-    User::factory()->create();
+    User::factory()->create(['created_at' => now()->subHour()]);
 
     $this->artisan('dashboard:sync')->assertFailed();
 

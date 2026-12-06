@@ -204,7 +204,7 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
     {
         $admins = User::query()->whereHas('roles', fn (Builder $query) => $query->whereIn('name', AdminRole::values()))->select('id');
 
-        /** @var array<string, list<object>> $visits */
+        /** @var array<string, list<object{id: int, user_id: int|null, visit_key: string, path: string, source: string|null, device: string|null, duration_seconds: int|null, viewed_at: string}>> $visits */
         $visits = [];
         $users = [];
         $pageviews = 0;

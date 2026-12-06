@@ -98,6 +98,7 @@ test('behaviour gives active hours, page flows with exits and the numbers for th
 
     Livewire::actingAs(ceoAdmin())->test(MenteeBehavior::class)
         ->assertSee('Jam aktif')
+        ->assertSee('Paling bikin betah')
         ->assertSee('Retensi mingguan');
 
     $staff = User::factory()->create();
