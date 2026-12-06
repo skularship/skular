@@ -86,4 +86,38 @@ interface VoucherServiceInterface
      * @return array{voucher: UserVoucher, fresh: bool}|null The code to show and whether it was just issued.
      */
     public function nudge(User $user, string $trigger): ?array;
+
+    /**
+     * Surprise voucher (revisi 2026-12-06): the first time a non-Pro mentee opens the "where do I get a code" info in
+     * Toko, one personal voucher arrives (config('voucher.surprise')). Once per account, under a lock on the user row.
+     *
+     * @param  User  $user  The mentee.
+     * @return UserVoucher|null The new voucher, or null when it was already given, the account is Pro or premium is off.
+     */
+    public function surprise(User $user): ?UserVoucher;
+
+    /**
+     * Diamond rescue (revisi 2026-12-06): when a Diamond payment fails for lack of balance, a real time-limited
+     * discount on buying Diamond (config('coins.rescue'), source "rescue"), at most rescue.per_day new ones a day.
+     * The usable one is returned again while it lasts. Null while premium or the rescue is off, or past the cap.
+     *
+     * @param  User  $user  The mentee.
+     * @return UserVoucher|null The rescue discount to show.
+     */
+    public function diamondRescue(User $user): ?UserVoucher;
+
+    /**
+     * The best discount still valid for a Diamond purchase: the Lucky Draw win or the Diamond rescue.
+     *
+     * @param  User  $user  The mentee.
+     * @return UserVoucher|null The best one, or null.
+     */
+    public function bestDiamondBoost(User $user): ?UserVoucher;
+
+    /**
+     * A Lucky Draw or rescue discount of this mentee that can still be used on Diamond.
+     *
+     * @throws PaymentException When it is not theirs, used or expired.
+     */
+    public function forDiamondBoost(User $user, int $boost_id): UserVoucher;
 }

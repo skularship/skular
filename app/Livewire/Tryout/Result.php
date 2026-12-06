@@ -82,9 +82,8 @@ class Result extends Component
     {
         try {
             $results->unlock($this->user(), $this->attempt());
-        } catch (ValidationException $exception) {
-            $this->dispatch('diamond-short', need: $results->unlockCost($this->user()));
-
+        } catch (ValidationException) {
+            // Not enough Diamond: the global hook (AppServiceProvider::bootDiamondShortfall()) opens the top-up sheet.
             return;
         }
 

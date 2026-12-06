@@ -114,6 +114,8 @@
         {{-- Live Mentor AI (revisi 2026-12-05): floating mentor chat above "Laporkan", knows the page and question in view. --}}
         @auth
             <livewire:mentor.live-chat />
+            {{-- Revisi 2026-12-06: Diamond top-up sheet, opens when a Diamond payment fails for lack of balance. --}}
+            <livewire:wallet.top-up-sheet />
         @endauth
     </body>
 </html>

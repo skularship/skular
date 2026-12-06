@@ -62,6 +62,7 @@ class MissionService implements MissionServiceInterface
                 'title' => $mission['title'],
                 'hint' => $mission['hint'],
                 'xp' => $mission['xp'],
+                'diamond' => $mission['diamond'],
                 'url' => route($mission['route']),
                 'done' => $done,
                 'claimed' => in_array('mission:'.$key.':'.$date, $today, true),
@@ -95,12 +96,15 @@ class MissionService implements MissionServiceInterface
             return ['xp' => 0, 'diamonds' => 0, 'bonus' => 0];
         }
 
-        $diamonds = 0;
+        // Revisi 2026-12-06: a mission can also carry a sure Diamond reward set by the team (Pengaturan Situs).
+        $diamonds = $mission['diamond'] > 0
+            ? $this->coins->credit($user, $mission['diamond'], 'mission', 'mission:'.$key.':'.$date.':fixed')
+            : 0;
         /** @var array{chance?: int, min?: int, max?: int} $rare */
         $rare = (array) config('coins.mission_diamond', []);
 
         if (random_int(1, 100) <= (int) ($rare['chance'] ?? 0)) {
-            $diamonds = $this->coins->credit($user, $this->roll($rare), 'mission', 'mission:'.$key.':'.$date);
+            $diamonds += $this->coins->credit($user, $this->roll($rare), 'mission', 'mission:'.$key.':'.$date);
         }
 
         $bonus = 0;
@@ -128,6 +132,40 @@ class MissionService implements MissionServiceInterface
             'game' => $this->gameRound($user, $date),
             default => 0,
         };
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function diamondWays(): array
+    {
+        $ways = [];
+
+        foreach ($this->definitions() as $mission) {
+            if ($mission['diamond'] > 0) {
+                $ways[] = ['title' => $mission['title'], 'reward' => __('+:n Diamond', ['n' => $mission['diamond']])];
+            }
+        }
+
+        $rare = (array) config('coins.mission_diamond', []);
+        if ((int) ($rare['chance'] ?? 0) > 0 && (int) ($rare['max'] ?? 0) > 0) {
+            $ways[] = ['title' => __('Klaim misi harian'), 'reward' => __('Kadang dapat Diamond')];
+        }
+
+        $all = (array) config('coins.all_missions_bonus', []);
+        if ((int) ($all['max'] ?? 0) > 0) {
+            $ways[] = ['title' => __('Klaim semua misi hari ini'), 'reward' => __('Bonus Diamond pasti')];
+        }
+
+        if ((int) config('coins.arena.daily_free_coins', 0) > 0) {
+            $ways[] = ['title' => __('Main Skular Arena'), 'reward' => __('Sampai :n Diamond per hari', ['n' => (int) config('coins.arena.daily_free_coins')])];
+        }
+
+        if ((int) config('coins.report_fixed_reward', 0) > 0) {
+            $ways[] = ['title' => __('Laporkan masalah yang lalu diperbaiki tim'), 'reward' => __('+:n Diamond', ['n' => (int) config('coins.report_fixed_reward')])];
+        }
+
+        return $ways;
     }
 
     /**
@@ -182,7 +220,7 @@ class MissionService implements MissionServiceInterface
     /**
      * Mission definitions from config.
      *
-     * @return array<string, array{title: string, hint: string, xp: int, route: string, sources: list<string>}>
+     * @return array<string, array{title: string, hint: string, xp: int, diamond: int, route: string, sources: list<string>}>
      */
     private function definitions(): array
     {
@@ -197,6 +235,7 @@ class MissionService implements MissionServiceInterface
                 'title' => __((string) ($mission['title'] ?? $key)),
                 'hint' => __((string) ($mission['hint'] ?? '')),
                 'xp' => max(0, (int) ($mission['xp'] ?? 0)),
+                'diamond' => max(0, (int) ($mission['diamond'] ?? 0)),
                 'route' => (string) ($mission['route'] ?? 'dashboard'),
                 'sources' => array_values(array_map('strval', (array) ($mission['sources'] ?? []))),
             ];

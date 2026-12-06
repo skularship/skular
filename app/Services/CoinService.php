@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Contracts\CoinServiceInterface;
 use App\Models\CoinTransaction;
 use App\Models\User;
+use App\Support\DiamondShortfall;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -59,6 +60,8 @@ class CoinService implements CoinServiceInterface
             }
 
             if ($locked->coin_balance < $amount) {
+                DiamondShortfall::record($amount);
+
                 throw ValidationException::withMessages(['coins' => __('Diamond kamu belum cukup. Kumpulkan dari misi atau isi di Toko ya.')]);
             }
 

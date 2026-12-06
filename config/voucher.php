@@ -44,6 +44,18 @@ return [
         ],
     ],
 
+    // Surprise voucher (revisi 2026-12-06): once per account, when a non-Pro mentee taps the info on the referral or
+    // discount-code field in Toko. Behaves like a claimed voucher. Check the plan margins before raising the weights.
+    'surprise' => [
+        'enabled' => true,
+        'valid_hours' => 24,
+        'weights' => [
+            5 => 60,
+            7 => 30,
+            10 => 10,
+        ],
+    ],
+
     // Revisi 2026-12-05: a claimed voucher and a referral code stack in one order (the gacha discount always stacks).
     'stack_with_referral' => true,
 ];

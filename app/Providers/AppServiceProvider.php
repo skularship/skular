@@ -172,6 +172,7 @@ use App\Services\VaultService;
 use App\Services\VoucherService;
 use App\Services\WritingAssessmentService;
 use App\Services\XpService;
+use App\Support\DiamondShortfall;
 use App\Support\MaterialStyles;
 use Carbon\CarbonImmutable;
 use Filament\Support\Assets\Js;
@@ -185,6 +186,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Livewire\Blaze\Blaze;
+use Livewire\Component;
 
 /**
  * Application bootstrapping: binds every App\Contracts interface to its
@@ -212,6 +214,33 @@ class AppServiceProvider extends ServiceProvider
         $this->registerPerformanceInstrumentation();
         $this->optimizeBladeComponents();
         $this->registerFilamentAssets();
+        $this->bootDiamondShortfall();
+    }
+
+    /**
+     * Revisi 2026-12-06 (Farhan): when any Livewire action fails for lack of Diamond, the browser gets
+     * "diamond-short" and the top-up sheet (App\Livewire\Wallet\TopUpSheet) slides up on that page.
+     */
+    protected function bootDiamondShortfall(): void
+    {
+        DiamondShortfall::pull();
+
+        $announce = function (mixed $component): void {
+            $need = DiamondShortfall::pull();
+
+            if ($need !== null && $component instanceof Component) {
+                $component->dispatch('diamond-short', need: $need);
+            }
+        };
+
+        \Livewire\on('call', fn (mixed $component): \Closure => function (mixed $return = null) use ($component, $announce): mixed {
+            $announce($component);
+
+            return $return;
+        });
+        \Livewire\on('exception', function (mixed $component) use ($announce): void {
+            $announce($component);
+        });
     }
 
     /**

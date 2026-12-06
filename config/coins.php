@@ -91,6 +91,7 @@ return [
             'title' => 'Isi satu bagian persiapanmu',
             'hint' => 'Cerita pengalaman, jawaban, esai, atau skor tes.',
             'xp' => 15,
+            'diamond' => 0,
             'route' => 'dashboard',
             'sources' => ['experience:', 'answer:', 'essay:', 'jagoan', 'test:', 'stage:', 'submitted:'],
         ],
@@ -98,6 +99,7 @@ return [
             'title' => 'Main satu ronde game',
             'hint' => 'Benar atau Mitos, Kuis Beasiswa, atau Skular Arena.',
             'xp' => 10,
+            'diamond' => 0,
             'route' => 'game.index',
             'sources' => ['game:', 'arena:'],
         ],
@@ -105,6 +107,7 @@ return [
             'title' => 'Tengok beasiswa pilihanmu',
             'hint' => 'Gulir sampai bagian Pilihanku di menu Beasiswa.',
             'xp' => 5,
+            'diamond' => 0,
             'route' => 'scholarships.index',
             'sources' => ['browse:'],
         ],
@@ -148,5 +151,15 @@ return [
             'type' => 'request',
             'icon' => 'academic-cap',
         ],
+    ],
+
+    // Diamond rescue (revisi 2026-12-06, Farhan): when a Diamond payment fails for lack of balance, a top-up sheet
+    // slides up on that page with a real, time-limited discount on buying Diamond (stacks after a referral code,
+    // replaces a smaller Lucky Draw win). Pengaturan Situs (money). Check the pack margins before raising it.
+    'rescue' => [
+        'enabled' => true,
+        'percent' => 20,
+        'valid_minutes' => 30,
+        'per_day' => 1,
     ],
 ];

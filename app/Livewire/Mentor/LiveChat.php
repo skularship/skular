@@ -4,6 +4,7 @@ namespace App\Livewire\Mentor;
 
 use App\Contracts\LiveMentorContextServiceInterface;
 use App\Contracts\LiveMentorServiceInterface;
+use App\Contracts\MissionServiceInterface;
 use App\Exceptions\AiMentorException;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -261,6 +262,7 @@ class LiveChat extends Component
             'asked_today' => $this->opened && ! $hidden ? $mentor->askedToday($user) : 0,
             'per_tier' => max(1, (int) config('live_mentor.price.per_tier', 3)),
             'balance' => $this->opened ? (int) $user->fresh()?->coin_balance : 0,
+            'diamond_ways' => $this->opened && ! $hidden ? app(MissionServiceInterface::class)->diamondWays() : [],
             'templates' => $templates[$type] ?? $templates['umum'] ?? [],
             'focus_templates' => $templates['soal'] ?? [],
             'options' => (array) config('live_mentor.preferences', []),

@@ -124,3 +124,14 @@ test('Diamond packs never show a rupiah rate per Diamond', function () {
 
     $this->actingAs($this->mentee)->get(route('diamond.index'))->assertOk()->assertSee('Tukar Diamond');
 });
+
+test('the team can give a mission a sure Diamond reward and it shows in the ways to earn Diamond', function () {
+    config(['coins.missions.langkah.diamond' => 4, 'coins.mission_diamond.chance' => 0, 'coins.all_missions_bonus' => ['min' => 0, 'max' => 0]]);
+    app(XpServiceInterface::class)->award($this->mentee, 'experience:1:info', 5);
+
+    $result = $this->missions->claim($this->mentee, 'langkah');
+
+    expect($result['diamonds'])->toBe(4)
+        ->and($this->mentee->fresh()->coin_balance)->toBe(4)
+        ->and(collect($this->missions->diamondWays())->pluck('reward'))->toContain('+4 Diamond');
+});

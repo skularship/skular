@@ -50,11 +50,19 @@
                     <span class="grid size-11 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon :name="$item['icon']" variant="s" class="size-5" /></span>
                     <h3 class="font-display text-base font-black text-brand-ink">{{ $item['title'] }}</h3>
                     <p class="text-sm text-zinc-600">{{ $item['description'] }}</p>
-                    <x-actions.button type="button" variant="teal" wire:click="redeem('{{ $item['key'] }}')" wire:loading.attr="disabled" wire:confirm="{{ __('Tukar :cost Diamond untuk :item?', ['cost' => number_format($item['cost'], 0, ',', '.'), 'item' => $item['title']]) }}"
-                        :disabled="$summary['diamonds'] < $item['cost']" data-sfx="none" class="mt-auto w-full justify-center" data-test="shop-redeem-{{ $item['key'] }}">
-                        <span class="grid size-6 place-items-center rounded-full bg-white"><x-icons.diamond class="size-4" :glint="false" /></span>
-                        <span class="num">{{ number_format($item['cost'], 0, ',', '.') }}</span>
-                    </x-actions.button>
+                    @if ($summary['diamonds'] < $item['cost'])
+                        {{-- Revisi 2026-12-06: not enough Diamond opens the top-up sheet right here (Wallet\TopUpSheet). --}}
+                        <x-actions.button type="button" variant="teal" x-on:click="Livewire.dispatch('diamond-short', { need: {{ (int) $item['cost'] }} })" data-sfx="select" class="mt-auto w-full justify-center" data-test="shop-redeem-{{ $item['key'] }}">
+                            <span class="grid size-6 place-items-center rounded-full bg-white"><x-icons.diamond class="size-4" :glint="false" /></span>
+                            <span class="num">{{ number_format($item['cost'], 0, ',', '.') }}</span>
+                        </x-actions.button>
+                    @else
+                        <x-actions.button type="button" variant="teal" wire:click="redeem('{{ $item['key'] }}')" wire:loading.attr="disabled" wire:confirm="{{ __('Tukar :cost Diamond untuk :item?', ['cost' => number_format($item['cost'], 0, ',', '.'), 'item' => $item['title']]) }}"
+                            data-sfx="none" class="mt-auto w-full justify-center" data-test="shop-redeem-{{ $item['key'] }}">
+                            <span class="grid size-6 place-items-center rounded-full bg-white"><x-icons.diamond class="size-4" :glint="false" /></span>
+                            <span class="num">{{ number_format($item['cost'], 0, ',', '.') }}</span>
+                        </x-actions.button>
+                    @endif
                     @if ($summary['diamonds'] < $item['cost'])
                         <p class="text-center text-xs text-zinc-500">{{ __('Kurang :n Diamond lagi', ['n' => number_format($item['cost'] - $summary['diamonds'], 0, ',', '.')]) }}</p>
                     @endif

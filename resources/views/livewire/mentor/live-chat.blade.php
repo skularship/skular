@@ -221,6 +221,19 @@
                                 @endif
                             </span>
                         </div>
+                        {{-- Revisi 2026-12-06: the Diamond-earning events the team switched on (Pengaturan Situs), folded. --}}
+                        @if ($diamond_ways !== [])
+                            <x-ui.fold :title="__('Cara dapat Diamond gratis')" icon="sparkles" class="mt-2 text-xs" data-test="live-mentor-diamond-ways">
+                                <ul class="grid gap-1">
+                                    @foreach ($diamond_ways as $way)
+                                        <li class="flex items-center justify-between gap-2 rounded-xl bg-brand-cream/60 px-2.5 py-1.5">
+                                            <span class="text-zinc-700">{{ $way['title'] }}</span>
+                                            <span class="shrink-0 font-display font-black text-sky-ink">{{ $way['reward'] }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </x-ui.fold>
+                        @endif
                     </form>
                 @endif
             </section>

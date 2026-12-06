@@ -185,6 +185,8 @@ final class SettingRegistry
             $out[] = new D("coins.missions.{$key}.title", 'misi', "Misi: {$name}", 'Judul misi', D::TYPE_TEXT, max_length: 80);
             $out[] = new D("coins.missions.{$key}.hint", 'misi', "Misi: {$name}", 'Petunjuk', D::TYPE_TEXT, max_length: 140);
             $out[] = new D("coins.missions.{$key}.xp", 'misi', "Misi: {$name}", 'EXP saat diklaim', D::TYPE_INTEGER, min: 0, max: 500);
+            // Revisi 2026-12-06 (Farhan): the team decides which events give Diamond and how many.
+            $out[] = new D("coins.missions.{$key}.diamond", 'misi', "Misi: {$name}", 'Diamond pasti saat diklaim (0 = tanpa Diamond)', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Diamond gratis per mentee per hari, mengurangi pembelian Diamond.');
         }
 
         return [
@@ -197,6 +199,7 @@ final class SettingRegistry
             new D('coins.mission_diamond.max', 'misi', 'Diamond dari misi (langka)', 'Diamond paling banyak', D::TYPE_INTEGER, money: true, min: 0, max: 50),
             new D('coins.all_missions_bonus.min', 'misi', 'Diamond dari misi (langka)', 'Bonus semua misi: paling sedikit', D::TYPE_INTEGER, money: true, min: 0, max: 50),
             new D('coins.all_missions_bonus.max', 'misi', 'Diamond dari misi (langka)', 'Bonus semua misi: paling banyak', D::TYPE_INTEGER, money: true, min: 0, max: 50),
+            new D('coins.report_fixed_reward', 'misi', 'Diamond dari laporan', 'Diamond saat laporan mentee ditandai Selesai', D::TYPE_INTEGER, money: true, min: 0, max: 50),
         ];
     }
 
@@ -261,6 +264,10 @@ final class SettingRegistry
         $out[] = new D('coins.retake.tryout', 'toko', 'Ulangi paket pakai Diamond', 'Harga ulangi satu paket Try Out (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Satu attempt ulang memakai penilaian AI Writing/Speaking berbayar.');
         $out[] = new D('coins.unlock.tryout_review', 'toko', 'Buka hasil Try Out pakai Diamond', 'Harga buka hasil + pembahasan satu sesi untuk non-Pro (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Membuka hasil juga menjalankan penilaian AI Writing/Speaking berbayar.');
         $out[] = new D('coins.pro_divisor', 'toko', 'Diamond hemat untuk Pro', 'Pro membayar harga Diamond dibagi angka ini (2 = hemat 2x, 1 = sama)', D::TYPE_INTEGER, money: true, min: 1, max: 10, cost: 'Mengurangi pemakaian Diamond Pro untuk fitur AI berbayar.');
+        $out[] = new D('coins.rescue.enabled', 'toko', 'Diskon saat Diamond kurang', 'Tawarkan diskon beli Diamond saat saldo tidak cukup', D::TYPE_BOOLEAN, money: true);
+        $out[] = new D('coins.rescue.percent', 'toko', 'Persen diskon saat Diamond kurang', 'Diskon beli Diamond di slide saat saldo kurang (%)', D::TYPE_INTEGER, money: true, min: 1, max: 50, cost: 'Mengurangi pendapatan per paket Diamond.');
+        $out[] = new D('coins.rescue.valid_minutes', 'toko', 'Masa berlaku diskon Diamond kurang', 'Berapa menit diskon itu berlaku', D::TYPE_INTEGER, money: true, min: 5, max: 1440);
+        $out[] = new D('coins.rescue.per_day', 'toko', 'Diskon Diamond kurang per hari', 'Maksimal diskon baru per akun per hari', D::TYPE_INTEGER, money: true, min: 0, max: 10);
 
         foreach ((array) config('coins.shop', []) as $key => $item) {
             $name = is_array($item) ? (string) ($item['title'] ?? $key) : (string) $key;

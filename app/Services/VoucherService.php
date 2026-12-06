@@ -30,6 +30,9 @@ class VoucherService implements VoucherServiceInterface
      */
     public const GACHA_SOURCES = ['gacha', 'tebak', 'tap', 'hold', 'timing'];
 
+    /** Revisi 2026-12-06: the time-limited Diamond discount offered when the balance runs short. */
+    public const RESCUE_SOURCE = 'rescue';
+
     /**
      * {@inheritDoc}
      */
@@ -154,7 +157,10 @@ class VoucherService implements VoucherServiceInterface
      */
     public function discount(UserVoucher $voucher, int $amount): int
     {
-        return max(0, min($amount, intdiv($amount * $this->clamp($voucher->percent), 100)));
+        // The Diamond rescue has its own cap (coins.rescue.percent, max 50); every other voucher stays in min..max.
+        $percent = $voucher->source === self::RESCUE_SOURCE ? max(1, min(50, $voucher->percent)) : $this->clamp($voucher->percent);
+
+        return max(0, min($amount, intdiv($amount * $percent, 100)));
     }
 
     /**
@@ -214,6 +220,95 @@ class VoucherService implements VoucherServiceInterface
 
             return ['voucher' => $voucher, 'fresh' => true];
         });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function surprise(User $user): ?UserVoucher
+    {
+        $entitlements = app(EntitlementServiceInterface::class);
+
+        if (! (bool) config('voucher.surprise.enabled', true) || ! $entitlements->premiumEnabled() || $entitlements->isPro($user)) {
+            return null;
+        }
+
+        return DB::transaction(function () use ($user): ?UserVoucher {
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+
+            if (UserVoucher::query()->where('user_id', $user->id)->where('source', 'surprise')->exists()) {
+                return null;
+            }
+
+            /** @var array<int, int> $weights */
+            $weights = (array) config('voucher.surprise.weights', [5 => 1]);
+            $percent = max((int) config('voucher.min_percent', 5), $this->drawFrom($weights));
+
+            return $this->issue($user, $percent, 'surprise', CarbonImmutable::now()->addHours((int) config('voucher.surprise.valid_hours', 24)));
+        });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function diamondRescue(User $user): ?UserVoucher
+    {
+        if (! (bool) config('coins.rescue.enabled', true) || ! app(EntitlementServiceInterface::class)->premiumEnabled()) {
+            return null;
+        }
+
+        return DB::transaction(function () use ($user): ?UserVoucher {
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+
+            $usable = UserVoucher::query()->where('user_id', $user->id)->where('source', self::RESCUE_SOURCE)->usable()
+                ->orderByDesc('percent')->first();
+
+            if ($usable instanceof UserVoucher) {
+                return $usable;
+            }
+
+            $today = UserVoucher::query()->where('user_id', $user->id)->where('source', self::RESCUE_SOURCE)
+                ->where('created_at', '>=', CarbonImmutable::now()->startOfDay())->count();
+
+            if ($today >= (int) config('coins.rescue.per_day', 1)) {
+                return null;
+            }
+
+            return $this->issue(
+                $user,
+                max(1, min(50, (int) config('coins.rescue.percent', 20))),
+                self::RESCUE_SOURCE,
+                CarbonImmutable::now()->addMinutes(max(1, (int) config('coins.rescue.valid_minutes', 30))),
+            );
+        });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function bestDiamondBoost(User $user): ?UserVoucher
+    {
+        return UserVoucher::query()
+            ->where('user_id', $user->id)
+            ->whereIn('source', [...self::GACHA_SOURCES, self::RESCUE_SOURCE])
+            ->usable()
+            ->orderByDesc('percent')
+            ->orderBy('expires_at')
+            ->first();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function forDiamondBoost(User $user, int $boost_id): UserVoucher
+    {
+        $boost = UserVoucher::query()->where('user_id', $user->id)->whereIn('source', [...self::GACHA_SOURCES, self::RESCUE_SOURCE])->find($boost_id);
+
+        if (! $boost instanceof UserVoucher || ! $boost->isUsable()) {
+            throw PaymentException::promoInvalid(__('Diskonnya udah hangus. Cek lagi harga terbarunya ya.'));
+        }
+
+        return $boost;
     }
 
     /**

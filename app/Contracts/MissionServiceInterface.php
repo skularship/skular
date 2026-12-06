@@ -15,7 +15,7 @@ interface MissionServiceInterface
     /**
      * Today's missions with their state.
      *
-     * @return list<array{key: string, title: string, hint: string, xp: int, url: string, done: bool, claimed: bool}>
+     * @return list<array{key: string, title: string, hint: string, xp: int, diamond: int, url: string, done: bool, claimed: bool}>
      */
     public function missions(User $user): array;
 
@@ -34,6 +34,15 @@ interface MissionServiceInterface
      * @return int XP added (0 when today's cap is reached or the kind is unknown).
      */
     public function record(User $user, string $kind): int;
+
+    /**
+     * Every way to earn Diamond that is switched on right now (revisi 2026-12-06), built from what the team set in
+     * Pengaturan Situs: missions with a Diamond reward, rare mission Diamond, the all-missions bonus, Arena and fixed
+     * reports. Shown in the Live Mentor panel and the wallet.
+     *
+     * @return list<array{title: string, reward: string}>
+     */
+    public function diamondWays(): array;
 
     /**
      * Wallet numbers for the always-visible badge.
