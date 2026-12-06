@@ -266,8 +266,8 @@ class QuickAssessment extends Component
     protected function quizRules(): array
     {
         return [
-            'currentStatus' => ['required', Rule::enum(QuickProfilingStatus::class)],
-            'target' => ['required', Rule::enum(QuickProfilingGoal::class)],
+            'currentStatus' => ['required', Rule::in(array_map(fn (QuickProfilingStatus $option): string => $option->value, QuickProfilingStatus::offered()))],
+            'target' => ['required', Rule::in(array_map(fn (QuickProfilingGoal $option): string => $option->value, QuickProfilingGoal::offered()))],
             'registerTimeline' => ['required', Rule::enum(QuickProfilingTimeline::class)],
             'assets' => ['required', 'array', 'min:1', $this->assetConflictRule()],
             'assets.*' => [Rule::enum(QuickProfilingAsset::class)],

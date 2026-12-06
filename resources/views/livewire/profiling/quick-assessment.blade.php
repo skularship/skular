@@ -396,7 +396,7 @@
                             >
                                 @switch($question['field'])
                                     @case('currentStatus')
-                                        @foreach (QuickProfilingStatus::cases() as $option)
+                                        @foreach (QuickProfilingStatus::offered() as $option)
                                             <x-forms.selection-card
                                                 grouped="single"
                                                 model="answers.currentStatus"
@@ -412,7 +412,7 @@
                                         @break
 
                                     @case('target')
-                                        @foreach (QuickProfilingGoal::cases() as $option)
+                                        @foreach (QuickProfilingGoal::offered() as $option)
                                             <x-forms.selection-card
                                                 grouped="single"
                                                 model="answers.target"

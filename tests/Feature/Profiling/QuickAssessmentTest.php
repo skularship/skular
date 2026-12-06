@@ -15,7 +15,7 @@ function readyQuickAnswers(): array
 {
     return [
         'currentStatus' => 's1',
-        'target' => 's2_dalam_negeri',
+        'target' => 'beasiswa_s2',
         'registerTimeline' => '3_6_months',
         'assets' => ['essay_draft', 'organization'],
         'weeklyPrepTime' => '2_5_hours',
@@ -135,7 +135,7 @@ test('the displayed category always matches the computed score', function () {
     Livewire::test(QuickAssessment::class)
         ->call('submit', [
             'currentStatus' => 'sma',
-            'target' => 's2_luar_negeri',
+            'target' => 'beasiswa_s2',
             'registerTimeline' => 'under_3_months',
             'assets' => ['none'],
             'weeklyPrepTime' => 'under_2_hours',
@@ -207,7 +207,7 @@ test('the login-free check works while a mentee is signed in without touching th
     Livewire::actingAs($mentee)
         ->test(QuickAssessment::class)
         ->call('submit', [
-            'currentStatus' => 'worker',
+            'currentStatus' => 'gap_year',
             'target' => 'lomba',
             'registerTimeline' => 'over_12_months',
             'assets' => ['achievement'],

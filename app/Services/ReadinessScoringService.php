@@ -125,31 +125,25 @@ class ReadinessScoringService implements ReadinessScoringServiceInterface
      */
     private function contextPoints(QuickProfilingStatus $status, QuickProfilingGoal $goal): int
     {
-        return match ($goal) {
-            QuickProfilingGoal::BeasiswaS1 => match ($status) {
-                QuickProfilingStatus::SMA => 10,
-                QuickProfilingStatus::S1 => 5,
-                QuickProfilingStatus::FreshGraduate => 4,
-                QuickProfilingStatus::Worker => 3,
-            },
-            QuickProfilingGoal::S2DalamNegeri => match ($status) {
-                QuickProfilingStatus::SMA => 3,
-                QuickProfilingStatus::S1 => 10,
-                QuickProfilingStatus::FreshGraduate => 10,
-                QuickProfilingStatus::Worker => 8,
-            },
-            QuickProfilingGoal::S2LuarNegeri => match ($status) {
-                QuickProfilingStatus::SMA => 2,
-                QuickProfilingStatus::S1 => 9,
-                QuickProfilingStatus::FreshGraduate => 9,
-                QuickProfilingStatus::Worker => 7,
-            },
-            QuickProfilingGoal::Lomba => match ($status) {
-                QuickProfilingStatus::SMA => 8,
-                QuickProfilingStatus::S1 => 9,
-                QuickProfilingStatus::FreshGraduate => 7,
-                QuickProfilingStatus::Worker => 5,
-            },
+        // Revisi 2026-12-06: compare the level the mentee is at with the level the goal aims at.
+        $current = match ($status) {
+            QuickProfilingStatus::SMA => 1,
+            QuickProfilingStatus::S1 => 2,
+            QuickProfilingStatus::GapYear, QuickProfilingStatus::FreshGraduate, QuickProfilingStatus::Worker => 2.5,
+            QuickProfilingStatus::S2 => 3,
+            QuickProfilingStatus::S3 => 4,
+        };
+        $target = $goal->level();
+
+        if ($target === null) {
+            return $current <= 2 ? 9 : 6;
+        }
+
+        return match (true) {
+            $target - $current >= 0.5 && $target - $current <= 1 => 10,
+            $target === (int) $current => 6,
+            $target - $current > 1 => 2,
+            default => 4,
         };
     }
 
@@ -236,8 +230,8 @@ class ReadinessScoringService implements ReadinessScoringServiceInterface
         }
 
         $messages = [
-            QuickProfilingAsset::LanguageScore->value => $goal === QuickProfilingGoal::S2LuarNegeri
-                ? 'Jadwalkan tes kemampuan bahasa (IELTS/TOEFL) karena targetmu berkuliah di luar negeri.'
+            QuickProfilingAsset::LanguageScore->value => in_array($goal, [QuickProfilingGoal::S2LuarNegeri, QuickProfilingGoal::BeasiswaS2, QuickProfilingGoal::BeasiswaS3], true)
+                ? 'Jadwalkan tes kemampuan bahasa (IELTS/TOEFL) karena banyak beasiswa jenjang ini memintanya.'
                 : 'Jadwalkan tes kemampuan bahasa (IELTS/TOEFL atau tes internal kampus) untuk melengkapi modalmu.',
             QuickProfilingAsset::EssayDraft->value => 'Tulis draf esai motivasi pertamamu, lalu minta satu orang terpercaya memberi masukan.',
             QuickProfilingAsset::Achievement->value => 'Ikuti satu kompetisi atau proyek di bidang minatmu untuk menambah bukti prestasi.',
