@@ -53,7 +53,7 @@ class AdminPanelProvider extends PanelProvider
             // material exactly like the mentee view, so they need the same .sk-prose
             // stylesheet and the self-hosted material fonts (config/content.php).
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => Blade::render("@fonts(['plus-jakarta-sans', 'nunito', 'poppins', 'lora', 'merriweather'])\n@vite('resources/css/prose.css')"))
-            // Ukuran tampilan Kecil/Sedang/Besar (revisi 2026-12-06): root font size + page width per browser, default Kecil.
+            // Ukuran tampilan Kecil/Sedang/Besar (revisi 2026-12-06): root font size + page width per browser, default Besar.
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('filament.partials.display-size-head')->render())
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => view('filament.partials.display-size-switch')->render())
             ->colors([
@@ -92,18 +92,19 @@ class AdminPanelProvider extends PanelProvider
             // next to what the mentee sees under Beasiswa. Curriculum and product are one team (Admin Product).
             // Revisi 2026-12-06: the old module curriculum (Fase, Modul, form praktik, Quick Question, checkpoint,
             // jawaban praktik, feedback modul) is no longer a mentee menu; it stays reachable, folded at the bottom,
-            // for history and the Try Out theory modules.
+            // for history and the Try Out theory modules. Revisi 2026-12-06 (second pass): every group starts folded so the
+            // sidebar reads like a short table of contents; Filament remembers what each admin opens. Revisi 2026-12-06 malam:
+            // the archived module resources leave the menu (URLs and data stay), "Modul teori Try Out" moves to Latihan.
             ->navigationGroups([
-                NavigationGroup::make('Beasiswa'),
-                NavigationGroup::make('Latihan'),
-                NavigationGroup::make('Game'),
-                NavigationGroup::make('Toko & Diamond'),
-                NavigationGroup::make('Lonceng & Event'),
-                NavigationGroup::make('Landing & Bantuan'),
-                NavigationGroup::make('Pemantauan Mentee'),
-                NavigationGroup::make('Pengaturan Situs'),
-                NavigationGroup::make('Administrasi Sistem'),
-                NavigationGroup::make('Arsip Modul Lama')->collapsed(),
+                NavigationGroup::make('Beasiswa')->collapsed(),
+                NavigationGroup::make('Latihan')->collapsed(),
+                NavigationGroup::make('Game')->collapsed(),
+                NavigationGroup::make('Toko & Diamond')->collapsed(),
+                NavigationGroup::make('Lonceng & Event')->collapsed(),
+                NavigationGroup::make('Landing & Bantuan')->collapsed(),
+                NavigationGroup::make('Pemantauan Mentee')->collapsed(),
+                NavigationGroup::make('Pengaturan Situs')->collapsed(),
+                NavigationGroup::make('Administrasi Sistem')->collapsed(),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -126,7 +127,8 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ])
             ->plugins([
-                FilamentShieldPlugin::make(),
+                // Roles sit with the other system menus instead of their own "Filament Shield" group (revisi 2026-12-06).
+                FilamentShieldPlugin::make()->navigationGroup('Administrasi Sistem'),
                 BreezyCore::make(),
                 // Google Analytics lives in App\Filament\Pages\SiteAnalytics. The
                 // filament-google-analytics plugin page is not registered: its

@@ -1,4 +1,4 @@
-{{-- Admin "Ringkasan" (App\Filament\Widgets\WeeklyInsight), the familiar layout: hero with one sentence and the range calendar (presets + two months, Alpine), three totals side by side, four KPI tiles for the range vs the range before (click to switch the trend), and the mentee path with the biggest drop highlighted. Scoped styles because the panel has no custom Tailwind theme. --}}
+{{-- Admin "Ringkasan" (App\Filament\Widgets\WeeklyInsight), the familiar layout: hero with the greeting + range (click it for the calendar: presets + two months, Alpine), one sentence and one quiet line of totals, four KPI tiles for the range vs the range before (click to switch the trend), and the mentee path with the biggest drop highlighted. Scoped styles because the panel has no custom Tailwind theme. --}}
 @php
     $fmt = fn (array $kpi, int $value): string => $kpi['key'] === 'revenue' ? \App\Support\Rupiah::format($value) : number_format($value, 0, ',', '.');
     $max = max(1, ...array_column($focused['trend'], 'value'));
@@ -9,11 +9,10 @@
 <x-filament-widgets::widget>
     <style>
         .ski { display: grid; gap: 1rem; }
-        .ski-hero { border-radius: 1rem; padding: 1.25rem 1.5rem; background: #fdfaef; border: 1px solid #fae79b; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
-        .ski-hero > div:first-child { flex: 1 1 24rem; min-width: 0; }
-        .ski-hero .skr-btn { background: #fff; border: 1px solid #fae79b; }
-        .ski-total { text-align: left; border-radius: .9rem; padding: .9rem 1rem; background: #fff; border: 1px solid #e4e4e7; }
-        .ski-eyebrow { font-size: .8rem; color: #a85c2b; font-weight: 600; }
+        .ski-hero { border-radius: 1rem; padding: 1.25rem 1.5rem; background: #fdfaef; border: 1px solid #fae79b; }
+        .ski-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; font-size: .8rem; color: #a85c2b; font-weight: 600; }
+        .ski-totals { margin-top: .6rem; font-size: .85rem; color: #52525b; }
+        .ski-totals strong { color: #18181b; font-variant-numeric: tabular-nums; }
         .ski-title { margin-top: .35rem; font-size: 1.35rem; line-height: 1.4; font-weight: 700; color: #18181b; }
         .ski-kpis { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
         .ski-kpi { text-align: left; border-radius: .9rem; padding: .9rem 1rem; background: #fff; border: 1px solid #e4e4e7; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
@@ -44,11 +43,10 @@
         .ski-note { font-size: .75rem; color: #71717a; }
         @media (max-width: 640px) { .ski-step { grid-template-columns: 1fr auto; } .ski-track { grid-column: 1 / -1; } }
         /* Range calendar */
-        .skr { position: relative; }
-        .skr-btn { display: inline-flex; gap: .5rem; align-items: center; font-size: .85rem; font-weight: 600; color: #27272a; background: #f4f4f5; border: 0; border-radius: 9999px; padding: .5rem .9rem; cursor: pointer; }
-        .skr-btn:hover { background: #e4e4e7; }
-        .skr-btn small { font-weight: 500; color: #71717a; }
-        .skr-pop { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 30; display: flex; background: #fff; border: 1px solid #e4e4e7; border-radius: 1rem; box-shadow: 0 18px 50px rgba(0,0,0,.14); overflow: hidden; max-width: calc(100vw - 2rem); }
+        .skr { position: relative; display: inline-block; }
+        .skr-btn { display: inline-flex; gap: .3rem; align-items: center; font: inherit; color: inherit; background: none; border: 0; border-radius: .4rem; padding: .1rem .4rem; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+        .skr-btn:hover { background: #fcf3cf; }
+        .skr-pop { position: absolute; left: 0; top: calc(100% + .5rem); z-index: 30; display: flex; background: #fff; border: 1px solid #e4e4e7; border-radius: 1rem; box-shadow: 0 18px 50px rgba(0,0,0,.14); overflow: hidden; max-width: calc(100vw - 2rem); }
         .skr-presets { display: grid; align-content: start; gap: .1rem; padding: .75rem; border-right: 1px solid #f4f4f5; min-width: 10rem; }
         .skr-presets button { text-align: left; font-size: .82rem; padding: .45rem .7rem; border-radius: .6rem; border: 0; background: none; cursor: pointer; color: #3f3f46; white-space: nowrap; }
         .skr-presets button:hover { background: #f4f4f5; }
@@ -139,6 +137,7 @@
                     [this.draftStart, this.draftEnd] = s < this.pick ? [s, this.pick] : [this.pick, s]; this.pick = null;
                 },
                 isPreset(p) { return p[1] === this.start && p[2] === this.end; },
+                current() { const p = presets.find((x) => this.isPreset(x)); return p ? p[0].toLowerCase() : this.label(this.start, this.end); },
                 usePreset(p) { this.draftStart = p[1]; this.draftEnd = p[2]; this.apply(); },
                 apply() {
                     this.start = this.draftStart; this.end = this.draftEnd; this.open = false; this.pick = null;
@@ -150,73 +149,58 @@
 
     <div class="ski" data-test="weekly-insight">
         <section class="ski-hero">
-            <div>
-                <div class="ski-eyebrow">{{ $greeting }}</div>
-                <div class="ski-title" data-test="weekly-insight-headline">{{ $headline }}</div>
-            </div>
+            <div class="ski-eyebrow">
+                <span>{{ $greeting }} ·</span>
+                <div class="skr" x-data="skAdminRange({ start: @js($from), end: @js($to), today: @js($today), min: '2024-01-01' })" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false" wire:ignore data-test="range-picker">
+                    <button type="button" class="skr-btn" x-on:click="toggle()" aria-haspopup="dialog" x-bind:aria-expanded="open" title="Ganti rentang tanggal">
+                        <span x-text="current()">{{ $from }} – {{ $to }}</span>
+                        <span aria-hidden="true">▾</span>
+                    </button>
 
-            <div class="skr" x-data="skAdminRange({ start: @js($from), end: @js($to), today: @js($today), min: '2024-01-01' })" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false" wire:ignore data-test="range-picker">
-                <button type="button" class="skr-btn" x-on:click="toggle()" aria-haspopup="dialog" x-bind:aria-expanded="open">
-                    <span aria-hidden="true">📅</span>
-                    <span x-text="label(start, end)">{{ $from }} – {{ $to }}</span>
-                    <small x-text="`${days(start, end)} hari`"></small>
-                    <span aria-hidden="true">▾</span>
-                </button>
-
-                <div class="skr-pop" x-show="open" x-cloak x-transition.opacity role="dialog" aria-label="Pilih rentang tanggal">
-                    <div class="skr-presets">
-                        <template x-for="p in presets" :key="p[0]">
-                            <button type="button" x-on:click="usePreset(p)" x-bind:class="{ on: isPreset(p) }" x-text="p[0]"></button>
-                        </template>
-                    </div>
-                    <div class="skr-main">
-                        <div class="skr-months">
-                            <template x-for="(m, i) in months()" :key="m.key">
-                                <div class="skr-month">
-                                    <div class="skr-mhead">
-                                        <button type="button" class="skr-nav" x-on:click="shift(-1)" x-bind:style="i === 0 ? '' : 'visibility:hidden'" x-bind:disabled="!canPrev()" aria-label="Bulan sebelumnya">‹</button>
-                                        <span x-text="m.title"></span>
-                                        <button type="button" class="skr-nav" x-on:click="shift(1)" x-bind:style="i === 1 ? '' : 'visibility:hidden'" x-bind:disabled="!canNext()" aria-label="Bulan berikutnya">›</button>
-                                    </div>
-                                    <div class="skr-grid">
-                                        <template x-for="d in ['Sen','Sel','Rab','Kam','Jum','Sab','Min']" :key="d"><span class="skr-dow" x-text="d"></span></template>
-                                        <template x-for="c in m.cells" :key="c.key">
-                                            <button type="button" class="skr-day" x-bind:disabled="!c.day || off(c.day)" x-bind:class="c.day ? cls(c.day) : {}" x-on:click="c.day && choose(c.day)" x-on:mouseenter="hover = c.day" x-text="c.n || ''"></button>
-                                        </template>
-                                    </div>
-                                </div>
+                    <div class="skr-pop" x-show="open" x-cloak x-transition.opacity role="dialog" aria-label="Pilih rentang tanggal">
+                        <div class="skr-presets">
+                            <template x-for="p in presets" :key="p[0]">
+                                <button type="button" x-on:click="usePreset(p)" x-bind:class="{ on: isPreset(p) }" x-text="p[0]"></button>
                             </template>
                         </div>
-                        <div class="skr-foot">
-                            <span x-text="pick ? 'Pilih tanggal akhir' : `${label(draftStart, draftEnd)} · ${days(draftStart, draftEnd)} hari`"></span>
-                            <span style="display: flex; gap: .5rem;">
-                                <button type="button" x-on:click="open = false">Batal</button>
-                                <button type="button" class="primary" x-on:click="apply()" x-bind:disabled="!!pick">Terapkan</button>
-                            </span>
+                        <div class="skr-main">
+                            <div class="skr-months">
+                                <template x-for="(m, i) in months()" :key="m.key">
+                                    <div class="skr-month">
+                                        <div class="skr-mhead">
+                                            <button type="button" class="skr-nav" x-on:click="shift(-1)" x-bind:style="i === 0 ? '' : 'visibility:hidden'" x-bind:disabled="!canPrev()" aria-label="Bulan sebelumnya">‹</button>
+                                            <span x-text="m.title"></span>
+                                            <button type="button" class="skr-nav" x-on:click="shift(1)" x-bind:style="i === 1 ? '' : 'visibility:hidden'" x-bind:disabled="!canNext()" aria-label="Bulan berikutnya">›</button>
+                                        </div>
+                                        <div class="skr-grid">
+                                            <template x-for="d in ['Sen','Sel','Rab','Kam','Jum','Sab','Min']" :key="d"><span class="skr-dow" x-text="d"></span></template>
+                                            <template x-for="c in m.cells" :key="c.key">
+                                                <button type="button" class="skr-day" x-bind:disabled="!c.day || off(c.day)" x-bind:class="c.day ? cls(c.day) : {}" x-on:click="c.day && choose(c.day)" x-on:mouseenter="hover = c.day" x-text="c.n || ''"></button>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="skr-foot">
+                                <span x-text="pick ? 'Pilih tanggal akhir' : `${label(draftStart, draftEnd)} · ${days(draftStart, draftEnd)} hari`"></span>
+                                <span style="display: flex; gap: .5rem;">
+                                    <button type="button" x-on:click="open = false">Batal</button>
+                                    <button type="button" class="primary" x-on:click="apply()" x-bind:disabled="!!pick">Terapkan</button>
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <section class="ski-kpis" aria-label="Total, {{ $as_of }}" data-test="totals">
-            <div class="ski-total" data-test="total-users">
-                <div class="ski-kpi-label">Total pengguna</div>
-                <div class="ski-kpi-val">{{ $num($totals['users']) }}</div>
-                <div class="ski-kpi-sub">akun mentee, {{ $as_of }}</div>
-            </div>
-            @if ($totals['buyers'] !== null)
-                <div class="ski-total" data-test="total-buyers">
-                    <div class="ski-kpi-label">Total pembeli</div>
-                    <div class="ski-kpi-val">{{ $num($totals['buyers']) }}</div>
-                    <div class="ski-kpi-sub">pernah bayar, {{ $as_of }}</div>
-                </div>
-            @endif
-            <div class="ski-total" data-test="total-wau">
-                <div class="ski-kpi-label">Pengguna aktif mingguan</div>
-                <div class="ski-kpi-val">{{ $num($totals['wau']) }}</div>
-                <div class="ski-kpi-sub">membuka Skular dalam 7 hari</div>
-            </div>
+            <div class="ski-title" data-test="weekly-insight-headline">{{ $headline }}</div>
+            <p class="ski-totals" data-test="totals">
+                Total {{ $as_of }}:
+                <strong data-test="total-users">{{ $num($totals['users']) }}</strong> pengguna
+                @if ($totals['buyers'] !== null)
+                    · <strong data-test="total-buyers">{{ $num($totals['buyers']) }}</strong> pembeli
+                @endif
+                · <strong data-test="total-wau">{{ $num($totals['wau']) }}</strong> aktif dalam 7 hari terakhir
+            </p>
         </section>
 
         <section class="ski-kpis" aria-label="Angka utama">

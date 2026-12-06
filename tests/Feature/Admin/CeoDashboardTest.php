@@ -1,0 +1,137 @@
+<?php
+
+use App\Contracts\CeoDashboardServiceInterface;
+use App\Enums\AdminRole;
+use App\Filament\Pages\Operational;
+use App\Filament\Widgets\IssueBoard;
+use App\Filament\Widgets\MenteeBehavior;
+use App\Filament\Widgets\UserTrend;
+use App\Models\LiveMentorMessage;
+use App\Models\Order;
+use App\Models\PageView;
+use App\Models\SupportTicket;
+use App\Models\User;
+use Livewire\Livewire;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+/**
+ * Create the CEO: a super admin who may list mentees.
+ */
+function ceoAdmin(): User
+{
+    $role = Role::findOrCreate(AdminRole::SuperAdmin->value, 'web');
+    Permission::findOrCreate('ViewAny:User', 'web');
+    $role->syncPermissions(['ViewAny:User']);
+
+    $user = User::factory()->create(['email_verified_at' => now()]);
+    $user->assignRole($role);
+
+    return $user;
+}
+
+/**
+ * Store one page view, minutes ago.
+ */
+function ceoView(?int $user, string $visit, string $path, int $minutes, ?int $seconds = null): void
+{
+    PageView::query()->create([
+        'token' => (string) str()->uuid(), 'user_id' => $user, 'visit_key' => $visit, 'path' => $path, 'source' => 'instagram',
+        'device' => 'mobile', 'duration_seconds' => $seconds, 'viewed_at' => now()->subMinutes($minutes),
+    ]);
+}
+
+beforeEach(function () {
+    $this->travelTo(now()->setTimezone('Asia/Jakarta')->setTime(14, 30)->utc());
+});
+
+test('the daily chart counts sign-ups, daily active mentees, purchases and visits per WIB day without admins', function () {
+    $ceo = ceoAdmin();
+    $mentee = User::factory()->create();
+    Order::factory()->for($mentee)->paid()->create();
+    ceoView($mentee->id, 'a', '/', 30);
+    ceoView($mentee->id, 'a', '/scholarships', 29);
+    ceoView(null, 'b', '/', 20);
+    ceoView($ceo->id, 'c', '/admin', 10);
+
+    $rows = app(CeoDashboardServiceInterface::class)->daily(true);
+    $today = collect($rows)->firstWhere('date', now('Asia/Jakarta')->toDateString());
+
+    expect($rows)->toHaveCount(30)
+        ->and($today)->toBe(['date' => now('Asia/Jakarta')->toDateString(), 'signups' => 1, 'dau' => 1, 'purchases' => 1, 'visits' => 2])
+        ->and(app(CeoDashboardServiceInterface::class)->daily(false)[29]['purchases'])->toBeNull();
+});
+
+test('the chart widget renders the four lines and drills into one day without re-rendering', function () {
+    $mentee = User::factory()->create();
+    ceoView($mentee->id, 'a', '/', 30, 20);
+    ceoView($mentee->id, 'a', '/scholarships', 29, 90);
+
+    $component = Livewire::actingAs(ceoAdmin())->test(UserTrend::class)
+        ->assertSeeHtml('data-test="user-trend"')
+        ->assertSee('Grafik pengguna')
+        ->call('setDays', 999)
+        ->assertSet('days', 30);
+
+    $detail = $component->instance()->dayDetail(now('Asia/Jakarta')->toDateString());
+
+    expect($detail['hours'][14])->toBe(1)
+        ->and(collect($detail['pages'])->firstWhere('page', '/scholarships')['exit_pct'])->toBe(100)
+        ->and($detail['sources'][0])->toBe(['source' => 'instagram', 'visits' => 1]);
+});
+
+test('behaviour gives active hours, page flows with exits and the numbers for the CEO only', function () {
+    $mentee = User::factory()->create();
+    ceoView($mentee->id, 'a', '/', 30, 10);
+    ceoView($mentee->id, 'a', '/scholarships', 29, 120);
+    ceoView(null, 'b', '/', 20, 5);
+
+    $data = app(CeoDashboardServiceInterface::class)->behavior(7);
+
+    expect($data['visits'])->toBe(2)
+        ->and($data['pages_per_visit'])->toBe(1.5)
+        ->and($data['mobile_pct'])->toBe(100)
+        ->and($data['hours'][14])->toBe(2)
+        ->and(array_sum($data['weekdays'][(int) now('Asia/Jakarta')->format('N') - 1]))->toBe(2)
+        ->and($data['flows'])->toContain(['from' => '/', 'to' => '/scholarships', 'count' => 1])
+        ->and($data['exits'])->toContain(['page' => '/scholarships', 'count' => 1]);
+
+    Livewire::actingAs(ceoAdmin())->test(MenteeBehavior::class)
+        ->assertSee('Jam aktif')
+        ->assertSee('Retensi mingguan');
+
+    $staff = User::factory()->create();
+    $staff->assignRole(Role::findOrCreate(AdminRole::AdminProduct->value, 'web'));
+    $this->actingAs($staff);
+    expect(MenteeBehavior::canView())->toBeFalse()
+        ->and(IssueBoard::canView())->toBeFalse();
+});
+
+test('the complaint board keeps technical failures off and lists them on the Teknis page', function () {
+    $mentee = User::factory()->create();
+    SupportTicket::factory()->for($mentee)->create(['subject' => 'Tombol simpan error']);
+    LiveMentorMessage::query()->create(['user_id' => $mentee->id, 'session_uuid' => (string) str()->uuid(), 'context_type' => 'umum', 'question_chars' => 20, 'cost' => 1, 'status' => 'failed']);
+
+    $issues = app(CeoDashboardServiceInterface::class)->issues();
+
+    expect(collect($issues['keluhan'])->pluck('title'))->toContain('Tombol simpan error')
+        ->and(collect($issues['keluhan'])->pluck('source'))->not->toContain('Sistem')
+        ->and(collect(app(CeoDashboardServiceInterface::class)->technicalIssues())->pluck('id'))->toContain('mentor-failed');
+
+    Livewire::actingAs(ceoAdmin())->test(IssueBoard::class)
+        ->assertSee('Tombol simpan error')
+        ->assertSeeHtml('data-test="ai-autofix-note"');
+});
+
+test('the CEO dashboard shows the CEO widgets and the shortcuts moved to Operasional & teknis', function () {
+    $ceo = ceoAdmin();
+
+    $this->actingAs($ceo)->get('/admin')
+        ->assertOk()
+        ->assertSee('data-test="weekly-insight"', false)
+        ->assertDontSee('Ubah apa yang mentee lihat');
+
+    $this->actingAs($ceo)->get(Operational::getUrl())
+        ->assertOk()
+        ->assertSee('Ubah apa yang mentee lihat');
+});

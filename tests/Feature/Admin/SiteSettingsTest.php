@@ -4,6 +4,7 @@ use App\Contracts\PricingServiceInterface;
 use App\Contracts\SiteSettingServiceInterface;
 use App\Enums\AdminRole;
 use App\Exceptions\SiteSettingException;
+use App\Filament\Pages\Operational;
 use App\Filament\Pages\SiteSettings;
 use App\Filament\Resources\Modules\ModuleResource;
 use App\Filament\Resources\SiteSettingChanges\SiteSettingChangeResource;
@@ -285,11 +286,11 @@ test('loading copy keys that hold dots can be changed', function () {
         ->and(config('loading.copy')['send'])->toBe('Oke, lagi dikirim…');
 });
 
-test('the unified dashboard shows the queues and the shortcuts per mentee menu', function () {
+test('the Operasional & teknis page shows the shortcuts per mentee menu', function () {
     $editor = settingsAdmin(AdminRole::AdminProduct);
     siteSettings()->save(settingsAdmin(AdminRole::CoAdmin), ['voucher.spins_per_day' => 2], 'Kurangi Lucky Draw biar margin aman.');
 
-    $this->actingAs($editor)->get('/admin')
+    $this->actingAs($editor)->get(Operational::getUrl())
         ->assertOk()
         ->assertSee('Ubah apa yang mentee lihat')
         ->assertSee('Toko &amp; Diamond', false)

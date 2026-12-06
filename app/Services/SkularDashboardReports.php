@@ -36,7 +36,7 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
      *
      * @var array<string, string>
      */
-    private const PAGE_LABELS = [
+    public const PAGE_LABELS = [
         '/' => 'Landing',
         '/register' => 'Daftar akun',
         '/login' => 'Masuk',
@@ -213,7 +213,7 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
         PageView::query()
             ->whereBetween('viewed_at', [$day->utc(), $day->endOfDay()->utc()])
             ->where(fn (Builder $query) => $query->whereNull('user_id')->orWhereNotIn('user_id', $admins))
-            ->select(['id', 'user_id', 'visit_key', 'path', 'source', 'device', 'duration_seconds'])
+            ->select(['id', 'user_id', 'visit_key', 'path', 'source', 'device', 'duration_seconds', 'viewed_at'])
             ->toBase()
             ->orderBy('id')
             ->each(function (object $view) use (&$visits, &$users, &$pageviews, &$mobile): void {
@@ -235,10 +235,12 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
         $flows = [];
         $paths = [];
         $sources = [];
+        $hours = array_fill(0, 24, 0);
 
         foreach ($visits as $key => $views) {
             $source = (string) ($views[0]->source ?? '') ?: 'langsung';
             $sources[$source] = ($sources[$source] ?? 0) + 1;
+            $hours[(int) CarbonImmutable::parse((string) $views[0]->viewed_at, 'UTC')->setTimezone(self::TIMEZONE)->format('G')]++;
             $steps = [];
             $previous = null;
 
@@ -316,6 +318,7 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
             'flows' => $flow_rows,
             'paths' => $path_rows,
             'sources' => $source_rows,
+            'hours' => $hours,
         ];
     }
 
@@ -608,6 +611,17 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
      * Group pages of the same kind: numeric and long id segments become {id}.
      */
     private function normalise(string $path): string
+    {
+        return self::normalisePath($path);
+    }
+
+    /**
+     * Group pages of the same kind (shared with the CEO dashboard): numeric and long id segments become {id}.
+     *
+     * @param  string  $path  A URL path.
+     * @return string The grouped path, at most 120 characters.
+     */
+    public static function normalisePath(string $path): string
     {
         $path = '/'.ltrim($path, '/');
         $segments = array_map(
