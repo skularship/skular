@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Track;
 
-use App\Contracts\EntitlementServiceInterface;
+use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
@@ -91,7 +91,7 @@ class Essay extends Component
         abort_unless($application->user_id === $this->mentee()->id, 404);
 
         $this->application_id = $application->id;
-        $this->pro_locked = ! app(EntitlementServiceInterface::class)->can($this->mentee(), 'essay');
+        $this->pro_locked = ! app(ApplicationAccessServiceInterface::class)->can($this->mentee(), $application, 'essay');
 
         if ($this->pro_locked) {
             return;

@@ -31,6 +31,8 @@
         <p class="mt-1 text-[15px] leading-relaxed text-body">{{ __('Dalam dua tahun setelah lulus, aku menargetkan 12 pojok baca di 4 kecamatan...') }}</p>
     </x-premium.cloud-lock>
 
+    <livewire:track.unlock-application :application="$application" :return_url="route('jalur.esai', $application)" />
+
     <div class="mt-6">
         <x-actions.link-button variant="outline" :href="route('jalur.show', $application)" wire:navigate>{{ __('Kembali ke ringkasan jalur') }}</x-actions.link-button>
     </div>

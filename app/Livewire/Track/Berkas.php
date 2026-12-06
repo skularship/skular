@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Track;
 
+use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
-use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
@@ -56,6 +56,8 @@ class Berkas extends Component
      */
     public function toggleItem(int $item_id): void
     {
+        abort_unless(app(ApplicationAccessServiceInterface::class)->can($this->mentee(), $this->application(), 'checklist'), 403);
+
         $item = ChecklistItem::query()
             ->where('scholarship_application_id', $this->application()->id)
             ->whereKey($item_id)
@@ -80,6 +82,13 @@ class Berkas extends Component
     {
         $user = $this->mentee();
         $application = $this->application();
+        $access = app(ApplicationAccessServiceInterface::class);
+
+        // Revisi 2026-12-06 malam (Farhan): the Checklist Berkas is Pro, or Diamond for this one scholarship.
+        if (! $access->can($user, $application, 'checklist')) {
+            return view('livewire.track.berkas-locked', ['application' => $application]);
+        }
+
         $snapshot = app(JourneyServiceInterface::class)->snapshot($user);
         $items = app(ScholarshipTrackServiceInterface::class)->berkas($application, $snapshot->profile_complete);
         $groups = [];
@@ -102,9 +111,9 @@ class Berkas extends Component
             'groups' => $groups,
             'ready' => count(array_filter($items, fn (array $item): bool => $item['status'] === 'siap')),
             'others' => $user->scholarshipApplications()->whereKeyNot($application->id)->count(),
-            'is_pro' => app(EntitlementServiceInterface::class)->can($user, 'checklist'),
+            'is_pro' => true,
             // Revisi 2026-12-05: per-document samples, tips and details are Pro (plans.*.berkas_deep).
-            'deep' => app(EntitlementServiceInterface::class)->can($user, 'berkas_deep'),
+            'deep' => $access->can($user, $application, 'berkas_deep'),
         ]);
     }
 }

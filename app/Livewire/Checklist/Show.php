@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Checklist;
 
+use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\VaultServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
@@ -54,7 +55,7 @@ class Show extends Component
      */
     public function add(EntitlementServiceInterface $entitlements): void
     {
-        abort_unless($entitlements->can($this->user(), 'checklist'), 403);
+        abort_unless(app(ApplicationAccessServiceInterface::class)->can($this->user(), $this->application, 'checklist'), 403);
 
         $this->validate(['new_label' => ['required', 'string', 'max:120']], ['new_label.required' => __('Tulis nama berkasnya dulu.')]);
 
@@ -93,7 +94,7 @@ class Show extends Component
      */
     public function render(EntitlementServiceInterface $entitlements, VaultServiceInterface $vault): View
     {
-        $unlocked = $entitlements->can($this->user(), 'checklist');
+        $unlocked = app(ApplicationAccessServiceInterface::class)->can($this->user(), $this->application, 'checklist');
 
         return view('livewire.checklist.show', [
             'unlocked' => $unlocked,
@@ -107,7 +108,7 @@ class Show extends Component
      */
     private function item(int $item_id, EntitlementServiceInterface $entitlements): ChecklistItem
     {
-        abort_unless($entitlements->can($this->user(), 'checklist'), 403);
+        abort_unless(app(ApplicationAccessServiceInterface::class)->can($this->user(), $this->application, 'checklist'), 403);
 
         return $this->application->checklistItems()->findOrFail($item_id);
     }

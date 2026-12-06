@@ -201,12 +201,13 @@ test('a Gratis mentee sees the checklist locked and cannot change it', function 
     expect($application->checklistItems()->count())->toBe(0);
 });
 
-test('deep berkas preparation is Pro: free mentees keep the list and see a sample under the cloud', function () {
+test('the Checklist Berkas is Pro: free mentees see a sample under the cloud with both solutions', function () {
     $free = User::factory()->profiled()->create();
     $free_application = ScholarshipApplication::factory()->primary()->create(['user_id' => $free->id]);
 
     $this->actingAs($free)->get(route('jalur.berkas', $free_application))->assertOk()
-        ->assertSee('Persiapan berkas mendalam ada di Pro')
+        ->assertSee('Checklist berkas ada di Pro')
+        ->assertSee('Buka beasiswa ini saja')
         ->assertSeeHtml('data-test="pro-cloud"');
 
     $pro = proUser();

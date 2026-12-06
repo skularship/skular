@@ -106,6 +106,7 @@ test('a document-only scholarship skips the story steps and starts at Persiapkan
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->berkasOnly()->create()->id,
     ]);
+    unlockApplicationFor($application);
 
     $path = app(JourneyServiceInterface::class)->path(app(JourneyServiceInterface::class)->snapshot($this->mentee), $application->load('scholarship'));
 
@@ -306,6 +307,7 @@ test('Persiapkan Berkasnya explains the scholarship and shows the video only whe
         'video_url' => null,
     ]);
     $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $this->mentee->id, 'scholarship_id' => $scholarship->id]);
+    unlockApplicationFor($application);
 
     $this->actingAs($this->mentee)->get(route('jalur.berkas', $application))->assertOk()
         ->assertSeeHtml('data-test="berkas-info"')
@@ -329,6 +331,7 @@ test('a document-only scholarship sends Persiapkan Berkasnya on to submit instea
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->berkasOnly()->create()->id,
     ]);
+    unlockApplicationFor($application);
 
     $this->actingAs($this->mentee)->get(route('jalur.berkas', $application))->assertOk()
         ->assertSee('Lanjut: submit &amp; catat hasil', false)

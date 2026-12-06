@@ -23,6 +23,7 @@
                     @endforeach
                 </div>
             </x-premium.cloud-lock>
+            <livewire:track.unlock-application :application="$application" :return_url="route('checklist.show', $application)" />
         </div>
     @else
         <x-ui.card padding="none" class="overflow-hidden" data-test="checklist-items">

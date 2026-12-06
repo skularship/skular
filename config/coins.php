@@ -50,6 +50,9 @@ return [
     // non-Pro price (not multiplied). 0 switches it off.
     'unlock' => [
         'tryout_review' => 296,
+        // Revisi 2026-12-06 malam (Farhan): Esai + Checklist Berkas of ONE scholarship without Pro (flat, not 2x).
+        // Check the AI cost of essay help before lowering it.
+        'application' => 3000,
     ],
 
     // tryout = Pro price; tryout_non_pro = flat price without Pro (revisi 2026-12-06 malam, Farhan: 296, not 2x).
