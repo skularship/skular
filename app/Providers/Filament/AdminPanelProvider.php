@@ -53,6 +53,9 @@ class AdminPanelProvider extends PanelProvider
             // material exactly like the mentee view, so they need the same .sk-prose
             // stylesheet and the self-hosted material fonts (config/content.php).
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => Blade::render("@fonts(['plus-jakarta-sans', 'nunito', 'poppins', 'lora', 'merriweather'])\n@vite('resources/css/prose.css')"))
+            // Ukuran tampilan Kecil/Sedang/Besar (revisi 2026-12-06): root font size + page width per browser, default Kecil.
+            ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('filament.partials.display-size-head')->render())
+            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => view('filament.partials.display-size-switch')->render())
             ->colors([
                 // Skular amber-to-orange primary palette.
                 'primary' => [

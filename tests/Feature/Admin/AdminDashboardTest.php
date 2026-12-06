@@ -93,6 +93,32 @@ test('the weekly summary names the step where most new mentees stop', function (
         ->assertSet('focus', 'signups');
 });
 
+test('the summary shows the totals side by side and follows the picked date range', function () {
+    User::factory()->count(2)->create(['created_at' => now()->subDays(20)]);
+    User::factory()->create();
+    $today = now('Asia/Jakarta')->toDateString();
+
+    Livewire::actingAs(insightAdmin())
+        ->test(WeeklyInsight::class)
+        ->assertSet('from', now('Asia/Jakarta')->subDays(6)->toDateString())
+        ->assertSet('to', $today)
+        ->assertSeeHtml('data-test="total-users"')
+        ->assertSeeHtml('data-test="total-wau"')
+        ->assertDontSeeHtml('data-test="total-buyers"')
+        ->assertDontSeeHtml('data-test="kpi-trend"')
+        ->assertSee('1 pendaftar baru minggu ini')
+        ->call('setRange', now('Asia/Jakarta')->subDays(29)->toDateString(), now('Asia/Jakarta')->addDays(5)->toDateString())
+        ->assertSet('to', $today)
+        ->assertSee('3 pendaftar baru di rentang ini')
+        ->call('focusOn', 'signups')
+        ->assertSeeHtml('data-test="kpi-trend"')
+        ->call('focusOn', 'signups')
+        ->assertSet('focus', null)
+        ->call('setRange', 'bukan-tanggal', '2026-02-30')
+        ->assertSet('to', $today)
+        ->assertSet('from', now('Asia/Jakarta')->subDays(6)->toDateString());
+});
+
 test('the weekly summary is hidden from admins who may not list mentees', function () {
     expect(WeeklyInsight::canView())->toBeFalse();
 });

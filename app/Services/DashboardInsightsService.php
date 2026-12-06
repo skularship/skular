@@ -16,51 +16,56 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Numbers for the top of the admin dashboard (revisi 2026-12-06): headline KPIs over rolling 7-day windows, the
- * current mentee path (profiling → Beasiswa → Daftar → kirim pendaftaran → bayar) of recent sign-ups with its
- * biggest drop, and an auto headline. Replaces the old module-era cards (total modul, progres checkpoint, funnel
- * "modul pertama") that no longer match what mentees do. Counts only; cached for a few minutes.
+ * Numbers for the top of the admin dashboard (revisi 2026-12-06): totals as of a date (mentees, buyers, weekly
+ * active), headline KPIs for a picked WIB date range against the same-length range before with a trend inside it,
+ * the current mentee path (profiling → Beasiswa → Daftar → kirim pendaftaran → bayar) of mentees who signed up in the
+ * range with its biggest drop, and an auto headline. Replaces the old module-era cards (total modul, progres
+ * checkpoint, funnel "modul pertama") that no longer match what mentees do. Counts only; cached for a few minutes.
  */
 class DashboardInsightsService implements DashboardInsightsServiceInterface
 {
     private const CACHE_SECONDS = 300;
 
-    private const TREND_WEEKS = 8;
+    private const TIMEZONE = 'Asia/Jakarta';
+
+    private const MAX_BUCKETS = 14;
+
+    private const MAX_DAYS = 366;
+
+    private const EARLIEST_DATE = '2024-01-01';
 
     /**
-     * Headline numbers with their previous window and weekly trend.
+     * Headline numbers for a WIB date range, the same-length range before it, and a trend inside the range.
      *
      * @param  bool  $with_money  Include buyers and revenue (only for admins who may read orders while Toko is on).
+     * @param  string|null  $from  First WIB date (Y-m-d); null = 6 days before $to.
+     * @param  string|null  $to  Last WIB date (Y-m-d); null = today.
      * @return list<array{key: string, label: string, hint: string, money: bool, value: int, previous: int, change: int|null, trend: list<array{label: string, value: int}>}>
      */
-    public function kpis(bool $with_money): array
+    public function kpis(bool $with_money, ?string $from = null, ?string $to = null): array
     {
+        [$from, $to] = $this->range($from, $to);
+
         /** @var list<array{key: string, label: string, hint: string, money: bool, value: int, previous: int, change: int|null, trend: list<array{label: string, value: int}>}> $all */
-        $all = Cache::remember('dashboard:insights:kpis', self::CACHE_SECONDS, function (): array {
+        $all = Cache::remember("dashboard:insights:kpis:{$from}:{$to}", self::CACHE_SECONDS, function () use ($from, $to): array {
             $definitions = [
-                'signups' => ['Pendaftar baru', 'Akun mentee baru', false, fn (CarbonImmutable $from, CarbonImmutable $to): int => $this->mentees()->whereBetween('created_at', [$from, $to])->count()],
-                'active' => ['Mentee aktif', 'Membuka aplikasi minimal sekali', false, fn (CarbonImmutable $from, CarbonImmutable $to): int => $this->activeMentees($from, $to)],
-                'buyers' => ['Pembeli', 'Mentee yang bayar (Pro atau Diamond)', true, fn (CarbonImmutable $from, CarbonImmutable $to): int => (int) $this->paidOrders($from, $to)->distinct()->count('user_id')],
-                'revenue' => ['Pendapatan', 'Sebelum biaya Midtrans', true, fn (CarbonImmutable $from, CarbonImmutable $to): int => (int) $this->paidOrders($from, $to)->sum('amount')],
+                'signups' => ['Pendaftar baru', 'Akun mentee baru', false, fn (CarbonImmutable $start, CarbonImmutable $end): int => $this->mentees()->whereBetween('created_at', [$start, $end])->count()],
+                'active' => ['Mentee aktif', 'Membuka aplikasi minimal sekali', false, fn (CarbonImmutable $start, CarbonImmutable $end): int => $this->activeMentees($start, $end)],
+                'buyers' => ['Pembeli', 'Mentee yang bayar (Pro atau Diamond)', true, fn (CarbonImmutable $start, CarbonImmutable $end): int => (int) $this->paidOrders($start, $end)->distinct()->count('user_id')],
+                'revenue' => ['Pendapatan', 'Sebelum biaya Midtrans', true, fn (CarbonImmutable $start, CarbonImmutable $end): int => (int) $this->paidOrders($start, $end)->sum('amount')],
             ];
 
+            $start = $this->startOf($from);
+            $end = $this->endOf($to);
+            $days = $this->days($from, $to);
+            $previous_end = $start->subSecond();
+            $previous_start = $start->subDays($days);
+            $buckets = $this->buckets($from, $to);
             $rows = [];
 
             foreach ($definitions as $key => [$label, $hint, $money, $count]) {
-                $trend = [];
-
-                // Rolling 7-day windows ending now, oldest first; the last one is "7 hari terakhir".
-                for ($weeks_back = self::TREND_WEEKS - 1; $weeks_back >= 0; $weeks_back--) {
-                    $to = CarbonImmutable::now()->subDays(7 * $weeks_back);
-                    $from = $to->subDays(7);
-                    $trend[] = [
-                        'label' => $weeks_back === 0 ? 'Minggu ini' : $from->addDay()->format('j/n'),
-                        'value' => $count($from, $to),
-                    ];
-                }
-
-                $value = $trend[self::TREND_WEEKS - 1]['value'];
-                $previous = $trend[self::TREND_WEEKS - 2]['value'];
+                $value = $count($start, $end);
+                $previous = $count($previous_start, $previous_end);
 
                 $rows[] = [
                     'key' => $key,
@@ -70,7 +75,7 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
                     'value' => $value,
                     'previous' => $previous,
                     'change' => $previous > 0 ? (int) round(($value - $previous) / $previous * 100) : null,
-                    'trend' => $trend,
+                    'trend' => array_map(fn (array $bucket): array => ['label' => $bucket['label'], 'value' => $count($bucket['start'], $bucket['end'])], $buckets),
                 ];
             }
 
@@ -81,19 +86,70 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
     }
 
     /**
-     * The current mentee path for mentees who signed up in the last $days days.
+     * Totals as of the end of a WIB date: all mentees, mentees who ever paid, and mentees active in the 7 days up to it.
      *
-     * @param  int  $days  Sign-up window.
+     * @param  bool  $with_money  Include buyers (null otherwise).
+     * @param  string|null  $at  WIB date (Y-m-d); null = today.
+     * @return array{users: int, buyers: int|null, wau: int}
+     */
+    public function totals(bool $with_money, ?string $at = null): array
+    {
+        [, $at] = $this->range($at, $at);
+
+        /** @var array{users: int, buyers: int, wau: int} $totals */
+        $totals = Cache::remember("dashboard:insights:totals:{$at}", self::CACHE_SECONDS, function () use ($at): array {
+            $end = $this->endOf($at);
+
+            return [
+                'users' => $this->mentees()->where('created_at', '<=', $end)->count(),
+                'buyers' => (int) Order::query()->where('status', OrderStatus::Paid)->where('paid_at', '<=', $end)
+                    ->whereIn('user_id', $this->mentees()->select('id'))->distinct()->count('user_id'),
+                'wau' => $this->activeMentees($this->startOf($at)->subDays(6), $end),
+            ];
+        });
+
+        return [...$totals, 'buyers' => $with_money ? $totals['buyers'] : null];
+    }
+
+    /**
+     * Clamp a picked WIB range: valid Y-m-d dates, not after today, not before the earliest date, at most a year
+     * long, start before end. Missing values give the last 7 days.
+     *
+     * @param  string|null  $from  First date (Y-m-d).
+     * @param  string|null  $to  Last date (Y-m-d).
+     * @return array{0: string, 1: string} The clamped first and last date.
+     */
+    public function range(?string $from, ?string $to): array
+    {
+        $today = CarbonImmutable::now(self::TIMEZONE)->toDateString();
+        $to = $this->validDate($to) ?? $today;
+        $to = min($to, $today);
+        $from = $this->validDate($from) ?? CarbonImmutable::parse($to, self::TIMEZONE)->subDays(6)->toDateString();
+        $from = max(min($from, $to), self::EARLIEST_DATE, CarbonImmutable::parse($to, self::TIMEZONE)->subDays(self::MAX_DAYS - 1)->toDateString());
+
+        return [$from, $to];
+    }
+
+    /**
+     * The current mentee path for mentees who signed up in a WIB date range.
+     *
      * @param  bool  $with_money  Add the "Bayar" step.
+     * @param  string|null  $from  First WIB date (Y-m-d); null = 29 days before $to.
+     * @param  string|null  $to  Last WIB date (Y-m-d); null = today.
      * @return array{steps: list<array{key: string, label: string, hint: string, count: int, of_previous: int|null, of_first: int|null}>, bottleneck: string|null}
      */
-    public function path(int $days, bool $with_money): array
+    public function path(bool $with_money, ?string $from = null, ?string $to = null): array
     {
-        $days = max(1, $days);
+        if ($from === null) {
+            [, $end] = $this->range(null, $to);
+            $from = CarbonImmutable::parse($end, self::TIMEZONE)->subDays(29)->toDateString();
+        }
+
+        [$from, $to] = $this->range($from, $to);
 
         /** @var array<string, array{label: string, hint: string, count: int}> $counts */
-        $counts = Cache::remember("dashboard:insights:path:{$days}", self::CACHE_SECONDS, function () use ($days): array {
-            $ids = $this->mentees()->where('created_at', '>=', CarbonImmutable::now()->subDays($days))->pluck('id')->all();
+        $counts = Cache::remember("dashboard:insights:path:{$from}:{$to}", self::CACHE_SECONDS, function () use ($from, $to): array {
+            $ids = $this->mentees()->whereBetween('created_at', [$this->startOf($from), $this->endOf($to)])->pluck('id')->all();
             $applications = fn (): Builder => ScholarshipApplication::query()->whereIn('user_id', $ids);
 
             return [
@@ -151,13 +207,14 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
     }
 
     /**
-     * One plain sentence that sums up the week, built from kpis() and path().
+     * One plain sentence that sums up the range, built from kpis() and path().
      *
      * @param  list<array{key: string, label: string, hint: string, money: bool, value: int, previous: int, change: int|null, trend: list<array{label: string, value: int}>}>  $kpis
      * @param  array{steps: list<array{key: string, label: string, hint: string, count: int, of_previous: int|null, of_first: int|null}>, bottleneck: string|null}  $path
+     * @param  string  $period  How the range is named in the sentence ("minggu ini", "di rentang ini").
      * @return string The headline.
      */
-    public function headline(array $kpis, array $path): string
+    public function headline(array $kpis, array $path, string $period = 'minggu ini'): string
     {
         $by_key = [];
 
@@ -169,14 +226,14 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
         $signups = $by_key['signups'] ?? null;
 
         if ($signups !== null) {
-            $parts[] = $signups['value'].' pendaftar baru minggu ini'.$this->changeText($signups);
+            $parts[] = $signups['value'].' pendaftar baru '.$period.$this->changeText($signups, $period === 'minggu ini' ? 'minggu lalu' : 'periode sebelumnya');
         }
 
         if (isset($by_key['buyers']) && $by_key['buyers']['value'] > 0) {
             $parts[] = $by_key['buyers']['value'].' mentee membayar';
         }
 
-        $sentence = $parts === [] ? 'Belum ada data minggu ini' : ucfirst(implode(', ', $parts));
+        $sentence = $parts === [] ? 'Belum ada data '.$period : ucfirst(implode(', ', $parts));
 
         if ($path['bottleneck'] !== null) {
             $index = array_search($path['bottleneck'], array_column($path['steps'], 'key'), true);
@@ -196,15 +253,89 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
      * " (naik 20% dari minggu lalu)" or an empty string when there is nothing to compare.
      *
      * @param  array{change: int|null, previous: int, value: int}  $kpi
+     * @param  string  $before  Name of the previous range.
      */
-    private function changeText(array $kpi): string
+    private function changeText(array $kpi, string $before): string
     {
         return match (true) {
             $kpi['change'] === null => '',
-            $kpi['change'] > 0 => ' (naik '.$kpi['change'].'% dari minggu lalu)',
-            $kpi['change'] < 0 => ' (turun '.abs($kpi['change']).'% dari minggu lalu)',
-            default => ' (sama dengan minggu lalu)',
+            $kpi['change'] > 0 => ' (naik '.$kpi['change'].'% dari '.$before.')',
+            $kpi['change'] < 0 => ' (turun '.abs($kpi['change']).'% dari '.$before.')',
+            default => ' (sama dengan '.$before.')',
         };
+    }
+
+    /**
+     * Trend buckets inside the range, oldest first: per day up to 14 days, per 7 days up to 98 days, else per
+     * 30 days, at most 14 buckets counted back from the last date (the oldest one may start before $from).
+     *
+     * @return list<array{label: string, start: CarbonImmutable, end: CarbonImmutable}>
+     */
+    private function buckets(string $from, string $to): array
+    {
+        $days = $this->days($from, $to);
+        $size = match (true) {
+            $days <= 14 => 1,
+            $days <= 98 => 7,
+            default => 30,
+        };
+        $count = min(self::MAX_BUCKETS, (int) ceil($days / $size));
+        $last = CarbonImmutable::parse($to, self::TIMEZONE);
+        $buckets = [];
+
+        for ($back = $count - 1; $back >= 0; $back--) {
+            $last_day = $last->subDays($back * $size);
+            $first_day = $last_day->subDays($size - 1);
+            $buckets[] = [
+                'label' => match ($size) {
+                    1 => $last_day->format('j/n'),
+                    7 => $first_day->format('j/n'),
+                    default => $first_day->format('j/n').'–'.$last_day->format('j/n'),
+                },
+                'start' => $this->startOf($first_day->toDateString()),
+                'end' => $this->endOf($last_day->toDateString()),
+            ];
+        }
+
+        return $buckets;
+    }
+
+    /**
+     * Number of days from $from to $to, both included.
+     */
+    private function days(string $from, string $to): int
+    {
+        return (int) CarbonImmutable::parse($from, self::TIMEZONE)->diffInDays(CarbonImmutable::parse($to, self::TIMEZONE)) + 1;
+    }
+
+    /**
+     * Start of a WIB date, in UTC like the stored timestamps.
+     */
+    private function startOf(string $date): CarbonImmutable
+    {
+        return CarbonImmutable::parse($date, self::TIMEZONE)->startOfDay()->utc();
+    }
+
+    /**
+     * End of a WIB date (or now, for today), in UTC like the stored timestamps.
+     */
+    private function endOf(string $date): CarbonImmutable
+    {
+        return min(CarbonImmutable::parse($date, self::TIMEZONE)->endOfDay()->utc(), CarbonImmutable::now()->utc());
+    }
+
+    /**
+     * The date when $value is a real Y-m-d date, else null.
+     */
+    private function validDate(?string $value): ?string
+    {
+        if ($value === null || preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) !== 1) {
+            return null;
+        }
+
+        [$year, $month, $day] = array_map('intval', explode('-', $value));
+
+        return checkdate($month, $day, $year) ? $value : null;
     }
 
     /**
