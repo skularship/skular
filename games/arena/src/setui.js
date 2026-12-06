@@ -19,7 +19,7 @@ const pct = v => Math.round(v * 100) + '%';
 function skillName(i) { const P = G.player, hid = P ? P.hid : 'sentra'; const sk = HEROES[hid].sk[i]; return `${['Skill 1', 'Skill 2', 'Skill 3', 'Ultimate'][i]}${sk ? ' · ' + sk.n : ''}`; }
 function rows() {
   if (tab === 'dasar') return [
-    seg('quality', 'Kualitas grafis', [['hemat', 'Hemat'], ['seimbang', 'Seimbang'], ['tinggi', 'Tinggi']], 'Hemat: tanpa bayangan dan resolusi lebih rendah, cocok untuk HP lama. Seimbang: pilihan bawaan. Tinggi: peta seperti Seimbang, efek skill dan karakter maksimal (partikel lebih banyak, kilatan lebih terang, bayangan hero lebih tajam).'),
+    seg('quality', 'Kualitas grafis', [['ringan', 'Sangat ringan'], ['hemat', 'Hemat'], ['seimbang', 'Seimbang'], ['tinggi', 'Tinggi']], 'Sangat ringan: bawaan di HP, resolusi rendah tanpa bayangan dan efek kecil, paling lancar dan hemat baterai. Hemat: tanpa bayangan dan resolusi lebih rendah, cocok untuk HP lama. Seimbang: pilihan bawaan. Tinggi: peta seperti Seimbang, efek skill dan karakter maksimal (partikel lebih banyak, kilatan lebih terang, bayangan hero lebih tajam).'),
     seg('fpsCap', 'Batas FPS', [[30, '30'], [60, '60']], '30 FPS menghemat baterai dan panas HP. 60 FPS lebih halus.'),
     tog('showFps', 'Tampilkan FPS', 'Angka FPS kecil di pojok kiri atas saat main.'),
   ];

@@ -21,8 +21,8 @@ import { setListener, initAudio, SFX, ambient, announce } from './audio.js';
 import { trackMatch, pendingMatch, restoreMatch, askResume, clearMatch } from './resume.js';
 
 buildNav();
-W.onQuality = q => { setFxScale(q === 'tinggi' ? 1.5 : q === 'hemat' ? 0.7 : 1); setLightK(q === 'tinggi' ? 1.35 : 1); W.fxLow = false; };
-initWorld(document.getElementById('cv')); applyQuality(S.quality);
+W.onQuality = q => { setFxScale(q === 'tinggi' ? 1.5 : q === 'ringan' ? 0.4 : q === 'hemat' ? 0.7 : 1); setLightK(q === 'tinggi' ? 1.35 : 1); W.fxLow = false; };
+initWorld(document.getElementById('cv'), S.quality === 'ringan'); applyQuality(S.quality);
 initFx(); initRender(); initIndicators();
 // Model Meshy/Mixamo dimuat dulu (kalau ada), baru potret dan menu dibuat.
 const bootEl = document.getElementById('boot');

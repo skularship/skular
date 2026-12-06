@@ -64,6 +64,11 @@ function load() {
   try { s = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { s = {}; }
   const out = { ...DEFAULTS, ...s, keys: { ...DEFAULTS.keys, ...(s.keys || {}) } };
   if (!Array.isArray(out.castMode)) out.castMode = [...DEFAULTS.castMode];
+  // Revisi 2026-12-06 (Farhan): di HP grafis bawaan "Sangat ringan"; sekali saja, setelah itu pilihan pemain dipakai.
+  if (!out.gfxPhoneV2) {
+    out.gfxPhoneV2 = true;
+    if (matchMedia('(hover: none) and (pointer: coarse)').matches) out.quality = 'ringan';
+  }
   while (out.castMode.length < 4) out.castMode.push(out.castMode[out.castMode.length - 1] || 'quick');
   return out;
 }

@@ -14,8 +14,9 @@ import { S as SET } from './settings.js';
 export const W = { cam: { free: false, hold: false, x: 0, z: 0, zoom: 1 }, renderer: null, scene: null, camera: null, camT: new THREE.Vector3(), shake: 0, bushMeshes: [], water: null, quality: 1, dprCap: 2, composer: null, bloom: null, sun: null, post: false, dpr: 1, pxBudget: 2.4e6 };
 export const RAMP = toonRamp();
 
-export function initWorld(canvas) {
-  const r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+export function initWorld(canvas, light = false) {
+  // Sangat ringan: tanpa MSAA (paling berat di GPU HP).
+  const r = new THREE.WebGLRenderer({ canvas, antialias: !light, powerPreference: 'high-performance' });
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
@@ -50,12 +51,15 @@ export function setPost(on) {
     comp.addPass(new OutputPass()); W.composer = comp; resize();
   }
 }
-// Kualitas dari Pengaturan > Dasar: Hemat (tanpa bayangan, piksel sedikit), Seimbang, Tinggi (piksel penuh + bloom).
+// Kualitas dari Pengaturan > Dasar: Sangat ringan (bawaan HP: piksel paling sedikit, tanpa bayangan, efek kecil),
+// Hemat (tanpa bayangan, piksel sedikit), Seimbang, Tinggi (piksel penuh + efek maksimal).
 export function applyQuality(q) {
-  const shadows = q !== 'hemat';
-  // Tinggi = peta seperti Seimbang (tanpa bloom layar penuh yang berat), efek hero & skill maksimal, bayangan hero lebih tajam
-  W.pxBudget = q === 'hemat' ? 1.1e6 : q === 'tinggi' ? 2.8e6 : 2.4e6; W.dprCap = q === 'hemat' ? 1.25 : 2;
+  const light = q === 'ringan';
+  const shadows = q !== 'hemat' && !light;
+  W.pxBudget = light ? 0.55e6 : q === 'hemat' ? 1.1e6 : q === 'tinggi' ? 2.8e6 : 2.4e6;
+  W.dprCap = light ? 1 : q === 'hemat' ? 1.25 : 2;
   W.fxHigh = q === 'tinggi'; W.onQuality && W.onQuality(q);
+  if (W.scene) { W.scene.environmentIntensity = light ? 0 : 0.32; }
   const ms = q === 'tinggi' ? 2048 : 1024; if (W.sun && W.sun.shadow.mapSize.x !== ms) { W.sun.shadow.mapSize.set(ms, ms); if (W.sun.shadow.map) { W.sun.shadow.map.dispose(); W.sun.shadow.map = null; } }
   if (W.renderer.shadowMap.enabled !== shadows) { W.renderer.shadowMap.enabled = shadows; W.sun.castShadow = shadows; W.scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); }
   setPost(false); resize();
