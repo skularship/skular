@@ -21,7 +21,7 @@ use Livewire\Component;
 /**
  * Settings page for password, passkeys and two-factor authentication.
  */
-#[Title('Security settings')]
+#[Title('Keamanan akun')]
 class Security extends Component
 {
     use PasswordValidationRules;

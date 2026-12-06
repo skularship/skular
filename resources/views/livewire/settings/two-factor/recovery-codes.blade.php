@@ -7,10 +7,10 @@
     <div class="px-6 space-y-2">
         <div class="flex items-center gap-2">
             <x-icons.app-icon name="lock-closed" class="size-4" />
-            <x-display.heading size="lg" level="3">{{ __('2FA recovery codes') }}</x-display.heading>
+            <x-display.heading size="lg" level="3">{{ __('Kode pemulihan 2FA') }}</x-display.heading>
         </div>
         <x-display.text variant="subtle">
-            {{ __('Recovery codes let you regain access if you lose your 2FA device. Store them in a secure password manager.') }}
+            {{ __('Kode pemulihan membantumu masuk lagi kalau perangkat 2FA hilang. Simpan di pengelola kata sandi yang aman.') }}
         </x-display.text>
     </div>
 
@@ -24,7 +24,7 @@
                 aria-expanded="false"
                 aria-controls="recovery-codes-section"
             >
-                {{ __('View recovery codes') }}
+                {{ __('Lihat kode pemulihan') }}
             </x-actions.button>
 
             <x-actions.button
@@ -35,7 +35,7 @@
                 aria-expanded="true"
                 aria-controls="recovery-codes-section"
             >
-                {{ __('Hide recovery codes') }}
+                {{ __('Sembunyikan kode pemulihan') }}
             </x-actions.button>
 
             @if (filled($recoveryCodes))
@@ -45,7 +45,7 @@
                     variant="filled"
                     wire:click="regenerateRecoveryCodes"
                 >
-                    {{ __('Regenerate codes') }}
+                    {{ __('Buat ulang kode') }}
                 </x-actions.button>
             @endif
         </div>
@@ -66,7 +66,7 @@
                     <div
                         class="grid gap-1 p-4 font-mono text-sm rounded-lg bg-zinc-100"
                         role="list"
-                        aria-label="{{ __('Recovery codes') }}"
+                        aria-label="{{ __('Kode pemulihan') }}"
                     >
                         @foreach($recoveryCodes as $code)
                             <div
@@ -79,7 +79,7 @@
                         @endforeach
                     </div>
                     <x-display.text variant="subtle" class="text-xs">
-                        {{ __('Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.') }}
+                        {{ __('Tiap kode pemulihan hanya bisa dipakai sekali. Butuh lagi? Ketuk Buat ulang kode di atas.') }}
                     </x-display.text>
                 @endif
             </div>

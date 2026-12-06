@@ -1,38 +1,36 @@
 {{-- Two-column layout of the settings pages (navigation + content slot). --}}
 <div class="flex items-start max-md:flex-col">
     <div class="w-full pb-4 md:me-10 md:w-[220px]">
-        <nav aria-label="{{ __('Settings') }}" class="flex flex-col">
+        <nav aria-label="{{ __('Akun dan keamanan') }}" class="flex gap-1.5 rounded-2xl border-2 border-brand-line bg-white p-1.5 md:flex-col md:gap-0.5">
             <a
                 href="{{ route('profile.edit') }}"
                 wire:navigate
                 @class([
-                    'my-px flex h-10 w-full items-center gap-3 rounded-lg px-3 py-0 text-start text-sm font-medium lg:h-8',
-                    'bg-zinc-800/[4%] text-[var(--color-accent-content)]' => request()->routeIs('profile.edit'),
-                    'text-zinc-500 hover:bg-zinc-800/[4%] hover:text-zinc-800' => ! request()->routeIs('profile.edit'),
+                    'flex min-h-10 flex-1 items-center justify-center gap-3 rounded-xl px-3 py-0 font-display text-sm font-bold transition md:flex-none md:justify-start',
+                    'bg-brand-gold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]' => request()->routeIs('profile.edit'),
+                    'text-zinc-600 hover:bg-brand-cream hover:text-brand-teal' => ! request()->routeIs('profile.edit'),
                 ])
             >
-                {{ __('Profile') }}
+                {{ __('Profil') }}
             </a>
 
             <a
                 href="{{ route('security.edit') }}"
                 wire:navigate
                 @class([
-                    'my-px flex h-10 w-full items-center gap-3 rounded-lg px-3 py-0 text-start text-sm font-medium lg:h-8',
-                    'bg-zinc-800/[4%] text-[var(--color-accent-content)]' => request()->routeIs('security.edit'),
-                    'text-zinc-500 hover:bg-zinc-800/[4%] hover:text-zinc-800' => ! request()->routeIs('security.edit'),
+                    'flex min-h-10 flex-1 items-center justify-center gap-3 rounded-xl px-3 py-0 font-display text-sm font-bold transition md:flex-none md:justify-start',
+                    'bg-brand-gold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]' => request()->routeIs('security.edit'),
+                    'text-zinc-600 hover:bg-brand-cream hover:text-brand-teal' => ! request()->routeIs('security.edit'),
                 ])
             >
-                {{ __('Security') }}
+                {{ __('Keamanan') }}
             </a>
         </nav>
     </div>
 
-    <hr class="w-full border-t border-zinc-200 md:hidden" />
-
     <div class="flex-1 self-stretch max-md:pt-6">
-        <x-display.heading>{{ $heading ?? '' }}</x-display.heading>
-        <x-display.subheading>{{ $subheading ?? '' }}</x-display.subheading>
+        <h2 class="text-lg font-black text-brand-ink">{{ $heading ?? '' }}</h2>
+        <p class="text-sm text-zinc-500">{{ $subheading ?? '' }}</p>
 
         <div class="mt-5 w-full max-w-lg">
             {{ $slot }}

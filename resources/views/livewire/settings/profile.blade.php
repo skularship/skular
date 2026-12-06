@@ -2,11 +2,11 @@
 <section class="w-full">
     @include('partials.settings-heading')
 
-    <x-display.heading level="2" class="sr-only">{{ __('Profile settings') }}</x-display.heading>
+    <x-display.heading level="2" class="sr-only">{{ __('Pengaturan profil') }}</x-display.heading>
 
-    <x-settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
+    <x-settings.layout :heading="__('Profil')" :subheading="__('Ubah nama dan alamat email')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
-            <x-forms.input wire:model="name" :label="__('Name')" type="text" required autofocus autocomplete="name" />
+            <x-forms.input wire:model="name" :label="__('Nama')" type="text" required autofocus autocomplete="name" />
 
             <div>
                 <x-forms.input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
@@ -14,10 +14,10 @@
                 @if ($this->hasUnverifiedEmail)
                     <div>
                         <x-display.text class="mt-4">
-                            {{ __('Your email address is unverified.') }}
+                            {{ __('Alamat emailmu belum diverifikasi.') }}
 
                             <x-actions.link class="text-sm cursor-pointer" wire:click.prevent="resendVerificationNotification">
-                                {{ __('Click here to re-send the verification email.') }}
+                                {{ __('Ketuk di sini untuk kirim ulang email verifikasi.') }}
                             </x-actions.link>
                         </x-display.text>
 
@@ -26,7 +26,7 @@
             </div>
 
             <div class="flex items-center gap-4">
-                <x-actions.button type="submit">{{ __('Save') }}</x-actions.button>
+                <x-actions.button type="submit">{{ __('Simpan') }}</x-actions.button>
             </div>
         </form>
 

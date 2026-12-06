@@ -2,13 +2,13 @@
 <section class="w-full">
     @include('partials.settings-heading')
 
-    <x-display.heading level="2" class="sr-only">{{ __('Security settings') }}</x-display.heading>
+    <x-display.heading level="2" class="sr-only">{{ __('Pengaturan keamanan') }}</x-display.heading>
 
-    <x-settings.layout :heading="__('Update password')" :subheading="__('Ensure your account is using a long, random password to stay secure')">
+    <x-settings.layout :heading="__('Ganti kata sandi')" :subheading="__('Pakai kata sandi yang panjang dan acak biar akunmu aman')">
         <form method="POST" wire:submit="updatePassword" class="mt-6 space-y-6">
             <x-forms.input
                 wire:model="current_password"
-                :label="__('Current password')"
+                :label="__('Kata sandi sekarang')"
                 type="password"
                 required
                 autocomplete="current-password"
@@ -16,7 +16,7 @@
             />
             <x-forms.input
                 wire:model="password"
-                :label="__('New password')"
+                :label="__('Kata sandi baru')"
                 type="password"
                 required
                 autocomplete="new-password"
@@ -25,7 +25,7 @@
             />
             <x-forms.input
                 wire:model="password_confirmation"
-                :label="__('Confirm password')"
+                :label="__('Ulangi kata sandi')"
                 type="password"
                 required
                 autocomplete="new-password"
@@ -34,25 +34,25 @@
             />
 
             <div class="flex items-center gap-4">
-                <x-actions.button type="submit" data-test="update-password-button">{{ __('Save') }}</x-actions.button>
+                <x-actions.button type="submit" data-test="update-password-button">{{ __('Simpan') }}</x-actions.button>
             </div>
         </form>
 
         @if ($canManageTwoFactor)
             <section class="mt-12">
-                <x-display.heading>{{ __('Two-factor authentication') }}</x-display.heading>
-                <x-display.subheading>{{ __('Manage your two-factor authentication settings') }}</x-display.subheading>
+                <x-display.heading>{{ __('Verifikasi dua langkah') }}</x-display.heading>
+                <x-display.subheading>{{ __('Atur verifikasi dua langkah') }}</x-display.subheading>
 
                 <div class="flex flex-col w-full mx-auto space-y-6 text-sm" wire:cloak>
                     @if ($twoFactorEnabled)
                         <div class="space-y-4">
                             <x-display.text>
-                                {{ __('You will be prompted for a secure, random pin during login, which you can retrieve from the TOTP-supported application on your phone.') }}
+                                {{ __('Kamu akan diminta PIN acak saat masuk, dari aplikasi autentikator (TOTP) di HP-mu.') }}
                             </x-display.text>
 
                             <div class="flex justify-start">
                                 <x-actions.button variant="danger" wire:click="disable">
-                                    {{ __('Disable 2FA') }}
+                                    {{ __('Matikan 2FA') }}
                                 </x-actions.button>
                             </div>
 
@@ -61,11 +61,11 @@
                     @else
                         <div class="space-y-4">
                             <x-display.text variant="subtle">
-                                {{ __('When you enable two-factor authentication, you will be prompted for a secure pin during login. This pin can be retrieved from a TOTP-supported application on your phone.') }}
+                                {{ __('Setelah verifikasi dua langkah aktif, kamu akan diminta PIN saat masuk. PIN-nya dari aplikasi autentikator (TOTP) di HP-mu.') }}
                             </x-display.text>
 
                             <x-actions.button variant="primary" wire:click="enable">
-                                {{ __('Enable 2FA') }}
+                                {{ __('Aktifkan 2FA') }}
                             </x-actions.button>
                         </div>
                     @endif
@@ -116,7 +116,7 @@
                                 <x-forms.otp
                                     model="code"
                                     :length="6"
-                                    label="{{ __('OTP Code') }}"
+                                    label="{{ __('Kode OTP') }}"
                                     class="mx-auto"
                                 />
                             </div>
@@ -127,7 +127,7 @@
                                     class="flex-1"
                                     wire:click="resetVerification"
                                 >
-                                    {{ __('Back') }}
+                                    {{ __('Kembali') }}
                                 </x-actions.button>
 
                                 <x-actions.button
@@ -136,7 +136,7 @@
                                     wire:click="confirmTwoFactor"
                                     x-bind:disabled="$wire.code.length < 6"
                                 >
-                                    {{ __('Confirm') }}
+                                    {{ __('Konfirmasi') }}
                                 </x-actions.button>
                             </div>
                         </div>
@@ -176,7 +176,7 @@
                             <div class="relative flex items-center justify-center w-full">
                                 <div class="absolute inset-0 w-full h-px top-1/2 bg-stone-200"></div>
                                 <span class="relative px-2 text-sm bg-white text-stone-600">
-                                    {{ __('or, enter the code manually') }}
+                                    {{ __('atau, masukkan kodenya manual') }}
                                 </span>
                             </div>
 
@@ -233,7 +233,7 @@
         @if ($canManagePasskeys)
             <section class="mt-12">
                 <x-display.heading>{{ __('Passkeys') }}</x-display.heading>
-                <x-display.subheading>{{ __('Manage your passkeys for passwordless sign-in') }}</x-display.subheading>
+                <x-display.subheading>{{ __('Atur passkey untuk masuk tanpa kata sandi') }}</x-display.subheading>
 
                 <div class="mt-6 flex flex-col w-full mx-auto space-y-6 text-sm" wire:cloak>
                     <div class="border rounded-lg border-zinc-200 overflow-hidden">
@@ -266,7 +266,7 @@
                                     icon="trash"
                                     wire:click="confirmDelete({{ $passkey['id'] }})"
                                     class="text-red-500 hover:text-red-600 hover:bg-red-50"
-                                    aria-label="{{ __('Delete passkey') }}"
+                                    aria-label="{{ __('Hapus passkey') }}"
                                 />
                             </div>
                         @empty
@@ -274,8 +274,8 @@
                                 :contained="false"
                                 size="sm"
                                 icon="key"
-                                :title="__('No passkeys yet')"
-                                :description="__('Add a passkey to sign in without a password')"
+                                :title="__('Belum ada passkey')"
+                                :description="__('Tambah passkey untuk masuk tanpa kata sandi')"
                             />
                         @endforelse
                     </div>
@@ -294,7 +294,7 @@
     >
         <div class="space-y-6">
             <div class="space-y-2">
-                <x-display.heading size="lg">{{ __('Remove passkey') }}</x-display.heading>
+                <x-display.heading size="lg">{{ __('Hapus passkey') }}</x-display.heading>
                 <x-display.text>
                     {{ __('Are you sure you want to remove the passkey ":name"? You will no longer be able to use it to sign in.', ['name' => $deletingPasskeyName]) }}
                 </x-display.text>
@@ -302,10 +302,10 @@
 
             <div class="flex gap-3 justify-end">
                 <x-actions.button variant="outline" x-on:click="close()">
-                    {{ __('Cancel') }}
+                    {{ __('Batal') }}
                 </x-actions.button>
                 <x-actions.button variant="danger" wire:click="deletePasskey">
-                    {{ __('Remove passkey') }}
+                    {{ __('Hapus passkey') }}
                 </x-actions.button>
             </div>
         </div>

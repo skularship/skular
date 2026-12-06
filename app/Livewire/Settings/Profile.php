@@ -12,7 +12,7 @@ use Livewire\Component;
 /**
  * Settings page for name/email and email verification (route profile.edit).
  */
-#[Title('Profile settings')]
+#[Title('Profil akun')]
 class Profile extends Component
 {
     use ProfileValidationRules;

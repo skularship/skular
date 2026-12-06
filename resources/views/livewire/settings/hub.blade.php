@@ -47,5 +47,4 @@
         </x-actions.button>
     </form>
 
-    <x-legal.links class="justify-center gap-x-3 gap-y-1 text-xs" link-class="text-zinc-500 hover:text-brand-teal" />
 </div>

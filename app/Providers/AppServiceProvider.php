@@ -461,6 +461,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::use(CarbonImmutable::class);
 
+        // QC mobile 2026-12-06: the UI is Indonesian, so translatedFormat()/diffForHumans() read "Des", "Desember",
+        // "2 minggu lagi" instead of English month names. APP_LOCALE itself stays as configured (AGENTS.md).
+        Date::setLocale('id');
+
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
         );
