@@ -12,7 +12,7 @@
 
         {{ $slot }}
 
-        <x-legal.links class="pointer-events-auto fixed end-2 bottom-1 z-40 gap-x-2 text-[9px] opacity-40 hover:opacity-90" link-class="text-white/80 hover:text-white" />
+        <x-legal.links data-game-legal class="pointer-events-auto fixed end-2 bottom-1 z-40 gap-x-2 text-[9px] opacity-40 hover:opacity-90" link-class="text-white/80 hover:text-white" />
 
         @persist('toast')
             @include('partials.toast')

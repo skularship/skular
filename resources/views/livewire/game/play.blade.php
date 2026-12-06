@@ -2,6 +2,7 @@
 <div
     class="fixed inset-0 bg-navy"
     data-game-root
+    x-effect="open ? (document.documentElement.dataset.gameMenu = '1') : delete document.documentElement.dataset.gameMenu"
     data-test="arcade-page-{{ $slug }}"
     x-data="{
         open: false,
@@ -34,7 +35,7 @@
         x-on:load="$el.focus()"
     ></iframe>
 
-    @include('partials.game-landscape')
+    @include('partials.game-landscape', ['force_landscape' => $landscape])
 
     <div class="pointer-events-none fixed start-2 top-2 z-30 flex items-start gap-2 sm:start-3 sm:top-3">
         <button

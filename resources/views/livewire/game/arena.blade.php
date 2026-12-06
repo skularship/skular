@@ -6,6 +6,7 @@
 <div
     class="fixed inset-0 bg-navy"
     data-game-root
+    x-effect="open ? (document.documentElement.dataset.gameMenu = '1') : delete document.documentElement.dataset.gameMenu"
     data-test="arena-page"
     x-data="{
         open: true,

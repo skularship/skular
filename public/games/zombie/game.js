@@ -64,7 +64,7 @@
     }
 
     function resize() {
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        DPR = window.SkularArcade?.gfx ? window.SkularArcade.gfx.maxDpr() : Math.min(window.devicePixelRatio || 1, 2);
         W = window.innerWidth;
         H = window.innerHeight;
         canvas.width = Math.floor(W * DPR);

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Skular Bird</title>
-    <link rel="stylesheet" href="/games/shared/arcade.css?v=20261205" />
+    <link rel="stylesheet" href="/games/shared/arcade.css?v=20261206" />
 </head>
 <body>
     <canvas id="game-canvas"></canvas>
@@ -16,9 +16,10 @@
             <span class="arc-pill" id="hud-best" style="color:#ffd166">🏆 0</span>
         </div>
         <div class="arc-hud__group">
-            <button type="button" class="arc-btn arc-btn--icon" id="btn-shop">🛒 Toko</button>
-            <button type="button" class="arc-btn arc-btn--icon" id="btn-lb">🏆 Top 10</button>
-            <button type="button" class="arc-btn arc-btn--icon" id="btn-mute">🔊</button>
+            <button type="button" class="arc-btn arc-btn--icon" id="btn-shop" aria-label="Toko">🛒<span class="arc-lbl">Toko</span></button>
+            <button type="button" class="arc-btn arc-btn--icon" id="btn-lb" aria-label="Top 10">🏆<span class="arc-lbl">Top 10</span></button>
+            <button type="button" class="arc-btn arc-btn--icon" id="btn-mute" aria-label="Suara">🔊</button>
+            <button type="button" class="arc-btn arc-btn--icon" id="btn-gfx" aria-label="Grafik">⚙️<span class="arc-lbl" data-gfx-label>Grafik</span></button>
         </div>
     </div>
 
@@ -79,7 +80,7 @@
         </div>
     </div>
 
-    <script src="/games/shared/arcade-sdk.js?v=20261205"></script>
-    <script src="/games/bird/game.js?v=20261205"></script>
+    <script src="/games/shared/arcade-sdk.js?v=20261206"></script>
+    <script src="/games/bird/game.js?v=20261206"></script>
 </body>
 </html>

@@ -3,8 +3,62 @@
  * - Server-synced universal Diamond wallet, persistent inventory, weekly leaderboard, and fast quiz bank
  * - Zero-file Web Audio arcade synth SFX engine
  * - Reusable glossy Shop, Leaderboard, Quiz Revive / Overdrive, and Game Over UI modals
+ * - Graphics level (revisi 2026-12-06, Farhan): "Ringan" by default on phones (1x pixels, no canvas glow),
+ *   "Sedang" or "Tinggi" from the HUD button; stored per device (localStorage skular.arcade.gfx).
  */
 window.SkularArcade = (function () {
+    const GFX_LEVELS = ['ringan', 'sedang', 'tinggi'];
+    const GFX_LABELS = { ringan: 'Ringan', sedang: 'Sedang', tinggi: 'Tinggi' };
+    const GFX_DPR = { ringan: 1, sedang: 1.5, tinggi: 2 };
+    let gfxLevel = 'tinggi';
+    try {
+        const saved = localStorage.getItem('skular.arcade.gfx');
+        const phone = window.matchMedia('(pointer: coarse)').matches;
+        gfxLevel = GFX_LEVELS.includes(saved) ? saved : (phone ? 'ringan' : 'tinggi');
+    } catch {}
+
+    // Ringan: canvas glow (shadowBlur) is the most expensive 2D effect on phones, so it is ignored.
+    try {
+        const proto = CanvasRenderingContext2D.prototype;
+        const blur = Object.getOwnPropertyDescriptor(proto, 'shadowBlur');
+        if (blur && blur.set) {
+            Object.defineProperty(proto, 'shadowBlur', {
+                configurable: true,
+                get() { return blur.get.call(this); },
+                set(value) { blur.set.call(this, gfxLevel === 'ringan' ? 0 : value); },
+            });
+        }
+    } catch {}
+
+    const gfx = {
+        level: () => gfxLevel,
+        label: () => GFX_LABELS[gfxLevel],
+        maxDpr: () => Math.min(window.devicePixelRatio || 1, GFX_DPR[gfxLevel]),
+        cycle() {
+            gfxLevel = GFX_LEVELS[(GFX_LEVELS.indexOf(gfxLevel) + 1) % GFX_LEVELS.length];
+            try { localStorage.setItem('skular.arcade.gfx', gfxLevel); } catch {}
+            window.dispatchEvent(new Event('resize'));
+            return gfxLevel;
+        },
+    };
+
+    function bindGfxButton() {
+        const button = document.getElementById('btn-gfx');
+        if (!button) return;
+        const paint = () => {
+            const label = button.querySelector('[data-gfx-label]');
+            if (label) label.textContent = gfx.label();
+            button.title = 'Grafik: ' + gfx.label();
+        };
+        paint();
+        button.addEventListener('click', () => { gfx.cycle(); paint(); });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindGfxButton);
+    } else {
+        bindGfxButton();
+    }
+
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let ctx = null;
     let muted = false;
@@ -792,5 +846,5 @@ window.SkularArcade = (function () {
         };
     }
 
-    return { create, sfx, drawText: drawGameText };
+    return { create, sfx, gfx, drawText: drawGameText };
 })();

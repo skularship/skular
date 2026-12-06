@@ -4517,3 +4517,11 @@ html[data-force-landscape] body {
 html {
     touch-action: manipulation;
 }
+
+/* Phones (QC 2026-12-06): the small legal links of the full-screen game layout sat on the game ground and caught
+   taps; they show while the game menu (top-left) is open. */
+@media (pointer: coarse) {
+    html:not([data-game-menu]) [data-game-legal] {
+        display: none;
+    }
+}

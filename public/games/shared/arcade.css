@@ -492,3 +492,36 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
     .arc-countdown.pop { animation: none; }
 }
+
+/* Revisi 2026-12-06 (QC HP): the HUD stays on one row on phones: icon-only buttons, smaller pills, and the live
+   score sits below the HUD instead of under its buttons. */
+.arc-lbl {
+    margin-inline-start: 4px;
+}
+.arc-hud__group {
+    min-width: 0;
+}
+@media (max-width: 560px) {
+    .arc-hud {
+        left: 56px;
+        right: 8px;
+        top: max(8px, env(safe-area-inset-top));
+        gap: 6px;
+    }
+    .arc-hud__group {
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+    .arc-pill,
+    .arc-btn--icon {
+        height: 32px;
+        padding: 0 9px;
+        font-size: 13px;
+    }
+    .arc-btn--icon .arc-lbl {
+        display: none;
+    }
+    .arc-score-banner {
+        top: calc(max(8px, env(safe-area-inset-top)) + 46px);
+    }
+}

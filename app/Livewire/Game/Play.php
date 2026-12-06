@@ -42,6 +42,7 @@ class Play extends Component
         return view('livewire.game.play', [
             'title' => $title,
             'asset_path' => (string) ($config['asset_path'] ?? ''),
+            'landscape' => (bool) ($config['landscape'] ?? false),
             'state' => $arcade->state($user, $this->slug),
         ])->title($title);
     }

@@ -84,6 +84,8 @@ return [
 
         'skular-run' => [
             'slug' => 'skular-run',
+            // Revisi 2026-12-06: side-scrolling, always played landscape on phones (partials/game-landscape).
+            'landscape' => true,
             'title' => 'Skular Run',
             'genre' => '3D Parkour Runner',
             'tagline' => 'Lari tanpa henti di lintasan langit 3 jalur, lompati kereta kampus, dan tembus gerbang Quiz Turbo!',
@@ -159,6 +161,8 @@ return [
 
         'skular-vs-zombie' => [
             'slug' => 'skular-vs-zombie',
+            // Revisi 2026-12-06: lane defense, always played landscape on phones.
+            'landscape' => true,
             'title' => 'Skular vs Zombie',
             'genre' => 'Plants vs Zombies Defense',
             'tagline' => 'Tanam Bunga Surya, Pea Scholar, Tembok Buku, Frost Pea & Bom Ceri di 5 jalur kampus untuk menahan gelombang zombie!',
