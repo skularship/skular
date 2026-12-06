@@ -88,6 +88,7 @@ return [
 
     'templates' => [
         'umum' => [
+            'cara_daftar' => 'Gimana cara daftar beasiswa pakai Skular?',
             'buat_apa' => 'Halaman ini buat apa ya?',
             'mulai' => 'Aku harus mulai dari mana di sini?',
             'tips' => 'Kasih tips biar cepat beres dong',

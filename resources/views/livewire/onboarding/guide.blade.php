@@ -13,6 +13,11 @@
         :description="__('Alur persiapanmu, dari awal sampai hasil.')"
     />
 
+    {{-- Revisi 2026-12-06 malam: the whole idea in one picture before the per-page cards. --}}
+    <x-ui.card class="flex flex-col gap-4">
+        <x-guide.how-it-works />
+    </x-ui.card>
+
     <ol class="relative flex flex-col gap-4" data-test="guide-stages">
         @foreach ($stages as $stage)
             @php $tour = $stage['tour']; @endphp

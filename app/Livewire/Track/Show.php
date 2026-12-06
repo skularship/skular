@@ -205,6 +205,7 @@ class Show extends Component
             $scholarship->requires_language_test && blank($application->test_score) => ['next_url' => route('jalur.tes', $application), 'next_label' => __('Lanjut: siapkan skor bahasa')],
             $scholarship->requires_interview && $l3a_done && $interview_percent < 100 => ['next_url' => route('journey.question', ['key' => 'wawancara.perkenalan']), 'next_label' => __('Lanjut: latihan wawancara')],
             $scholarship->requires_interview && ! $l3a_done => ['next_url' => route('journey.index'), 'next_label' => __('Lanjut: isi Arah dulu')],
+            $application->exported_at === null => ['next_url' => route('jalur.paket', $application), 'next_label' => __('Lanjut: ambil Paket Daftar')],
             default => ['next_url' => null, 'next_label' => __('Semua siap, gas submit!')],
         };
     }

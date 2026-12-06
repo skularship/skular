@@ -49,6 +49,7 @@ use App\Livewire\Settings\Hub as SettingsHub;
 use App\Livewire\Support\Help;
 use App\Livewire\Track\Berkas as TrackBerkas;
 use App\Livewire\Track\Essay as TrackEssay;
+use App\Livewire\Track\Package as TrackPackage;
 use App\Livewire\Track\Show as TrackShow;
 use App\Livewire\Track\Test as TrackTest;
 use App\Livewire\Tryout\Index as TryoutIndex;
@@ -133,6 +134,7 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('jalur/{application}/berkas', TrackBerkas::class)->name('jalur.berkas');
         Route::livewire('jalur/{application}/esai', TrackEssay::class)->name('jalur.esai');
         Route::livewire('jalur/{application}/tes', TrackTest::class)->name('jalur.tes');
+        Route::livewire('jalur/{application}/paket', TrackPackage::class)->name('jalur.paket');
         // The old module curriculum (Daftar modul, Latihan) is retired (revisi 2026-12-04): old links land on Daftar.
         Route::redirect('roadmap', '/dashboard')->name('roadmap.show');
         Route::livewire('modules/{module}', ModulePlayer::class)->name('modules.show');

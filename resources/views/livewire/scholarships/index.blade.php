@@ -106,6 +106,22 @@
                 @endif
             </button>
 
+            {{-- "Cara daftar" (revisi 2026-12-06 malam): the six-stop flow in a sheet. --}}
+            <div x-data="{ how: false }" class="contents">
+                <button type="button" x-on:click="how = true" class="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3.5 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="select" data-test="open-how">
+                    <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar') }}
+                </button>
+                <template x-teleport="body">
+                    <div x-show="how" x-cloak x-on:keydown.escape.window="how = false" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="{{ __('Cara daftar beasiswa pakai Skular') }}">
+                        <div class="absolute inset-0 bg-brand-ink/45" x-show="how" x-transition.opacity x-on:click="how = false"></div>
+                        <div x-show="how" x-transition class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-t-[26px] bg-white p-6 shadow-xl sm:rounded-[26px]">
+                            <button type="button" x-on:click="how = false" class="absolute end-4 top-4 grid size-9 place-items-center rounded-xl text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Tutup') }}" data-sfx="back"><x-icons.app-icon name="x-mark" class="size-5" /></button>
+                            <x-guide.how-it-works />
+                        </div>
+                    </div>
+                </template>
+            </div>
+
             {{-- Kalender Beasiswa (masukan mentee 2026-12-06). --}}
             <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3.5 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="next" data-test="open-calendar">
                 <x-icons.app-icon name="calendar-days" class="size-4" />{{ __('Kalender') }}

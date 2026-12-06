@@ -196,6 +196,17 @@
         @if ($scholarship->verification_date)
             <p class="text-xs text-zinc-500">{{ __('Tanggal verifikasi: :date', ['date' => $scholarship->verification_date->translatedFormat('d M Y')]) }}</p>
         @endif
+        {{-- Revisi 2026-12-06 malam: the "Baca Syaratnya" step of the path, done with one tap here. --}}
+        @if ($application)
+            <div class="flex flex-wrap items-center gap-3 border-t border-brand-line pt-4" data-test="requirements-read">
+                @if ($application->requirements_read_at)
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 font-display text-sm font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" variant="s" class="size-4" />{{ __('Syarat sudah kamu baca') }}</span>
+                    <a href="#checklist-berkas" class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lanjut ke berkas') }}</a>
+                @else
+                    <x-actions.button type="button" wire:click="markRequirementsRead" icon="check" data-sfx="check" data-test="requirements-read-button">{{ __('Oke, aku sudah baca syaratnya') }}</x-actions.button>
+                @endif
+            </div>
+        @endif
     </x-ui.card>
 
 

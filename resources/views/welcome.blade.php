@@ -333,6 +333,14 @@
                 </div>
             </section>
 
+            {{-- 3a. "Cara daftar pakai Skular" (revisi 2026-12-06 malam): the whole flow as one picture, so visitors
+                 know Skular prepares them and they apply on the official site themselves. --}}
+            <section id="cara-daftar" class="scroll-mt-28 px-5 pb-16 sm:px-6 sm:pb-24" aria-label="{{ __('Cara daftar beasiswa pakai Skular') }}">
+                <div class="sk-card mx-auto max-w-5xl border-2 border-brand-line bg-white p-6 sm:p-8" x-data x-reveal:up>
+                    <x-guide.how-it-works />
+                </div>
+            </section>
+
             {{-- 3b. The implicit message: more doors knocked, more doors that can open. No pass-rate claim. --}}
             <section class="px-4 pb-16 sm:px-6 sm:pb-24" aria-labelledby="pintu-heading">
                 <div class="sk-grad-ocean mx-auto w-full max-w-6xl overflow-hidden rounded-[36px] px-6 py-12 text-center text-white sm:px-12 sm:py-16" x-data x-reveal:scale>

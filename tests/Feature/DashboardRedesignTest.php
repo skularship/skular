@@ -43,12 +43,12 @@ function answerSteps(User $user, array $steps): void
 /**
  * Leg states of a path keyed by leg key.
  *
- * @param  array{shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>}  $path
+ * @param  array{intro?: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>}  $path
  * @return array<string, string>
  */
 function legStates(array $path): array
 {
-    return collect([...$path['shared'], ...$path['special']])->pluck('state', 'key')->all();
+    return collect([...($path['intro'] ?? []), ...$path['shared'], ...$path['special']])->pluck('state', 'key')->all();
 }
 
 /**
@@ -60,18 +60,19 @@ function finishStories(User $user): void
     app(JourneyServiceInterface::class)->setChampions($user, JourneyExperience::query()->where('user_id', $user->id)->pluck('id')->take(3)->all());
 }
 
-test('a new mentee is asked to fill Profil Diri and starts at Langkah 1', function () {
+test('a new mentee is asked to fill Profil Diri and starts by picking a scholarship', function () {
     $fresh = User::factory()->create();
 
     $component = Livewire::actingAs($fresh)->test(Dashboard::class)
         ->assertSee('Kenalan dulu, biar beasiswanya pas')
         ->assertSee('Isi Profil Diri');
 
+    // Revisi 2026-12-06 malam: scholarship first; the story steps are only a preview until one is picked.
     expect(legStates($component->viewData('path')))->toBe([
-        'cerita' => 'current',
+        'pilih' => 'current',
+        'cerita' => 'locked',
         'nyambung' => 'locked',
         'mimpi' => 'locked',
-        'pilih' => 'open',
     ]);
 });
 
@@ -87,21 +88,23 @@ test('the path shows the three shared steps, the clouds and the steps of the cho
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
         ->set('show_all', true)
         ->assertSeeInOrder([
+            'Baca Syaratnya',
+            'Persiapkan Berkasnya',
             'Ceritain Pengalaman Kamu',
             'Jadikan Cerita yang Nyambung',
             'Kamu, Mau Jadi Apa?',
             'Khusus Beasiswa Jalan Lengkap',
-            'Persiapkan Berkasnya',
             'Tulis Esai',
             'Siapkan Skor Bahasamu',
             'Latihan Wawancara',
+            'Ambil Paket Daftarmu',
             'Catat Hasilnya',
         ])
         ->assertSeeHtml('data-test="daftar-path"')
         ->assertSeeHtml('data-test="path-clouds"');
 });
 
-test('a document-only scholarship skips the story steps and starts at Persiapkan Berkasnya', function () {
+test('a document-only scholarship skips the story steps and starts at Baca Syaratnya', function () {
     $application = ScholarshipApplication::factory()->primary()->create([
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->berkasOnly()->create()->id,
@@ -112,8 +115,8 @@ test('a document-only scholarship skips the story steps and starts at Persiapkan
 
     expect($path['needs_story'])->toBeFalse()
         ->and($path['shared'])->toBe([])
-        ->and(legStates($path))->toBe(['berkas' => 'current', 'kirim' => 'open'])
-        ->and($path['special'][0]['number'])->toBe(1);
+        ->and(legStates($path))->toBe(['syarat' => 'current', 'berkas' => 'open', 'export' => 'open', 'kirim' => 'open'])
+        ->and($path['intro'][0]['number'])->toBe(1);
 });
 
 test('only the selection steps a scholarship asks for are shown', function () {
@@ -124,7 +127,8 @@ test('only the selection steps a scholarship asks for are shown', function () {
 
     $path = app(JourneyServiceInterface::class)->path(app(JourneyServiceInterface::class)->snapshot($this->mentee), $application->load('scholarship'));
 
-    expect(array_column($path['special'], 'key'))->toBe(['berkas', 'esai', 'kirim']);
+    expect(array_column($path['intro'], 'key'))->toBe(['syarat', 'berkas'])
+        ->and(array_column($path['special'], 'key'))->toBe(['esai', 'export', 'kirim']);
 });
 
 test('the switcher lists the chosen scholarships by deadline and switching keeps the choice as primary', function () {
@@ -174,7 +178,8 @@ test('shared steps keep one progress across every scholarship', function () {
 
     foreach ($paths as $path) {
         expect(legStates($path)['cerita'])->toBe('done')
-            ->and(legStates($path)['nyambung'])->toBe('current');
+            ->and(legStates($path)['syarat'])->toBe('current')
+            ->and(legStates($path)['nyambung'])->toBe('open');
     }
 });
 
@@ -191,7 +196,8 @@ test('each step opens after the one it needs is done', function () {
     $states = legStates($journey->path($journey->snapshot($this->mentee), $application));
 
     expect($states['cerita'])->toBe('done')
-        ->and($states['nyambung'])->toBe('current')
+        ->and($states['syarat'])->toBe('current')
+        ->and($states['nyambung'])->toBe('open')
         ->and($states['berkas'])->toBe('open')
         ->and($states['esai'])->toBe('locked')
         ->and($states['wawancara'])->toBe('locked');
@@ -204,7 +210,8 @@ test('each step opens after the one it needs is done', function () {
 
     // An S1 scholarship does not need the contribution plan (3B), so Langkah 3 is done with Arah alone.
     expect($states['mimpi'])->toBe('done')
-        ->and($states['berkas'])->toBe('current')
+        ->and($states['syarat'])->toBe('current')
+        ->and($states['berkas'])->toBe('open')
         ->and($states['esai'])->toBe('open')
         ->and($states['wawancara'])->toBe('open')
         ->and($wawancara['shared'])->toBeTrue()

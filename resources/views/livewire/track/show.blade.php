@@ -100,7 +100,20 @@
                     <span class="grid size-11 place-items-center rounded-2xl bg-gold text-ink"><x-icons.app-icon name="paper-airplane" class="size-5" /></span>
                     <p class="mt-3 font-display text-lg font-bold">{{ __('Submit di situs resmi') }}</p>
                     <p class="mt-1 text-[13px] text-white/65">{{ __('Kamu yang mendaftar. Kami ingatkan jadwalnya.') }}</p>
+                    {{-- Revisi 2026-12-06 malam: the three moves as a mini flow: ambil paket → situs resmi → tandai. --}}
+                    <ol class="mt-4 flex items-center justify-between gap-1" aria-label="{{ __('Urutan kirim') }}" data-test="submit-flow">
+                        @foreach ([['icon' => 'arrow-down-tray', 'label' => __('Ambil paket')], ['icon' => 'globe-alt', 'label' => __('Situs resmi')], ['icon' => 'check-badge', 'label' => __('Tandai')]] as $i => $move)
+                            <li class="flex flex-1 flex-col items-center gap-1 text-center">
+                                <span @class(['grid size-10 place-items-center rounded-full', 'bg-gold text-ink' => $i === 0 && $application->exported_at === null, 'bg-white/15 text-white' => ! ($i === 0 && $application->exported_at === null)])>
+                                    <x-icons.app-icon :name="$i === 0 && $application->exported_at !== null ? 'check' : $move['icon']" class="size-5" />
+                                </span>
+                                <span class="font-display text-[0.6875rem] font-bold text-white/80">{{ $move['label'] }}</span>
+                            </li>
+                            @if (! $loop->last)<x-icons.app-icon name="chevron-right" class="mb-5 size-4 text-white/40" />@endif
+                        @endforeach
+                    </ol>
                     <div class="mt-4 space-y-2">
+                        <x-actions.link-button class="w-full" icon="arrow-down-tray" :href="route('jalur.paket', $application)" wire:navigate data-test="open-package">{{ __('Ambil Paket Daftar') }}</x-actions.link-button>
                         @if ($scholarship->link)
                             <x-actions.link-button class="w-full" variant="outline" icon-trailing="arrow-top-right-on-square" :href="$scholarship->link" target="_blank" rel="noopener">{{ __('Situs resmi') }}</x-actions.link-button>
                         @endif
@@ -146,6 +159,10 @@
             <x-ui.disclaimer :text="__('Skular tidak berafiliasi dengan penyelenggara. Daftar di situs resminya.')" align="start" />
         </aside>
     </div>
+
+    @if ($submitted)
+        <x-guide.reuse />
+    @endif
 
     @if (! $submitted)
         {{-- Revisi 2026-12-06: the primary button is always the next unfinished step; when all is done, submit. --}}

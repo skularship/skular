@@ -243,6 +243,27 @@ class Show extends Component
     }
 
     /**
+     * "Aku sudah baca syaratnya" (revisi 2026-12-06 malam): finishes the "Baca Syaratnya" step of this scholarship's
+     * path. Only for a scholarship the mentee picked; the first tap counts, later taps change nothing.
+     */
+    public function markRequirementsRead(): void
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        $application = $this->application($user);
+
+        if (! $application instanceof ScholarshipApplication) {
+            return;
+        }
+
+        if ($application->requirements_read_at === null) {
+            $application->forceFill(['requirements_read_at' => CarbonImmutable::now()])->save();
+            $this->dispatch('sfx', name: 'success');
+            $this->dispatch('small-win', text: __('Syarat beres dibaca. Lanjut siapin berkasnya!'));
+        }
+    }
+
+    /**
      * Show the match with the profile (after the matching animation in the browser).
      */
     public function checkMatch(): void

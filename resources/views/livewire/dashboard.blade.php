@@ -59,22 +59,31 @@
         return $out;
     };
 
+    // Revisi 2026-12-06 malam: intro (this scholarship first) → a small "bahan bersama" label → shared story steps
+    // → clouds → steps that use them, export and applying on the official site.
+    $intro_legs = $path['intro'] ?? [];
     $shared_legs = $zone_legs($path['shared'], 'shared');
     $special_legs = $analysis_pending ? [] : $zone_legs($path['special'], 'special');
-    $legs = [...$shared_legs, ...$special_legs];
-    $all_legs = [...$path['shared'], ...$path['special']];
+    $legs = [...$intro_legs, ...$shared_legs, ...$special_legs];
+    $all_legs = [...$intro_legs, ...$path['shared'], ...$path['special']];
     $has_stub = collect($legs)->contains(fn (array $leg): bool => $leg['stub'] ?? false);
-    $shared_count = count($shared_legs);
+    $intro_count = count($intro_legs);
+    $intro_gap = $intro_count > 0 && $shared_legs !== [] ? 64 : 0;
+    $shared_count = $intro_count + count($shared_legs);
+    $has_special_zone = $special_legs !== [] || $analysis_pending;
     $points = [];
 
     foreach ($legs as $index => $leg) {
         $points[] = [
             'x' => $column_width / 2 + ($offsets[$index] ?? 0),
-            'y' => $top_gap + $node_size / 2 + $index * $row_height + ($index >= $shared_count ? $cloud_gap : 0),
+            'y' => $top_gap + $node_size / 2 + $index * $row_height
+                + ($index >= $intro_count ? $intro_gap : 0)
+                + ($index >= $shared_count && $has_special_zone ? $cloud_gap : 0),
         ];
     }
 
-    $first_special_y = $points[$shared_count]['y'] ?? ($top_gap + $node_size / 2 + $shared_count * $row_height + $cloud_gap);
+    $shared_label_y = $intro_gap > 0 ? $points[$intro_count]['y'] - $node_size / 2 - $intro_gap + 6 : null;
+    $first_special_y = $points[$shared_count]['y'] ?? ($top_gap + $node_size / 2 + $shared_count * $row_height + $intro_gap + $cloud_gap);
     $cloud_top = $first_special_y - $node_size / 2 - 30 - $cloud_band;
     $waiting_height = 260;
     $path_height = $analysis_pending
@@ -98,6 +107,29 @@
         {{-- Phones: the stats sit on top, like Duolingo's top bar. --}}
         <div class="mb-4 flex flex-wrap items-center gap-2 lg:hidden" data-test="daftar-stats-mobile">
             @include('partials.daftar-stats', ['journey' => $journey])
+        </div>
+
+        {{-- "Cara daftar pakai Skular" (revisi 2026-12-06 malam): open until the mentee folds it (per browser), then a
+             small pill brings it back. "Kamu di sini" follows the primary scholarship. --}}
+        @php
+            $how_step = match (true) {
+                $primary === null => 1,
+                $primary->requirements_read_at === null => 2,
+                in_array($primary->status, [\App\Enums\ApplicationStatus::Submitted, \App\Enums\ApplicationStatus::ResultReported], true) => 6,
+                $primary->exported_at !== null => 5,
+                default => 3,
+            };
+        @endphp
+        <div x-data="{ open: localStorage.getItem('skular.how.folded') !== '1' }" class="mb-4" data-test="how-panel">
+            <section x-show="open" x-cloak x-transition.opacity class="sk-card relative border-2 border-brand-line bg-white p-5 sm:p-6">
+                <button type="button" x-on:click="open = false; localStorage.setItem('skular.how.folded', '1')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
+                    <x-icons.app-icon name="chevron-up" class="size-5" />
+                </button>
+                <x-guide.how-it-works :current="$how_step" />
+            </section>
+            <button type="button" x-show="! open" x-cloak x-on:click="open = true; localStorage.removeItem('skular.how.folded')" class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-brand-teal-deep hover:border-brand-teal/50" data-sfx="select" data-test="how-open">
+                <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar pakai Skular') }}
+            </button>
         </div>
 
         @if (! $user->hasCompletedProfile() || $queue->isEmpty())
@@ -281,7 +313,18 @@
             </svg>
 
             {{-- Clouds between the shared steps and this scholarship's own steps. --}}
-            <x-journey.cloud-divider :label="$cloud_label" class="absolute left-1/2 w-[min(560px,100vw)] -translate-x-1/2" style="top: {{ $cloud_top }}px; height: {{ $cloud_band }}px" />
+            @if ($has_special_zone)
+                <x-journey.cloud-divider :label="$cloud_label" class="absolute left-1/2 w-[min(560px,100vw)] -translate-x-1/2" style="top: {{ $cloud_top }}px; height: {{ $cloud_band }}px" />
+            @endif
+
+            @if ($shared_label_y !== null)
+                {{-- The story steps are "bahan": filled once, reused by every scholarship (no rewriting). --}}
+                <div class="absolute inset-x-0 flex justify-center" style="top: {{ $shared_label_y }}px" data-test="shared-label">
+                    <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-dashed border-brand-teal/40 bg-white px-3 py-1 font-display text-xs font-extrabold text-brand-teal-deep shadow-sm">
+                        <x-icons.app-icon name="arrow-path-rounded-square" class="size-3.5" />{{ __('Bahan esai & wawancara · sekali isi, dipakai semua beasiswa') }}
+                    </span>
+                </div>
+            @endif
 
             @if ($analysis_pending)
                 {{-- The AI is studying this "Hanya informasi" scholarship: its own steps appear when it is done. --}}
@@ -464,6 +507,12 @@
                                     {{ $leg['unlock'] ?? __('Langkah ini terbuka setelah langkah sebelumnya selesai.') }}
                                 </p>
                             @else
+                                {{-- Revisi 2026-12-06 malam: what the mentee walks away with, always visible. --}}
+                                <p class="mt-4 flex items-start gap-2 rounded-2xl bg-leaf-soft px-3 py-2.5 text-sm text-brand-ink" data-test="result-{{ $leg['key'] }}">
+                                    <x-icons.app-icon name="gift" class="mt-0.5 size-4 shrink-0 text-leaf-ink" />
+                                    <span><span class="font-display font-extrabold text-leaf-ink">{{ __('Hasilnya:') }}</span> <x-edit.text :key="'ui:langkah.'.$leg['key'].'.result'" :default="$leg['result']" :label="__('Hasil langkah :title', ['title' => $leg['title']])" multiline /></span>
+                                </p>
+
                                 {{-- Example first: a filled, good result instead of a long explanation. --}}
                                 @if ($leg['example'] !== '')
                                     <div class="mt-5 rounded-[22px] bg-leaf-soft/60 p-4" data-test="example-{{ $leg['key'] }}">

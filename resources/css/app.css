@@ -4532,3 +4532,88 @@ html {
         display: none;
     }
 }
+
+/* "Cara daftar pakai Skular" (components/guide/how-it-works, revisi 2026-12-06 malam): one rail behind six stops,
+   vertical on phones and horizontal from sm. A soft highlight walks the stops in turn (scale only) and a light
+   band flows along the rail (transform only). Both are off with reduced motion. */
+.sk-how__rail {
+    position: absolute;
+    inset-block: 1.75rem;
+    inset-inline-start: 1.75rem;
+    width: 4px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: repeating-linear-gradient(to bottom, var(--color-brand-line) 0 8px, transparent 8px 16px);
+}
+
+.sk-how__flow {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 30%;
+    border-radius: inherit;
+    background: var(--color-brand-teal);
+    opacity: 0.55;
+}
+
+@media (min-width: 40rem) {
+    .sk-how__rail {
+        inset-block: auto;
+        top: 2rem;
+        inset-inline: 8%;
+        width: auto;
+        height: 4px;
+        background: repeating-linear-gradient(to right, var(--color-brand-line) 0 8px, transparent 8px 16px);
+    }
+
+    .sk-how__flow {
+        inset-block: 0;
+        inset-inline: auto;
+        left: 0;
+        width: 30%;
+        height: auto;
+    }
+}
+
+.sk-how__stop.is-here {
+    box-shadow: 0 0 0 4px var(--color-brand-orange), 0 5px 0 var(--color-brand-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-how__stop {
+        animation: sk-how-walk 4.8s ease-in-out infinite;
+        animation-delay: calc(var(--sk-how-i, 0) * 0.8s);
+    }
+
+    .sk-how__flow {
+        animation: sk-how-flow-y 4.8s linear infinite;
+    }
+
+    @media (min-width: 40rem) {
+        .sk-how__flow {
+            animation-name: sk-how-flow-x;
+        }
+    }
+}
+
+@keyframes sk-how-walk {
+    0%, 14%, 100% { transform: scale(1); }
+    6% { transform: scale(1.14) translateY(-3px); }
+}
+
+@keyframes sk-how-flow-y {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(340%); }
+}
+
+@keyframes sk-how-flow-x {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(340%); }
+}
+
+/* Paket Daftar print (Simpan PDF): only the package itself. */
+@media print {
+    body:has(.sk-package) :is(header, nav, aside, [data-float-dock], [data-scroll-hide]) {
+        display: none !important;
+    }
+}
