@@ -75,6 +75,7 @@ Dokumentasi lengkap: `README.md` (setup, env, fitur, deploy) dan `docs/` (`archi
 - Teks materi kurikulum dirender lewat `<x-learning.rich-content>` (`RichContentRendererInterface`, gaya `.sk-prose` di `resources/css/prose.css`). Kata pengantar, ringkasan, dan `inti_material` lama ditulis **Markdown** (HTML mentah dibuang; dibaca AI sebagai teks polos). Kolom Inti Materi (`module_core_sections.body`) berformat sesuai `body_format`: `markdown` (data lama) atau `html` dari RichEditor, dirender dengan prop `format` lewat sanitizer allowlist (`toHtmlFromFormat()`): `style` tersimpan selalu dibuang dan disusun ulang hanya dari warna/font/ukuran huruf di `config/content.php` (`App\Support\MaterialStyles`). Jangan echo teks materi dari database dengan `{!! !!}` di luar komponen itu.
 - Format: `vendor/bin/pint --format agent <path>`.
 - **Commit:** satu commit per perubahan logis, pesan dalam Bahasa Indonesia dengan prefix tipe (`feat(...)`, `fix(...)`, `docs(...)`, `build:`), badan menjelaskan *apa* dan *mengapa*. Stage file secara eksplisit; jangan `git add -A` bila ada perubahan orang lain di working tree.
+- **Push ke `main`** (keputusan Farhan 2026-12-06): setiap perubahan yang selesai di-commit selalu di-push ke `main` (fast-forward/merge dari branch kerja bila ada), bukan hanya ke branch kerja. Jangan force-push `main`.
 
 ## 4. Cara menambah fitur baru
 
