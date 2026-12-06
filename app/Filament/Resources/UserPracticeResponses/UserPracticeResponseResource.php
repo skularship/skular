@@ -26,6 +26,12 @@ class UserPracticeResponseResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Arsip Modul Lama';
 
+    /**
+     * Hidden from the menu since 2026-12-06 (old module curriculum, no longer a mentee menu); the pages and data stay
+     * reachable by URL for history.
+     */
+    protected static bool $shouldRegisterNavigation = false;
+
     protected static ?string $navigationLabel = 'Jawaban latihan';
 
     protected static ?string $modelLabel = 'jawaban praktik';

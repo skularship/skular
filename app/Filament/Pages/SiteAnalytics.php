@@ -18,6 +18,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\WidgetConfiguration;
 use Illuminate\Contracts\Support\Htmlable;
+use UnitEnum;
 
 /**
  * Website traffic from Google Analytics 4 (`/admin/google-analytics-dashboard`).
@@ -39,7 +40,9 @@ class SiteAnalytics extends BaseDashboard
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChartBar;
 
-    protected static ?int $navigationSort = -1;
+    protected static ?int $navigationSort = 5;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Administrasi Sistem';
 
     /**
      * Page subheading.

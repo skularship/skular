@@ -107,7 +107,7 @@ test('the snapshot sends totals, buyers, weekly active mentees and retention coh
         ->and($retention['cohorts'][0]['week'])->toMatch('/^\d{4}-\d{2}-\d{2}$/');
 });
 
-test('behaviour reports count mentees per day with pages, flows and paths, never admins', function () {
+test('behaviour reports count mentees per day with pages, flows, paths and active hours, never admins', function () {
     Http::fake(['dashboard.test/*' => Http::response(['ok' => true])]);
     $this->travelTo(now()->setTimezone('Asia/Jakarta')->setTime(12, 0)->utc());
     $mentee = User::factory()->create();
@@ -137,7 +137,9 @@ test('behaviour reports count mentees per day with pages, flows and paths, never
         ->and($pages['/']['entries'])->toBe(2)
         ->and($today['flows'])->toContain(['from' => '/', 'to' => '/scholarships', 'count' => 1])
         ->and($today['paths'])->toContain(['steps' => ['/', '/scholarships', '/scholarships/{id}'], 'count' => 1])
-        ->and($today['sources'][0])->toBe(['source' => 'instagram', 'visits' => 2]);
+        ->and($today['sources'][0])->toBe(['source' => 'instagram', 'visits' => 2])
+        ->and($today['hours'])->toHaveCount(24)
+        ->and($today['hours'][11])->toBe(2);
 });
 
 test('the issue list redacts contact details and turns feedback into complaints and needs', function () {

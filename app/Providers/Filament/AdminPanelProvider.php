@@ -93,7 +93,8 @@ class AdminPanelProvider extends PanelProvider
             // Revisi 2026-12-06: the old module curriculum (Fase, Modul, form praktik, Quick Question, checkpoint,
             // jawaban praktik, feedback modul) is no longer a mentee menu; it stays reachable, folded at the bottom,
             // for history and the Try Out theory modules. Revisi 2026-12-06 (second pass): every group starts folded so the
-            // sidebar reads like a short table of contents; Filament remembers what each admin opens.
+            // sidebar reads like a short table of contents; Filament remembers what each admin opens. Revisi 2026-12-06 malam:
+            // the archived module resources leave the menu (URLs and data stay), "Modul teori Try Out" moves to Latihan.
             ->navigationGroups([
                 NavigationGroup::make('Beasiswa')->collapsed(),
                 NavigationGroup::make('Latihan')->collapsed(),
@@ -104,7 +105,6 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Pemantauan Mentee')->collapsed(),
                 NavigationGroup::make('Pengaturan Situs')->collapsed(),
                 NavigationGroup::make('Administrasi Sistem')->collapsed(),
-                NavigationGroup::make('Arsip Modul Lama')->collapsed(),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -127,7 +127,8 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ])
             ->plugins([
-                FilamentShieldPlugin::make(),
+                // Roles sit with the other system menus instead of their own "Filament Shield" group (revisi 2026-12-06).
+                FilamentShieldPlugin::make()->navigationGroup('Administrasi Sistem'),
                 BreezyCore::make(),
                 // Google Analytics lives in App\Filament\Pages\SiteAnalytics. The
                 // filament-google-analytics plugin page is not registered: its

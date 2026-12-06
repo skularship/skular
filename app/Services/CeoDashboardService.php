@@ -1,0 +1,392 @@
+<?php
+
+namespace App\Services;
+
+use App\Contracts\CeoDashboardServiceInterface;
+use App\Contracts\SkularDashboardReportsInterface;
+use App\Enums\AdminRole;
+use App\Enums\OrderStatus;
+use App\Models\Order;
+use App\Models\PageView;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Cache;
+
+/**
+ * Builds the CEO dashboard numbers (revisi 2026-12-06, malam): one pass over the page views of a window gives daily
+ * active mentees and visits, pages, flows, exits, sources and active hours (WIB); sign-ups and purchases come from
+ * users and paid orders. Admin page views are left out. Results are cached for a few minutes.
+ */
+class CeoDashboardService implements CeoDashboardServiceInterface
+{
+    private const CACHE_SECONDS = 300;
+
+    private const TIMEZONE = 'Asia/Jakarta';
+
+    private const MAX_DAYS = 366;
+
+    public function __construct(private SkularDashboardReportsInterface $reports) {}
+
+    /**
+     * One row per WIB date from $from to $to (inclusive).
+     *
+     * @param  bool  $with_money  Include purchases (null otherwise).
+     * @param  string|null  $from  First WIB date (Y-m-d); null = 29 days before $to.
+     * @param  string|null  $to  Last WIB date (Y-m-d); null = today.
+     * @return list<array{date: string, signups: int, dau: int, purchases: int|null, visits: int}>
+     */
+    public function daily(bool $with_money, ?string $from = null, ?string $to = null): array
+    {
+        [$from, $to] = $this->range($from, $to, 29);
+
+        /** @var list<array{date: string, signups: int, dau: int, purchases: int, visits: int}> $rows */
+        $rows = Cache::remember("dashboard:ceo:daily:{$from}:{$to}", self::CACHE_SECONDS, function () use ($from, $to): array {
+            $start = $this->startOf($from);
+            $end = $this->endOf($to);
+            $days = [];
+
+            for ($day = CarbonImmutable::parse($from, self::TIMEZONE); $day->toDateString() <= $to; $day = $day->addDay()) {
+                $days[$day->toDateString()] = ['signups' => 0, 'users' => [], 'purchases' => 0, 'visits' => []];
+            }
+
+            $this->mentees()->whereBetween('created_at', [$start, $end])->toBase()->select('created_at')->orderBy('id')
+                ->each(function (object $row) use (&$days): void {
+                    $date = $this->wib($row->created_at)->toDateString();
+
+                    if (isset($days[$date])) {
+                        $days[$date]['signups']++;
+                    }
+                }, 5000);
+
+            Order::query()->where('status', OrderStatus::Paid)->whereBetween('paid_at', [$start, $end])->toBase()->select('paid_at')->orderBy('id')
+                ->each(function (object $row) use (&$days): void {
+                    $date = $this->wib($row->paid_at)->toDateString();
+
+                    if (isset($days[$date])) {
+                        $days[$date]['purchases']++;
+                    }
+                }, 5000);
+
+            $this->views($start, $end)->select(['id', 'user_id', 'visit_key', 'viewed_at'])
+                ->each(function (object $row) use (&$days): void {
+                    $date = $this->wib($row->viewed_at)->toDateString();
+
+                    if (! isset($days[$date])) {
+                        return;
+                    }
+
+                    $days[$date]['visits'][(string) $row->visit_key] = true;
+
+                    if ($row->user_id !== null) {
+                        $days[$date]['users'][(int) $row->user_id] = true;
+                    }
+                }, 5000);
+
+            $rows = [];
+
+            foreach ($days as $date => $day) {
+                $rows[] = ['date' => (string) $date, 'signups' => $day['signups'], 'dau' => count($day['users']), 'purchases' => $day['purchases'], 'visits' => count($day['visits'])];
+            }
+
+            return $rows;
+        });
+
+        return array_map(fn (array $row): array => [...$row, 'purchases' => $with_money ? $row['purchases'] : null], $rows);
+    }
+
+    /**
+     * Behaviour of one WIB date (the chart drill-down): top pages, sources, and visits per hour.
+     *
+     * @param  string  $date  WIB date (Y-m-d).
+     * @return array{date: string, pages: list<array{page: string, label: string, views: int, avg_seconds: int|null, exit_pct: int}>, sources: list<array{source: string, visits: int}>, hours: list<int>}
+     */
+    public function day(string $date): array
+    {
+        [$date] = $this->range($date, $date, 0);
+
+        return Cache::remember("dashboard:ceo:day:{$date}", self::CACHE_SECONDS, function () use ($date): array {
+            $scan = $this->scan($this->startOf($date), $this->endOf($date));
+
+            return [
+                'date' => $date,
+                'pages' => array_map(fn (array $page): array => [
+                    'page' => $page['page'], 'label' => $page['label'], 'views' => $page['views'],
+                    'avg_seconds' => $page['avg_seconds'], 'exit_pct' => $page['exit_pct'],
+                ], array_slice($scan['pages'], 0, 8)),
+                'sources' => array_slice($scan['sources'], 0, 6),
+                'hours' => $scan['hours'],
+            ];
+        });
+    }
+
+    /**
+     * Behaviour over the last $days WIB days up to today.
+     *
+     * @param  int  $days  7, 30 or 90 (anything else = 30).
+     * @return array{days: int, visits: int, pageviews: int, dau_avg: int, pages_per_visit: float, mobile_pct: int, minutes_per_visit: float, hours: list<int>, weekdays: list<list<int>>, pages: list<array{page: string, label: string, views: int, visits: int, avg_seconds: int|null, exit_pct: int, entries: int}>, flows: list<array{from: string, to: string, count: int}>, exits: list<array{page: string, count: int}>, sources: list<array{source: string, visits: int}>, retention: list<array{week: string, size: int, weeks: list<int|null>}>}
+     */
+    public function behavior(int $days): array
+    {
+        $days = in_array($days, [7, 30, 90], true) ? $days : 30;
+
+        return Cache::remember("dashboard:ceo:behavior:{$days}:".CarbonImmutable::now(self::TIMEZONE)->format('Y-m-d-H'), self::CACHE_SECONDS, function () use ($days): array {
+            $today = CarbonImmutable::now(self::TIMEZONE)->toDateString();
+            $from = CarbonImmutable::parse($today, self::TIMEZONE)->subDays($days - 1)->toDateString();
+            $scan = $this->scan($this->startOf($from), $this->endOf($today));
+
+            return [
+                'days' => $days,
+                'visits' => $scan['visits'],
+                'pageviews' => $scan['pageviews'],
+                'dau_avg' => (int) round($scan['user_days'] / $days),
+                'pages_per_visit' => $scan['visits'] > 0 ? round($scan['pageviews'] / $scan['visits'], 1) : 0.0,
+                'mobile_pct' => $scan['pageviews'] > 0 ? (int) round($scan['mobile'] / $scan['pageviews'] * 100) : 0,
+                'minutes_per_visit' => $scan['visits'] > 0 ? round($scan['seconds'] / $scan['visits'] / 60, 1) : 0.0,
+                'hours' => $scan['hours'],
+                'weekdays' => $scan['weekdays'],
+                'pages' => array_slice($scan['pages'], 0, 40),
+                'flows' => array_slice($scan['flows'], 0, 400),
+                'exits' => $scan['exits'],
+                'sources' => array_slice($scan['sources'], 0, 12),
+                'retention' => $this->reports->retention(8)['cohorts'],
+            ];
+        });
+    }
+
+    /**
+     * Complaints (keluhan) and needs (kebutuhan) the CEO acts on, highest severity and count first.
+     *
+     * @return array{keluhan: list<array<string, mixed>>, kebutuhan: list<array<string, mixed>>}
+     */
+    public function issues(): array
+    {
+        $items = array_values(array_filter($this->allIssues(), fn (array $item): bool => ($item['source'] ?? '') !== 'Sistem'));
+
+        return [
+            'keluhan' => array_values(array_filter($items, fn (array $item): bool => ($item['kind'] ?? '') === 'keluhan')),
+            'kebutuhan' => array_values(array_filter($items, fn (array $item): bool => ($item['kind'] ?? '') === 'kebutuhan')),
+        ];
+    }
+
+    /**
+     * Technical items for the Teknis page (source "Sistem", e.g. AI failures).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function technicalIssues(): array
+    {
+        return array_values(array_filter($this->allIssues(), fn (array $item): bool => ($item['source'] ?? '') === 'Sistem'));
+    }
+
+    /**
+     * Every open item from the dashboard reports, highest severity, then count, first.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function allIssues(): array
+    {
+        /** @var list<array<string, mixed>> $items */
+        $items = Cache::remember('dashboard:ceo:issues', self::CACHE_SECONDS, fn (): array => $this->reports->issues()['items']);
+        $rank = ['tinggi' => 0, 'sedang' => 1, 'rendah' => 2];
+
+        usort($items, fn (array $a, array $b): int => [$rank[$a['severity'] ?? 'sedang'] ?? 1, -(int) ($a['count'] ?? 0)] <=> [$rank[$b['severity'] ?? 'sedang'] ?? 1, -(int) ($b['count'] ?? 0)]);
+
+        return $items;
+    }
+
+    /**
+     * One pass over the mentee page views of a window.
+     *
+     * @return array{visits: int, pageviews: int, user_days: int, mobile: int, seconds: int, hours: list<int>, weekdays: list<list<int>>, pages: list<array{page: string, label: string, views: int, visits: int, avg_seconds: int|null, exit_pct: int, entries: int}>, flows: list<array{from: string, to: string, count: int}>, exits: list<array{page: string, count: int}>, sources: list<array{source: string, visits: int}>}
+     */
+    private function scan(CarbonImmutable $start, CarbonImmutable $end): array
+    {
+        /** @var array<string, list<object>> $visits */
+        $visits = [];
+        $user_days = [];
+        $pageviews = 0;
+        $mobile = 0;
+
+        $this->views($start, $end)->select(['id', 'user_id', 'visit_key', 'path', 'source', 'device', 'duration_seconds', 'viewed_at'])
+            ->each(function (object $row) use (&$visits, &$user_days, &$pageviews, &$mobile): void {
+                $visits[(string) $row->visit_key][] = $row;
+                $pageviews++;
+                $mobile += $row->device === 'mobile' ? 1 : 0;
+
+                if ($row->user_id !== null) {
+                    $user_days[$row->user_id.'|'.$this->wib($row->viewed_at)->toDateString()] = true;
+                }
+            }, 5000);
+
+        $hours = array_fill(0, 24, 0);
+        $weekdays = array_fill(0, 7, array_fill(0, 24, 0));
+        /** @var array<string, array{views: int, visits: array<string, true>, seconds: int, timed: int, entries: int, exits: int}> $pages */
+        $pages = [];
+        $flows = [];
+        $sources = [];
+        $seconds = 0;
+
+        foreach ($visits as $key => $views) {
+            $first = $this->wib($views[0]->viewed_at);
+            $hours[(int) $first->format('G')]++;
+            $weekdays[(int) $first->format('N') - 1][(int) $first->format('G')]++;
+            $source = (string) ($views[0]->source ?? '') ?: 'langsung';
+            $sources[$source] = ($sources[$source] ?? 0) + 1;
+            $previous = null;
+
+            foreach ($views as $index => $view) {
+                $page = SkularDashboardReports::normalisePath((string) $view->path);
+                $pages[$page] ??= ['views' => 0, 'visits' => [], 'seconds' => 0, 'timed' => 0, 'entries' => 0, 'exits' => 0];
+                $pages[$page]['views']++;
+                $pages[$page]['visits'][$key] = true;
+                $pages[$page]['entries'] += $index === 0 ? 1 : 0;
+                $pages[$page]['exits'] += $index === count($views) - 1 ? 1 : 0;
+
+                if ($view->duration_seconds !== null) {
+                    $pages[$page]['seconds'] += (int) $view->duration_seconds;
+                    $pages[$page]['timed']++;
+                    $seconds += (int) $view->duration_seconds;
+                }
+
+                if ($previous !== null && $previous !== $page) {
+                    $flows[$previous."\0".$page] = ($flows[$previous."\0".$page] ?? 0) + 1;
+                }
+
+                $previous = $page;
+            }
+
+            $flows[$previous."\0"] = ($flows[$previous."\0"] ?? 0) + 1;
+        }
+
+        uasort($pages, fn (array $a, array $b): int => $b['views'] <=> $a['views']);
+        arsort($flows);
+        arsort($sources);
+
+        $page_rows = [];
+
+        foreach ($pages as $page => $data) {
+            $visit_count = count($data['visits']);
+            $page_rows[] = [
+                'page' => (string) $page,
+                'label' => SkularDashboardReports::PAGE_LABELS[$page] ?? (string) $page,
+                'views' => $data['views'],
+                'visits' => $visit_count,
+                'avg_seconds' => $data['timed'] > 0 ? (int) round($data['seconds'] / $data['timed']) : null,
+                'exit_pct' => $visit_count > 0 ? (int) round($data['exits'] / $visit_count * 100) : 0,
+                'entries' => $data['entries'],
+            ];
+        }
+
+        $flow_rows = [];
+        $exit_rows = [];
+
+        foreach ($flows as $flow => $count) {
+            [$from, $to] = explode("\0", (string) $flow, 2);
+
+            if ($to === '') {
+                $exit_rows[] = ['page' => $from, 'count' => $count];
+            } else {
+                $flow_rows[] = ['from' => $from, 'to' => $to, 'count' => $count];
+            }
+        }
+
+        $source_rows = [];
+
+        foreach ($sources as $source => $count) {
+            $source_rows[] = ['source' => (string) $source, 'visits' => $count];
+        }
+
+        return [
+            'visits' => count($visits),
+            'pageviews' => $pageviews,
+            'user_days' => count($user_days),
+            'mobile' => $mobile,
+            'seconds' => $seconds,
+            'hours' => $hours,
+            'weekdays' => $weekdays,
+            'pages' => $page_rows,
+            'flows' => $flow_rows,
+            'exits' => $exit_rows,
+            'sources' => $source_rows,
+        ];
+    }
+
+    /**
+     * Mentee (and guest) page views in a window, admins left out, oldest first, as plain rows.
+     */
+    private function views(CarbonImmutable $start, CarbonImmutable $end): \Illuminate\Database\Query\Builder
+    {
+        $admins = User::query()->whereHas('roles', fn (Builder $query) => $query->whereIn('name', AdminRole::values()))->select('id');
+
+        return PageView::query()
+            ->whereBetween('viewed_at', [$start, $end])
+            ->where(fn (Builder $query) => $query->whereNull('user_id')->orWhereNotIn('user_id', $admins))
+            ->toBase()
+            ->orderBy('id');
+    }
+
+    /**
+     * Clamp a WIB range: valid dates, not after today, at most a year; missing $from = $default_days before $to.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function range(?string $from, ?string $to, int $default_days): array
+    {
+        $today = CarbonImmutable::now(self::TIMEZONE)->toDateString();
+        $to = $this->validDate($to) ?? $today;
+        $to = min($to, $today);
+        $from = $this->validDate($from) ?? CarbonImmutable::parse($to, self::TIMEZONE)->subDays($default_days)->toDateString();
+        $from = max(min($from, $to), CarbonImmutable::parse($to, self::TIMEZONE)->subDays(self::MAX_DAYS - 1)->toDateString());
+
+        return [$from, $to];
+    }
+
+    /**
+     * The date when $value is a real Y-m-d date, else null.
+     */
+    private function validDate(?string $value): ?string
+    {
+        if ($value === null || preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) !== 1) {
+            return null;
+        }
+
+        [$year, $month, $day] = array_map('intval', explode('-', $value));
+
+        return checkdate($month, $day, $year) ? $value : null;
+    }
+
+    /**
+     * Start of a WIB date, in UTC like the stored timestamps.
+     */
+    private function startOf(string $date): CarbonImmutable
+    {
+        return CarbonImmutable::parse($date, self::TIMEZONE)->startOfDay()->utc();
+    }
+
+    /**
+     * End of a WIB date (or now, for today), in UTC like the stored timestamps.
+     */
+    private function endOf(string $date): CarbonImmutable
+    {
+        return min(CarbonImmutable::parse($date, self::TIMEZONE)->endOfDay()->utc(), CarbonImmutable::now()->utc());
+    }
+
+    /**
+     * A stored UTC timestamp as WIB.
+     */
+    private function wib(mixed $moment): CarbonImmutable
+    {
+        return CarbonImmutable::parse((string) $moment, 'UTC')->setTimezone(self::TIMEZONE);
+    }
+
+    /**
+     * Users without an admin role.
+     *
+     * @return Builder<User>
+     */
+    private function mentees(): Builder
+    {
+        return User::query()->whereDoesntHave('roles', fn (Builder $query) => $query->whereIn('name', AdminRole::values()));
+    }
+}
