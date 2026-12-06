@@ -25,19 +25,33 @@ interface VoucherServiceInterface
     public function claim(User $user, string $code): UserVoucher;
 
     /**
-     * Spend one chance on the gacha / mini game.
+     * Lucky Draw whose win discounts the Pro plan.
+     */
+    public const TARGET_PRO = 'pro';
+
+    /**
+     * Lucky Draw whose win discounts Diamond purchases (revisi 2026-12-06: separate from the Pro draw).
+     */
+    public const TARGET_DIAMOND = 'diamond';
+
+    /**
+     * Spend one chance on the gacha / mini game of one target. Each target has its own tickets per day and its win
+     * only discounts that target.
      *
-     * @param  string  $game  gacha | tebak
+     * @param  string  $game  gacha | tebak | tap | hold | timing
+     * @param  string  $target  TARGET_PRO | TARGET_DIAMOND
      * @return array{voucher: UserVoucher|null, spins_left: int}
      *
      * @throws ValidationException When no chance is left today.
      */
-    public function spin(User $user, string $game): array;
+    public function spin(User $user, string $game, string $target = self::TARGET_PRO): array;
 
     /**
-     * Chances left today.
+     * Chances left today for one target.
+     *
+     * @param  string  $target  TARGET_PRO | TARGET_DIAMOND
      */
-    public function spinsLeft(User $user): int;
+    public function spinsLeft(User $user, string $target = self::TARGET_PRO): int;
 
     /**
      * The mentee's usable claimed vouchers (not gacha wins), best first.
@@ -107,7 +121,7 @@ interface VoucherServiceInterface
     public function diamondRescue(User $user): ?UserVoucher;
 
     /**
-     * The best discount still valid for a Diamond purchase: the Lucky Draw win or the Diamond rescue.
+     * The best discount still valid for a Diamond purchase: the Diamond Lucky Draw win or the Diamond rescue.
      *
      * @param  User  $user  The mentee.
      * @return UserVoucher|null The best one, or null.

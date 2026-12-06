@@ -4,6 +4,7 @@ use App\Contracts\CheckoutServiceInterface;
 use App\Contracts\CoinServiceInterface;
 use App\Contracts\PricingServiceInterface;
 use App\Contracts\ReferralServiceInterface;
+use App\Contracts\VoucherServiceInterface;
 use App\Enums\OrderStatus;
 use App\Exceptions\PaymentException;
 use App\Livewire\Premium\Index;
@@ -101,7 +102,7 @@ test('a referral code and the Lucky Draw stack on Diamond, and the Diamond refer
     $owner = User::factory()->create();
     $buyer = User::factory()->create();
     $code = app(ReferralServiceInterface::class)->codeFor($owner)->code;
-    $boost = UserVoucher::query()->create(['user_id' => $buyer->id, 'code' => 'GACHA10', 'percent' => 10, 'source' => 'gacha', 'expires_at' => now()->addDay()]);
+    $boost = UserVoucher::query()->create(['user_id' => $buyer->id, 'code' => 'GACHA10', 'percent' => 10, 'source' => 'd_gacha', 'expires_at' => now()->addDay()]);
     $price = app(PricingServiceInterface::class)->coinQuote(1000)['price'];
 
     $order = app(CheckoutServiceInterface::class)->startCustomCoins($buyer, 1000, true, $code, $boost->id);
@@ -119,4 +120,22 @@ test('a referral code and the Lucky Draw stack on Diamond, and the Diamond refer
 
     $quote = app(PricingServiceInterface::class)->quote('pro_12bln');
     expect(app(ReferralServiceInterface::class)->apply($buyer, $code, $quote)['discount'])->toBeGreaterThan(0);
+});
+
+test('the Pro and Diamond Lucky Draws are separate: own tickets and each win only discounts its own purchase', function () {
+    config(['voucher.spins_per_day' => 1, 'voucher.spin_weights' => [10 => 1]]);
+    $buyer = User::factory()->create();
+    $vouchers = app(VoucherServiceInterface::class);
+
+    $pro_win = $vouchers->spin($buyer, 'tap')['voucher'];
+    $diamond_win = $vouchers->spin($buyer, 'tap', VoucherServiceInterface::TARGET_DIAMOND)['voucher'];
+
+    expect($vouchers->spinsLeft($buyer))->toBe(0)
+        ->and($vouchers->spinsLeft($buyer, VoucherServiceInterface::TARGET_DIAMOND))->toBe(0)
+        ->and($vouchers->bestBoost($buyer)?->id)->toBe($pro_win->id)
+        ->and($vouchers->bestDiamondBoost($buyer)?->id)->toBe($diamond_win->id)
+        ->and($vouchers->usable($buyer))->toBeEmpty();
+
+    expect(fn () => $vouchers->forDiamondBoost($buyer, $pro_win->id))->toThrow(PaymentException::class)
+        ->and(fn () => $vouchers->forBoost($buyer, $diamond_win->id))->toThrow(PaymentException::class);
 });

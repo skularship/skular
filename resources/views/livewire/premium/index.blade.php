@@ -743,6 +743,18 @@
                 <div class="lg:col-span-2 lg:row-start-3">
                     <livewire:wallet.diamond-events place="toko" />
                     @include('livewire.premium.partials.coins')
+                    @if ($coin_packs->isNotEmpty())
+                        {{-- Revisi 2026-12-06: its own Lucky Draw, the win only discounts Diamond. --}}
+                        <div class="mt-4" data-test="diamond-gacha">
+                            @include('livewire.premium.partials.gacha', [
+                                'gacha_target' => 'diamond',
+                                'gacha_spins_left' => $diamond_spins_left,
+                                'gacha_boost' => $diamond_boost,
+                                'gacha_boost_discount' => 0,
+                                'gacha_final_total' => 0,
+                            ])
+                        </div>
+                    @endif
                 </div>
             @endauth
         </div>

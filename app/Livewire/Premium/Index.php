@@ -236,18 +236,21 @@ class Index extends Component
 
     /**
      * One gacha / mini game chance. The browser only plays the animation; the result comes from the server.
+     * Revisi 2026-12-06: two separate draws, one for the Pro plan and one for Diamond (own tickets, own discount).
      *
-     * @param  string  $game  gacha | tebak
+     * @param  string  $game  gacha | tebak | tap | hold | timing
+     * @param  string  $target  pro | diamond
      */
-    public function spin(VoucherServiceInterface $vouchers, string $game = 'gacha'): void
+    public function spin(VoucherServiceInterface $vouchers, string $game = 'gacha', string $target = VoucherServiceInterface::TARGET_PRO): void
     {
         $user = $this->signedIn();
+        $target = $target === VoucherServiceInterface::TARGET_DIAMOND ? $target : VoucherServiceInterface::TARGET_PRO;
 
         try {
-            ['voucher' => $voucher] = $vouchers->spin($user, $game);
+            ['voucher' => $voucher] = $vouchers->spin($user, $game, $target);
         } catch (ValidationException $exception) {
             $this->spin_result = null;
-            $this->addError('spin', (string) collect($exception->errors())->flatten()->first());
+            $this->addError($target === VoucherServiceInterface::TARGET_DIAMOND ? 'spin_diamond' : 'spin', (string) collect($exception->errors())->flatten()->first());
 
             return;
         }
@@ -358,6 +361,8 @@ class Index extends Component
         $after_first = max(0, $after_referral - $voucher_discount);
         $boost_discount = $boost instanceof UserVoucher ? $vouchers->discount($boost, $after_first) : 0;
 
+        $diamond_boost = $user instanceof User ? $vouchers->bestDiamondBoost($user) : null;
+
         $view = view('livewire.premium.index', [
             'in_app' => $user !== null,
             'testimonials' => $showcase->testimonials(),
@@ -386,7 +391,9 @@ class Index extends Component
             'coin_balance' => $user instanceof User ? (int) $user->coin_balance : 0,
             'coin_referral_percent' => $coin_referral_percent,
             'coin_promo_error' => $coin_promo_error,
-            'coin_boost_percent' => (int) ($user instanceof User ? $vouchers->bestDiamondBoost($user)?->percent : 0),
+            'coin_boost_percent' => (int) $diamond_boost?->percent,
+            'diamond_boost' => $diamond_boost,
+            'diamond_spins_left' => $user instanceof User ? $vouchers->spinsLeft($user, VoucherServiceInterface::TARGET_DIAMOND) : 0,
         ]);
 
         // Picked here, not with #[Layout]: the attribute would override the choice made in render().

@@ -30,6 +30,9 @@ class VoucherService implements VoucherServiceInterface
      */
     public const GACHA_SOURCES = ['gacha', 'tebak', 'tap', 'hold', 'timing'];
 
+    /** Revisi 2026-12-06: sources (and spin games) of the separate Diamond Lucky Draw: "d_" + the game. */
+    public const DIAMOND_GACHA_SOURCES = ['d_gacha', 'd_tebak', 'd_tap', 'd_hold', 'd_timing'];
+
     /** Revisi 2026-12-06: the time-limited Diamond discount offered when the balance runs short. */
     public const RESCUE_SOURCE = 'rescue';
 
@@ -68,14 +71,16 @@ class VoucherService implements VoucherServiceInterface
     /**
      * {@inheritDoc}
      */
-    public function spin(User $user, string $game): array
+    public function spin(User $user, string $game, string $target = self::TARGET_PRO): array
     {
         $game = in_array($game, self::GACHA_SOURCES, true) ? $game : 'gacha';
+        $target = $target === self::TARGET_DIAMOND ? self::TARGET_DIAMOND : self::TARGET_PRO;
+        $game = $target === self::TARGET_DIAMOND ? 'd_'.$game : $game;
 
-        return DB::transaction(function () use ($user, $game): array {
+        return DB::transaction(function () use ($user, $game, $target): array {
             User::query()->whereKey($user->id)->lockForUpdate()->first();
 
-            $left = $this->spinsLeft($user);
+            $left = $this->spinsLeft($user, $target);
 
             if ($left <= 0) {
                 throw ValidationException::withMessages(['spin' => __('Kesempatan hari ini udah habis. Balik lagi besok ya!')]);
@@ -100,10 +105,11 @@ class VoucherService implements VoucherServiceInterface
     /**
      * {@inheritDoc}
      */
-    public function spinsLeft(User $user): int
+    public function spinsLeft(User $user, string $target = self::TARGET_PRO): int
     {
         $used = VoucherSpin::query()
             ->where('user_id', $user->id)
+            ->whereIn('game', $target === self::TARGET_DIAMOND ? self::DIAMOND_GACHA_SOURCES : self::GACHA_SOURCES)
             ->where('created_at', '>=', CarbonImmutable::now()->startOfDay())
             ->count();
 
@@ -117,7 +123,7 @@ class VoucherService implements VoucherServiceInterface
     {
         return UserVoucher::query()
             ->where('user_id', $user->id)
-            ->whereNotIn('source', self::GACHA_SOURCES)
+            ->whereNotIn('source', [...self::GACHA_SOURCES, ...self::DIAMOND_GACHA_SOURCES])
             ->usable()
             ->orderByDesc('percent')
             ->orderBy('expires_at')
@@ -168,7 +174,7 @@ class VoucherService implements VoucherServiceInterface
      */
     public function forCheckout(User $user, int $voucher_id): UserVoucher
     {
-        $voucher = UserVoucher::query()->where('user_id', $user->id)->whereNotIn('source', self::GACHA_SOURCES)->find($voucher_id);
+        $voucher = UserVoucher::query()->where('user_id', $user->id)->whereNotIn('source', [...self::GACHA_SOURCES, ...self::DIAMOND_GACHA_SOURCES])->find($voucher_id);
 
         if (! $voucher instanceof UserVoucher || ! $voucher->isUsable()) {
             throw PaymentException::promoInvalid(__('Voucher ini udah nggak berlaku. Pilih voucher lain ya.'));
@@ -290,7 +296,7 @@ class VoucherService implements VoucherServiceInterface
     {
         return UserVoucher::query()
             ->where('user_id', $user->id)
-            ->whereIn('source', [...self::GACHA_SOURCES, self::RESCUE_SOURCE])
+            ->whereIn('source', [...self::DIAMOND_GACHA_SOURCES, self::RESCUE_SOURCE])
             ->usable()
             ->orderByDesc('percent')
             ->orderBy('expires_at')
@@ -302,7 +308,7 @@ class VoucherService implements VoucherServiceInterface
      */
     public function forDiamondBoost(User $user, int $boost_id): UserVoucher
     {
-        $boost = UserVoucher::query()->where('user_id', $user->id)->whereIn('source', [...self::GACHA_SOURCES, self::RESCUE_SOURCE])->find($boost_id);
+        $boost = UserVoucher::query()->where('user_id', $user->id)->whereIn('source', [...self::DIAMOND_GACHA_SOURCES, self::RESCUE_SOURCE])->find($boost_id);
 
         if (! $boost instanceof UserVoucher || ! $boost->isUsable()) {
             throw PaymentException::promoInvalid(__('Diskonnya udah hangus. Cek lagi harga terbarunya ya.'));
