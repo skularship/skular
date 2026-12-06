@@ -47,6 +47,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property array<int, string>|null $tags Admin labels such as "alumni_akademi_unggulan" (invitation-only events, feedback segments).
  * @property Carbon|null $notices_seen_at When the mentee last opened the notification bell.
  * @property string $ui_density Text size of the app (App\Enums\UiDensity value: compact, normal, large).
+ * @property Carbon|null $ui_density_chosen_at When the mentee picked a text size (null = phones get small).
  * @property bool $tours_enabled Whether page tours open by themselves (default true).
  * @property bool $promo_banner_enabled Whether promo banners and the Pro offer pop-up show (default true, revisi 2026-12-05).
  * @property string|null $acquisition_source First-touch traffic source before sign-up (BehaviorTracker), e.g. instagram, google.
@@ -212,6 +213,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'feedback_commitment_at' => 'datetime',
             'notices_seen_at' => 'datetime',
             'tours_enabled' => 'boolean',
+            'ui_density_chosen_at' => 'datetime',
             'promo_banner_enabled' => 'boolean',
             'coin_balance' => 'integer',
             'tags' => 'array',

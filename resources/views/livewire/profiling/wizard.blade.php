@@ -857,7 +857,7 @@
 
                 {{-- Sticky action: one big 3D button, grey (outline) until the current question has an answer. It stays clickable
                      then too, so validation can explain what is missing. --}}
-                <div class="sk-sticky-fade sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-10 flex flex-col gap-2 lg:bottom-4">
+                <div data-scroll-hide class="sk-sticky-fade sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-10 flex flex-col gap-2 lg:bottom-4">
                     <x-actions.button
                         type="button"
                         size="lg"

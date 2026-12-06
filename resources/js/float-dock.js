@@ -118,23 +118,41 @@ function scheduleSoon(records) {
 }
 
 /*
- * QC mobile 2026-12-06: on phones the dock slides off to the right while the mentee scrolls down to read, and comes
- * back as soon as they scroll up or stop for a moment, so the buttons never sit on top of the text being read.
+ * Revisi 2026-12-06 (scroll yang bersih):
+ * - Dock (Mentor, Laporkan, gelembung "Ada masalah?") minggir ke kanan selama halaman bergerak, di semua ukuran
+ *   layar, lalu kembali begitu mentee berhenti scroll (html[data-dock-away]).
+ * - Bar navigasi HP (header + bottom nav) dan bar aksi (.sk-cta-bar, [data-scroll-hide]) turun/naik keluar layar
+ *   saat scroll ke bawah, muncul lagi saat scroll ke atas atau saat mentok di bawah halaman (html[data-bars-away]).
+ * Animasinya transform/opacity di app.css; mati dengan prefers-reduced-motion.
  */
-const PHONE = window.matchMedia('(width < 64rem)');
 let lastY = window.scrollY;
 let idleTimer = 0;
+function atBottom() {
+    return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+}
 function trackDirection() {
     const y = window.scrollY;
     const root = document.documentElement;
-    if (PHONE.matches && y > lastY + 6 && y > 120) {
+    const delta = y - lastY;
+    if (Math.abs(delta) > 2) {
         root.dataset.dockAway = '1';
-    } else if (y < lastY - 6) {
-        delete root.dataset.dockAway;
     }
-    lastY = y;
+    if (atBottom() || y < 80) {
+        delete root.dataset.barsAway;
+    } else if (delta > 8) {
+        const active = document.activeElement;
+        // Never hide a bar the mentee is typing in.
+        if (!(active && active.closest && active.closest('.sk-cta-bar, [data-scroll-hide]'))) {
+            root.dataset.barsAway = '1';
+        }
+    } else if (delta < -8) {
+        delete root.dataset.barsAway;
+    }
+    if (Math.abs(delta) > 8 || atBottom()) {
+        lastY = y;
+    }
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => delete root.dataset.dockAway, 900);
+    idleTimer = setTimeout(() => delete root.dataset.dockAway, 700);
 }
 window.addEventListener('scroll', trackDirection, { passive: true });
 
@@ -143,6 +161,8 @@ window.addEventListener('resize', schedule, { passive: true });
 document.addEventListener('livewire:navigated', () => {
     candidates = null;
     delete document.documentElement.dataset.dockAway;
+    delete document.documentElement.dataset.barsAway;
+    lastY = window.scrollY;
     setTimeout(schedule, 60);
 });
 document.addEventListener('transitionend', scheduleSoon, true);

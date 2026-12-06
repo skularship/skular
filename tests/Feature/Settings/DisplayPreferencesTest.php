@@ -14,7 +14,7 @@ beforeEach(function () {
 });
 
 test('the text size slider is in Pengaturan and Profil Diri and lands on the html tag', function () {
-    $this->actingAs($this->mentee)->get(route('settings.hub'))->assertOk()->assertSeeHtml('data-test="density-slider"')->assertSeeHtml('data-density="normal"');
+    $this->actingAs($this->mentee)->get(route('settings.hub'))->assertOk()->assertSeeHtml('data-test="density-slider"')->assertSeeHtml('data-density="auto"');
     $this->actingAs($this->mentee)->get(route('profiling'))->assertOk()->assertSeeHtml('data-test="density-slider"');
 
     Livewire::actingAs($this->mentee)->test(DisplayPreferences::class)->set('density', 'large');
@@ -22,6 +22,14 @@ test('the text size slider is in Pengaturan and Profil Diri and lands on the htm
     expect($this->mentee->fresh()->ui_density)->toBe('large');
 
     $this->actingAs($this->mentee->fresh())->get(route('dashboard'))->assertSeeHtml('data-density="large"');
+});
+
+test('a mentee who never picked a size starts on auto (small on phones) until they pick Sedang', function () {
+    $this->actingAs($this->mentee)->get(route('dashboard'))->assertSeeHtml('data-density="auto"');
+
+    Livewire::actingAs($this->mentee)->test(DisplayPreferences::class)->set('density', 'normal');
+
+    $this->actingAs($this->mentee->fresh())->get(route('dashboard'))->assertSeeHtml('data-density="normal"');
 });
 
 test('an unknown size falls back to normal', function () {

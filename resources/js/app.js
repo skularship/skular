@@ -306,3 +306,11 @@ const rememberError = (message) => {
 };
 window.addEventListener('error', (event) => rememberError(event.message || 'error'));
 window.addEventListener('unhandledrejection', (event) => rememberError(event.reason?.message || event.reason || 'promise'));
+
+/*
+ * No accidental zoom (Farhan 2026-12-06): iOS Safari ignores user-scalable=no, so a pinch is stopped here too.
+ * Double-tap zoom is off through touch-action: manipulation (app.css).
+ */
+['gesturestart', 'gesturechange'].forEach((name) => {
+    document.addEventListener(name, (event) => event.preventDefault(), { passive: false });
+});

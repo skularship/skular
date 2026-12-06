@@ -5,6 +5,7 @@
 
 <div
     class="fixed inset-0 bg-navy"
+    data-game-root
     data-test="arena-page"
     x-data="{
         open: true,

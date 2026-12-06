@@ -48,7 +48,7 @@
         <section id="jagoan" class="sk-rise scroll-mt-24 rounded-[24px] bg-honey-soft p-4 sm:p-5" data-tour="jagoan" data-test="jagoan-panel">
             <div class="flex flex-wrap items-center gap-3">
                 <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-honey-ink"><x-icons.app-icon name="trophy" class="size-5" /></span>
-                <div class="min-w-0 flex-1">
+                <div class="min-w-[11rem] flex-1">
                     <h2 class="text-[17px] font-bold text-ink"><x-edit.text key="ui:journey.jagoan.title" :default="__('Pilih 3-6 jagoanmu')" :label="__('Judul pilih jagoan')" /></h2>
                     <p class="text-[13px] text-honey-ink/80"><x-edit.text key="ui:journey.jagoan.sub" :default="__('Ketuk piala di kartu pengalaman. Cerita utama untuk esai dan wawancara.')" :label="__('Penjelasan pilih jagoan')" /></p>
                 </div>

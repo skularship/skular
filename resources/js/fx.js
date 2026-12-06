@@ -217,6 +217,12 @@ document.addEventListener('alpine:init', () => {
         },
 
         press(event) {
+            // QC mobile 2026-12-06: no press-and-hold preview on touch screens; a resting finger while scrolling
+            // kept popping cards open. A tap on the name simply opens the detail page.
+            if (!finePointer()) {
+                return;
+            }
+
             const target = event.currentTarget;
             this.held = false;
             window.clearTimeout(this.timer);

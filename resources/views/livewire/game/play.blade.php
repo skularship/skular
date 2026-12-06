@@ -1,6 +1,7 @@
 {{-- Fullscreen launcher for Skular Arcade games (Skular Bird, Skular Run, Skular vs Zombie). --}}
 <div
     class="fixed inset-0 bg-navy"
+    data-game-root
     data-test="arcade-page-{{ $slug }}"
     x-data="{
         open: false,

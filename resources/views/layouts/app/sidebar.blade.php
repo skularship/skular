@@ -55,7 +55,7 @@
 
             <div class="flex min-w-0 flex-1 flex-col">
                 <!-- Mobile Header -->
-                <header class="sk-glass sticky top-0 z-30 flex min-h-16 items-center gap-2 rounded-b-[22px] px-4 py-3 lg:hidden">
+                <header class="sk-app-header sk-glass sticky top-0 z-30 flex min-h-16 items-center gap-2 rounded-b-[22px] px-4 py-3 lg:hidden">
                     <button
                         type="button"
                         x-on:click="$store.sidebar.open = true"

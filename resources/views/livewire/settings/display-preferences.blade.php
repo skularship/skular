@@ -1,12 +1,13 @@
 {{-- "Tampilan" card (App\Livewire\Settings\DisplayPreferences): text size slider with three stops (applied at once
      on <html data-density>, then saved) and the "Tur otomatis" switch. Used in Pengaturan and Profil Diri. --}}
+{{-- Revisi 2026-12-06: "auto" (never picked) shows Kecil on phones and Sedang on wider screens, as app.css applies it. --}}
 @php $index = array_search($density, array_map(fn ($stop) => $stop->value, $stops), true); @endphp
 
 <section
     class="sk-card flex flex-col gap-4 border border-brand-line bg-white px-4 py-4"
     x-data="{
         stops: @js(array_map(fn ($stop) => $stop->value, $stops)),
-        at: {{ (int) $index }},
+        at: {{ $index === false ? "window.matchMedia('(width < 64rem)').matches ? 0 : 1" : (int) $index }},
         apply() {
             const value = this.stops[this.at];
             document.documentElement.dataset.density = value;

@@ -16,7 +16,7 @@ class UserPreferenceService implements UserPreferenceServiceInterface
      */
     public function setDensity(User $user, UiDensity $density): void
     {
-        $user->forceFill(['ui_density' => $density->value])->save();
+        $user->forceFill(['ui_density' => $density->value, 'ui_density_chosen_at' => now()])->save();
     }
 
     /**

@@ -28,12 +28,25 @@ enum UiDensity: string
     }
 
     /**
-     * Get the value written to <html data-density> for a user (guests and unknown values get "normal").
+     * Value written to <html data-density> while the mentee never picked a size (revisi 2026-12-06): small on phones,
+     * normal on wider screens (app.css). Not a stored value.
+     */
+    public const AUTO = 'auto';
+
+    /**
+     * Get the value written to <html data-density> for a user. A mentee who never picked a size gets "auto" (small on
+     * phones); a stored Kecil/Besar from before the choice was recorded still counts as picked. Guests get "normal".
      *
      * @param  User|null  $user  The signed-in user, if any.
      */
     public static function forUser(?User $user): string
     {
-        return (self::tryFrom((string) ($user->ui_density ?? '')) ?? self::Normal)->value;
+        if ($user === null) {
+            return self::Normal->value;
+        }
+
+        $density = self::tryFrom((string) ($user->ui_density ?? '')) ?? self::Normal;
+
+        return $density === self::Normal && $user->ui_density_chosen_at === null ? self::AUTO : $density->value;
     }
 }
