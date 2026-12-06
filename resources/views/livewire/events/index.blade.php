@@ -135,6 +135,31 @@
         </div>
     @endif
 
+    {{-- Video pembelajaran (masukan mentee 2026-12-06): placeholder series until the recordings are uploaded; only
+         titles, no content, so nothing Pro leaks. --}}
+    @if ($show_recordings)
+        <section class="flex flex-col gap-3" aria-labelledby="video-belajar-title" data-test="learning-videos-placeholder">
+            <h2 id="video-belajar-title" class="text-xl font-black text-brand-ink">{{ __('Video pembelajaran') }}</h2>
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ([
+                    ['icon' => 'pencil-square', 'title' => __('Dari nol: nulis esai beasiswa')],
+                    ['icon' => 'document-text', 'title' => __('Nyusun CV yang dilirik panitia')],
+                    ['icon' => 'envelope', 'title' => __('Surat rekomendasi & motlet')],
+                    ['icon' => 'folder-open', 'title' => __('Siapin berkas dari awal')],
+                    ['icon' => 'microphone', 'title' => __('Kelas wawancara beasiswa')],
+                ] as $video)
+                    <div class="sk-card flex items-center gap-3 border border-dashed border-brand-line bg-white p-4">
+                        <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-cream text-zinc-500"><x-icons.app-icon :name="$video['icon']" class="size-5" /></span>
+                        <div class="min-w-0 flex-1">
+                            <p class="font-display text-sm font-extrabold text-brand-ink">{{ $video['title'] }}</p>
+                            <p class="text-xs text-zinc-500">{{ __('Segera hadir · Pro') }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     {{-- Onboarding coach marks for this page (opens once; replay from /panduan). --}}
     <livewire:onboarding.product-tour tour="events" />
 </div>

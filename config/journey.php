@@ -102,7 +102,10 @@ return [
     ],
 
     // "Lainnya" opens a small text box so the mentee can type the level (revisi 2026-12-05).
-    'levels' => ['Kampus', 'Kota/Kabupaten', 'Provinsi', 'Nasional', 'Internasional', 'Lainnya'],
+    // Masa/jenjang when it happened (masukan mentee 2026-12-06): any stage is fine, school experiences included.
+    'stages' => ['SD/SMP', 'SMA/SMK', 'Kuliah D3/S1', 'S2/S3', 'Kerja', 'Lainnya'],
+
+    'levels' => ['Sekolah', 'Kampus', 'Kota/Kabupaten', 'Provinsi', 'Nasional', 'Internasional', 'Lainnya'],
 
     // Short, playful lines for the small win after each STAR+L part and the big celebration (revisi 2026-12-05).
     'cheers' => [

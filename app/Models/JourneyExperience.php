@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $name
  * @property string|null $role
  * @property string|null $level
+ * @property string|null $stage Education stage it happened in (config('journey.stages')).
  * @property string|null $year
  * @property string|null $status
  * @property string|null $situation
@@ -45,6 +46,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'name',
     'role',
     'level',
+    'stage',
     'year',
     'status',
     'situation',

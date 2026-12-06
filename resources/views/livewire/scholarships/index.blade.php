@@ -106,6 +106,11 @@
                 @endif
             </button>
 
+            {{-- Kalender Beasiswa (masukan mentee 2026-12-06). --}}
+            <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3.5 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="next" data-test="open-calendar">
+                <x-icons.app-icon name="calendar-days" class="size-4" />{{ __('Kalender') }}
+            </a>
+
             {{-- "Urutkan" on its own (revisi 2026-12-06): one tap, no panel to scroll through. --}}
             <div class="relative" x-on:click.outside="sorting = false" x-on:keydown.escape.window="sorting = false">
                 <button

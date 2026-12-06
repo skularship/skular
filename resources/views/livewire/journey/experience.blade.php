@@ -83,6 +83,17 @@
                     @error('info.year') <span class="mt-1 block text-[13px] font-semibold text-coral-ink">{{ $message }}</span> @enderror
                 </label>
             </div>
+            <p class="mt-4 font-display text-sm font-bold text-ink">{{ __('Jenjang waktu itu') }} <x-ui.hint>{{ __('Pengalaman SD, SMP, atau SMA juga boleh, apalagi kalau kamu baru semester awal.') }}</x-ui.hint></p>
+            <div class="mt-2 flex flex-wrap gap-2">
+                @foreach ($stages as $stage)
+                    <button type="button" wire:click="setStage('{{ $stage }}')" data-sfx="select" data-test="stage-{{ \Illuminate\Support\Str::slug($stage) }}" @class([
+                        'h-10 rounded-full border-2 px-4 font-display text-sm font-bold transition-colors',
+                        'border-navy bg-navy text-white' => $info['stage'] === $stage,
+                        'border-line bg-white text-body hover:border-sand' => $info['stage'] !== $stage,
+                    ])>{{ $stage }}</button>
+                @endforeach
+            </div>
+            @error('info.stage') <span class="mt-1 block text-[13px] font-semibold text-coral-ink">{{ $message }}</span> @enderror
             <p class="mt-4 font-display text-sm font-bold text-ink">{{ __('Tingkat') }}</p>
             <div class="mt-2 flex flex-wrap gap-2">
                 @foreach ($levels as $level)

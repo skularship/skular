@@ -46,12 +46,13 @@ interface LiveMentorServiceInterface
      * @param  array<int, array{role: string, content: string}>  $history  Earlier turns of this session.
      * @param  string  $session_uuid  Chat session id (feedback is asked once per session).
      * @param  string|null  $template_key  Template question key when tapped.
+     * @param  string  $mode  Role mode key of config('live_mentor.modes'); unknown keys fall back to the normal mentor.
      * @return LiveMentorReplyData The answer.
      *
      * @throws ValidationException When the question is empty/too long or Diamond is not enough.
      * @throws AiMentorException When the model gives no answer (Diamond refunded).
      */
-    public function ask(User $user, string $question, LiveMentorContextData $context, array $history, string $session_uuid, ?string $template_key = null): LiveMentorReplyData;
+    public function ask(User $user, string $question, LiveMentorContextData $context, array $history, string $session_uuid, ?string $template_key = null, string $mode = 'umum'): LiveMentorReplyData;
 
     /**
      * The mentee's answer style with defaults filled in.

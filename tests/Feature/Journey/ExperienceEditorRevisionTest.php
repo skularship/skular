@@ -88,3 +88,18 @@ test('the finished experience screen keeps adding experiences as the main action
         ->assertSeeHtml('data-test="experience-done-add"')
         ->assertSeeHtml('data-test="experience-done-jagoan"');
 });
+
+test('an experience can be from any education stage, school included (masukan mentee 2026-12-06)', function () {
+    Livewire::actingAs($this->mentee)
+        ->test(ExperienceEditor::class, ['experience' => $this->experience, 'part' => 'info'])
+        ->assertSeeHtml('data-test="stage-smasmk"')
+        ->set('info.name', 'OSIS')
+        ->set('info.role', 'Ketua')
+        ->set('info.year', '2022')
+        ->call('setLevel', 'Sekolah')
+        ->call('setStage', 'SMA/SMK')
+        ->call('saveInfo')
+        ->assertHasNoErrors();
+
+    expect($this->experience->fresh())->stage->toBe('SMA/SMK')->level->toBe('Sekolah');
+});

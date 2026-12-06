@@ -268,6 +268,10 @@ class ScholarshipForm
                                     ->label('Tanggal ditutup')
                                     ->afterOrEqual(fn (Get $get): ?string => filled($get('opening_date')) ? 'opening_date' : null)
                                     ->validationMessages(['after_or_equal' => 'Tanggal ditutup tidak boleh sebelum tanggal dibuka.']),
+                                Select::make('usual_open_month')
+                                    ->label('Biasanya buka bulan')
+                                    ->helperText('Untuk Kalender Beasiswa bila tanggal tahun ini belum diumumkan.')
+                                    ->options(collect(range(1, 12))->mapWithKeys(fn (int $month): array => [$month => now()->setDate(2026, $month, 1)->locale('id')->translatedFormat('F')])->all()),
                                 DatePicker::make('verification_date')
                                     ->label('Tanggal verifikasi')
                                     ->afterOrEqual(fn (Get $get): ?string => filled($get('opening_date')) ? 'opening_date' : null)

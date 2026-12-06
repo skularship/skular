@@ -28,14 +28,15 @@
 >
     @if ($active && $offer)
         <aside
-            class="sk-pop-in fixed end-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+9rem)] z-40 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-[24px] bg-navy text-white shadow-[0_6px_0_var(--color-brand-line),0_24px_60px_-20px_rgb(9_9_11/0.5)] lg:end-6 lg:bottom-[5.5rem]"
+            class="sk-pop-in fixed end-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+9rem)] w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-[24px] bg-navy text-white shadow-[0_6px_0_var(--color-brand-line),0_24px_60px_-20px_rgb(9_9_11/0.5)] lg:end-6 lg:bottom-[5.5rem] z-[60]"
             role="dialog"
+            data-float-ignore
             aria-label="{{ __('Diskon Pro buat kamu') }}"
             wire:key="nudge-{{ $offer['code'] }}"
             data-test="pro-nudge-card"
         >
             <span class="sk-gacha-rays pointer-events-none absolute -end-20 -top-20 size-56 opacity-30" aria-hidden="true"></span>
-            <button type="button" wire:click="dismiss" class="absolute end-2.5 top-2.5 grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="{{ __('Tutup') }}" data-sfx="back" data-fx="none">
+            <button type="button" wire:click="dismiss" class="absolute end-1.5 top-1.5 z-10 grid size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="{{ __('Tutup') }}" data-sfx="back" data-fx="none" data-test="pro-nudge-close">
                 <x-icons.app-icon name="x-mark" class="size-4" />
             </button>
 
@@ -65,15 +66,13 @@
 
             <div class="relative flex items-center gap-2 p-4">
                 <a href="{{ route('premium') }}#voucher" wire:navigate class="sk-btn-3d sk-btn--primary inline-flex h-10 flex-1 items-center justify-center rounded-2xl font-display text-sm font-black" data-sfx="next" data-test="pro-nudge-cta">{{ __('Pakai di Toko') }}</a>
-                <button type="button" wire:click="dismiss" class="h-10 rounded-2xl px-3 font-display text-xs font-bold text-white/60 hover:text-white" data-sfx="none">{{ __('Nanti aja') }}</button>
+                <button type="button" wire:click="dismiss" class="h-10 rounded-2xl px-3 font-display text-xs font-bold text-white/60 hover:text-white" data-sfx="none" data-test="pro-nudge-later">{{ __('Nanti aja') }}</button>
             </div>
         </aside>
     @elseif ($active && $flash)
         {{-- FLASH SALE tab (revisi 2026-12-06 malam): small, on the right edge above the floating buttons, closable per
              code (localStorage), with a live countdown to the code's expiry. --}}
-        <a
-            href="{{ route('premium') }}#voucher"
-            wire:navigate
+        <div
             x-data="{
                 code: @js($flash['code']),
                 ends: {{ $flash['ends_ms'] }},
@@ -95,16 +94,17 @@
             x-cloak
             wire:key="flash-{{ $flash['code'] }}"
             class="sk-pop-in fixed end-2 top-[38%] z-30 block w-[6.75rem] rounded-2xl bg-gold px-2 pt-2 pb-2.5 text-center text-brand-ink shadow-[0_4px_0_var(--color-brand-line),0_14px_30px_-12px_rgb(9_9_11/0.45)] ring-2 ring-white transition hover:-translate-y-0.5 sm:w-32 lg:end-4"
-            data-sfx="next"
             data-float-obstacle
             data-test="flash-sale"
         >
-            <button type="button" x-on:click.prevent.stop="hidden = true; localStorage.setItem('skular.flash.closed', code)" class="absolute -start-2 -top-2 grid size-6 place-items-center rounded-full bg-navy text-white" aria-label="{{ __('Tutup') }}" data-sfx="back">
+            <button type="button" x-on:click="hidden = true; localStorage.setItem('skular.flash.closed', code)" class="absolute -start-3 -top-3 z-10 grid size-8 place-items-center rounded-full bg-navy text-white" aria-label="{{ __('Tutup') }}" data-sfx="back" data-test="flash-sale-close">
                 <x-icons.app-icon name="x-mark" class="size-3.5" />
             </button>
+            <a href="{{ route('premium') }}#voucher" wire:navigate class="block" data-sfx="next">
             <span class="block font-display text-[0.625rem] font-black tracking-wider uppercase">{{ __('Flash sale!!') }}</span>
             <span class="num block font-display text-xl leading-none font-black">-{{ $flash['percent'] }}%</span>
             <span class="num mt-1 block rounded-lg bg-white/70 px-1 py-0.5 font-mono text-xs font-bold tracking-wider sm:text-sm" x-text="left"></span>
-        </a>
+            </a>
+        </div>
     @endif
 </div>

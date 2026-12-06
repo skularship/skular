@@ -56,6 +56,11 @@ class LiveChat extends Component
     public string $question = '';
 
     /**
+     * Role mode of the chat (config('live_mentor.modes'), masukan mentee 2026-12-06).
+     */
+    public string $mode = 'umum';
+
+    /**
      * Answer-style form.
      *
      * @var array{length: string, tone: string, format: string, examples: string, note: string}
@@ -147,6 +152,29 @@ class LiveChat extends Component
         }
 
         $this->ask($mentor, $contexts, $text, $focus, $title, $key);
+    }
+
+    /**
+     * Switch the role mode; a new role starts with its starter question so the mentor opens the conversation.
+     *
+     * @param  string  $mode  Key of config('live_mentor.modes').
+     * @param  string|null  $focus  What is in view.
+     * @param  string  $title  Browser title of the page.
+     */
+    public function setMode(LiveMentorServiceInterface $mentor, LiveMentorContextServiceInterface $contexts, string $mode, ?string $focus = null, string $title = ''): void
+    {
+        $modes = (array) config('live_mentor.modes', []);
+
+        if (! array_key_exists($mode, $modes) || $mode === $this->mode) {
+            return;
+        }
+
+        $this->mode = $mode;
+        $starter = data_get($modes, $mode.'.starter');
+
+        if (is_string($starter) && $starter !== '') {
+            $this->ask($mentor, $contexts, $starter, $focus, $title, null);
+        }
     }
 
     /**
@@ -269,6 +297,7 @@ class LiveChat extends Component
             'ratings' => (array) config('live_mentor.ratings', []),
             'feedback_tags' => (array) config('live_mentor.feedback_tags', []),
             'max_length' => (int) config('live_mentor.max_question_length', 600),
+            'modes' => (array) config('live_mentor.modes', []),
         ]);
     }
 
@@ -288,7 +317,7 @@ class LiveChat extends Component
         $history = array_map(fn (array $turn): array => ['role' => $turn['role'], 'content' => $turn['content']], $history);
 
         try {
-            $reply = $mentor->ask($user, $text, $context, $history, $this->sessionUuid(), $template_key);
+            $reply = $mentor->ask($user, $text, $context, $history, $this->sessionUuid(), $template_key, $this->mode);
         } catch (ValidationException $exception) {
             $this->addError('question', (string) collect($exception->errors())->flatten()->first());
 

@@ -40,6 +40,7 @@ use Illuminate\Support\Facades\Storage;
  * @property int|null $maximum_age
  * @property CarbonImmutable|null $opening_date
  * @property CarbonImmutable|null $closing_date
+ * @property int|null $usual_open_month Month (1-12) it usually opens, for the Kalender Beasiswa.
  * @property int|null $estimated_quota
  * @property string|null $link
  * @property string|null $image_path Optional card image on the public disk (never an organiser logo).
@@ -95,6 +96,7 @@ use Illuminate\Support\Facades\Storage;
     'maximum_age',
     'opening_date',
     'closing_date',
+    'usual_open_month',
     'estimated_quota',
     'link',
     'image_path',
@@ -250,6 +252,7 @@ class Scholarship extends Model
             'estimated_quota' => 'integer',
             'opening_date' => 'date',
             'closing_date' => 'date',
+            'usual_open_month' => 'integer',
             'verification_date' => 'date',
             'key_benefits' => 'array',
             'values_sought' => 'array',

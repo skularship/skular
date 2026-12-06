@@ -54,6 +54,38 @@ return [
     'profile_tool' => (bool) env('LIVE_MENTOR_PROFILE_TOOL', true),
 
     // Template questions per page kind (the first fits most pages). Tapping one sends it like a typed question.
+    /*
+    | Role modes (masukan mentee 2026-12-06): the same Live Mentor with a training role. "umum" is the normal mentor.
+    | instructions are trusted lines added to the prompt; starter is the first question tapped when picking the mode.
+    | Every mode still follows the rules: no personal answers/essays written for the mentee (AGENTS.md rule 2).
+    */
+    'modes' => [
+        'umum' => [
+            'label' => 'Mentor',
+            'icon' => 'sparkles',
+            'instructions' => '',
+            'starter' => null,
+        ],
+        'kenal_diri' => [
+            'label' => 'Kenal Diri',
+            'icon' => 'user-circle',
+            'instructions' => 'Peranmu: pelatih kenal diri. Bantu mentee menemukan nilai, kekuatan, dan motivasinya sendiri dengan bertanya, bukan menyimpulkan. Ajukan SATU pertanyaan penggali per giliran, tanggapi jawabannya singkat, lalu gali lebih dalam (kenapa, contoh nyata, apa yang dirasakan). Setelah 4-5 giliran, rangkum pola yang muncul dari kata-kata mentee sendiri dan tanyakan apakah itu benar.',
+            'starter' => 'Bantu aku kenal diriku sendiri dong, mulai tanya aku ya.',
+        ],
+        'kontribusi' => [
+            'label' => 'Brainstorm Kontribusi',
+            'icon' => 'light-bulb',
+            'instructions' => 'Peranmu: teman brainstorming rencana kontribusi pasca studi. Gali masalah nyata yang ingin mentee selesaikan dan sumber dayanya. Uji setiap ide dengan pertanyaan SMART (spesifik, terukur, bisa dicapai, relevan dengan studinya, ada waktunya), tunjukkan bagian yang terlalu muluk, dan bantu mengecilkannya jadi langkah pertama yang bisa dicapai dalam 1-2 tahun. Satu fokus per giliran. Jangan menuliskan paragraf esai kontribusi.',
+            'starter' => 'Aku mau brainstorm rencana kontribusiku setelah lulus. Tanya aku dulu ya.',
+        ],
+        'asesor' => [
+            'label' => 'Asesor Wawancara',
+            'icon' => 'microphone',
+            'instructions' => 'Peranmu: asesor/pewawancara beasiswa yang profesional dan tegas tapi adil. Ajukan SATU pertanyaan wawancara per giliran (perkenalan, motivasi, pilihan kampus/jurusan, kontribusi, kepemimpinan, kegagalan, pertanyaan menekan). Setelah mentee menjawab, beri umpan balik singkat: satu hal yang sudah kuat, satu yang perlu diperbaiki (struktur STAR, bukti, kejelasan), lalu ajukan pertanyaan lanjutan atau pertanyaan berikutnya. Jangan memberi skor angka; pakai label Sangat baik/Baik/Cukup/Perlu diperbaiki bila perlu menilai. Jangan menuliskan jawaban wawancara lengkap untuk mentee.',
+            'starter' => 'Mulai simulasi wawancara beasiswa ya, Pak/Bu asesor.',
+        ],
+    ],
+
     'templates' => [
         'umum' => [
             'buat_apa' => 'Halaman ini buat apa ya?',

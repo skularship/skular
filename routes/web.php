@@ -140,6 +140,7 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::redirect('library', '/dashboard')->name('library.index');
         Route::livewire('scholarships', ScholarshipsIndex::class)->name('scholarships.index');
         Route::livewire('scholarships/saya', Tracker::class)->name('scholarships.tracker');
+        Route::livewire('scholarships/kalender', \App\Livewire\Scholarships\Calendar::class)->name('scholarships.calendar');
         Route::livewire('scholarships/{application}/twibbon', Generator::class)->name('twibbon.show');
         // Card images and organiser logos, same origin (no storage:link / APP_URL dependency).
         Route::get('media/beasiswa/{path}', ScholarshipMediaController::class)->where('path', 'scholarship(s|-logos)/[A-Za-z0-9._-]+')->middleware('throttle:600,1')->name('scholarships.media');

@@ -40,7 +40,7 @@ class JourneyService implements JourneyServiceInterface
      *
      * @var array<string, int>
      */
-    private const INFO_FIELDS = ['name' => 160, 'role' => 120, 'level' => 40, 'year' => 8, 'status' => 40];
+    private const INFO_FIELDS = ['name' => 160, 'role' => 120, 'level' => 40, 'stage' => 40, 'year' => 8, 'status' => 40];
 
     /**
      * @param  JourneyContentServiceInterface  $content  Questions and texts.
@@ -198,7 +198,7 @@ class JourneyService implements JourneyServiceInterface
      *
      * @param  User  $user  The mentee.
      * @param  JourneyExperience  $experience  The experience.
-     * @param  array{name?: string, role?: string, level?: string, year?: string, status?: string}  $info  Input.
+     * @param  array{name?: string, role?: string, level?: string, stage?: string, year?: string, status?: string}  $info  Input.
      *
      * @throws ValidationException When required fields are missing.
      */
@@ -225,6 +225,10 @@ class JourneyService implements JourneyServiceInterface
         // A listed level, or the mentee's own words after "Lainnya" (revisi 2026-12-05).
         if (mb_strlen($clean['level']) < 2 || $clean['level'] === 'Lainnya') {
             $errors['info.level'] = 'Pilih tingkat kegiatannya, atau tulis sendiri lewat Lainnya.';
+        }
+
+        if ($clean['stage'] !== '' && ! in_array($clean['stage'], (array) config('journey.stages', []), true)) {
+            $errors['info.stage'] = 'Pilih jenjangnya dari daftar.';
         }
 
         if (! preg_match('/^\d{4}$/', $clean['year'])) {
@@ -420,7 +424,7 @@ class JourneyService implements JourneyServiceInterface
             ->filter(fn (JourneyExperience $experience): bool => $experience->isComplete())
             ->values();
 
-        $levels = ['Kampus' => 1, 'Kota/Kabupaten' => 2, 'Provinsi' => 3, 'Nasional' => 4, 'Internasional' => 5];
+        $levels = ['Sekolah' => 1, 'Kampus' => 1, 'Kota/Kabupaten' => 2, 'Provinsi' => 3, 'Nasional' => 4, 'Internasional' => 5];
         $tokens = [];
 
         foreach ($experiences as $experience) {

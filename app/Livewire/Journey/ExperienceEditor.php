@@ -52,9 +52,9 @@ class ExperienceEditor extends Component
     /**
      * Info form.
      *
-     * @var array{name: string, role: string, level: string, year: string, status: string}
+     * @var array{name: string, role: string, level: string, stage: string, year: string, status: string}
      */
-    public array $info = ['name' => '', 'role' => '', 'level' => '', 'year' => '', 'status' => ''];
+    public array $info = ['name' => '', 'role' => '', 'level' => '', 'stage' => '', 'year' => '', 'status' => ''];
 
     /**
      * Whether the level is typed by the mentee ("Lainnya").
@@ -104,6 +104,7 @@ class ExperienceEditor extends Component
             'name' => (string) $experience->name,
             'role' => (string) $experience->role,
             'level' => (string) $experience->level,
+            'stage' => (string) $experience->stage,
             'year' => (string) $experience->year,
             'status' => (string) $experience->status,
         ];
@@ -202,6 +203,17 @@ class ExperienceEditor extends Component
     {
         $this->level_other = $level === 'Lainnya';
         $this->info['level'] = ! $this->level_other && in_array($level, (array) config('journey.levels', []), true) ? $level : '';
+    }
+
+    /**
+     * Pick the education stage the experience happened in (tap again to clear).
+     *
+     * @param  string  $stage  A config('journey.stages') value.
+     */
+    public function setStage(string $stage): void
+    {
+        $valid = in_array($stage, (array) config('journey.stages', []), true);
+        $this->info['stage'] = $valid && $this->info['stage'] !== $stage ? $stage : '';
     }
 
     /**
@@ -370,6 +382,7 @@ class ExperienceEditor extends Component
             'question' => $question,
             'categories' => $content->categories(),
             'levels' => (array) config('journey.levels', []),
+            'stages' => (array) config('journey.stages', []),
             'statuses' => (array) config('journey.statuses', []),
             'center' => __('Langkah :index dari :total', ['index' => min($index + 1, count(self::PARTS)), 'total' => count(self::PARTS)]),
             'back' => $index > 0 && $index < count(self::PARTS)

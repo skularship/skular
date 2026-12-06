@@ -106,12 +106,13 @@ class LiveMentorService implements LiveMentorServiceInterface
      * @param  array<int, array{role: string, content: string}>  $history  Earlier turns of this session.
      * @param  string  $session_uuid  Chat session id.
      * @param  string|null  $template_key  Template question key when tapped.
+     * @param  string  $mode  Role mode key of config('live_mentor.modes'); unknown keys fall back to the normal mentor.
      * @return LiveMentorReplyData The answer.
      *
      * @throws ValidationException When the question is empty/too long or Diamond is not enough.
      * @throws AiMentorException When the model gives no answer (Diamond refunded).
      */
-    public function ask(User $user, string $question, LiveMentorContextData $context, array $history, string $session_uuid, ?string $template_key = null): LiveMentorReplyData
+    public function ask(User $user, string $question, LiveMentorContextData $context, array $history, string $session_uuid, ?string $template_key = null, string $mode = 'umum'): LiveMentorReplyData
     {
         $question = trim($question);
         $max = (int) config('live_mentor.max_question_length', 600);
@@ -128,12 +129,14 @@ class LiveMentorService implements LiveMentorServiceInterface
         $message = $this->charge($user, $reference, $context, $session_uuid, $template_key, mb_strlen($question));
 
         $preferences = $this->preferences($user);
-        $profile = $this->asksAboutSelf($question) ? $this->contexts->profileSummary($user) : null;
+        $role = (string) data_get(config('live_mentor.modes'), $mode.'.instructions', '');
+        // Role modes are about the mentee themselves, so the profile summary (no name/email/phone) always goes in.
+        $profile = $role !== '' || $this->asksAboutSelf($question) ? $this->contexts->profileSummary($user) : null;
         $tool = $profile === null && (bool) config('live_mentor.profile_tool', true)
             ? new MenteeProfileTool(fn (): string => $this->contexts->profileSummary($user))
             : null;
 
-        $agent = new LiveMentorAgent($context->text, $this->styleText($user, $preferences), $profile, $tool, $preferences['note']);
+        $agent = new LiveMentorAgent($context->text, $this->styleText($user, $preferences), $profile, $tool, $preferences['note'], $role);
         $messages = $this->historyMessages($history);
         $started = microtime(true);
 

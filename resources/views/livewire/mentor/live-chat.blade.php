@@ -30,6 +30,10 @@
                     this.refreshFocus();
                     $wire.send(this.focus, document.title);
                 },
+                pickMode(key) {
+                    this.refreshFocus();
+                    $wire.setMode(key, this.focus, document.title);
+                },
                 template(key) {
                     this.refreshFocus();
                     $wire.askTemplate(key, this.focus, document.title);
@@ -166,9 +170,23 @@
                             </div>
                         @endif
 
-                        <div wire:loading.flex wire:target="send, askTemplate" class="me-6 items-center gap-2 rounded-2xl bg-zinc-100 px-3 py-2 text-sm text-zinc-500">
+                        <div wire:loading.flex wire:target="send, askTemplate, setMode" class="me-6 items-center gap-2 rounded-2xl bg-zinc-100 px-3 py-2 text-sm text-zinc-500">
                             <x-loading.ai />
                         </div>
+                    </div>
+
+                    {{-- Role modes (masukan mentee 2026-12-06): the same mentor as a self-discovery coach, a contribution
+                         brainstorm partner, or an interview assessor. Picking one asks its starter question. --}}
+                    <div class="flex gap-1.5 overflow-x-auto px-4 pb-1.5" role="tablist" aria-label="{{ __('Mode mentor') }}" data-test="live-mentor-modes">
+                        @foreach ($modes as $key => $item)
+                            <button type="button" role="tab" aria-selected="{{ $mode === $key ? 'true' : 'false' }}" x-on:click="pickMode(@js($key))" wire:loading.attr="disabled" data-sfx="select" @class([
+                                'inline-flex shrink-0 items-center gap-1 rounded-full border-2 px-2.5 py-1 font-display text-xs font-extrabold transition',
+                                'border-navy bg-navy text-white' => $mode === $key,
+                                'border-brand-line bg-white text-zinc-600 hover:border-navy/40' => $mode !== $key,
+                            ]) data-test="live-mentor-mode-{{ $key }}">
+                                <x-icons.app-icon :name="$item['icon']" class="size-3.5" />{{ $item['label'] }}
+                            </button>
+                        @endforeach
                     </div>
 
                     {{-- Template questions: the question-in-view set when a question is on screen, else the page kind's. --}}

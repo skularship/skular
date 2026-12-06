@@ -208,3 +208,13 @@ test('the admin widget shows aggregate numbers only', function () {
         ->assertDontSee('Pertanyaan rahasia')
         ->assertDontSee('Jawaban rahasia mentor');
 });
+
+test('a role mode adds its trusted role and the profile summary to the prompt', function () {
+    LiveMentorAgent::fake(['Pertanyaan pertama: ceritakan dirimu.']);
+
+    $this->mentor->ask($this->user->fresh(), 'Mulai simulasi ya', $this->context, [], 'sesi-1', null, 'asesor');
+
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<peran_sesi>')
+        && str_contains($prompt->prompt, 'asesor/pewawancara')
+        && str_contains($prompt->prompt, '<profil_mentee>'));
+});
