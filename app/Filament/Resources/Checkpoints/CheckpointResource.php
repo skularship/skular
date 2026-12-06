@@ -28,7 +28,7 @@ class CheckpointResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCheckBadge;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Pemantauan Mentee';
+    protected static string|UnitEnum|null $navigationGroup = 'Arsip Modul Lama';
 
     protected static ?string $navigationLabel = 'Checkpoint mentee';
 

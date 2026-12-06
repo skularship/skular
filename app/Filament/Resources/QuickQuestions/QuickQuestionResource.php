@@ -28,7 +28,7 @@ class QuickQuestionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedQuestionMarkCircle;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Daftar & Kurikulum';
+    protected static string|UnitEnum|null $navigationGroup = 'Arsip Modul Lama';
 
     protected static ?string $navigationLabel = 'Quick Question';
 

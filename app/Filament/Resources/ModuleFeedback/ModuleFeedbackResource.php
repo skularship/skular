@@ -28,7 +28,7 @@ class ModuleFeedbackResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Pemantauan Mentee';
+    protected static string|UnitEnum|null $navigationGroup = 'Arsip Modul Lama';
 
     protected static ?string $navigationLabel = 'Feedback modul';
 

@@ -24,7 +24,7 @@ class UserPracticeResponseResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Pemantauan Mentee';
+    protected static string|UnitEnum|null $navigationGroup = 'Arsip Modul Lama';
 
     protected static ?string $navigationLabel = 'Jawaban latihan';
 

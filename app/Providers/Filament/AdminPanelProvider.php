@@ -13,7 +13,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -88,8 +87,10 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             // Groups follow the mentee menus (revisi 2026-12-05): whoever edits "Beasiswa" in the admin finds it
             // next to what the mentee sees under Beasiswa. Curriculum and product are one team (Admin Product).
+            // Revisi 2026-12-06: the old module curriculum (Fase, Modul, form praktik, Quick Question, checkpoint,
+            // jawaban praktik, feedback modul) is no longer a mentee menu; it stays reachable, folded at the bottom,
+            // for history and the Try Out theory modules.
             ->navigationGroups([
-                NavigationGroup::make('Daftar & Kurikulum'),
                 NavigationGroup::make('Beasiswa'),
                 NavigationGroup::make('Latihan'),
                 NavigationGroup::make('Game'),
@@ -99,6 +100,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Pemantauan Mentee'),
                 NavigationGroup::make('Pengaturan Situs'),
                 NavigationGroup::make('Administrasi Sistem'),
+                NavigationGroup::make('Arsip Modul Lama')->collapsed(),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -106,9 +108,6 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-            ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
