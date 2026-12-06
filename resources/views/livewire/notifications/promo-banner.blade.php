@@ -47,7 +47,7 @@
                     @endforeach
                 </div>
 
-                <button type="button" x-on:click="hidden = true; sessionStorage.setItem('skular.promo.sidebar', '1')" class="absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-navy/45 text-white hover:bg-navy/70" aria-label="{{ __('Tutup promo') }}" data-sfx="back" data-fx="none">
+                <button type="button" x-on:click="hidden = true; sessionStorage.setItem('skular.promo.sidebar', '1')" class="absolute start-2 top-2 grid size-7 place-items-center rounded-full bg-navy/45 text-white hover:bg-navy/70" aria-label="{{ __('Tutup promo') }}" data-sfx="back" data-fx="none">
                     <x-icons.app-icon name="x-mark" class="size-3.5" />
                 </button>
                 @if (count($slides) > 1)
