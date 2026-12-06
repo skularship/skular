@@ -4358,3 +4358,91 @@ html[data-report-open] [data-float-dock='mentor'] {
 .sk-hemat-strike { animation: sk-hemat-strike 0.5s 0.3s ease-out both; }
 .sk-hemat-pop { animation: sk-hemat-pop 0.9s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .sk-hemat-strike, .sk-hemat-pop { animation: none; } }
+
+/* QC mobile 2026-12-06 (launch V2). Phone fixes that apply to many pages at once. */
+
+/* CTA bar (<x-ui.cta-bar>): two or three large buttons never run off a 360px phone. Every button may shrink, its
+   label ellipsizes, and the "lg" size steps down a little below the sm breakpoint. */
+.sk-cta-bar > div > :is(button, a, div, span, form) {
+    min-width: 0;
+}
+.sk-cta-bar :is(button, a) {
+    min-width: 0;
+    max-width: 100%;
+}
+.sk-btn-label {
+    display: contents;
+}
+.sk-cta-bar :is(button, a) > span:not(.shrink-0):not([class*='size-']):not(.hidden):not([wire\:loading]) {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+@media (width < 40rem) {
+    .sk-cta-bar :is(button, a).h-14 {
+        height: 3.25rem;
+        padding-inline: 0.875rem;
+        font-size: 0.9375rem;
+    }
+    .sk-cta-bar :is(button, a).size-14 {
+        width: 3.25rem;
+        height: 3.25rem;
+    }
+}
+
+/* Floating dock on phones (float-dock.js sets html[data-dock-away] while scrolling down): slide off to the right,
+   back when the mentee scrolls up or pauses. Never while the report sheet is open. */
+@media (width < 64rem) {
+    html[data-dock-away]:not([data-report-open]) [data-float-dock] {
+        transform: translate3d(calc(100% + 1.5rem), calc(-1 * (var(--sk-float-lift, 0px) + var(--sk-dock-extra, 0px))), 0);
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+@media (width < 64rem) {
+    /* Smaller dock hugging the edge on phones: it covers less of the cards underneath. */
+    [data-float-dock] {
+        inset-inline-end: 0.5rem;
+    }
+    [data-float-dock='mentor'] {
+        bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 8.25rem);
+    }
+    [data-float-dock='mentor'] > button {
+        height: 2.5rem;
+        padding-inline: 0.625rem;
+    }
+    [data-test='quick-report-button'] {
+        height: 2.5rem;
+        padding-inline-start: 0.625rem;
+    }
+}
+
+/* Phones: the glass header and bottom nav stay on screen while everything scrolls under them, so their backdrop
+   blur is re-rasterized every frame. Their fill is nearly opaque already, so a small blur keeps the look at a
+   fraction of the GPU cost; dark glass cards inside the page drop the blur (their fill is 82-92% opaque). */
+@media (width < 64rem) {
+    .sk-glass {
+        backdrop-filter: blur(10px);
+    }
+    .sk-glass-dark {
+        backdrop-filter: none;
+    }
+}
+@media (width < 64rem) {
+    /* Under the sticky header (z-30) so an open bell/Diamond/account panel is never covered by the dock. */
+    [data-float-dock] {
+        z-index: 25;
+    }
+}
+
+/* iOS Safari zooms the whole page when a field under 16px gets focus, then stays zoomed: on touch screens every
+   typing field is at least 16px. */
+@media (pointer: coarse) {
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='submit'], [type='button']),
+    textarea,
+    select {
+        font-size: max(16px, 1em);
+    }
+}

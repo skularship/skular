@@ -24,7 +24,7 @@
                         <span class="shrink-0 rounded-full bg-white px-3 py-1 font-display text-xs font-extrabold text-leaf-ink">{{ __('Sudah diklaim') }}</span>
                     @else
                         <button type="button" wire:click="claim({{ $event->id }})" wire:loading.attr="disabled" data-sfx="none"
-                            class="sk-btn-3d sk-btn--teal shrink-0 px-3 py-1.5 text-xs" data-test="diamond-event-claim-{{ $event->id }}">
+                            class="rounded-xl sk-btn-3d sk-btn--teal shrink-0 px-3 py-1.5 text-xs" data-test="diamond-event-claim-{{ $event->id }}">
                             {{ __('Klaim +:n', ['n' => $event->reward]) }}
                         </button>
                     @endif

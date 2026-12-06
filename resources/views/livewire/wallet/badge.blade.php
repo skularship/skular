@@ -88,7 +88,7 @@
                     @if ($mission['claimed'])
                         <span class="font-display text-xs font-black text-leaf-ink">{{ __('Beres') }}</span>
                     @elseif ($mission['done'])
-                        <button type="button" wire:click="claim('{{ $mission['key'] }}')" wire:loading.attr="disabled" data-sfx="none" class="sk-btn-3d sk-btn--primary px-3 py-1.5 text-xs" data-test="mission-claim-{{ $mission['key'] }}">{{ __('Klaim +:xp', ['xp' => $mission['xp']]) }}</button>
+                        <button type="button" wire:click="claim('{{ $mission['key'] }}')" wire:loading.attr="disabled" data-sfx="none" class="rounded-xl sk-btn-3d sk-btn--primary px-3 py-1.5 text-xs" data-test="mission-claim-{{ $mission['key'] }}">{{ __('Klaim +:xp', ['xp' => $mission['xp']]) }}</button>
                     @else
                         <a href="{{ $mission['url'] }}" wire:navigate class="shrink-0 font-display text-xs font-black text-brand-teal hover:underline">{{ __('Gas') }}</a>
                     @endif

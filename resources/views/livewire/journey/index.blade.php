@@ -90,10 +90,12 @@
             >
                 <a href="{{ route('journey.experience', ['experience' => $experience->id, 'part' => $experience->nextPart()]) }}" wire:navigate class="flex min-w-0 flex-1 items-center gap-3 rounded-2xl p-2">
                     <div class="min-w-0 flex-1">
-                        <p class="truncate font-display text-[15px] font-bold text-ink">{{ $experience->name ?: __('Pengalaman baru') }}</p>
+                        <p class="line-clamp-2 font-display text-[15px] leading-snug font-bold break-words text-ink sm:truncate">{{ $experience->name ?: __('Pengalaman baru') }}</p>
                         <p class="mt-0.5 truncate text-xs text-muted">{{ $category_labels[$experience->category] ?? __('Baru') }}@if ($experience->year) · {{ $experience->year }}@endif</p>
                         <div class="mt-2 flex flex-wrap items-center gap-2">
                             <x-journey.starl-strip :experience="$experience" size="sm" />
+                            {{-- QC mobile 2026-12-06: on phones the status pill joins this row so the title gets the width. --}}
+                            <x-ui.pill class="sm:hidden" :variant="$complete ? 'leaf' : 'gold'">{{ $complete ? __('Lengkap') : __('Lanjut') }}</x-ui.pill>
                             @if (in_array($experience->id, $suggested, true))
                                 <span class="inline-flex h-6 items-center gap-1 rounded-full bg-sky-soft px-2 font-display text-[11px] font-bold text-sky-ink"><x-icons.app-icon name="sparkles" class="size-3" /> {{ __('Saran') }}</span>
                             @endif
@@ -102,7 +104,7 @@
                             @endforeach
                         </div>
                     </div>
-                    <x-ui.pill :variant="$complete ? 'leaf' : 'gold'">{{ $complete ? __('Lengkap') : __('Lanjut') }}</x-ui.pill>
+                    <x-ui.pill class="max-sm:hidden" :variant="$complete ? 'leaf' : 'gold'">{{ $complete ? __('Lengkap') : __('Lanjut') }}</x-ui.pill>
                 </a>
 
                 @if ($can_pick && $complete)
@@ -182,13 +184,13 @@
             </a>
         @endif
 
-        <x-actions.link-button size="lg" class="flex-1" icon="plus" :href="route('journey.experience.new')" wire:navigate data-test="add-experience">{{ __('Tambah pengalaman') }}</x-actions.link-button>
+        <x-actions.link-button size="lg" class="flex-1" icon="plus" :href="route('journey.experience.new')" wire:navigate data-test="add-experience"><span class="sm:hidden">{{ __('Tambah') }}</span><span class="hidden sm:inline">{{ __('Tambah pengalaman') }}</span></x-actions.link-button>
 
         @if ($snapshot->l1_done)
             <a href="{{ $next['url'] }}" wire:navigate data-sfx="next" data-test="step-next" class="flex shrink-0 items-center gap-1.5 rounded-2xl px-2 py-1.5 text-right text-ink transition-colors hover:bg-sand/40">
                 <span class="leading-tight">
                     <span class="block font-display text-[13px] font-bold">{{ __('Lanjut') }}</span>
-                    <span class="block max-w-[9rem] truncate text-[11px] text-muted">{{ __('Langkah 2 · :title', ['title' => $next['title']]) }}</span>
+                    <span class="hidden max-w-[9rem] truncate text-[11px] text-muted sm:block">{{ __('Langkah 2 · :title', ['title' => $next['title']]) }}</span>
                 </span>
                 <x-icons.app-icon name="arrow-right" class="size-4" />
             </a>

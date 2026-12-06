@@ -379,7 +379,7 @@
                 </button>
             @endif
         </div>
-        <p class="text-center text-xs text-zinc-400">{{ __('Tombol keyboard saat main: B = Benar, M = Mitos, Enter = lanjut') }}</p>
+        <p class="hidden text-center text-xs text-zinc-400 lg:block">{{ __('Tombol keyboard saat main: B = Benar, M = Mitos, Enter = lanjut') }}</p>
 
         {{-- Coming Soon Games Gallery + Dynamic Previews + Real Database Wishlist Voting --}}
         @if (! empty($upcoming))

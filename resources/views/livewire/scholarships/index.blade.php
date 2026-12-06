@@ -80,8 +80,9 @@
                 <input
                     type="search"
                     wire:model.live.debounce.300ms="search"
-                    placeholder="{{ __('Cari nama beasiswa atau penyelenggara') }}"
-                    class="sk-field block h-12 w-full rounded-full ps-12 pe-4"
+                    placeholder="{{ __('Cari beasiswa') }}"
+                    title="{{ __('Cari nama beasiswa atau penyelenggara') }}"
+                    class="sk-field block h-12 w-full rounded-full ps-11 pe-3 sm:pe-4"
                     data-test="search-input"
                 >
             </label>
@@ -91,7 +92,7 @@
                 x-on:click="filters = ! filters; sorting = false"
                 x-bind:aria-expanded="filters ? 'true' : 'false'"
                 @class([
-                    'relative flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-4 font-display text-sm font-extrabold transition',
+                    'relative flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-3 font-display text-sm font-extrabold transition sm:px-4',
                     'border-brand-teal bg-brand-teal-soft text-brand-teal-deep' => $filter_count > 0,
                     'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $filter_count === 0,
                 ])
@@ -112,7 +113,7 @@
                     x-on:click="sorting = ! sorting; filters = false"
                     x-bind:aria-expanded="sorting ? 'true' : 'false'"
                     @class([
-                        'flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-4 font-display text-sm font-extrabold transition',
+                        'flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-3 font-display text-sm font-extrabold transition sm:px-4',
                         'border-brand-orange bg-brand-peach-soft text-tangerine-ink' => $sort !== 'deadline',
                         'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort === 'deadline',
                     ])
@@ -268,7 +269,7 @@
     {{-- Pilihanku: always on top. --}}
     {{-- Revisi 2026-12-08: scrolling through Pilihanku counts for the daily mission (EXP, capped on the server). --}}
     <section aria-labelledby="pilihanku-title" data-test="mine-section" data-tour="mine" x-data x-intersect.half.once="window.dispatchEvent(new CustomEvent('skular:mission', { detail: 'browse' }))">
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <h2 id="pilihanku-title" class="flex items-center gap-2 text-xl font-black text-brand-ink">
                 <span class="grid size-8 place-items-center rounded-xl sk-grad-leaf text-white"><x-icons.app-icon name="check-badge" variant="s" class="size-4" /></span>
                 <x-edit.text key="ui:beasiswa.mine.title" :default="__('Pilihanku')" :label="__('Beasiswa: judul Pilihanku')" />
@@ -291,7 +292,7 @@
                 @foreach ($mine as $application)
                     <x-scholarships.pick-card :scholarship="$application->scholarship" :selected="true" :primary="$application->is_primary" :just-moved="$just_moved === $application->scholarship_id">
                         {{-- Revisi 2026-12-05: a plain "Detail" link, so the details are one tap away without the preview. --}}
-                        <span class="flex items-center gap-3">
+                        <span class="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
                         <a href="{{ route('scholarships.show', $application->scholarship) }}" wire:navigate class="font-display font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="mine-detail">{{ __('Detail') }}</a>
                         @if ($application->is_primary)
                             <a href="{{ route('jalur.show', $application) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Ringkasan jalur') }}</a>

@@ -175,8 +175,8 @@
                 </button>
             </div>
 
-            <div class="mt-auto flex items-center justify-between gap-2 border-t border-brand-line pt-3 text-xs">
-                <p class="text-zinc-500">
+            <div class="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-brand-line pt-3 text-xs">
+                <p class="whitespace-nowrap text-zinc-500">
                     {{ __('Tutup') }}
                     <span class="font-display font-bold text-brand-ink">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('belum ditentukan') }}</span>
                 </p>

@@ -390,13 +390,14 @@
     @if ($tiles !== [])
         <section aria-label="{{ __('Sekilas') }}" class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-test="detail-tiles">
             @foreach ($tiles as $tile)
-                <div class="sk-card flex items-center gap-3 border border-brand-line bg-white p-4">
-                    <span @class(['grid size-12 shrink-0 place-items-center rounded-2xl', 'sk-grad-'.$tile['tone'], 'text-white' => ! in_array($tile['tone'], ['sunrise', 'mist', 'dawn'], true), 'text-brand-ink' => in_array($tile['tone'], ['sunrise', 'mist', 'dawn'], true)])>
+                {{-- QC mobile 2026-12-06: on phones the icon sits above the text so long values wrap instead of "Luar N...". --}}
+                <div class="sk-card flex flex-col items-start gap-2 border border-brand-line bg-white p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-4">
+                    <span @class(['grid size-10 shrink-0 place-items-center rounded-2xl sm:size-12', 'sk-grad-'.$tile['tone'], 'text-white' => ! in_array($tile['tone'], ['sunrise', 'mist', 'dawn'], true), 'text-brand-ink' => in_array($tile['tone'], ['sunrise', 'mist', 'dawn'], true)])>
                         <x-icons.app-icon :name="$tile['icon']" class="size-6" />
                     </span>
                     <div class="min-w-0">
                         <p class="font-display text-xs font-bold text-zinc-500">{{ $tile['label'] }}</p>
-                        <p class="truncate font-display text-base font-extrabold text-brand-ink">{{ $tile['value'] }}</p>
+                        <p class="font-display text-[15px] leading-snug font-extrabold break-words text-brand-ink sm:text-base">{{ $tile['value'] }}</p>
                     </div>
                 </div>
             @endforeach

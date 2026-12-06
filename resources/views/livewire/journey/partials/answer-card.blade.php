@@ -68,7 +68,7 @@
                                         <span class="grid size-5 shrink-0 place-items-center rounded-full border-2 border-sand"></span>
                                         <span class="min-w-0 flex-1">{{ ucfirst($missing) }}</span>
                                         @if (isset($prereq['links'][$index]))
-                                            <a href="{{ $prereq['links'][$index]['url'] }}" wire:navigate data-sfx="next" class="sk-btn-3d sk-btn--teal shrink-0 px-3 py-1.5 text-xs" data-test="prereq-go-{{ $index }}">{{ $prereq['links'][$index]['label'] }} →</a>
+                                            <a href="{{ $prereq['links'][$index]['url'] }}" wire:navigate data-sfx="next" class="rounded-xl sk-btn-3d sk-btn--teal shrink-0 px-3 py-1.5 text-xs" data-test="prereq-go-{{ $index }}">{{ $prereq['links'][$index]['label'] }} →</a>
                                         @endif
                                     </li>
                                 @endforeach

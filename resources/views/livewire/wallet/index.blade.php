@@ -3,14 +3,15 @@
      $history, $can_top_up. --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
     <section class="relative overflow-hidden rounded-[28px] bg-navy p-6 text-white" data-test="diamond-hero">
-        <div class="flex flex-wrap items-center gap-5">
-            <x-icons.diamond class="size-20 sk-diamond--float" />
-            <div class="min-w-0 flex-1">
+        {{-- QC mobile 2026-12-06: the balance keeps its width on phones; the level/EXP card drops to its own row. --}}
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-4">
+            <x-icons.diamond class="size-16 sk-diamond--float sm:size-20" />
+            <div class="min-w-[10rem] flex-1">
                 <p class="font-display text-xs font-black tracking-wide text-gold">{{ __('DIAMOND SKULAR') }}</p>
                 <p class="num font-display text-5xl leading-none font-black" data-test="diamond-balance">{{ number_format($summary['diamonds'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-white/75">{{ __('Kumpulkan dari misi.') }}</p>
             </div>
-            <div class="rounded-2xl bg-white/10 px-4 py-3 text-right">
+            <div class="flex w-full items-center justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3 sm:block sm:w-auto sm:text-right">
                 <p class="font-display text-xs font-black text-white/70">{{ $summary['level'] }}</p>
                 <p class="num font-display text-xl font-black text-gold">{{ number_format($summary['xp'], 0, ',', '.') }} EXP</p>
             </div>

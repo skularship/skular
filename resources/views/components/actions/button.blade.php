@@ -77,7 +77,8 @@
         <span wire:loading.remove @if (filled($target)) wire:target="{{ $target }}" @endif>{{ $slot }}</span>
         <span wire:loading aria-hidden="true" @if (filled($target)) wire:target="{{ $target }}" @endif>{{ $loadingText }}</span>
     @else
-        {{ $slot }}
+        {{-- display: contents (app.css): no layout of its own, except inside a CTA bar where it ellipsizes. --}}
+        <span class="sk-btn-label">{{ $slot }}</span>
     @endif
 
     @if (filled($iconTrailing))

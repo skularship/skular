@@ -65,7 +65,7 @@
             <span @class(['grid size-11 shrink-0 place-items-center rounded-2xl', 'bg-white/90 text-brand-teal-deep' => $full_ready['ok'], 'bg-surface-alt text-muted' => ! $full_ready['ok']])>
                 <x-icons.app-icon :name="$full_ready['ok'] ? 'sparkles' : 'lock-closed'" variant="s" class="size-5" />
             </span>
-            <div class="min-w-0 flex-1">
+            <div class="min-w-[10rem] flex-1">
                 <p @class(['font-display text-[15px] font-black', 'text-ink' => ! $full_ready['ok']])>{{ __('Isi dengan AI') }}</p>
                 @if ($full_ready['ok'])
                     <p class="text-[13px] text-white/85">{{ __('Draf dari ceritamu, kamu tulis ulang.') }}</p>
@@ -73,13 +73,13 @@
                     <p class="text-[13px] text-body">{{ __('Terbuka setelah:') }} {{ implode(', ', $full_ready['missing']) }}.</p>
                     <div class="mt-2 flex flex-wrap gap-2">
                         @foreach ($full_ready['links'] as $index => $link)
-                            <a href="{{ $link['url'] }}" wire:navigate data-sfx="next" class="sk-btn-3d sk-btn--teal px-3 py-1.5 text-xs" data-test="full-ready-go-{{ $index }}">{{ $link['label'] }} →</a>
+                            <a href="{{ $link['url'] }}" wire:navigate data-sfx="next" class="rounded-xl sk-btn-3d sk-btn--teal px-3 py-1.5 text-xs" data-test="full-ready-go-{{ $index }}">{{ $link['label'] }} →</a>
                         @endforeach
                     </div>
                 @endif
             </div>
             @if ($full_ready['ok'])
-                <x-actions.button size="sm" variant="outline" icon="sparkles" wire:click="requestFullDraft" loading="ai.draft" :disabled="$ai_remaining < 1" data-sfx="ai" data-test="request-full-draft">
+                <x-actions.button size="sm" variant="outline" icon="sparkles" class="max-sm:w-full" wire:click="requestFullDraft" loading="ai.draft" :disabled="$ai_remaining < 1" data-sfx="ai" data-test="request-full-draft">
                     {{ __('Isi dengan AI') }}
                     <x-ui.diamond-cost class="ml-1" />
                 </x-actions.button>
@@ -283,22 +283,24 @@
         <x-ui.cta-bar>
             <x-actions.button variant="outline" size="lg" wire:click="saveCanvas(false)" loading="save" data-sfx="none" data-test="canvas-save">{{ __('Simpan') }}</x-actions.button>
             @if ($canvas_done)
-                <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate data-test="essay-next">{{ __('Lanjut ke langkah berikutnya') }}</x-actions.link-button>
+                <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate data-test="essay-next"><span class="lg:hidden">{{ __('Lanjut') }}</span><span class="hidden lg:inline">{{ __('Lanjut ke langkah berikutnya') }}</span></x-actions.link-button>
             @else
                 <x-actions.button size="lg" class="flex-1" icon-trailing="check" wire:click="saveCanvas(true)" loading="save" data-sfx="none" data-test="canvas-done">{{ __('Esaiku selesai') }}</x-actions.button>
             @endif
         </x-ui.cta-bar>
     @else
+    @php($all_blocks_done = collect($blocks)->every(fn ($saved_block): bool => (bool) $saved_block?->is_done) && count($blocks) >= count($essay['blocks']))
     <x-ui.cta-bar>
         <x-actions.button variant="outline" size="lg" icon="sparkles" wire:click="requestTidy" loading="ai.tidy" data-sfx="ai" data-test="request-tidy">
             <span class="hidden sm:inline">{{ __('Rapikan AI') }}</span><span class="sm:hidden">{{ __('AI') }}</span>
                     <x-ui.diamond-cost class="ml-1" />
         </x-actions.button>
-        <x-actions.button variant="outline" size="lg" wire:click="saveBlock(false)" loading="save" data-sfx="none" data-test="essay-save">{{ __('Simpan') }}</x-actions.button>
-        @if (collect($blocks)->every(fn ($saved_block): bool => (bool) $saved_block?->is_done) && count($blocks) >= count($essay['blocks']))
+        {{-- QC mobile 2026-12-06: once every block is done, "Simpan blok" also saves, so plain "Simpan" leaves the phone bar. --}}
+        <x-actions.button variant="outline" size="lg" :class="$all_blocks_done ? 'max-sm:hidden' : ''" wire:click="saveBlock(false)" loading="save" data-sfx="none" data-test="essay-save">{{ __('Simpan') }}</x-actions.button>
+        @if ($all_blocks_done)
             {{-- Revisi 2026-12-06: every block is done, so the primary button moves on to the next step. --}}
-            <x-actions.button variant="outline" size="lg" icon="check" wire:click="saveBlock(true)" loading="save" data-sfx="none" data-test="essay-done">{{ __('Simpan blok') }}</x-actions.button>
-            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate data-test="essay-next">{{ __('Lanjut ke langkah berikutnya') }}</x-actions.link-button>
+            <x-actions.button variant="outline" size="lg" icon="check" wire:click="saveBlock(true)" loading="save" data-sfx="none" data-test="essay-done" :aria-label="__('Simpan blok')"><span class="hidden sm:inline">{{ __('Simpan blok') }}</span></x-actions.button>
+            <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate data-test="essay-next"><span class="lg:hidden">{{ __('Lanjut') }}</span><span class="hidden lg:inline">{{ __('Lanjut ke langkah berikutnya') }}</span></x-actions.link-button>
         @else
             <x-actions.button size="lg" class="flex-1" icon-trailing="check" wire:click="saveBlock(true)" loading="save" data-sfx="none" data-test="essay-done">{{ __('Blok :title selesai', ['title' => $block['title']]) }}</x-actions.button>
         @endif

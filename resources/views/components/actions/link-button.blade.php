@@ -33,7 +33,8 @@
         <x-icons.app-icon :name="$icon" class="size-4" />
     @endif
 
-    {{ $slot }}
+    {{-- display: contents (app.css): no layout of its own, except inside a CTA bar where it ellipsizes. --}}
+    <span class="sk-btn-label">{{ $slot }}</span>
 
     @if (filled($iconTrailing))
         <x-icons.app-icon :name="$iconTrailing" class="size-4" />

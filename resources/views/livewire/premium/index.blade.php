@@ -115,7 +115,7 @@
                 @endguest
 
                 <h1 class="text-[2rem] leading-[1.12] font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-[3.5rem]">
-                    {{ __('Daftar banyak beasiswa,') }} <span class="rounded-xl bg-brand-teal-soft px-2 box-decoration-clone">{{ __('sekali isi.') }}</span>
+                    {{ __('Daftar banyak beasiswa,') }} <span class="rounded-xl bg-brand-teal-soft px-2 whitespace-nowrap">{{ __('sekali isi.') }}</span>
                 </h1>
 
                 @auth

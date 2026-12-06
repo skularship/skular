@@ -36,7 +36,7 @@
             </div>
             <ul class="grid gap-2 sm:grid-cols-2">
                 @foreach ($wanted as $want)
-                    <li class="flex items-center gap-3 rounded-[18px] border-2 border-dashed border-brand-line bg-brand-cream/50 p-3">
+                    <li class="flex min-w-0 items-center gap-3 rounded-[18px] border-2 border-dashed border-brand-line bg-brand-cream/50 p-3">
                         <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-brand-orange ring-1 ring-brand-line"><x-icons.app-icon name="document-arrow-up" class="size-5" /></span>
                         <div class="min-w-0 flex-1">
                             <p class="truncate font-display text-sm font-extrabold text-brand-ink">{{ $want['label'] }}</p>

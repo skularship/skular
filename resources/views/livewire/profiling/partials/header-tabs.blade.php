@@ -38,7 +38,7 @@
             data-test="tab-self"
             @if ($activeTab === 'self') aria-current="page" @endif
             @class([
-                'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 font-display text-xs font-bold transition sm:flex-none sm:text-sm',
+                'inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2 font-display text-xs font-bold transition sm:flex-none sm:gap-2 sm:px-4 sm:text-sm',
                 'bg-brand-gold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]' => $activeTab === 'self',
                 'text-zinc-600 hover:bg-brand-cream hover:text-brand-teal' => $activeTab !== 'self',
             ])
@@ -53,7 +53,7 @@
             data-test="tab-profil"
             @if ($activeTab === 'profil') aria-current="page" @endif
             @class([
-                'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 font-display text-xs font-bold transition sm:flex-none sm:text-sm',
+                'inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2 font-display text-xs font-bold transition sm:flex-none sm:gap-2 sm:px-4 sm:text-sm',
                 'bg-brand-gold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]' => $activeTab === 'profil',
                 'text-zinc-600 hover:bg-brand-cream hover:text-brand-teal' => $activeTab !== 'profil',
             ])
@@ -68,7 +68,7 @@
             data-test="tab-cv"
             @if ($activeTab === 'cv') aria-current="page" @endif
             @class([
-                'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 font-display text-xs font-bold transition sm:flex-none sm:text-sm',
+                'inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2 font-display text-xs font-bold transition sm:flex-none sm:gap-2 sm:px-4 sm:text-sm',
                 'bg-brand-gold text-brand-ink shadow-[0_3px_0_var(--color-brand-gold-edge)]' => $activeTab === 'cv',
                 'text-zinc-600 hover:bg-brand-cream hover:text-brand-teal' => $activeTab !== 'cv',
             ])
