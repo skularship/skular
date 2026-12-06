@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\SkularDashboardReportsInterface;
 use App\Contracts\SkularDashboardSyncInterface;
 use App\Enums\AdminRole;
 use App\Enums\OrderStatus;
@@ -23,6 +24,8 @@ use Throwable;
  * (revisi 2026-12-06). Each type keeps a cursor in dashboard_sync_cursors and only moves it after the dashboard
  * accepted every batch, so a failed run is simply repeated next time; ids are stable and the dashboard ignores
  * duplicates. No personal data leaves Skular: ids are salted SHA-256, sources are the first-touch labels.
+ * Upsert reports from SkularDashboardReportsInterface ride along: behavior_day (today and yesterday are rebuilt
+ * every run, older days once), issues every run, retention with the daily snapshot.
  */
 class SkularDashboardSync implements SkularDashboardSyncInterface
 {
@@ -32,6 +35,18 @@ class SkularDashboardSync implements SkularDashboardSyncInterface
      * @var list<string>
      */
     public const TYPES = ['visit', 'signup', 'activated', 'purchase'];
+
+    /**
+     * Days of behaviour sent on the very first run.
+     */
+    private const FIRST_BEHAVIOR_DAYS = 120;
+
+    /**
+     * Behaviour reports per request (each day is up to ~100 KB).
+     */
+    private const BEHAVIOR_BATCH = 10;
+
+    public function __construct(private readonly SkularDashboardReportsInterface $reports) {}
 
     /**
      * Whether the dashboard URL and key are set.
@@ -76,22 +91,82 @@ class SkularDashboardSync implements SkularDashboardSyncInterface
             }
         }
 
+        $result['behavior_day'] = $this->syncBehavior();
+        $result['issues'] = $this->syncIssues();
+
         return $result;
     }
 
     /**
-     * Send today's snapshot: total mentees and active Pro.
+     * Send behaviour reports from the day before the cursor up to today (WIB), then move the cursor.
+     *
+     * @return int|string Days sent, or the error text.
+     */
+    private function syncBehavior(): int|string
+    {
+        $cursor = DB::table('dashboard_sync_cursors')->where('type', 'behavior_day')->value('synced_until');
+        $to = CarbonImmutable::now();
+        // Yesterday is rebuilt too: late visible-time beacons and visits crossing midnight still change it.
+        $from = $cursor === null ? $to->subDays(self::FIRST_BEHAVIOR_DAYS - 1) : CarbonImmutable::parse((string) $cursor)->subDay();
+
+        try {
+            $sent = 0;
+
+            for ($start = $from; $start->lessThanOrEqualTo($to); $start = $start->addDays(self::BEHAVIOR_BATCH)) {
+                $end = $start->addDays(self::BEHAVIOR_BATCH - 1);
+                $days = $this->reports->behaviorDays($start, $end->greaterThan($to) ? $to : $end);
+                $this->send($days);
+                $sent += count($days);
+            }
+
+            $this->saveCursor('behavior_day', $to, $sent, null);
+
+            return $sent;
+        } catch (Throwable $exception) {
+            $this->saveCursor('behavior_day', null, 0, $exception->getMessage());
+            Log::warning('Sinkron perilaku ke dashboard gagal', ['reason' => $exception->getMessage()]);
+
+            return 'gagal: '.$exception->getMessage();
+        }
+    }
+
+    /**
+     * Replace the dashboard's complaint and need list with the current one.
+     *
+     * @return int|string Items sent, or the error text.
+     */
+    private function syncIssues(): int|string
+    {
+        try {
+            $issues = $this->reports->issues();
+            $this->send([$issues]);
+            $this->saveCursor('issues', CarbonImmutable::now(), count($issues['items']), null);
+
+            return count($issues['items']);
+        } catch (Throwable $exception) {
+            $this->saveCursor('issues', null, 0, $exception->getMessage());
+            Log::warning('Sinkron keluhan ke dashboard gagal', ['reason' => $exception->getMessage()]);
+
+            return 'gagal: '.$exception->getMessage();
+        }
+    }
+
+    /**
+     * Send today's snapshot (total mentees, active Pro, buyers, weekly active mentees) and the retention cohorts.
      *
      * @return bool Whether the dashboard accepted it.
      */
     public function snapshot(): bool
     {
         try {
+            $totals = $this->reports->totals();
             $this->send([[
                 'type' => 'snapshot',
                 'users' => $this->mentees()->count(),
                 'proActive' => Subscription::query()->where('active_until', '>', now())->count(),
-            ]]);
+                'buyers' => $totals['buyers'],
+                'wau' => $totals['wau'],
+            ], $this->reports->retention()]);
 
             return true;
         } catch (Throwable $exception) {

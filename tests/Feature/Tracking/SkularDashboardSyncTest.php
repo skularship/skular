@@ -3,7 +3,9 @@
 use App\Enums\AdminRole;
 use App\Models\Order;
 use App\Models\PageView;
+use App\Models\MatchFeedback;
 use App\Models\ScholarshipApplication;
+use App\Models\SupportTicket;
 use App\Models\User;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
@@ -65,11 +67,13 @@ test('the sync sends visits, sign-ups, activations and purchases without persona
 
     Http::assertSent(fn (Request $request): bool => $request->hasHeader('Authorization', 'Bearer skw_test') && $request->url() === 'https://dashboard.test/api/ingest');
 
-    // A second run only re-reads the short overlap; nothing new happened, so nothing older is sent again.
-    $count = count(Http::recorded());
+    // A second run only re-reads the short overlap; nothing new happened, so no counted event is sent again
+    // (the upsert reports behavior_day and issues are rebuilt every run by design).
+    $counted = fn (): int => collect(sentDashboardEvents())->whereIn('type', ['visit', 'signup', 'activated', 'purchase'])->count();
+    $count = $counted();
     $this->travel(30)->minutes();
     $this->artisan('dashboard:sync')->assertSuccessful();
-    expect(count(Http::recorded()))->toBe($count);
+    expect($counted())->toBe($count);
 });
 
 test('a refused batch keeps the cursor so the next run sends it again', function () {
@@ -82,14 +86,84 @@ test('a refused batch keeps the cursor so the next run sends it again', function
         ->and(DB::table('dashboard_sync_cursors')->where('type', 'signup')->value('last_error'))->toContain('401');
 });
 
-test('the snapshot sends mentee and active Pro totals', function () {
+test('the snapshot sends totals, buyers, weekly active mentees and retention cohorts', function () {
     Http::fake(['dashboard.test/*' => Http::response(['ok' => true])]);
-    User::factory()->count(2)->create();
+    [$buyer, $quiet] = User::factory()->count(2)->create(['created_at' => now()->subDays(3)]);
+    Order::factory()->for($buyer)->paid()->count(2)->create();
+    PageView::query()->create([
+        'token' => (string) str()->uuid(), 'user_id' => $buyer->id, 'visit_key' => 'v1', 'path' => '/dashboard',
+        'source' => 'direct', 'device' => 'desktop', 'viewed_at' => now()->subDay(),
+    ]);
 
     $this->artisan('dashboard:sync --snapshot')->assertSuccessful();
 
-    $snapshot = collect(sentDashboardEvents())->firstWhere('type', 'snapshot');
-    expect($snapshot['users'])->toBe(2)->and($snapshot['proActive'])->toBe(0);
+    $events = collect(sentDashboardEvents());
+    $snapshot = $events->firstWhere('type', 'snapshot');
+    $retention = $events->firstWhere('type', 'retention');
+    expect($snapshot['users'])->toBe(2)->and($snapshot['proActive'])->toBe(0)
+        ->and($snapshot['buyers'])->toBe(1)
+        ->and($snapshot['wau'])->toBe(1)
+        ->and(collect($retention['cohorts'])->sum('size'))->toBe(2)
+        ->and($retention['cohorts'][0]['week'])->toMatch('/^\d{4}-\d{2}-\d{2}$/');
+});
+
+test('behaviour reports count mentees per day with pages, flows and paths, never admins', function () {
+    Http::fake(['dashboard.test/*' => Http::response(['ok' => true])]);
+    $this->travelTo(now()->setTimezone('Asia/Jakarta')->setTime(12, 0)->utc());
+    $mentee = User::factory()->create();
+    $admin = User::factory()->create();
+    $admin->assignRole(Role::findOrCreate(AdminRole::SuperAdmin->value, 'web'));
+
+    $view = fn (?int $user, string $visit, string $path, int $minutes, ?int $seconds = null) => PageView::query()->create([
+        'token' => (string) str()->uuid(), 'user_id' => $user, 'visit_key' => $visit, 'path' => $path, 'source' => 'instagram',
+        'device' => 'mobile', 'duration_seconds' => $seconds, 'viewed_at' => now()->subMinutes($minutes),
+    ]);
+    $view($mentee->id, 'a', '/', 30);
+    $view($mentee->id, 'a', '/scholarships', 29, 40);
+    $view($mentee->id, 'a', '/scholarships/12', 28, 90);
+    $view(null, 'b', '/', 20, 5);
+    $view($admin->id, 'c', '/admin', 10);
+
+    $this->artisan('dashboard:sync')->assertSuccessful();
+
+    $today = collect(sentDashboardEvents())->where('type', 'behavior_day')->firstWhere('date', now()->setTimezone('Asia/Jakarta')->toDateString());
+    $pages = collect($today['pages'])->keyBy('page');
+    expect($today['dau'])->toBe(1)
+        ->and($today['visits'])->toBe(2)
+        ->and($today['pageviews'])->toBe(4)
+        ->and($pages->keys()->all())->not->toContain('/admin')
+        ->and($pages['/scholarships/{id}']['label'])->toBe('Detail beasiswa')
+        ->and($pages['/scholarships/{id}']['exits'])->toBe(1)
+        ->and($pages['/']['entries'])->toBe(2)
+        ->and($today['flows'])->toContain(['from' => '/', 'to' => '/scholarships', 'count' => 1])
+        ->and($today['paths'])->toContain(['steps' => ['/', '/scholarships', '/scholarships/{id}'], 'count' => 1])
+        ->and($today['sources'][0])->toBe(['source' => 'instagram', 'visits' => 2]);
+});
+
+test('the issue list redacts contact details and turns feedback into complaints and needs', function () {
+    Http::fake(['dashboard.test/*' => Http::response(['ok' => true])]);
+    $mentee = User::factory()->create(['name' => 'Rahasia Nama']);
+    SupportTicket::factory()->for($mentee)->create([
+        'subject' => 'Tombol simpan error',
+        'description' => 'Hubungi saya di rahasia@contoh.id atau 0812-3456-7890, lihat https://contoh.id/x',
+        'page_url' => 'https://skularship.com/kenali-diri',
+    ]);
+    MatchFeedback::query()->create(['user_id' => $mentee->id, 'context' => 'rekomendasi', 'rating' => 1]);
+    Order::factory()->for($mentee)->create();
+
+    $this->artisan('dashboard:sync')->assertSuccessful();
+
+    $items = collect(collect(sentDashboardEvents())->firstWhere('type', 'issues')['items'])->keyBy('id');
+    $ticket = $items->first(fn (array $item): bool => str_starts_with($item['id'], 'ticket-'));
+    expect($ticket['kind'])->toBe('keluhan')
+        ->and($ticket['severity'])->toBe('tinggi')
+        ->and($ticket['page'])->toBe('/kenali-diri')
+        ->and($ticket['detail'])->toContain('[email]')->toContain('[nomor]')->toContain('[tautan]')
+        ->and($items['match-low-rekomendasi']['count'])->toBe(1)
+        ->and($items['checkout-unpaid']['kind'])->toBe('kebutuhan');
+
+    $payload = json_encode($items->all());
+    expect($payload)->not->toContain('rahasia@contoh.id')->not->toContain('3456')->not->toContain('Rahasia Nama');
 });
 
 test('without a url and key nothing is sent', function () {

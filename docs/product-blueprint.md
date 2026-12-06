@@ -175,3 +175,12 @@ Fitur/revisi:
 - Apakah batas 5 beasiswa boleh dibuka dengan koin.
 - Fitur mana yang dipindah dari Pro ke koin, atau sebaliknya.
 - Vertikal ekspansi pertama setelah beasiswa.
+
+## 6. Catatan ide: AI yang memperbaiki keluhan otomatis (belum dibangun, ingatkan Farhan)
+
+Dicatat 2026-12-06 atas permintaan Farhan. Halaman **Keluhan & kebutuhan** di `dashboard.skularship.com` sudah menerima daftar keluhan (tiket Bantuan, aduan info beasiswa, masukan Live Mentor, rating kecocokan rendah, AI gagal) dan kebutuhan (topik pertanyaan, checkout belum bayar, Tukar Diamond, beasiswa terpopuler) dari `SkularDashboardReports`. Langkah berikutnya yang dibahas:
+
+1. AI membaca keluhan berprioritas tinggi, mencari penyebab di kode, lalu menyiapkan perbaikan + test sebagai pull request. Tim hanya meninjau dan menyetujui; AI tidak pernah merge atau deploy sendiri.
+2. Batas wewenang: boleh diusulkan otomatis = typo, bug tampilan, teks membingungkan, data beasiswa yang sudah terbukti salah (lewat alur Admin Product). Wajib tim = uang/Diamond, data mentee, legal, model AI (aturan 1, 9, 11, 19, 20 AGENTS.md).
+3. Butuh: akses repo untuk agen, lingkungan uji terpisah dari produksi, dan status di dashboard yang ikut berubah (Baru → Dikerjakan → Beres) saat PR dibuat/di-merge.
+4. Belum diputuskan: alat/agen yang dipakai, siapa penyetujunya, dan biaya per perbaikan.
