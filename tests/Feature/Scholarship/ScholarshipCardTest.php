@@ -47,7 +47,7 @@ test('a scholarship card shows its lazy loaded image', function () {
     Livewire::actingAs(cardMentee())
         ->test(Index::class)
         ->assertSee('Beasiswa Bergambar')
-        ->assertSeeHtml('src="'.Storage::disk('public')->url('scholarships/kartu.webp').'"')
+        ->assertSeeHtml('src="/media/beasiswa/scholarships/kartu.webp"')
         ->assertSeeHtml('loading="lazy"')
         ->assertDontSeeHtml('data-test="scholarship-image-placeholder"');
 });
@@ -66,7 +66,7 @@ test('the all scholarships page and the detail page show the card image or the p
     $with_image->forceFill(['image_path' => 'scholarships/kartu.webp'])->saveQuietly();
     $without_image = cardScholarship(['scholarship_name' => 'Beasiswa Tanpa Gambar']);
     $mentee = cardMentee();
-    $image_html = 'src="'.Storage::disk('public')->url('scholarships/kartu.webp').'"';
+    $image_html = 'src="/media/beasiswa/scholarships/kartu.webp"';
 
     Livewire::actingAs($mentee)
         ->test(Index::class)
