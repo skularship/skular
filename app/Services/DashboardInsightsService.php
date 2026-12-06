@@ -123,7 +123,7 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
     {
         $today = CarbonImmutable::now(self::TIMEZONE)->toDateString();
         $to = $this->validDate($to) ?? $today;
-        $to = min($to, $today);
+        $to = max(min($to, $today), self::EARLIEST_DATE);
         $from = $this->validDate($from) ?? CarbonImmutable::parse($to, self::TIMEZONE)->subDays(6)->toDateString();
         $from = max(min($from, $to), self::EARLIEST_DATE, CarbonImmutable::parse($to, self::TIMEZONE)->subDays(self::MAX_DAYS - 1)->toDateString());
 
