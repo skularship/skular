@@ -11,6 +11,7 @@ use App\Enums\LocationScope;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStatus;
+use App\Http\Controllers\ScholarshipMediaController;
 use App\Services\ContentCache;
 use Carbon\CarbonImmutable;
 use Database\Factories\ScholarshipFactory;
@@ -277,7 +278,7 @@ class Scholarship extends Model
     protected function imageUrl(): Attribute
     {
         return Attribute::get(fn (): ?string => filled($this->image_path)
-            ? Storage::disk(ScholarshipImageServiceInterface::DISK)->url((string) $this->image_path)
+            ? ScholarshipMediaController::urlFor((string) $this->image_path)
             : null);
     }
 
@@ -289,7 +290,7 @@ class Scholarship extends Model
     protected function logoUrl(): Attribute
     {
         return Attribute::get(fn (): ?string => filled($this->logo_path)
-            ? Storage::disk(ScholarshipLogoServiceInterface::DISK)->url((string) $this->logo_path)
+            ? ScholarshipMediaController::urlFor((string) $this->logo_path)
             : null);
     }
 

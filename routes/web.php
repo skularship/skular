@@ -8,6 +8,7 @@ use App\Http\Controllers\BehaviorDurationController;
 use App\Http\Controllers\EventCalendarController;
 use App\Http\Controllers\HealthCheckController;
 use App\Http\Controllers\IqMaterialPdfController;
+use App\Http\Controllers\ScholarshipMediaController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SubmissionProofController;
 use App\Http\Controllers\TryoutMediaController;
@@ -140,6 +141,8 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('scholarships', ScholarshipsIndex::class)->name('scholarships.index');
         Route::livewire('scholarships/saya', Tracker::class)->name('scholarships.tracker');
         Route::livewire('scholarships/{application}/twibbon', Generator::class)->name('twibbon.show');
+        // Card images and organiser logos, same origin (no storage:link / APP_URL dependency).
+        Route::get('media/beasiswa/{path}', ScholarshipMediaController::class)->where('path', 'scholarship(s|-logos)/[A-Za-z0-9._-]+')->middleware('throttle:600,1')->name('scholarships.media');
         Route::livewire('scholarships/{scholarship}', ScholarshipShow::class)->name('scholarships.show');
         Route::livewire('cv', CvShow::class)->name('cv.show');
         Route::livewire('bantuan', Help::class)->name('support.index');

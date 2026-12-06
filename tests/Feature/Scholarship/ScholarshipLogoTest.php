@@ -115,7 +115,7 @@ test('mentees see the logo on the card and the detail page, always with the not-
     $mentee = User::factory()->profiled()->create();
     $scholarship = Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Berlogo']);
     $scholarship->forceFill(['logo_path' => 'scholarship-logos/1-abc.png', 'logo_source' => 'ai', 'logo_fetched_at' => now()])->save();
-    $logo_html = 'src="'.Storage::disk('public')->url('scholarship-logos/1-abc.png').'"';
+    $logo_html = 'src="/media/beasiswa/scholarship-logos/1-abc.png"';
 
     // The list starts on the mentee's profile filters; the factory scholarship may be for another jenjang.
     Livewire::actingAs($mentee)->test(Index::class)
@@ -129,4 +129,30 @@ test('mentees see the logo on the card and the detail page, always with the not-
     Livewire::actingAs($mentee)->test(Show::class, ['scholarship' => $scholarship])
         ->assertSeeHtml('data-test="detail-logo"')
         ->assertSeeHtml('data-test="scholarship-logo-note"');
+});
+
+test('logos and card images are served by the app itself, so they show without storage:link or a matching APP_URL', function () {
+    $mentee = User::factory()->profiled()->create();
+    Storage::disk('public')->put('scholarship-logos/1-abc.png', logoPng());
+
+    $this->actingAs($mentee)->get('/media/beasiswa/scholarship-logos/1-abc.png')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'image/png');
+
+    $this->actingAs($mentee)->get('/media/beasiswa/scholarship-logos/tidak-ada.png')->assertNotFound();
+    $this->actingAs($mentee)->get('/media/beasiswa/avatars/1-abc.png')->assertNotFound();
+    auth()->guard('web')->logout();
+    $this->get('/media/beasiswa/scholarship-logos/1-abc.png')->assertRedirect();
+});
+
+test('a logo that fails to load falls back to the Skular placeholder', function () {
+    $mentee = User::factory()->profiled()->create();
+    $scholarship = Scholarship::factory()->create();
+    $scholarship->forceFill(['logo_path' => 'scholarship-logos/1-abc.png', 'logo_source' => 'ai', 'logo_fetched_at' => now()])->save();
+
+    Livewire::actingAs($mentee)->test(Index::class)
+        ->set('level', '')
+        ->set('scope', '')
+        ->set('include_closed', true)
+        ->assertSeeHtml('data-test="scholarship-image-fallback"');
 });
