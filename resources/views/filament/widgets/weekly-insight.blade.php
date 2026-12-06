@@ -26,7 +26,7 @@
         .ski-bar-val { font-size: .7rem; font-weight: 700; color: #3f3f46; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .ski-bar-lbl { font-size: .7rem; color: #71717a; white-space: nowrap; }
         .ski-steps { display: grid; gap: .5rem; }
-        .ski-step { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr auto; gap: .75rem; align-items: center; padding: .55rem .75rem; border-radius: .7rem; }
+        .ski-step { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr 16rem; gap: .75rem; align-items: center; padding: .55rem .75rem; border-radius: .7rem; }
         .ski-step.is-stuck { background: #fef2f2; border: 1px solid #fecaca; }
         .ski-step-name { font-weight: 600; font-size: .875rem; color: #18181b; }
         .ski-step-hint { font-size: .72rem; color: #71717a; }
