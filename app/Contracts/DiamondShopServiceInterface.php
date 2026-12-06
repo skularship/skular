@@ -16,7 +16,7 @@ interface DiamondShopServiceInterface
     /**
      * Items for sale.
      *
-     * @return list<array{key: string, title: string, description: string, cost: int, type: string, icon: string}>
+     * @return list<array{key: string, title: string, description: string, cost: int, type: string, icon: string, locked: bool}>
      */
     public function items(): array;
 

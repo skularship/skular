@@ -50,7 +50,12 @@
                     <span class="grid size-11 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon :name="$item['icon']" variant="s" class="size-5" /></span>
                     <h3 class="font-display text-base font-black text-brand-ink">{{ $item['title'] }}</h3>
                     <p class="text-sm text-zinc-600">{{ $item['description'] }}</p>
-                    @if ($summary['diamonds'] < $item['cost'])
+                    @if ($item['locked'] ?? false)
+                        {{-- Revisi 2026-12-06 malam (Farhan): locked items show a padlock and cannot be bought. --}}
+                        <span class="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-cream px-4 py-2.5 font-display text-sm font-extrabold text-zinc-500" data-test="shop-locked-{{ $item['key'] }}">
+                            <x-icons.app-icon name="lock-closed" variant="s" class="size-4" />{{ __('Segera hadir') }}
+                        </span>
+                    @elseif ($summary['diamonds'] < $item['cost'])
                         {{-- Revisi 2026-12-06: not enough Diamond opens the top-up sheet right here (Wallet\TopUpSheet). --}}
                         <x-actions.button type="button" variant="teal" x-on:click="Livewire.dispatch('diamond-short', { need: {{ (int) $item['cost'] }} })" data-sfx="select" class="mt-auto w-full justify-center" data-test="shop-redeem-{{ $item['key'] }}">
                             <span class="grid size-6 place-items-center rounded-full bg-white"><x-icons.diamond class="size-4" :glint="false" /></span>
@@ -63,7 +68,7 @@
                             <span class="num">{{ number_format($item['cost'], 0, ',', '.') }}</span>
                         </x-actions.button>
                     @endif
-                    @if ($summary['diamonds'] < $item['cost'])
+                    @if (! ($item['locked'] ?? false) && $summary['diamonds'] < $item['cost'])
                         <p class="text-center text-xs text-zinc-500">{{ __('Kurang :n Diamond lagi', ['n' => number_format($item['cost'] - $summary['diamonds'], 0, ',', '.')]) }}</p>
                     @endif
                 </article>

@@ -43,6 +43,7 @@ class DiamondShopService implements DiamondShopServiceInterface
                 'cost' => (int) $item['cost'],
                 'type' => (string) ($item['type'] ?? 'request'),
                 'icon' => (string) ($item['icon'] ?? 'gift'),
+                'locked' => (bool) ($item['locked'] ?? false),
             ];
         }
 
@@ -58,6 +59,10 @@ class DiamondShopService implements DiamondShopServiceInterface
 
         if ($item === null) {
             throw ValidationException::withMessages(['shop' => __('Barang ini sudah nggak dijual.')]);
+        }
+
+        if ($item['locked']) {
+            throw ValidationException::withMessages(['shop' => __('Segera hadir. Belum bisa ditukar ya.')]);
         }
 
         // Revisi 2026-12-06: Pro pays less (EntitlementService::diamondPrice()).

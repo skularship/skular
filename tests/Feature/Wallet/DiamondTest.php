@@ -1,6 +1,7 @@
 <?php
 
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\DiamondShopServiceInterface;
 use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\MissionServiceInterface;
 use App\Contracts\PricingServiceInterface;
@@ -103,6 +104,7 @@ test('the Diamond shop spends Diamond, adds AI help for today, and refuses witho
 });
 
 test('a coaching request stays pending for the team', function () {
+    config(['coins.shop.coaching.locked' => false]);
     // Pro-price assertions; the non-Pro 2x is covered in TryoutPagesTest.
     config(['coins.non_pro_multiplier' => 1]);
     app(CoinServiceInterface::class)->credit($this->mentee, 5000, 'admin');
@@ -138,4 +140,12 @@ test('the team can give a mission a sure Diamond reward and it shows in the ways
     expect($result['diamonds'])->toBe(4)
         ->and($this->mentee->fresh()->coin_balance)->toBe(4)
         ->and(collect($this->missions->diamondWays())->pluck('reward'))->toContain('+4 Diamond');
+});
+
+test('private event and coaching are locked and cannot be bought', function () {
+    $user = User::factory()->create(['coin_balance' => 5000]);
+
+    expect(fn () => app(DiamondShopServiceInterface::class)->redeem($user, 'coaching'))->toThrow(ValidationException::class, 'Segera hadir')
+        ->and(fn () => app(DiamondShopServiceInterface::class)->redeem($user, 'private_event'))->toThrow(ValidationException::class);
+    expect($user->fresh()->coin_balance)->toBe(5000);
 });

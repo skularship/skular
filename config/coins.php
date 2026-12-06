@@ -147,6 +147,8 @@ return [
             'cost' => 350,
             'type' => 'request',
             'icon' => 'calendar-days',
+            // Revisi 2026-12-06 malam (Farhan): locked for now, shown but cannot be bought.
+            'locked' => true,
         ],
         'coaching' => [
             'title' => 'Private coaching 1:1',
@@ -154,6 +156,7 @@ return [
             'cost' => 1200,
             'type' => 'request',
             'icon' => 'academic-cap',
+            'locked' => true,
         ],
     ],
 
