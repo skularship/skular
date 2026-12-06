@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
  * "Ringkasan" (revisi 2026-12-06), the first thing on the admin dashboard, read like the CEO view of skular-dashboard:
  * an interactive calendar range (presets + two-month picker, default the last 7 days), one sentence, three totals side
  * by side (total pengguna, total pembeli, pengguna aktif mingguan), four numbers that move Skular in the range against
- * the range before (click one to open its trend; charts stay closed by default), then the mentee path of sign-ups in
+ * the range before (click one for its trend inside the range), then the mentee path of sign-ups in
  * the range with the step where most of them stop. Money numbers only for admins who may read orders while Toko is on.
  * Data from DashboardInsightsServiceInterface.
  */
@@ -31,9 +31,9 @@ class WeeklyInsight extends Widget
     protected string $view = 'filament.widgets.weekly-insight';
 
     /**
-     * KPI whose trend is drawn; null = no chart open.
+     * KPI whose trend is drawn.
      */
-    public ?string $focus = null;
+    public string $focus = 'signups';
 
     /**
      * First WIB date of the range (Y-m-d).
@@ -62,18 +62,12 @@ class WeeklyInsight extends Widget
     }
 
     /**
-     * Open the trend of a KPI, or close it when it is already open.
+     * Switch the trend to another KPI.
      *
      * @param  string  $key  KPI key from the tiles.
      */
     public function focusOn(string $key): void
     {
-        if ($key === $this->focus) {
-            $this->focus = null;
-
-            return;
-        }
-
         $this->focus = in_array($key, array_column($this->kpis(), 'key'), true) ? $key : 'signups';
     }
 
@@ -107,7 +101,7 @@ class WeeklyInsight extends Widget
         [$from, $to] = $insights->range($this->from !== '' ? $this->from : null, $this->to !== '' ? $this->to : null);
         $kpis = $this->kpis();
         $path = $insights->path($this->withMoney(), $from, $to);
-        $focused = $this->focus === null ? null : collect($kpis)->firstWhere('key', $this->focus);
+        $focused = collect($kpis)->firstWhere('key', $this->focus) ?? $kpis[0];
         $today = now('Asia/Jakarta')->toDateString();
         $is_last_week = $to === $today && $from === now('Asia/Jakarta')->subDays(6)->toDateString();
         $hour = (int) now('Asia/Jakarta')->format('G');
