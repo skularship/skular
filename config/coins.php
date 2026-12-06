@@ -51,8 +51,10 @@ return [
         'tryout_review' => 296,
     ],
 
+    // tryout = Pro price; tryout_non_pro = flat price without Pro (revisi 2026-12-06 malam, Farhan: 296, not 2x).
     'retake' => [
         'tryout' => 65,
+        'tryout_non_pro' => 296,
     ],
 
     // Revisi 2026-12-05 (Farhan): a mentee whose report (Laporkan / Bantuan) is marked fixed gets this many Diamond,

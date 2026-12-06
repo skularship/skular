@@ -234,8 +234,9 @@ test('gratis may buy one more attempt of a package with diamond', function () {
     expect($catalog->canBuyRetake($this->user, $this->tryout))->toBeTrue()
         ->and(fn () => $catalog->buyRetake($this->user, $this->tryout))->toThrow(ValidationException::class);
 
-    // Without Pro the configured (Pro) price counts twice.
-    $coins->credit($this->user, 270, 'admin', 'test:retake');
+    // Without Pro, Ulangi Sesi has its own flat price.
+    config(['coins.retake.tryout_non_pro' => 250]);
+    $coins->credit($this->user, 280, 'admin', 'test:retake');
 
     expect($catalog->buyRetake($this->user->fresh(), $this->tryout))->toBe(30)
         ->and($catalog->canBuyRetake($this->user->fresh(), $this->tryout))->toBeFalse();

@@ -251,7 +251,7 @@ test('ulangi sesi sets the running attempt aside and charges diamond once the fr
 
     expect($first->fresh()->status)->toBe(TryoutAttemptStatus::InProgress);
 
-    app(CoinServiceInterface::class)->credit($this->user, 165, 'admin', 'test:restart');
+    app(CoinServiceInterface::class)->credit($this->user, 300, 'admin', 'test:restart');
 
     Livewire::actingAs($this->user->fresh())->test(Show::class, ['tryout' => $this->tryout])
         ->assertSeeHtml('data-test="tryout-restart"')
@@ -259,7 +259,7 @@ test('ulangi sesi sets the running attempt aside and charges diamond once the fr
         ->assertRedirect();
 
     expect($first->fresh()->status)->toBe(TryoutAttemptStatus::Abandoned)
-        ->and($this->user->fresh()->coin_balance)->toBe(165 - 130)
+        ->and($this->user->fresh()->coin_balance)->toBe(300 - 296)
         ->and($this->user->tryoutAttempts()->where('status', 'in_progress')->count())->toBe(1);
 });
 

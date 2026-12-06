@@ -96,6 +96,21 @@ class TryoutCatalogService implements TryoutCatalogServiceInterface
     /**
      * {@inheritDoc}
      */
+    public function retakePriceFor(User $user): int
+    {
+        if ($this->retakeCost() === 0) {
+            return 0;
+        }
+
+        // Revisi 2026-12-06 malam (Farhan): without Pro, Ulangi Sesi has its own flat price (not the 2x rule).
+        return $this->entitlements->isPro($user)
+            ? $this->retakeCost()
+            : max(1, (int) config('coins.retake.tryout_non_pro', 296));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public function canBuyRetake(User $user, Tryout $tryout): bool
     {
         return $this->retakeCost() > 0
@@ -116,7 +131,7 @@ class TryoutCatalogService implements TryoutCatalogServiceInterface
 
         $number = $this->purchasedRetakes($user, $tryout) + 1;
 
-        return $this->coins->debit($user, $this->entitlements->diamondPrice($user, $this->retakeCost()), self::RETAKE_REASON, self::RETAKE_REASON.':'.$tryout->id.':'.$number);
+        return $this->coins->debit($user, $this->retakePriceFor($user), self::RETAKE_REASON, self::RETAKE_REASON.':'.$tryout->id.':'.$number);
     }
 
     /**
@@ -124,7 +139,7 @@ class TryoutCatalogService implements TryoutCatalogServiceInterface
      */
     public function restartCost(User $user, Tryout $tryout): int
     {
-        return $this->limitReached($user, $tryout) ? $this->entitlements->diamondPrice($user, $this->retakeCost()) : 0;
+        return $this->limitReached($user, $tryout) ? $this->retakePriceFor($user) : 0;
     }
 
     /**

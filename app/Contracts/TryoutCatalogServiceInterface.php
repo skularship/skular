@@ -36,6 +36,12 @@ interface TryoutCatalogServiceInterface
     public function retakeCost(): int;
 
     /**
+     * Diamond this mentee pays for Ulangi Sesi: coins.retake.tryout with Pro, coins.retake.tryout_non_pro without
+     * (revisi 2026-12-06 malam, Farhan: 65 / 296). 0 when Ulangi Sesi is switched off.
+     */
+    public function retakePriceFor(User $user): int;
+
+    /**
      * Whether the mentee used up the attempt limit and may buy one more attempt with Diamond.
      */
     public function canBuyRetake(User $user, Tryout $tryout): bool;

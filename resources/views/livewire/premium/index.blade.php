@@ -60,7 +60,7 @@
         [__('Try Out: skor, band estimasi, dan level'), false, true, false],
         [__('Try Out: kunci jawaban, pembahasan, Pelajari soal, dan mentor AI'), __('Hasil + pembahasan :n Diamond per sesi', ['n' => (int) config('coins.unlock.tryout_review', 296)]), true, false],
         [__('Teori IELTS (dibaca di website)'), false, true, false],
-        [__('Ulangi Sesi Try Out'), __(':n Diamond', ['n' => $diamond_x((int) config('coins.retake.tryout', 65))]), __(':n Diamond', ['n' => (int) config('coins.retake.tryout', 65)]), false],
+        [__('Ulangi Sesi Try Out'), __(':n Diamond', ['n' => (int) config('coins.retake.tryout_non_pro', 296)]), __(':n Diamond', ['n' => (int) config('coins.retake.tryout', 65)]), false],
         [__('Pakai Diamond (Rapikan AI, Mentor, dll.)'), __('Ketengan, harga 2x lipat'), __('Harga Pro, hemat 2x'), false],
         [__('Tes IQ Latihan: mengerjakan soal'), true, true, false],
         [__('Tes IQ Latihan: skor, kategori, pembahasan, materi, dan mentor AI'), false, true, false],

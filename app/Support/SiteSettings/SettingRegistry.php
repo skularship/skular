@@ -261,7 +261,8 @@ final class SettingRegistry
             $out[] = new D("coins.custom.tiers.{$index}.discount", 'toko', $section, "{$label}: diskon (%)", D::TYPE_INTEGER, money: true, min: 0, max: 50, cost: '1 Diamond = Rp67,5 di dasar. Harga setelah diskon tetap harus di atas biaya AI per bantuan (3 Diamond).');
         }
 
-        $out[] = new D('coins.retake.tryout', 'toko', 'Ulangi paket pakai Diamond', 'Harga ulangi satu paket Try Out (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Satu attempt ulang memakai penilaian AI Writing/Speaking berbayar.');
+        $out[] = new D('coins.retake.tryout', 'toko', 'Ulangi paket pakai Diamond (Pro)', 'Harga ulangi satu paket Try Out untuk Pro (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Satu attempt ulang memakai penilaian AI Writing/Speaking berbayar.');
+        $out[] = new D('coins.retake.tryout_non_pro', 'toko', 'Ulangi paket pakai Diamond (tanpa Pro)', 'Harga ulangi satu paket Try Out tanpa Pro (Diamond)', D::TYPE_INTEGER, money: true, min: 1, max: 100000, cost: 'Satu attempt ulang memakai penilaian AI Writing/Speaking berbayar.');
         $out[] = new D('coins.unlock.tryout_review', 'toko', 'Buka hasil Try Out pakai Diamond', 'Harga buka hasil + pembahasan satu sesi untuk non-Pro (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Membuka hasil juga menjalankan penilaian AI Writing/Speaking berbayar.');
         $out[] = new D('coins.non_pro_multiplier', 'toko', 'Harga Diamond tanpa Pro', 'Semua harga Diamond adalah harga Pro; tanpa Pro dikali angka ini (2 = 2x lipat, 1 = sama)', D::TYPE_INTEGER, money: true, min: 1, max: 10, cost: 'Angka lebih kecil berarti pemakaian AI tanpa Pro jadi lebih murah.');
         $out[] = new D('coins.rescue.enabled', 'toko', 'Diskon saat Diamond kurang', 'Tawarkan diskon beli Diamond saat saldo tidak cukup', D::TYPE_BOOLEAN, money: true);
