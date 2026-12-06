@@ -82,38 +82,7 @@
     x-data="{
         loading: false,
         stickyBar: false,
-        openSnap(detail) {
-            {{-- Success/pending go to the status page; a Snap error stays here with a message and a fresh order next time.
-                 A script that fails to load is removed so the next click downloads it again. --}}
-            const finish = () => { window.location.href = detail.finish_url };
-            const unavailable = () => { this.loading = false; this.$wire.snapUnavailable() };
-            const open = () => {
-                if (! window.snap) { unavailable(); return; }
-
-                try {
-                    window.snap.pay(detail.token, {
-                        onSuccess: finish,
-                        onPending: finish,
-                        onError: () => { this.loading = false; this.$wire.paymentFailed() },
-                        onClose: () => { this.loading = false },
-                    });
-                } catch (error) {
-                    unavailable();
-                }
-            };
-
-            if (window.snap) { open(); return; }
-
-            document.getElementById('midtrans-snap')?.remove();
-
-            const script = document.createElement('script');
-            script.id = 'midtrans-snap';
-            script.src = @js($snap['snap_js_url']);
-            script.setAttribute('data-client-key', @js($snap['client_key']));
-            script.onload = open;
-            script.onerror = () => { script.remove(); unavailable() };
-            document.head.appendChild(script);
-        },
+        @include('livewire.premium.partials.snap-open')
     }"
     x-on:open-snap.window="openSnap($event.detail)"
     x-init="
@@ -267,6 +236,8 @@
                     </p>
                 @endif
 
+                {{-- Revisi 2026-12-06 malam (Farhan): a Pro account sees no Pro checkout, only Diamond. --}}
+                @unless ($has_pro)
                 {{-- Price card: plan picker, referral code, checkout and consent --}}
                 <div class="rounded-[28px] border border-zinc-200 bg-white p-5 shadow-[0_28px_50px_-30px_rgb(27_27_24/0.45)]" x-ref="priceCard" data-test="premium-price-card">
                     <p class="text-sm font-bold text-zinc-500">{{ __('Paket Pro Skular') }}</p>
@@ -638,6 +609,8 @@
                     </p>
                 </div>
 
+                @endunless
+
                 @auth
                     <a href="{{ route('payment.index') }}" wire:navigate class="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition hover:border-brand-teal hover:text-brand-teal">
                         <x-icons.app-icon name="receipt-percent" class="size-4" />
@@ -647,6 +620,7 @@
             </div>
             </div>
 
+            @unless ($has_pro)
             {{-- What Pro unlocks: one card, one row per feature with its illustration as a thumbnail --}}
             <div class="lg:col-start-1 lg:row-start-2">
                 {{-- The headline feature: its own card with a slanted "FITUR UNGGULAN" ribbon. --}}
@@ -720,12 +694,49 @@
                         </li>
                     @endforeach
                 </ul>
-                {{-- Revisi 2026-12-06 malam (Farhan): Diamond prices are Pro prices; without Pro they cost 2x (EntitlementService::diamondPrice()). --}}
-                <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-sky-soft px-4 py-2 font-display text-sm font-extrabold text-sky-ink" data-test="premium-diamond-perk">
-                    <x-icons.diamond class="size-5" :glint="false" />
-                    {{ __('Semua pemakaian Diamond hemat 2x') }}
-                </p>
+                {{-- Revisi 2026-12-06 malam (Farhan): "hemat 2x" is its own card like the other Pro features, with a moving
+                     scene that cycles real prices (Pro price from config, non-Pro = EntitlementService::diamondPrice()). --}}
+                @php
+                    $multiplier = (float) config('coins.non_pro_multiplier', 2);
+                    $hemat = [
+                        ['label' => __('Rapikan AI'), 'pro' => (int) config('journey.ai.diamond_cost', 3)],
+                        ['label' => __('Live Mentor'), 'pro' => (int) config('live_mentor.price.base', 1)],
+                        ['label' => __('Ulangi Sesi Try Out'), 'pro' => (int) config('coins.retake.tryout', 65), 'free' => (int) config('coins.retake.tryout_non_pro', 296)],
+                    ];
+                @endphp
+                <article
+                    x-data="{ i: 0, items: @js(array_map(fn ($item) => [...$item, 'free' => $item['free'] ?? (int) ceil($item['pro'] * $multiplier)], $hemat)) }"
+                    x-init="setInterval(() => i = (i + 1) % items.length, 2600)"
+                    x-tilt="4"
+                    class="sk-pro-peek relative mt-4 overflow-hidden rounded-3xl border border-brand-teal/30 bg-white"
+                    data-test="premium-diamond-perk"
+                >
+                    <div class="sk-grad-ocean relative flex aspect-[16/7] items-center justify-center gap-4 overflow-hidden px-4 text-white sm:gap-6">
+                        <span class="sk-gacha-rays pointer-events-none absolute -start-16 -top-24 size-72 opacity-20" aria-hidden="true"></span>
+                        <template x-for="(item, n) in items" :key="n">
+                            <div x-show="i === n" x-transition.opacity.duration.300ms class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+                                <p class="font-display text-sm font-extrabold text-white/80" x-text="item.label"></p>
+                                <div class="flex items-center gap-3 sm:gap-5">
+                                    <span class="num relative inline-flex items-center gap-1 rounded-2xl bg-white/15 px-3 py-2 font-display text-xl font-black text-white/70">
+                                        <x-icons.diamond class="size-5" :glint="false" /><span x-text="item.free"></span>
+                                        <span class="sk-hemat-strike absolute inset-x-1 top-1/2 h-0.5 origin-left rounded bg-coral"></span>
+                                    </span>
+                                    <x-icons.app-icon name="arrow-right" class="size-6 text-white/70" />
+                                    <span class="sk-hemat-pop num inline-flex items-center gap-1 rounded-2xl bg-white px-4 py-2 font-display text-3xl font-black text-brand-teal-deep shadow-lg">
+                                        <x-icons.diamond class="size-7" /><span x-text="item.pro"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </template>
+                        <span class="absolute end-3 top-3 rounded-full bg-gold px-2.5 py-1 font-display text-[11px] font-black text-brand-ink">{{ __('HEMAT 2X') }}</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-zinc-900">{{ __('Semua pemakaian Diamond hemat 2x') }}</h3>
+                        <p class="mt-0.5 text-sm leading-relaxed text-zinc-600">{{ __('Bantuan AI, Mentor, Ulangi Sesi, dan Tukar Diamond pakai harga Pro.') }}</p>
+                    </div>
+                </article>
             </div>
+            @endunless
 
             {{-- Revisi 2026-12-05 (Farhan): "Isi Diamond" spans the full width (landscape), so no empty space beside it. --}}
             @auth
@@ -755,14 +766,14 @@
             </div>
             <div class="mt-4 flex flex-col gap-3 rounded-[24px] bg-brand-ink px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
                 <p class="font-display text-base font-extrabold">
-                    @if ($effort['open'] > 0)
-                        {{ __('Tinggal :n langkah lagi buat beasiswa pilihanmu.', ['n' => $effort['open']]) }}
-                        <span class="block text-sm font-semibold text-white/70">{{ $has_pro ? __('Gas terus, semua fitur Pro udah kebuka.') : __('Pro bikin sisa langkahnya lebih cepat.') }}</span>
+                    @if ($effort['nearest'])
+                        {{ __('Dikit lagi! :name tinggal :n lagi.', ['name' => $effort['nearest']['name'], 'n' => $effort['nearest']['left']]) }}
+                        <span class="block text-sm font-semibold text-white/70">{{ $has_pro ? __('Beresin yang ini dulu, gas!') : __('Pro bikin sisanya lebih cepat.') }}</span>
                     @else
                         {{ __('Mantap, langkahmu udah rapi. Tambah beasiswa biar peluangmu makin gede.') }}
                     @endif
                 </p>
-                <x-actions.link-button :href="route('dashboard')" wire:navigate variant="outline" iconTrailing="arrow-right" class="shrink-0">{{ __('Lanjut langkahku') }}</x-actions.link-button>
+                <x-actions.link-button :href="$effort['nearest']['url'] ?? route('dashboard')" wire:navigate variant="outline" iconTrailing="arrow-right" class="shrink-0">{{ __('Lanjut langkahku') }}</x-actions.link-button>
             </div>
         @else
             <ol class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
@@ -784,6 +795,7 @@
     </section>
 
     {{-- How it works: an illustrative example, not real data --}}
+    @unless ($has_pro)
     <section class="mx-auto w-full max-w-5xl px-4 pb-12 sm:px-6">
         <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Gini cara kerjanya') }}</h2>
 
@@ -824,8 +836,10 @@
             </div>
         </div>
     </section>
+    @endunless
 
     {{-- Free vs Pro --}}
+    @unless ($has_pro)
     <section class="mx-auto w-full max-w-4xl px-4 pb-12 sm:px-6">
         <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{{ __('Gratis vs Pro') }}</h2>
 
@@ -866,6 +880,7 @@
             </table>
         </div>
     </section>
+    @endunless
 
     {{-- Testimonials: only real quotes posted with permission in Filament (Testimoni); hidden while the table is empty.
          Two copies of the list scroll as a marquee (transform only); under reduced motion it becomes a plain scroll row. --}}

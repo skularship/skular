@@ -28,6 +28,8 @@
         x-on:load="$el.focus()"
     ></iframe>
 
+    @include('partials.game-landscape')
+
     <div class="pointer-events-none fixed start-2 top-2 z-30 flex items-start gap-2 sm:start-3 sm:top-3">
         <button
             type="button"

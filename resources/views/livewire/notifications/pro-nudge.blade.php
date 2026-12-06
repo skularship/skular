@@ -68,5 +68,43 @@
                 <button type="button" wire:click="dismiss" class="h-10 rounded-2xl px-3 font-display text-xs font-bold text-white/60 hover:text-white" data-sfx="none">{{ __('Nanti aja') }}</button>
             </div>
         </aside>
+    @elseif ($active && $flash)
+        {{-- FLASH SALE tab (revisi 2026-12-06 malam): small, on the right edge above the floating buttons, closable per
+             code (localStorage), with a live countdown to the code's expiry. --}}
+        <a
+            href="{{ route('premium') }}#voucher"
+            wire:navigate
+            x-data="{
+                code: @js($flash['code']),
+                ends: {{ $flash['ends_ms'] }},
+                left: '',
+                hidden: false,
+                init() {
+                    this.hidden = localStorage.getItem('skular.flash.closed') === this.code;
+                    const run = () => {
+                        const s = Math.max(0, Math.floor((this.ends - Date.now()) / 1000));
+                        if (s === 0) { this.hidden = true; }
+                        this.left = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, '0')).join(':');
+                    };
+                    run();
+                    const timer = setInterval(run, 1000);
+                    document.addEventListener('livewire:navigating', () => clearInterval(timer), { once: true });
+                },
+            }"
+            x-show="! hidden"
+            x-cloak
+            wire:key="flash-{{ $flash['code'] }}"
+            class="sk-pop-in fixed end-2 top-[38%] z-30 block w-[6.75rem] rounded-2xl bg-gold px-2 pt-2 pb-2.5 text-center text-brand-ink shadow-[0_4px_0_var(--color-brand-line),0_14px_30px_-12px_rgb(9_9_11/0.45)] ring-2 ring-white transition hover:-translate-y-0.5 sm:w-32 lg:end-4"
+            data-sfx="next"
+            data-float-obstacle
+            data-test="flash-sale"
+        >
+            <button type="button" x-on:click.prevent.stop="hidden = true; localStorage.setItem('skular.flash.closed', code)" class="absolute -start-2 -top-2 grid size-6 place-items-center rounded-full bg-navy text-white" aria-label="{{ __('Tutup') }}" data-sfx="back">
+                <x-icons.app-icon name="x-mark" class="size-3.5" />
+            </button>
+            <span class="block font-display text-[0.625rem] font-black tracking-wider uppercase">{{ __('Flash sale!!') }}</span>
+            <span class="num block font-display text-xl leading-none font-black">-{{ $flash['percent'] }}%</span>
+            <span class="num mt-1 block rounded-lg bg-white/70 px-1 py-0.5 font-mono text-xs font-bold tracking-wider sm:text-sm" x-text="left"></span>
+        </a>
     @endif
 </div>

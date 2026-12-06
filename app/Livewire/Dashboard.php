@@ -9,10 +9,12 @@ use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Data\PriceQuote;
 use App\Livewire\Concerns\CelebratesSmallWins;
+use App\Models\ScholarshipApplication;
 use App\Models\ScholarshipStep;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -59,7 +61,7 @@ class Dashboard extends Component
 
         // Ordered by deadline; the main scholarship is the one the mentee marked as primary.
         $queue = $application_service->orderedApplications($user);
-        $primary = $application_service->activeApplicationFrom($queue);
+        $primary = $this->shownApplication($queue, $application_service);
         $snapshot = $journey->snapshot($user, $queue);
 
         // One path per chosen scholarship: the switcher shows each one's progress, the page draws the primary.
@@ -116,7 +118,7 @@ class Dashboard extends Component
             return;
         }
 
-        $primary = $application_service->activeApplicationFrom($queue);
+        $primary = $this->shownApplication($queue, $application_service);
         $index = $primary === null ? 0 : (int) $queue->search(fn ($application): bool => $application->id === $primary->id);
         $target = $queue[($index + ($delta < 0 ? -1 : 1) + $queue->count()) % $queue->count()];
 
@@ -125,6 +127,19 @@ class Dashboard extends Component
         $this->show_all = false;
 
         $this->dispatch('sfx', name: 'select');
+    }
+
+    /**
+     * The scholarship on the front card: the one the mentee switched to, even when it is finished (bug 2026-12-06:
+     * a finished pick fell back to the first open one, so prev/next stayed stuck), else the first open one.
+     *
+     * @param  Collection<int, ScholarshipApplication>  $queue  Ordered applications.
+     */
+    private function shownApplication(Collection $queue, ScholarshipApplicationServiceInterface $application_service): ?ScholarshipApplication
+    {
+        $picked = $queue->firstWhere('is_primary', true);
+
+        return $picked instanceof ScholarshipApplication ? $picked : $application_service->activeApplicationFrom($queue);
     }
 
     /**

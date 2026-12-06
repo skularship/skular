@@ -89,11 +89,10 @@ test('the settings hub links to the guide', function () {
         ->assertSee(route('guide.index'));
 });
 
-test('the landing page carries the visitor tour remembered in the browser', function () {
+test('the landing page has no tour (revisi 2026-12-06 malam)', function () {
     $this->get(route('home'))
         ->assertOk()
-        ->assertSee('data-tour-overlay="landing"', false)
-        ->assertSee('Selamat datang di Skular');
+        ->assertDontSee('data-tour-overlay="landing"', false);
 });
 
 test('guests are redirected from the guide to the login page', function () {

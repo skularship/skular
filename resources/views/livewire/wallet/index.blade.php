@@ -41,6 +41,10 @@
         </ul>
     </section>
 
+    @if (config('pricing.enabled'))
+        <livewire:wallet.coin-shop />
+    @endif
+
     <section id="cara-dapat">
         <x-wallet.earn-ways :ways="$earn_ways" />
     </section>

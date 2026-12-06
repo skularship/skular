@@ -4351,3 +4351,10 @@ html[data-report-open] [data-float-dock='mentor'] {
 .sk-rec-pop > *:nth-child(6) { animation-delay: 400ms; }
 @keyframes sk-rec-pop { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sk-rec-pop > * { animation: none; } }
+
+/* Toko "hemat 2x" card (revisi 2026-12-06 malam): the old price is struck through, then the Pro price pops in. */
+@keyframes sk-hemat-strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sk-hemat-pop { 0%, 30% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.sk-hemat-strike { animation: sk-hemat-strike 0.5s 0.3s ease-out both; }
+.sk-hemat-pop { animation: sk-hemat-pop 0.9s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .sk-hemat-strike, .sk-hemat-pop { animation: none; } }

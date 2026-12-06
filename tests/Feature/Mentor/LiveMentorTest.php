@@ -12,6 +12,7 @@ use App\Enums\TryoutMode;
 use App\Exceptions\AiMentorException;
 use App\Filament\Widgets\LiveMentorInsights;
 use App\Livewire\Mentor\LiveChat;
+use App\Models\CoinTransaction;
 use App\Models\LiveMentorFeedback;
 use App\Models\LiveMentorMessage;
 use App\Models\Subscription;
@@ -127,7 +128,9 @@ test('feedback needs an answered session and own tags become hints', function ()
 
     expect(LiveMentorFeedback::query()->count())->toBe(2)
         ->and(LiveMentorFeedback::query()->first()->tags)->toBe(['terlalu_panjang'])
-        ->and($this->mentor->learnedHints($this->user)['own'])->toBe(['Jawab lebih ringkas dari biasanya.']);
+        ->and($this->mentor->learnedHints($this->user)['own'])->toBe(['Jawab lebih ringkas dari biasanya.'])
+        // Useful feedback earns 1 Diamond once a day (two sessions, one reward).
+        ->and(CoinTransaction::query()->where('user_id', $this->user->id)->where('reference', 'like', 'effort:mentor_feedback:%')->count())->toBe(1);
 });
 
 test('the Pembahasan context holds the key of the question in view only for Pro', function () {

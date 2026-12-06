@@ -5,6 +5,7 @@ namespace App\Livewire\Notifications;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\VoucherServiceInterface;
 use App\Models\User;
+use App\Models\UserVoucher;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
@@ -152,9 +153,17 @@ class ProNudge extends Component
     public function render(EntitlementServiceInterface $entitlements): View
     {
         $user = Auth::user();
+        $active = $user instanceof User && $user->promo_banner_enabled !== false && $entitlements->premiumEnabled() && ! $entitlements->isPro($user) && ! request()->routeIs('premium*', ...self::QUIET_ROUTES);
+        // Revisi 2026-12-06 malam (Farhan): the best live code stays on the right edge as a small FLASH SALE tab.
+        $flash = $active
+            ? UserVoucher::query()->where('user_id', $user->id)->where('source', 'nudge')->usable()->orderByDesc('percent')->orderBy('expires_at')->first()
+            : null;
 
         return view('livewire.notifications.pro-nudge', [
-            'active' => $user instanceof User && $user->promo_banner_enabled !== false && $entitlements->premiumEnabled() && ! $entitlements->isPro($user) && ! request()->routeIs('premium*', ...self::QUIET_ROUTES),
+            'active' => $active,
+            'flash' => $flash instanceof UserVoucher && $flash->expires_at !== null
+                ? ['code' => $flash->code, 'percent' => $flash->percent, 'ends_ms' => $flash->expires_at->getTimestampMs()]
+                : null,
             'interval_ms' => max(1, (int) config('voucher.nudge.interval_minutes', 7)) * 60 * 1000,
         ]);
     }

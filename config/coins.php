@@ -117,6 +117,8 @@ return [
             'profile' => ['title' => 'Tuntaskan semua langkah Kenali Diri', 'diamond' => 25],
             'submitted' => ['title' => 'Kirim pendaftaran beasiswa dan catat buktinya', 'diamond' => 10],
             'stage' => ['title' => 'Catat hasil tiap tahap seleksi', 'diamond' => 5],
+            // Revisi 2026-12-06 malam (Farhan): useful feedback to the AI mentor, once a day (note or tags required).
+            'mentor_feedback' => ['title' => 'Kasih masukan ke Mentor AI (sekali sehari)', 'diamond' => 1],
         ],
     ],
 

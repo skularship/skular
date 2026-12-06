@@ -1,7 +1,10 @@
 <?php
 
+use App\Contracts\ApplicationAccessServiceInterface;
+use App\Contracts\CoinServiceInterface;
 use App\Models\Module;
 use App\Models\ModuleFeedback;
+use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -61,9 +64,9 @@ function giveModuleFeedback(User $user, Module $module): ModuleFeedback
 /**
  * Open the Pro-only Esai and Checklist Berkas of one application with Diamond (revisi 2026-12-06 malam).
  */
-function unlockApplicationFor(App\Models\ScholarshipApplication $application): void
+function unlockApplicationFor(ScholarshipApplication $application): void
 {
     $user = $application->user;
-    app(App\Contracts\CoinServiceInterface::class)->credit($user, (int) config('coins.unlock.application'), 'admin', 'test:unlock:'.$application->id);
-    app(App\Contracts\ApplicationAccessServiceInterface::class)->unlock($user, $application);
+    app(CoinServiceInterface::class)->credit($user, (int) config('coins.unlock.application'), 'admin', 'test:unlock:'.$application->id);
+    app(ApplicationAccessServiceInterface::class)->unlock($user, $application);
 }

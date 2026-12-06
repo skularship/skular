@@ -6,6 +6,7 @@ use App\Ai\Agents\LiveMentorAgent;
 use App\Ai\AiConfiguration;
 use App\Ai\Tools\MenteeProfileTool;
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\LiveMentorContextServiceInterface;
 use App\Contracts\LiveMentorServiceInterface;
@@ -293,6 +294,11 @@ class LiveMentorService implements LiveMentorServiceInterface
                 'answers_count' => $answers,
             ],
         );
+
+        // A real suggestion (a note of a few words or picked tags) earns a small Diamond once a day.
+        if (mb_strlen($note) >= 15 || array_intersect($tags, $known) !== []) {
+            app(EffortRewardServiceInterface::class)->rewardMilestone($user, 'mentor_feedback', now()->toDateString());
+        }
     }
 
     /**

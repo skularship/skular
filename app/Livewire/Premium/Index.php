@@ -396,7 +396,7 @@ class Index extends Component
     /**
      * What the mentee already did in Skular and what is still open (loss aversion, always real numbers).
      *
-     * @return array{items: array<int, array{icon: string, label: string, value: int}>, open: int, days: int}
+     * @return array{items: array<int, array{icon: string, label: string, value: int}>, open: int, nearest: array{name: string, left: int, url: string}|null, days: int}
      */
     private function effort(User $user): array
     {
@@ -416,8 +416,39 @@ class Index extends Component
                 ['icon' => 'bolt', 'label' => __('Try Out dikerjakan'), 'value' => $user->tryoutAttempts()->count()],
             ],
             'open' => $berkas_open + max(0, $essay_needed - $essay_done),
+            'nearest' => $this->nearestScholarship($user),
             'days' => max(1, (int) $user->created_at?->diffInDays(now())),
         ];
+    }
+
+    /**
+     * The picked scholarship closest to done (revisi 2026-12-06 malam, Farhan: "Tinggal 34 langkah" felt like too
+     * much, so only the one that is almost finished is named), with a link to its first open part.
+     *
+     * @return array{name: string, left: int, url: string}|null
+     */
+    private function nearestScholarship(User $user): ?array
+    {
+        $blocks = count((array) config('journey.essay.blocks', []));
+        $best = null;
+
+        foreach ($user->scholarshipApplications()->with('scholarship')->get() as $application) {
+            $berkas = ChecklistItem::query()->where('scholarship_application_id', $application->id)->where('is_done', false)->whereNull('vault_document_id')->count();
+            $essay = $application->scholarship->requires_essay
+                ? max(0, $blocks - EssayBlock::query()->where('scholarship_application_id', $application->id)->where('is_done', true)->count())
+                : 0;
+            $left = $berkas + $essay;
+
+            if ($left > 0 && ($best === null || $left < $best['left'])) {
+                $best = [
+                    'name' => (string) $application->scholarship->scholarship_name,
+                    'left' => $left,
+                    'url' => $berkas > 0 ? route('jalur.berkas', $application) : route('jalur.esai', $application),
+                ];
+            }
+        }
+
+        return $best;
     }
 
     /**

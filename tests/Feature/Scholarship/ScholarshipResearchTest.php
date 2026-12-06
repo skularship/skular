@@ -281,3 +281,15 @@ test('saving the checklist picks the scholarship and adds the berkas with the ti
     expect($application->documents_confirmed_at)->not->toBeNull()
         ->and($application->checklistItems()->pluck('is_done', 'label')->all())->toBe(['KTP' => true, 'Ijazah' => false]);
 });
+
+test('a scholarship without a checklist yet may be refreshed again after one day', function () {
+    $mentee = User::factory()->profiled()->create();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['research_status' => 'unverified', 'researched_at' => now()->subHours(2), 'research_documents' => []]);
+    $research = app(ScholarshipResearchServiceInterface::class);
+
+    expect($research->canRefresh($scholarship, $mentee))->toBeFalse();
+
+    $scholarship->update(['researched_at' => now()->subDay()->subMinute()]);
+
+    expect($research->canRefresh($scholarship->fresh(), $mentee))->toBeTrue();
+});

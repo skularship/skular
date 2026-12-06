@@ -263,7 +263,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             return null;
         }
 
-        $next = $scholarship->researched_at->addDays((int) config('ai.scholarship_research.refresh_days', 7));
+        // Revisi 2026-12-06 malam (Farhan): no checklist yet means the mentee may try again once a day.
+        $days = blank($scholarship->research_documents) ? 1 : (int) config('ai.scholarship_research.refresh_days', 7);
+        $next = $scholarship->researched_at->addDays($days);
 
         return $next->isFuture() ? $next : null;
     }
