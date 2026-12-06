@@ -62,9 +62,14 @@
                             <p class="font-display text-[17px] font-bold text-ink">{{ __('AI belum bisa bantu') }}</p>
                             <p class="mt-1 text-sm text-body">{{ __('Lengkapi dulu supaya jawabannya tetap ceritamu:') }}</p>
                             <ul class="mt-3 space-y-2">
-                                @foreach ($prereq['missing'] as $missing)
-                                    <li class="flex items-start gap-2 text-sm font-semibold text-ink">
-                                        <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-sand"></span>{{ ucfirst($missing) }}
+                                {{-- Revisi 2026-12-06 malam (Farhan): every restriction comes with a direct way out. --}}
+                                @foreach ($prereq['missing'] as $index => $missing)
+                                    <li class="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">
+                                        <span class="grid size-5 shrink-0 place-items-center rounded-full border-2 border-sand"></span>
+                                        <span class="min-w-0 flex-1">{{ ucfirst($missing) }}</span>
+                                        @if (isset($prereq['links'][$index]))
+                                            <a href="{{ $prereq['links'][$index]['url'] }}" wire:navigate data-sfx="next" class="sk-btn-3d sk-btn--teal shrink-0 px-3 py-1.5 text-xs" data-test="prereq-go-{{ $index }}">{{ $prereq['links'][$index]['label'] }} →</a>
+                                        @endif
                                     </li>
                                 @endforeach
                             </ul>

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\MissionServiceInterface;
 use App\Contracts\XpServiceInterface;
 use App\Models\User;
@@ -139,7 +140,11 @@ class MissionService implements MissionServiceInterface
      */
     public function diamondWays(): array
     {
-        $ways = [];
+        // Revisi 2026-12-06 malam (Farhan): real effort first, biggest reward first; games and missions stay small.
+        $ways = array_map(
+            fn (array $way): array => ['title' => $way['title'], 'reward' => __('+:n Diamond', ['n' => $way['reward']])],
+            app(EffortRewardServiceInterface::class)->ways(),
+        );
 
         foreach ($this->definitions() as $mission) {
             if ($mission['diamond'] > 0) {

@@ -27,7 +27,8 @@ return [
     // Skular Arena: free Diamond the game may add per account per day (login streak, season, chests, missions).
     // The game runs in the browser, so whatever it reports is capped here.
     'arena' => [
-        'daily_free_coins' => 60,
+        // Revisi 2026-12-06 malam (Farhan): games give little; Diamond comes mostly from real effort (coins.effort).
+        'daily_free_coins' => 5,
         // XP Skular for one finished match, and how many matches a day give XP.
         'xp_per_match' => 10,
         'xp_matches_per_day' => 5,
@@ -88,6 +89,34 @@ return [
     // Tag shown on each pack in Toko, cheapest first (never a rate or a "bonus" number).
     'pack_tags' => ['Receh', 'Starter', 'Pas buat coba', 'Paling laris', 'Favorit', 'Paling hemat'],
 
+    // Effort rewards (revisi 2026-12-06 malam, Farhan: "kasih Diamond saat kita diuntungkan"). The main way to earn
+    // Diamond: a complete, detailed experience story and finished steps, each once (EffortRewardService). A half-done
+    // story earns little or nothing. Shown from the start (ranked biggest first) so the reward is visible; scarce on
+    // purpose: one-time, and only the first `max_experiences` stories pay. Pengaturan Situs (money).
+    'effort' => [
+        'enabled' => true,
+        'experience' => [
+            // All five STAR+L parts with at least this many words each.
+            'good_words' => 15,
+            'good' => 4,
+            // All five parts with at least this many words, a concrete detail (a number) in Aksi or Hasil, and
+            // mostly the mentee's own words where AI helped (assist originality at least `own_percent`).
+            'great_words' => 35,
+            'own_percent' => 60,
+            'great' => 8,
+            'max_experiences' => 7,
+        ],
+        // One-time milestones (key => [title, Diamond]).
+        'milestones' => [
+            'jagoan' => ['title' => 'Pilih pengalaman jagoanmu', 'diamond' => 10],
+            'step_l3a' => ['title' => 'Selesaikan langkah Arah (mau jadi apa)', 'diamond' => 15],
+            'step_l3b' => ['title' => 'Selesaikan langkah Kontribusi', 'diamond' => 20],
+            'profile' => ['title' => 'Tuntaskan semua langkah Kenali Diri', 'diamond' => 25],
+            'submitted' => ['title' => 'Kirim pendaftaran beasiswa dan catat buktinya', 'diamond' => 10],
+            'stage' => ['title' => 'Catat hasil tiap tahap seleksi', 'diamond' => 5],
+        ],
+    ],
+
     // Daily missions (App\Services\MissionService). A mission is done when the mentee earned XP today from one of the
     // listed source prefixes; claiming gives the XP below and sometimes a few Diamond (rare on purpose).
     'missions' => [
@@ -118,10 +147,10 @@ return [
     ],
 
     // Chance (percent) that claiming one mission also gives Diamond, and how many.
-    'mission_diamond' => ['chance' => 12, 'min' => 1, 'max' => 3],
+    'mission_diamond' => ['chance' => 5, 'min' => 1, 'max' => 2],
 
     // Claiming every mission of the day always gives this (small, but sure).
-    'all_missions_bonus' => ['min' => 1, 'max' => 2],
+    'all_missions_bonus' => ['min' => 1, 'max' => 1],
 
     // XP for small actions reported by the browser (capped on the server).
     'xp' => [

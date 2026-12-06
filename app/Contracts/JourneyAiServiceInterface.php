@@ -108,7 +108,7 @@ interface JourneyAiServiceInterface
      * filled.
      *
      * @param  User  $user  The mentee.
-     * @return array{ok: bool, missing: array<int, string>}
+     * @return array{ok: bool, missing: array<int, string>, links: array<int, array{label: string, url: string}>}
      */
     public function fullEssayReadiness(User $user): array;
 

@@ -147,7 +147,7 @@ test('another mentee cannot use someone else draft', function () {
 test('an AI request costs one Diamond, refused without balance, refunded when the call fails', function () {
     // Pro-price assertions; the non-Pro 2x is covered in TryoutPagesTest.
     config(['coins.non_pro_multiplier' => 1]);
-    config(['journey.ai.diamond_cost' => 1]);
+    config(['journey.ai.diamond_cost' => 1, 'coins.effort.enabled' => false]);
     $user = aiReadyMentee();
     $service = app(JourneyAiServiceInterface::class);
     $coins = app(CoinServiceInterface::class);
@@ -166,4 +166,14 @@ test('an AI request costs one Diamond, refused without balance, refunded when th
     JourneyWritingAgent::fake(fn () => throw new RuntimeException('provider down'))->preventStrayPrompts();
     expect(fn () => $service->draftAnswer($user, 'ikigai.suka'))->toThrow(JourneyAiException::class);
     expect($coins->balance($user->fresh()))->toBe(2);
+});
+
+test('every missing prerequisite comes with a direct link to where it is filled', function () {
+    $user = User::factory()->profiled()->create();
+    $journey = app(JourneyServiceInterface::class);
+    $check = $journey->prerequisites($journey->snapshot($user), 'ikigai.suka');
+
+    expect($check['ok'])->toBeFalse()
+        ->and($check['links'])->toHaveCount(count($check['missing']))
+        ->and($check['links'][0]['url'])->toStartWith('http');
 });

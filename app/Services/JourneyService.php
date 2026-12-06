@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\OriginalityCheckerInterface;
@@ -52,6 +53,7 @@ class JourneyService implements JourneyServiceInterface
         private readonly OriginalityCheckerInterface $originality,
         private readonly XpServiceInterface $xp,
         private readonly ScholarshipTrackServiceInterface $tracks,
+        private readonly EffortRewardServiceInterface $rewards,
     ) {}
 
     /**
@@ -291,6 +293,9 @@ class JourneyService implements JourneyServiceInterface
         if (! $was_complete && $experience->isComplete()) {
             $this->xp->award($user, 'experience:'.$experience->id.':complete', (int) config('journey.xp.experience_complete', 20));
         }
+
+        // Revisi 2026-12-06 malam: Diamond only for a complete, detailed story (EffortRewardService).
+        $this->rewards->rewardExperience($user, $experience);
     }
 
     /**
@@ -363,6 +368,7 @@ class JourneyService implements JourneyServiceInterface
         });
 
         $this->xp->award($user, 'jagoan', (int) config('journey.xp.jagoan', 30));
+        $this->rewards->rewardMilestone($user, 'jagoan');
     }
 
     /**
@@ -460,7 +466,7 @@ class JourneyService implements JourneyServiceInterface
      *
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  string  $key  Question key.
-     * @return array{ok: bool, missing: array<int, string>}
+     * @return array{ok: bool, missing: array<int, string>, links: array<int, array{label: string, url: string}>}
      */
     public function prerequisites(JourneySnapshot $snapshot, string $key): array
     {
@@ -468,6 +474,7 @@ class JourneyService implements JourneyServiceInterface
         /** @var array<string, mixed> $rule */
         $rule = $question['prereq'] ?? [];
         $missing = [];
+        $links = [];
 
         foreach (['aksi' => 'aksi', 'situasi' => 'situasi'] as $part => $label) {
             if (isset($rule[$part])) {
@@ -476,12 +483,14 @@ class JourneyService implements JourneyServiceInterface
 
                 if ($count < $needed) {
                     $missing[] = "{$label} di {$needed} pengalaman (baru {$count})";
+                    $links[] = ['label' => __('Tulis pengalaman'), 'url' => $snapshot->experiences->count() < $needed ? route('journey.experience.new') : route('journey.index')];
                 }
             }
         }
 
         if (isset($rule['jagoan']) && $snapshot->champions->count() < (int) $rule['jagoan']) {
             $missing[] = 'pilih minimal '.(int) $rule['jagoan'].' jagoan';
+            $links[] = ['label' => __('Pilih jagoan'), 'url' => route('journey.index').'#jagoan'];
         }
 
         /** @var array<int, string> $needed_answers */
@@ -490,10 +499,11 @@ class JourneyService implements JourneyServiceInterface
         foreach ($needed_answers as $needed_key) {
             if (trim($snapshot->answer($needed_key)) === '') {
                 $missing[] = (string) ($this->content->question($needed_key)['title'] ?? $needed_key);
+                $links[] = ['label' => __('Isi sekarang'), 'url' => route('journey.question', ['key' => $needed_key])];
             }
         }
 
-        return ['ok' => $missing === [], 'missing' => $missing];
+        return ['ok' => $missing === [], 'missing' => $missing, 'links' => $links];
     }
 
     /**
@@ -563,14 +573,17 @@ class JourneyService implements JourneyServiceInterface
 
         if (! $was_done['l3a'] && $after->l3a_done) {
             $this->xp->award($user, 'step:l3a', (int) config('journey.xp.step_3a', 50));
+            $this->rewards->rewardMilestone($user, 'step_l3a');
         }
 
         if (! $was_done['l3b'] && $after->l3b_done) {
             $this->xp->award($user, 'step:l3b', (int) config('journey.xp.step_3b', 80));
+            $this->rewards->rewardMilestone($user, 'step_l3b');
         }
 
         if (! $was_profile_complete && $after->profile_complete) {
             $this->xp->award($user, 'profile:complete', (int) config('journey.xp.profile_complete', 100));
+            $this->rewards->rewardMilestone($user, 'profile');
         }
 
         return $answer;

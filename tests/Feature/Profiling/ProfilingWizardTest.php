@@ -106,16 +106,18 @@ test('finishing the wizard shows matching scholarships on the recommendation pag
     expect($user->refresh()->desired_location)->toBe(LocationScope::DalamNegeri);
 
     // The catalogue opens with the profile filters on (revisi 2026-12-05); "Tampilkan semua" lifts them.
+    // Recommendations open behind the match button on every visit (revisi 2026-12-06 malam).
     $this->actingAs($user)
         ->get(route('scholarships.index'))
         ->assertOk()
-        ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Domestik Pasca Wizard', 'Semua beasiswa'])
+        ->assertSeeInOrder(['Beasiswa mana yang paling klop sama kamu?', 'Semua beasiswa', 'Beasiswa Domestik Pasca Wizard'])
         ->assertDontSee('Beasiswa Internasional Pasca Wizard');
 
     $this->actingAs($user)
         ->get(route('scholarships.index', ['semua' => 1]))
         ->assertOk()
-        ->assertSeeInOrder(['Rekomendasi buatmu', 'Beasiswa Domestik Pasca Wizard', 'Semua beasiswa', 'Beasiswa Internasional Pasca Wizard']);
+        ->assertSee('Beasiswa Domestik Pasca Wizard')
+        ->assertSee('Beasiswa Internasional Pasca Wizard');
 });
 
 test('every single choice question renders one radio group bound to frontend state', function () {

@@ -3,6 +3,7 @@
 namespace App\Livewire\Wallet;
 
 use App\Contracts\DiamondShopServiceInterface;
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\MissionServiceInterface;
 use App\Contracts\PricingServiceInterface;
@@ -68,6 +69,7 @@ class Index extends Component
         return view('livewire.wallet.index', [
             'summary' => $missions->summary($user),
             'missions' => $missions->missions($user),
+            'earn_ways' => app(EffortRewardServiceInterface::class)->ways($user),
             // Revisi 2026-12-06: the price this mentee pays (Pro pays less).
             'items' => array_map(fn (array $item): array => ['cost' => $entitlements->diamondPrice($user, $item['cost']), 'base_cost' => $item['cost']] + $item, $shop->items()),
             'history' => $shop->history($user),

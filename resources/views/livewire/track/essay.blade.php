@@ -71,6 +71,11 @@
                     <p class="text-[13px] text-white/85">{{ __('Draf dari ceritamu, kamu tulis ulang.') }}</p>
                 @else
                     <p class="text-[13px] text-body">{{ __('Terbuka setelah:') }} {{ implode(', ', $full_ready['missing']) }}.</p>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        @foreach ($full_ready['links'] as $index => $link)
+                            <a href="{{ $link['url'] }}" wire:navigate data-sfx="next" class="sk-btn-3d sk-btn--teal px-3 py-1.5 text-xs" data-test="full-ready-go-{{ $index }}">{{ $link['label'] }} →</a>
+                        @endforeach
+                    </div>
                 @endif
             </div>
             @if ($full_ready['ok'])

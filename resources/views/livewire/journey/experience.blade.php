@@ -181,6 +181,14 @@
         <x-ui.page-hero :tone="$tone" :back="$back" :center="$center" :xp="$optional ? 15 : 10">
             <div class="mt-4 flex flex-wrap items-center justify-between gap-3" data-tour="starl">
                 <x-journey.starl-strip :experience="$experience" :current="$part" />
+                {{-- Revisi 2026-12-06 malam: the reward for a complete, detailed story is visible from the start. --}}
+                @php($story_reward = (int) config('coins.effort.experience.good', 0) + (int) config('coins.effort.experience.great', 0))
+                @if (config('coins.effort.enabled') && $story_reward > 0)
+                    <span class="inline-flex min-h-7 items-center gap-1 rounded-full bg-white/80 ps-3 pe-1 font-display text-xs font-black text-sky-ink" data-test="story-reward">
+                        <x-icons.diamond class="size-4" :glint="false" />{{ __('+:n kalau ceritamu lengkap', ['n' => $story_reward]) }}
+                        <x-ui.hint>{{ __('Isi kelima bagian dengan lengkap, pakai angka atau hasil nyata, dan kata-katamu sendiri. Cerita setengah-setengah tidak dapat Diamond.') }}</x-ui.hint>
+                    </span>
+                @endif
                 @if (filled($experience->name))
                     <span class="inline-flex min-h-7 max-w-[60%] items-center truncate rounded-full bg-white/80 px-3 font-display text-xs font-bold">{{ $experience->name }}</span>
                 @endif

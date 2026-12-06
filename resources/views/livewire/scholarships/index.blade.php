@@ -354,7 +354,13 @@
             </div>
             <p class="mt-1 text-sm text-zinc-600"><x-edit.text key="ui:beasiswa.recommended.note" :default="__('Dicocokkan dari jenjang, IPK, usia, dan target studimu.')" :label="__('Beasiswa: catatan Rekomendasi')" /></p>
 
-            <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-test="recommendation-grid">
+            {{-- Revisi 2026-12-06 malam (Farhan): a fresh random pick and layout on every visit, popping in each time. --}}
+            <ul @class([
+                'sk-rec-pop mt-3',
+                'grid gap-4 sm:grid-cols-2 lg:grid-cols-3' => $recommend_layout === 'grid',
+                'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:[&>*:first-child]:col-span-2 sm:[&>*:first-child]:row-span-1' => $recommend_layout === 'spotlight',
+                'flex snap-x gap-4 overflow-x-auto pb-3 [&>*]:w-[85%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] lg:[&>*]:w-[31%]' => $recommend_layout === 'carousel',
+            ]) data-test="recommendation-grid" data-layout="{{ $recommend_layout }}" wire:key="rec-{{ implode('-', $recommended_ids) }}">
                 @foreach ($recommended as $match)
                     <x-scholarships.pick-card :scholarship="$match['scholarship']" :recommended="$match['tier']" :tier-variant="$match['tier_variant']" :disabled="$at_limit" :just-moved="$just_moved === $match['scholarship']->id" :variants="$variants->get($match['scholarship']->scholarship_name, [])" :selected-ids="$selected_ids">
                         <a href="{{ route('scholarships.show', $match['scholarship']) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Detail') }}</a>

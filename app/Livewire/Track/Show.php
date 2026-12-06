@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Track;
 
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
@@ -69,6 +70,7 @@ class Show extends Component
         }
 
         app(XpServiceInterface::class)->award($this->user(), 'submitted:'.$application->id, (int) config('journey.xp.submitted', 50));
+        app(EffortRewardServiceInterface::class)->rewardMilestone($this->user(), 'submitted', (string) $application->id);
         $this->confirming = false;
         $this->dispatch('sfx', name: 'success');
         $this->smallWin(__('Pendaftaranmu tercatat. Semoga lolos!'));

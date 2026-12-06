@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -61,6 +62,16 @@ class Index extends Component
     public const RECOMMENDATIONS = 6;
 
     /**
+     * Size of the pool the shown recommendations are drawn from (revisi 2026-12-06 malam: a varied pick every time).
+     */
+    public const RECOMMENDATION_POOL = 18;
+
+    /**
+     * Layouts the recommendations rotate through.
+     */
+    public const RECOMMENDATION_LAYOUTS = ['grid', 'spotlight', 'carousel'];
+
+    /**
      * The scholarship the mentee just checked or unchecked, so its card pops in at its new place.
      */
     public ?int $just_moved = null;
@@ -93,9 +104,24 @@ class Index extends Component
     public array $lacking = [];
 
     /**
-     * Whether the mentee asked to see the recommendations ("Cocokkan dengan profilku"); kept in the session.
+     * Whether the mentee asked to see the recommendations ("Cocokkan dengan profilku"). Revisi 2026-12-06 malam
+     * (Farhan): closed again on every new visit, so the matching animation and a fresh pick run each time.
      */
     public bool $show_recommendations = false;
+
+    /**
+     * The recommendations drawn for this visit (a random pick from the top matches).
+     *
+     * @var list<int>
+     */
+    #[Locked]
+    public array $recommended_ids = [];
+
+    /**
+     * Layout of the recommendations for this visit (RECOMMENDATION_LAYOUTS).
+     */
+    #[Locked]
+    public string $recommend_layout = 'grid';
 
     #[Url(as: 'urut', except: 'deadline')]
     public string $sort = 'deadline';
@@ -135,8 +161,6 @@ class Index extends Component
 
         $untouched = $this->search === '' && $this->level === '' && $this->scope === '' && $this->location === ''
             && $this->funding === '' && $this->lacking === [] && ! $this->include_closed;
-
-        $this->show_recommendations = (bool) session('scholarships.matched', false);
 
         if ($untouched && ! $this->show_everything) {
             foreach ($this->profileDefaults() as $property => $value) {
@@ -222,7 +246,8 @@ class Index extends Component
     public function revealRecommendations(ActivityTrackerInterface $tracker): void
     {
         $this->show_recommendations = true;
-        session(['scholarships.matched' => true]);
+        $this->recommended_ids = $this->drawRecommendations();
+        $this->recommend_layout = self::RECOMMENDATION_LAYOUTS[array_rand(self::RECOMMENDATION_LAYOUTS)];
         $tracker->track(ActivityName::MatchCtaClicked, ['from' => 'scholarships-match']);
     }
 
@@ -419,12 +444,12 @@ class Index extends Component
      */
     private function recommendations(User $user, array $selected_ids): Collection
     {
-        $matches = app(ScholarshipMatchingServiceInterface::class)
-            ->match(UserProfileData::fromUser($user->loadMissing('cluster')))
-            ->filter(fn (ScholarshipMatchData $match): bool => $match->scholarship->is_open && ! in_array($match->scholarship->id, $selected_ids, true))
-            ->unique(fn (ScholarshipMatchData $match): string => mb_strtolower($match->scholarship->scholarship_name))
-            ->take(self::RECOMMENDATIONS)
-            ->values();
+        $pool = $this->matchPool($user, $selected_ids);
+        $matches = $this->recommended_ids === []
+            ? $pool->take(self::RECOMMENDATIONS)->values()
+            : $pool->filter(fn (ScholarshipMatchData $match): bool => in_array($match->scholarship->id, $this->recommended_ids, true))
+                ->sortBy(fn (ScholarshipMatchData $match): int|false => array_search($match->scholarship->id, $this->recommended_ids, true))
+                ->values();
 
         $models = Scholarship::query()->whereIn('id', $matches->map(fn (ScholarshipMatchData $match): int => $match->scholarship->id)->all())->get()->keyBy('id');
 
@@ -449,6 +474,39 @@ class Index extends Component
         }
 
         return collect($recommendations);
+    }
+
+    /**
+     * Open, not-yet-chosen top matches of the mentee's profile (one per scholarship name), best first.
+     *
+     * @param  array<int, int>  $selected_ids  Already chosen scholarships.
+     * @return Collection<int, ScholarshipMatchData>
+     */
+    private function matchPool(User $user, array $selected_ids): Collection
+    {
+        return app(ScholarshipMatchingServiceInterface::class)
+            ->match(UserProfileData::fromUser($user->loadMissing('cluster')))
+            ->filter(fn (ScholarshipMatchData $match): bool => $match->scholarship->is_open && ! in_array($match->scholarship->id, $selected_ids, true))
+            ->unique(fn (ScholarshipMatchData $match): string => mb_strtolower($match->scholarship->scholarship_name))
+            ->take(self::RECOMMENDATION_POOL)
+            ->values();
+    }
+
+    /**
+     * Draw this visit's recommendations: a random pick from the top matches, so each visit shows a different mix.
+     *
+     * @return list<int>
+     */
+    private function drawRecommendations(): array
+    {
+        $user = $this->user();
+        $selected = $user->scholarshipApplications()->pluck('scholarship_id')->map(fn (mixed $id): int => (int) $id)->all();
+
+        return array_values($this->matchPool($user, $selected)
+            ->map(fn (ScholarshipMatchData $match): int => $match->scholarship->id)
+            ->shuffle()
+            ->take(self::RECOMMENDATIONS)
+            ->all());
     }
 
     /**

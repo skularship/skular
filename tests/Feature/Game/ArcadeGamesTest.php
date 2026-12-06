@@ -76,6 +76,7 @@ test('buying an item without enough Diamonds is rejected with 422', function () 
 });
 
 test('finishing a run saves score to weekly leaderboard, awards EXP and quiz Diamonds, and shows personal best', function () {
+    config(['coins.arena.daily_free_coins' => 60]);
     $menteeA = User::factory()->profiled()->create(['name' => 'Aulia Rahman']);
     $menteeB = User::factory()->profiled()->create(['name' => 'Bima Putra']);
 

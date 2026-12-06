@@ -19,6 +19,7 @@ use App\Contracts\CvServiceInterface;
 use App\Contracts\DiamondEventServiceInterface;
 use App\Contracts\DiamondShopServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\EventServiceInterface;
 use App\Contracts\GameServiceInterface;
@@ -106,6 +107,7 @@ use App\Services\CvService;
 use App\Services\DiamondEventService;
 use App\Services\DiamondShopService;
 use App\Services\DocumentExampleService;
+use App\Services\EffortRewardService;
 use App\Services\EntitlementService;
 use App\Services\EventService;
 use App\Services\GameService;
@@ -174,6 +176,7 @@ use App\Services\VaultService;
 use App\Services\VoucherService;
 use App\Services\WritingAssessmentService;
 use App\Services\XpService;
+use App\Support\DiamondEarned;
 use App\Support\DiamondShortfall;
 use App\Support\MaterialStyles;
 use Carbon\CarbonImmutable;
@@ -226,12 +229,22 @@ class AppServiceProvider extends ServiceProvider
     protected function bootDiamondShortfall(): void
     {
         DiamondShortfall::pull();
+        DiamondEarned::pull();
 
         $announce = function (mixed $component): void {
             $need = DiamondShortfall::pull();
 
             if ($need !== null && $component instanceof Component) {
                 $component->dispatch('diamond-short', need: $need);
+            }
+
+            // Revisi 2026-12-06 malam: Diamond earned from effort shows at once (small win + badge refresh).
+            $earned = DiamondEarned::pull();
+
+            if ($earned > 0 && $component instanceof Component) {
+                $component->dispatch('small-win', text: __('+:n Diamond buat usahamu!', ['n' => $earned]));
+                $component->dispatch('sfx', name: 'coins');
+                $component->dispatch('wallet-updated');
             }
         };
 
@@ -359,6 +372,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(GameServiceInterface::class, GameService::class);
         $this->app->bind(CoinServiceInterface::class, CoinService::class);
         $this->app->bind(DiamondEventServiceInterface::class, DiamondEventService::class);
+        $this->app->bind(EffortRewardServiceInterface::class, EffortRewardService::class);
         $this->app->bind(ArcadeServiceInterface::class, ArcadeService::class);
         $this->app->bind(ArenaServiceInterface::class, ArenaService::class);
         $this->app->bind(UserPreferenceServiceInterface::class, UserPreferenceService::class);

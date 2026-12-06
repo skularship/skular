@@ -41,6 +41,10 @@
         </ul>
     </section>
 
+    <section id="cara-dapat">
+        <x-wallet.earn-ways :ways="$earn_ways" />
+    </section>
+
     <section data-test="diamond-shop">
         <h2 class="font-display text-xl font-black text-brand-ink">{{ __('Tukar Diamond') }}</h2>
         <p class="text-sm text-zinc-500">{{ __('Layanan tambahan buat persiapanmu.') }}</p>

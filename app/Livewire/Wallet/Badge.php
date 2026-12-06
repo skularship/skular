@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Wallet;
 
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\MissionServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\User;
@@ -113,6 +114,7 @@ class Badge extends Component
         return view('livewire.wallet.badge', [
             'summary' => $summary,
             'missions' => $this->opened ? $missions->missions($user) : [],
+            'earn_ways' => $this->opened ? app(EffortRewardServiceInterface::class)->ways($user) : [],
         ]);
     }
 

@@ -396,6 +396,7 @@ class Essay extends Component
         $source_keys = $active['source_keys'] ?? [];
         $source_texts = [];
         $missing = [];
+        $links = [];
 
         foreach ($source_keys as $key) {
             if ($key === 'jagoan') {
@@ -406,6 +407,7 @@ class Essay extends Component
 
                 if ($snapshot->champions->isEmpty()) {
                     $missing[] = __('pilih jagoan');
+                    $links[] = ['label' => __('Pilih jagoan'), 'url' => route('journey.index').'#jagoan'];
                 }
 
                 continue;
@@ -415,6 +417,7 @@ class Essay extends Component
                 $source_texts[] = $snapshot->answer($key);
             } else {
                 $missing[] = (string) ($content->question($key)['title'] ?? $key);
+                $links[] = ['label' => __('Isi sekarang'), 'url' => route('journey.question', ['key' => $key])];
             }
         }
 
@@ -440,7 +443,7 @@ class Essay extends Component
                 (int) round(($active['share'][1] ?? 0) / 100 * $essay['target']),
             ],
             'mode' => $source_keys === [] ? 'M2' : 'M3',
-            'prereq' => ['ok' => $source_texts !== [], 'missing' => $missing],
+            'prereq' => ['ok' => $source_texts !== [], 'missing' => $missing, 'links' => $links],
             'source_texts' => $source_texts,
             'other_words' => $other_words,
             'colors' => $colors,

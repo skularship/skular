@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\OriginalityCheckerInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
@@ -529,6 +530,7 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
         });
 
         $this->xp->award($user, 'stage:'.$application->id.':'.$stage, (int) config('journey.xp.stage_result', 50));
+        app(EffortRewardServiceInterface::class)->rewardMilestone($user, 'stage', $application->id.':'.md5($stage));
     }
 
     /**

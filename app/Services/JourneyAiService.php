@@ -350,20 +350,24 @@ class JourneyAiService implements JourneyAiServiceInterface
         $snapshot = $this->journey->snapshot($user);
         $min = (int) config('journey.min_experiences', 5);
         $missing = [];
+        $links = [];
 
         if ($snapshot->complete_count < $min) {
             $missing[] = __('Tulis :left pengalaman lagi (minimal :min)', ['left' => $min - $snapshot->complete_count, 'min' => $min]);
+            $links[] = ['label' => __('Tulis pengalaman'), 'url' => route('journey.index')];
         }
 
         if ($snapshot->champions->isEmpty()) {
             $missing[] = __('Pilih jagoanmu');
+            $links[] = ['label' => __('Pilih jagoan'), 'url' => route('journey.index').'#jagoan'];
         }
 
         if (trim($snapshot->answer('benang_merah')) === '') {
             $missing[] = __('Isi benang merah ceritamu');
+            $links[] = ['label' => __('Isi benang merah'), 'url' => route('journey.question', ['key' => 'benang_merah'])];
         }
 
-        return ['ok' => $missing === [], 'missing' => $missing];
+        return ['ok' => $missing === [], 'missing' => $missing, 'links' => $links];
     }
 
     /**

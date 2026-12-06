@@ -66,6 +66,8 @@
             </div>
         </div>
 
+        <x-wallet.earn-ways :ways="$earn_ways" compact class="mt-4" />
+
         {{-- Free Diamond events the team placed here (Event Diamond gratis). --}}
         <livewire:wallet.diamond-events place="wallet" :compact="true" />
 

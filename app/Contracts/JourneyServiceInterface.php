@@ -141,7 +141,7 @@ interface JourneyServiceInterface
      *
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  string  $key  Question key.
-     * @return array{ok: bool, missing: array<int, string>}
+     * @return array{ok: bool, missing: array<int, string>, links: array<int, array{label: string, url: string}>}
      */
     public function prerequisites(JourneySnapshot $snapshot, string $key): array;
 

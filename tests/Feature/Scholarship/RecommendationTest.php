@@ -172,3 +172,19 @@ test('a mentee without a profile is invited to find matches instead of seeing re
         ->assertSeeHtml('data-test="match-cta"')
         ->assertDontSeeHtml('data-test="recommendation-section"');
 });
+
+test('recommendations close again on every visit and draw a pick from the top matches', function () {
+    foreach (range(1, 9) as $n) {
+        fittingScholarship(['scholarship_name' => 'Beasiswa Acak '.$n]);
+    }
+
+    $component = Livewire::actingAs($this->mentee)->test(Index::class)->call('revealRecommendations');
+
+    expect($component->get('recommended_ids'))->toHaveCount(Index::RECOMMENDATIONS)
+        ->and(Index::RECOMMENDATION_LAYOUTS)->toContain($component->get('recommend_layout'))
+        ->and($component->viewData('recommended'))->toHaveCount(Index::RECOMMENDATIONS);
+
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->assertSet('show_recommendations', false)
+        ->assertSeeHtml('data-test="match-gate"');
+});

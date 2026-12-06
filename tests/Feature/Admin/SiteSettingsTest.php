@@ -204,7 +204,7 @@ test('rejecting needs a note and the proposer can withdraw instead', function ()
     siteSettings()->cancel($proposer, $second);
 
     expect($second->fresh()->status)->toBe(SiteSettingChange::STATUS_CANCELLED)
-        ->and(config('coins.mission_diamond.chance'))->toBe(12);
+        ->and(config('coins.mission_diamond.chance'))->toBe(5);
 });
 
 test('reverting a normal change applies at once, reverting a money change needs approval again', function () {
