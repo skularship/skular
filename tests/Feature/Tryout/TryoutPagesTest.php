@@ -202,12 +202,14 @@ test('gratis can open one result with diamonds, once, and short balance asks to 
     expect($this->user->fresh()->coin_balance)->toBe(4);
 });
 
-test('pro pays half of every diamond price', function () {
+test('diamond prices are pro prices and cost twice without pro', function () {
     $entitlements = app(EntitlementServiceInterface::class);
 
-    expect($entitlements->diamondPrice($this->user, 65))->toBe(65)
-        ->and($entitlements->diamondPrice(makePro($this->user), 65))->toBe(33)
-        ->and($entitlements->diamondPrice($this->user->fresh(), 1))->toBe(1)
+    expect($entitlements->diamondPrice($this->user, 65))->toBe(130)
+        ->and($entitlements->diamondPrice($this->user, 3))->toBe(6)
+        ->and($entitlements->diamondPrice(null, 3))->toBe(6)
+        ->and($entitlements->diamondPrice(makePro($this->user), 65))->toBe(65)
+        ->and($entitlements->diamondPrice($this->user->fresh(), 3))->toBe(3)
         ->and($entitlements->diamondPrice(null, 0))->toBe(0);
 });
 
@@ -249,7 +251,7 @@ test('ulangi sesi sets the running attempt aside and charges diamond once the fr
 
     expect($first->fresh()->status)->toBe(TryoutAttemptStatus::InProgress);
 
-    app(CoinServiceInterface::class)->credit($this->user, 100, 'admin', 'test:restart');
+    app(CoinServiceInterface::class)->credit($this->user, 165, 'admin', 'test:restart');
 
     Livewire::actingAs($this->user->fresh())->test(Show::class, ['tryout' => $this->tryout])
         ->assertSeeHtml('data-test="tryout-restart"')
@@ -257,20 +259,20 @@ test('ulangi sesi sets the running attempt aside and charges diamond once the fr
         ->assertRedirect();
 
     expect($first->fresh()->status)->toBe(TryoutAttemptStatus::Abandoned)
-        ->and($this->user->fresh()->coin_balance)->toBe(35)
+        ->and($this->user->fresh()->coin_balance)->toBe(165 - 130)
         ->and($this->user->tryoutAttempts()->where('status', 'in_progress')->count())->toBe(1);
 });
 
-test('ulangi sesi costs pro half the diamond price', function () {
+test('ulangi sesi costs pro the configured price', function () {
     $pro = makePro($this->user);
-    $pro->forceFill(['coin_balance' => 40])->save();
+    $pro->forceFill(['coin_balance' => 70])->save();
     $attempt = finishAttempt($pro, $this->tryout);
 
     Livewire::actingAs($pro)->withQueryParams(['ujian' => 'ielts'])->test(Index::class)
         ->call('restart', $this->tryout->id)
         ->assertRedirect();
 
-    expect($pro->fresh()->coin_balance)->toBe(40 - (int) ceil(65 / 2))
+    expect($pro->fresh()->coin_balance)->toBe(70 - 65)
         ->and($pro->tryoutAttempts()->count())->toBe(2)
         ->and($attempt->fresh()->status)->toBe(TryoutAttemptStatus::Completed);
 });

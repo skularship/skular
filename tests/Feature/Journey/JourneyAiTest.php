@@ -145,6 +145,8 @@ test('another mentee cannot use someone else draft', function () {
 });
 
 test('an AI request costs one Diamond, refused without balance, refunded when the call fails', function () {
+    // Pro-price assertions; the non-Pro 2x is covered in TryoutPagesTest.
+    config(['coins.non_pro_multiplier' => 1]);
     config(['journey.ai.diamond_cost' => 1]);
     $user = aiReadyMentee();
     $service = app(JourneyAiServiceInterface::class);

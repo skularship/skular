@@ -82,6 +82,8 @@ test('the badge claims a mission from its panel', function () {
 });
 
 test('the Diamond shop spends Diamond, adds AI help for today, and refuses without enough Diamond', function () {
+    // Pro-price assertions; the non-Pro 2x is covered in TryoutPagesTest.
+    config(['coins.non_pro_multiplier' => 1]);
     $cost = (int) config('coins.shop.ai_boost.cost');
     $before = app(JourneyAiServiceInterface::class)->remaining($this->mentee);
 
@@ -101,6 +103,8 @@ test('the Diamond shop spends Diamond, adds AI help for today, and refuses witho
 });
 
 test('a coaching request stays pending for the team', function () {
+    // Pro-price assertions; the non-Pro 2x is covered in TryoutPagesTest.
+    config(['coins.non_pro_multiplier' => 1]);
     app(CoinServiceInterface::class)->credit($this->mentee, 5000, 'admin');
 
     Livewire::actingAs($this->mentee)->test(Index::class)->call('redeem', 'coaching')->assertDispatched('celebrate');

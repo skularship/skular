@@ -62,7 +62,8 @@ class TryoutResultService implements TryoutResultServiceInterface
      */
     public function unlockCost(User $user): int
     {
-        return $this->entitlements->diamondPrice($user, max(0, (int) config('coins.unlock.tryout_review', 296)));
+        // Flat non-Pro price (Pro has it included), so the non-Pro multiplier is not applied.
+        return max(0, (int) config('coins.unlock.tryout_review', 296));
     }
 
     /**

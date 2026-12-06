@@ -27,10 +27,11 @@ class EntitlementService implements EntitlementServiceInterface
     }
 
     /**
-     * Diamond price of something for this mentee: Pro pays config('coins.pro_divisor') times less, rounded up.
+     * Diamond price of something for this mentee: the configured price is the Pro price, a non-Pro mentee buys
+     * "ketengan" at config('coins.non_pro_multiplier') times it.
      *
-     * @param  User|null  $user  The mentee (null = the normal price).
-     * @param  int  $base  Normal price in Diamond.
+     * @param  User|null  $user  The mentee (null = the non-Pro price).
+     * @param  int  $base  Pro price in Diamond.
      */
     public function diamondPrice(?User $user, int $base): int
     {
@@ -38,9 +39,11 @@ class EntitlementService implements EntitlementServiceInterface
             return 0;
         }
 
-        $divisor = max(1, (float) config('coins.pro_divisor', 2));
+        if ($user !== null && $this->isPro($user)) {
+            return $base;
+        }
 
-        return $user !== null && $this->isPro($user) ? max(1, (int) ceil($base / $divisor)) : $base;
+        return max(1, (int) ceil($base * max(1, (float) config('coins.non_pro_multiplier', 2))));
     }
 
     /**

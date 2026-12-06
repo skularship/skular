@@ -24,6 +24,8 @@ use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
+    // Pro-price assertions; the non-Pro 2x is covered in TryoutPagesTest.
+    config(['coins.non_pro_multiplier' => 1]);
     config(['live_mentor.enabled' => true, 'live_mentor.price' => ['base' => 1, 'step' => 2, 'per_tier' => 3]]);
     $this->mentor = app(LiveMentorServiceInterface::class);
     $this->user = User::factory()->create();

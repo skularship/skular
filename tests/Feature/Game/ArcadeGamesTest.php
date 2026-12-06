@@ -24,6 +24,8 @@ test('all three arcade games render fullscreen and appear as playable cards on /
 });
 
 test('universal Diamond wallet works across all arcade games for skins, upgrades, boosters, and instant revive', function () {
+    // Pro-price assertions; the non-Pro 2x is covered in TryoutPagesTest.
+    config(['coins.non_pro_multiplier' => 1]);
     $mentee = User::factory()->profiled()->create();
     app(CoinServiceInterface::class)->credit($mentee, 200, 'admin_grant');
 

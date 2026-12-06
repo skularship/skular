@@ -36,15 +36,17 @@ return [
     ],
 
     // "Ulangi Sesi" (revisi 2026-12-05, Farhan: 65 Diamond): one more attempt of a Try Out package once the plan's
-    // attempt limit is used up (1 free attempt per package for every plan; revisi 2026-12-06: Pro pays half, coins.pro_divisor). An attempt still in
+    // attempt limit is used up (1 free attempt per package for every plan; the price is the Pro price, coins.non_pro_multiplier). An attempt still in
     // progress is set aside (abandoned, never deleted). 0 switches it off. Check the AI cost of Writing/Speaking
     // scoring per attempt.
-    // Revisi 2026-12-06 (Farhan): Pro pays every Diamond price this many times less (EntitlementService::diamondPrice()),
-    // rounded up. Applies to Rapikan AI, Live Mentor, Ulangi Sesi, Pembahasan Try Out, Tukar Diamond and arcade items.
-    'pro_divisor' => 2,
+    // Revisi 2026-12-06 malam (Farhan): every Diamond price in config is the Pro price. A non-Pro mentee buys
+    // "ketengan" at this many times the price, rounded up (EntitlementService::diamondPrice()): Rapikan AI, Live
+    // Mentor, Ulangi Sesi, Tukar Diamond and arcade items. Arena and the Try Out unlock below are not multiplied.
+    'non_pro_multiplier' => 2,
 
     // Revisi 2026-12-06 (Farhan): a non-Pro mentee can open the result + review of one Try Out attempt with Diamond
-    // (TryoutResultService::unlock(), reference tryout_review:{attempt}). Pro gets it included. 0 switches it off.
+    // (TryoutResultService::unlock(), reference tryout_review:{attempt}). Pro gets it included, so this is a flat
+    // non-Pro price (not multiplied). 0 switches it off.
     'unlock' => [
         'tryout_review' => 296,
     ],

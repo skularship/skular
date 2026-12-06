@@ -20,11 +20,12 @@ interface EntitlementServiceInterface
     public function isPro(User $user): bool;
 
     /**
-     * Diamond price of something for this mentee (revisi 2026-12-06, Farhan): Pro pays config('coins.pro_divisor')
-     * times less (default 2x hemat), rounded up, never below 1 for a paid item.
+     * Diamond price of something for this mentee (revisi 2026-12-06 malam, Farhan): every configured Diamond price is
+     * the Pro price; a non-Pro mentee may still buy "ketengan" at config('coins.non_pro_multiplier') times it
+     * (default 2x, e.g. Rapikan AI 3 for Pro, 6 without Pro), rounded up.
      *
-     * @param  User|null  $user  The mentee (null = the normal price).
-     * @param  int  $base  Normal price in Diamond.
+     * @param  User|null  $user  The mentee (null = the non-Pro price).
+     * @param  int  $base  Pro price in Diamond.
      */
     public function diamondPrice(?User $user, int $base): int;
 

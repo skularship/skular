@@ -52,7 +52,7 @@ test('STAR+L screens offer three examples one by one and the voice button', func
         ->assertSeeHtml('data-test="answer-example-3"')
         ->assertSeeHtml('data-test="voice-button"')
         ->assertSee('Cerita aja kayak curhat, gratis.')
-        ->assertSee('Rapikan AI 3 Diamond.');
+        ->assertSee('Rapikan AI 6 Diamond.');
 });
 
 test('a part save cheers and the last part opens the personal celebration', function () {
