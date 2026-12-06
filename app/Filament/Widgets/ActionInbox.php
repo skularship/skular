@@ -6,21 +6,19 @@ use App\Contracts\SiteSettingServiceInterface;
 use App\Enums\ReportStatus;
 use App\Enums\SupportTicketStatus;
 use App\Filament\Resources\DiamondRedemptions\DiamondRedemptionResource;
-use App\Filament\Resources\Modules\ModuleResource;
 use App\Filament\Resources\ScholarshipInfoReports\ScholarshipInfoReportResource;
 use App\Filament\Resources\SiteSettingChanges\SiteSettingChangeResource;
 use App\Filament\Resources\SupportTickets\SupportTicketResource;
 use App\Models\DiamondRedemption;
-use App\Models\Module;
 use App\Models\ScholarshipInfoReport;
 use App\Models\SupportTicket;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
 /**
- * "Perlu ditindak" (revisi 2026-12-05): the first row of the unified curriculum + product dashboard. Each card is a
- * queue someone has to clear (money proposals, scholarship info reports, help tickets, Tukar Diamond requests,
- * draft modules) and links straight to it. A card only shows when the admin may open that queue.
+ * "Perlu ditindak" (revisi 2026-12-05): the queues someone has to clear (money proposals, scholarship info reports,
+ * help tickets, Tukar Diamond requests), each linking straight to it. Draft modules left the inbox in revisi
+ * 2026-12-06 because the module curriculum is archived. A card only shows when the admin may open that queue.
  */
 class ActionInbox extends StatsOverviewWidget
 {
@@ -38,8 +36,7 @@ class ActionInbox extends StatsOverviewWidget
         return SiteSettingChangeResource::canViewAny()
             || ScholarshipInfoReportResource::canViewAny()
             || SupportTicketResource::canViewAny()
-            || DiamondRedemptionResource::canViewAny()
-            || ModuleResource::canViewAny();
+            || DiamondRedemptionResource::canViewAny();
     }
 
     /**
@@ -69,11 +66,6 @@ class ActionInbox extends StatsOverviewWidget
         if (DiamondRedemptionResource::canViewAny()) {
             $redemptions = DiamondRedemption::query()->where('status', DiamondRedemption::STATUS_PENDING)->count();
             $stats[] = $this->card('Tukar Diamond', $redemptions, 'Coaching dan event privat yang perlu dijadwalkan', 'heroicon-m-sparkles', DiamondRedemptionResource::getUrl('index'));
-        }
-
-        if (ModuleResource::canViewAny()) {
-            $drafts = Module::query()->where('content_status', 'draft')->count();
-            $stats[] = $this->card('Modul draf', $drafts, 'Belum terbit ke mentee', 'heroicon-m-pencil-square', ModuleResource::getUrl('index', ['filters' => ['content_status' => ['value' => 'draft']]]));
         }
 
         return $stats;

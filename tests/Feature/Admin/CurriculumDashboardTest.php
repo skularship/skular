@@ -106,7 +106,7 @@ test('a curriculum staff member sees the curriculum dashboard without mentee met
     $this->actingAs($staff)
         ->get('/admin')
         ->assertOk()
-        ->assertSee('Modul draf')
+        ->assertSee('Modul teori Try Out')
         ->assertDontSee('Total Mentee');
 });
 
@@ -127,12 +127,16 @@ test('the draft filter of the module list shows only draft modules', function ()
         ->assertDontSee('Modul Filter Terbit');
 });
 
-test('the dashboard offers curriculum quick actions to module editors', function () {
+test('the dashboard no longer pushes the archived module curriculum', function () {
     $admin = curriculumDashboardAdmin();
+
+    Module::factory()->draft()->create();
 
     $this->actingAs($admin)
         ->get('/admin')
         ->assertOk()
-        ->assertSee('Buat modul baru')
-        ->assertSee('Modul draf');
+        ->assertSee('Modul teori Try Out')
+        ->assertDontSee('Buat modul baru')
+        ->assertDontSee('Modul draf')
+        ->assertDontSee('Belum siap terbit');
 });

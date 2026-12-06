@@ -13,6 +13,13 @@ use App\Filament\Resources\Scholarships\ScholarshipResource;
 use App\Filament\Resources\Testimonials\TestimonialResource;
 use App\Filament\Resources\TryoutQuestions\TryoutQuestionResource;
 use App\Filament\Widgets\ActionInbox;
+use App\Filament\Widgets\ContentReadiness;
+use App\Filament\Widgets\CurriculumOverview;
+use App\Filament\Widgets\JourneyProgress;
+use App\Filament\Widgets\MenteeFunnel;
+use App\Filament\Widgets\ModuleFeedbackSummary;
+use App\Filament\Widgets\StatsOverview;
+use App\Filament\Widgets\WeeklyInsight;
 use Filament\Actions\Action;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Schemas\Components\Actions;
@@ -27,12 +34,28 @@ use Illuminate\Contracts\Support\Htmlable;
 /**
  * The one dashboard of the curriculum + product team (revisi 2026-12-05: Kurikulum and Product are one team).
  *
- * Top: "Perlu ditindak" (ActionInbox), the queues someone has to clear. Then shortcuts grouped exactly like the
- * mentee menus (Daftar, Beasiswa, Latihan, Game, Toko, Lonceng & Event, Landing, Pengaturan Situs), each with a
- * link to the mentee page it changes, then the existing widgets. Every shortcut only shows when the admin may use it.
+ * Revisi 2026-12-06 (insight first, like the CEO view of skular-dashboard): "Ringkasan minggu ini" (WeeklyInsight:
+ * one sentence, four KPIs, the mentee path and where it stops), then "Perlu ditindak" (ActionInbox), then the
+ * folded shortcuts grouped like the mentee menus, then the operational widgets. Module-era widgets (total modul,
+ * progres checkpoint, funnel "modul pertama", feedback modul, modul draf) no longer match what mentees do and are
+ * left off; their resources stay under "Arsip Modul Lama". Every shortcut only shows when the admin may use it.
  */
 class Dashboard extends BaseDashboard
 {
+    /**
+     * Widgets kept off the dashboard: the old module curriculum, or replaced by WeeklyInsight.
+     *
+     * @var list<class-string>
+     */
+    public const RETIRED_WIDGETS = [
+        StatsOverview::class,
+        CurriculumOverview::class,
+        ContentReadiness::class,
+        ModuleFeedbackSummary::class,
+        MenteeFunnel::class,
+        JourneyProgress::class,
+    ];
+
     /**
      * Get the dashboard subheading.
      *
@@ -40,7 +63,7 @@ class Dashboard extends BaseDashboard
      */
     public function getSubheading(): string|Htmlable|null
     {
-        return 'Satu tempat untuk tim kurikulum dan produk: bereskan antrean di atas, lalu ubah isi tiap menu mentee lewat pintasan di bawah.';
+        return 'Baca ringkasannya, bereskan yang perlu ditindak, lalu ubah isi menu mentee lewat pintasan.';
     }
 
     /**
@@ -65,8 +88,9 @@ class Dashboard extends BaseDashboard
 
         if ($sections !== []) {
             array_unshift($components, Section::make('Ubah apa yang mentee lihat')
-                ->description('Dikelompokkan sama persis dengan menu mentee.')
+                ->description('Pintasan, dikelompokkan sama persis dengan menu mentee.')
                 ->collapsible()
+                ->collapsed()
                 ->schema([Grid::make(['default' => 1, 'md' => 2, 'xl' => 4])->schema($sections)]));
         }
 
@@ -75,17 +99,25 @@ class Dashboard extends BaseDashboard
             array_unshift($components, Livewire::make(ActionInbox::class));
         }
 
+        // The summary is read before anything else.
+        if (WeeklyInsight::canView()) {
+            array_unshift($components, Livewire::make(WeeklyInsight::class));
+        }
+
         return $schema->components($components);
     }
 
     /**
-     * Widgets of the grid below the shortcuts; ActionInbox is placed on top by content().
+     * Widgets of the grid below the shortcuts; WeeklyInsight and ActionInbox are placed on top by content(), and
+     * the retired module-era widgets are left out.
      *
      * @return array<class-string|WidgetConfiguration>
      */
     public function getWidgets(): array
     {
-        return array_values(array_filter(parent::getWidgets(), fn (string|WidgetConfiguration $widget): bool => $widget !== ActionInbox::class));
+        $placed = [WeeklyInsight::class, ActionInbox::class, ...self::RETIRED_WIDGETS];
+
+        return array_values(array_filter(parent::getWidgets(), fn (string|WidgetConfiguration $widget): bool => ! in_array($widget, $placed, true)));
     }
 
     /**
@@ -105,15 +137,8 @@ class Dashboard extends BaseDashboard
 
         return [
             'Daftar' => [
-                'about' => 'Langkah persiapan, modul, dan bantuan AI menulis.',
+                'about' => 'Langkah persiapan (Kenali Diri, esai, berkas) dan bantuan AI menulis.',
                 'actions' => [
-                    Action::make('createModule')->label('Buat modul baru')->icon(Heroicon::OutlinedPlus)
-                        ->url(fn (): string => ModuleResource::getUrl('create'))->visible(fn (): bool => ModuleResource::canCreate()),
-                    Action::make('draftModules')->label('Modul draf')->icon(Heroicon::OutlinedPencilSquare)->color('warning')
-                        ->url(fn (): string => ModuleResource::getUrl('index', ['filters' => ['content_status' => ['value' => 'draft']]]))
-                        ->visible(fn (): bool => ModuleResource::canViewAny()),
-                    Action::make('modules')->label('Semua modul')->icon(Heroicon::OutlinedBookOpen)->color('gray')
-                        ->url(fn (): string => ModuleResource::getUrl('index'))->visible(fn (): bool => ModuleResource::canViewAny()),
                     $settings_tab('daftar', 'Daftar'),
                     $this->menteePage('daftar_page', 'dashboard'),
                 ],
@@ -136,6 +161,8 @@ class Dashboard extends BaseDashboard
                         ->url(fn (): string => TryoutQuestionResource::getUrl('index'))->visible(fn (): bool => TryoutQuestionResource::canViewAny()),
                     Action::make('iqQuestions')->label('Bank soal IQ')->icon(Heroicon::OutlinedLightBulb)->color('gray')
                         ->url(fn (): string => IqQuestionResource::getUrl('index'))->visible(fn (): bool => IqQuestionResource::canViewAny()),
+                    Action::make('modules')->label('Modul teori Try Out')->icon(Heroicon::OutlinedBookOpen)->color('gray')
+                        ->url(fn (): string => ModuleResource::getUrl('index'))->visible(fn (): bool => ModuleResource::canViewAny()),
                     $settings_tab('latihan', 'Latihan'),
                     $this->menteePage('latihan_page', 'practice.index'),
                 ],

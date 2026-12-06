@@ -283,5 +283,5 @@ test('the action inbox counts waiting money proposals', function () {
     Livewire::actingAs(settingsAdmin(AdminRole::AdminProduct))
         ->test(ActionInbox::class)
         ->assertSee('Persetujuan uang')
-        ->assertSee('Modul draf');
+        ->assertDontSee('Modul draf');
 });

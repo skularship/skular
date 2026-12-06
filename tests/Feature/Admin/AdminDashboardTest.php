@@ -2,7 +2,10 @@
 
 use App\Enums\AdminRole;
 use App\Filament\Widgets\StatsOverview;
+use App\Filament\Widgets\WeeklyInsight;
+use App\Models\JourneyExperience;
 use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
@@ -44,4 +47,52 @@ test('the stats overview widget reports real database counts', function () {
         ->test(StatsOverview::class)
         ->assertSee('Total Mentee')
         ->assertSee('Beasiswa Aktif');
+});
+
+/**
+ * Create an admin that may read mentee numbers but not orders.
+ */
+function insightAdmin(): User
+{
+    $role = Role::findOrCreate(AdminRole::SuperAdmin->value, 'web');
+    Permission::findOrCreate('ViewAny:Scholarship', 'web');
+    Permission::findOrCreate('ViewAny:User', 'web');
+    $role->syncPermissions(['ViewAny:Scholarship', 'ViewAny:User']);
+
+    $user = User::factory()->create(['email_verified_at' => now()]);
+    $user->assignRole($role);
+
+    return $user;
+}
+
+test('the dashboard opens with the weekly summary and leaves the module-era cards off', function () {
+    $this->actingAs(insightAdmin())
+        ->get('/admin')
+        ->assertOk()
+        ->assertSee('data-test="weekly-insight"', false)
+        ->assertSee('Perjalanan mentee sekarang')
+        ->assertDontSee('Progress Modul')
+        ->assertDontSee('Ringkasan Feedback Modul')
+        ->assertDontSee('Funnel Mentee');
+});
+
+test('the weekly summary names the step where most new mentees stop', function () {
+    $mentees = User::factory()->profiled()->count(4)->create();
+    $picker = $mentees->first();
+    ScholarshipApplication::factory()->for($picker)->create(['submitted_at' => now()]);
+    JourneyExperience::factory()->for($picker)->champion()->create();
+
+    Livewire::actingAs(insightAdmin())
+        ->test(WeeklyInsight::class)
+        ->assertSee('4 pendaftar baru minggu ini')
+        ->assertSee('"Profiling selesai" → "Pilih beasiswa": hanya 25% yang lanjut.')
+        ->assertSeeHtml('data-test="path-bottleneck"')
+        ->assertSee('Mentee aktif')
+        ->assertDontSee('Pendapatan')
+        ->call('focusOn', 'revenue')
+        ->assertSet('focus', 'signups');
+});
+
+test('the weekly summary is hidden from admins who may not list mentees', function () {
+    expect(WeeklyInsight::canView())->toBeFalse();
 });
