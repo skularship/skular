@@ -223,9 +223,7 @@
                     </div>
 
                     <div class="relative px-5 pt-4 sm:px-6">
-                        <span class="block h-2.5 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
-                            <span class="sk-bar-fill sk-grad-sunrise block h-full origin-left rounded-full" style="transform: scaleX({{ $path['percent'] / 100 }})"></span>
-                        </span>
+                        <x-ui.cute-progress :value="$path['percent']" tone="sunrise" on-dark :label="__('Progres jalan beasiswa ini')" />
                     </div>
 
                     <div class="relative mt-3 flex flex-wrap items-center justify-between gap-3 px-5 pb-5 sm:px-6">
@@ -364,8 +362,12 @@
                                 @if ($leg['shared'])
                                     <x-icons.app-icon name="link" class="size-3 text-brand-teal" />
                                 @endif
-                                <span>{{ __('Langkah :number', ['number' => $leg['number']]) }}@if (! $is_locked && $leg['state'] !== 'done' && $leg['progress'] > 0) · <span class="num">{{ $leg['progress'] }}%</span>@endif</span>
+                                <span>{{ __('Langkah :number', ['number' => $leg['number']]) }}</span>
                             </p>
+                            {{-- Revisi 2026-12-06: step progress as a small cute bar, never a percentage. --}}
+                            @if (! $is_locked && $leg['state'] !== 'done' && $leg['progress'] > 0)
+                                <x-ui.cute-progress :value="$leg['progress']" size="sm" @class(['mt-1 w-24', 'ms-auto' => ! $label_right]) :label="__('Progres langkah :number', ['number' => $leg['number']])" />
+                            @endif
                             <p @class(['font-display text-[0.9375rem] leading-snug font-extrabold text-balance', 'text-brand-ink' => ! $is_locked, 'text-zinc-400' => $is_locked])>
                                 <x-edit.text :key="'ui:langkah.'.$leg['key'].'.title'" :default="$leg['title']" :label="__('Judul langkah :title', ['title' => $leg['title']])" />
                             </p>
@@ -436,13 +438,8 @@
 
                             @if (! $is_locked && $leg['progress'] > 0)
                                 <div class="mt-4">
-                                    <div class="flex items-center justify-between font-display text-xs font-bold text-zinc-500">
-                                        <span>{{ $leg['state'] === 'done' ? __('Selesai') : __('Progresmu') }}</span>
-                                        <span class="num">{{ min(100, $leg['progress']) }}%</span>
-                                    </div>
-                                    <span class="mt-1 block h-2.5 overflow-hidden rounded-full bg-brand-cream-deep" aria-hidden="true">
-                                        <span class="sk-bar-fill sk-grad-leaf block h-full origin-left rounded-full" style="transform: scaleX({{ min(100, $leg['progress']) / 100 }})"></span>
-                                    </span>
+                                    <p class="font-display text-xs font-bold text-zinc-500">{{ $leg['state'] === 'done' ? __('Selesai') : __('Progresmu') }}</p>
+                                    <x-ui.cute-progress :value="$leg['progress']" class="mt-1" />
                                 </div>
                             @endif
 
