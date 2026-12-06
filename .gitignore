@@ -33,3 +33,7 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 /.github
+# Livewire assets are published by composer (post-autoload-dump); only the two script builds + manifest are committed.
+/public/vendor/livewire/*.map
+/public/vendor/livewire/*.esm.js
+/public/vendor/livewire/livewire.csp*

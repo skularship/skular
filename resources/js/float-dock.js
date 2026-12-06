@@ -11,6 +11,9 @@ const GAP = 10;
 
 let frame = 0;
 let lastLift = -1;
+// QC mobile 2026-12-06: the candidate list is rebuilt only after DOM changes (debounced), so a scroll frame only
+// reads a handful of rects instead of querying and styling the whole document.
+let candidates = null;
 
 function translateY(el) {
     const transform = getComputedStyle(el).transform;
@@ -64,8 +67,11 @@ function measure() {
             top = Math.min(top, rect.top - shift);
         });
 
-        document.querySelectorAll(CANDIDATES).forEach((el) => {
-            if (el.closest(DOCK) || el.closest('[data-float-ignore]')) {
+        if (candidates === null) {
+            candidates = [...document.querySelectorAll(CANDIDATES)].filter((el) => !el.closest(DOCK) && !el.closest('[data-float-ignore]'));
+        }
+        candidates.forEach((el) => {
+            if (!el.isConnected) {
                 return;
             }
             const marked = el.hasAttribute('data-float-obstacle');
@@ -102,14 +108,43 @@ function schedule() {
 }
 
 let mutationTimer = 0;
-function scheduleSoon() {
+function scheduleSoon(records) {
+    // Only added/removed nodes can bring a new bar; class/style changes just move existing ones.
+    if (Array.isArray(records) && records.some((record) => record.type === 'childList')) {
+        candidates = null;
+    }
     clearTimeout(mutationTimer);
     mutationTimer = setTimeout(schedule, 120);
 }
 
+/*
+ * QC mobile 2026-12-06: on phones the dock slides off to the right while the mentee scrolls down to read, and comes
+ * back as soon as they scroll up or stop for a moment, so the buttons never sit on top of the text being read.
+ */
+const PHONE = window.matchMedia('(width < 64rem)');
+let lastY = window.scrollY;
+let idleTimer = 0;
+function trackDirection() {
+    const y = window.scrollY;
+    const root = document.documentElement;
+    if (PHONE.matches && y > lastY + 6 && y > 120) {
+        root.dataset.dockAway = '1';
+    } else if (y < lastY - 6) {
+        delete root.dataset.dockAway;
+    }
+    lastY = y;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => delete root.dataset.dockAway, 900);
+}
+window.addEventListener('scroll', trackDirection, { passive: true });
+
 window.addEventListener('scroll', schedule, { passive: true });
 window.addEventListener('resize', schedule, { passive: true });
-document.addEventListener('livewire:navigated', () => setTimeout(schedule, 60));
+document.addEventListener('livewire:navigated', () => {
+    candidates = null;
+    delete document.documentElement.dataset.dockAway;
+    setTimeout(schedule, 60);
+});
 document.addEventListener('transitionend', scheduleSoon, true);
 document.addEventListener('DOMContentLoaded', () => {
     schedule();

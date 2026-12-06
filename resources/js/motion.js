@@ -44,6 +44,9 @@ const skipped = new WeakSet();
 /** @type {IntersectionObserver|null} */
 let revealObserver = null;
 
+/** Phones and tablets reveal one way only (see observer()). */
+const ONE_WAY = window.matchMedia('(width < 64rem)');
+
 /**
  * Shared two-way observer.
  *
@@ -62,6 +65,11 @@ function observer() {
                 if (entry.isIntersecting) {
                     element.classList.add('is-in');
                     element.classList.remove('is-above');
+                    // QC mobile 2026-12-06: on phones a card stays once it has come in. Two-way reveal made cards
+                    // blink out and back while flicking up and down, and kept the observer busy on every scroll.
+                    if (ONE_WAY.matches) {
+                        revealObserver?.unobserve(element);
+                    }
                 } else if (element.classList.contains('is-in') || element.classList.contains('is-above')) {
                     element.classList.remove('is-in');
                     element.classList.toggle('is-above', entry.boundingClientRect.top < 0);

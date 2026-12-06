@@ -1,7 +1,45 @@
 import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+
+/**
+ * QC mobile 2026-12-06: the fonts plugin writes a woff2 @font-face and then an identical woff one for every weight.
+ * Browsers use the last matching face, so phones downloaded the bigger .woff and the preloaded .woff2 went to waste.
+ * Every supported browser reads woff2, so the woff-only faces are dropped from the generated font CSS.
+ */
+const WOFF_FACE = /@font-face\s*\{[^}]*format\("woff"\)[^}]*\}\s*/g;
+const woff2Only = () => ({
+    name: 'skular:woff2-only',
+    apply: 'build',
+    enforce: 'post',
+    // @fonts inlines the CSS kept in fonts-manifest.json, written after the bundle: clean that copy too.
+    closeBundle() {
+        const manifest = 'public/build/fonts-manifest.json';
+        if (!existsSync(manifest)) {
+            return;
+        }
+        const data = JSON.parse(readFileSync(manifest, 'utf8'));
+        const styles = data.style?.familyStyles ?? {};
+        Object.keys(styles).forEach((family) => {
+            styles[family] = styles[family].replace(WOFF_FACE, '');
+        });
+        writeFileSync(manifest, JSON.stringify(data, null, 2) + '\n');
+    },
+    generateBundle(_options, bundle) {
+        Object.values(bundle).forEach((asset) => {
+            if (asset.type !== 'asset' || !asset.fileName.endsWith('.css')) {
+                return;
+            }
+            const css = String(asset.source);
+            if (!css.includes('format("woff")')) {
+                return;
+            }
+            asset.source = css.replace(WOFF_FACE, '');
+        });
+    },
+});
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
@@ -50,6 +88,7 @@ export default defineConfig({
             ],
         }),
         tailwindcss(),
+        woff2Only(),
     ]),
     server: {
         cors: true,
