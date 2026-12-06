@@ -368,6 +368,19 @@
                     </x-scholarships.pick-card>
                 @endforeach
             </ul>
+
+            <div class="mt-4">
+                <livewire:feedback.match-rating context="rekomendasi" :key="'match-rating-rekomendasi'" />
+            </div>
+        </section>
+    @elseif ($show_recommendations)
+        {{-- QC 2026-12-06: every match is already in Pilihanku (or none fits yet): say so instead of showing nothing. --}}
+        <section id="rekomendasi" class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="recommendation-empty">
+            <p class="text-sm text-zinc-600">{{ $mine->isNotEmpty() ? __('Yang paling pas buatmu udah ada di Pilihanku.') : __('Belum ada beasiswa baru yang pas sama profilmu.') }}</p>
+            <div class="flex flex-wrap gap-2">
+                <x-actions.button type="button" wire:click="showEverything" variant="teal" icon="academic-cap" class="max-sm:flex-1" data-test="recommendation-empty-all">{{ __('Lihat semua beasiswa') }}</x-actions.button>
+                <x-actions.link-button :href="route('profiling')" wire:navigate variant="outline" icon="user-circle" class="max-sm:flex-1">{{ __('Perbarui profil') }}</x-actions.link-button>
+            </div>
         </section>
     @endif
 

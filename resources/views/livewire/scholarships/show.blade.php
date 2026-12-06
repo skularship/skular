@@ -35,10 +35,13 @@
         </x-actions.link-button>
     </div>
 
-    <section class="sk-grad-ocean sk-text-lift relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail">
+    <section class="sk-grad-ocean sk-text-lift relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail" @if (blank($scholarship->logo_path) && filled($scholarship->link)) wire:init="loadLogo" @endif>
+        {{-- Revisi 2026-12-06: the banner shows the scholarship logo (rule 10: identification only) when there is one. --}}
         <div class="relative h-36 overflow-hidden sm:h-44">
-            <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
-            <span class="absolute inset-0 bg-brand-teal-deep/30" aria-hidden="true"></span>
+            <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_open" />
+            @if (blank($scholarship->logo_url))
+                <span class="absolute inset-0 bg-brand-teal-deep/30" aria-hidden="true"></span>
+            @endif
             <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
                 <span @class(['rounded-full px-3 py-1 font-display text-xs font-extrabold', 'bg-brand-gold text-brand-ink' => $is_open, 'bg-white/85 text-brand-ink' => ! $is_open])>{{ $scholarship->status->label() }}</span>
                 @if ($urgent)
@@ -546,13 +549,27 @@
                         </li>
                     @endforeach
                 </ul>
+
+                {{-- Revisi 2026-12-06 (restricted -> solusi): a weak match always gets a way to better ones. --}}
+                @if ($match->tier === \App\Enums\MatchTier::Low)
+                    <x-actions.link-button :href="route('scholarships.index', ['cocokkan' => 1]).'#rekomendasi'" wire:navigate variant="teal" icon="sparkles" class="self-start max-sm:w-full" data-test="find-better-match">
+                        {{ __('Carikan beasiswa yang cocok untukku') }}
+                    </x-actions.link-button>
+                @endif
+
+                <livewire:feedback.match-rating context="beasiswa" :scholarship_id="$scholarship->id" :key="'match-rating-'.$scholarship->id" />
             </x-ui.card>
             </div>
         </div>
     @elseif ($can_match)
-        <div class="flex items-center gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4" data-test="match-out-of-scope">
-            <x-icons.app-icon name="information-circle" class="size-5 shrink-0 text-zinc-400" />
-            <p class="text-sm text-zinc-600">{{ __('Di luar jenjangmu.') }}</p>
+        <div class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="match-out-of-scope">
+            <p class="flex items-center gap-3 text-sm text-zinc-600">
+                <x-icons.app-icon name="information-circle" class="size-5 shrink-0 text-zinc-400" />
+                {{ __('Di luar jenjangmu.') }}
+            </p>
+            <x-actions.link-button :href="route('scholarships.index', ['cocokkan' => 1]).'#rekomendasi'" wire:navigate variant="teal" icon="sparkles" class="max-sm:w-full" data-test="find-better-match">
+                {{ __('Carikan beasiswa yang cocok untukku') }}
+            </x-actions.link-button>
         </div>
     @else
         <div class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="match-need-profile">

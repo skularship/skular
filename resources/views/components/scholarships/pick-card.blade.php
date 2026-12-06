@@ -115,7 +115,7 @@
                                 data-test="card-preview"
                             >
                                 <div class="relative h-32 overflow-hidden">
-                                    <x-scholarship.card-image :url="$scholarship->image_url" :muted="! $is_open" />
+                                    <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_open" />
                                     <span class="absolute inset-0 bg-brand-ink/35" aria-hidden="true"></span>
                                     <p class="absolute inset-x-4 bottom-2.5 font-display text-lg leading-snug font-black text-white">{{ $scholarship->scholarship_name }}</p>
                                 </div>

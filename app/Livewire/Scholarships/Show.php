@@ -6,6 +6,7 @@ use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
+use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Contracts\ScholarshipReportServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
@@ -113,6 +114,25 @@ class Show extends Component
         $this->report_sent = true;
 
         $this->dispatch('toast', variant: 'success', text: __('Makasih! Sekarang tekan "Refresh info" biar AI baca laporanmu.'));
+    }
+
+    /**
+     * Revisi 2026-12-06: look for a missing logo once the page is on screen (wire:init), so the banner shows it on
+     * this visit; the service limits tries per scholarship.
+     */
+    public function loadLogo(ScholarshipLogoServiceInterface $logos): void
+    {
+        if (filled($this->scholarship->logo_path)) {
+            $this->skipRender();
+
+            return;
+        }
+
+        if ($logos->ensure($this->scholarship)) {
+            $this->scholarship->refresh();
+        } else {
+            $this->skipRender();
+        }
     }
 
     /**

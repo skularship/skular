@@ -5,6 +5,7 @@ namespace App\Livewire\Scholarships;
 use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
+use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Data\ScholarshipMatchData;
 use App\Data\UserProfileData;
@@ -149,6 +150,11 @@ class Index extends Component
      *
      * @var array<int, string>
      */
+    /**
+     * Cards without a logo tried per page view (after the response).
+     */
+    private const LOGO_TRIES_PER_VIEW = 3;
+
     private const FILTERS = ['search', 'level', 'scope', 'location', 'funding', 'lacking', 'include_closed', 'sort'];
 
     /**
@@ -166,6 +172,12 @@ class Index extends Component
             foreach ($this->profileDefaults() as $property => $value) {
                 $this->{$property} = $value;
             }
+        }
+
+        // Revisi 2026-12-06 (restricted -> solusi): "Carikan beasiswa yang cocok untuk saya" on a scholarship outside
+        // the mentee's level lands here with ?cocokkan=1 and opens the recommendations right away.
+        if (request()->boolean('cocokkan') && $this->user()->hasCompletedProfile()) {
+            $this->revealRecommendations($tracker);
         }
     }
 
@@ -374,6 +386,32 @@ class Index extends Component
     }
 
     /**
+     * Revisi 2026-12-06: keep looking for logos while mentees browse. A few cards without a logo are tried after the
+     * response is sent (the page never waits); the service limits tries per scholarship.
+     *
+     * @param  Collection<int, mixed>  $shown  Scholarships on screen.
+     */
+    private function findMissingLogos(Collection $shown): void
+    {
+        if (app()->runningUnitTests()) {
+            return;
+        }
+
+        $ids = $shown->filter(fn (mixed $scholarship): bool => $scholarship instanceof Scholarship
+            && blank($scholarship->logo_path) && filled($scholarship->link))
+            ->pluck('id')->unique()->take(self::LOGO_TRIES_PER_VIEW)->values()->all();
+
+        if ($ids === []) {
+            return;
+        }
+
+        dispatch(function () use ($ids): void {
+            $logos = app(ScholarshipLogoServiceInterface::class);
+            Scholarship::query()->whereIn('id', $ids)->get()->each(fn (Scholarship $scholarship): bool => $logos->ensure($scholarship));
+        })->afterResponse();
+    }
+
+    /**
      * Render the Beasiswa page (route scholarships.index).
      *
      * @return View The livewire.scholarships.index view.
@@ -406,6 +444,8 @@ class Index extends Component
             ->whereIn('status', $this->include_closed ? [ScholarshipStatus::Active, ScholarshipStatus::Closed] : [ScholarshipStatus::Active])
             ->get(['id', 'scholarship_name', 'level', 'status'])
             ->groupBy('scholarship_name');
+
+        $this->findMissingLogos(collect($scholarships->items())->merge($recommended->pluck('scholarship')));
 
         return view('livewire.scholarships.index', [
             'mine' => $mine,

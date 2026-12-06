@@ -48,6 +48,16 @@ interface ScholarshipLogoServiceInterface
     public function fetch(Scholarship $scholarship, bool $replace_admin = false): bool;
 
     /**
+     * Keep looking for a missing logo while mentees open the scholarship (revisi 2026-12-06): at most one try per
+     * scholarship every few hours, the official page first and then its site's home page. Never touches a scholarship
+     * that already has a logo. Never throws.
+     *
+     * @param  Scholarship  $scholarship  The scholarship to update.
+     * @return bool Whether a logo was stored now.
+     */
+    public function ensure(Scholarship $scholarship): bool;
+
+    /**
      * Store the logo found in HTML that was already downloaded, only when the scholarship has no logo yet.
      *
      * @param  Scholarship  $scholarship  The scholarship to update.

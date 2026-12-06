@@ -150,7 +150,20 @@ test('the detail page hides match reasons for a scholarship outside the mentee l
     Livewire::actingAs(cardMentee())
         ->test(Show::class, ['scholarship' => $scholarship])
         ->assertSeeHtml('data-test="match-out-of-scope"')
-        ->assertDontSeeHtml('data-test="match-reasons"');
+        ->assertDontSeeHtml('data-test="match-reasons"')
+        ->assertSeeHtml('data-test="find-better-match"')
+        ->assertSee('cocokkan=1', false);
+});
+
+test('the "carikan yang cocok" link opens the recommendations right away', function () {
+    cardScholarship(['scholarship_name' => 'Beasiswa Pas']);
+    cardScholarship(['scholarship_name' => 'Beasiswa Pas Juga']);
+    $mentee = cardMentee();
+
+    $this->actingAs($mentee)->get(route('scholarships.index'))->assertDontSeeHtml('data-test="recommendation-section"');
+    $this->actingAs($mentee)->get(route('scholarships.index', ['cocokkan' => 1]))
+        ->assertSeeHtml('data-test="recommendation-section"')
+        ->assertSeeHtml('data-test="match-rating"');
 });
 
 test('a stored card image is downscaled to a small webp', function () {

@@ -8,6 +8,7 @@ use App\Support\PublicUrl;
 use Carbon\CarbonImmutable;
 use GdImage;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -39,6 +40,11 @@ class ScholarshipLogoService implements ScholarshipLogoServiceInterface
     private const MAX_CANDIDATES = 5;
 
     /**
+     * Hours between two automatic tries for a scholarship that still has no logo.
+     */
+    private const RETRY_HOURS = 12;
+
+    /**
      * {@inheritDoc}
      */
     public function fetch(Scholarship $scholarship, bool $replace_admin = false): bool
@@ -49,6 +55,47 @@ class ScholarshipLogoService implements ScholarshipLogoServiceInterface
 
         $url = (string) $scholarship->link;
 
+        if ($this->fetchFrom($scholarship, $url)) {
+            return true;
+        }
+
+        // Revisi 2026-12-06: a deep link (a news post, a PDF page) often has no logo; the site's home page usually does.
+        $root = $this->siteRoot($url);
+
+        return $root !== null && $root !== rtrim($url, '/') && $this->fetchFrom($scholarship, $root);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function ensure(Scholarship $scholarship): bool
+    {
+        if (filled($scholarship->logo_path) || blank($scholarship->link)) {
+            return false;
+        }
+
+        if (! Cache::add('scholarship-logo-try:'.$scholarship->id, true, now()->addHours(self::RETRY_HOURS))) {
+            return false;
+        }
+
+        try {
+            return $this->fetch($scholarship);
+        } catch (Throwable $exception) {
+            Log::warning('Scholarship logo retry failed', ['scholarship_id' => $scholarship->id, 'exception' => $exception::class]);
+
+            return false;
+        }
+    }
+
+    /**
+     * Read one page and store the best logo it links to.
+     *
+     * @param  Scholarship  $scholarship  The scholarship to update.
+     * @param  string  $url  Page to read.
+     * @return bool Whether a logo was stored.
+     */
+    private function fetchFrom(Scholarship $scholarship, string $url): bool
+    {
         if (! PublicUrl::isPublic($url)) {
             return false;
         }
@@ -67,6 +114,19 @@ class ScholarshipLogoService implements ScholarshipLogoServiceInterface
         }
 
         return $this->store($scholarship, $this->candidates(mb_substr($response->body(), 0, 600000), $url));
+    }
+
+    /**
+     * Home page of the site a link points to.
+     *
+     * @return string|null scheme://host, or null for a link that cannot be parsed.
+     */
+    private function siteRoot(string $url): ?string
+    {
+        $scheme = parse_url($url, PHP_URL_SCHEME);
+        $host = parse_url($url, PHP_URL_HOST);
+
+        return is_string($scheme) && is_string($host) ? strtolower($scheme).'://'.strtolower($host) : null;
     }
 
     /**
