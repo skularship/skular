@@ -14,6 +14,9 @@ final readonly class SettingDefinition
 
     public const TYPE_INTEGER = 'integer';
 
+    /** A number with at most two decimals (e.g. the Diamond rate Rp67,5). */
+    public const TYPE_DECIMAL = 'decimal';
+
     public const TYPE_BOOLEAN = 'boolean';
 
     /** A list of short lines (array<int, string>). */
@@ -35,8 +38,8 @@ final readonly class SettingDefinition
      * @param  string  $type  One of the TYPE_* constants.
      * @param  bool  $money  True when the change needs the double approval.
      * @param  string|null  $help  Short explanation under the field.
-     * @param  int|null  $min  Lowest number allowed (integer, weights percent).
-     * @param  int|null  $max  Highest number allowed (integer, weights percent).
+     * @param  int|null  $min  Lowest number allowed (integer, decimal, weights percent).
+     * @param  int|null  $max  Highest number allowed (integer, decimal, weights percent).
      * @param  bool  $nullable  Whether an empty value is allowed (stored as null).
      * @param  string|null  $cost  Real cost to check before changing a money setting.
      * @param  array<string, string>  $options  Choices of a select.

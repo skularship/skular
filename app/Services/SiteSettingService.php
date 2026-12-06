@@ -143,6 +143,26 @@ class SiteSettingService implements SiteSettingServiceInterface
 
                 return $number;
 
+            case SettingDefinition::TYPE_DECIMAL:
+                // Accept "67,5" (Indonesian) as well as "67.5"; thousand dots are not used for these small numbers.
+                $raw = is_string($value) ? str_replace([' ', ','], ['', '.'], trim($value)) : $value;
+
+                if (! is_int($raw) && ! is_float($raw) && ! (is_string($raw) && preg_match('/^-?\d+(\.\d{1,2})?$/', $raw) === 1)) {
+                    throw $fail('isi dengan angka, maksimal dua angka di belakang koma.');
+                }
+
+                $decimal = round((float) $raw, 2);
+
+                if ($definition->min !== null && $decimal < $definition->min) {
+                    throw $fail("paling kecil {$definition->min}.");
+                }
+
+                if ($definition->max !== null && $decimal > $definition->max) {
+                    throw $fail("paling besar {$definition->max}.");
+                }
+
+                return $decimal;
+
             case SettingDefinition::TYPE_TEXT:
             case SettingDefinition::TYPE_TEXTAREA:
                 $text = trim(strip_tags(is_scalar($value) ? (string) $value : ''));
@@ -453,6 +473,7 @@ class SiteSettingService implements SiteSettingServiceInterface
             $value === null => '(kosong)',
             is_bool($value) => $value ? 'Ya' : 'Tidak',
             is_int($value) => number_format($value, 0, ',', '.'),
+            is_float($value) => rtrim(rtrim(number_format($value, 2, ',', '.'), '0'), ','),
             is_array($value) && array_is_list($value) => implode(' | ', array_map(fn (mixed $line): string => is_scalar($line) ? (string) $line : '', $value)),
             is_array($value) => implode(', ', array_map(fn (int|string $key, mixed $weight): string => "{$key}%: ".(is_scalar($weight) ? (string) $weight : ''), array_keys($value), $value)),
             is_scalar($value) => (string) $value,

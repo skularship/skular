@@ -161,6 +161,25 @@ test('a product price goes live only after approval and the shop quote follows',
         ->and(app(PricingServiceInterface::class)->quote('pro_1bln')->amount)->toBe(45000);
 });
 
+test('the Diamond rate takes a decimal with a comma, waits for approval, and the custom Diamond price follows', function () {
+    $proposer = settingsAdmin(AdminRole::AdminProduct);
+    [$super, $co_admin] = [settingsAdmin(AdminRole::SuperAdmin), settingsAdmin(AdminRole::CoAdmin)];
+
+    expect(fn () => siteSettings()->save($proposer, ['coins.rate_idr' => '67,555'], 'Tiga desimal.'))->toThrow(SiteSettingException::class, 'dua angka');
+
+    siteSettings()->save($proposer, ['coins.rate_idr' => '72,5'], 'Biaya AI naik, kurs Diamond disesuaikan.');
+    $change = SiteSettingChange::query()->sole();
+
+    expect(config('coins.rate_idr'))->toBe(67.5)
+        ->and(siteSettings()->display($change->new_value))->toBe('72,5');
+
+    siteSettings()->approve($super, $change);
+    siteSettings()->approve($co_admin, $change);
+
+    expect(config('coins.rate_idr'))->toBe(72.5)
+        ->and(app(PricingServiceInterface::class)->coinCustomSettings()['rate'])->toBe(72.5);
+});
+
 test('a launching price must stay below the normal price', function () {
     $proposer = settingsAdmin(AdminRole::AdminProduct);
     $normal = (int) Product::query()->where('code', 'pro_12bln')->value('price_normal');

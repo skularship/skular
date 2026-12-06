@@ -255,6 +255,7 @@ class SiteSettings extends Page
         $field = match ($definition->type) {
             SettingDefinition::TYPE_BOOLEAN => Toggle::make($name)->inline(false),
             SettingDefinition::TYPE_INTEGER => TextInput::make($name)->integer()->minValue($definition->min)->maxValue($definition->max)->required(! $definition->nullable),
+            SettingDefinition::TYPE_DECIMAL => TextInput::make($name)->numeric()->step(0.01)->minValue($definition->min)->maxValue($definition->max)->required(! $definition->nullable),
             SettingDefinition::TYPE_TEXTAREA => Textarea::make($name)->rows(3)->maxLength($definition->max_length)->required()->columnSpanFull(),
             SettingDefinition::TYPE_LIST => Textarea::make($name)->rows(4)->autosize()->required()->columnSpanFull(),
             SettingDefinition::TYPE_WEIGHTS => Repeater::make($name)
