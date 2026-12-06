@@ -31,6 +31,9 @@ import './voice-dictation';
 // Live Mentor AI: which marked question/step is on screen (window.skularMentorFocus), see resources/js/mentor-focus.js.
 import './mentor-focus';
 
+// Floating Mentor/Laporkan buttons stay clear of bottom bars (revisi 2026-12-06).
+import './float-dock';
+
 // Click sounds synthesised with Web Audio (window.skularSfx, Alpine $sfx), see resources/js/sfx.js.
 import './sfx';
 

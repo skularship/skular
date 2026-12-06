@@ -43,20 +43,22 @@
             data-test="live-mentor"
         >
             {{-- Floating button --}}
-            <button
-                type="button"
-                x-show="! panel"
-                x-on:click="openPanel()"
-                data-sfx="ai"
-                class="sk-btn-3d sk-btn--teal fixed end-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+9rem)] z-40 inline-flex h-12 items-center gap-2 rounded-full px-3 font-display sm:ps-3 sm:pe-4 text-sm font-black shadow-lg lg:end-6 lg:bottom-[5.5rem]"
-                aria-label="{{ __('Buka Live Mentor AI') }}"
-                data-tour="live-mentor"
-                data-test="live-mentor-open"
-            >
-                <x-icons.app-icon name="sparkles" variant="s" class="size-5" />
-                {{-- QC 2026-12-05: icon only on phones so the floating buttons cover less of the page. --}}
-                <span class="hidden sm:inline">{{ __('Mentor') }}</span>
-            </button>
+            {{-- Revisi 2026-12-06: the wrapper carries the dock lift (float-dock.js) so it never covers a bar below. --}}
+            <div x-show="! panel" class="fixed end-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+9rem)] z-40 lg:end-6 lg:bottom-[5.5rem]" data-float-dock="mentor">
+                <button
+                    type="button"
+                    x-on:click="openPanel()"
+                    data-sfx="ai"
+                    class="sk-btn-3d sk-btn--teal inline-flex h-12 items-center gap-2 rounded-full px-3 font-display text-sm font-black shadow-lg sm:ps-3 sm:pe-4"
+                    aria-label="{{ __('Buka Live Mentor AI') }}"
+                    data-tour="live-mentor"
+                    data-test="live-mentor-open"
+                >
+                    <x-icons.app-icon name="sparkles" variant="s" class="size-5" />
+                    {{-- QC 2026-12-05: icon only on phones so the floating buttons cover less of the page. --}}
+                    <span class="hidden sm:inline">{{ __('Mentor') }}</span>
+                </button>
+            </div>
 
             {{-- Panel --}}
             <section

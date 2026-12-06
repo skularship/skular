@@ -4150,3 +4150,23 @@ details.sk-accordion[open] > *:not(summary) {
     }
 }
 
+
+/* Floating dock (revisi 2026-12-06, resources/js/float-dock.js): the Mentor and "Laporkan" buttons slide up over any
+   bar at the bottom-right (--sk-float-lift), and the Mentor button also rises first when the "Ada masalah?" bubble
+   comes in above the flag (--sk-report-hint). It steps aside while the report sheet is open. */
+[data-float-dock] {
+    transform: translate3d(0, calc(-1 * (var(--sk-float-lift, 0px) + var(--sk-dock-extra, 0px))), 0);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+[data-float-dock='mentor'] {
+    --sk-dock-extra: var(--sk-report-hint, 0px);
+}
+html[data-report-open] [data-float-dock='mentor'] {
+    opacity: 0;
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-float-dock] {
+        transition: none;
+    }
+}

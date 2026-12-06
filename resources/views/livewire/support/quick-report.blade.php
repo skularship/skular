@@ -24,6 +24,17 @@
         destroy() {
             clearTimeout(this.hintTimer);
             clearTimeout(this.hintHide);
+            this.dockHint(false);
+            delete document.documentElement.dataset.reportOpen;
+        },
+        dockHint(on) {
+            // Revisi 2026-12-06: the Mentor button rises first, then the bubble comes in above the flag.
+            document.documentElement.style.setProperty('--sk-report-hint', on ? '3.9rem' : '0px');
+        },
+        hideHint() {
+            this.hint = false;
+            clearTimeout(this.hintHide);
+            setTimeout(() => { if (! this.hint) { this.dockHint(false); } }, 450);
         },
         planHint() {
             const every = 60000;
@@ -37,9 +48,10 @@
             try { sessionStorage.setItem('skular.report.hint', String(Date.now())); } catch (e) {}
             if (! this.open && document.visibilityState === 'visible') {
                 this.hidden = false;
-                this.hint = true;
+                this.dockHint(true);
                 clearTimeout(this.hintHide);
-                this.hintHide = setTimeout(() => { this.hint = false }, 10000);
+                setTimeout(() => { if (! this.open) { this.hint = true; } }, 320);
+                this.hintHide = setTimeout(() => this.hideHint(), 10320);
             }
             this.planHint();
         },
@@ -75,6 +87,8 @@
     }"
     x-on:scroll.window.passive="scrolled()"
     x-on:keydown.escape.window="close()"
+    x-effect="open ? (document.documentElement.dataset.reportOpen = '1') : delete document.documentElement.dataset.reportOpen"
+    data-float-dock="report"
     class="pointer-events-none fixed end-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] z-40 flex flex-col items-end gap-3 lg:end-6 lg:bottom-6"
     data-no-reveal
     data-test="quick-report"
@@ -164,14 +178,14 @@
             type="button"
             x-show="hint && ! open"
             x-cloak
-            x-on:click="hint = false; open = true"
+            x-on:click="hideHint(); open = true"
             x-transition:enter="transition duration-700 ease-out"
             x-transition:enter-start="opacity-0 translate-y-3 scale-75"
             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
             x-transition:leave="transition duration-700 ease-in"
             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
             x-transition:leave-end="opacity-0 translate-y-6 scale-0"
-            class="sk-report-hint pointer-events-auto absolute end-14 bottom-0 w-max origin-right rounded-2xl border border-brand-line bg-white px-3.5 py-2.5 text-start shadow-[0_18px_40px_-20px_rgb(27_27_24/0.55)] motion-reduce:transition-none"
+            class="sk-report-hint pointer-events-auto absolute end-0 bottom-14 w-max origin-bottom-right rounded-2xl border border-brand-line bg-white px-3.5 py-2.5 text-start shadow-[0_18px_40px_-20px_rgb(27_27_24/0.55)] motion-reduce:transition-none"
             data-sfx="select"
             data-test="quick-report-hint"
         >
@@ -179,14 +193,14 @@
                 <span class="grid size-7 shrink-0 place-items-center rounded-full bg-coral-soft text-coral-ink"><x-icons.app-icon name="flag" variant="s" class="size-3.5" /></span>
                 <span class="font-display text-[13px] leading-tight font-extrabold text-brand-ink">{{ __('Ada masalah?') }} <span class="text-brand-teal-deep">{{ __('Laporkan!') }}</span></span>
             </span>
-            {{-- Little tail pointing at the button on the right (QC 2026-12-05: beside the button so the Mentor button above never covers it). --}}
-            <span class="absolute top-1/2 -end-1.5 size-3 -translate-y-1/2 rotate-45 border-e border-t border-brand-line bg-white" aria-hidden="true"></span>
+            {{-- Little tail pointing down at the flag (revisi 2026-12-06: above the flag; the Mentor button moves up to make room). --}}
+            <span class="absolute -bottom-1.5 end-4 size-3 rotate-45 border-e border-b border-brand-line bg-white" aria-hidden="true"></span>
         </button>
     @endif
 
     <button
         type="button"
-        x-on:click="hint = false; open = ! open"
+        x-on:click="hideHint(); open = ! open"
         x-bind:aria-expanded="open ? 'true' : 'false'"
         x-bind:class="[hidden && ! open ? 'translate-y-24 opacity-0' : 'translate-y-0 opacity-100', hint ? 'gap-2 pe-4 text-brand-teal-deep ring-2 ring-brand-teal/40' : '']"
         data-sfx="select"
