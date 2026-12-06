@@ -185,7 +185,7 @@ class SkularDashboardSync implements SkularDashboardSyncInterface
     {
         $admins = $this->admins()->select('id');
 
-        return PageView::query()
+        return array_values(PageView::query()
             ->where(fn (Builder $query) => $query->whereNull('user_id')->orWhereNotIn('user_id', $admins))
             ->selectRaw('visit_key, MIN(viewed_at) as started_at, MAX(source) as source')
             ->groupBy('visit_key')
@@ -200,8 +200,7 @@ class SkularDashboardSync implements SkularDashboardSyncInterface
                 'ts' => $this->iso($row->started_at),
                 'source' => (string) ($row->source ?? ''),
             ])
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**
@@ -211,7 +210,7 @@ class SkularDashboardSync implements SkularDashboardSyncInterface
      */
     private function signups(?CarbonImmutable $from, CarbonImmutable $until): array
     {
-        return $this->mentees()
+        return array_values($this->mentees()
             ->when($from !== null, fn (Builder $query) => $query->where('created_at', '>', $from))
             ->where('created_at', '<=', $until)
             ->orderBy('created_at')
@@ -222,8 +221,7 @@ class SkularDashboardSync implements SkularDashboardSyncInterface
                 'ts' => $this->iso($user->created_at),
                 'source' => (string) $user->acquisition_source,
             ])
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**
@@ -278,7 +276,7 @@ class SkularDashboardSync implements SkularDashboardSyncInterface
      */
     private function purchases(?CarbonImmutable $from, CarbonImmutable $until): array
     {
-        return Order::query()
+        return array_values(Order::query()
             ->with(['product:id,code', 'user:id,acquisition_source'])
             ->where('status', OrderStatus::Paid)
             ->whereNotNull('paid_at')
@@ -294,8 +292,7 @@ class SkularDashboardSync implements SkularDashboardSyncInterface
                 'plan' => (string) ($order->product->code ?? ''),
                 'source' => (string) ($order->user->acquisition_source ?? ''),
             ])
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**

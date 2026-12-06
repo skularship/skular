@@ -2,6 +2,10 @@
 
 use App\Models\Faq;
 use App\Models\FaqCategory;
+use Illuminate\Support\Facades\DB;
+
+// Migration 2026_12_13_100300 seeds one published FAQ everywhere; these tests set up their own FAQs.
+beforeEach(fn () => DB::table('faqs')->delete());
 
 test('the landing page shows at most five featured FAQs in the admin order', function () {
     $category = FaqCategory::factory()->create();

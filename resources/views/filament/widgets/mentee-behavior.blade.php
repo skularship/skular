@@ -36,6 +36,10 @@
         .skb-bar .l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #27272a; }
         .skb-ret td { text-align: center; font-size: .75rem; padding: .3rem; border-radius: .25rem; }
         .skb-muted { font-size: .75rem; color: #a1a1aa; }
+        .skb-stick { display: grid; gap: .2rem; text-align: left; cursor: pointer; border-color: #a7f3d0; background: #f0fdf9; }
+        .skb-stick > b { font-size: 1.05rem; font-weight: 800; color: #18181b; }
+        .skb-stick-n { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .78rem; color: #52525b; }
+        .skb-stick-n b { color: #18181b; font-variant-numeric: tabular-nums; }
     </style>
 
     <script>
@@ -51,9 +55,12 @@
                 maxHour() { return Math.max(1, ...d.hours); },
                 maxHeat() { return Math.max(1, ...d.weekdays.flat()); },
                 peak() { const m = Math.max(...d.hours); return m > 0 ? d.hours.indexOf(m) : null; },
+                // "Betah" score: reading time x chance to go on (not leave), only for pages opened often enough.
+                stay(p) { return p.avg_seconds === null || p.visits < Math.max(3, Math.round(d.visits * 0.01)) ? null : Math.round(p.avg_seconds * (1 - p.exit_pct / 100)); },
+                sticky() { return d.pages.filter((p) => this.stay(p) !== null).sort((a, b) => this.stay(b) - this.stay(a)).slice(0, 3); },
                 pages() {
-                    const ps = d.pages.filter((p) => this.sort === 'views' || p.visits >= 3);
-                    const by = { views: (a, b) => b.views - a.views, time: (a, b) => (b.avg_seconds ?? -1) - (a.avg_seconds ?? -1), exit: (a, b) => b.exit_pct - a.exit_pct };
+                    const ps = d.pages.filter((p) => this.sort === 'views' || (this.sort === 'stay' ? this.stay(p) !== null : p.visits >= 3));
+                    const by = { views: (a, b) => b.views - a.views, time: (a, b) => (b.avg_seconds ?? -1) - (a.avg_seconds ?? -1), exit: (a, b) => b.exit_pct - a.exit_pct, stay: (a, b) => this.stay(b) - this.stay(a) };
                     return ps.slice().sort(by[this.sort]).slice(0, 12);
                 },
                 from() { return d.flows.filter((f) => f.to === this.page).sort((a, b) => b.count - a.count).slice(0, 6); },
@@ -86,6 +93,15 @@
                 <div class="skb-tile"><span>Dari HP</span><b>{{ $data['mobile_pct'] }}%</b></div>
             </div>
 
+            <template x-if="sticky().length">
+                <button type="button" class="skb-box skb-stick" data-test="sticky-page" x-on:click="page = sticky()[0].page; sort = 'stay'">
+                    <span class="skb-muted">★ Paling bikin betah</span>
+                    <b x-text="sticky()[0].label"></b>
+                    <span class="skb-stick-n"><span>Lama baca <b x-text="time(sticky()[0].avg_seconds)"></b></span><span>Keluar di sini <b x-text="sticky()[0].exit_pct + '%'"></b></span><span>Dibuka <b x-text="num(sticky()[0].views) + '×'"></b></span></span>
+                    <span class="skb-muted" x-show="sticky().length > 1" x-text="'Berikutnya: ' + sticky().slice(1).map((p) => p.label).join(' · ')"></span>
+                </button>
+            </template>
+
             <div class="skb-box" data-test="active-hours">
                 <div class="skb-box-head">
                     <h4>Jam aktif (WIB) <span class="skb-muted" x-show="peak() !== null" x-text="`· puncak ${String(peak()).padStart(2, '0')}.00`"></span></h4>
@@ -101,13 +117,18 @@
                         </template>
                     </div>
                     <div class="skb-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
-                    <div class="skb-muted" x-show="hour !== null" x-text="hour === null ? '' : `${String(hour).padStart(2, '0')}.00–${String(hour).padStart(2, '0')}.59: ${num(d.hours[hour])} kunjungan · ${Math.round(d.hours[hour] / Math.max(1, d.visits) * 100)}%`"></div>
+                    <div x-show="hour !== null" x-cloak style="margin-top:.5rem">
+                        <div class="skb-muted" x-text="hour === null ? '' : `${String(hour).padStart(2, '0')}.00–${String(hour).padStart(2, '0')}.59: ${num(d.hours[hour])} kunjungan · ${Math.round(d.hours[hour] / Math.max(1, d.visits) * 100)}%`"></div>
+                        <template x-for="(row, i) in d.weekdays" :key="i">
+                            <div class="skb-bar"><span class="l" x-text="DAYS[i]"></span><span class="t"><i :style="`width:${hour === null ? 0 : row[hour] / Math.max(1, ...d.weekdays.map((r) => r[hour])) * 100}%;background:#6d4fd8`"></i></span><span class="n" x-text="hour === null ? '' : num(row[hour])"></span></div>
+                        </template>
+                    </div>
                 </div>
                 <div x-show="hourView === 'week'" x-cloak>
                     <div class="skb-heat">
                         <span></span><template x-for="h in 24" :key="h"><span x-text="(h - 1) % 6 === 0 ? String(h - 1).padStart(2, '0') : ''"></span></template>
                         <template x-for="(row, i) in d.weekdays" :key="i">
-                            <div style="display:contents"><span x-text="DAYS[i]"></span><template x-for="(v, h) in row" :key="h"><i :style="heat(v)" :title="`${DAYS[i]} ${String(h).padStart(2, '0')}.00: ${v} kunjungan`"></i></template></div>
+                            <div style="display:contents"><span x-text="DAYS[i]"></span><template x-for="(v, h) in row" :key="h"><i :style="heat(v) + ';cursor:pointer'" x-on:click="hour = h; hourView = 'hour'" :title="`${DAYS[i]} ${String(h).padStart(2, '0')}.00: ${v} kunjungan`"></i></template></div>
                         </template>
                     </div>
                 </div>
@@ -119,6 +140,7 @@
                         <h4>Halaman</h4>
                         <div class="skb-seg">
                             <button type="button" x-on:click="sort = 'views'" x-bind:aria-pressed="sort === 'views'">Sering dibuka</button>
+                            <button type="button" x-on:click="sort = 'stay'" x-bind:aria-pressed="sort === 'stay'">Paling betah</button>
                             <button type="button" x-on:click="sort = 'time'" x-bind:aria-pressed="sort === 'time'">Paling lama</button>
                             <button type="button" x-on:click="sort = 'exit'" x-bind:aria-pressed="sort === 'exit'">Paling ditinggal</button>
                         </div>

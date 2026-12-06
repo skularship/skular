@@ -16,6 +16,7 @@ use App\Filament\Schemas\ListRepeater;
 use App\Models\Module;
 use App\Models\Scholarship;
 use App\Models\ScholarshipStep;
+use Carbon\CarbonInterface;
 use Closure;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DatePicker;
@@ -271,7 +272,7 @@ class ScholarshipForm
                                 Select::make('usual_open_month')
                                     ->label('Biasanya buka bulan')
                                     ->helperText('Untuk Kalender Beasiswa bila tanggal tahun ini belum diumumkan.')
-                                    ->options(collect(range(1, 12))->mapWithKeys(fn (int $month): array => [$month => now()->setDate(2026, $month, 1)->locale('id')->translatedFormat('F')])->all()),
+                                    ->options(collect(range(1, 12))->mapWithKeys(fn (int $month): array => [$month => ($date = now()->setDate(2026, $month, 1)->locale('id')) instanceof CarbonInterface ? $date->translatedFormat('F') : (string) $month])->all()),
                                 DatePicker::make('verification_date')
                                     ->label('Tanggal verifikasi')
                                     ->afterOrEqual(fn (Get $get): ?string => filled($get('opening_date')) ? 'opening_date' : null)

@@ -4,6 +4,10 @@ use App\Models\Faq;
 use App\Models\FaqCategory;
 use App\Models\User;
 use App\Support\Seo;
+use Illuminate\Support\Facades\DB;
+
+// Migration 2026_12_13_100300 seeds one published FAQ everywhere; these tests set up their own FAQs.
+beforeEach(fn () => DB::table('faqs')->delete());
 
 test('the landing page exposes one set of indexable metadata', function () {
     $html = $this->get(route('home'))->assertOk()->content();

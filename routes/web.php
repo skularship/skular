@@ -42,6 +42,7 @@ use App\Livewire\Premium\Billing as PremiumBilling;
 use App\Livewire\Premium\Index as PremiumIndex;
 use App\Livewire\Premium\Status as PremiumStatus;
 use App\Livewire\Profiling\Wizard;
+use App\Livewire\Scholarships\Calendar;
 use App\Livewire\Scholarships\Index as ScholarshipsIndex;
 use App\Livewire\Scholarships\Show as ScholarshipShow;
 use App\Livewire\Scholarships\Tracker;
@@ -142,7 +143,7 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::redirect('library', '/dashboard')->name('library.index');
         Route::livewire('scholarships', ScholarshipsIndex::class)->name('scholarships.index');
         Route::livewire('scholarships/saya', Tracker::class)->name('scholarships.tracker');
-        Route::livewire('scholarships/kalender', \App\Livewire\Scholarships\Calendar::class)->name('scholarships.calendar');
+        Route::livewire('scholarships/kalender', Calendar::class)->name('scholarships.calendar');
         Route::livewire('scholarships/{application}/twibbon', Generator::class)->name('twibbon.show');
         // Card images and organiser logos, same origin (no storage:link / APP_URL dependency).
         Route::get('media/beasiswa/{path}', ScholarshipMediaController::class)->where('path', 'scholarship(s|-logos)/[A-Za-z0-9._-]+')->middleware('throttle:600,1')->name('scholarships.media');

@@ -202,7 +202,7 @@ class CeoDashboardService implements CeoDashboardServiceInterface
      */
     private function scan(CarbonImmutable $start, CarbonImmutable $end): array
     {
-        /** @var array<string, list<object>> $visits */
+        /** @var array<string, list<object{id: int, user_id: int|null, visit_key: string, path: string, source: string|null, device: string|null, duration_seconds: int|null, viewed_at: string}>> $visits */
         $visits = [];
         $user_days = [];
         $pageviews = 0;
