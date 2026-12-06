@@ -72,6 +72,7 @@ class RoleSeeder extends Seeder
             // Money: co-admin reads orders and notifications and can retry one, edits prices, and may give Pro by hand.
             'Product' => self::REVIEW,
             'VoucherCode' => self::MANAGE,
+            'DiamondEvent' => self::WRITE,
             'DiamondRedemption' => self::REVIEW,
             'Order' => self::READ,
             'Subscription' => self::WRITE,
@@ -160,6 +161,7 @@ class RoleSeeder extends Seeder
             // Shop: reads prices and vouchers (changes go through Pengaturan Situs), handles Tukar Diamond requests.
             'Product' => self::READ,
             'VoucherCode' => self::READ,
+            'DiamondEvent' => self::WRITE,
             'DiamondRedemption' => self::REVIEW,
             // Pengaturan Situs: change settings, propose money changes, read the history; never approve.
             'SiteSetting' => ['View', 'Update'],

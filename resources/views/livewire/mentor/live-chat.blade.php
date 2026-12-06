@@ -221,7 +221,8 @@
                                 @endif
                             </span>
                         </div>
-                        {{-- Revisi 2026-12-06: the Diamond-earning events the team switched on (Pengaturan Situs), folded. --}}
+                        {{-- Revisi 2026-12-06: free Diamond events placed here (Event Diamond gratis) and the earning ways the team switched on, folded. --}}
+                        <livewire:wallet.diamond-events place="mentor" :compact="true" />
                         @if ($diamond_ways !== [])
                             <x-ui.fold :title="__('Cara dapat Diamond gratis')" icon="sparkles" class="mt-2 text-xs" data-test="live-mentor-diamond-ways">
                                 <ul class="grid gap-1">

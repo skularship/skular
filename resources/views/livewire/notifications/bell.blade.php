@@ -51,6 +51,9 @@
             </div>
         @endif
 
+        {{-- Free Diamond events the team placed in the bell (Event Diamond gratis). --}}
+        <livewire:wallet.diamond-events place="lonceng" :compact="true" />
+
         <ul wire:loading.remove wire:target="open" class="flex flex-col gap-1.5">
             @forelse ($items as $item)
                 <li wire:key="{{ $item['id'] }}">

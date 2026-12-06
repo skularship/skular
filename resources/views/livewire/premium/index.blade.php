@@ -42,6 +42,9 @@
 
     // [feature, free, pro, coming soon]; true = check mark, false = locked, string = shown as is.
     // Only features that exist in the code are listed (each row is enforced on the server).
+    // Revisi 2026-12-06 malam (Farhan): config Diamond prices are Pro prices; without Pro they cost coins.non_pro_multiplier times.
+    $diamond_x = fn (int $pro_price): int => (int) ceil($pro_price * max(1, (float) config('coins.non_pro_multiplier', 2)));
+
     $compare = [
         [__('Info semua beasiswa'), true, true, false],
         [__('Beasiswa yang bisa dipilih sekaligus'), __(':n beasiswa', ['n' => $limits['free']]), __(':n beasiswa', ['n' => $limits['pro']]), false],
@@ -57,8 +60,8 @@
         [__('Try Out: skor, band estimasi, dan level'), false, true, false],
         [__('Try Out: kunci jawaban, pembahasan, Pelajari soal, dan mentor AI'), __('Hasil + pembahasan :n Diamond per sesi', ['n' => (int) config('coins.unlock.tryout_review', 296)]), true, false],
         [__('Teori IELTS (dibaca di website)'), false, true, false],
-        [__('Ulangi Sesi Try Out'), __(':n Diamond', ['n' => (int) config('coins.retake.tryout', 65)]), __('Hemat 2x Diamond'), false],
-        [__('Pakai Diamond'), __('Harga normal'), __('Hemat 2x'), false],
+        [__('Ulangi Sesi Try Out'), __(':n Diamond', ['n' => $diamond_x((int) config('coins.retake.tryout', 65))]), __(':n Diamond', ['n' => (int) config('coins.retake.tryout', 65)]), false],
+        [__('Pakai Diamond (Rapikan AI, Mentor, dll.)'), __('Ketengan, harga 2x lipat'), __('Harga Pro, hemat 2x'), false],
         [__('Tes IQ Latihan: mengerjakan soal'), true, true, false],
         [__('Tes IQ Latihan: skor, kategori, pembahasan, materi, dan mentor AI'), false, true, false],
     ];
@@ -717,7 +720,7 @@
                         </li>
                     @endforeach
                 </ul>
-                {{-- Revisi 2026-12-06 (Farhan): every Diamond price is halved for Pro (EntitlementService::diamondPrice()). --}}
+                {{-- Revisi 2026-12-06 malam (Farhan): Diamond prices are Pro prices; without Pro they cost 2x (EntitlementService::diamondPrice()). --}}
                 <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-sky-soft px-4 py-2 font-display text-sm font-extrabold text-sky-ink" data-test="premium-diamond-perk">
                     <x-icons.diamond class="size-5" :glint="false" />
                     {{ __('Semua pemakaian Diamond hemat 2x') }}
@@ -727,6 +730,7 @@
             {{-- Revisi 2026-12-05 (Farhan): "Isi Diamond" spans the full width (landscape), so no empty space beside it. --}}
             @auth
                 <div class="lg:col-span-2 lg:row-start-3">
+                    <livewire:wallet.diamond-events place="toko" />
                     @include('livewire.premium.partials.coins')
                 </div>
             @endauth

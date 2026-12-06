@@ -66,6 +66,9 @@
             </div>
         </div>
 
+        {{-- Free Diamond events the team placed here (Event Diamond gratis). --}}
+        <livewire:wallet.diamond-events place="wallet" :compact="true" />
+
         <p class="mt-4 mb-2 font-display text-base font-black text-brand-ink">{{ __('Misi hari ini') }}</p>
         <div wire:loading.flex wire:target="open" class="sk-dot-wave items-center justify-center gap-1.5 py-6" aria-hidden="true">
             <span class="size-2 rounded-full bg-brand-teal"></span><span class="size-2 rounded-full bg-brand-orange"></span><span class="size-2 rounded-full bg-brand-gold"></span>

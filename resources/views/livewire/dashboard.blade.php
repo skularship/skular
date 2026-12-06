@@ -510,6 +510,9 @@
             @include('partials.daftar-stats', ['journey' => $journey])
         </div>
 
+        {{-- Free Diamond events the team placed on Daftar (Event Diamond gratis). --}}
+        <livewire:wallet.diamond-events place="daftar" />
+
         <section class="sk-card border border-brand-line bg-white p-5" data-test="scholarship-queue" data-tour="tracks">
             <div class="flex items-center justify-between gap-3">
                 <h2 class="font-display text-base font-extrabold text-brand-ink">{{ __('Beasiswa pilihanmu') }}</h2>
