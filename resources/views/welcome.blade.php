@@ -189,7 +189,7 @@
                 </nav>
 
                 <div class="flex items-center gap-2">
-                    <x-ui.sound-toggle compact class="hidden sm:inline-flex" />
+                    <span class="hidden sm:flex"><x-ui.sound-toggle compact /></span>
 
                     @auth
                         {{-- The wrapper carries the responsive display utility so the

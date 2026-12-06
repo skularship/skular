@@ -33,7 +33,7 @@
 
 <li
     wire:key="pick-{{ $selected ? 'mine' : ($recommended ? 'rec' : 'all') }}-{{ $scholarship->id }}"
-    @class(['h-full', 'sk-card-in' => $justMoved])
+    @class(['h-full min-w-0', 'sk-card-in' => $justMoved])
     data-pick-card
     data-test="scholarship-card"
 >

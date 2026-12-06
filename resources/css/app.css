@@ -1199,7 +1199,7 @@
     width: 100%;
     max-width: 90rem;
     min-height: 4rem;
-    padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+    padding: 0.5rem;
     border: 1px solid transparent;
     border-radius: 0;
     background-color: transparent;
@@ -1253,7 +1253,8 @@
 .sk-nav.is-pill {
     max-width: 62.5rem;
     min-height: 3.5rem;
-    padding: 0.375rem 0.375rem 0.375rem 1rem;
+    /* The right side keeps clear of the rounded rim so the last button never touches the glass edge. */
+    padding: 0.375rem 0.625rem 0.375rem 1rem;
     border-radius: 999px;
     transform: translate3d(0, 10px, 0);
     background-color: color-mix(in oklab, white 80%, transparent);
@@ -1272,6 +1273,12 @@
 }
 
 /* Browsers without backdrop-filter get a near-opaque pill so the text stays readable. */
+@media (width >= 64rem) {
+    .sk-nav.is-pill {
+        padding-inline: 1.25rem 0.875rem;
+    }
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .sk-nav.is-pill {
         background-color: color-mix(in oklab, white 94%, var(--color-brand-cream));
