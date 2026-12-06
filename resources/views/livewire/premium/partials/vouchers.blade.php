@@ -41,6 +41,11 @@
         <p class="text-xs text-zinc-600">{{ __('Belum ada voucher.') }}</p>
     @endif
 
+    <p class="-mb-1 flex items-center gap-1 text-xs font-bold text-zinc-600">
+        {{ __('Kode diskon') }}
+        {{-- Revisi 2026-12-06: minimized; the first tap also brings a surprise voucher (once per account). --}}
+        <x-ui.hint x-on:click="if (open) { $wire.surpriseVoucher() }" data-test="voucher-code-info">{{ __('Kode diskon dibagikan tim Skular lewat Instagram, event, email, dan lonceng notifikasi. Kadang juga datang tiba-tiba, jadi sering mampir ya.') }}</x-ui.hint>
+    </p>
     <form wire:submit="claimVoucher" class="flex gap-2">
         <label for="voucher-code" class="sr-only">{{ __('Kode voucher') }}</label>
         <input id="voucher-code" type="text" wire:model="voucher_code" maxlength="40" autocomplete="off" placeholder="{{ __('Punya kode voucher?') }}" class="sk-field h-10 min-w-0 flex-1 px-3 text-sm uppercase" />
@@ -274,7 +279,12 @@
                     navigator.vibrate?.([35, 50, 70]);
                 }
                 await this.spinPromise;
-                this.result = $wire.spin_result ?? 0;
+                // A refused draw (no ticket left) closes the stage; the error shows under the game.
+                if ($wire.spin_result === null) {
+                    this.close();
+                    return;
+                }
+                this.result = $wire.spin_result;
                 this.tier = this.tierOf(this.result);
                 this.syncStage3D();
                 window.skularSfx?.play?.(this.tier === 'zonk' ? 'tap' : 'select');
@@ -285,7 +295,10 @@
                 await this.sleep(260);
                 this.phase = 'reveal';
                 this.syncStage3D();
-                window.skularSfx?.play?.(this.tier === 'zonk' ? 'back' : (this.tier === 'legend' ? 'powerup' : 'unlock'));
+                window.skularSfx?.play?.(this.tier === 'zonk' ? 'back' : (this.tier === 'legend' ? 'jackpot' : 'fanfare'));
+                if (this.tier !== 'zonk') {
+                    setTimeout(() => window.skularSfx?.play?.('coins'), 380);
+                }
             },
             close(applyBoost = false) {
                 this.stopLoops();
@@ -294,14 +307,16 @@
                 this.open = false;
                 this.phase = 'idle';
                 document.documentElement.classList.remove('overflow-hidden');
+                // The draw ran without a re-render: one refresh now shows the ticket count, the voucher and the new
+                // total; the price card plays its level-up when its total changes (index.blade.php).
                 if (wonPercent > 0) {
-                    setTimeout(() => {
-                        window.dispatchEvent(new CustomEvent('skular:discount-shatter', { detail: { source: 'gacha', percent: wonPercent } }));
-                        if (applyBoost) {
-                            document.querySelector('[data-test=final-total], [data-test=premium-checkout]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-                    }, 160);
+                    window.skularShatterNext = true;
                 }
+                $wire.$refresh().then(() => {
+                    if (wonPercent > 0 && applyBoost) {
+                        document.querySelector('[data-test=final-total], [data-test=premium-checkout]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
             },
         }"
         x-on:keydown.escape.window="open && phase === 'reveal' && close()"

@@ -4265,3 +4265,79 @@ html[data-report-open] [data-float-dock='mentor'] {
         animation: none;
     }
 }
+
+/* Discount level meter in Toko (revisi 2026-12-06): a tappable LV badge, one lit gem per discount and a pulsing
+   mystery gem after the last, so the next level always looks reachable (the maximum is never shown). */
+.sk-level-badge {
+    background: var(--color-brand-amber);
+    color: var(--color-brand-ink);
+    box-shadow: 0 4px 0 color-mix(in oklab, var(--color-brand-amber) 55%, var(--color-brand-ink)), 0 10px 24px -10px rgb(0 0 0 / 0.5);
+}
+.sk-level-badge::after {
+    content: '';
+    position: absolute;
+    inset: 3px 6px auto;
+    height: 35%;
+    border-radius: 0.9rem;
+    background: rgb(255 255 255 / 0.4);
+}
+.sk-level-gem {
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border-radius: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 900;
+}
+.sk-level-gem.is-on {
+    background: rgb(255 255 255 / 0.16);
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.35);
+}
+.sk-level-gem.is-next {
+    color: rgb(255 255 255 / 0.75);
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.3);
+    border: 1.5px dashed transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .sk-level-gem.is-on {
+        animation: sk-level-gem-pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+        animation-delay: var(--gem-delay, 0ms);
+    }
+    .sk-level-gem.is-next {
+        animation: sk-level-gem-wait 1.8s ease-in-out infinite;
+    }
+}
+@keyframes sk-level-gem-pop {
+    from {
+        transform: scale(0.2) rotate(-30deg);
+        opacity: 0;
+    }
+}
+@keyframes sk-level-gem-wait {
+    50% {
+        transform: translateY(-2px) scale(1.08);
+        opacity: 0.55;
+    }
+}
+
+/* Diamond top-up sheet (revisi 2026-12-06): slides up from the bottom, the deal pulses gently. */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-topup-sheet {
+        animation: sk-topup-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    }
+    .sk-topup-deal {
+        animation: sk-topup-deal 2.4s ease-in-out infinite;
+    }
+}
+@keyframes sk-topup-in {
+    from {
+        transform: translateY(100%);
+    }
+}
+@keyframes sk-topup-deal {
+    50% {
+        transform: scale(1.015);
+    }
+}

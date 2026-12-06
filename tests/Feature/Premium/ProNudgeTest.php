@@ -8,6 +8,7 @@
 use App\Contracts\PromoBannerServiceInterface;
 use App\Contracts\VoucherServiceInterface;
 use App\Livewire\Notifications\ProNudge;
+use App\Livewire\Premium\Index;
 use App\Models\Subscription;
 use App\Models\Tryout;
 use App\Models\User;
@@ -80,4 +81,16 @@ it('mixes the promo slides: Try Out, Tes IQ, Pilihanku and the quiz game, Diamon
     $this->mentee->forceFill(['coin_balance' => 40])->save();
 
     expect($kinds($this->mentee->fresh()))->toContain('diamond');
+});
+
+test('tapping the code info in Toko brings one surprise voucher, once per account', function () {
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('surpriseVoucher')
+        ->assertDispatched('voucher-arrived');
+
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->call('surpriseVoucher')
+        ->assertNotDispatched('voucher-arrived');
+
+    expect(UserVoucher::query()->where('user_id', $this->mentee->id)->where('source', 'surprise')->count())->toBe(1);
 });

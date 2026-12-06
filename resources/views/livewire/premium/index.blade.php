@@ -253,7 +253,10 @@
             </div>
 
             {{-- Price column: Pro status, the price card, then the billing link --}}
-            <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:[@media(min-height:58rem)]:sticky lg:[@media(min-height:58rem)]:top-24">
+            {{-- Revisi 2026-12-06: the sticky card lives in a wrapper that spans only rows 1-2, so on tall wide screens it
+                 can never slide down over the Diamond packs in row 3. --}}
+            <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div class="lg:[@media(min-height:58rem)]:sticky lg:[@media(min-height:58rem)]:top-24">
                 @if ($has_pro && $pro_until)
                     <p class="mb-5 flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
                         <x-icons.app-icon name="check" class="mt-0.5 size-4" />
@@ -404,7 +407,11 @@
 
                         @if ($current?->code === 'pro_12bln')
                             <div class="mt-4 rounded-2xl border border-zinc-200 bg-warm-cream/60 p-3.5" data-test="premium-promo">
-                                <label for="promo" class="text-sm font-semibold text-zinc-700">{{ __('Punya kode referral?') }}</label>
+                                <p class="flex items-center gap-1">
+                                    <label for="promo" class="text-sm font-semibold text-zinc-700">{{ __('Punya kode referral?') }}</label>
+                                    {{-- Revisi 2026-12-06: minimized; the first tap also brings a surprise voucher (once per account). --}}
+                                    <x-ui.hint x-on:click="if (open) { $wire.surpriseVoucher() }" data-test="referral-info">{{ __('Kode referral itu kode milik temanmu yang sudah pakai Skular. Mintain ke dia, kodenya ada di menu Paket dan Tagihan miliknya.') }}</x-ui.hint>
+                                </p>
                                 <input id="promo" type="text" wire:model.live.debounce.500ms="promo" maxlength="20" autocomplete="off" placeholder="{{ __('Contoh: K7M2QPX') }}" class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 focus:border-brand-teal focus:ring-brand-teal" />
                                 @if ($promo_error)
                                     <p class="mt-1.5 text-sm text-red-600" data-test="promo-error">{{ $promo_error }}</p>
@@ -423,17 +430,11 @@
                             $has_code_layer = $voucher_discount > 0;
                             $has_boost_layer = $boost_discount > 0;
                             $discount_level = ($has_launch_layer ? 1 : 0) + ($has_referral_layer ? 1 : 0) + ($has_code_layer ? 1 : 0) + ($has_boost_layer ? 1 : 0);
-                            $stack_layers = array_values(array_filter([
-                                $has_launch_layer ? ['key' => 'launch', 'label' => __('Promo'), 'on' => true, 'amount' => 0] : null,
-                                ['key' => 'referral', 'label' => __('Referral'), 'on' => $has_referral_layer, 'amount' => $promo_discount],
-                                ['key' => 'voucher', 'label' => __('Kode Diskon'), 'on' => $has_code_layer, 'amount' => $voucher_discount],
-                                ['key' => 'boost', 'label' => __('Lucky Draw'), 'on' => $has_boost_layer, 'amount' => $boost_discount],
-                            ]));
                             $total_saved = $current ? max(0, $current->amount - $final_total) : 0;
-                            $tier_badge = match (true) {
-                                $discount_level >= 3 => ['label' => __('LV. 3 · TRIPLE STACK! MEGA HEMAT'), 'tone' => 'sk-stack-lv3'],
-                                $discount_level === 2 => ['label' => __('LV. 2 · DOUBLE STACK!'), 'tone' => 'sk-stack-lv2'],
-                                default => ['label' => __('LV. 1 · DISKON AKTIF'), 'tone' => 'sk-stack-lv1'],
+                            $tier_tone = match (true) {
+                                $discount_level >= 3 => 'sk-stack-lv3',
+                                $discount_level === 2 => 'sk-stack-lv2',
+                                default => 'sk-stack-lv1',
                             };
                         @endphp
 
@@ -466,9 +467,8 @@
                                         this.$nextTick(() => {
                                             this.shattering = true;
                                             window.skularSfx?.play?.('shatter');
-                                            if (newLevel >= 2) {
-                                                setTimeout(() => window.skularSfx?.play?.('powerup'), 170);
-                                            }
+                                            setTimeout(() => window.skularSfx?.play?.(newLevel >= 2 ? 'levelup' : 'powerup'), 170);
+                                            setTimeout(() => window.skularSfx?.play?.('coins'), 520);
                                             const rect = this.$el.getBoundingClientRect();
                                             window.skularParticles?.burst?.({
                                                 x: rect.left + rect.width / 2,
@@ -491,7 +491,16 @@
                                             setTimeout(() => this.shattering = false, 820);
                                         });
                                     },
+                                    init() {
+                                        // First discount from the gacha: the card is new, so play the level-up from the full price.
+                                        if (window.skularShatterNext) {
+                                            window.skularShatterNext = false;
+                                            this.shownTotal = {{ (int) ($current?->amount ?? $final_total) }};
+                                            this.$nextTick(() => this.triggerShatter(this.total, this.level));
+                                        }
+                                    },
                                     syncTotal(nextTotal, nextLevel) {
+                                        window.skularShatterNext = false;
                                         if (nextTotal === this.total && nextLevel === this.level) {
                                             return;
                                         }
@@ -529,7 +538,7 @@
                                 <div
                                     @class([
                                         'relative overflow-hidden rounded-2xl p-4 text-white transition-all',
-                                        $tier_badge['tone'],
+                                        $tier_tone,
                                     ])
                                     :class="shattering && 'sk-shatter-reveal'"
                                     x-tilt="{{ $discount_level >= 3 ? 8 : 5 }}"
@@ -537,34 +546,39 @@
                                 >
                                     <span class="sk-gacha-shine pointer-events-none absolute inset-0 opacity-45" aria-hidden="true"></span>
 
-                                    <div class="relative flex flex-wrap items-center justify-between gap-2">
-                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/18 px-2.5 py-0.5 font-display text-[0.6875rem] font-black tracking-wide text-brand-amber backdrop-blur-xs">
-                                            <x-icons.app-icon name="sparkles" variant="s" class="size-3.5" />
-                                            {{ $tier_badge['label'] }}
-                                        </span>
-                                        @if ($total_saved > 0)
-                                            <span class="num rounded-full bg-leaf px-2 py-0.5 font-display text-[0.6875rem] font-black text-white shadow-xs">
-                                                {{ __('Hemat :amount', ['amount' => Rupiah::format($total_saved)]) }}
-                                            </span>
-                                        @endif
-                                    </div>
-
-                                    {{-- Discount stack meter: each active layer lights up one after another (staged animation),
-                                         with its own amount, so the mentee sees referral, voucher code and Lucky Draw add up. --}}
-                                    <div @class(['relative mt-2.5 grid gap-1.5 text-center font-display text-[0.65rem] font-extrabold', 'grid-cols-4' => count($stack_layers) === 4, 'grid-cols-3' => count($stack_layers) !== 4]) data-test="discount-stack">
-                                        @foreach ($stack_layers as $layer_index => $layer)
-                                            <span
-                                                @class(['sk-stack-slot rounded-lg px-1.5 py-1 transition', 'is-on bg-brand-amber text-brand-ink shadow-xs' => $layer['on'], 'bg-white/10 text-white/50' => ! $layer['on']])
-                                                style="--slot-delay: {{ $layer_index * 180 }}ms"
-                                                wire:key="stack-slot-{{ $layer['key'] }}-{{ $layer['on'] ? (int) $layer['amount'] : 'off' }}"
-                                                data-test="discount-layer-{{ $layer['key'] }}"
-                                            >
-                                                <span class="block">{{ $layer['on'] ? '✓ ' : '' }}{{ $layer['label'] }}</span>
-                                                @if ($layer['on'] && $layer['amount'] > 0)
-                                                    <span class="num block text-[0.6rem] font-black opacity-80">-{{ Rupiah::format($layer['amount']) }}</span>
+                                    {{-- Revisi 2026-12-06 (Farhan): an interactive "level hemat" meter instead of a list of discount
+                                         kinds. Each discount that attaches lights one more gem and raises the level; one mystery gem
+                                         always waits after the last, so the mentee never learns how high it can go. Tap the badge. --}}
+                                    <div class="relative flex items-center gap-3" data-test="discount-stack">
+                                        <button
+                                            type="button"
+                                            x-data="{ poke: 0 }"
+                                            x-on:click="poke++; window.skularSfx?.play?.('star'); $el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-6deg)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.3)' })"
+                                            class="sk-level-badge relative grid size-16 shrink-0 place-items-center rounded-2xl font-display"
+                                            aria-label="{{ __('Level hemat :level', ['level' => $discount_level]) }}"
+                                            data-sfx="none"
+                                            data-test="discount-level"
+                                        >
+                                            <span class="text-[0.625rem] leading-none font-black tracking-wide opacity-80">{{ __('LV') }}</span>
+                                            <span class="num -mt-2 text-3xl leading-none font-black" x-text="level">{{ $discount_level }}</span>
+                                        </button>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="flex flex-wrap items-center gap-x-2 font-display text-sm leading-tight font-black">
+                                                <span x-text="level >= 2 ? @js(__('Level hemat naik!')) : @js(__('Diskon aktif'))">{{ $discount_level >= 2 ? __('Level hemat naik!') : __('Diskon aktif') }}</span>
+                                                @if ($total_saved > 0)
+                                                    <span class="num rounded-full bg-leaf px-2 py-0.5 text-[0.6875rem] font-black text-white">{{ __('Hemat :amount', ['amount' => Rupiah::format($total_saved)]) }}</span>
                                                 @endif
-                                            </span>
-                                        @endforeach
+                                            </p>
+                                            <div class="mt-2 flex items-center gap-1.5" aria-hidden="true">
+                                                @for ($gem = 0; $gem < max(1, $discount_level); $gem++)
+                                                    <span class="sk-level-gem is-on" style="--gem-delay: {{ $gem * 140 }}ms" wire:key="gem-{{ $gem }}-{{ $discount_level }}">
+                                                        <x-icons.diamond class="size-4" :glint="false" />
+                                                    </span>
+                                                @endfor
+                                                <span class="sk-level-gem is-next" wire:key="gem-next-{{ $discount_level }}">?</span>
+                                            </div>
+                                            <p class="mt-1.5 text-[0.6875rem] font-semibold text-white/75">{{ __('Masih bisa naik level lagi.') }}</p>
+                                        </div>
                                     </div>
 
                                     <div class="relative mt-3 flex items-end justify-between gap-3 border-t border-white/15 pt-2.5">
@@ -627,6 +641,7 @@
                         {{ __('Riwayat Transaksi') }}
                     </a>
                 @endauth
+            </div>
             </div>
 
             {{-- What Pro unlocks: one card, one row per feature with its illustration as a thumbnail --}}
@@ -921,6 +936,32 @@
             </p>
         </div>
     </section>
+
+    {{-- Revisi 2026-12-06: "surprise" notification that drops in from the top when a voucher arrives
+         (Index::surpriseVoucher). It is a real voucher, already picked for this checkout. --}}
+    <div
+        x-data="{ show: false, percent: 0, timer: null }"
+        x-on:voucher-arrived.window="percent = $event.detail.percent; show = true; window.skularSfx?.play?.('fanfare'); setTimeout(() => window.skularSfx?.play?.('coins'), 350); clearTimeout(timer); timer = setTimeout(() => show = false, 6000)"
+        x-show="show"
+        x-cloak
+        x-transition:enter="transition duration-500 ease-[cubic-bezier(.2,.9,.3,1.3)]"
+        x-transition:enter-start="-translate-y-24 opacity-0"
+        x-transition:enter-end="translate-y-0 opacity-100"
+        x-transition:leave="transition duration-300 ease-in"
+        x-transition:leave-end="-translate-y-24 opacity-0"
+        class="fixed inset-x-3 top-3 z-[95] mx-auto max-w-sm"
+        role="status"
+        data-test="voucher-arrived"
+    >
+        <button type="button" x-on:click="show = false; document.getElementById('voucher')?.scrollIntoView({ behavior: 'smooth', block: 'center' })" data-sfx="select" class="flex w-full items-center gap-3 rounded-3xl border border-brand-line bg-white p-3 text-start shadow-[0_24px_50px_-20px_rgb(27_27_24/0.55)]">
+            <span class="sk-grad-sunrise grid size-12 shrink-0 place-items-center rounded-2xl text-brand-ink"><x-icons.app-icon name="gift" variant="s" class="size-6" /></span>
+            <span class="min-w-0">
+                <span class="block font-display text-[0.6875rem] font-black tracking-wide text-brand-orange">{{ __('NOTIFIKASI BARU') }}</span>
+                <span class="block font-display text-base leading-tight font-black text-brand-ink">{{ __('Voucher datang tiba-tiba!') }}</span>
+                <span class="block text-xs text-zinc-600" x-text="@js(__('Diskon')) + ' ' + percent + '% ' + @js(__('sudah kepasang di totalmu.'))"></span>
+            </span>
+        </button>
+    </div>
 
     {{-- Bottom bar (all widths) once the price card has scrolled away --}}
     <div

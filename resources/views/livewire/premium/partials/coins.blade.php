@@ -1,6 +1,8 @@
 {{-- Diamond Skular packs in Toko (revisi 2026-12-08, dulu Koin). Abstract prices on purpose: each pack shows its
      Diamond and its price only, with a tag from config('coins.pack_tags'), never a rate. Sold at the normal price (no
-     voucher, referral or gacha); the webhook credits the wallet.
+     voucher); the webhook credits the wallet. Revisi 2026-12-06 (Farhan): a referral code (10%, once per account for
+     Diamond) and the Lucky Draw discount stack on packs and on "Isi sesukamu"; the shown prices already include them
+     and the server prices the order again (CheckoutService::startCoins()).
      Revisi 2026-12-05: "Isi sesukamu" lets the mentee pick any amount (slider or number). The slider prices it in the
      browser with the same numbers as PricingService::coinQuote() for instant feedback, but only the amount is sent and
      the server prices it again. Bigger amounts show the true volume discount ("Hemat N%"). The slider and presets play
@@ -9,7 +11,16 @@
 @use('App\Support\Rupiah')
 
 @if ($coin_packs->isNotEmpty())
-    @php $pack_tags = (array) config('coins.pack_tags', []); @endphp
+    @php
+        $pack_tags = (array) config('coins.pack_tags', []);
+        // Same order and rounding as CheckoutService: referral (rounded), then Lucky Draw (floored) on what is left.
+        $coin_net = function (int $price) use ($coin_referral_percent, $coin_boost_percent): int {
+            $after = $price - (int) round($price * $coin_referral_percent / 100);
+
+            return $after - intdiv($after * $coin_boost_percent, 100);
+        };
+        $coin_has_discount = $coin_referral_percent > 0 || $coin_boost_percent > 0;
+    @endphp
     <section id="diamond" class="scroll-mt-24 overflow-hidden rounded-[28px] bg-navy p-5 text-white" data-test="coin-packs">
         <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -24,6 +35,24 @@
             </span>
         </div>
         <p class="mt-1 text-sm text-white/70">{{ __('Buat Arena dan layanan tambahan.') }}</p>
+
+        {{-- Revisi 2026-12-06: referral code and Lucky Draw also work on Diamond. --}}
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+            <div class="flex min-w-0 flex-1 items-center gap-1.5 rounded-2xl bg-white/10 px-3 py-1.5">
+                <label for="coin-promo" class="sr-only">{{ __('Kode referral') }}</label>
+                <input id="coin-promo" type="text" wire:model.live.debounce.500ms="coin_promo" maxlength="20" autocomplete="off" placeholder="{{ __('Kode referral (opsional)') }}" class="num min-w-0 flex-1 bg-transparent text-sm font-bold text-white uppercase placeholder:text-white/50 placeholder:normal-case focus:outline-none" data-test="coin-promo" />
+                <x-ui.hint class="[&_button]:text-white/60" x-on:click="if (open) { $wire.surpriseVoucher() }">{{ __('Kode referral itu kode milik temanmu yang sudah pakai Skular. Mintain ke dia, kodenya ada di menu Paket dan Tagihan miliknya.') }}</x-ui.hint>
+            </div>
+            @if ($coin_referral_percent > 0)
+                <span class="rounded-full bg-leaf px-2.5 py-1 font-display text-xs font-black" data-test="coin-referral-on">{{ __('Referral -:n%', ['n' => $coin_referral_percent]) }}</span>
+            @endif
+            @if ($coin_boost_percent > 0)
+                <span class="rounded-full bg-brand-amber px-2.5 py-1 font-display text-xs font-black text-brand-ink" data-test="coin-boost-on">{{ __('Diskon -:n%', ['n' => $coin_boost_percent]) }}</span>
+            @endif
+        </div>
+        @if ($coin_promo_error)
+            <p class="mt-1.5 text-xs font-semibold text-coral" data-test="coin-promo-error">{{ $coin_promo_error }}</p>
+        @endif
 
         @if ($coin_error)
             <p class="mt-3 rounded-2xl bg-white px-4 py-2 text-sm font-semibold text-red-700" role="alert" data-test="coin-error">{{ $coin_error }}</p>
@@ -49,7 +78,10 @@
                     discountFor(n) { return this.tiers.reduce((d, t) => n >= t.from ? Math.max(d, t.discount) : d, 0) },
                     get discount() { return this.discountFor(this.clamped) },
                     round(v) { return Math.ceil(Math.round(v * 10000) / 10000 / this.roundTo) * this.roundTo },
-                    get price() { return this.round(this.clamped * this.rate * (100 - this.discount) / 100) },
+                    refPercent: {{ $coin_referral_percent }},
+                    boostPercent: {{ $coin_boost_percent }},
+                    get base() { return this.round(this.clamped * this.rate * (100 - this.discount) / 100) },
+                    get price() { const after = this.base - Math.round(this.base * this.refPercent / 100); return after - Math.floor(after * this.boostPercent / 100) },
                     get normal() { return this.round(this.clamped * this.rate) },
                     get nextTier() { return this.tiers.find((t) => t.from > this.clamped && t.discount > this.discount) || null },
                     get slider() { return Math.round(1000 * Math.log(this.clamped / this.min) / Math.log(this.max / this.min)) },
@@ -100,7 +132,7 @@
 
                 <div class="mt-3 flex items-center justify-between gap-3">
                     <div>
-                        <p class="num text-xs text-zinc-500 line-through" x-show="discount > 0" x-cloak x-text="rp(normal)"></p>
+                        <p class="num text-xs text-zinc-500 line-through" x-show="normal > price" x-cloak x-text="rp(normal)"></p>
                         <p class="num font-display text-2xl font-black" x-text="rp(price)" data-test="coin-custom-price"></p>
                     </div>
                     <x-actions.button type="button" x-on:click="valid && $wire.buyCustomCoins(clamped)" x-bind:disabled="! valid" wire:loading.attr="disabled" wire:target="buyCustomCoins" data-sfx="select" data-test="coin-custom-buy">
@@ -125,7 +157,10 @@
                     @endif
                     <x-icons.diamond class="size-8" :glint="$loop->last" />
                     <span class="num font-display text-2xl font-black text-white">{{ number_format((int) $pack->coin_amount, 0, ',', '.') }}</span>
-                    <span class="num mt-1 rounded-full bg-white px-3 py-1 font-display text-sm font-black text-brand-ink">{{ Rupiah::format($pack->price_normal) }}</span>
+                    @if ($coin_has_discount)
+                        <s class="num text-xs text-white/55">{{ Rupiah::format($pack->price_normal) }}</s>
+                    @endif
+                    <span class="num mt-1 rounded-full bg-white px-3 py-1 font-display text-sm font-black text-brand-ink">{{ Rupiah::format($coin_net((int) $pack->price_normal)) }}</span>
                 </button>
             @endforeach
         </div>

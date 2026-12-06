@@ -373,6 +373,43 @@ const SOUNDS = {
             tone({ freq, type: i >= 3 ? 'sine' : 'triangle', at: i * 0.055, dur: 0.34, vol: 0.22 });
         });
     },
+    /** Toko (revisi 2026-12-06): bright brass fanfare for a Lucky Draw win. */
+    fanfare: () => {
+        noise({ dur: 0.4, from: 1500, to: 7000, vol: 0.1 });
+        [[523.25, 0], [659.25, 0.1], [783.99, 0.2], [1046.5, 0.32]].forEach(([freq, at]) => {
+            tone({ freq, type: 'sawtooth', at, dur: 0.16, vol: 0.09 });
+            tone({ freq, type: 'triangle', at, dur: at >= 0.3 ? 0.55 : 0.18, vol: 0.2 });
+        });
+        [1318.51, 1567.98].forEach((freq, i) => tone({ freq, type: 'sine', at: 0.34 + i * 0.02, dur: 0.6, vol: 0.12 }));
+    },
+    /** Toko: the biggest Lucky Draw tier, a long festive run with sparkles. */
+    jackpot: () => {
+        tone({ freq: 98, type: 'triangle', dur: 0.3, vol: 0.4, slide: 0.5, attack: 0.002 });
+        noise({ dur: 0.6, from: 900, to: 8000, vol: 0.14 });
+        [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093].forEach((freq, i) => {
+            tone({ freq, type: i % 2 ? 'sine' : 'triangle', at: 0.06 + i * 0.07, dur: 0.32, vol: 0.2 });
+        });
+        [1046.5, 1318.51, 1567.98].forEach((freq) => tone({ freq, type: 'triangle', at: 0.6, dur: 0.9, vol: 0.13 }));
+        for (let i = 0; i < 8; i++) {
+            tone({ freq: jitter(2600, 0.25), type: 'sine', at: 0.65 + i * 0.06, dur: 0.08, vol: 0.08, attack: 0.002 });
+        }
+    },
+    /** Toko: a shower of coins as the price drops. */
+    coins: () => {
+        for (let i = 0; i < 7; i++) {
+            const at = i * 0.055 + Math.random() * 0.02;
+            tone({ freq: jitter(1975, 0.08), type: 'square', at, dur: 0.05, vol: 0.05, attack: 0.001 });
+            tone({ freq: jitter(2637, 0.08), type: 'sine', at: at + 0.03, dur: 0.12, vol: 0.09, attack: 0.001 });
+        }
+    },
+    /** Toko: the discount level goes up (two-step rising cheer). */
+    levelup: () => {
+        noise({ dur: 0.3, from: 1200, to: 6400, vol: 0.12 });
+        [392, 523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((freq, i) => {
+            tone({ freq, type: i >= 4 ? 'sine' : 'triangle', at: i * 0.05, dur: 0.22, vol: 0.22 });
+        });
+        [1046.5, 1318.51, 1567.98].forEach((freq) => tone({ freq, type: 'triangle', at: 0.34, dur: 0.6, vol: 0.12 }));
+    },
     /** Rapid energy charge hit for Tap Cepat & Tahan Aura gacha modes. */
     charge_tick: () => {
         tone({ freq: jitter(620, 0.14), type: 'triangle', dur: 0.055, vol: 0.26, slide: 1.45, attack: 0.003 });

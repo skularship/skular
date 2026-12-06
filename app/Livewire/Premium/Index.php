@@ -20,6 +20,7 @@ use App\Models\EssayBlock;
 use App\Models\JourneyExperience;
 use App\Models\User;
 use App\Models\UserVoucher;
+use App\Services\ReferralService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -55,6 +56,9 @@ class Index extends Component
 
     #[Url(as: 'kode', except: '')]
     public string $promo = '';
+
+    /** Revisi 2026-12-06: referral code typed in the Diamond section (Diamond has its own one use). */
+    public string $coin_promo = '';
 
     /**
      * Code typed in "Klaim voucher".
@@ -166,7 +170,7 @@ class Index extends Component
         }
 
         try {
-            $order = $checkout->startCoins($user, $code, reuse_pending: ! $this->needs_fresh_order);
+            $order = $checkout->startCoins($user, $code, ! $this->needs_fresh_order, $this->coin_promo, app(VoucherServiceInterface::class)->bestDiamondBoost($user)?->id);
         } catch (PaymentException $exception) {
             $this->coin_error = $exception->getMessage();
 
@@ -195,7 +199,7 @@ class Index extends Component
         }
 
         try {
-            $order = $checkout->startCustomCoins($user, $diamonds, reuse_pending: ! $this->needs_fresh_order);
+            $order = $checkout->startCustomCoins($user, $diamonds, ! $this->needs_fresh_order, $this->coin_promo, app(VoucherServiceInterface::class)->bestDiamondBoost($user)?->id);
         } catch (PaymentException $exception) {
             $this->coin_error = $exception->getMessage();
 
@@ -242,14 +246,37 @@ class Index extends Component
         try {
             ['voucher' => $voucher] = $vouchers->spin($user, $game);
         } catch (ValidationException $exception) {
+            $this->spin_result = null;
             $this->addError('spin', (string) collect($exception->errors())->flatten()->first());
 
             return;
         }
 
+        // Revisi 2026-12-06: no re-render while the gacha stage plays (a morph mid-animation made it flicker);
+        // the browser refreshes once when the stage closes.
+        $this->skipRender();
+
         // A gacha win is an extra discount: it stacks with the voucher and the referral code and the best one
         // still valid is applied by itself, so nothing else is unpicked here.
         $this->spin_result = $voucher->percent ?? 0;
+    }
+
+    /**
+     * Revisi 2026-12-06: the first tap on the "where do I get a code" info brings one surprise voucher (once per
+     * account, server-side). It is picked for this checkout right away and announced as a pop-in notification.
+     */
+    public function surpriseVoucher(VoucherServiceInterface $vouchers): void
+    {
+        $voucher = $vouchers->surprise($this->signedIn());
+
+        if ($voucher === null) {
+            $this->skipRender();
+
+            return;
+        }
+
+        $this->voucher_id = $voucher->id;
+        $this->dispatch('voucher-arrived', percent: $voucher->percent, code: $voucher->code);
     }
 
     /**
@@ -310,6 +337,19 @@ class Index extends Component
             }
         }
 
+        // Revisi 2026-12-06: the Diamond section shows the referral and Lucky Draw percent that stack on its prices.
+        $coin_promo_error = null;
+        $coin_referral_percent = 0;
+
+        if ($user !== null && trim($this->coin_promo) !== '') {
+            try {
+                $referrals->applyToDiamond($user, $this->coin_promo, 0);
+                $coin_referral_percent = ReferralService::PERCENT;
+            } catch (PaymentException $exception) {
+                $coin_promo_error = $exception->getMessage();
+            }
+        }
+
         // Discounts stack in the same order as CheckoutService::start(): referral, then the voucher, then the gacha
         // boost, each on what is left.
         $base_amount = $pricing->quote($this->selected)->amount ?? 0;
@@ -344,6 +384,9 @@ class Index extends Component
             'coin_packs' => $pricing->coinPacks(),
             'coin_custom' => $pricing->coinCustomSettings(),
             'coin_balance' => $user instanceof User ? (int) $user->coin_balance : 0,
+            'coin_referral_percent' => $coin_referral_percent,
+            'coin_promo_error' => $coin_promo_error,
+            'coin_boost_percent' => (int) ($user instanceof User ? $vouchers->bestDiamondBoost($user)?->percent : 0),
         ]);
 
         // Picked here, not with #[Layout]: the attribute would override the choice made in render().
