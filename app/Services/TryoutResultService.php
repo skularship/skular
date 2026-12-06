@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\TryoutResultServiceInterface;
 use App\Data\CriterionBandData;
@@ -11,8 +12,10 @@ use App\Data\TryoutReviewItemData;
 use App\Data\TryoutSectionResultData;
 use App\Enums\AiFeedbackStatus;
 use App\Enums\ContentStatus;
+use App\Enums\TryoutAttemptStatus;
 use App\Enums\TryoutSkill;
 use App\Exceptions\TryoutReviewLockedException;
+use App\Models\CoinTransaction;
 use App\Models\Tryout;
 use App\Models\TryoutAnswer;
 use App\Models\TryoutAttempt;
@@ -21,6 +24,8 @@ use App\Models\TryoutQuestion;
 use App\Models\TryoutSection;
 use App\Models\User;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Result page data of a Try Out attempt, the review and the study mode, all
@@ -30,20 +35,67 @@ use Illuminate\Support\Collection;
  */
 class TryoutResultService implements TryoutResultServiceInterface
 {
+    private const UNLOCK_REASON = 'tryout_review';
+
     /**
      * @param  EntitlementServiceInterface  $entitlements  Plan rules (tryout_review).
+     * @param  CoinServiceInterface  $coins  Diamond wallet (opening one attempt without Pro).
      */
     public function __construct(
         private readonly EntitlementServiceInterface $entitlements,
+        private readonly CoinServiceInterface $coins,
     ) {}
 
     /**
      * {@inheritDoc}
      */
-    public function canSeeResult(User $user): bool
+    public function canSeeResult(User $user, ?TryoutAttempt $attempt = null): bool
     {
         // With premium switched off there is nothing to buy, so the result stays open.
-        return ! $this->entitlements->premiumEnabled() || $this->entitlements->can($user, 'tryout_result');
+        return ! $this->entitlements->premiumEnabled()
+            || $this->entitlements->can($user, 'tryout_result')
+            || ($attempt !== null && $this->hasUnlocked($user, $attempt));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function unlockCost(User $user): int
+    {
+        return $this->entitlements->diamondPrice($user, max(0, (int) config('coins.unlock.tryout_review', 296)));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function hasUnlocked(User $user, TryoutAttempt $attempt): bool
+    {
+        return $attempt->user_id === $user->id && CoinTransaction::query()
+            ->where('user_id', $user->id)
+            ->where('reference', self::UNLOCK_REASON.':'.$attempt->id)
+            ->exists();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function unlock(User $user, TryoutAttempt $attempt): void
+    {
+        $cost = $this->unlockCost($user);
+
+        if ($attempt->user_id !== $user->id || $cost <= 0 || $attempt->status === TryoutAttemptStatus::InProgress) {
+            throw ValidationException::withMessages(['unlock' => __('Hasil ini belum bisa dibuka.')]);
+        }
+
+        DB::transaction(function () use ($user, $attempt, $cost): void {
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+
+            if ($this->hasUnlocked($user, $attempt)) {
+                return;
+            }
+
+            $this->coins->debit($user, $cost, self::UNLOCK_REASON, self::UNLOCK_REASON.':'.$attempt->id);
+        });
     }
 
     /**
@@ -127,7 +179,7 @@ class TryoutResultService implements TryoutResultServiceInterface
             overall_band: $all_scored ? $attempt->overall_band : null,
             sections: $sections,
             is_estimate: true,
-            can_review: $this->entitlements->can($viewer, 'tryout_review'),
+            can_review: $this->entitlements->can($viewer, 'tryout_review') || $this->hasUnlocked($viewer, $attempt),
             strongest: $with_band->count() >= 2 ? $with_band->sortByDesc('band')->first()?->label : null,
             weakest: $with_band->count() >= 2 ? $with_band->sortBy('band')->first()?->label : null,
             needs_assessment: collect($sections)->contains(fn (TryoutSectionResultData $section): bool => $section->needs_assessment),
@@ -145,7 +197,7 @@ class TryoutResultService implements TryoutResultServiceInterface
      */
     public function review(User $user, TryoutAttempt $attempt): Collection
     {
-        if (! $this->entitlements->can($user, 'tryout_review')) {
+        if (! $this->entitlements->can($user, 'tryout_review') && ! $this->hasUnlocked($user, $attempt)) {
             throw new TryoutReviewLockedException;
         }
 

@@ -116,7 +116,7 @@ class TryoutCatalogService implements TryoutCatalogServiceInterface
 
         $number = $this->purchasedRetakes($user, $tryout) + 1;
 
-        return $this->coins->debit($user, $this->retakeCost(), self::RETAKE_REASON, self::RETAKE_REASON.':'.$tryout->id.':'.$number);
+        return $this->coins->debit($user, $this->entitlements->diamondPrice($user, $this->retakeCost()), self::RETAKE_REASON, self::RETAKE_REASON.':'.$tryout->id.':'.$number);
     }
 
     /**
@@ -124,7 +124,7 @@ class TryoutCatalogService implements TryoutCatalogServiceInterface
      */
     public function restartCost(User $user, Tryout $tryout): int
     {
-        return $this->limitReached($user, $tryout) ? $this->retakeCost() : 0;
+        return $this->limitReached($user, $tryout) ? $this->entitlements->diamondPrice($user, $this->retakeCost()) : 0;
     }
 
     /**

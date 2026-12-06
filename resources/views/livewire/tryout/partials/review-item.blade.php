@@ -103,7 +103,7 @@
         </x-ui.fold>
     @endif
 
-    @unless ($study)
+    @if (! $study && ($ask_mentor ?? true))
     <button
         type="button"
         x-on:click="$dispatch('tryout-ask-mentor', { code: @js($item->code), label: @js($label) }); document.getElementById('tryout-mentor')?.scrollIntoView({ behavior: 'smooth' })"
@@ -112,5 +112,5 @@
     >
         {{ __('Tanya mentor soal ini') }}
     </button>
-    @endunless
+    @endif
 </article>

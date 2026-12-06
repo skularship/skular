@@ -3,6 +3,7 @@
 namespace App\Livewire\Wallet;
 
 use App\Contracts\DiamondShopServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\MissionServiceInterface;
 use App\Contracts\PricingServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
@@ -62,11 +63,13 @@ class Index extends Component
     public function render(MissionServiceInterface $missions, DiamondShopServiceInterface $shop, PricingServiceInterface $pricing): View
     {
         $user = $this->user();
+        $entitlements = app(EntitlementServiceInterface::class);
 
         return view('livewire.wallet.index', [
             'summary' => $missions->summary($user),
             'missions' => $missions->missions($user),
-            'items' => $shop->items(),
+            // Revisi 2026-12-06: the price this mentee pays (Pro pays less).
+            'items' => array_map(fn (array $item): array => ['cost' => $entitlements->diamondPrice($user, $item['cost']), 'base_cost' => $item['cost']] + $item, $shop->items()),
             'history' => $shop->history($user),
             'can_top_up' => (bool) config('pricing.enabled') && $pricing->coinPacks()->isNotEmpty(),
         ]);

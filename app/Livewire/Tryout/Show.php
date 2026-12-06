@@ -119,7 +119,7 @@ class Show extends Component
             'blocked_reason' => $catalog->blockedReason($user, $this->tryout),
             'modes' => TryoutMode::cases(),
             'can_buy_retake' => $catalog->canBuyRetake($user, $this->tryout),
-            'retake_cost' => $catalog->retakeCost(),
+            'retake_cost' => app(EntitlementServiceInterface::class)->diamondPrice($user, $catalog->retakeCost()),
             'diamond_balance' => $coins->balance($user),
         ]);
     }

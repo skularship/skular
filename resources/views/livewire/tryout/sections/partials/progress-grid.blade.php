@@ -1,10 +1,12 @@
 {{-- Question number panel of Listening/Reading/objective subtests. Answered questions stay locked (D9); a question
      set aside with "Lewati dulu" (exams that allow it) is marked and can be opened again with a tap.
      Revisi 2026-12-05: in those exams an answered number opens the question again to change the answer.
+     Revisi 2026-12-06: a number not served yet jumps ahead (ObjectiveSection::jumpTo()).
      Data: slots (TryoutAnswerServiceInterface::questionSlots()), total, columns, can_skip, revising (code or null). --}}
 @php
     $by_sequence = collect($slots)->keyBy('sequence');
     $revising ??= null;
+    $current_sequence = (int) ($by_sequence->firstWhere('state', 'current')['sequence'] ?? $by_sequence->keys()->max() ?? 0);
 @endphp
 <div class="rounded-3xl border border-brand-teal/10 bg-white p-5 shadow-card" data-test="progress-grid">
     <p class="text-sm font-extrabold text-zinc-900">{{ __('Progres soal') }}</p>
@@ -33,6 +35,16 @@
                         title="{{ __('Buka lagi untuk ubah jawaban') }}"
                         data-sfx="back"
                         data-test="answered-slot"
+                    >{{ $n }}</button>
+                @elseif ($can_skip && $slot === null && $revising === null && $n > $current_sequence)
+                    {{-- Revisi 2026-12-06: a number not served yet; questions on the way are set aside as skipped. --}}
+                    <button
+                        type="button"
+                        wire:click="jumpTo({{ $n }})"
+                        class="flex aspect-square w-full items-center justify-center rounded-lg bg-zinc-100 text-[0.7rem] font-bold text-zinc-500 transition hover:bg-brand-teal-soft hover:text-brand-teal-deep"
+                        title="{{ __('Lompat ke soal ini') }}"
+                        data-sfx="next"
+                        data-test="jump-slot"
                     >{{ $n }}</button>
                 @else
                     <span @class([

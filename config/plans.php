@@ -44,7 +44,8 @@ return [
         'tryout_study' => true,
         'tryout_mentor' => true,
         'tryout_theory' => true,
-        'tryout_free_attempts' => null,
+        // Revisi 2026-12-06 (Farhan): Ulangi Sesi costs Diamond for everyone; Pro pays half (coins.pro_divisor).
+        'tryout_free_attempts' => 1,
         'iq_premium' => true,
         'berkas_deep' => true,
         'essay' => true,

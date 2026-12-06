@@ -27,6 +27,23 @@ class EntitlementService implements EntitlementServiceInterface
     }
 
     /**
+     * Diamond price of something for this mentee: Pro pays config('coins.pro_divisor') times less, rounded up.
+     *
+     * @param  User|null  $user  The mentee (null = the normal price).
+     * @param  int  $base  Normal price in Diamond.
+     */
+    public function diamondPrice(?User $user, int $base): int
+    {
+        if ($base <= 0) {
+            return 0;
+        }
+
+        $divisor = max(1, (float) config('coins.pro_divisor', 2));
+
+        return $user !== null && $this->isPro($user) ? max(1, (int) ceil($base / $divisor)) : $base;
+    }
+
+    /**
      * Whether the mentee may use a boolean feature ("vault" or "checklist").
      */
     public function can(User $user, string $feature): bool

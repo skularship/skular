@@ -55,9 +55,10 @@
         [__('Live class khusus Pro dan rekamannya'), __('1 rekaman pratinjau'), true, false],
         [__('Try Out: kerjakan semua subtes'), true, true, false],
         [__('Try Out: skor, band estimasi, dan level'), false, true, false],
-        [__('Try Out: kunci jawaban, pembahasan, Pelajari soal, dan mentor AI'), false, true, false],
+        [__('Try Out: kunci jawaban, pembahasan, Pelajari soal, dan mentor AI'), __('Hasil + pembahasan :n Diamond per sesi', ['n' => (int) config('coins.unlock.tryout_review', 296)]), true, false],
         [__('Teori IELTS (dibaca di website)'), false, true, false],
-        [__('Ulangi Sesi Try Out'), __('1 kali per Try Out, lalu pakai Diamond'), __('Tanpa batas'), false],
+        [__('Ulangi Sesi Try Out'), __(':n Diamond', ['n' => (int) config('coins.retake.tryout', 65)]), __('Hemat 2x Diamond'), false],
+        [__('Pakai Diamond'), __('Harga normal'), __('Hemat 2x'), false],
         [__('Tes IQ Latihan: mengerjakan soal'), true, true, false],
         [__('Tes IQ Latihan: skor, kategori, pembahasan, materi, dan mentor AI'), false, true, false],
     ];
@@ -66,7 +67,7 @@
         [__('Worth it nggak sih?'), $year ? __('Hitung per bulan: paket 12 bulan hanya :price per bulan. Satu beasiswa yang lolos bernilai jauh lebih besar dari itu.', ['price' => Rupiah::format($year->monthly)]) : __('Hitung per bulan: paket 12 bulan jauh lebih murah dari paket 1 bulan.')],
         [__('Bedanya Pro sama gratis apa?'), __('Info beasiswa, profiling, rekomendasi, dan roadmap belajar tetap gratis. Pro membuka Setoran Berkas, checklist berkas tiap beasiswa, pengingat deadline untuk semua beasiswa pilihanmu, live class khusus Pro dan rekamannya, hasil, pembahasan, dan mentor AI Try Out, serta hasil lengkap Tes IQ Latihan.')],
         [__('Paket yang lebih lama, fiturnya lebih banyak?'), __('Fitur sama. Bedanya di lama aktif dan harga per bulan.')],
-        [__('Try Out dan Tes IQ bisa dicoba gratis?'), __('Bisa. Semua subtes Try Out bisa kamu kerjakan gratis sekali per paket, dan soal Tes IQ Latihan bisa dikerjakan gratis. Pro membuka skor dan band estimasi, pembahasan, Pelajari soal, mentor AI, teori, Ulangi Sesi tanpa Diamond, dan hasil lengkap Tes IQ. Semua skor adalah estimasi latihan, bukan skor resmi.')],
+        [__('Try Out dan Tes IQ bisa dicoba gratis?'), __('Bisa. Semua subtes Try Out bisa kamu kerjakan gratis sekali per paket, dan soal Tes IQ Latihan bisa dikerjakan gratis. Pro membuka skor dan band estimasi, pembahasan, Pelajari soal, mentor AI, teori, dan hasil lengkap Tes IQ, plus semua pemakaian Diamond jadi hemat 2x. Tanpa Pro, hasil dan pembahasan satu Try Out bisa dibuka pakai Diamond. Semua skor adalah estimasi latihan, bukan skor resmi.')],
         [__('Kalau aku nggak sempat ikut live class?'), __('Tenang, rekamannya bisa kamu tonton kapan saja di halaman Event selama Pro aktif.')],
         [__('Bayarnya gimana?'), __('Sekali bayar lewat QRIS, GoPay, virtual account, dan metode lain. Tanpa auto-renew. Pro aktif setelah pembayaran terkonfirmasi, biasanya langsung.').($normal_year ? ' '.__('Perpanjangan memakai harga normal :price untuk 12 bulan.', ['price' => Rupiah::format($normal_year)]) : '')],
         [__('Bisa dipakai di HP dan laptop?'), __('Bisa, lewat akun yang sama.')],
@@ -701,6 +702,11 @@
                         </li>
                     @endforeach
                 </ul>
+                {{-- Revisi 2026-12-06 (Farhan): every Diamond price is halved for Pro (EntitlementService::diamondPrice()). --}}
+                <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-sky-soft px-4 py-2 font-display text-sm font-extrabold text-sky-ink" data-test="premium-diamond-perk">
+                    <x-icons.diamond class="size-5" :glint="false" />
+                    {{ __('Semua pemakaian Diamond hemat 2x') }}
+                </p>
             </div>
 
             {{-- Revisi 2026-12-05 (Farhan): "Isi Diamond" spans the full width (landscape), so no empty space beside it. --}}

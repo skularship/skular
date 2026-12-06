@@ -6,6 +6,7 @@ use App\Ai\Agents\LiveMentorAgent;
 use App\Ai\AiConfiguration;
 use App\Ai\Tools\MenteeProfileTool;
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\LiveMentorContextServiceInterface;
 use App\Contracts\LiveMentorServiceInterface;
 use App\Data\LiveMentorContextData;
@@ -75,7 +76,8 @@ class LiveMentorService implements LiveMentorServiceInterface
      */
     public function nextCost(User $user): int
     {
-        return $this->costForPosition($this->askedToday($user) + 1);
+        // Revisi 2026-12-06: Pro pays less (EntitlementService::diamondPrice()).
+        return app(EntitlementServiceInterface::class)->diamondPrice($user, $this->costForPosition($this->askedToday($user) + 1));
     }
 
     /**

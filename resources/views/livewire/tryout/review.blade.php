@@ -39,7 +39,7 @@
             $filters = ['' => __('Semua'), 'benar' => __('Benar'), 'salah' => __('Salah'), 'kosong' => __('Tidak dijawab')];
             $previous_unit = null;
         @endphp
-        <div class="grid gap-6 lg:grid-cols-[1fr_24rem]">
+        <div @class(["grid gap-6", "lg:grid-cols-[1fr_24rem]" => $can_mentor])>
             <div class="flex flex-col gap-4">
                 {{-- Subtest tabs --}}
                 @if (count($skills) > 1)
@@ -96,7 +96,7 @@
                         $previous_unit = $item->unit_code;
                     @endphp
 
-                    @include('livewire.tryout.partials.review-item', ['study' => false])
+                    @include('livewire.tryout.partials.review-item', ['study' => false, 'ask_mentor' => $can_mentor])
                 @empty
                     @php
                         $empty_text = match ($show) {
@@ -110,9 +110,11 @@
                 @endforelse
             </div>
 
-            <aside id="tryout-mentor" class="lg:sticky lg:top-6 lg:self-start">
-                <livewire:tryout.mentor-chat :attempt_id="$attempt->id" />
-            </aside>
+            @if ($can_mentor)
+                <aside id="tryout-mentor" class="lg:sticky lg:top-6 lg:self-start">
+                    <livewire:tryout.mentor-chat :attempt_id="$attempt->id" />
+                </aside>
+            @endif
         </div>
     @endif
 

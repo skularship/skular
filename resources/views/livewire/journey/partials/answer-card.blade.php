@@ -174,7 +174,7 @@
             @if ($voice)
                 <p class="mt-2 flex items-start gap-1.5 text-xs text-muted" data-test="voice-note">
                     <x-icons.app-icon name="microphone" class="mt-px size-3.5" />
-                    {{ __('Cerita aja kayak curhat, gratis. Rapikan AI :n Diamond.', ['n' => (int) config('journey.ai.diamond_cost', 3)]) }}
+                    {{ __('Cerita aja kayak curhat, gratis. Rapikan AI :n Diamond.', ['n' => app(\App\Contracts\EntitlementServiceInterface::class)->diamondPrice(auth()->user(), (int) config('journey.ai.diamond_cost', 3))]) }}
                 </p>
             @endif
 

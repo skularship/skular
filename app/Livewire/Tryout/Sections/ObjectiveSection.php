@@ -167,6 +167,53 @@ class ObjectiveSection extends Component
     }
 
     /**
+     * Jump ahead to a number not served yet (revisi 2026-12-06, exams that allow "Lewati dulu"): every question on the
+     * way is set aside as skipped, so it can be opened again from the number panel. The adaptive order is kept.
+     *
+     * @param  int  $sequence  Target 1-based number.
+     */
+    public function jumpTo(int $sequence, TryoutAnswerServiceInterface $answers): void
+    {
+        if ($this->question === null || $this->revising !== null || $this->tooManyAttempts('answer', self::ANSWERS_PER_MINUTE)) {
+            return;
+        }
+
+        $new_block = false;
+        $current = $this->question;
+
+        for ($guard = 0; $current !== null && (int) $current['sequence'] < $sequence && $guard < 200; $guard++) {
+            try {
+                $result = $answers->skipObjective($this->attemptSection(), (string) $current['code']);
+            } catch (TryoutSectionExpiredException $exception) {
+                $this->dispatch('toast', variant: 'info', text: $exception->getMessage());
+                $this->dispatch('section-closed');
+
+                return;
+            } catch (TryoutAnswerRejectedException $exception) {
+                $this->dispatch('toast', variant: 'warning', text: $exception->getMessage());
+
+                break;
+            }
+
+            $next = $result->next_question;
+            $came_back = $next === null || $next->sequence <= (int) $current['sequence'];
+            $current = $next?->toArray();
+            $new_block = $new_block || $result->new_block;
+
+            // A skipped question coming back means nothing new is left before the target.
+            if ($came_back) {
+                break;
+            }
+        }
+
+        $this->question = $current;
+        $this->answer = '';
+        $this->resetErrorBag();
+        $this->show_block_intro = $new_block && $this->attemptSection()->skill === TryoutSkill::Listening;
+        $this->dispatch('tryout-question-changed', new_block: $new_block);
+    }
+
+    /**
      * Go back to a skipped question (from the number panel).
      */
     public function openSkipped(string $code, TryoutAnswerServiceInterface $answers): void

@@ -259,6 +259,8 @@ final class SettingRegistry
         }
 
         $out[] = new D('coins.retake.tryout', 'toko', 'Ulangi paket pakai Diamond', 'Harga ulangi satu paket Try Out (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Satu attempt ulang memakai penilaian AI Writing/Speaking berbayar.');
+        $out[] = new D('coins.unlock.tryout_review', 'toko', 'Buka hasil Try Out pakai Diamond', 'Harga buka hasil + pembahasan satu sesi untuk non-Pro (Diamond, 0 = mati)', D::TYPE_INTEGER, money: true, min: 0, max: 100000, cost: 'Membuka hasil juga menjalankan penilaian AI Writing/Speaking berbayar.');
+        $out[] = new D('coins.pro_divisor', 'toko', 'Diamond hemat untuk Pro', 'Pro membayar harga Diamond dibagi angka ini (2 = hemat 2x, 1 = sama)', D::TYPE_INTEGER, money: true, min: 1, max: 10, cost: 'Mengurangi pemakaian Diamond Pro untuk fitur AI berbayar.');
 
         foreach ((array) config('coins.shop', []) as $key => $item) {
             $name = is_array($item) ? (string) ($item['title'] ?? $key) : (string) $key;

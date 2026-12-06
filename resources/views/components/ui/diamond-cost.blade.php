@@ -3,7 +3,8 @@
 @props(['cost' => null])
 
 @php
-    $cost ??= (int) config('journey.ai.diamond_cost', 3);
+    // Revisi 2026-12-06: the default is the price the signed-in mentee pays (Pro pays less).
+    $cost ??= app(\App\Contracts\EntitlementServiceInterface::class)->diamondPrice(auth()->user() instanceof \App\Models\User ? auth()->user() : null, (int) config('journey.ai.diamond_cost', 3));
 @endphp
 
 @if ($cost > 0)

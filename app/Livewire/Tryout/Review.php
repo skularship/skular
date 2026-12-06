@@ -3,6 +3,7 @@
 namespace App\Livewire\Tryout;
 
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Contracts\TryoutResultServiceInterface;
 use App\Data\TryoutReviewItemData;
@@ -100,6 +101,8 @@ class Review extends Component
         return view('livewire.tryout.review', [
             'attempt' => $attempt,
             'locked' => $locked,
+            // A review bought with Diamond opens the key and explanation only; the AI mentor stays Pro.
+            'can_mentor' => app(EntitlementServiceInterface::class)->can($this->user(), 'tryout_mentor'),
             'items' => $items,
             'total' => $in_skill->count(),
             'counts' => $counts,

@@ -4,6 +4,7 @@ use App\Contracts\TryoutAnswerServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Enums\TryoutMode;
 use App\Exceptions\TryoutAnswerRejectedException;
+use App\Livewire\Tryout\Sections\ObjectiveSection;
 use App\Models\Tryout;
 use App\Models\TryoutAnswer;
 use App\Models\TryoutQuestion;
@@ -106,4 +107,21 @@ test('changing an answer is refused for exams that lock answers', function () {
         ->toThrow(TryoutAnswerRejectedException::class)
         ->and(fn () => $this->answers->reviseObjective($section->fresh(), $first->code, 'B'))
         ->toThrow(TryoutAnswerRejectedException::class);
+});
+
+test('a number not served yet can be jumped to from the panel; questions on the way are skipped', function () {
+    $this->actingAs($this->user);
+
+    $component = Livewire\Livewire::test(ObjectiveSection::class, ['attempt_section_id' => $this->section->id])
+        ->call('dismissBlockIntro')
+        ->assertSeeHtml('data-test="jump-slot"')
+        ->call('jumpTo', 3);
+
+    expect($component->get('question')['sequence'])->toBe(3);
+
+    $states = collect($this->answers->questionSlots($this->section))->pluck('state', 'sequence');
+
+    expect($states[1])->toBe('skipped')
+        ->and($states[2])->toBe('skipped')
+        ->and($states[3])->toBe('current');
 });

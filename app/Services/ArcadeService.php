@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Contracts\ArcadeServiceInterface;
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\GameServiceInterface;
 use App\Contracts\XpServiceInterface;
 use App\Models\GameInventory;
@@ -83,7 +84,7 @@ class ArcadeService implements ArcadeServiceInterface
                 'level' => $level,
                 'max_level' => (int) ($meta['max_level'] ?? 1),
                 'quantity' => $qty,
-                'price' => $next_price,
+                'price' => $this->priceFor($user, $next_price),
             ];
         }
 
@@ -98,7 +99,7 @@ class ArcadeService implements ArcadeServiceInterface
             'diamonds' => $this->coins->balance($user),
             'xp' => $this->xp->total($user),
             'free_left' => max(0, (int) config('coins.arena.daily_free_coins', 60) - $this->coins->creditedToday($user, 'game_earn')),
-            'revive_cost' => (int) config('arcade.revive_cost', 5),
+            'revive_cost' => $this->priceFor($user, (int) config('arcade.revive_cost', 5)),
             'best_score' => $best_score,
             'equipped' => $equipped,
             'inventory' => $inventory,
@@ -116,7 +117,7 @@ class ArcadeService implements ArcadeServiceInterface
 
         // Special in-run item: instant Diamond revive.
         if ($item_key === 'revive') {
-            $cost = (int) config('arcade.revive_cost', 5);
+            $cost = $this->priceFor($user, (int) config('arcade.revive_cost', 5));
             $this->coins->debit($user, $cost, 'game_spend', null);
 
             return [
@@ -150,7 +151,7 @@ class ArcadeService implements ArcadeServiceInterface
                     throw ValidationException::withMessages(['item' => __('Karakter ini sudah kamu miliki.')]);
                 }
 
-                $this->coins->debit($user, $price, 'game_spend', null);
+                $this->coins->debit($user, $this->priceFor($user, $price), 'game_spend', null);
 
                 GameInventory::query()
                     ->where('user_id', $user->id)
@@ -178,7 +179,7 @@ class ArcadeService implements ArcadeServiceInterface
                 }
 
                 $price = $this->nextPrice($meta, $current_level);
-                $this->coins->debit($user, $price, 'game_spend', null);
+                $this->coins->debit($user, $this->priceFor($user, $price), 'game_spend', null);
 
                 if ($existing instanceof GameInventory) {
                     $existing->update(['level' => $current_level + 1]);
@@ -198,7 +199,7 @@ class ArcadeService implements ArcadeServiceInterface
 
             if ($type === 'booster') {
                 $price = (int) ($meta['price'] ?? 5);
-                $this->coins->debit($user, $price, 'game_spend', null);
+                $this->coins->debit($user, $this->priceFor($user, $price), 'game_spend', null);
 
                 if ($existing instanceof GameInventory) {
                     $existing->increment('quantity');
@@ -412,6 +413,14 @@ class ArcadeService implements ArcadeServiceInterface
         $items = is_array($config['items'] ?? null) ? $config['items'] : [];
 
         return $items;
+    }
+
+    /**
+     * Diamond this mentee pays (revisi 2026-12-06: Pro pays less, EntitlementService::diamondPrice()).
+     */
+    private function priceFor(User $user, int $base): int
+    {
+        return app(EntitlementServiceInterface::class)->diamondPrice($user, $base);
     }
 
     /**

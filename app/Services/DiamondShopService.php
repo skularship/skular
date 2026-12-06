@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Contracts\CoinServiceInterface;
 use App\Contracts\DiamondShopServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Models\DiamondRedemption;
 use App\Models\JourneyAiUsage;
 use App\Models\User;
@@ -58,6 +59,9 @@ class DiamondShopService implements DiamondShopServiceInterface
         if ($item === null) {
             throw ValidationException::withMessages(['shop' => __('Barang ini sudah nggak dijual.')]);
         }
+
+        // Revisi 2026-12-06: Pro pays less (EntitlementService::diamondPrice()).
+        $item['cost'] = app(EntitlementServiceInterface::class)->diamondPrice($user, (int) $item['cost']);
 
         return DB::transaction(function () use ($user, $item): DiamondRedemption {
             $redemption = DiamondRedemption::query()->create([

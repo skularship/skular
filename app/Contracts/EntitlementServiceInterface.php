@@ -20,6 +20,15 @@ interface EntitlementServiceInterface
     public function isPro(User $user): bool;
 
     /**
+     * Diamond price of something for this mentee (revisi 2026-12-06, Farhan): Pro pays config('coins.pro_divisor')
+     * times less (default 2x hemat), rounded up, never below 1 for a paid item.
+     *
+     * @param  User|null  $user  The mentee (null = the normal price).
+     * @param  int  $base  Normal price in Diamond.
+     */
+    public function diamondPrice(?User $user, int $base): int;
+
+    /**
      * Whether the mentee may use a boolean feature ("vault" or "checklist").
      */
     public function can(User $user, string $feature): bool;

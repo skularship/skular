@@ -65,7 +65,7 @@ test('a second start returns the active attempt instead of creating another', fu
         ->and($this->user->tryoutAttempts()->count())->toBe(1);
 });
 
-test('gratis gets one attempt per try out and pro may repeat', function () {
+test('every plan gets one attempt per try out, then repeats through Ulangi Sesi', function () {
     config(['pricing.enabled' => true]);
     $attempt = $this->attempts->start($this->user, $this->tryout, TryoutMode::Practice);
     $this->attempts->complete($attempt);
@@ -75,9 +75,9 @@ test('gratis gets one attempt per try out and pro may repeat', function () {
 
     Subscription::query()->create(['user_id' => $this->user->id, 'plan' => 'pro_1bln', 'active_until' => now()->addMonth()]);
 
-    $again = $this->attempts->start($this->user->fresh(), $this->tryout, TryoutMode::Practice);
-
-    expect($again->id)->not->toBe($attempt->id);
+    // Revisi 2026-12-06: Pro also repeats through Ulangi Sesi (Diamond at half price), not for free.
+    expect(fn () => $this->attempts->start($this->user->fresh(), $this->tryout, TryoutMode::Practice))
+        ->toThrow(TryoutNotAvailableException::class);
 });
 
 test('a draft try out cannot be started', function () {

@@ -7,6 +7,7 @@ use App\Ai\Agents\JourneyWritingAgent;
 use App\Ai\AiConfiguration;
 use App\Concerns\ExtractsStructuredResponse;
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\JourneyAiServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
@@ -66,6 +67,14 @@ class JourneyAiService implements JourneyAiServiceInterface
         private readonly JourneyContentServiceInterface $content,
         private readonly CoinServiceInterface $coins,
     ) {}
+
+    /**
+     * Diamond this mentee pays for one AI request (revisi 2026-12-06: Pro pays less, EntitlementService::diamondPrice()).
+     */
+    public function priceFor(User $user): int
+    {
+        return app(EntitlementServiceInterface::class)->diamondPrice($user, $this->diamondCost());
+    }
 
     /**
      * Diamond one AI request costs (0 = free).
@@ -710,7 +719,7 @@ class JourneyAiService implements JourneyAiServiceInterface
      */
     private function charge(User $user): ?string
     {
-        $cost = $this->diamondCost();
+        $cost = $this->priceFor($user);
 
         if ($cost === 0) {
             return null;
@@ -735,7 +744,7 @@ class JourneyAiService implements JourneyAiServiceInterface
     private function refund(User $user, ?string $reference): void
     {
         if ($reference !== null) {
-            $this->coins->credit($user, $this->diamondCost(), 'journey_ai_refund', $reference.':refund');
+            $this->coins->credit($user, $this->priceFor($user), 'journey_ai_refund', $reference.':refund');
         }
     }
 

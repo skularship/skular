@@ -16,6 +16,7 @@ use App\Models\TryoutAttempt;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -53,8 +54,8 @@ class Result extends Component
      */
     public function advanceAssessment(WritingAssessmentServiceInterface $writing, SpeakingAssessmentServiceInterface $speaking, TryoutResultServiceInterface $results): void
     {
-        // No paid AI grading for a result the mentee cannot open; it runs once they are on Pro.
-        if (! $results->canSeeResult($this->user())) {
+        // No paid AI grading for a result the mentee cannot open; it runs once they are on Pro or opened it.
+        if (! $results->canSeeResult($this->user(), $this->attempt())) {
             return;
         }
 
@@ -71,6 +72,24 @@ class Result extends Component
                 return;
             }
         }
+    }
+
+    /**
+     * Open this attempt's result and review with Diamond (revisi 2026-12-06, non-Pro). A low balance opens the
+     * Diamond top-up sheet instead.
+     */
+    public function unlockResult(TryoutResultServiceInterface $results): void
+    {
+        try {
+            $results->unlock($this->user(), $this->attempt());
+        } catch (ValidationException $exception) {
+            $this->dispatch('diamond-short', need: $results->unlockCost($this->user()));
+
+            return;
+        }
+
+        $this->dispatch('sfx', name: 'unlock');
+        $this->dispatch('wallet-updated');
     }
 
     /**
@@ -122,8 +141,10 @@ class Result extends Component
         $attempt = $this->attempt()->load('tryout.theoryModule');
         $user = $this->user();
 
-        if (! $results->canSeeResult($user)) {
+        if (! $results->canSeeResult($user, $attempt)) {
             return view('livewire.tryout.result-locked', [
+                'unlock_cost' => $results->unlockCost($user),
+                'balance' => $user->coin_balance,
                 'attempt' => $attempt,
                 'tryout' => $attempt->tryout,
                 'sections' => $attempt->sections()->get()->map(fn ($section): string => $section->skill->labelFor($attempt->tryout->exam_type))->all(),

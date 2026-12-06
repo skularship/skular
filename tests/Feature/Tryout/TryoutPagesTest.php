@@ -3,6 +3,7 @@
 use App\Ai\Agents\SpeakingAssessmentAgent;
 use App\Ai\Agents\WritingAssessmentAgent;
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\TryoutAnswerServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Enums\AiFeedbackStatus;
@@ -167,7 +168,8 @@ test('gratis finishes the try out but sees no score until pro', function () {
 
     $this->actingAs($this->user)->get(route('tryout.result', $attempt))
         ->assertOk()
-        ->assertSee('Hasil dan pembahasan tersedia untuk paket Pro')
+        ->assertSee('Hasil dan pembahasan khusus Pro')
+        ->assertSeeHtml('data-test="tryout-unlock"')
         ->assertDontSee('dari 4 benar')
         ->assertDontSee('Estimasi latihan')
         ->assertDontSeeHtml('data-test="overall-band"');
@@ -175,6 +177,38 @@ test('gratis finishes the try out but sees no score until pro', function () {
     Livewire::actingAs($this->user)->withQueryParams(['ujian' => 'ielts'])->test(Index::class)
         ->assertSee('Cek hasil')
         ->assertDontSee('Hasil terakhirmu');
+});
+
+test('gratis can open one result with diamonds, once, and short balance asks to top up', function () {
+    $attempt = finishAttempt($this->user, $this->tryout);
+    config(['coins.unlock.tryout_review' => 296]);
+
+    Livewire::actingAs($this->user)->test(Result::class, ['attempt' => $attempt])
+        ->call('unlockResult')
+        ->assertDispatched('diamond-short', need: 296);
+
+    $this->user->forceFill(['coin_balance' => 300])->save();
+
+    Livewire::actingAs($this->user)->test(Result::class, ['attempt' => $attempt])
+        ->call('unlockResult')
+        ->assertDispatched('wallet-updated');
+
+    $this->actingAs($this->user)->get(route('tryout.result', $attempt))
+        ->assertOk()
+        ->assertSee('3 dari 4 benar');
+    $this->actingAs($this->user)->get(route('tryout.review', $attempt))->assertOk()->assertSee('RAHASIA-PEMBAHASAN');
+
+    Livewire::actingAs($this->user)->test(Result::class, ['attempt' => $attempt])->call('unlockResult');
+    expect($this->user->fresh()->coin_balance)->toBe(4);
+});
+
+test('pro pays half of every diamond price', function () {
+    $entitlements = app(EntitlementServiceInterface::class);
+
+    expect($entitlements->diamondPrice($this->user, 65))->toBe(65)
+        ->and($entitlements->diamondPrice(makePro($this->user), 65))->toBe(33)
+        ->and($entitlements->diamondPrice($this->user->fresh(), 1))->toBe(1)
+        ->and($entitlements->diamondPrice(null, 0))->toBe(0);
 });
 
 test('with premium switched off the result stays open', function () {
@@ -227,15 +261,16 @@ test('ulangi sesi sets the running attempt aside and charges diamond once the fr
         ->and($this->user->tryoutAttempts()->where('status', 'in_progress')->count())->toBe(1);
 });
 
-test('ulangi sesi is free for pro', function () {
+test('ulangi sesi costs pro half the diamond price', function () {
     $pro = makePro($this->user);
+    $pro->forceFill(['coin_balance' => 40])->save();
     $attempt = finishAttempt($pro, $this->tryout);
 
     Livewire::actingAs($pro)->withQueryParams(['ujian' => 'ielts'])->test(Index::class)
         ->call('restart', $this->tryout->id)
         ->assertRedirect();
 
-    expect($pro->fresh()->coin_balance)->toBe(0)
+    expect($pro->fresh()->coin_balance)->toBe(40 - (int) ceil(65 / 2))
         ->and($pro->tryoutAttempts()->count())->toBe(2)
         ->and($attempt->fresh()->status)->toBe(TryoutAttemptStatus::Completed);
 });
