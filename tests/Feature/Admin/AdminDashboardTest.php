@@ -93,7 +93,7 @@ test('the weekly summary names the step where most new mentees stop', function (
         ->assertSet('focus', 'signups');
 });
 
-test('the summary shows the totals side by side and follows the picked date range', function () {
+test('the summary shows the totals in one line and follows the picked date range', function () {
     User::factory()->count(2)->create(['created_at' => now()->subDays(20)]);
     User::factory()->create();
     $today = now('Asia/Jakarta')->toDateString();

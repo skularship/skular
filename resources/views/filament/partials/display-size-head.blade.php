@@ -1,9 +1,10 @@
-{{-- Admin "Ukuran tampilan" (revisi 2026-12-06): Kecil (default) = smaller text and a wider page so the panel feels
-     roomy instead of zoomed in; Sedang and Besar step up. Set before paint from localStorage (per browser); the switch
+{{-- Admin "Ukuran tampilan" (revisi 2026-12-06): Besar (default since the second revision that day: the airy look the
+     team liked) = normal text and a calm page width; Sedang and Kecil step down to smaller text on a wider page. The
+     storage key was renamed (.v2) so everyone starts from the new default once. Set before paint from localStorage (per browser); the switch
      lives in the topbar (filament/partials/display-size-switch). Filament sizes in rem, so the root size scales all. --}}
 <script>
     (function () {
-        var KEY = 'skular.admin.size', SIZES = ['kecil', 'sedang', 'besar'], root = document.documentElement, size = 'kecil';
+        var KEY = 'skular.admin.size.v2', SIZES = ['kecil', 'sedang', 'besar'], root = document.documentElement, size = 'besar';
         try { var saved = localStorage.getItem(KEY); if (SIZES.indexOf(saved) >= 0) size = saved; } catch (e) { /* private mode */ }
         root.dataset.adminSize = size;
         window.skAdminSize = function (next) {
