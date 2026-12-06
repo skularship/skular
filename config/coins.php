@@ -16,12 +16,20 @@ return [
     // Internal rupiah value of one Diamond, for the team (admin, cost checks). Never shown to mentees.
     'rate_idr' => 67.5,
 
-    // Rate history (append only): every change of the Diamond rate gets a line here and in Pengaturan Situs > Riwayat.
+    // Rate history (append only). Since 2026-12-06 the rate is changed in Pengaturan Situs (Toko & Diamond, money
+    // setting with double approval); those changes are logged in site_setting_changes. Code changes add a line here.
     'rate_log' => [
         ['date' => '2026-12-08', 'rate_idr' => 113.0, 'note' => 'Paket Diamond pertama: Rp9.900 = 88 sampai Rp99.900 = 1.088 (sekitar Rp92-113 per Diamond).'],
         ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Keputusan Farhan: 1 Diamond = Rp67,5. Harga paket tetap, jumlah Diamond dinaikkan (146 / 368 / 739 / 1.480).'],
         ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Isi Diamond sesukamu + diskon volume 5/10/15/20% mulai 300/750/1.500/3.000 Diamond; isi paket mengikuti kurva yang sama (388 / 821 / 1.741).'],
         ['date' => '2026-12-05', 'rate_idr' => 67.5, 'note' => 'Tambah paket receh Rp5.000 (74 Diamond) dan Rp15.000 (222 Diamond) agar mentee bisa jajan receh Rp5rb-Rp25rb.'],
+    ],
+
+    // Diamond sent by hand from Filament (Pengguna > Kirim Diamond, Super Admin / Co-Admin only, revisi 2026-12-06):
+    // a ceiling per mentee per send and per bulk send, against typos like 100000 instead of 100.
+    'admin_gift' => [
+        'max_per_user' => 10000,
+        'max_users_per_send' => 2000,
     ],
 
     // Skular Arena: free Diamond the game may add per account per day (login streak, season, chests, missions).

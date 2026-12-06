@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\AdaptiveQuestionSelectorInterface;
+use App\Contracts\AdminGrantServiceInterface;
 use App\Contracts\AiFeedbackServiceInterface;
 use App\Contracts\AnswerCheckerInterface;
 use App\Contracts\ApplicationAccessServiceInterface;
@@ -97,6 +98,7 @@ use App\Filament\RichEditor\FontFamilyPlugin;
 use App\Filament\RichEditor\FontSizePlugin;
 use App\Services\ActivityTracker;
 use App\Services\AdaptiveQuestionSelector;
+use App\Services\AdminGrantService;
 use App\Services\AiFeedbackService;
 use App\Services\AnswerChecker;
 use App\Services\ApplicationAccessService;
@@ -369,6 +371,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(BehaviorTrackerInterface::class, BehaviorTracker::class);
         $this->app->bind(BehaviorAnalyticsServiceInterface::class, BehaviorAnalyticsService::class);
         $this->app->bind(DashboardInsightsServiceInterface::class, DashboardInsightsService::class);
+        $this->app->bind(AdminGrantServiceInterface::class, AdminGrantService::class);
         $this->app->bind(SkularDashboardReportsInterface::class, SkularDashboardReports::class);
         $this->app->bind(SkularDashboardSyncInterface::class, SkularDashboardSync::class);
         $this->app->scoped(DocumentExampleServiceInterface::class, DocumentExampleService::class);

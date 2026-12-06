@@ -115,9 +115,26 @@ Role & permission memakai tabel spatie/laravel-permission: `roles`, `permissions
 | `users.ui_density`, `users.tours_enabled` | Preferensi tampilan (`compact`/`normal`/`large`) dan tur otomatis (default aktif). |
 | `users.mentor_preferences` | Gaya jawaban Live Mentor AI (json: `length`, `tone`, `format`, `examples`, `note`, `saved_at`); kosong = gaya bawaan. |
 | `scholarship_applications.essay_*` | `essay_mode` (`blocks`/`canvas`), `essay_canvas` (teks bebas, terpisah dari blok sehingga blok tidak pernah tertimpa), `essay_canvas_draft_id`, `essay_canvas_originality`, `essay_canvas_done_at` (kanvas selesai = esai selesai). |
+| `admin_grants` | Log Pro manual (`pro_grant`/`pro_revoke`, hari + tanggal berakhir sebelum/sesudah) dan Diamond kiriman admin (`diamond`, jumlah, `batch` per kiriman massal); selalu dengan alasan dan admin pelakunya. Hanya ditulis `AdminGrantService`. |
 | `agent_conversations`, `agent_conversation_messages` | Dibuat oleh migration laravel/ai. **Tidak dipakai** kode aplikasi saat ini (riwayat chat AI Mentor hanya di state komponen). |
 
 ## 3. Kolom per tabel
+
+### `admin_grants`
+
+| Kolom | Tipe | Null | Default |
+|---|---|---|---|
+| `id` | integer |  |  |
+| `admin_id` | integer | ya |  |
+| `user_id` | integer |  |  |
+| `type` | varchar |  |  |
+| `amount` | integer | ya |  |
+| `reason` | varchar |  |  |
+| `batch` | varchar | ya |  |
+| `pro_until_before` | datetime | ya |  |
+| `pro_until_after` | datetime | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `agent_conversation_messages`
 

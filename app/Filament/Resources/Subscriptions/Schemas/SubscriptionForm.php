@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Subscriptions\Schemas;
 
 use App\Models\Product;
+use App\Services\AdminGrantService;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Section;
@@ -36,7 +37,7 @@ class SubscriptionForm
                             ->disabledOn('edit'),
                         Select::make('plan')
                             ->label('Paket')
-                            ->options(fn (): array => Product::query()->whereNull('coin_amount')->pluck('name', 'code')->all())
+                            ->options(fn (): array => [...Product::query()->whereNull('coin_amount')->pluck('name', 'code')->all(), AdminGrantService::MANUAL_PLAN => 'Manual (diberi admin)'])
                             ->required(),
                         DateTimePicker::make('active_until')
                             ->label('Aktif sampai')
