@@ -1990,6 +1990,13 @@ html[data-density='large'] {
     font-size: 115%;
 }
 
+/* Revisi 2026-12-06: until the mentee picks a size, phones start on "Kecil" so the screen feels roomy. */
+@media (width < 64rem) {
+    html[data-density='auto'] {
+        font-size: 87.5%;
+    }
+}
+
 /* Full-screen 3D celebration showcase (resources/js/celebrate.js + resources/js/stage-3d.js). */
 .sk-stage3d-canvas {
     position: absolute;
@@ -4392,13 +4399,50 @@ html[data-report-open] [data-float-dock='mentor'] {
     }
 }
 
-/* Floating dock on phones (float-dock.js sets html[data-dock-away] while scrolling down): slide off to the right,
-   back when the mentee scrolls up or pauses. Never while the report sheet is open. */
-@media (width < 64rem) {
-    html[data-dock-away]:not([data-report-open]) [data-float-dock] {
-        transform: translate3d(calc(100% + 1.5rem), calc(-1 * (var(--sk-float-lift, 0px) + var(--sk-dock-extra, 0px))), 0);
-        opacity: 0;
-        pointer-events: none;
+/* Scroll yang bersih (revisi 2026-12-06, float-dock.js): the dock steps aside to the right while the page moves
+   (html[data-dock-away], every screen size) and comes back once scrolling stops. Never while the report sheet is
+   open. */
+html[data-dock-away]:not([data-report-open]) [data-float-dock] {
+    transform: translate3d(calc(100% + 1.5rem), calc(-1 * (var(--sk-float-lift, 0px) + var(--sk-dock-extra, 0px))), 0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Bars hide while reading down and return on the way up or at the very bottom (html[data-bars-away]): the phone
+   header and bottom nav, and every action bar (.sk-cta-bar, [data-scroll-hide]). The header stays while one of its
+   panels (Diamond, lonceng, akun) is open. */
+.sk-app-header,
+[data-test='bottom-nav'],
+.sk-cta-bar,
+[data-scroll-hide] {
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+html[data-bars-away] .sk-app-header:not(:has([aria-expanded='true'])) {
+    transform: translate3d(0, calc(-100% - 0.5rem), 0);
+    opacity: 0;
+    pointer-events: none;
+}
+html[data-bars-away] [data-test='bottom-nav'] {
+    transform: translate3d(0, calc(100% + 1.5rem), 0);
+    opacity: 0;
+    pointer-events: none;
+}
+html[data-bars-away] :is(.sk-cta-bar, [data-scroll-hide]) {
+    transform: translate3d(0, calc(100% + 7rem), 0);
+    opacity: 0;
+    pointer-events: none;
+}
+@media (width >= 64rem) {
+    html[data-bars-away] :is(.sk-cta-bar, [data-scroll-hide]) {
+        transform: translate3d(0, calc(100% + 2rem), 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sk-app-header,
+    [data-test='bottom-nav'],
+    .sk-cta-bar,
+    [data-scroll-hide] {
+        transition: opacity 0.2s ease;
     }
 }
 @media (width < 64rem) {
@@ -4445,4 +4489,31 @@ html[data-report-open] [data-float-dock='mentor'] {
     select {
         font-size: max(16px, 1em);
     }
+}
+
+/* QC mobile 2026-12-06: landscape games on a phone held upright (partials/game-landscape sets
+   html[data-force-landscape]): the whole game root turns 90deg so the game always runs landscape. */
+html[data-force-landscape] [data-game-root] {
+    z-index: 50;
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 100dvh;
+    height: 100dvw;
+    transform-origin: top left;
+    transform: translateX(100dvw) rotate(90deg);
+}
+html[data-force-landscape] [data-game-root] > iframe {
+    width: 100%;
+    height: 100%;
+}
+html[data-force-landscape],
+html[data-force-landscape] body {
+    overflow: hidden;
+}
+
+/* No accidental zoom (Farhan 2026-12-06): no double-tap zoom anywhere; pinch is blocked by the viewport meta and,
+   on iOS, by resources/js/app.js. */
+html {
+    touch-action: manipulation;
 }
