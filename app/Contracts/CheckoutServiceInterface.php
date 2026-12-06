@@ -25,19 +25,21 @@ interface CheckoutServiceInterface
     public function start(User $user, string $product_code, ?string $promo_code = null, bool $reuse_pending = true, ?int $voucher_id = null, ?int $boost_id = null): Order;
 
     /**
-     * Create (or reuse a recent identical) pending order for a Koin Skular pack. Packs are sold at their normal price:
-     * no referral, voucher or gacha discount (bonus Koin are already the discount).
+     * Create (or reuse a recent identical) pending order for a Diamond pack. Revisi 2026-12-06 (Farhan): a referral
+     * code (10%, once per account for Diamond) and the Lucky Draw discount stack on it, in that order, each on what
+     * is left; a claimed voucher code stays for the Pro plan.
      *
-     * @throws PaymentException When the pack is not for sale or Midtrans cannot start the payment.
+     * @throws PaymentException When the pack is not for sale, a discount cannot be used, or Midtrans cannot start.
      */
-    public function startCoins(User $user, string $product_code, bool $reuse_pending = true): Order;
+    public function startCoins(User $user, string $product_code, bool $reuse_pending = true, ?string $promo_code = null, ?int $boost_id = null): Order;
 
     /**
      * Create (or reuse a recent identical) pending order for a hand-picked amount of Diamond. The price comes from
-     * PricingServiceInterface::coinQuote() (volume discount included); no referral, voucher or gacha. The amount is
-     * stored on the order (orders.coin_amount) and credited once by the webhook.
+     * PricingServiceInterface::coinQuote() (volume discount included), then the referral code and the Lucky Draw
+     * discount stack as on packs (revisi 2026-12-06). The amount is stored on the order (orders.coin_amount) and
+     * credited once by the webhook.
      *
-     * @throws PaymentException When the amount is out of range, custom amounts are off, or Midtrans cannot start.
+     * @throws PaymentException When the amount is out of range, custom amounts are off, a discount cannot be used, or Midtrans cannot start.
      */
-    public function startCustomCoins(User $user, int $diamonds, bool $reuse_pending = true): Order;
+    public function startCustomCoins(User $user, int $diamonds, bool $reuse_pending = true, ?string $promo_code = null, ?int $boost_id = null): Order;
 }

@@ -129,7 +129,7 @@ class CheckoutService implements CheckoutServiceInterface
     /**
      * {@inheritDoc}
      */
-    public function startCoins(User $user, string $product_code, bool $reuse_pending = true): Order
+    public function startCoins(User $user, string $product_code, bool $reuse_pending = true, ?string $promo_code = null, ?int $boost_id = null): Order
     {
         $product = $this->pricing->product($product_code);
 
@@ -139,36 +139,13 @@ class CheckoutService implements CheckoutServiceInterface
 
         $this->tracker->track(ActivityName::CheckoutStarted, ['product' => $product_code], $user);
 
-        $reusable = ! $reuse_pending ? null : Order::query()
-            ->where('user_id', $user->id)
-            ->where('product_id', $product->id)
-            ->where('amount', $product->price_normal)
-            ->where('status', OrderStatus::Pending)
-            ->whereNotNull('snap_token')
-            ->where('created_at', '>=', now()->subMinutes(self::REUSE_MINUTES))
-            ->latest('id')
-            ->first();
-
-        if ($reusable instanceof Order) {
-            return $reusable;
-        }
-
-        $order = Order::query()->create([
-            'order_id' => 'SKL-'.now()->format('ymd').'-'.Str::upper(Str::random(8)),
-            'user_id' => $user->id,
-            'product_id' => $product->id,
-            'amount' => $product->price_normal,
-            'discount_amount' => 0,
-            'status' => OrderStatus::Pending,
-        ]);
-
-        return $this->withSnapToken($order, $user, $product);
+        return $this->diamondOrder($user, $product, $product->price_normal, null, $reuse_pending, $promo_code, $boost_id);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function startCustomCoins(User $user, int $diamonds, bool $reuse_pending = true): Order
+    public function startCustomCoins(User $user, int $diamonds, bool $reuse_pending = true, ?string $promo_code = null, ?int $boost_id = null): Order
     {
         $quote = $this->pricing->coinQuote($diamonds);
         $product = $this->pricing->product((string) config('coins.custom.product_code', 'diamond_custom'));
@@ -179,11 +156,44 @@ class CheckoutService implements CheckoutServiceInterface
 
         $this->tracker->track(ActivityName::CheckoutStarted, ['product' => $product->code, 'diamonds' => $diamonds], $user);
 
+        return $this->diamondOrder($user, $product, $quote['price'], $diamonds, $reuse_pending, $promo_code, $boost_id);
+    }
+
+    /**
+     * A Diamond order with the referral code and then the Lucky Draw discount, each on what is left (revisi
+     * 2026-12-06), reusing a recent identical pending order.
+     *
+     * @param  int|null  $diamonds  The hand-picked amount (null for a pack).
+     *
+     * @throws PaymentException When a discount cannot be used or Midtrans cannot start.
+     */
+    private function diamondOrder(User $user, Product $product, int $price, ?int $diamonds, bool $reuse_pending, ?string $promo_code, ?int $boost_id): Order
+    {
+        $amount = $price;
+        $discount = 0;
+        $referral = null;
+
+        if ($promo_code !== null && trim($promo_code) !== '') {
+            ['code' => $referral, 'discount' => $discount] = $this->referrals->applyToDiamond($user, $promo_code, $amount);
+            $amount -= $discount;
+        }
+
+        $boost = null;
+
+        if ($boost_id !== null) {
+            $boost = $this->vouchers->forDiamondBoost($user, $boost_id);
+            $boost_discount = $this->vouchers->discount($boost, $amount);
+            $amount -= $boost_discount;
+            $discount += $boost_discount;
+        }
+
         $reusable = ! $reuse_pending ? null : Order::query()
             ->where('user_id', $user->id)
             ->where('product_id', $product->id)
             ->where('coin_amount', $diamonds)
-            ->where('amount', $quote['price'])
+            ->where('amount', $amount)
+            ->where('promo_code', $referral?->code)
+            ->where('gacha_voucher_id', $boost?->id)
             ->where('status', OrderStatus::Pending)
             ->whereNotNull('snap_token')
             ->where('created_at', '>=', now()->subMinutes(self::REUSE_MINUTES))
@@ -198,8 +208,11 @@ class CheckoutService implements CheckoutServiceInterface
             'order_id' => 'SKL-'.now()->format('ymd').'-'.Str::upper(Str::random(8)),
             'user_id' => $user->id,
             'product_id' => $product->id,
-            'amount' => $quote['price'],
-            'discount_amount' => 0,
+            'amount' => $amount,
+            'promo_code' => $referral?->code,
+            'referrer_user_id' => $referral?->user_id,
+            'discount_amount' => $discount,
+            'gacha_voucher_id' => $boost?->id,
             'coin_amount' => $diamonds,
             'status' => OrderStatus::Pending,
         ]);

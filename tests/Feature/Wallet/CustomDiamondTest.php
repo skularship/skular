@@ -3,12 +3,15 @@
 use App\Contracts\CheckoutServiceInterface;
 use App\Contracts\CoinServiceInterface;
 use App\Contracts\PricingServiceInterface;
+use App\Contracts\ReferralServiceInterface;
+use App\Enums\OrderStatus;
 use App\Exceptions\PaymentException;
 use App\Livewire\Premium\Index;
 use App\Models\Order;
 use App\Models\PaymentEvent;
 use App\Models\Product;
 use App\Models\User;
+use App\Models\UserVoucher;
 use App\Services\PaymentWebhookService;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
@@ -92,4 +95,28 @@ test('the Toko slider opens Snap for the chosen amount and shows errors in the D
 
     expect(Order::query()->sole()->coin_amount)->toBe(500)
         ->and(Product::query()->where('code', 'diamond_custom')->value('is_active'))->toBeTrue();
+});
+
+test('a referral code and the Lucky Draw stack on Diamond, and the Diamond referral use is separate from Pro', function () {
+    $owner = User::factory()->create();
+    $buyer = User::factory()->create();
+    $code = app(ReferralServiceInterface::class)->codeFor($owner)->code;
+    $boost = UserVoucher::query()->create(['user_id' => $buyer->id, 'code' => 'GACHA10', 'percent' => 10, 'source' => 'gacha', 'expires_at' => now()->addDay()]);
+    $price = app(PricingServiceInterface::class)->coinQuote(1000)['price'];
+
+    $order = app(CheckoutServiceInterface::class)->startCustomCoins($buyer, 1000, true, $code, $boost->id);
+    $after_referral = $price - (int) round($price * 10 / 100);
+
+    expect($order->amount)->toBe($after_referral - intdiv($after_referral * 10, 100))
+        ->and($order->referrer_user_id)->toBe($owner->id)
+        ->and($order->gacha_voucher_id)->toBe($boost->id);
+
+    $order->update(['status' => OrderStatus::Paid, 'paid_at' => now()]);
+
+    // Diamond used its one referral; the 12-month plan still has its own.
+    expect(fn () => app(CheckoutServiceInterface::class)->startCoins($buyer, app(PricingServiceInterface::class)->coinPacks()->first()->code, false, $code))
+        ->toThrow(PaymentException::class, 'Kode referral untuk Diamond sudah pernah kamu pakai.');
+
+    $quote = app(PricingServiceInterface::class)->quote('pro_12bln');
+    expect(app(ReferralServiceInterface::class)->apply($buyer, $code, $quote)['discount'])->toBeGreaterThan(0);
 });

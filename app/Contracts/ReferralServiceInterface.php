@@ -25,4 +25,17 @@ interface ReferralServiceInterface
      * @throws PaymentException With a message safe to show when the code cannot be used.
      */
     public function apply(User $buyer, string $code, PriceQuote $quote): array;
+
+    /**
+     * Revisi 2026-12-06: the same 10% on a Diamond purchase (pack or hand-picked amount), once per account for
+     * Diamond. It never counts against the one referral use for the 12-month plan, and the other way round.
+     *
+     * @param  User  $buyer  The mentee buying Diamond.
+     * @param  string  $code  The typed referral code.
+     * @param  int  $amount  The Diamond price before discounts, in rupiah.
+     * @return array{code: ReferralCode, discount: int}
+     *
+     * @throws PaymentException With a message safe to show when the code cannot be used.
+     */
+    public function applyToDiamond(User $buyer, string $code, int $amount): array;
 }
