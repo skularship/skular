@@ -16,3 +16,5 @@ Schedule::command('subscriptions:remind-expiry')->dailyAt('07:10')->timezone('As
 Schedule::command('behavior:prune')->dailyAt('03:20')->timezone('Asia/Jakarta')->withoutOverlapping();
 Schedule::command('tryout:close-expired')->everyMinute()->withoutOverlapping();
 Schedule::command('iq:close-expired')->everyFiveMinutes()->withoutOverlapping();
+Schedule::command('dashboard:sync')->everyTenMinutes()->withoutOverlapping();
+Schedule::command('dashboard:sync --snapshot')->dailyAt('23:55')->timezone('Asia/Jakarta')->withoutOverlapping();
