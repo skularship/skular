@@ -1,6 +1,6 @@
 # Konteks Skular (file hidup untuk melanjutkan di chat lain)
 
-**Versi konteks:** 1.1 | **Diperbarui:** 2026-12-07 (malam) | **Pemilik:** Farhan (CEO + Design System)
+**Versi konteks:** 1.2 | **Diperbarui:** 2026-12-07 (malam, revisi kedua) | **Pemilik:** Farhan (CEO + Design System)
 **Cara pakai di chat baru:** tempel kalimat ini: *"Baca `docs/konteks-skular.md`, lalu `AGENTS.md`. Lanjutkan dari bagian 9 (Status & langkah berikutnya)."*
 **Aturan file ini:** setiap sesi yang mengubah keputusan, temuan, atau status WAJIB memperbarui file ini di commit yang sama (naikkan versi konteks + tanggal). Riwayat rilis fitur ada di `docs/log-update.md`. Bila isi file ini beda dengan kode, kode yang benar (lalu perbaiki file ini).
 
@@ -46,6 +46,12 @@
    - **Data terverifikasi tim** (info beasiswa yang sudah di-QC Aqilah, bukan hasil scrape mentah).
    - **Data hasil (outcome)** dari mentee lain: siapa lolos tahap apa, dengan profil seperti apa.
 
+**Logika WAJIB mendesain Langkah (Farhan 2026-12-07):** objektif = **daftar beasiswa semudah dan secepat mungkin**. Janji = **"Daftar banyak beasiswa dalam satu website, lebih cepat, lebih tepat."**
+- **Tepat** = syarat pendaftar & benefit beasiswa **cocok** dengan user. Ini fondasi, bukan cerita.
+- **Cepat** = bantu user melewati **tahapan seleksi asli** beasiswa itu satu per satu (administrasi/berkas, tes, esai/motlet, wawancara, tahap lain, kirim, pengumuman). Esai hanya SALAH SATU tahap.
+- **Banyak** = data yang sudah diisi sekali (profil, berkas, skor tes, bahan cerita, blok esai) otomatis terpakai di beasiswa berikutnya.
+- Langkah Kenali Diri (cerita STAR+L, SWOT/Ikigai, arah) = **alat bantu di dalam tahap esai/wawancara**, tidak pernah gerbang di depan.
+
 **Reverse thinking: cara bikin Skular gagal (hindari):**
 1. Langkah dibuat asal dan disamakan untuk semua beasiswa (kesesuaian dengan proses asli < 80%). -> **KPI: kesesuaian langkah per beasiswa >= 80%, diukur QC Aqilah.**
 2. AI tidak pernah dilatih, tanpa personalisasi & network effect. -> **AI wajib baca knowledge terverifikasi + data diri user + eval set sebelum rilis.**
@@ -57,7 +63,7 @@
 
 ### 4.1 Pesan & kesan (dikoreksi Farhan 2026-12-07)
 - **Inti Skular:** user **tembus lebih banyak beasiswa dengan lebih gampang**. Bukan "cerita mereka". Langkah cerita (pengalaman, SWOT/Ikigai, arah) hanya alat untuk beasiswa yang meminta **esai atau wawancara**.
-- **Pesan (draft):** *"Daftar lebih banyak beasiswa, lebih gampang."* Skular menunjukkan langkah yang benar untuk tiap beasiswa, menyiapkan berkasnya dari data yang sudah kamu isi sekali, dan mencatat sampai hasilnya.
+- **Pesan (Farhan 2026-12-07):** *"Daftar banyak beasiswa dalam satu website, lebih cepat, lebih tepat."* Skular mencocokkan syarat & benefit dengan dirimu, memandu tiap tahap seleksi asli, dan memakai ulang data yang sudah kamu isi sekali.
 - **Kesan yang dicari:** gampang dan jelas ("aku tahu harus ngapain hari ini"), cepat ("data sekali isi, kepakai di mana-mana"), aman ("dataku rapi dan tidak hilang").
 - **Bukan:** toko yang ramai, game, ensiklopedia beasiswa, atau kelas menulis cerita.
 - **Pelajaran:** banyak user bingung "kenapa mau daftar beasiswa harus ceritain pengalaman dulu?". Penyebab di kode: lihat temuan 13.
@@ -65,7 +71,8 @@
 ### 4.2 Fitur unggulan (lolos tes ChatGPT)
 | Fitur | AI biasa bisa? | Kenapa Skular tidak tergantikan |
 |---|---|---|
-| **Daftar (jalan per beasiswa)** = fitur utama | Bisa kasih checklist umum | Langkah sesuai syarat beasiswa itu (flag esai/tes/wawancara, tahapan riset), progres tersimpan, tenggat, langkah berikutnya selalu jelas |
+| **Cocok (syarat & benefit)** = fondasi | Bisa menebak, tanpa tahu profilmu | Syarat dicek otomatis terhadap profil tersimpan (jenjang, semester, IPK, usia, dll.) di ratusan beasiswa sekaligus, benefit dibandingkan, data dicek tim |
+| **Daftar (jalan per beasiswa = tahapan seleksi asli)** = fitur utama | Bisa kasih checklist umum | Urutan tahap resmi beasiswa itu + jadwal, alat bantu per tahap, progres & tenggat banyak beasiswa dalam satu layar |
 | **Bahan esai & wawancara (Kenali Diri, STAR+L, jagoan)** = pendukung | Lupa setelah chat ditutup | Hanya muncul bila beasiswa butuh esai/wawancara; sekali isi, dipakai ulang di semua beasiswa = switching cost |
 | **Rumah data (Profil, CV, Setoran Berkas)** | Tidak bisa | Satu kali setor, terpakai di semua jalur + Paket Daftar |
 | **Bantuan AI menulis** | Menulis esai generik | Hanya dari fakta yang user simpan, tidak menambah fakta, meter "Kata-katamu", mentee wajib tulis ulang |
@@ -120,13 +127,31 @@ flowchart TD
 
 **Pendukung di sekitar jalur utama:** Latihan (Try Out, Tes IQ), Game (+ Arena), Toko (Pro, Diamond, voucher, Lucky Draw), Pengaturan (Profil Diri, CV, Event, Setoran Berkas, paket, tampilan, Panduan, Bantuan), lonceng + banner promo, badge Diamond/EXP + misi, tombol Mentor AI + Laporkan melayang, tur produk, small win, perayaan layar penuh, musik ambience, SFX.
 
-**Usulan alur baru Fase 1 (menunggu persetujuan desain Farhan):**
-1. Cek syarat (aku memenuhi atau belum, per syarat, termasuk semester)
-2. Siapkan berkas (terisi otomatis dari Rumah Data)
-3. Skor bahasa (bila diminta)
-4. Esai / motlet (bila diminta): **langsung terbuka**; bahan cerita muncul di dalam langkah esai sebagai bantuan ("butuh bahan? ceritain 1 pengalaman"), bukan gerbang di depan
-5. Latihan wawancara (bila diminta), memakai bahan yang sama
-6. Ambil Paket Daftar -> daftar di situs resmi -> catat hasil
+**Desain Langkah v2 (logika disetujui Farhan 2026-12-07, implementasi Fase 1):**
+
+```mermaid
+flowchart LR
+  P[Profil sekali isi] --> M{Cocok? syarat + benefit}
+  M -->|belum cocok| R[Solusi: yang kurang apa + rekomendasi lain]
+  M -->|cocok| T[Tahapan seleksi asli beasiswa itu, urut + jadwal]
+  T --> A[Administrasi / berkas: Setoran Berkas sekali upload]
+  T --> Te[Tes: skor yang dimiliki + Try Out]
+  T --> E[Esai / motlet: editor + bahan cerita di dalamnya]
+  T --> W[Wawancara: latihan + bahan cerita]
+  T --> L[Tahap lain: LGD, psikotes, rekomendasi, dll.]
+  A & Te & E & W & L --> K[Paket Daftar -> daftar di situs resmi -> catat hasil per tahap]
+  K -->|data dipakai ulang| T2[Beasiswa berikutnya sudah sebagian siap]
+```
+
+| Bagian | Sekarang di kode | Jadi |
+|---|---|---|
+| Langkah 1 | "Baca syarat" (tautan ke detail #syarat, dicentang manual) | **Cek kecocokan**: syarat dicek otomatis dari profil + benefit ringkas; status Cocok / Kurang X (dengan tombol solusi) |
+| Urutan langkah | Legs tetap dari flag `requires_*` (default `true`) | **Urut tahapan asli** dari `scholarship_steps` (`position`, `kind` berkas/tes/esai/wawancara/lainnya/kirim, `timing`); flag hanya cadangan bila tahapan belum ada |
+| Cerita (Kenali Diri) | 3 langkah bersama di depan, Esai terkunci sampai selesai | Alat bantu **di dalam** tahap esai/wawancara, tidak mengunci apa pun; progresnya tetap tersimpan (aturan 9) |
+| Banyak beasiswa | Satu jalan per beasiswa, pindah lewat switcher | Ringkasan semua pilihan: siap berapa %, tahap berikutnya, tenggat terdekat |
+| North Star | `percent` dari legs | Completion = tahap selesai / tahap beasiswa itu, + snapshot harian |
+
+**Tes ChatGPT:** AI biasa bisa menyebut tahapan umum. Tidak bisa: mencocokkan syarat dengan profil tersimpan di banyak beasiswa sekaligus, memakai ulang berkas/skor/cerita lintas beasiswa, melacak status tiap tahap + tenggat banyak beasiswa, dan belajar dari hasil tahap mentee lain. **Lolos, dengan syarat data tahapan & syarat dicek Aqilah.**
 
 **Visual lengkap (HTML):** lihat artifact "Skular V2: Samakan Pikiran & Rencana Perapihan" (link dikirim di chat 2026-12-07).
 
@@ -185,14 +210,16 @@ Setiap fase memakai kartu blueprint: **Mentee | Admin + role | Tangga (Gratis/Pr
 | 2026-12-07 | North Star = completion rate langkah daftar beasiswa / funnel user journey | Farhan |
 | 2026-12-07 | Mulai Opsi A (jalur inti dulu). Inti Skular = tembus lebih banyak beasiswa lebih gampang; langkah cerita hanya untuk beasiswa yang butuh esai/wawancara | Farhan |
 | 2026-12-07 | Setiap fitur utama wajib dites "apa maksimal AI biasa vs apa yang tidak bisa digantikan" | Farhan |
+| 2026-12-07 | Logika desain Langkah: tepat (syarat & benefit cocok) -> cepat (tahapan seleksi asli) -> banyak (data dipakai ulang). Cerita hanya alat bantu esai/wawancara | Farhan |
+| 2026-12-07 | Login/daftar: Google dulu, form email disembunyikan di balik tautan kecil (akun email lama tetap bisa masuk) | Farhan |
+| 2026-12-07 | Training/evaluasi AI Skular memakai AI Skular langsung (OpenRouter, model dari `config/ai.php`). Kunci disimpan sebagai network secret environment cloud, tidak pernah di repo | Farhan |
 
 Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan bertanggal "keputusan Farhan").
 
 **Menunggu Farhan:**
-1. Setujui usulan alur baru Fase 1 (bagian 5): Esai langsung terbuka, bahan cerita pindah ke dalam langkah esai/wawancara.
-2. Kalimat pesan final (4.1).
-3. Role admin disederhanakan jadi 3 beranda (CEO/Produk, Teknis, Konten)?
-4. Seberapa jauh monetisasi disederhanakan (temuan 4)?
+1. Cara menjalankan test PHP untuk Fase 1 (temuan 16): Rafi, laptop Farhan (Claude Code desktop), atau sambungkan laptop ke sesi cloud (Remote Control).
+2. Role admin disederhanakan jadi 3 beranda (CEO/Produk, Teknis, Konten)?
+3. Seberapa jauh monetisasi disederhanakan (temuan 4)?
 
 ---
 
@@ -201,4 +228,5 @@ Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan b
 - **2026-12-07 (siang):** audit kode selesai, file konteks + log update dibuat, visual flow dipublikasikan.
 - **2026-12-07 (malam), Fase 0 jalan:** aturan push -> `staging`; jalur QA staging (`BOT_QA_TOKEN` di `config/bots.php`, header `X-Skular-QA`); crawler `tests/Qa/crawl.mjs` (HP 390px + desktop: status, error, tumpang tindih, melebar, terpotong, lambat, target kecil; laporan `qa-report/report.md`); copy halaman auth jadi Indonesia.
 - **Butuh Rafi di server staging (sekali):** (1) isi `BOT_QA_TOKEN=<rahasia acak>` di `.env` staging lalu `php artisan config:cache`; (2) `php artisan skular:qc-account` (cetak password akun uji `qc.mentee@skular.test`); (3) `composer test` untuk commit PHP dari sesi cloud (temuan 16). Token + password disimpan Farhan/Rafi, jangan ditulis di repo.
+- **2026-12-07 (malam, revisi kedua):** logika desain Langkah v2 dicatat (bagian 3 & 5); login/daftar Google dulu (`data-test="email-login-toggle"` membuka form email, crawler sudah menyesuaikan); kunci OpenRouter tersimpan sebagai network secret environment cloud (host `openrouter.ai`, kode memakai placeholder `proxy-injected`). Kunci sempat tertulis di chat: sebaiknya diganti (rotate) lalu simpan yang baru lewat pengaturan environment.
 - **Berikutnya:** crawl penuh staging dengan akun uji -> daftar bug berperingkat -> perbaiki; desain Fase 1 setelah Farhan setuju (Menunggu no. 1).
