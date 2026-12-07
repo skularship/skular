@@ -158,17 +158,29 @@ class Show extends Component
             ['key' => 'berkas', 'title' => __('Checklist berkas'), 'note' => __('Sebagian terisi otomatis'), 'value' => $berkas === [] ? 0 : (int) round($ready / count($berkas) * 100), 'label' => $ready.'/'.count($berkas), 'tone' => 'brand', 'url' => route('jalur.berkas', $application), 'icon' => null],
             ['key' => 'esai', 'title' => __('Esai'), 'note' => __('Bahan dari Profil Diri'), 'value' => $essay_total === 0 ? 0 : (int) round($essay_done / $essay_total * 100), 'label' => $essay_done.'/'.$essay_total, 'tone' => 'teal', 'url' => route('jalur.esai', $application), 'icon' => null],
             ['key' => 'tes', 'title' => __('Tes bahasa'), 'note' => __('Jadwal mundur dari tenggat'), 'value' => filled($application->test_score) ? 100 : 15, 'label' => filled($application->test_score) ? 'OK' : '', 'tone' => 'leaf', 'url' => route('jalur.tes', $application), 'icon' => 'clock'],
-            ['key' => 'wawancara', 'title' => __('Latihan wawancara'), 'note' => $snapshot->l3a_done ? __('Pakai cerita jagoanmu') : __('Terbuka setelah Arah'), 'value' => $this->interviewPercent($snapshot), 'label' => $snapshot->l3a_done ? $this->interviewPercent($snapshot).'%' : '', 'tone' => 'brand', 'url' => $snapshot->l3a_done ? route('journey.question', ['key' => 'wawancara.perkenalan']) : null, 'icon' => $snapshot->l3a_done ? null : 'lock-closed'],
+            // Langkah v2: never locked; the question page keeps its own Arah prerequisite with a solution link.
+            ['key' => 'wawancara', 'title' => __('Latihan wawancara'), 'note' => __('Pakai cerita jagoanmu'), 'value' => $this->interviewPercent($snapshot), 'label' => $this->interviewPercent($snapshot) > 0 ? $this->interviewPercent($snapshot).'%' : '', 'tone' => 'brand', 'url' => $snapshot->l3a_done ? route('journey.question', ['key' => 'wawancara.perkenalan']) : route('journey.step', ['step' => 'l5']), 'icon' => null],
         ];
 
-        // Only the selection steps this scholarship asks for (scholarships.requires_*).
+        // Only the selection steps this scholarship asks for (scholarships.requires_* or a written stage of that
+        // kind), in the scholarship's own order when its stages are written (Langkah v2, same rule as Daftar).
         $scholarship = $application->scholarship;
+        $stage_order = [];
+
+        foreach ($scholarship->steps()->get(['kind', 'position']) as $written) {
+            $stage_order[$written->kind->value] ??= $written->position;
+        }
+
         $steps = array_values(array_filter($steps, fn (array $step): bool => match ($step['key']) {
-            'esai' => $scholarship->requires_essay,
-            'tes' => $scholarship->requires_language_test,
-            'wawancara' => $scholarship->requires_interview,
+            'esai' => $scholarship->requires_essay || isset($stage_order['esai']),
+            'tes' => $scholarship->requires_language_test || isset($stage_order['tes']),
+            'wawancara' => $scholarship->requires_interview || isset($stage_order['wawancara']),
             default => true,
         }));
+        $default_order = array_flip(array_column($steps, 'key'));
+        // Berkas always leads, as on Daftar; the selection steps follow the written order.
+        usort($steps, fn (array $a, array $b): int => [$a['key'] === 'berkas' ? -1 : ($stage_order[$a['key']] ?? PHP_INT_MAX), $default_order[$a['key']]]
+            <=> [$b['key'] === 'berkas' ? -1 : ($stage_order[$b['key']] ?? PHP_INT_MAX), $default_order[$b['key']]]);
 
         return view('livewire.track.show', [
             'application' => $application,
@@ -184,30 +196,37 @@ class Show extends Component
             'berkas_left' => max(0, count($berkas) - $ready),
             'passed' => ($results[end($stages) ?: ''] ?? '') === 'lolos',
             'failed' => in_array('tidak', $results, true),
-            ...$this->nextStep($application, $berkas === [] || $ready < count($berkas), $essay_done < $essay_total, $snapshot->l3a_done, $this->interviewPercent($snapshot)),
+            ...$this->nextStep($application, $steps),
             'is_pro' => app(EntitlementServiceInterface::class)->can($user, 'checklist'),
         ]);
     }
 
     /**
-     * The primary button: always the first step that is not done yet, in path order (revisi 2026-12-06), so the
-     * mentee never has to go back to Daftar to find out what is next. When everything is done it points at submit.
+     * The primary button: always the first step that is not done yet, in path order (revisi 2026-12-06, Langkah v2:
+     * the scholarship's own stage order), so the mentee never has to go back to Daftar to find out what is next.
+     * When everything is done it points at the Paket Daftar, then at submit.
      *
+     * @param  array<int, array{key: string, value: int, url: string|null}>  $steps  The ordered steps of this page.
      * @return array{next_url: string|null, next_label: string}
      */
-    private function nextStep(ScholarshipApplication $application, bool $berkas_open, bool $essay_open, bool $l3a_done, int $interview_percent): array
+    private function nextStep(ScholarshipApplication $application, array $steps): array
     {
-        $scholarship = $application->scholarship;
+        $labels = [
+            'berkas' => __('Lanjut: beresin berkas'),
+            'esai' => __('Lanjut: tulis esai'),
+            'tes' => __('Lanjut: siapkan skor bahasa'),
+            'wawancara' => __('Lanjut: latihan wawancara'),
+        ];
 
-        return match (true) {
-            $berkas_open => ['next_url' => route('jalur.berkas', $application), 'next_label' => __('Lanjut: beresin berkas')],
-            $scholarship->requires_essay && $essay_open => ['next_url' => route('jalur.esai', $application), 'next_label' => __('Lanjut: tulis esai')],
-            $scholarship->requires_language_test && blank($application->test_score) => ['next_url' => route('jalur.tes', $application), 'next_label' => __('Lanjut: siapkan skor bahasa')],
-            $scholarship->requires_interview && $l3a_done && $interview_percent < 100 => ['next_url' => route('journey.question', ['key' => 'wawancara.perkenalan']), 'next_label' => __('Lanjut: latihan wawancara')],
-            $scholarship->requires_interview && ! $l3a_done => ['next_url' => route('journey.index'), 'next_label' => __('Lanjut: isi Arah dulu')],
-            $application->exported_at === null => ['next_url' => route('jalur.paket', $application), 'next_label' => __('Lanjut: ambil Paket Daftar')],
-            default => ['next_url' => null, 'next_label' => __('Semua siap, gas submit!')],
-        };
+        foreach ($steps as $step) {
+            if ($step['value'] < 100 && $step['url'] !== null && isset($labels[$step['key']])) {
+                return ['next_url' => $step['url'], 'next_label' => $labels[$step['key']]];
+            }
+        }
+
+        return $application->exported_at === null
+            ? ['next_url' => route('jalur.paket', $application), 'next_label' => __('Lanjut: ambil Paket Daftar')]
+            : ['next_url' => null, 'next_label' => __('Semua siap, gas submit!')];
     }
 
     /**

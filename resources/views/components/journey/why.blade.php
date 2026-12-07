@@ -1,7 +1,7 @@
 {{-- "Kenapa langkah ini penting?" (revisi 2026-12-04 malam): a closed fold at the start of every Daftar step that
      explains, simply and logically, what the step is for, what the mentee will do and what they get. Texts come
      from config('journey.path.{step}') and Admin Product can edit them in place (ui:langkah.{step}.*).
-     Props: step (cerita | nyambung | mimpi | berkas | esai | tes | wawancara | kirim). --}}
+     Props: step (syarat | berkas | esai | tes | wawancara | lainnya | export | kirim; legacy cerita | nyambung | mimpi). --}}
 @props([
     'step',
     'open' => false,

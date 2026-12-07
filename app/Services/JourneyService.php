@@ -753,6 +753,11 @@ class JourneyService implements JourneyServiceInterface
                 $selection[] = $this->leg('wawancara', min(100, $percent(['l5'])), $resume(['l5'], route('profile.self')), true, null, true);
             }
 
+            // Other written stages (LGD, psikotes, ...): one leg listing them; done once the final result is reported.
+            if (isset($stages['lainnya'])) {
+                $selection[] = $this->leg('lainnya', $application->status === ApplicationStatus::ResultReported ? 100 : 0, route('jalur.show', $application), true, null, false);
+            }
+
             // The scholarship's own order when it is known; stages without a position keep the default order after them.
             $default_order = array_flip(array_column($selection, 'key'));
             usort($selection, fn (array $a, array $b): int => [$stages[$a['key']] ?? PHP_INT_MAX, $default_order[$a['key']]]
@@ -845,7 +850,7 @@ class JourneyService implements JourneyServiceInterface
     /**
      * One leg of the Daftar path with its default texts from config('journey.path').
      *
-     * @param  string  $key  Path key (pilih, syarat, berkas, cerita, nyambung, mimpi, esai, tes, wawancara, export, kirim).
+     * @param  string  $key  Path key (pilih, syarat, berkas, esai, tes, wawancara, lainnya, export, kirim; cerita, nyambung and mimpi are legacy).
      * @param  int  $progress  0-100.
      * @param  string  $url  Where a tap leads.
      * @param  bool  $open  Whether the leg is unlocked.

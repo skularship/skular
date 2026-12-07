@@ -1,13 +1,16 @@
 <?php
 
 use App\Contracts\JourneyServiceInterface;
+use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Enums\ApplicationStatus;
 use App\Enums\EducationLevel;
 use App\Livewire\Journey\Index;
+use App\Models\ApplicationStageResult;
 use App\Models\JourneyAnswer;
 use App\Models\JourneyExperience;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
+use App\Models\ScholarshipStep;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Livewire\Livewire;
@@ -81,6 +84,24 @@ test('track pages render for the owner', function () {
     $this->actingAs($user)->get(route('jalur.esai', $application))->assertOk()->assertSee('Esaimu, per blok');
     $this->actingAs($user)->get(route('jalur.tes', $application))->assertOk()->assertSee('Rencana tes bahasa');
     $this->actingAs($user)->get(route('profile.self'))->assertOk();
+});
+
+test('the result ticket lists the scholarship own stages and keeps an older reported stage', function () {
+    $user = journeyMentee();
+    $scholarship = Scholarship::factory()->create();
+    $application = ScholarshipApplication::factory()->for($user)->for($scholarship)->create(['is_primary' => true, 'status' => ApplicationStatus::Submitted]);
+
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'berkas', 'title' => 'Seleksi berkas', 'source' => 'team']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 2, 'kind' => 'lainnya', 'title' => 'Diskusi kelompok (LGD)', 'source' => 'team']);
+    ApplicationStageResult::query()->create(['scholarship_application_id' => $application->id, 'stage' => 'Administrasi', 'outcome' => 'lolos']);
+
+    $tracks = app(ScholarshipTrackServiceInterface::class);
+
+    expect($tracks->stages($application))->toBe(['Administrasi', 'Seleksi berkas', 'Diskusi kelompok (LGD)', 'Pengumuman']);
+
+    $tracks->reportStage($user, $application, 'Diskusi kelompok (LGD)', 'lolos');
+
+    expect($tracks->stageResults($application))->toMatchArray(['Administrasi' => 'lolos', 'Diskusi kelompok (LGD)' => 'lolos']);
 });
 
 test('a mentee removes an experience from the list without losing the row, and jagoan close the gap', function () {

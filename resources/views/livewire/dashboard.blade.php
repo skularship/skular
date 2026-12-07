@@ -69,6 +69,8 @@
     $legs = [...$intro_legs, ...$shared_legs, ...$special_legs];
     $all_legs = [...$intro_legs, ...$path['shared'], ...$path['special']];
     $has_stub = collect($legs)->contains(fn (array $leg): bool => $leg['stub'] ?? false);
+    // "Langkah hari ini" (Langkah v2): the one step to do now, opened from the stacked card.
+    $today_leg = collect($legs)->first(fn (array $leg): bool => ! ($leg['stub'] ?? false) && $leg['state'] === 'current');
     $intro_count = count($intro_legs);
     $intro_gap = $intro_count > 0 && $shared_legs !== [] ? 64 : 0;
     $shared_count = $intro_count + count($shared_legs);
@@ -260,6 +262,19 @@
                         <x-ui.cute-progress :value="$path['percent']" tone="sunrise" on-dark :label="__('Progres jalan beasiswa ini')" />
                     </div>
 
+                    @if ($today_leg)
+                        <div class="relative px-5 pt-4 sm:px-6">
+                            <button type="button" x-on:click="$dispatch('open-sheet', @js($today_leg['key']))" class="flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left text-brand-ink shadow-[0_4px_0_var(--color-brand-teal-deep)] transition hover:-translate-y-0.5 active:translate-y-0.5" data-sfx="next" data-test="today-step">
+                                <span class="sk-grad-sunrise grid size-10 shrink-0 place-items-center rounded-xl"><x-icons.app-icon :name="$today_leg['icon']" class="size-5" /></span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block font-display text-xs font-bold text-zinc-500">{{ __('Langkah hari ini') }}</span>
+                                    <span class="block truncate font-display text-[0.9375rem] font-extrabold">{{ $today_leg['title'] }}</span>
+                                </span>
+                                <x-icons.app-icon name="arrow-right" class="size-5 text-brand-teal-deep" />
+                            </button>
+                        </div>
+                    @endif
+
                     <div class="relative mt-3 flex flex-wrap items-center justify-between gap-3 px-5 pb-5 sm:px-6">
                         <p class="num text-sm text-white/85">
                             {{ __(':done/:total langkah', ['done' => $path['done'], 'total' => $path['total']]) }}@if ($days_left !== null) · {{ $days_left > 0 ? __('tutup :count hari lagi', ['count' => $days_left]) : __('sudah tutup') }}@endif
@@ -290,6 +305,7 @@
             data-no-reveal
             wire:key="path-{{ $primary?->id ?? 'none' }}"
             x-data="{ sheet: null }"
+            x-on:open-sheet.window="sheet = $event.detail"
         >
             <svg class="pointer-events-none absolute inset-0" width="{{ $column_width }}" height="{{ $path_height }}" viewBox="0 0 {{ $column_width }} {{ $path_height }}" fill="none" aria-hidden="true">
                 <defs>
@@ -545,8 +561,8 @@
                                             <a href="{{ route('profile.self') }}" wire:navigate class="mt-2 inline-block font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-need-profile">{{ __('Lengkapi profil') }}</a>
                                         @endif
 
-                                        @if (filled($scholarship?->funding_summary))
-                                            <p class="mt-3 flex items-start gap-2 border-t border-brand-line pt-3 text-sm text-brand-ink" data-test="sheet-benefit"><x-icons.app-icon name="gift" class="mt-0.5 size-4 text-leaf-ink" /><span><span class="font-display font-extrabold">{{ __('Benefit:') }}</span> {{ $scholarship->funding_summary }}</span></p>
+                                        @if (filled($scholarship?->benefitLine()))
+                                            <p class="mt-3 flex items-start gap-2 border-t border-brand-line pt-3 text-sm text-brand-ink" data-test="sheet-benefit"><x-icons.app-icon name="gift" class="mt-0.5 size-4 text-leaf-ink" /><span><span class="font-display font-extrabold">{{ __('Benefit:') }}</span> {{ $scholarship->benefitLine() }}</span></p>
                                         @endif
                                     </div>
                                 @endif
@@ -624,14 +640,61 @@
         {{-- Free Diamond events the team placed on Daftar (Event Diamond gratis). --}}
         <livewire:wallet.diamond-events place="daftar" />
 
+        {{-- Langkah v2 "banyak beasiswa": every pick at a glance (progress, the next step, the deadline); a tap
+             switches the path to it. --}}
         <section class="sk-card border border-brand-line bg-white p-5" data-test="scholarship-queue" data-tour="tracks">
             <div class="flex items-center justify-between gap-3">
                 <h2 class="font-display text-base font-extrabold text-brand-ink">{{ __('Beasiswa pilihanmu') }}</h2>
                 <span class="num font-display text-sm font-extrabold text-brand-teal-deep">{{ $selected_count }}/{{ $max_selections }}</span>
             </div>
-            <p class="mt-1 text-sm text-zinc-600">
-                <x-edit.text key="ui:daftar.queue.note" :default="__('Langkah berantai cukup sekali untuk semua beasiswa.')" :label="__('Daftar: catatan kartu beasiswa')" />
-            </p>
+
+            @if ($queue->isNotEmpty())
+                <ul class="mt-3 space-y-2" data-test="picks-summary">
+                    @foreach ($queue as $pick)
+                        @php
+                            $pick_path = $paths[$pick->id] ?? null;
+                            $pick_legs = $pick_path === null ? collect() : collect([...$pick_path['intro'], ...$pick_path['shared'], ...$pick_path['special']]);
+                            $pick_next = $pick_legs->firstWhere('state', 'current');
+                            $pick_days = $pick->scholarship?->daysRemaining();
+                            $is_shown = $pick->id === $primary?->id;
+                        @endphp
+                        <li wire:key="pick-{{ $pick->id }}">
+                            <button
+                                type="button"
+                                @if (! $is_shown) wire:click="switchTo({{ $pick->id }})" @endif
+                                @class([
+                                    'w-full rounded-2xl border-2 px-3 py-2.5 text-left transition',
+                                    'border-brand-teal/50 bg-brand-teal-soft/40' => $is_shown,
+                                    'border-brand-line hover:border-brand-teal/40' => ! $is_shown,
+                                ])
+                                data-sfx="select"
+                                data-test="pick-{{ $pick->id }}"
+                                @if ($is_shown) aria-current="true" @endif
+                            >
+                                <span class="flex items-start justify-between gap-2">
+                                    <span class="min-w-0 truncate font-display text-sm font-extrabold text-brand-ink">{{ $pick->scholarship?->scholarship_name }}</span>
+                                    @if ($pick_days !== null)
+                                        <span @class(['num shrink-0 rounded-full px-2 py-0.5 font-display text-[0.6875rem] font-black', 'bg-coral-soft text-coral-ink' => $pick_days <= 7, 'bg-brand-cream text-zinc-600' => $pick_days > 7])>
+                                            {{ $pick_days > 0 ? __(':count hr', ['count' => $pick_days]) : __('tutup') }}
+                                        </span>
+                                    @endif
+                                </span>
+                                @if ($pick_path !== null)
+                                    <x-ui.cute-progress :value="$pick_path['percent']" size="sm" class="mt-1.5" :label="__('Progres :name', ['name' => $pick->scholarship?->scholarship_name])" />
+                                @endif
+                                <span class="mt-1 block truncate text-xs text-zinc-600">
+                                    {{ $pick_next ? __('Berikutnya: :step', ['step' => $pick_next['title']]) : __('Semua langkah beres') }}
+                                </span>
+                            </button>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="mt-1 text-sm text-zinc-600">
+                    <x-edit.text key="ui:daftar.queue.note" :default="__('Pilih beasiswa, jalannya langsung muncul di sini.')" :label="__('Daftar: catatan kartu beasiswa')" />
+                </p>
+            @endif
+
             <x-actions.link-button :href="route('scholarships.index')" wire:navigate variant="outline" size="sm" class="mt-4 w-full justify-center">{{ $queue->isEmpty() ? __('Cari beasiswa') : __('Kelola pilihan') }}</x-actions.link-button>
         </section>
 

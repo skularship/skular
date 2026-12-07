@@ -154,6 +154,45 @@ test('the switcher lists the chosen scholarships by deadline and switching keeps
         ->and($primary->fresh()->is_primary)->toBeFalse();
 });
 
+test('the side card sums up every pick and the stacked card opens the step to do today', function () {
+    $sooner = Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Ringkas Satu', 'closing_date' => now()->addDays(5)->toDateString()]);
+    $later = Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Ringkas Dua', 'closing_date' => now()->addDays(40)->toDateString()]);
+
+    $primary = ScholarshipApplication::factory()->primary()->create(['user_id' => $this->mentee->id, 'scholarship_id' => $sooner->id]);
+    $other = ScholarshipApplication::factory()->create(['user_id' => $this->mentee->id, 'scholarship_id' => $later->id]);
+
+    Livewire::actingAs($this->mentee)->test(Dashboard::class)
+        ->assertSeeHtml('data-test="picks-summary"')
+        ->assertSeeHtml('data-test="pick-'.$primary->id.'"')
+        ->assertSeeHtml('data-test="pick-'.$other->id.'"')
+        ->assertSee('Berikutnya: Cek Kecocokanmu')
+        ->assertSeeHtml('data-test="today-step"')
+        ->assertSee('Langkah hari ini')
+        ->call('switchTo', $other->id)
+        ->assertSee('Khusus Beasiswa Ringkas Dua');
+});
+
+test('other written stages (LGD, psikotes) get their own step in the scholarship order', function () {
+    $scholarship = Scholarship::factory()->create(['requires_language_test' => false]);
+    $application = ScholarshipApplication::factory()->primary()->create([
+        'user_id' => $this->mentee->id,
+        'scholarship_id' => $scholarship->id,
+    ])->load('scholarship');
+
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'esai', 'title' => 'Esai motivasi', 'source' => 'team']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 2, 'kind' => 'lainnya', 'title' => 'Diskusi kelompok (LGD)', 'source' => 'team']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 3, 'kind' => 'wawancara', 'title' => 'Wawancara', 'source' => 'team']);
+
+    $journey = app(JourneyServiceInterface::class);
+    $path = $journey->path($journey->snapshot($this->mentee), $application);
+
+    expect(array_column($path['special'], 'key'))->toBe(['esai', 'lainnya', 'wawancara', 'export', 'kirim']);
+
+    Livewire::actingAs($this->mentee)->test(Dashboard::class)
+        ->assertSeeHtml('data-test="own-steps-lainnya"')
+        ->assertSee('Diskusi kelompok (LGD)');
+});
+
 test('a mentee cannot switch to another mentee scholarship', function () {
     $foreign = ScholarshipApplication::factory()->create(['user_id' => User::factory()->create()->id]);
 

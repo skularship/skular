@@ -571,6 +571,17 @@ return [
             'example' => 'Target IELTS 6.5. Minggu 1-3 listening dan reading, minggu 4-6 writing task 2, minggu 7-9 simulasi penuh. Tes tanggal 20 Januari.',
             'icon' => 'language',
         ],
+        // Langkah v2 (2026-12-07): the scholarship's other written stages (LGD, psikotes, rekomendasi, ...), shown
+        // only when scholarship_steps has kind "lainnya"; its sheet lists them in order with their timing.
+        'lainnya' => [
+            'title' => 'Siapkan Tahap Lainnya',
+            'subtitle' => 'Tahap khusus beasiswa ini',
+            'why' => 'Tiap beasiswa punya tahap sendiri, misalnya diskusi kelompok atau psikotes. Tahu dari awal bikin kamu nggak kaget.',
+            'inside' => 'Daftar tahap khusus beasiswa ini lengkap dengan perkiraan waktunya.',
+            'result' => 'Kamu tahu urutan tahapnya dan kapan harus siap.',
+            'example' => 'Diskusi kelompok (LGD) sekitar 2 minggu setelah lolos berkas. Latihan: ringkas pendapatmu dalam 1 menit, dengarkan dulu, lalu tanggapi.',
+            'icon' => 'user-group',
+        ],
         'wawancara' => [
             'title' => 'Latihan Wawancara',
             'subtitle' => 'Pertanyaan yang paling sering keluar',

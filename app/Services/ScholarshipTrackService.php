@@ -42,17 +42,36 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
     ) {}
 
     /**
-     * Get the selection stages shown on the ticket.
+     * Get the selection stages shown on the ticket, in order (Langkah v2): the scholarship's own stages from
+     * `scholarship_steps` when the team or the AI research wrote them, else `journey.default_stages`. A stage the
+     * mentee already reported under an older name stays first in the list, so no reported result disappears.
+     * Every list ends with the announcement.
      *
      * @param  ScholarshipApplication  $application  The Jalur.
      * @return array<int, string>
      */
     public function stages(ScholarshipApplication $application): array
     {
-        /** @var array<int, string> $stages */
-        $stages = config('journey.default_stages', ['Administrasi', 'Wawancara', 'Pengumuman']);
+        $own = $application->scholarship === null
+            ? []
+            : $application->scholarship->steps()->pluck('title')
+                ->map(fn (string $title): string => mb_substr(trim($title), 0, 80))
+                ->filter(fn (string $title): bool => $title !== '')
+                ->unique()
+                ->values()
+                ->all();
 
-        return $stages;
+        /** @var array<int, string> $stages */
+        $stages = $own !== [] ? $own : config('journey.default_stages', ['Administrasi', 'Wawancara', 'Pengumuman']);
+
+        if ($own !== [] && ! collect($own)->contains(fn (string $title): bool => str_contains(mb_strtolower($title), 'pengumuman'))) {
+            $stages[] = 'Pengumuman';
+        }
+
+        $reported = array_keys($this->stageResults($application));
+        $legacy = array_values(array_diff($reported, $stages));
+
+        return [...$legacy, ...$stages];
     }
 
     /**
