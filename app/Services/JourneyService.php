@@ -15,6 +15,7 @@ use App\Models\JourneyAiDraft;
 use App\Models\JourneyAnswer;
 use App\Models\JourneyExperience;
 use App\Models\ScholarshipApplication;
+use App\Models\ScholarshipStep;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
@@ -597,14 +598,16 @@ class JourneyService implements JourneyServiceInterface
      * Build the Daftar path for one scholarship (or for none yet): the shared Kenali diri steps when the
      * scholarship asks for an essay/motlet or an interview, then only the selection steps it needs.
      *
-     * Shared steps ("cerita", "nyambung", "mimpi", and the "wawancara" answers) keep one progress across every
-     * scholarship; berkas, esai, tes and kirim belong to this scholarship alone. "Persiapkan Berkasnya", the
-     * language test and "Kirim" are always open because deadlines do not wait; the essay opens once Langkah 1-3
-     * are done and the interview once the mentee knows their Arah.
+     * Langkah v2 (keputusan Farhan 2026-12-07: daftar banyak beasiswa, lebih cepat, lebih tepat): the path is the
+     * scholarship's own selection stages and nothing else. The story steps (Kenali Diri) no longer sit on the path
+     * or lock anything; they are a helper inside the essay and interview steps ("story" in the result). Stages
+     * follow the order of the scholarship's `scholarship_steps` when the team or the AI research wrote them; the
+     * `requires_*` flags are the fallback. Every leg is open because deadlines do not wait; the interview
+     * questions keep their own Arah prerequisite with a solution link on their page.
      *
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  ScholarshipApplication|null  $application  The scholarship the path is for (with scholarship loaded), or null.
-     * @return array{needs_story: bool, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
+     * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
      */
     public function path(JourneySnapshot $snapshot, ?ScholarshipApplication $application): array
     {
@@ -612,7 +615,32 @@ class JourneyService implements JourneyServiceInterface
             ? null
             : ($this->tracks->pathSummaries($application->user, collect([$application]), $snapshot->profile_complete)[$application->id] ?? null);
 
-        return $this->buildPath($snapshot, $application, $summary);
+        $stages = $application === null ? [] : ($this->stageOrders([$application->scholarship_id])[$application->scholarship_id] ?? []);
+
+        return $this->buildPath($snapshot, $application, $summary, $stages);
+    }
+
+    /**
+     * First position of each stage kind per scholarship, from `scholarship_steps`, in one query.
+     *
+     * @param  array<int, int|null>  $scholarship_ids  Scholarships to read.
+     * @return array<int, array<string, int>> Scholarship id => [kind => first position].
+     */
+    private function stageOrders(array $scholarship_ids): array
+    {
+        $ids = array_values(array_unique(array_filter($scholarship_ids)));
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $orders = [];
+
+        foreach (ScholarshipStep::query()->whereIn('scholarship_id', $ids)->orderBy('position')->orderBy('id')->get(['scholarship_id', 'kind', 'position']) as $step) {
+            $orders[$step->scholarship_id][$step->kind->value] ??= $step->position;
+        }
+
+        return $orders;
     }
 
     /**
@@ -621,15 +649,16 @@ class JourneyService implements JourneyServiceInterface
      * @param  User  $user  The mentee.
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  Collection<int, ScholarshipApplication>  $applications  The mentee's applications with scholarship.
-     * @return array<int, array{needs_story: bool, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}> Application id => path.
+     * @return array<int, array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}> Application id => path.
      */
     public function paths(User $user, JourneySnapshot $snapshot, Collection $applications): array
     {
         $summaries = $this->tracks->pathSummaries($user, $applications, $snapshot->profile_complete);
+        $stages = $this->stageOrders($applications->map(fn (ScholarshipApplication $application): int => (int) $application->scholarship_id)->all());
         $paths = [];
 
         foreach ($applications as $application) {
-            $paths[$application->id] = $this->buildPath($snapshot, $application, $summaries[$application->id] ?? null);
+            $paths[$application->id] = $this->buildPath($snapshot, $application, $summaries[$application->id] ?? null, $stages[$application->scholarship_id] ?? []);
         }
 
         return $paths;
@@ -641,12 +670,12 @@ class JourneyService implements JourneyServiceInterface
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  ScholarshipApplication|null  $application  The scholarship, or null before choosing one.
      * @param  array{berkas_percent: int, essay_done: int}|null  $summary  Berkas and essay progress of that scholarship.
-     * @return array{needs_story: bool, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
+     * @param  array<string, int>  $stages  First position of each stage kind of the scholarship (see stageOrders()).
+     * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
      */
-    private function buildPath(JourneySnapshot $snapshot, ?ScholarshipApplication $application, ?array $summary): array
+    private function buildPath(JourneySnapshot $snapshot, ?ScholarshipApplication $application, ?array $summary, array $stages = []): array
     {
         $scholarship = $application?->scholarship;
-        $needs_story = $scholarship === null || $scholarship->needsStory();
         $needs_3b = $scholarship !== null && in_array($scholarship->level, [EducationLevel::S2, EducationLevel::S3], true);
         $min = max(1, (int) config('journey.min_experiences', 5));
         $jagoan_min = max(1, (int) config('journey.jagoan_min', 3));
@@ -693,11 +722,11 @@ class JourneyService implements JourneyServiceInterface
         $l1_progress = (int) floor((min($snapshot->complete_count, $min) / $min * 0.7 + min($snapshot->champions->count(), $jagoan_min) / $jagoan_min * 0.3) * 100);
 
         // Revisi 2026-12-06 malam (masukan mentee: "cara daftarnya gimana?"): the path follows the real order of
-        // applying. Intro = this scholarship first (pick it, read its requirements, start the berkas), then the
-        // shared story steps (bahan esai & wawancara, filled once for every scholarship), then the cloud and the
-        // steps that use them, the Paket Daftar export and finally applying on the official site.
+        // applying. Langkah v2 (2026-12-07): this scholarship first (pick it, read its requirements, start the berkas),
+        // then its own selection stages, the Paket Daftar export and finally applying on the official site.
         $intro = [];
         $shared = [];
+        $selection = [];
         $special = [];
         $has_scholarship = $application !== null && $scholarship !== null;
 
@@ -708,30 +737,28 @@ class JourneyService implements JourneyServiceInterface
             $intro[] = $this->leg('berkas', $summary['berkas_percent'] ?? 0, route('jalur.berkas', $application), true, null, false);
         }
 
-        if ($needs_story) {
-            // Before a scholarship is picked the story steps are only a preview: pick one first.
-            $shared = [
-                $this->leg('cerita', $snapshot->l1_done ? 100 : min(99, $l1_progress), route('journey.index'), $has_scholarship, $has_scholarship ? null : 'pilih', true),
-                $this->leg('nyambung', $snapshot->l2_done ? 100 : min(99, $percent(['l2'])), $resume(['l2'], route('journey.map')), $has_scholarship && $snapshot->l1_done, $has_scholarship ? 'cerita' : 'pilih', true),
-                $this->leg('mimpi', $mimpi_done ? 100 : min(99, $percent($mimpi_steps)), $resume($mimpi_steps, route('profile.self')), $has_scholarship && $snapshot->l2_done, $has_scholarship ? 'nyambung' : 'pilih', true),
-            ];
-        }
-
         if ($has_scholarship) {
-            if ($scholarship->requires_essay) {
+            // A stage written in scholarship_steps always shows, even when its flag is off; the flags only add.
+            if ($scholarship->requires_essay || isset($stages['esai'])) {
                 $total = count((array) config('journey.essay.blocks', []));
                 $finished = $summary['essay_done'] ?? 0;
-                $special[] = $this->leg('esai', $total > 0 ? (int) floor(min($finished, $total) / $total * 100) : 0, route('jalur.esai', $application), $story_done, 'mimpi', false);
+                $selection[] = $this->leg('esai', $total > 0 ? (int) floor(min($finished, $total) / $total * 100) : 0, route('jalur.esai', $application), true, null, false);
             }
 
-            if ($scholarship->requires_language_test) {
-                $special[] = $this->leg('tes', filled($application->test_score) ? 100 : 0, route('jalur.tes', $application), true, null, false);
+            if ($scholarship->requires_language_test || isset($stages['tes'])) {
+                $selection[] = $this->leg('tes', filled($application->test_score) ? 100 : 0, route('jalur.tes', $application), true, null, false);
             }
 
-            if ($scholarship->requires_interview) {
-                $special[] = $this->leg('wawancara', min(100, $percent(['l5'])), $resume(['l5'], route('profile.self')), $snapshot->l3a_done, 'mimpi', true);
+            if ($scholarship->requires_interview || isset($stages['wawancara'])) {
+                $selection[] = $this->leg('wawancara', min(100, $percent(['l5'])), $resume(['l5'], route('profile.self')), true, null, true);
             }
 
+            // The scholarship's own order when it is known; stages without a position keep the default order after them.
+            $default_order = array_flip(array_column($selection, 'key'));
+            usort($selection, fn (array $a, array $b): int => [$stages[$a['key']] ?? PHP_INT_MAX, $default_order[$a['key']]]
+                <=> [$stages[$b['key']] ?? PHP_INT_MAX, $default_order[$b['key']]]);
+
+            $special = $selection;
             $special[] = $this->leg('export', $application->exported_at !== null ? 100 : 0, route('jalur.paket', $application), true, null, false);
             $special[] = $this->leg('kirim', match ($application->status) {
                 ApplicationStatus::ResultReported => 100,
@@ -739,6 +766,22 @@ class JourneyService implements JourneyServiceInterface
                 default => 0,
             }, route('jalur.show', $application), true, null, false);
         }
+
+        $needs_story = collect($selection)->contains(fn (array $leg): bool => in_array($leg['key'], ['esai', 'wawancara'], true));
+
+        // Story material (Kenali Diri) as a helper inside the essay and interview steps: one progress for every
+        // scholarship, and a tap resumes where the mentee stopped.
+        $story = [
+            'percent' => $story_done ? 100 : (int) floor((($snapshot->l1_done ? 100 : min(99, $l1_progress))
+                + ($snapshot->l2_done ? 100 : $percent(['l2']))
+                + ($mimpi_done ? 100 : $percent($mimpi_steps))) / 3),
+            'done' => $story_done,
+            'url' => match (true) {
+                ! $snapshot->l1_done => route('journey.index'),
+                ! $snapshot->l2_done => $resume(['l2'], route('journey.map')),
+                default => $resume($mimpi_steps, route('profile.self')),
+            },
+        ];
 
         // Number the legs across both zones, then mark done / current / open / locked.
         $numbers = [];
@@ -788,6 +831,7 @@ class JourneyService implements JourneyServiceInterface
 
         return [
             'needs_story' => $needs_story,
+            'story' => $story,
             'intro' => $zones['intro'],
             'shared' => $zones['shared'],
             'special' => $zones['special'],

@@ -53,9 +53,9 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-test="confirm-selection"]', 'Simpan & gas', 'Begitu disimpan, lima langkah persiapanmu langsung siap di menu Daftar.'],
             ],
             ProductTour::Dashboard => [
-                ['[data-tour="dashboard-hero"]', 'Ganti beasiswa di sini', 'Tiap kartu adalah beasiswa pilihanmu. Ketuk salah satu, jalannya langsung berganti. Langkah bertanda rantai progresnya sama di semua beasiswa.'],
+                ['[data-tour="dashboard-hero"]', 'Ganti beasiswa di sini', 'Tiap kartu adalah beasiswa pilihanmu. Ketuk salah satu, jalannya langsung berganti. Yang sudah kamu isi kepakai lagi di beasiswa lain.'],
                 ['[data-test="how-it-works"]', 'Cara daftar pakai Skular', 'Pilih beasiswa, baca syaratnya, penuhi bareng Skular, ambil paketnya, lalu kamu daftar sendiri di situs resmi.'],
-                ['[data-tour="lane"]', 'Satu jalan, langkah demi langkah', 'Mulai dari syarat dan berkas beasiswamu. Langkah cerita dipakai ulang buat semua beasiswa, jadi daftar beasiswa berikutnya tinggal isi yang kurang.'],
+                ['[data-tour="lane"]', 'Satu jalan, langkah demi langkah', 'Mulai dari syarat dan berkas, lalu tahapan seleksi beasiswa itu sesuai urutan aslinya. Semua langkah bisa langsung dibuka.'],
                 [null, 'Yang terkunci boleh diintip', 'Ketuk langkah mana pun buat lihat isinya, gunanya, dan cara membukanya. Begitu langkah sebelumnya beres, langkah itu langsung terbuka.'],
                 ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sesuai jatah paketmu di menu Beasiswa. Nggak semua beasiswa minta esai atau wawancara, jadi jalannya menyesuaikan.'],
                 ['[data-tour="main-nav"]', 'Menu utamamu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari target, Latihan dan Game buat asah kemampuan, Pengaturan buat sisanya. Kabar baru muncul di lonceng kanan atas.'],

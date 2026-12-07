@@ -537,6 +537,22 @@
                                     </div>
                                 @endif
 
+                                {{-- Langkah v2 (2026-12-07): the story material is a helper here, never a lock. One line; it
+                                     disappears once Kenali Diri is done. --}}
+                                @if (in_array($leg['key'], ['esai', 'wawancara'], true) && isset($path['story']) && ! $path['story']['done'])
+                                    <a href="{{ $path['story']['url'] }}" wire:navigate class="mt-4 flex items-center gap-3 rounded-2xl border-2 border-dashed border-brand-teal/40 px-3 py-2.5 hover:border-brand-teal" data-sfx="next" data-test="story-helper-{{ $leg['key'] }}">
+                                        <x-icons.app-icon name="light-bulb" class="size-5 text-brand-teal-deep" />
+                                        <span class="min-w-0 flex-1">
+                                            <span class="block font-display text-sm font-extrabold text-brand-ink">{{ __('Butuh bahan cerita?') }}</span>
+                                            <span class="block text-xs text-zinc-600">{{ __('Kumpulkan pengalamanmu sekali, kepakai di semua esai & wawancara.') }}</span>
+                                            @if ($path['story']['percent'] > 0)
+                                                <x-ui.cute-progress :value="$path['story']['percent']" size="sm" class="mt-1 w-28" :label="__('Progres bahan cerita')" />
+                                            @endif
+                                        </span>
+                                        <x-icons.app-icon name="chevron-right" class="size-4 text-zinc-400" />
+                                    </a>
+                                @endif
+
                                 <x-journey.why :step="$leg['key']" class="mt-4" />
 
                                 <x-actions.link-button :href="$leg['url']" wire:navigate size="lg" iconTrailing="arrow-right" class="mt-5 w-full justify-center" data-sfx="next" data-test="sheet-go-{{ $leg['key'] }}">

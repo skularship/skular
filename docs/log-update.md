@@ -27,6 +27,13 @@ dengan goal Skular**.
 
 ---
 
+## V2.1.0 (2026-12-07)
+
+- [Insting Farhan] [Feedback user] Langkah v2 tahap 1: jalan di Daftar sekarang hanya tahapan beasiswa itu (syarat, berkas, lalu esai/tes/wawancara sesuai urutan aslinya bila sudah tertulis, Paket Daftar, kirim). Langkah cerita tidak lagi di depan dan tidak mengunci esai/wawancara; muncul sebagai pintasan kecil "Butuh bahan cerita?" di lembar Esai dan Wawancara. Semua langkah langsung bisa dibuka.
+  - Goal/Value: jalur utama (daftar banyak beasiswa, lebih cepat, lebih tepat); menjawab kebingungan mentee "kenapa daftar beasiswa harus cerita dulu".
+  - Lolos tes ChatGPT? Ya, dengan syarat: urutan tahapan per beasiswa dari data yang dicek tim (Aqilah), progres berkas/esai/skor tersimpan dan dipakai ulang lintas beasiswa. AI biasa hanya menyebut tahapan umum.
+  - Ukur dengan: completion rate langkah per beasiswa (North Star), rasio mentee yang membuka Esai/Berkas di 7 hari pertama, dan tiket "bingung" soal cerita.
+
 ## V2.0.2 (2026-12-07)
 
 - [Insting Farhan] Masuk dan daftar sekarang Google dulu: tombol Google besar di atas, form email tersembunyi di balik "Masuk pakai email" / "Daftar pakai email" (akun email lama tetap bisa masuk).

@@ -22,8 +22,9 @@ use Livewire\Component;
 /**
  * "Daftar", the mentee home (route dashboard), Duolingo style: one stacked scholarship card (up/down or a swipe
  * goes to the previous/next chosen scholarship, revisi 2026-12-05), the path of that scholarship
- * (JourneyService::path(): shared story steps, a cloud divider, then only the selection steps it asks for) and a
- * few small side cards. Far locked steps fold into one "+N langkah" stub until the mentee opens them.
+ * (JourneyService::path(): its requirements and berkas, a cloud divider, then its own selection stages in their
+ * real order; the story material is a helper inside the essay and interview sheets, Langkah v2) and a few small
+ * side cards. Far locked steps fold into one "+N langkah" stub until the mentee opens them.
  *
  * A "Hanya informasi" scholarship without special steps shows a waiting card while the AI studies it
  * (ScholarshipAnalysisServiceInterface, started from the page with wire:init, one run per scholarship).

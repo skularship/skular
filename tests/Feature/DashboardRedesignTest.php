@@ -11,13 +11,14 @@ use App\Models\JourneyExperience;
 use App\Models\Module;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
+use App\Models\ScholarshipStep;
 use App\Models\User;
 use Livewire\Livewire;
 
 /**
- * Daftar (route dashboard), revisi 2026-12-04 malam: the scholarship switcher, the path per scholarship (shared
- * story steps, cloud divider, only the selection steps the scholarship asks for), the peek into locked steps and
- * the retired module curriculum.
+ * Daftar (route dashboard), revisi 2026-12-04 malam + Langkah v2 2026-12-07: the scholarship switcher, the path per
+ * scholarship (requirements, berkas, cloud divider, its own selection stages in their real order, the story helper
+ * instead of story steps) and the retired module curriculum.
  */
 beforeEach(function () {
     $this->mentee = User::factory()->profiled()->create([
@@ -67,32 +68,24 @@ test('a new mentee is asked to fill Profil Diri and starts by picking a scholars
         ->assertSee('Kenalan dulu, biar beasiswanya pas')
         ->assertSee('Isi Profil Diri');
 
-    // Revisi 2026-12-06 malam: scholarship first; the story steps are only a preview until one is picked.
-    expect(legStates($component->viewData('path')))->toBe([
-        'pilih' => 'current',
-        'cerita' => 'locked',
-        'nyambung' => 'locked',
-        'mimpi' => 'locked',
-    ]);
+    // Langkah v2 (2026-12-07): scholarship first; the story steps are no longer on the path.
+    expect(legStates($component->viewData('path')))->toBe(['pilih' => 'current']);
 });
 
-test('the path shows the three shared steps, the clouds and the steps of the chosen scholarship', function () {
+test('the path shows the requirements, the clouds and the stages of the chosen scholarship without story steps', function () {
     ScholarshipApplication::factory()->primary()->create([
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Jalan Lengkap'])->id,
     ]);
 
-    // Far locked steps fold into a stub by default; opening it shows every step in order.
-    $this->actingAs($this->mentee)->get(route('dashboard'))->assertOk()->assertSeeHtml('data-test="langkah-stub"');
+    // Langkah v2: every stage is open, so nothing folds into a "+N langkah" stub.
+    $this->actingAs($this->mentee)->get(route('dashboard'))->assertOk()->assertDontSeeHtml('data-test="langkah-stub"');
 
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
         ->set('show_all', true)
         ->assertSeeInOrder([
             'Baca Syaratnya',
             'Persiapkan Berkasnya',
-            'Ceritain Pengalaman Kamu',
-            'Jadikan Cerita yang Nyambung',
-            'Kamu, Mau Jadi Apa?',
             'Khusus Beasiswa Jalan Lengkap',
             'Tulis Esai',
             'Siapkan Skor Bahasamu',
@@ -101,7 +94,8 @@ test('the path shows the three shared steps, the clouds and the steps of the cho
             'Catat Hasilnya',
         ])
         ->assertSeeHtml('data-test="daftar-path"')
-        ->assertSeeHtml('data-test="path-clouds"');
+        ->assertSeeHtml('data-test="path-clouds"')
+        ->assertDontSeeHtml('data-test="sheet-cerita"');
 });
 
 test('a document-only scholarship skips the story steps and starts at Baca Syaratnya', function () {
@@ -168,7 +162,39 @@ test('a mentee cannot switch to another mentee scholarship', function () {
     expect($foreign->fresh()->is_primary)->toBeFalse();
 });
 
-test('shared steps keep one progress across every scholarship', function () {
+test('every stage is open from the start and the story is a helper, not a lock', function () {
+    $application = ScholarshipApplication::factory()->primary()->create([
+        'user_id' => $this->mentee->id,
+        'scholarship_id' => Scholarship::factory()->forLevel(EducationLevel::S1)->create()->id,
+    ])->load('scholarship');
+
+    $journey = app(JourneyServiceInterface::class);
+    $path = $journey->path($journey->snapshot($this->mentee), $application);
+    $states = legStates($path);
+
+    expect($path['shared'])->toBe([])
+        ->and($path['needs_story'])->toBeTrue()
+        ->and($states['syarat'])->toBe('current')
+        ->and($states['esai'])->toBe('open')
+        ->and($states['wawancara'])->toBe('open')
+        ->and(collect($states)->contains('locked'))->toBeFalse()
+        ->and($path['story'])->toBe(['percent' => 0, 'done' => false, 'url' => route('journey.index')]);
+
+    $wawancara = collect($path['special'])->firstWhere('key', 'wawancara');
+
+    // The interview answers are still shared; an untouched step opens its overview first (revisi 2026-12-05).
+    expect($wawancara['shared'])->toBeTrue()
+        ->and($wawancara['url'])->toBe(route('journey.step', ['step' => 'l5']));
+
+    $this->actingAs($this->mentee)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSeeHtml('data-test="story-helper-esai"')
+        ->assertSee('Butuh bahan cerita?')
+        ->assertDontSee('Selesaikan Langkah 3 dulu, langkah ini langsung terbuka.');
+});
+
+test('the story helper keeps one progress for every scholarship and leaves once Kenali Diri is done', function () {
     ScholarshipApplication::factory()->primary()->create(['user_id' => $this->mentee->id]);
     ScholarshipApplication::factory()->create(['user_id' => $this->mentee->id]);
 
@@ -177,58 +203,50 @@ test('shared steps keep one progress across every scholarship', function () {
     $paths = Livewire::actingAs($this->mentee)->test(Dashboard::class)->viewData('paths');
 
     foreach ($paths as $path) {
-        expect(legStates($path)['cerita'])->toBe('done')
-            ->and(legStates($path)['syarat'])->toBe('current')
-            ->and(legStates($path)['nyambung'])->toBe('open');
+        expect($path['story']['done'])->toBeFalse()
+            ->and($path['story']['percent'])->toBeGreaterThan(0)
+            ->and($path['story']['url'])->not->toBe(route('journey.index'));
+    }
+
+    answerSteps($this->mentee, ['l2', 'l3a', 'l3b']);
+
+    $paths = Livewire::actingAs($this->mentee)->test(Dashboard::class)->viewData('paths');
+
+    foreach ($paths as $path) {
+        expect($path['story'])->toMatchArray(['done' => true, 'percent' => 100]);
     }
 });
 
-test('each step opens after the one it needs is done', function () {
+test('the stages follow the order written for the scholarship', function () {
+    $scholarship = Scholarship::factory()->create();
     $application = ScholarshipApplication::factory()->primary()->create([
         'user_id' => $this->mentee->id,
-        'scholarship_id' => Scholarship::factory()->forLevel(EducationLevel::S1)->create()->id,
+        'scholarship_id' => $scholarship->id,
     ])->load('scholarship');
 
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'tes', 'title' => 'Tes bahasa', 'source' => 'team']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 2, 'kind' => 'wawancara', 'title' => 'Wawancara panel', 'source' => 'team']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 3, 'kind' => 'esai', 'title' => 'Esai', 'source' => 'team']);
+
     $journey = app(JourneyServiceInterface::class);
-
-    finishStories($this->mentee);
-
-    $states = legStates($journey->path($journey->snapshot($this->mentee), $application));
-
-    expect($states['cerita'])->toBe('done')
-        ->and($states['syarat'])->toBe('current')
-        ->and($states['nyambung'])->toBe('open')
-        ->and($states['berkas'])->toBe('open')
-        ->and($states['esai'])->toBe('locked')
-        ->and($states['wawancara'])->toBe('locked');
-
-    answerSteps($this->mentee, ['l2', 'l3a']);
-
     $path = $journey->path($journey->snapshot($this->mentee), $application);
-    $states = legStates($path);
-    $wawancara = collect($path['special'])->firstWhere('key', 'wawancara');
 
-    // An S1 scholarship does not need the contribution plan (3B), so Langkah 3 is done with Arah alone.
-    expect($states['mimpi'])->toBe('done')
-        ->and($states['syarat'])->toBe('current')
-        ->and($states['berkas'])->toBe('open')
-        ->and($states['esai'])->toBe('open')
-        ->and($states['wawancara'])->toBe('open')
-        ->and($wawancara['shared'])->toBeTrue()
-        // An untouched step opens its overview first (revisi 2026-12-05).
-        ->and($wawancara['url'])->toBe(route('journey.step', ['step' => 'l5']));
+    expect(array_column($path['special'], 'key'))->toBe(['tes', 'wawancara', 'esai', 'export', 'kirim']);
 });
 
-test('a locked step can be peeked at and says how to open it', function () {
-    ScholarshipApplication::factory()->primary()->create(['user_id' => $this->mentee->id]);
+test('a stage written for the scholarship shows even when its flag is off', function () {
+    $scholarship = Scholarship::factory()->create(['requires_interview' => false, 'requires_language_test' => false]);
+    $application = ScholarshipApplication::factory()->primary()->create([
+        'user_id' => $this->mentee->id,
+        'scholarship_id' => $scholarship->id,
+    ])->load('scholarship');
 
-    $this->actingAs($this->mentee)
-        ->get(route('dashboard'))
-        ->assertOk()
-        ->assertSeeHtml('data-test="peek-esai"')
-        ->assertSee('Intip isinya')
-        ->assertSee('Selesaikan Langkah 3 dulu, langkah ini langsung terbuka.')
-        ->assertSee('Kenapa langkah ini penting?');
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'wawancara', 'title' => 'Wawancara', 'source' => 'team']);
+
+    $journey = app(JourneyServiceInterface::class);
+    $path = $journey->path($journey->snapshot($this->mentee), $application);
+
+    expect(array_column($path['special'], 'key'))->toBe(['wawancara', 'esai', 'export', 'kirim']);
 });
 
 test('the wawancara questions stay locked until Arah is answered', function () {
