@@ -12,6 +12,7 @@
         note: '',
         sent: false,
         sending: false,
+        wa: '',
         shot: null,
         shotBusy: false,
         canCapture: !! (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
@@ -133,9 +134,15 @@
                 scroll: Math.round(window.scrollY) + ' px dari ' + Math.round(document.documentElement.scrollHeight) + ' px',
                 screen: window.innerWidth + 'x' + window.innerHeight,
                 errors: (window.skularErrors || []).slice(-3),
+                failed: (window.skularFailedRequests || []).slice(-3),
+                device: [navigator.userAgentData?.platform || navigator.platform || '', window.matchMedia('(pointer: coarse)').matches ? 'layar sentuh' : 'mouse', 'zoom ' + Math.round((window.devicePixelRatio || 1) * 100) + '%'].filter(Boolean).join(', '),
+                network: (navigator.onLine ? 'online' : 'offline') + (navigator.connection?.effectiveType ? ' (' + navigator.connection.effectiveType + ')' : ''),
+                stay: Math.round(performance.now() / 1000) + ' detik di halaman ini',
             });
             this.sending = false;
-            if (ok) { this.sent = true; this.note = ''; this.dropShot(); }
+            // Revisi 2026-12-07: the WhatsApp link is read from the component after sending, because a Blade if-block inside
+            // <template x-if> is never refreshed by Livewire (the urgent box never showed).
+            if (ok) { this.wa = $wire.urgent_url || ''; this.sent = true; this.note = ''; this.dropShot(); }
         },
     }"
     x-on:scroll.window.passive="scrolled()"
@@ -237,17 +244,17 @@
                 <span class="sk-ov-pop mx-auto grid size-12 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" class="size-6" /></span>
                 <p class="mt-2 font-display text-[15px] font-extrabold text-brand-ink">{{ __('Terkirim, makasih!') }}</p>
                 <p class="text-xs text-zinc-500">{{ __('Tim Skular akan cek secepatnya. Kalau sudah diperbaiki, kamu dapat :n Diamond.', ['n' => (int) config('coins.report_fixed_reward', 1)]) }}</p>
-                @if ($urgent_url)
-                    {{-- Revisi 2026-12-05: an urgent problem can go straight to the admin, naming this ticket. --}}
+                {{-- Revisi 2026-12-05: an urgent problem can go straight to the admin, naming this ticket. --}}
+                <template x-if="wa">
                     <div class="mt-4 rounded-2xl bg-leaf-soft p-3 text-start" data-test="quick-report-urgent">
                         <p class="font-display text-[13px] font-extrabold text-leaf-ink">{{ __('Urgent? Fiturnya bermasalah banget?') }}</p>
                         <p class="mt-0.5 text-[11px] text-leaf-ink/80">{{ __('Hubungi Admin langsung, pesannya sudah disiapkan.') }}</p>
-                        <a href="{{ $urgent_url }}" target="_blank" rel="noopener noreferrer" data-sfx="select"
+                        <a x-bind:href="wa" target="_blank" rel="noopener noreferrer" data-sfx="select"
                             class="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 font-display text-sm font-black text-white transition hover:brightness-110">
                             <x-icons.app-icon name="chat-bubble-left-right" class="size-4" />{{ __('Hubungi Admin via WhatsApp') }}
                         </a>
                     </div>
-                @endif
+                </template>
                 <button type="button" x-on:click="close()" class="mt-3 font-display text-xs font-extrabold text-zinc-500 hover:text-brand-ink" data-test="quick-report-close">{{ __('Tutup') }}</button>
             </div>
         </template>

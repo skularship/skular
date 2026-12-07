@@ -91,6 +91,12 @@ class QuickReport extends Component
             'Bagian yang dilihat' => $text('focus', 120),
             'Posisi scroll' => $text('scroll', 40),
             'Layar' => $text('screen', 40),
+            'Perangkat' => $text('device', 120),
+            'Jaringan' => $text('network', 40),
+            'Lama di halaman' => $text('stay', 40),
+            'Request gagal' => is_array($context['failed'] ?? null)
+                ? Str::limit(implode(' | ', array_map(fn (mixed $failed): string => Str::limit((string) (is_scalar($failed) ? $failed : ''), 120, ''), array_slice($context['failed'], -3))), 400, '')
+                : null,
             'Waktu (WIB)' => now()->setTimezone('Asia/Jakarta')->format('d M Y H:i'),
             'Error di browser' => is_array($context['errors'] ?? null)
                 ? Str::limit(implode(' | ', array_map(fn (mixed $error): string => Str::limit((string) (is_scalar($error) ? $error : ''), 200, ''), array_slice($context['errors'], -3))), 600, '')

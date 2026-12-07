@@ -285,9 +285,13 @@ const initRequestFeedback = () => {
             }
 
             preventDefault();
+            rememberFailedRequest(response.status);
             showRequestError(response.status);
         });
-        onFailure(() => showRequestError(0));
+        onFailure(() => {
+            rememberFailedRequest(0);
+            showRequestError(0);
+        });
     });
 };
 
@@ -300,6 +304,13 @@ if (typeof window.Livewire === 'undefined') {
 // Last browser errors for the "Laporkan" button (revisi 2026-12-05): kept in memory only, sent only when the mentee
 // sends a report (App\Livewire\Support\QuickReport).
 window.skularErrors = [];
+// Revisi 2026-12-07: the last failed server requests (status + page + time), also sent only with a report.
+window.skularFailedRequests = [];
+function rememberFailedRequest(status) {
+    const when = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false });
+    window.skularFailedRequests.push(`${status === 0 ? 'koneksi putus' : `HTTP ${status}`} di ${window.location.pathname} (${when} WIB)`);
+    window.skularFailedRequests = window.skularFailedRequests.slice(-5);
+}
 const rememberError = (message) => {
     window.skularErrors.push(String(message).slice(0, 200));
     window.skularErrors = window.skularErrors.slice(-5);
