@@ -161,11 +161,22 @@ class SupportTicketService implements SupportTicketServiceInterface
             return null;
         }
 
-        $message = __('Halo Admin Skular, saya :name. Laporanku #:id (":subject") cukup mendesak, boleh dibantu cepat? Makasih!', [
-            'name' => $user->name,
-            'id' => $ticket->id,
-            'subject' => Str::limit($ticket->subject, 80),
-        ]);
+        // Revisi 2026-12-07: a ready-to-send template with the ticket number, problem and page, so the admin can act at once.
+        $lines = [
+            __('Halo Admin Skular, saya :name. Ada masalah URGENT nih 🙏', ['name' => $user->name]),
+            '',
+            __('No. laporan: #:id', ['id' => $ticket->id]),
+            __('Masalah: :kind', ['kind' => $ticket->category->getLabel()]),
+            __('Judul: :subject', ['subject' => Str::limit($ticket->subject, 80)]),
+        ];
+
+        if (filled($ticket->page_url)) {
+            $lines[] = __('Halaman: :url', ['url' => $ticket->page_url]);
+        }
+
+        $lines[] = '';
+        $lines[] = __('Detail singkat: ');
+        $message = implode("\n", $lines);
 
         return 'https://wa.me/'.$number.'?text='.rawurlencode($message);
     }

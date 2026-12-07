@@ -10,6 +10,8 @@ use App\Enums\SupportTicketStatus;
 use App\Livewire\Support\QuickReport;
 use App\Models\SupportTicket;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
 it('shows the Laporkan button on app pages for signed-in mentees only', function (): void {
@@ -71,4 +73,40 @@ it('offers a WhatsApp link to the admin naming the ticket right after sending', 
 
     expect($component->get('urgent_url'))->toStartWith('https://wa.me/6281234567890?text=')
         ->and(rawurldecode((string) $component->get('urgent_url')))->toContain('#'.$ticket->id);
+});
+
+it('attaches a screenshot, keeps the page link on a www host and fills the urgent template', function (): void {
+    Storage::fake('local');
+    config(['services.support.whatsapp' => '6289604883024', 'app.url' => 'https://skularship.com']);
+    $user = User::factory()->profiled()->create();
+
+    $component = Livewire::actingAs($user)->test(QuickReport::class)
+        ->set('shot', UploadedFile::fake()->image('layar.png', 800, 600))
+        ->call('send', 'error', '', [
+            'url' => 'https://www.skularship.com/scholarships',
+            'referrer' => 'https://evil.example/x',
+            'title' => 'Beasiswa',
+            'focus' => 'Kartu beasiswa',
+        ])
+        ->assertReturned(true);
+
+    $ticket = SupportTicket::query()->sole();
+    $message = rawurldecode((string) $component->get('urgent_url'));
+
+    expect($ticket->page_url)->toBe('https://www.skularship.com/scholarships')
+        ->and($ticket->screenshot_path)->not->toBeNull()
+        ->and(Storage::disk('local')->exists((string) $ticket->screenshot_path))->toBeTrue()
+        ->and($ticket->description)->toContain('Kartu beasiswa')->not->toContain('evil.example')
+        ->and($component->get('shot'))->toBeNull()
+        ->and($message)->toContain('URGENT')->toContain('#'.$ticket->id)->toContain('https://www.skularship.com/scholarships');
+});
+
+it('drops a page link that points to another site', function (): void {
+    $user = User::factory()->profiled()->create();
+
+    Livewire::actingAs($user)->test(QuickReport::class)
+        ->call('send', 'other', 'x', ['url' => 'https://evil.example/kenali-diri'])
+        ->assertReturned(true);
+
+    expect(SupportTicket::query()->sole()->page_url)->toBeNull();
 });

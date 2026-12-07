@@ -12,6 +12,9 @@
         note: '',
         sent: false,
         sending: false,
+        shot: null,
+        shotBusy: false,
+        canCapture: !! (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
         last: window.scrollY,
         idle: null,
         hint: false,
@@ -61,6 +64,47 @@
             ['key' => 'confusing', 'label' => __('Terlalu ribet'), 'icon' => 'question-mark-circle'],
             ['key' => 'other', 'label' => __('Lainnya'), 'icon' => 'chat-bubble-left-ellipsis'],
         ]),
+        // Revisi 2026-12-07: a screenshot of this tab (browser screen share, the sheet hides itself first), a pasted
+        // image, or a picked file. Uploaded only when the report is sent.
+        async capture() {
+            if (this.shotBusy) { return; }
+            this.shotBusy = true;
+            const sheet = this.$refs.sheet;
+            let stream = null;
+            try {
+                stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'browser' }, audio: false, preferCurrentTab: true, selfBrowserSurface: 'include' });
+                sheet.style.visibility = 'hidden';
+                const video = document.createElement('video');
+                video.srcObject = stream; video.muted = true;
+                await video.play();
+                await new Promise((r) => setTimeout(r, 350));
+                const canvas = document.createElement('canvas');
+                const scale = Math.min(1, 1600 / (video.videoWidth || 1600));
+                canvas.width = Math.round(video.videoWidth * scale); canvas.height = Math.round(video.videoHeight * scale);
+                canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+                const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.85));
+                if (blob) { this.setShot(new File([blob], 'layar.jpg', { type: 'image/jpeg' })); }
+            } catch (e) {
+                // Cancelled or not allowed: the mentee can still paste or pick a file.
+            } finally {
+                stream && stream.getTracks().forEach((t) => t.stop());
+                sheet.style.visibility = '';
+                this.shotBusy = false;
+            }
+        },
+        setShot(file) {
+            if (! file || ! file.type.startsWith('image/')) { return; }
+            if (this.shot) { URL.revokeObjectURL(this.shot.url); }
+            this.shot = { file, url: URL.createObjectURL(file) };
+        },
+        pasted(event) {
+            const item = [...(event.clipboardData?.items || [])].find((i) => i.type.startsWith('image/'));
+            if (item) { this.setShot(item.getAsFile()); }
+        },
+        dropShot() {
+            if (this.shot) { URL.revokeObjectURL(this.shot.url); }
+            this.shot = null;
+        },
         close() {
             this.open = false;
             if (this.sent) { setTimeout(() => { this.sent = false; this.kind = '' }, 200); }
@@ -75,14 +119,23 @@
         async send() {
             if (! this.kind || this.sending) { return; }
             this.sending = true;
+            if (this.shot) {
+                try {
+                    await new Promise((resolve, reject) => $wire.upload('shot', this.shot.file, resolve, reject));
+                } catch (e) { /* send without the picture */ }
+            }
+            const focus = window.skularMentorFocus ? window.skularMentorFocus() : null;
             const ok = await $wire.send(this.kind, this.note, {
                 url: window.location.href,
                 title: document.title,
+                referrer: document.referrer,
+                focus: focus ? (focus.dataset.mentorLabel || focus.dataset.mentorFocus || '') : '',
+                scroll: Math.round(window.scrollY) + ' px dari ' + Math.round(document.documentElement.scrollHeight) + ' px',
                 screen: window.innerWidth + 'x' + window.innerHeight,
                 errors: (window.skularErrors || []).slice(-3),
             });
             this.sending = false;
-            if (ok) { this.sent = true; this.note = ''; }
+            if (ok) { this.sent = true; this.note = ''; this.dropShot(); }
         },
     }"
     x-on:scroll.window.passive="scrolled()"
@@ -102,6 +155,8 @@
         x-transition:leave="transition duration-150 ease-in"
         x-transition:leave-end="opacity-0 translate-y-2 scale-95"
         x-on:click.outside="close()"
+        x-on:paste="pasted($event)"
+        x-ref="sheet"
         class="pointer-events-auto w-[min(20rem,calc(100vw-2rem))] origin-bottom-right rounded-3xl border border-brand-line bg-white p-4 shadow-[0_28px_60px_-28px_rgb(27_27_24/0.5)]"
         role="dialog"
         aria-label="{{ __('Laporkan masalah') }}"
@@ -109,7 +164,7 @@
         <template x-if="! sent">
             <div>
                 <p class="font-display text-[15px] font-extrabold text-brand-ink">{{ __('Ada yang ganjal?') }}</p>
-                <p class="mt-0.5 text-xs text-zinc-500">{{ __('Pilih satu, sisanya sistem yang catat (halaman, layar, error).') }}</p>
+                <p class="mt-0.5 text-xs text-zinc-500">{{ __('Pilih satu, sisanya sistem yang catat.') }}</p>
 
                 <div class="mt-3 grid grid-cols-2 gap-2">
                     <template x-for="option in kinds" :key="option.key">
@@ -136,6 +191,30 @@
                     data-test="quick-report-note"
                 ></textarea>
 
+                {{-- Screenshot (revisi 2026-12-07). --}}
+                <div x-show="kind !== ''" x-cloak class="mt-2" data-test="quick-report-shot">
+                    <template x-if="shot">
+                        <div class="relative overflow-hidden rounded-2xl border-2 border-brand-line">
+                            <img x-bind:src="shot.url" alt="{{ __('Tangkapan layar') }}" class="max-h-32 w-full object-cover object-top">
+                            <button type="button" x-on:click="dropShot()" class="absolute end-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-white/95 text-zinc-600 shadow" aria-label="{{ __('Hapus tangkapan layar') }}"><x-icons.app-icon name="x-mark" class="size-4" /></button>
+                        </div>
+                    </template>
+                    <div x-show="! shot" class="flex gap-2">
+                        <button type="button" x-show="canCapture" x-on:click="capture()" x-bind:disabled="shotBusy" data-sfx="select"
+                            class="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-brand-line px-2 font-display text-[12px] font-extrabold text-zinc-600 hover:border-brand-teal/60 hover:text-brand-teal-deep" data-test="quick-report-capture">
+                            <x-icons.app-icon name="camera" class="size-4" />{{ __('Ambil layar') }}
+                        </button>
+                        <label class="inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-brand-line px-2 font-display text-[12px] font-extrabold text-zinc-600 hover:border-brand-teal/60 hover:text-brand-teal-deep">
+                            <x-icons.app-icon name="photo" class="size-4" />{{ __('Pilih gambar') }}
+                            <input type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" x-on:change="setShot($event.target.files[0]); $event.target.value = ''">
+                        </label>
+                    </div>
+                </div>
+
+                @error('shot')
+                    <p class="mt-2 text-xs font-semibold text-coral-ink" role="alert">{{ $message }}</p>
+                @enderror
+
                 @error('report')
                     <p class="mt-2 text-xs font-semibold text-coral-ink" role="alert">{{ $message }}</p>
                 @enderror
@@ -161,10 +240,11 @@
                 @if ($urgent_url)
                     {{-- Revisi 2026-12-05: an urgent problem can go straight to the admin, naming this ticket. --}}
                     <div class="mt-4 rounded-2xl bg-leaf-soft p-3 text-start" data-test="quick-report-urgent">
-                        <p class="font-display text-[13px] font-extrabold text-leaf-ink">{{ __('Mendesak dan mau cepat beres?') }}</p>
+                        <p class="font-display text-[13px] font-extrabold text-leaf-ink">{{ __('Urgent? Fiturnya bermasalah banget?') }}</p>
+                        <p class="mt-0.5 text-[11px] text-leaf-ink/80">{{ __('Hubungi Admin langsung, pesannya sudah disiapkan.') }}</p>
                         <a href="{{ $urgent_url }}" target="_blank" rel="noopener noreferrer" data-sfx="select"
                             class="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 font-display text-sm font-black text-white transition hover:brightness-110">
-                            <x-icons.app-icon name="chat-bubble-left-right" class="size-4" />{{ __('Chat Admin di WhatsApp') }}
+                            <x-icons.app-icon name="chat-bubble-left-right" class="size-4" />{{ __('Hubungi Admin via WhatsApp') }}
                         </a>
                     </div>
                 @endif

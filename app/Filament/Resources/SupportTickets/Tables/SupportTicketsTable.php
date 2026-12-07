@@ -89,11 +89,24 @@ class SupportTicketsTable
                                 TextEntry::make('subject')->label('Judul')->columnSpanFull(),
                                 TextEntry::make('category')->label('Jenis')->badge(),
                                 TextEntry::make('status')->label('Status')->badge(),
-                                TextEntry::make('description')->label('Penjelasan')->columnSpanFull(),
+                                // Revisi 2026-12-07: one click straight to the page the mentee reported.
                                 TextEntry::make('page_url')
-                                    ->label('Halaman')
+                                    ->label('Halaman bermasalah')
+                                    ->formatStateUsing(fn (?string $state): string => $state === null ? '—' : 'Buka halaman ↗ '.(parse_url($state, PHP_URL_PATH) ?: '/'))
                                     ->url(fn (SupportTicket $record): ?string => $record->page_url, shouldOpenInNewTab: true)
-                                    ->placeholder('—')
+                                    ->color('primary')
+                                    ->weight('bold')
+                                    ->placeholder('— (laporan lama, halaman tidak tercatat)')
+                                    ->columnSpanFull(),
+                                TextEntry::make('screenshot_path')
+                                    ->label('Tangkapan layar')
+                                    ->html()
+                                    ->formatStateUsing(fn (SupportTicket $record): string => self::screenshotHtml($record))
+                                    ->placeholder('— (tidak dilampirkan)')
+                                    ->columnSpanFull(),
+                                TextEntry::make('description')
+                                    ->label('Penjelasan & konteks')
+                                    ->extraAttributes(['style' => 'white-space: pre-line'])
                                     ->columnSpanFull(),
                                 TextEntry::make('user_agent')->label('Browser')->placeholder('—')->columnSpanFull(),
                             ]),
@@ -123,6 +136,28 @@ class SupportTicketsTable
                     self::statusAction('close', SupportTicketStatus::Closed, 'Tutup', 'heroicon-o-x-circle', 'gray'),
                 ])->label('Ubah status')->button(),
             ]);
+    }
+
+    /**
+     * Inline preview of the private screenshot (data URI, admin only), clickable to open full size.
+     *
+     * @param  SupportTicket  $record  The ticket.
+     * @return string Safe HTML, or a dash when the file is missing.
+     */
+    private static function screenshotHtml(SupportTicket $record): string
+    {
+        $path = (string) $record->screenshot_path;
+        $disk = Storage::disk('local');
+
+        if ($path === '' || ! $disk->exists($path)) {
+            return '—';
+        }
+
+        $mime = $disk->mimeType($path);
+        $mime = is_string($mime) && in_array($mime, ['image/png', 'image/jpeg', 'image/webp'], true) ? $mime : 'image/png';
+        $src = 'data:'.$mime.';base64,'.base64_encode((string) $disk->get($path));
+
+        return '<a href="'.e($src).'" target="_blank" rel="noopener"><img src="'.e($src).'" alt="Tangkapan layar laporan" style="max-height:28rem;width:100%;object-fit:contain;border-radius:12px;border:1px solid rgb(0 0 0 / .1)"></a>';
     }
 
     /**

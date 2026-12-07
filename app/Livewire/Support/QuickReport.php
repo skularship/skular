@@ -12,6 +12,8 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 /**
  * Floating "Laporkan" button on every app page (revisi 2026-12-05, Farhan): one tap opens a small sheet, the mentee
@@ -23,6 +25,14 @@ use Livewire\Component;
 class QuickReport extends Component
 {
     use CelebratesSmallWins;
+    use WithFileUploads;
+
+    /**
+     * Optional screenshot (revisi 2026-12-07): captured in the browser (screen share of this tab), pasted or picked.
+     *
+     * @var TemporaryUploadedFile|string|null
+     */
+    public $shot;
 
     /**
      * Chip keys shown to the mentee, mapped to ticket categories.
@@ -69,9 +79,19 @@ class QuickReport extends Component
         $title = Str::limit(trim((string) ($context['title'] ?? '')), 60, '');
         $note = Str::limit(trim($note), 1200, '');
 
+        $text = fn (string $key, int $max): ?string => is_scalar($context[$key] ?? null) ? Str::limit(trim((string) $context[$key]), $max, '') : null;
+        $url = $this->ownUrl($text('url', 2048));
+        $referrer = $this->ownUrl($text('referrer', 2048));
+
+        // Revisi 2026-12-07: richer context so the team sees exactly where and what the mentee was doing.
         $facts = array_filter([
             'Halaman' => $title,
-            'Layar' => is_string($context['screen'] ?? null) ? Str::limit($context['screen'], 40, '') : null,
+            'Alamat' => $url,
+            'Dari halaman' => $referrer,
+            'Bagian yang dilihat' => $text('focus', 120),
+            'Posisi scroll' => $text('scroll', 40),
+            'Layar' => $text('screen', 40),
+            'Waktu (WIB)' => now()->setTimezone('Asia/Jakarta')->format('d M Y H:i'),
             'Error di browser' => is_array($context['errors'] ?? null)
                 ? Str::limit(implode(' | ', array_map(fn (mixed $error): string => Str::limit((string) (is_scalar($error) ? $error : ''), 200, ''), array_slice($context['errors'], -3))), 600, '')
                 : null,
@@ -83,7 +103,12 @@ class QuickReport extends Component
             $lines[] = "- {$label}: {$value}";
         }
 
-        $url = is_string($context['url'] ?? null) ? $context['url'] : null;
+        $shot = null;
+
+        if ($this->shot instanceof TemporaryUploadedFile) {
+            $this->validate(['shot' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:'.SupportTicketServiceInterface::MAX_SCREENSHOT_KB]], [], ['shot' => __('tangkapan layar')]);
+            $shot = $this->shot;
+        }
 
         $tickets = app(SupportTicketServiceInterface::class);
 
@@ -92,19 +117,43 @@ class QuickReport extends Component
                 'category' => $category->value,
                 'subject' => Str::limit(__('Laporan cepat: :kind', ['kind' => $category->getLabel()]).($title !== '' ? ' · '.$title : ''), 150, ''),
                 'description' => implode("\n", $lines),
-                'page_url' => $url !== null && str_starts_with($url, (string) config('app.url')) ? $url : null,
-            ], null, request()->userAgent());
+                'page_url' => $url,
+            ], $shot, request()->userAgent());
         } catch (ValidationException $exception) {
             $this->addError('report', (string) collect($exception->errors())->flatten()->first());
 
             return false;
         }
 
+        $this->reset('shot');
         $this->resetErrorBag();
         $this->urgent_url = $tickets->urgentWhatsappUrl($user, $ticket);
         $this->smallWin(__('Makasih! Laporanmu sudah sampai ke tim.'));
 
         return true;
+    }
+
+    /**
+     * Keep a browser-sent address only when it points at this site (app.url or the host serving this request), so
+     * the admin link always opens a Skular page.
+     *
+     * @param  string|null  $url  Address from the browser (untrusted).
+     * @return string|null The address, or null when foreign or invalid.
+     */
+    private function ownUrl(?string $url): ?string
+    {
+        if ($url === null || ! preg_match('#^https?://#i', $url)) {
+            return null;
+        }
+
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        $own = array_filter([
+            strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST)),
+            strtolower(request()->getHost()),
+        ]);
+        $bare = fn (string $value): string => preg_replace('/^www\./', '', $value) ?? $value;
+
+        return in_array($bare($host), array_map($bare, $own), true) ? $url : null;
     }
 
     /**
