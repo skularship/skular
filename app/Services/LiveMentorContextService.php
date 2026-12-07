@@ -67,7 +67,7 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
                 $route === 'scholarships.show' => $this->scholarship($params),
                 str_starts_with($route, 'jalur.') => $this->track($user, $route, $params),
                 str_starts_with($route, 'journey.') || $route === 'profile.self' => $this->journeyPage($route, $params),
-                $route === 'dashboard' => $this->dashboard(),
+                $route === 'dashboard' => $this->dashboard($user),
                 $route === 'modules.show' => $this->module($params),
                 default => null,
             };
@@ -321,15 +321,25 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
     }
 
     /**
-     * The Daftar page: the whole path.
+     * The Daftar page: the path of the scholarship on the front card (Langkah v2), its steps in order with their state
+     * and the step to do now, so the mentor answers about this mentee's own path, not a generic one. No names.
      */
-    private function dashboard(): LiveMentorContextData
+    private function dashboard(User $user): LiveMentorContextData
     {
-        $legs = collect(array_keys((array) config('journey.path', [])))
-            ->map(fn (string $key): string => '- '.$this->legTitle($key).': '.(string) config("journey.path.{$key}.why", ''))
+        $applications = $user->scholarshipApplications()->with('scholarship')->get();
+        $shown = $applications->firstWhere('is_primary', true) ?? $applications->sortBy('id')->first();
+        $path = $this->journey->path($this->journey->snapshot($user), $shown instanceof ScholarshipApplication ? $shown : null);
+        $states = ['done' => 'selesai', 'current' => 'kerjakan sekarang', 'open' => 'bisa dibuka', 'locked' => 'terkunci'];
+
+        $legs = collect([...$path['intro'], ...$path['shared'], ...$path['special']])
+            ->map(fn (array $leg): string => '- '.$this->legTitle((string) $leg['key']).' ('.($states[(string) ($leg['state'] ?? '')] ?? 'bisa dibuka').'): '.(string) config('journey.path.'.$leg['key'].'.why', ''))
             ->implode("\n");
 
-        return new LiveMentorContextData('langkah', __('Daftar'), "Halaman Daftar: jalan persiapan beasiswa langkah demi langkah.\n{$legs}", 'dashboard');
+        $head = $shown instanceof ScholarshipApplication
+            ? 'Halaman Daftar: jalan persiapan beasiswa '.$shown->scholarship->scholarship_name.' ('.$applications->count().' beasiswa dipilih), urut tahapan seleksi aslinya. Bahan cerita (Kenali Diri) hanya alat bantu esai dan wawancara, bukan syarat.'
+            : 'Halaman Daftar: mentee belum memilih beasiswa. Langkah pertama: pilih beasiswa di menu Beasiswa.';
+
+        return new LiveMentorContextData('langkah', __('Daftar'), $head.($legs !== '' ? "\n{$legs}" : ''), 'dashboard');
     }
 
     /**

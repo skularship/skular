@@ -15,6 +15,8 @@ use App\Livewire\Mentor\LiveChat;
 use App\Models\CoinTransaction;
 use App\Models\LiveMentorFeedback;
 use App\Models\LiveMentorMessage;
+use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
 use App\Models\Subscription;
 use App\Models\Tryout;
 use App\Models\User;
@@ -217,4 +219,19 @@ test('a role mode adds its trusted role and the profile summary to the prompt', 
     LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<peran_sesi>')
         && str_contains($prompt->prompt, 'asesor/pewawancara')
         && str_contains($prompt->prompt, '<profil_mentee>'));
+});
+
+test('on Daftar the mentor sees this mentee path in order, not a generic one (Langkah v2)', function () {
+    $mentee = User::factory()->profiled()->create();
+    ScholarshipApplication::factory()->primary()->create([
+        'user_id' => $mentee->id,
+        'scholarship_id' => Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Konteks Uji'])->id,
+    ]);
+
+    $context = app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'dashboard', []);
+
+    expect($context->text)->toContain('Beasiswa Konteks Uji')
+        ->toContain('kerjakan sekarang')
+        ->toContain('Cek Kecocokanmu')
+        ->not->toContain($mentee->email);
 });
