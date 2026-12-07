@@ -18,6 +18,7 @@ use App\Http\Controllers\VaultDownloadController;
 use App\Livewire\Checklist\Show as ChecklistShow;
 use App\Livewire\Cv\Show as CvShow;
 use App\Livewire\Dashboard;
+use App\Livewire\DataHome;
 use App\Livewire\Events\Index as EventsIndex;
 use App\Livewire\Events\Show as EventShow;
 use App\Livewire\Faq\Index as FaqIndex;
@@ -136,6 +137,8 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('kenali-diri/langkah/{step}', JourneyStepOverview::class)->where('step', 'l2|l3a|l3b|l5')->name('journey.step');
         Route::livewire('kenali-diri/tanya/{key}', JourneyQuestion::class)->where('key', '[a-z_.]+')->name('journey.question');
         Route::livewire('profil-diri', JourneyProfilDiri::class)->name('profile.self');
+        // Rumah Data (Langkah v2): everything filled once and reused by every chosen scholarship.
+        Route::livewire('data-saya', DataHome::class)->name('data.home');
 
         // Jalur beasiswa per chosen scholarship: ticket, berkas, esai per blok, tes bahasa.
         Route::livewire('jalur/{application}', TrackShow::class)->name('jalur.show');

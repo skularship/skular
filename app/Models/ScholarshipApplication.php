@@ -38,6 +38,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $documents_confirmed_at When the mentee saved the AI berkas checklist (revisi 2026-12-06).
  * @property CarbonImmutable|null $requirements_read_at When the mentee checked the requirements and their match ("Cek Kecocokanmu", Langkah v2).
  * @property CarbonImmutable|null $exported_at When the mentee first copied/downloaded/printed the Paket Daftar.
+ * @property string|null $test_score Language test score the mentee wrote (Siapkan Skor Bahasamu), free text.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Scholarship $scholarship

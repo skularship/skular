@@ -698,6 +698,16 @@
             <x-actions.link-button :href="route('scholarships.index')" wire:navigate variant="outline" size="sm" class="mt-4 w-full justify-center">{{ $queue->isEmpty() ? __('Cari beasiswa') : __('Kelola pilihan') }}</x-actions.link-button>
         </section>
 
+        {{-- Rumah Data (Langkah v2): the data every pick reuses, one tap away. --}}
+        <a href="{{ route('data.home') }}" wire:navigate class="sk-card flex items-center gap-3 border border-brand-line bg-white p-4 transition hover:-translate-y-0.5" data-test="daftar-data-home">
+            <span class="sk-grad-ocean grid size-10 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="circle-stack" variant="s" class="size-5" /></span>
+            <span class="min-w-0 flex-1">
+                <span class="block font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Rumah Data') }}</span>
+                <span class="block truncate text-xs text-zinc-600">{{ __('Isi sekali, kepakai di semua beasiswa') }}</span>
+            </span>
+            <x-icons.app-icon name="chevron-right" class="size-4 text-zinc-400" />
+        </a>
+
         @if ($next_event)
             <a href="{{ route('events.show', $next_event) }}" wire:navigate class="sk-card sk-grad-mist block p-5 transition hover:-translate-y-0.5" data-test="dashboard-next-event">
                 <p class="font-display text-xs font-bold text-brand-teal-deep">{{ __('Acara berikutnya untukmu') }}</p>
