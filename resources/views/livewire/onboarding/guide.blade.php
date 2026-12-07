@@ -76,8 +76,8 @@
 
         <ul class="grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['academic-cap', __('Kamu bisa menyiapkan maksimal 5 beasiswa sekaligus, dengan satu beasiswa utama.')],
-                ['map', __('Lima langkah, terbuka berurutan.')],
+                ['academic-cap', __('Kamu bisa menyiapkan beberapa beasiswa sekaligus sesuai jatah paketmu, dengan satu beasiswa utama.')],
+                ['map', __('Jalan tiap beasiswa ikut tahapan aslinya.')],
                 ['pencil-square', __('Draf AI, kamu yang menulis akhirnya.')],
                 ['paper-airplane', __('Kamu submit sendiri di situs resmi.')],
                 ['shield-check', __('Progresmu aman.')],

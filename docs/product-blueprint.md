@@ -47,12 +47,12 @@ data) dijalankan tim lewat admin. Hal yang hari ini masih butuh developer adalah
 | Anak tangga | Siapa | Isi (arah) | Tujuan |
 |---|---|---|---|
 | **Publik** (tanpa akun) | Pengunjung | Landing, info beasiswa, FAQ, Profiling Kilat, legal | SEO dan akuisisi |
-| **Gratis** (akun) | Mentee baru | Profiling, rekomendasi (maks 5), Daftar modul, Kenali diri dasar, Jalur pencatat, 1 attempt Try Out, soal IQ tanpa skor | Aktivasi dan kebiasaan |
+| **Gratis** (akun) | Mentee baru | Profiling, rekomendasi (batas per paket: Gratis 2, Pro 7, Max 12), Daftar per beasiswa, Kenali diri dasar, Jalur pencatat, 1 attempt Try Out, soal IQ tanpa skor | Aktivasi dan kebiasaan |
 | **Pro** (langganan prepaid) | Mentee serius | Vault, checklist, reminder tak terbatas, live class + rekaman, pembahasan/mentor/teori Try Out, hasil IQ, kuota AI lebih besar | Pendapatan utama berulang |
 | **Add-on (koin)** | Gratis maupun Pro | Pembelian satuan untuk lonjakan kebutuhan | Pendapatan tambahan tanpa memaksa upgrade |
 
 ### Sudah ada
-`config/plans.php` (free/pro), `EntitlementServiceInterface::can()`, Midtrans Snap prepaid, referral 10%. **Koin belum ada.**
+`config/plans.php` (free/pro), `EntitlementServiceInterface::can()`, Midtrans Snap prepaid, referral 10%. **Koin sudah dibangun sebagai Diamond** (revisi 2026-12-06, AGENTS.md aturan 19); rancangan di bawah dipertahankan sebagai log.
 
 ### Rancangan koin (belum dibangun)
 - **Dompet sebagai buku besar:** tabel `coin_ledger` (user, delta +/-, reason, ref polymorphic, balance_after) dan `coin_packages` (diatur admin). Saldo hanya dihitung dari ledger, tidak pernah ditimpa. Gunakan `lockForUpdate` seperti kuota.
@@ -62,7 +62,7 @@ data) dijalankan tim lewat admin. Hal yang hari ini masih butuh developer adalah
   - Attempt Try Out ekstra.
   - Review esai oleh manusia/alumni (bila nanti ada).
   - Template berkas premium.
-  - Membuka satu jalur beasiswa ke-6 dan seterusnya: hanya bila aturan "maks 5" sudah diputuskan ulang, karena saat ini dilarang (aturan 6).
+  - Membuka satu jalur beasiswa ke-6 dan seterusnya: batas kini per paket (Gratis 2, Pro 7, Max 12, aturan 6) dan tidak dibuka dengan Diamond.
 - **Integrasi:** satu titik `EntitlementService::canSpend($user, $item)` sehingga kuota memakai urutan jatah gratis → jatah Pro → koin.
 - **Prasyarat sebelum rilis:** Kebijakan Pengembalian Dana dan S&K harus memuat koin (aturan 11: naikkan versi), dan halaman harga hanya mencantumkan yang sudah ada di kode.
 
@@ -172,7 +172,7 @@ Fitur/revisi:
 
 ### Keputusan yang masih menunggu Farhan
 - Harga dan nilai tukar koin, serta apakah koin bisa kedaluwarsa.
-- Apakah batas 5 beasiswa boleh dibuka dengan koin.
+- Apakah batas beasiswa per paket boleh dibuka dengan Diamond (saat ini tidak).
 - Fitur mana yang dipindah dari Pro ke koin, atau sebaliknya.
 - Vertikal ekspansi pertama setelah beasiswa.
 

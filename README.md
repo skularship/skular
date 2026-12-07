@@ -208,7 +208,7 @@ public/build/              # Aset Vite hasil build (DI-COMMIT)
 
 ### Aturan bisnis ringkas
 
-- **Maks 5 beasiswa per mentee** — `ScholarshipApplicationService::MAX_SELECTIONS`, dikunci dengan `lockForUpdate` di `select()`; duplikat dicegah unique index `(user_id, scholarship_id)`.
+- **Batas beasiswa per paket** (Gratis 2, Pro 7, Max 12, `config('plans.*.max_scholarships')`, tidak pernah melebihi `ScholarshipApplicationService::MAX_SELECTIONS` 12), dikunci dengan `lockForUpdate` di `select()`; duplikat dicegah unique index `(user_id, scholarship_id)`.
 - **Antrean beasiswa** diurutkan deadline terdekat; setelah jalur belajar satu beasiswa selesai, `ScholarshipPathService` membuka beasiswa berikutnya (idempoten).
 - **Tiga atribut modul berbeda:** `modules.type` (format penyajian, kolom lama), `modules.category` (`inti` / `template` / `perpustakaan`), `modules.content_status` (`draft` / `published`). Draf 404 di player dan tidak masuk jalur belajar; publikasi hanya lewat aksi Filament yang lolos `ModuleReadinessService`.
 - **Jalur belajar personal** = modul Inti + modul Template beasiswa yang sedang difokuskan. Progres Inti dibagi lintas beasiswa.

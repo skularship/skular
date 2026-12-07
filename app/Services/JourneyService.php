@@ -895,7 +895,7 @@ class JourneyService implements JourneyServiceInterface
         }
 
         if ($applications->isEmpty()) {
-            return ['title' => 'Pilih beasiswamu', 'note' => 'Pilih sampai 5 jalur dari rekomendasi.', 'url' => route('scholarships.index').'#rekomendasi', 'label' => 'Lihat rekomendasi', 'icon' => 'magnifying-glass'];
+            return ['title' => 'Pilih beasiswamu', 'note' => 'Pilih yang paling cocok dari rekomendasi.', 'url' => route('scholarships.index').'#rekomendasi', 'label' => 'Lihat rekomendasi', 'icon' => 'magnifying-glass'];
         }
 
         if ($snapshot->complete_count < $min) {

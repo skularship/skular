@@ -50,7 +50,7 @@ class Hub extends Component
                     // Langkah v2: one place for everything filled once and reused by every scholarship.
                     ['label' => __('Rumah Data'), 'note' => __('Isi sekali, kepakai di semua beasiswa'), 'url' => route('data.home'), 'icon' => 'circle-stack', 'grad' => 'sk-grad-ocean', 'test' => 'data-home'],
                     ['label' => __('Profil Diri'), 'note' => __('Jenjang, IPK, dan target studimu'), 'url' => route('profiling'), 'icon' => 'user-circle', 'grad' => 'sk-grad-sunrise', 'test' => 'profiling'],
-                    ['label' => __('Ringkasan ceritaku'), 'note' => __('Hasil lima langkah, siap dipakai di esai'), 'url' => route('profile.self'), 'icon' => 'book-open', 'grad' => 'sk-grad-coral', 'test' => 'profile-self'],
+                    ['label' => __('Ringkasan ceritaku'), 'note' => __('Bahan cerita buat esai dan wawancara'), 'url' => route('profile.self'), 'icon' => 'book-open', 'grad' => 'sk-grad-coral', 'test' => 'profile-self'],
                     ['label' => __('CV Saya'), 'note' => __('Data diri yang rapi dalam satu halaman'), 'url' => route('cv.show'), 'icon' => 'document-text', 'grad' => 'sk-grad-ocean', 'test' => 'cv'],
                 ],
             ],

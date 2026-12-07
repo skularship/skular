@@ -66,10 +66,10 @@ enum ProductTour: string implements HasLabel
     {
         return match ($this) {
             self::Landing => 'Intip apa aja yang ada di Skular dan cek kesiapanmu lewat Profiling Kilat sebelum daftar akun.',
-            self::Scholarships => 'Satu halaman: Pilihanku di atas, rekomendasi buatmu, lalu semua beasiswa. Centang sampai 5.',
+            self::Scholarships => 'Satu halaman: Pilihanku di atas, rekomendasi buatmu, lalu semua beasiswa. Centang sesuai jatah paketmu.',
             self::Profiling => 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan rencana studimu di halaman Profil Diri.',
-            self::Recommendation => 'Pilih maksimal 5 beasiswa yang paling pas, lalu tandai satu sebagai fokus utamamu.',
-            self::Dashboard => 'Satu jalan per beasiswa: tiga langkah cerita yang dipakai ulang, lalu langkah khusus beasiswa itu mulai dari berkas.',
+            self::Recommendation => 'Pilih beasiswa yang paling pas sesuai jatah paketmu, lalu tandai satu sebagai fokus utamamu.',
+            self::Dashboard => 'Satu jalan per beasiswa: cek kecocokan dan berkas, lalu tahapan seleksi beasiswa itu sesuai urutan aslinya.',
             self::KenaliDiri => 'Tulis 5 pengalaman dengan pola STAR+L, pilih jagoanmu, lalu temukan peta diri dan arahmu.',
             self::Roadmap => 'Cicil modul di fase aktif secara berurutan. Fase berikutnya auto kebuka begitu fase ini kelar.',
             self::Module => 'Pembukaan singkat, langsung Praktik ditemani contekan materi & feedback AI, Quick Question, lalu Checkpoint.',
