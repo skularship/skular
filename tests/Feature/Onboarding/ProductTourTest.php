@@ -105,7 +105,7 @@ test('the guide lists every stage of the journey in order', function () {
         ->assertOk()
         ->assertSeeInOrder(array_map(
             fn (ProductTour $tour): string => $tour->label(),
-            array_values(array_filter(ProductTour::cases(), fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module, ProductTour::Recommendation], true))),
+            array_values(array_filter(ProductTour::cases(), fn (ProductTour $tour): bool => ! in_array($tour, [ProductTour::Roadmap, ProductTour::Module, ProductTour::Recommendation, ProductTour::Pro], true))),
         ))
         ->assertDontSee(ProductTour::Roadmap->label())
         ->assertDontSee(ProductTour::Recommendation->label())

@@ -88,9 +88,16 @@ class NoticeService implements NoticeServiceInterface
 
         // The bell renders on every page (twice: phone header and desktop row), so the publish windows of active
         // notices are cached and counted in PHP; Notice::booted() forgets the cache on every save or delete.
-        $personal = Notice::query()->live()->where('user_id', $user->id)
-            ->when($user->notices_seen_at !== null, fn ($query) => $query->where('created_at', '>', $user->notices_seen_at))
-            ->count();
+        // Personal gift notices are counted once per request (memoised on the request), not once per bell.
+        $memo = 'skular.notices.personal.'.$user->id.'.'.($seen ?? 0);
+        $personal = request()->attributes->get($memo);
+
+        if (! is_int($personal)) {
+            $personal = Notice::query()->live()->where('user_id', $user->id)
+                ->when($user->notices_seen_at !== null, fn ($query) => $query->where('created_at', '>', $user->notices_seen_at))
+                ->count();
+            request()->attributes->set($memo, $personal);
+        }
 
         return $personal + collect($this->activeWindows())
             ->filter(fn (array $window): bool => ($window['start'] ?? $window['created']) <= $now

@@ -149,7 +149,7 @@ class AdminGrantService implements AdminGrantServiceInterface
      */
     public function applyPendingGrants(User $user): int
     {
-        if ($user->email_verified_at === null || ! is_string($user->email) || $user->email === '') {
+        if ($user->email_verified_at === null || $user->email === '') {
             return 0;
         }
 

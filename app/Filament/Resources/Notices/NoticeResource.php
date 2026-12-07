@@ -59,7 +59,7 @@ class NoticeResource extends Resource
      */
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->whereNull('user_id');
+        return Notice::query()->whereNull('user_id');
     }
 
     /**

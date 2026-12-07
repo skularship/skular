@@ -30,6 +30,8 @@ test('the admin panel renders with the draft badges in the navigation', function
 
     $this->actingAs($admin)
         ->get(FaseResource::getUrl('index'))
-        ->assertOk()
-        ->assertSee('Modul berstatus draf di dalam fase ini', false);
+        ->assertOk();
+
+    // The old curriculum resource is off the menu (shouldRegisterNavigation = false), so its badge is not rendered.
+    expect(FaseResource::getNavigationBadgeTooltip())->toStartWith('Modul berstatus draf di dalam fase ini');
 });

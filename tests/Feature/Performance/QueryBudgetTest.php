@@ -120,9 +120,10 @@ test('mentee hot pages stay within their query budget', function () {
     // answers, content overrides, XP total, streak and the main scholarship's
     // essay blocks. The old module curriculum is no longer read here.
     // Revisi 2026-12-05: +1 page view insert per page and, once per account, +1 first-touch source (behaviour tracking).
-    expect($dashboard['count'])->toBeLessThanOrEqual(20)
+    // Revisi 2026-12-07: +2 for Pro Terbatas gifts (personal notices in the bell, gift welcome check) on every page.
+    expect($dashboard['count'])->toBeLessThanOrEqual(22)
         ->and($module['count'])->toBeLessThanOrEqual(25)
-        ->and($catalog['count'])->toBeLessThanOrEqual(8);
+        ->and($catalog['count'])->toBeLessThanOrEqual(10);
 });
 
 test('progress overview reads the curriculum a bounded number of times', function () {

@@ -1,5 +1,7 @@
 <?php
 
+use App\Contracts\ScholarshipMatchingServiceInterface;
+use App\Data\UserProfileData;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
 use App\Livewire\Profiling\Wizard;
@@ -134,8 +136,10 @@ test('every single choice question renders one radio group bound to frontend sta
         ->assertSee('x-model="answers.cluster"', false)
         ->assertSee('type="radio"', false)
         ->assertSee('data-test="option-cluster-'.$cluster->id.'"', false)
-        ->assertDontSee('$wire.set', false)
         ->assertDontSee('wire:model="level"', false);
+
+    // The wizard itself never writes per answer (the page layout's Live Mentor may use $wire.set on its own).
+    Livewire::actingAs($user)->test(Wizard::class)->assertDontSeeHtml('$wire.set');
 });
 
 test('answering a question does not write anything to the profile', function () {
@@ -378,7 +382,7 @@ test('a scholarship outside the mentee semester range does not meet eligibility'
     $scholarship = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create(['min_semester' => 3, 'max_semester' => 6]);
     $user = User::factory()->create(['level' => EducationLevel::S1, 'current_semester' => 8, 'age' => 21]);
 
-    $match = app(App\Contracts\ScholarshipMatchingServiceInterface::class)->matchOne(App\Data\UserProfileData::fromUser($user), $scholarship);
+    $match = app(ScholarshipMatchingServiceInterface::class)->matchOne(UserProfileData::fromUser($user), $scholarship);
 
     expect($scholarship->semesterLabel())->toBe('semester 3-6')
         ->and($scholarship->acceptsSemester(4))->toBeTrue()
