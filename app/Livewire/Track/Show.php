@@ -9,6 +9,7 @@ use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Contracts\XpServiceInterface;
 use App\Data\JourneySnapshot;
+use App\Enums\ApplicationResult;
 use App\Enums\ApplicationStatus;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\ScholarshipApplication;
@@ -131,7 +132,8 @@ class Show extends Component
         $application = $this->application();
         $tracks = app(ScholarshipTrackServiceInterface::class);
         $snapshot = app(JourneyServiceInterface::class)->snapshot($user);
-        $berkas = $tracks->berkas($application, $snapshot->profile_complete);
+        // "Bukti prestasi" follows the story steps, which never gate the path (Langkah v2), so it is not counted.
+        $berkas = array_values(array_filter($tracks->berkas($application, $snapshot->profile_complete), fn (array $item): bool => $item['id'] !== 'prestasi'));
         $ready = count(array_filter($berkas, fn (array $item): bool => $item['status'] === 'siap'));
         $blocks = $tracks->essayBlocks($application);
         $essay_total = count((array) config('journey.essay.blocks', []));
@@ -158,8 +160,8 @@ class Show extends Component
             ['key' => 'berkas', 'title' => __('Checklist berkas'), 'note' => __('Sebagian terisi otomatis'), 'value' => $berkas === [] ? 0 : (int) round($ready / count($berkas) * 100), 'label' => $ready.'/'.count($berkas), 'tone' => 'brand', 'url' => route('jalur.berkas', $application), 'icon' => null],
             ['key' => 'esai', 'title' => __('Esai'), 'note' => __('Bahan dari Profil Diri'), 'value' => $essay_total === 0 ? 0 : (int) round($essay_done / $essay_total * 100), 'label' => $essay_done.'/'.$essay_total, 'tone' => 'teal', 'url' => route('jalur.esai', $application), 'icon' => null],
             ['key' => 'tes', 'title' => __('Tes bahasa'), 'note' => __('Jadwal mundur dari tenggat'), 'value' => filled($application->test_score) ? 100 : 15, 'label' => filled($application->test_score) ? 'OK' : '', 'tone' => 'leaf', 'url' => route('jalur.tes', $application), 'icon' => 'clock'],
-            // Langkah v2: never locked; the question page keeps its own Arah prerequisite with a solution link.
-            ['key' => 'wawancara', 'title' => __('Latihan wawancara'), 'note' => __('Pakai cerita jagoanmu'), 'value' => $this->interviewPercent($snapshot), 'label' => $this->interviewPercent($snapshot) > 0 ? $this->interviewPercent($snapshot).'%' : '', 'tone' => 'brand', 'url' => $snapshot->l3a_done ? route('journey.question', ['key' => 'wawancara.perkenalan']) : route('journey.step', ['step' => 'l5']), 'icon' => null],
+            // Langkah v2: never locked; only AI help per question keeps its prerequisites (with solution links).
+            ['key' => 'wawancara', 'title' => __('Latihan wawancara'), 'note' => __('Pakai cerita jagoanmu'), 'value' => $this->interviewPercent($snapshot), 'label' => $this->interviewPercent($snapshot) > 0 ? $this->interviewPercent($snapshot).'%' : '', 'tone' => 'brand', 'url' => route('journey.step', ['step' => 'l5']), 'icon' => null],
         ];
 
         // Only the selection steps this scholarship asks for (scholarships.requires_* or a written stage of that
@@ -194,7 +196,8 @@ class Show extends Component
             'ready_to_submit' => $berkas !== [] && $ready === count($berkas),
             // Revisi 2026-12-06: "Aku sudah submit" is always open; missing berkas is only a suggestion.
             'berkas_left' => max(0, count($berkas) - $ready),
-            'passed' => ($results[end($stages) ?: ''] ?? '') === 'lolos',
+            // The stored final result wins, so a stage list that changed later never hides an acceptance (aturan 9).
+            'passed' => $application->result === ApplicationResult::Accepted || ($results[end($stages) ?: ''] ?? '') === 'lolos',
             'failed' => in_array('tidak', $results, true),
             ...$this->nextStep($application, $steps),
             'is_pro' => app(EntitlementServiceInterface::class)->can($user, 'checklist'),

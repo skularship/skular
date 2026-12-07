@@ -128,7 +128,9 @@ class JourneyService implements JourneyServiceInterface
                 'l2' => $l1_done,
                 'l3a' => $l2_done,
                 'l3b' => $l3a_done,
-                'l5' => $l3a_done,
+                // Langkah v2: interview practice is a selection stage, never gated by the story steps; writing an
+                // answer yourself stays free and open, only AI help per question keeps its prerequisites.
+                'l5' => true,
             ],
             step_progress: $step_progress,
             l1_done: $l1_done,
@@ -602,8 +604,9 @@ class JourneyService implements JourneyServiceInterface
      * scholarship's own selection stages and nothing else. The story steps (Kenali Diri) no longer sit on the path
      * or lock anything; they are a helper inside the essay and interview steps ("story" in the result). Stages
      * follow the order of the scholarship's `scholarship_steps` when the team or the AI research wrote them; the
-     * `requires_*` flags are the fallback. Every leg is open because deadlines do not wait; the interview
-     * questions keep their own Arah prerequisite with a solution link on their page.
+     * `requires_*` flags are the fallback. Every leg is open because deadlines do not wait; only AI help on a
+     * question keeps its prerequisites (with solution links). "Siapkan Tahap Lainnya" (LGD, psikotes, ...) happens
+     * after submitting, so it is never the current leg.
      *
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  ScholarshipApplication|null  $application  The scholarship the path is for (with scholarship loaded), or null.
@@ -753,9 +756,10 @@ class JourneyService implements JourneyServiceInterface
                 $selection[] = $this->leg('wawancara', min(100, $percent(['l5'])), $resume(['l5'], route('profile.self')), true, null, true);
             }
 
-            // Other written stages (LGD, psikotes, ...): one leg listing them; done once the final result is reported.
+            // Other written stages (LGD, psikotes, ...): one leg listing them. They happen after submitting, so the leg
+            // is done once the mentee submitted and it is never the "current" step that holds the path back.
             if (isset($stages['lainnya'])) {
-                $selection[] = $this->leg('lainnya', $application->status === ApplicationStatus::ResultReported ? 100 : 0, route('jalur.show', $application), true, null, false);
+                $selection[] = $this->leg('lainnya', in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true) ? 100 : 0, route('jalur.show', $application), true, null, false);
             }
 
             // The scholarship's own order when it is known; stages without a position keep the default order after them.
@@ -807,6 +811,7 @@ class JourneyService implements JourneyServiceInterface
                 $state = match (true) {
                     $leg['progress'] >= 100 => 'done',
                     ! $leg['open'] => 'locked',
+                    $leg['key'] === 'lainnya' => 'open',
                     ! $has_current => 'current',
                     default => 'open',
                 };

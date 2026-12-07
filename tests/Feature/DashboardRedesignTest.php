@@ -186,7 +186,9 @@ test('other written stages (LGD, psikotes) get their own step in the scholarship
     $journey = app(JourneyServiceInterface::class);
     $path = $journey->path($journey->snapshot($this->mentee), $application);
 
-    expect(array_column($path['special'], 'key'))->toBe(['esai', 'lainnya', 'wawancara', 'export', 'kirim']);
+    expect(array_column($path['special'], 'key'))->toBe(['esai', 'lainnya', 'wawancara', 'export', 'kirim'])
+        // It happens after submitting, so it never holds "Langkah hari ini" back.
+        ->and(collect($path['special'])->firstWhere('key', 'lainnya')['state'])->not->toBe('current');
 
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
         ->assertSeeHtml('data-test="own-steps-lainnya"')
@@ -288,11 +290,16 @@ test('a stage written for the scholarship shows even when its flag is off', func
     expect(array_column($path['special'], 'key'))->toBe(['wawancara', 'esai', 'export', 'kirim']);
 });
 
-test('the wawancara questions stay locked until Arah is answered', function () {
+test('interview practice is open without the story steps (Langkah v2)', function () {
     $this->actingAs($this->mentee)
         ->get(route('journey.question', ['key' => 'wawancara.kelemahan']))
         ->assertOk()
-        ->assertSeeHtml('data-test="step-locked"');
+        ->assertDontSeeHtml('data-test="step-locked"');
+
+    $this->actingAs($this->mentee)
+        ->get(route('journey.step', ['step' => 'l5']))
+        ->assertOk()
+        ->assertSeeHtml('data-test="step-overview-start"');
 });
 
 test('the old module curriculum is gone from Daftar and its pages send mentees back', function () {

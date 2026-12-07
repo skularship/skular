@@ -129,7 +129,9 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
         $summaries = [];
 
         foreach ($this->berkasFor($user, $applications, $profile_complete) as $id => $row) {
-            $documents = array_filter($row['items'], fn (array $item): bool => $item['type'] !== 'khusus');
+            // Langkah v2: "Bukti prestasi" follows the story steps, which never gate the path, so it is shown as a
+            // helper but never holds the Berkas step back.
+            $documents = array_filter($row['items'], fn (array $item): bool => $item['type'] !== 'khusus' && $item['id'] !== 'prestasi');
             $ready = count(array_filter($documents, fn (array $item): bool => $item['status'] === 'siap'));
             $percent = $documents === [] ? 0 : (int) floor($ready / count($documents) * 100);
 
@@ -530,6 +532,11 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             throw ValidationException::withMessages([
                 'result' => 'Konfirmasi dulu bahwa kamu sudah mendaftar di situs resmi sebelum melaporkan hasilnya.',
             ]);
+        }
+
+        // An acceptance is final: a stage list that changed later must never turn it into a rejection (aturan 9).
+        if ($application->result === ApplicationResult::Accepted) {
+            throw ValidationException::withMessages(['result' => 'Hasil akhirmu sudah tercatat lolos.']);
         }
 
         DB::transaction(function () use ($user, $application, $stage, $outcome, $stages): void {

@@ -203,10 +203,10 @@
         @if ($application)
             <div class="flex flex-wrap items-center gap-3 border-t border-brand-line pt-4" data-test="requirements-read">
                 @if ($application->requirements_read_at)
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 font-display text-sm font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" variant="s" class="size-4" />{{ __('Syarat sudah kamu baca') }}</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 font-display text-sm font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" variant="s" class="size-4" />{{ __('Kecocokan sudah dicek') }}</span>
                     <a href="#checklist-berkas" class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lanjut ke berkas') }}</a>
                 @else
-                    <x-actions.button type="button" wire:click="markRequirementsRead" icon="check" data-sfx="check" data-test="requirements-read-button">{{ __('Oke, aku sudah baca syaratnya') }}</x-actions.button>
+                    <x-actions.button type="button" wire:click="markRequirementsRead" icon="check" data-sfx="check" data-test="requirements-read-button">{{ __('Oke, syaratnya sudah kucek') }}</x-actions.button>
                 @endif
             </div>
         @endif
@@ -353,7 +353,7 @@
     @else
         <div class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="match-need-profile">
             <p class="text-sm text-zinc-600">{{ __('Lengkapi Profil Diri dulu biar kecocokanmu bisa dicek.') }}</p>
-            <x-actions.link-button :href="route('profile.self')" wire:navigate variant="outline" iconTrailing="arrow-right">{{ __('Lengkapi profil') }}</x-actions.link-button>
+            <x-actions.link-button :href="route('profiling')" wire:navigate variant="outline" iconTrailing="arrow-right">{{ __('Lengkapi profil') }}</x-actions.link-button>
         </div>
     @endif
 

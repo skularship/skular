@@ -509,9 +509,10 @@ return [
     ],
 
     /*
-    | The Daftar path (revisi 2026-12-04 malam). Langkah 1-3 ("cerita", "nyambung", "mimpi") are shared by every
-    | scholarship that asks for an essay/motlet or an interview; the rest is per scholarship and only shown when the
-    | scholarship needs it (scholarships.requires_*). Revisi 2026-12-05: every text is short and casual; "example"
+    | The Daftar path (revisi 2026-12-04 malam, Langkah v2 2026-12-07). Each scholarship's path is its own stages:
+    | "syarat" (Cek Kecocokanmu), "berkas", then esai/tes/wawancara/lainnya in the scholarship's real order
+    | (scholarship_steps, scholarships.requires_* as fallback), "export" and "kirim". "cerita", "nyambung" and "mimpi"
+    | are the story material, a helper inside the essay and interview sheets that never gates the path. Revisi 2026-12-05: every text is short and casual; "example"
     | is a filled, good result the mentee can copy the shape of (shown instead of long explanations), "why",
     | "inside" and "result" stay folded until tapped. Admin Product can override every text in place
     | (ui:langkah.{key}.{field}).

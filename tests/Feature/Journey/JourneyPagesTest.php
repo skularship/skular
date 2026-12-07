@@ -2,6 +2,7 @@
 
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
+use App\Enums\ApplicationResult;
 use App\Enums\ApplicationStatus;
 use App\Enums\EducationLevel;
 use App\Livewire\Journey\Index;
@@ -13,6 +14,7 @@ use App\Models\ScholarshipApplication;
 use App\Models\ScholarshipStep;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
 /**
@@ -102,6 +104,24 @@ test('the result ticket lists the scholarship own stages and keeps an older repo
     $tracks->reportStage($user, $application, 'Diskusi kelompok (LGD)', 'lolos');
 
     expect($tracks->stageResults($application))->toMatchArray(['Administrasi' => 'lolos', 'Diskusi kelompok (LGD)' => 'lolos']);
+});
+
+test('an acceptance stays final when the scholarship stages change later', function () {
+    $user = journeyMentee();
+    $scholarship = Scholarship::factory()->create();
+    $application = ScholarshipApplication::factory()->for($user)->for($scholarship)->create(['is_primary' => true, 'status' => ApplicationStatus::Submitted]);
+    $tracks = app(ScholarshipTrackServiceInterface::class);
+
+    $tracks->reportStage($user, $application, 'Pengumuman', 'lolos');
+    expect($application->fresh()->result)->toBe(ApplicationResult::Accepted);
+
+    // The AI research later writes the scholarship's own stages.
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'wawancara', 'title' => 'Wawancara panel', 'source' => ScholarshipStep::SOURCE_AI]);
+
+    expect(fn () => $tracks->reportStage($user, $application->fresh(), 'Wawancara panel', 'tidak'))->toThrow(ValidationException::class)
+        ->and($application->fresh()->result)->toBe(ApplicationResult::Accepted);
+
+    $this->actingAs($user)->get(route('jalur.show', $application))->assertOk()->assertSee('Selamat, kamu lolos');
 });
 
 test('a mentee removes an experience from the list without losing the row, and jagoan close the gap', function () {

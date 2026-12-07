@@ -52,10 +52,11 @@
         </div>
     </section>
 
-    @if (! $snapshot->profile_complete)
+    {{-- Langkah v2: only for scholarships with an essay or interview; the story never gates the path. --}}
+    @if (! $snapshot->profile_complete && $scholarship->needsStory())
         <div class="flex items-center gap-3 rounded-[22px] bg-honey-soft p-4">
             <x-icons.app-icon name="information-circle" class="size-[18px] text-honey" />
-            <p class="flex-1 font-display text-sm font-bold text-honey-ink">{{ __('Esai dan berkas prestasi diambil dari Profil Diri') }}</p>
+            <p class="flex-1 font-display text-sm font-bold text-honey-ink">{{ __('Bahan esai dan wawancara diambil dari ceritamu') }}</p>
             <x-actions.link-button size="xs" variant="outline" :href="route('profile.self')" wire:navigate>{{ __('Cek') }}</x-actions.link-button>
         </div>
     @endif
@@ -140,7 +141,7 @@
                                 <span class="font-display text-sm font-bold">{{ $stage }}</span>
                                 @if (isset($results[$stage]))
                                     <x-ui.pill :variant="$results[$stage] === 'lolos' ? 'leaf' : 'white'">{{ $results[$stage] === 'lolos' ? __('Lolos') : __('Belum') }}</x-ui.pill>
-                                @elseif (! $failed)
+                                @elseif (! $failed && ! $passed)
                                     <span class="flex gap-1">
                                         <button type="button" wire:click="report(@js($stage), 'lolos')" class="h-8 rounded-lg bg-leaf px-2.5 font-display text-xs font-bold text-white" data-sfx="none">{{ __('Lolos') }}</button>
                                         <button type="button" wire:click="report(@js($stage), 'tidak')" class="h-8 rounded-lg bg-white/15 px-2.5 font-display text-xs font-bold" data-sfx="none">{{ __('Belum') }}</button>

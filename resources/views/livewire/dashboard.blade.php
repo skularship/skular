@@ -1,14 +1,13 @@
-{{-- "Daftar" (App\Livewire\Dashboard), Duolingo style (revisi 2026-12-05).
-     1. "Lagi kamu kejar": ONE stacked card of the main scholarship (benefit, deadline, progress) with the other picks
-        peeking behind it; up/down (or a vertical swipe) goes to the previous/next scholarship.
-     2. The path of that scholarship (JourneyService::path(), Langkah v2: Cek Kecocokan with the real match in its sheet,
-        berkas, then its own stages in order; the story material is a helper in the essay/interview sheets). Older note:
-        the shared story steps (only when the scholarship asks
-        for an essay/motlet or interview), a cloud divider, then only the selection steps it needs. Only the first
-        locked step of each zone is drawn; the rest fold into one "+N langkah" stub. A "Hanya informasi" scholarship
-        without special steps shows a waiting card while the AI studies it. Nodes open a sheet that leads with a
-        filled example ("Contoh hasil"); locked nodes show a visual teaser under a cloud.
-     3. A slim side column (streak/XP/level, next event, Pro).
+{{-- "Daftar" (App\Livewire\Dashboard), Duolingo style (revisi 2026-12-05, Langkah v2 2026-12-07).
+     1. "Lagi kamu kejar": ONE stacked card of the shown scholarship (benefit, deadline, progress) with the other picks
+        peeking behind it; up/down (or a vertical swipe) goes to the previous/next scholarship. "Langkah hari ini" on it
+        opens the current step's sheet.
+     2. The path of that scholarship (JourneyService::path()): Cek Kecocokanmu with the real match in its sheet, berkas,
+        a cloud divider, then its own selection stages in their real order (Siapkan Tahap Lainnya is info only), Paket
+        Daftar and Kirim. Every step is open; the story material is a helper in the essay/interview sheets. Nodes open a
+        sheet that leads with a filled example ("Contoh hasil"). A "Hanya informasi" scholarship without special steps
+        shows a waiting card while the AI studies it.
+     3. A slim side column: every pick with its progress and next step, Rumah Data, next event, Pro.
      Every copy line is editable by Admin Product (<x-edit.text>, "ui:daftar.*" and "ui:langkah.{key}.*"). --}}
 @php
     $first_name = \Illuminate\Support\Str::before($user->name, ' ');
@@ -71,6 +70,9 @@
     $has_stub = collect($legs)->contains(fn (array $leg): bool => $leg['stub'] ?? false);
     // "Langkah hari ini" (Langkah v2): the one step to do now, opened from the stacked card.
     $today_leg = collect($legs)->first(fn (array $leg): bool => ! ($leg['stub'] ?? false) && $leg['state'] === 'current');
+    // Step titles edited by Admin Product (ui:langkah.{key}.title) win here too, like on the path nodes.
+    $content_overrides = app(\App\Contracts\ContentOverrideServiceInterface::class);
+    $leg_title = fn (array $leg): string => $content_overrides->get('ui:langkah.'.$leg['key'].'.title', (string) $leg['title']);
     $intro_count = count($intro_legs);
     $intro_gap = $intro_count > 0 && $shared_legs !== [] ? 64 : 0;
     $shared_count = $intro_count + count($shared_legs);
@@ -124,14 +126,15 @@
                 default => 3,
             };
         @endphp
-        <div x-data="{ open: localStorage.getItem('skular.how.folded') !== '1' }" class="mb-4" data-test="how-panel">
+        {{-- Minimize by default: open only before the first pick or when the mentee opened it; "Langkah hari ini" leads. --}}
+        <div x-data="{ open: localStorage.getItem('skular.how.folded') !== '1' && (localStorage.getItem('skular.how.open') === '1' || @js($primary === null)) }" class="mb-4" data-test="how-panel">
             <section x-show="open" x-cloak x-transition.opacity class="sk-card relative border-2 border-brand-line bg-white p-5 sm:p-6">
-                <button type="button" x-on:click="open = false; localStorage.setItem('skular.how.folded', '1')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
+                <button type="button" x-on:click="open = false; localStorage.setItem('skular.how.folded', '1'); localStorage.removeItem('skular.how.open')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
                     <x-icons.app-icon name="chevron-up" class="size-5" />
                 </button>
                 <x-guide.how-it-works :current="$how_step" />
             </section>
-            <button type="button" x-show="! open" x-cloak x-on:click="open = true; localStorage.removeItem('skular.how.folded')" class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-brand-teal-deep hover:border-brand-teal/50" data-sfx="select" data-test="how-open">
+            <button type="button" x-show="! open" x-cloak x-on:click="open = true; localStorage.removeItem('skular.how.folded'); localStorage.setItem('skular.how.open', '1')" class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-brand-teal-deep hover:border-brand-teal/50" data-sfx="select" data-test="how-open">
                 <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar pakai Skular') }}
             </button>
         </div>
@@ -268,7 +271,7 @@
                                 <span class="sk-grad-sunrise grid size-10 shrink-0 place-items-center rounded-xl"><x-icons.app-icon :name="$today_leg['icon']" class="size-5" /></span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-display text-xs font-bold text-zinc-500">{{ __('Langkah hari ini') }}</span>
-                                    <span class="block truncate font-display text-[0.9375rem] font-extrabold">{{ $today_leg['title'] }}</span>
+                                    <span class="block truncate font-display text-[0.9375rem] font-extrabold">{{ $leg_title($today_leg) }}</span>
                                 </span>
                                 <x-icons.app-icon name="arrow-right" class="size-5 text-brand-teal-deep" />
                             </button>
@@ -547,10 +550,7 @@
                                                     @endforeach
                                                 </ul>
                                                 <div class="mt-3 flex flex-wrap gap-2">
-                                                    <a href="{{ route('profile.self') }}" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Datamu salah? Perbarui Profil Diri') }}</a>
-                                                    @if ($match->tier === \App\Enums\MatchTier::Low)
-                                                        <a href="{{ route('scholarships.index', ['cocokkan' => 1]) }}#rekomendasi" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-find-better">{{ __('Carikan yang lebih cocok') }}</a>
-                                                    @endif
+                                                    <a href="{{ route('profiling') }}" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-fix-profile">{{ __('Datamu salah? Perbarui Profil Diri') }}</a>
                                                 </div>
                                             @endif
                                         @elseif ($can_match)
@@ -558,7 +558,7 @@
                                             <a href="{{ route('scholarships.index', ['cocokkan' => 1]) }}#rekomendasi" wire:navigate class="mt-2 inline-block font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-find-better">{{ __('Carikan yang lebih cocok') }}</a>
                                         @else
                                             <p class="text-sm text-zinc-700">{{ __('Lengkapi Profil Diri dulu biar kecocokanmu bisa dicek.') }}</p>
-                                            <a href="{{ route('profile.self') }}" wire:navigate class="mt-2 inline-block font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-need-profile">{{ __('Lengkapi profil') }}</a>
+                                            <a href="{{ route('profiling') }}" wire:navigate class="mt-2 inline-block font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-need-profile">{{ __('Lengkapi profil') }}</a>
                                         @endif
 
                                         @if (filled($scholarship?->benefitLine()))
@@ -609,7 +609,13 @@
 
                                 <x-journey.why :step="$leg['key']" class="mt-4" />
 
-                                @if ($leg['key'] === 'syarat' && $primary !== null && $leg['state'] !== 'done' && $match)
+                                @if ($leg['key'] === 'syarat' && $primary !== null && $leg['state'] !== 'done' && $match && $match->tier === \App\Enums\MatchTier::Low)
+                                    {{-- "Tepat" first: a low match leads with the fix; carrying on stays one small tap away. --}}
+                                    <x-actions.link-button :href="route('scholarships.index', ['cocokkan' => 1]).'#rekomendasi'" wire:navigate size="lg" icon="sparkles" class="mt-5 w-full justify-center" data-sfx="next" data-test="sheet-find-better">
+                                        {{ __('Carikan yang lebih cocok') }}
+                                    </x-actions.link-button>
+                                    <button type="button" wire:click="confirmRequirements({{ $primary->id }})" x-on:click="sheet = null" class="mt-3 block w-full text-center font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-sfx="check" data-test="sheet-confirm-syarat">{{ __('Tetap lanjut di beasiswa ini') }}</button>
+                                @elseif ($leg['key'] === 'syarat' && $primary !== null && $leg['state'] !== 'done' && $match)
                                     {{-- Langkah v2: the match is already here, so finishing the step needs no page hop. --}}
                                     <x-actions.button type="button" wire:click="confirmRequirements({{ $primary->id }})" x-on:click="sheet = null" size="lg" icon="check" class="mt-5 w-full justify-center" data-sfx="check" data-test="sheet-confirm-syarat">
                                         {{ __('Sip, lanjut siapin berkas') }}
@@ -675,7 +681,7 @@
                                     <span class="min-w-0 truncate font-display text-sm font-extrabold text-brand-ink">{{ $pick->scholarship?->scholarship_name }}</span>
                                     @if ($pick_days !== null)
                                         <span @class(['num shrink-0 rounded-full px-2 py-0.5 font-display text-[0.6875rem] font-black', 'bg-coral-soft text-coral-ink' => $pick_days <= 7, 'bg-brand-cream text-zinc-600' => $pick_days > 7])>
-                                            {{ $pick_days > 0 ? __(':count hr', ['count' => $pick_days]) : __('tutup') }}
+                                            {{ $pick_days > 0 ? __(':count hari', ['count' => $pick_days]) : __('tutup') }}
                                         </span>
                                     @endif
                                 </span>
@@ -683,7 +689,7 @@
                                     <x-ui.cute-progress :value="$pick_path['percent']" size="sm" class="mt-1.5" :label="__('Progres :name', ['name' => $pick->scholarship?->scholarship_name])" />
                                 @endif
                                 <span class="mt-1 block truncate text-xs text-zinc-600">
-                                    {{ $pick_next ? __('Berikutnya: :step', ['step' => $pick_next['title']]) : __('Semua langkah beres') }}
+                                    {{ $pick_next ? __('Berikutnya: :step', ['step' => $leg_title($pick_next)]) : __('Semua langkah beres') }}
                                 </span>
                             </button>
                         </li>

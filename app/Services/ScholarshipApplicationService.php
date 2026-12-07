@@ -329,7 +329,11 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
      * Finish the "Cek Kecocokan" step (Langkah v2): the mentee saw the requirements and their match. The first call
      * counts, later calls change nothing.
      *
+     * @param  User  $user  The mentee; must own the application.
+     * @param  ScholarshipApplication  $application  The picked scholarship.
      * @return bool True when this call finished the step.
+     *
+     * @throws AuthorizationException When the application belongs to another mentee.
      */
     public function markRequirementsChecked(User $user, ScholarshipApplication $application): bool
     {

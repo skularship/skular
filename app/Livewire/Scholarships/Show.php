@@ -243,8 +243,8 @@ class Show extends Component
     }
 
     /**
-     * "Aku sudah baca syaratnya": finishes the "Cek Kecocokan" step of this scholarship's path (Langkah v2) for a
-     * mentee without a finished profile. Only for a scholarship the mentee picked; the first tap counts.
+     * "Oke, syaratnya sudah kucek": finishes the "Cek Kecocokan" step of this scholarship's path (Langkah v2). Only
+     * for a scholarship the mentee picked; the first tap counts.
      */
     public function markRequirementsRead(ScholarshipApplicationServiceInterface $application_service): void
     {
