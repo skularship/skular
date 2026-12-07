@@ -3,7 +3,6 @@
 use App\Enums\AdminRole;
 use App\Filament\Widgets\StatsOverview;
 use App\Filament\Widgets\WeeklyInsight;
-use App\Models\JourneyExperience;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
@@ -79,13 +78,20 @@ test('the dashboard opens with the weekly summary and leaves the module-era card
 test('the weekly summary names the step where most new mentees stop', function () {
     $mentees = User::factory()->profiled()->count(4)->create();
     $picker = $mentees->first();
-    ScholarshipApplication::factory()->for($picker)->create(['submitted_at' => now()]);
-    JourneyExperience::factory()->for($picker)->champion()->create();
+    ScholarshipApplication::factory()->for($picker)->create([
+        'requirements_read_at' => now(),
+        'documents_confirmed_at' => now(),
+        'exported_at' => now(),
+        'submitted_at' => now(),
+    ]);
 
     Livewire::actingAs(insightAdmin())
         ->test(WeeklyInsight::class)
         ->assertSee('4 pendaftar baru minggu ini')
         ->assertSee('"Profiling selesai" → "Pilih beasiswa": hanya 25% yang lanjut.')
+        ->assertSee('Cek kecocokan')
+        ->assertSee('Ambil Paket Daftar')
+        ->assertDontSee('Pilih jagoan')
         ->assertSeeHtml('data-test="path-bottleneck"')
         ->assertSee('Mentee aktif')
         ->assertDontSee('Pendapatan')

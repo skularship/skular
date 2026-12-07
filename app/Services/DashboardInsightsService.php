@@ -6,7 +6,6 @@ use App\Contracts\DashboardInsightsServiceInterface;
 use App\Enums\AdminRole;
 use App\Enums\ApplicationStatus;
 use App\Enums\OrderStatus;
-use App\Models\JourneyExperience;
 use App\Models\Order;
 use App\Models\PageView;
 use App\Models\ScholarshipApplication;
@@ -18,9 +17,10 @@ use Illuminate\Support\Facades\Cache;
 /**
  * Numbers for the top of the admin dashboard (revisi 2026-12-06): totals as of a date (mentees, buyers, weekly
  * active), headline KPIs for a picked WIB date range against the same-length range before with a trend inside it,
- * the current mentee path (profiling → Beasiswa → Daftar → kirim pendaftaran → bayar) of mentees who signed up in the
- * range with its biggest drop, and an auto headline. Replaces the old module-era cards (total modul, progres
- * checkpoint, funnel "modul pertama") that no longer match what mentees do. Counts only; cached for a few minutes.
+ * the current mentee path (profiling → Beasiswa → Langkah v2 steps: cek kecocokan, berkas, Paket Daftar → kirim
+ * pendaftaran → bayar) of mentees who signed up in the range with its biggest drop, and an auto headline. Replaces
+ * the old module-era cards (total modul, progres checkpoint, funnel "modul pertama") and the story steps that no
+ * longer gate the path. Counts only; cached for a few minutes.
  */
 class DashboardInsightsService implements DashboardInsightsServiceInterface
 {
@@ -156,12 +156,10 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
                 'signup' => ['label' => 'Daftar akun', 'hint' => 'Mentee baru di rentang ini', 'count' => count($ids)],
                 'profiling' => ['label' => 'Profiling selesai', 'hint' => '8 langkah Profil Diri', 'count' => User::query()->whereIn('id', $ids)->whereNotNull('profile_completed_at')->count()],
                 'scholarship' => ['label' => 'Pilih beasiswa', 'hint' => 'Centang minimal 1 di menu Beasiswa', 'count' => (int) $applications()->distinct()->count('user_id')],
-                'story' => ['label' => 'Tulis 1 cerita pengalaman', 'hint' => 'Langkah 1 Daftar: Situasi, Tugas, Aksi terisi', 'count' => (int) JourneyExperience::query()->whereIn('user_id', $ids)
-                    ->whereNotNull('situation')->where('situation', '!=', '')
-                    ->whereNotNull('task')->where('task', '!=', '')
-                    ->whereNotNull('action')->where('action', '!=', '')
-                    ->distinct()->count('user_id')],
-                'champion' => ['label' => 'Pilih jagoan', 'hint' => 'Langkah 1 Daftar selesai', 'count' => (int) JourneyExperience::query()->whereIn('user_id', $ids)->where('is_champion', true)->distinct()->count('user_id')],
+                // Langkah v2 (North Star = completion of the application steps): the steps every scholarship path has.
+                'match' => ['label' => 'Cek kecocokan', 'hint' => 'Langkah pertama di Daftar selesai', 'count' => (int) $applications()->whereNotNull('requirements_read_at')->distinct()->count('user_id')],
+                'berkas' => ['label' => 'Simpan checklist berkas', 'hint' => 'Persiapkan Berkasnya: berkas yang sudah ada dicentang', 'count' => (int) $applications()->whereNotNull('documents_confirmed_at')->distinct()->count('user_id')],
+                'export' => ['label' => 'Ambil Paket Daftar', 'hint' => 'Salin, unduh, atau cetak paket untuk situs resmi', 'count' => (int) $applications()->whereNotNull('exported_at')->distinct()->count('user_id')],
                 'submitted' => ['label' => 'Kirim pendaftaran', 'hint' => 'Mentee mencatat sudah submit ke beasiswa', 'count' => (int) $applications()
                     ->where(fn (Builder $query) => $query->whereNotNull('submitted_at')->orWhereIn('status', [ApplicationStatus::Submitted->value, ApplicationStatus::ResultReported->value]))
                     ->distinct()->count('user_id')],
