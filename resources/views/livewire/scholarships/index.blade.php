@@ -217,6 +217,16 @@
                     </div>
                 </fieldset>
 
+                <div class="mt-4 flex items-center gap-3">
+                    <label for="filter-semester" class="sk-label">{{ __('Semestermu') }}</label>
+                    <select id="filter-semester" wire:model.live="semester" class="sk-field h-10 w-32 px-3" data-test="semester-filter">
+                        <option value="">{{ __('Semua') }}</option>
+                        @foreach (range(1, 14) as $option)
+                            <option value="{{ $option }}">{{ $option }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <fieldset class="mt-4" data-test="requirement-filter">
                     <div class="flex items-center justify-between gap-2">
                         <legend class="sk-label">{{ __('Syarat yang kamu punya') }}</legend>
@@ -284,7 +294,7 @@
             </div>
         @endif
 
-        <x-loading.inline loading="scholarship.search" target="search,level,scope,location,funding,toggleRequirement,checkAllRequirements,sort,include_closed,resetFilters,clearFilter,showEverything,applyProfileFilters" />
+        <x-loading.inline loading="scholarship.search" target="search,level,scope,location,funding,semester,toggleRequirement,checkAllRequirements,sort,include_closed,resetFilters,clearFilter,showEverything,applyProfileFilters" />
     </header>
 
     {{-- Pilihanku: always on top. --}}

@@ -208,6 +208,19 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 if (ScholarshipRequirement::sanitize($scholarship->requirement_tags) === [] && $tags !== []) {
                     $updates['requirement_tags'] = $tags;
                 }
+
+                // Semester range (revisi 2026-12-07): only when the source states it and the team left it empty.
+                if ($scholarship->min_semester === null && $scholarship->max_semester === null) {
+                    $min = filter_var($payload['min_semester'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 14]]);
+                    $max = filter_var($payload['max_semester'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 14]]);
+
+                    if ($min !== false && $max !== false && $min > $max) {
+                        [$min, $max] = [$max, $min];
+                    }
+
+                    $updates['min_semester'] = $min === false ? null : $min;
+                    $updates['max_semester'] = $max === false ? null : $max;
+                }
             }
 
             $scholarship->forceFill($updates)->save();
@@ -593,6 +606,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             'IPK minimal' => $scholarship->minimumGpa() === null ? '' : (string) $scholarship->minimumGpa(),
             'Usia maksimal' => $scholarship->maximum_age === null ? '' : $scholarship->maximum_age.' tahun',
             'SKTM' => $scholarship->sktm_require ? 'wajib' : '',
+            'Semester pendaftar' => (string) $scholarship->semesterLabel(),
             'Syarat' => implode(', ', array_map(fn (ScholarshipRequirement $tag): string => $tag->label(), $scholarship->requirements())),
             'Ditutup' => (string) $scholarship->closing_date?->toDateString(),
             'Situs resmi' => (string) $scholarship->link,

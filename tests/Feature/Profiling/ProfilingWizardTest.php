@@ -361,3 +361,26 @@ test('the unified profil diri page exposes both profile and cv tabs and updates 
         ->assertSee('Belum ada isi CV')
         ->assertDontSeeHtml('data-test="profiling-wizard"');
 });
+
+test('finishing the wizard the first time gives the 30 Diamond gift once and stores the semester', function () {
+    $cluster = Cluster::factory()->create();
+    $user = User::factory()->create();
+    $answers = [...validProfilingAnswers($cluster->id), 'level' => EducationLevel::S1->value, 'semester' => '5'];
+
+    Livewire::actingAs($user)->test(Wizard::class)->call('submit', $answers)->assertHasNoErrors();
+    Livewire::actingAs($user->refresh())->test(Wizard::class)->call('submit', $answers)->assertHasNoErrors();
+
+    expect($user->refresh()->coin_balance)->toBe(30)
+        ->and($user->current_semester)->toBe(5);
+});
+
+test('a scholarship outside the mentee semester range does not meet eligibility', function () {
+    $scholarship = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create(['min_semester' => 3, 'max_semester' => 6]);
+    $user = User::factory()->create(['level' => EducationLevel::S1, 'current_semester' => 8, 'age' => 21]);
+
+    $match = app(App\Contracts\ScholarshipMatchingServiceInterface::class)->matchOne(App\Data\UserProfileData::fromUser($user), $scholarship);
+
+    expect($scholarship->semesterLabel())->toBe('semester 3-6')
+        ->and($scholarship->acceptsSemester(4))->toBeTrue()
+        ->and(collect($match?->reasons)->first(fn ($reason): bool => $reason->label === 'Semester')?->satisfied)->toBeFalse();
+});

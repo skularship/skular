@@ -23,7 +23,7 @@ test('new users can register and land on the scholarship catalog', function () {
     ]);
 
     $response->assertSessionHasNoErrors()
-        ->assertRedirect(route('scholarships.index', absolute: false));
+        ->assertRedirect(route('profiling', absolute: false));
 
     $this->assertAuthenticated();
 });

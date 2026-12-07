@@ -27,7 +27,7 @@ class LoginResponse implements LoginResponseContract
         $user = $request->user();
 
         $destination = $user instanceof User && ! $user->hasCompletedProfile()
-            ? route('scholarships.index', absolute: false)
+            ? route('profiling', absolute: false)
             : route('dashboard', absolute: false);
 
         return redirect()->intended($destination);

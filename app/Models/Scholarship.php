@@ -38,6 +38,8 @@ use Illuminate\Support\Facades\Storage;
  * @property bool $sktm_require
  * @property string|null $minimum_value
  * @property int|null $maximum_age
+ * @property int|null $min_semester Lowest current semester accepted (null = no lower limit).
+ * @property int|null $max_semester Highest current semester accepted (null = no upper limit).
  * @property CarbonImmutable|null $opening_date
  * @property CarbonImmutable|null $closing_date
  * @property int|null $usual_open_month Month (1-12) it usually opens, for the Kalender Beasiswa.
@@ -94,6 +96,8 @@ use Illuminate\Support\Facades\Storage;
     'sktm_require',
     'minimum_value',
     'maximum_age',
+    'min_semester',
+    'max_semester',
     'opening_date',
     'closing_date',
     'usual_open_month',
@@ -249,6 +253,8 @@ class Scholarship extends Model
             'requires_language_test' => 'boolean',
             'minimum_value' => 'decimal:2',
             'maximum_age' => 'integer',
+            'min_semester' => 'integer',
+            'max_semester' => 'integer',
             'estimated_quota' => 'integer',
             'opening_date' => 'date',
             'closing_date' => 'date',
@@ -567,5 +573,35 @@ class Scholarship extends Model
     public function isLearned(): bool
     {
         return $this->knowledge_status === ScholarshipKnowledge::Learned;
+    }
+
+    /**
+     * Short label of the semester requirement, e.g. "semester 3-6", or null when every semester is accepted.
+     */
+    public function semesterLabel(): ?string
+    {
+        $min = $this->min_semester;
+        $max = $this->max_semester;
+
+        return match (true) {
+            $min === null && $max === null => null,
+            $min !== null && $max !== null && $min === $max => sprintf('semester %d', $min),
+            $min !== null && $max !== null => sprintf('semester %d-%d', $min, $max),
+            $min !== null => sprintf('semester %d ke atas', $min),
+            default => sprintf('maksimal semester %d', $max),
+        };
+    }
+
+    /**
+     * Whether a mentee in this semester may apply. A null semester (unknown) is never ruled out here.
+     */
+    public function acceptsSemester(?int $semester): bool
+    {
+        if ($semester === null) {
+            return true;
+        }
+
+        return ($this->min_semester === null || $semester >= $this->min_semester)
+            && ($this->max_semester === null || $semester <= $this->max_semester);
     }
 }

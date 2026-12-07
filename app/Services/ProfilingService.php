@@ -106,9 +106,14 @@ class ProfilingService implements ProfilingServiceInterface
         $validated = Validator::make($answers, $this->profilingRules(), $this->profilingMessages())
             ->validate();
 
-        DB::transaction(function () use ($user, $validated): void {
+        $level = EducationLevel::from((string) $validated['level']);
+        $semester = filter_var($answers['semester'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 14]]);
+
+        DB::transaction(function () use ($user, $validated, $level, $semester): void {
             $user->forceFill([
-                'level' => EducationLevel::from((string) $validated['level']),
+                'level' => $level,
+                // Optional (revisi 2026-12-07): only kept for a mentee who is in college now.
+                'current_semester' => $semester !== false && self::isCollegeLevel($level) ? $semester : null,
                 'age' => (int) $validated['age'],
                 'gpa' => (float) $validated['gpa'],
                 'has_sktm' => (bool) $validated['has_sktm'],
@@ -121,6 +126,14 @@ class ProfilingService implements ProfilingServiceInterface
         });
 
         return $user;
+    }
+
+    /**
+     * Whether a mentee at this level is in college and can have a current semester.
+     */
+    public static function isCollegeLevel(?EducationLevel $level): bool
+    {
+        return in_array($level, [EducationLevel::D3, EducationLevel::D4, EducationLevel::S1, EducationLevel::S2, EducationLevel::S3], true);
     }
 
     /**

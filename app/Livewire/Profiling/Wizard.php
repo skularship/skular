@@ -5,6 +5,7 @@ namespace App\Livewire\Profiling;
 use App\Concerns\ProfilingRules;
 use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\CvServiceInterface;
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\ProfilingServiceInterface;
 use App\Data\CvSectionData;
 use App\Enums\ActivityName;
@@ -91,6 +92,7 @@ class Wizard extends Component
         }
 
         $this->answers = $profiling_service->values($this->user());
+        $this->answers['semester'] = $this->user()->current_semester;
 
         if (! $this->user()->hasCompletedProfile()) {
             $tracker->track(ActivityName::ProfilingStarted);
@@ -132,6 +134,7 @@ class Wizard extends Component
             ];
         }
 
+        $payload['semester'] = $answers['semester'] ?? null;
         $this->answers = $payload;
         $this->resetErrorBag();
 
@@ -141,6 +144,8 @@ class Wizard extends Component
 
         if (! $was_profiled) {
             app(ActivityTrackerInterface::class)->track(ActivityName::ProfilingCompleted, user: $this->user());
+            // Keputusan Farhan 2026-12-07: finishing profiling gives a one-time Diamond gift (coins.effort.milestones.profiling).
+            app(EffortRewardServiceInterface::class)->rewardMilestone($this->user(), 'profiling');
 
             $this->celebrate(
                 title: __('Profilmu jadi, :name!', ['name' => (string) str($this->user()->name)->before(' ')]),
@@ -245,6 +250,9 @@ class Wizard extends Component
                 default => $value === null || $value === '' ? null : (string) $value,
             };
         }
+
+        $semester = $this->answers['semester'] ?? null;
+        $answers['semester'] = $semester === null || $semester === '' ? null : (string) $semester;
 
         return $answers;
     }

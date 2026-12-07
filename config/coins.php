@@ -119,6 +119,8 @@ return [
         ],
         // One-time milestones (key => [title, Diamond]).
         'milestones' => [
+            // Keputusan Farhan 2026-12-07: gift for finishing the profiling right after signing up.
+            'profiling' => ['title' => 'Selesaikan profiling beasiswa', 'diamond' => 30],
             'jagoan' => ['title' => 'Pilih pengalaman jagoanmu', 'diamond' => 10],
             'step_l3a' => ['title' => 'Selesaikan langkah Arah (mau jadi apa)', 'diamond' => 15],
             'step_l3b' => ['title' => 'Selesaikan langkah Kontribusi', 'diamond' => 20],

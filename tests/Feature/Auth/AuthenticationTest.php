@@ -19,7 +19,7 @@ test('users without a profile are sent to the scholarship catalog after logging 
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('scholarships.index', absolute: false));
+        ->assertRedirect(route('profiling', absolute: false));
 
     $this->assertAuthenticated();
 });

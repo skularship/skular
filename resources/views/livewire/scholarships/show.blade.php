@@ -173,6 +173,9 @@
                 <dd class="mt-0.5 font-display text-lg font-black text-brand-ink">{{ $scholarship->sktm_require ? __('Ya') : __('Tidak') }}</dd>
             </div>
         </dl>
+        @if ($scholarship->semesterLabel() !== null)
+            <p class="text-sm text-zinc-600" data-test="semester-requirement">{{ __('Untuk mahasiswa :range', ['range' => $scholarship->semesterLabel()]) }}</p>
+        @endif
 
         @foreach ($requirement_groups as $group => $tags)
             <div>

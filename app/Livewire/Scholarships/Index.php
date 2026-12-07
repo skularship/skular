@@ -95,6 +95,10 @@ class Index extends Component
     #[Url(as: 'dana', except: '')]
     public string $funding = '';
 
+    /** Revisi 2026-12-07: the mentee's current semester; hides scholarships whose semester range excludes it. */
+    #[Url(as: 'semester', except: '')]
+    public string $semester = '';
+
     /**
      * Requirements the mentee does NOT have (ScholarshipRequirement values). Every requirement starts checked; an
      * unchecked one hides the scholarships that ask for it.
@@ -155,7 +159,7 @@ class Index extends Component
      */
     private const LOGO_TRIES_PER_VIEW = 3;
 
-    private const FILTERS = ['search', 'level', 'scope', 'location', 'funding', 'lacking', 'include_closed', 'sort'];
+    private const FILTERS = ['search', 'level', 'scope', 'location', 'funding', 'semester', 'lacking', 'include_closed', 'sort'];
 
     /**
      * Record that the mentee opened the catalog and, for a profiled mentee opening it without filters, start with
@@ -201,6 +205,7 @@ class Index extends Component
         return array_filter([
             'level' => $level instanceof EducationLevel ? $level->value : '',
             'scope' => $user->desired_location?->isStudyDestination() ? $user->desired_location->value : '',
+            'semester' => $user->current_semester === null ? '' : (string) $user->current_semester,
         ]);
     }
 
@@ -379,6 +384,7 @@ class Index extends Component
         $this->scope = '';
         $this->location = '';
         $this->funding = '';
+        $this->semester = '';
         $this->lacking = [];
         $this->include_closed = false;
         $this->sort = 'deadline';
@@ -590,6 +596,10 @@ class Index extends Component
             $chips[] = ['property' => 'funding', 'label' => FundingType::tryFrom($this->funding)?->label() ?? $this->funding];
         }
 
+        if ($this->semesterFilter() !== null) {
+            $chips[] = ['property' => 'semester', 'label' => __('Semester :n', ['n' => $this->semesterFilter()])];
+        }
+
         foreach ($this->lacking as $tag) {
             $chips[] = ['property' => 'requirement:'.$tag, 'label' => __('Tanpa :tag', ['tag' => ScholarshipRequirement::tryFrom($tag)?->label() ?? $tag])];
         }
@@ -620,6 +630,7 @@ class Index extends Component
             'scope' => $this->scope = '',
             'location' => $this->location = '',
             'funding' => $this->funding = '',
+            'semester' => $this->semester = '',
             'include_closed' => $this->include_closed = false,
             default => null,
         };
@@ -668,6 +679,9 @@ class Index extends Component
             ->when($this->scope !== '', fn (Builder $query) => $query->where('scope', $this->scope))
             ->when($this->location !== '', fn (Builder $query) => $query->where('location', $this->location))
             ->when($this->funding !== '', fn (Builder $query) => $query->where('funding_type', $this->funding))
+            ->when($this->semesterFilter() !== null, fn (Builder $query) => $query
+                ->where(fn (Builder $inner) => $inner->whereNull('min_semester')->orWhere('min_semester', '<=', $this->semesterFilter()))
+                ->where(fn (Builder $inner) => $inner->whereNull('max_semester')->orWhere('max_semester', '>=', $this->semesterFilter())))
             // Unchecked requirements: hide every scholarship that asks for one of them. Matched as text on the
             // stored JSON list (tags are plain slugs) instead of JSON_CONTAINS, which errors on rows whose value
             // is not valid JSON and emptied the whole list (bug "filter dokumen", revisi 2026-12-06).
@@ -688,6 +702,16 @@ class Index extends Component
                 ->orderByRaw('closing_date is null')
                 ->orderBy('closing_date'))
             ->orderBy('id');
+    }
+
+    /**
+     * The semester filter as a number, or null when empty or not a valid semester (it comes from the URL).
+     */
+    private function semesterFilter(): ?int
+    {
+        $semester = filter_var($this->semester, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 14]]);
+
+        return $semester === false ? null : $semester;
     }
 
     /**

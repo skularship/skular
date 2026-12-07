@@ -35,6 +35,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null $email_verified_at
  * @property string|null $avatar_url
  * @property EducationLevel|null $level
+ * @property int|null $current_semester Current college semester from profiling (null = not in college / not answered).
  * @property int|null $age
  * @property string|null $gpa
  * @property bool|null $has_sktm
@@ -204,6 +205,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'level' => EducationLevel::class,
+            'current_semester' => 'integer',
             'desired_level' => EducationLevel::class,
             'desired_location' => LocationScope::class,
             'gpa' => 'decimal:2',

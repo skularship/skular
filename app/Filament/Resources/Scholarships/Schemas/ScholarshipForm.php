@@ -194,6 +194,19 @@ class ScholarshipForm
                                     ->integer()
                                     ->minValue(1)
                                     ->maxValue(100),
+                                TextInput::make('min_semester')
+                                    ->label('Semester minimal pendaftar')
+                                    ->integer()
+                                    ->minValue(1)
+                                    ->maxValue(14)
+                                    ->helperText('Untuk mahasiswa aktif. Kosongkan bila tidak ada batas.'),
+                                TextInput::make('max_semester')
+                                    ->label('Semester maksimal pendaftar')
+                                    ->integer()
+                                    ->minValue(1)
+                                    ->maxValue(14)
+                                    ->gte('min_semester')
+                                    ->helperText('Kosongkan bila tidak ada batas.'),
                                 TextInput::make('estimated_quota')
                                     ->label('Estimasi kuota')
                                     // Upper bound of the unsigned int column.

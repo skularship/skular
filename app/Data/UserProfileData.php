@@ -21,6 +21,7 @@ class UserProfileData extends Data
      * @param  LocationScope  $desired_location  Domestic or international study.
      * @param  int|null  $cluster_id  Field of study cluster.
      * @param  string|null  $cluster_name  Cluster label for match explanations.
+     * @param  int|null  $current_semester  Current college semester, null when unknown or not in college.
      */
     public function __construct(
         public EducationLevel $level,
@@ -31,6 +32,7 @@ class UserProfileData extends Data
         public LocationScope $desired_location,
         public ?int $cluster_id = null,
         public ?string $cluster_name = null,
+        public ?int $current_semester = null,
     ) {}
 
     /**
@@ -47,6 +49,7 @@ class UserProfileData extends Data
             desired_location: $user->desired_location ?? LocationScope::DalamNegeri,
             cluster_id: $user->cluster_id,
             cluster_name: $user->cluster?->label,
+            current_semester: $user->current_semester,
         );
     }
 

@@ -25,6 +25,9 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
     private const WEIGHT_SKTM = 30;
 
+    /** Weight of the semester requirement (revisi 2026-12-07), only counted when both sides are known. */
+    private const WEIGHT_SEMESTER = 30;
+
     /**
      * Bonuses applied when the scholarship also fits the mentee's preferences.
      */
@@ -181,6 +184,30 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             if (! $age_satisfied) {
                 $meets_eligibility = false;
             }
+        }
+
+        // Current semester (revisi 2026-12-07).
+        $semester_label = $scholarship->semesterLabel();
+
+        if ($semester_label === null) {
+            $reasons[] = new MatchReasonData('Semester', 'Tidak ada batasan semester.', true, informational: true);
+        } elseif ($profile_data->current_semester === null) {
+            $reasons[] = new MatchReasonData('Semester', sprintf('Beasiswa ini untuk %s. Isi semestermu di Profil Diri biar bisa dicek.', $semester_label), true, informational: true);
+        } else {
+            $available += self::WEIGHT_SEMESTER;
+            $semester_satisfied = $scholarship->acceptsSemester($profile_data->current_semester);
+
+            if ($semester_satisfied) {
+                $earned += self::WEIGHT_SEMESTER;
+            } else {
+                $meets_eligibility = false;
+            }
+
+            $reasons[] = new MatchReasonData(
+                'Semester',
+                sprintf('Kamu semester %d, beasiswa ini untuk %s.', $profile_data->current_semester, $semester_label),
+                $semester_satisfied,
+            );
         }
 
         // SKTM / KHI letter.

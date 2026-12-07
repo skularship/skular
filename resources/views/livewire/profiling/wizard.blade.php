@@ -329,6 +329,8 @@
                         data[key] = this.answers[key] ?? null;
                     });
 
+                    data.semester = this.answers.semester || null;
+
                     const sktm = this.answers.has_sktm;
 
                     data.has_sktm = sktm === '1' || sktm === true
@@ -635,6 +637,17 @@
                         </button>
                     </div>
                     <p class="mt-2 text-center text-sm text-zinc-500">{{ __('tahun') }}</p>
+
+                    {{-- Revisi 2026-12-07: current semester, optional, only for a mentee in college (some scholarships limit it). --}}
+                    <div class="mt-5 flex items-center justify-center gap-3" x-show="['D3', 'D4', 'S1', 'S2', 'S3'].includes(answers.level)" x-cloak>
+                        <label for="input-semester" class="font-display text-sm font-bold text-ink">{{ __('Sekarang semester') }}</label>
+                        <select id="input-semester" x-model="answers.semester" class="sk-field h-11 w-36 px-3" data-test="input-semester">
+                            <option value="">{{ __('Sudah lulus') }}</option>
+                            @foreach (range(1, 14) as $semester)
+                                <option value="{{ $semester }}">{{ $semester }}</option>
+                            @endforeach
+                        </select>
+                    </div>
 
                     <p id="error-age" class="{{ $errorClass }} justify-center" role="alert" x-show="hasError('age')" x-cloak>
                         <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />

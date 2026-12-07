@@ -10,8 +10,8 @@ use Laravel\Fortify\Contracts\RegisterResponse as RegisterResponseContract;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Fortify register response: every new mentee starts on the scholarship catalog
- * (Info Beasiswa); the "Cari beasiswa yang cocok untukku" card there leads to profiling.
+ * Fortify register response: every new mentee starts with the scholarship profiling
+ * (keputusan Farhan 2026-12-07), which gives a one-time Diamond gift when finished.
  */
 class RegisterResponse implements RegisterResponseContract
 {
@@ -33,6 +33,6 @@ class RegisterResponse implements RegisterResponseContract
             app(ActivityTrackerInterface::class)->track(ActivityName::Registered, user: $user);
         }
 
-        return redirect()->intended(route('scholarships.index', absolute: false));
+        return redirect()->intended(route('profiling', absolute: false));
     }
 }
