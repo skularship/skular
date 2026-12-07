@@ -45,6 +45,16 @@ interface CeoDashboardServiceInterface
     public function issues(): array;
 
     /**
+     * Scholarship interest (revisi 2026-12-07): per scholarship, detail page views and unique visits in the last
+     * $days WIB days (0 = all stored views), mentees who have it ticked now and ticks added in the window. Admins
+     * left out. Most ticked first.
+     *
+     * @param  int  $days  7, 30, 90 or 0 (all).
+     * @return list<array{id: int, name: string, level: string, views: int, visitors: int, checked: int, checked_new: int, conversion_pct: int|null}>
+     */
+    public function scholarshipInterest(int $days): array;
+
+    /**
      * Technical items for the Teknis page (source "Sistem", e.g. AI failures).
      *
      * @return list<array<string, mixed>>

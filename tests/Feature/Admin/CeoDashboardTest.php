@@ -9,6 +9,8 @@ use App\Filament\Widgets\UserTrend;
 use App\Models\LiveMentorMessage;
 use App\Models\Order;
 use App\Models\PageView;
+use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
 use App\Models\SupportTicket;
 use App\Models\User;
 use Livewire\Livewire;
@@ -135,4 +137,26 @@ test('the CEO dashboard shows the CEO widgets and the shortcuts moved to Operasi
     $this->actingAs($ceo)->get(Operational::getUrl())
         ->assertOk()
         ->assertSee('Ubah apa yang mentee lihat');
+});
+
+test('scholarship interest counts detail visits and ticks per scholarship, without admins', function () {
+    $scholarship = Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Contoh']);
+    $mentee = User::factory()->create();
+    $admin = ceoAdmin();
+
+    $view = fn (?int $user, string $visit, string $path) => PageView::query()->create([
+        'token' => (string) str()->uuid(), 'user_id' => $user, 'visit_key' => $visit, 'path' => $path,
+        'source' => 'direct', 'device' => 'mobile', 'viewed_at' => now()->subHour(),
+    ]);
+    $view($mentee->id, 'a', '/scholarships/'.$scholarship->id);
+    $view($mentee->id, 'a', '/scholarships/'.$scholarship->id);
+    $view(null, 'b', '/scholarships/'.$scholarship->id);
+    $view(null, 'b', '/scholarships/'.$scholarship->id.'/twibbon');
+    $view($admin->id, 'c', '/scholarships/'.$scholarship->id);
+    ScholarshipApplication::factory()->for($mentee)->for($scholarship)->create();
+    ScholarshipApplication::factory()->for($admin)->for($scholarship)->create();
+
+    $row = collect(app(CeoDashboardServiceInterface::class)->scholarshipInterest(30))->firstWhere('id', $scholarship->id);
+
+    expect($row)->toMatchArray(['views' => 3, 'visitors' => 2, 'checked' => 1, 'checked_new' => 1, 'conversion_pct' => 50]);
 });

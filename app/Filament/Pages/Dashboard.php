@@ -10,6 +10,7 @@ use App\Filament\Widgets\JourneyProgress;
 use App\Filament\Widgets\MenteeBehavior;
 use App\Filament\Widgets\MenteeFunnel;
 use App\Filament\Widgets\ModuleFeedbackSummary;
+use App\Filament\Widgets\ScholarshipInterest;
 use App\Filament\Widgets\StatsOverview;
 use App\Filament\Widgets\UserTrend;
 use App\Filament\Widgets\WeeklyInsight;
@@ -59,7 +60,7 @@ class Dashboard extends BaseDashboard
      */
     public function getWidgets(): array
     {
-        return [WeeklyInsight::class, UserTrend::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class];
+        return [WeeklyInsight::class, UserTrend::class, MenteeBehavior::class, ScholarshipInterest::class, IssueBoard::class, ActionInbox::class];
     }
 
     /**

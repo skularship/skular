@@ -8,6 +8,8 @@ use App\Enums\AdminRole;
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\PageView;
+use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -151,6 +153,63 @@ class CeoDashboardService implements CeoDashboardServiceInterface
                 'sources' => array_slice($scan['sources'], 0, 12),
                 'retention' => $this->reports->retention(8)['cohorts'],
             ];
+        });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function scholarshipInterest(int $days): array
+    {
+        $days = in_array($days, [0, 7, 30, 90], true) ? $days : 30;
+
+        return Cache::remember("dashboard:ceo:scholarship-interest:{$days}", self::CACHE_SECONDS, function () use ($days): array {
+            $today = CarbonImmutable::now(self::TIMEZONE)->toDateString();
+            $start = $days === 0 ? CarbonImmutable::create(2000, 1, 1, 0, 0, 0, 'UTC') : $this->startOf(CarbonImmutable::parse($today, self::TIMEZONE)->subDays($days - 1)->toDateString());
+            $start = $start ?? CarbonImmutable::now()->subYears(30);
+            $end = $this->endOf($today);
+
+            /** @var array<int, array{views: int, visits: array<string, true>}> $seen */
+            $seen = [];
+
+            foreach ($this->views($start, $end)->where('path', 'like', '/scholarships/%')->select(['path', 'visit_key'])->cursor() as $row) {
+                if (! preg_match('#^/scholarships/(\d+)/?$#', (string) ($row->path ?? ''), $match)) {
+                    continue;
+                }
+
+                $id = (int) $match[1];
+                $seen[$id] ??= ['views' => 0, 'visits' => []];
+                $seen[$id]['views']++;
+                $seen[$id]['visits'][(string) ($row->visit_key ?? '')] = true;
+            }
+
+            $mentees = $this->mentees()->select('id');
+            $checked = ScholarshipApplication::query()->whereIn('user_id', $mentees)
+                ->selectRaw('scholarship_id, count(*) as total, sum(case when created_at >= ? then 1 else 0 end) as fresh', [$start])
+                ->groupBy('scholarship_id')->get()->keyBy('scholarship_id');
+
+            $ids = array_values(array_unique([...array_keys($seen), ...$checked->keys()->map(fn (mixed $id): int => (int) $id)->all()]));
+            $rows = [];
+
+            foreach (Scholarship::query()->whereIn('id', $ids)->get(['id', 'scholarship_name', 'level']) as $scholarship) {
+                $visitors = count($seen[$scholarship->id]['visits'] ?? []);
+                $total = (int) ($checked[$scholarship->id]->getAttribute('total') ?? 0);
+                $fresh = (int) ($checked[$scholarship->id]->getAttribute('fresh') ?? 0);
+                $rows[] = [
+                    'id' => $scholarship->id,
+                    'name' => (string) $scholarship->scholarship_name,
+                    'level' => (string) $scholarship->level->getLabel(),
+                    'views' => $seen[$scholarship->id]['views'] ?? 0,
+                    'visitors' => $visitors,
+                    'checked' => $total,
+                    'checked_new' => $fresh,
+                    'conversion_pct' => $visitors > 0 ? (int) round(min(100, $fresh / $visitors * 100)) : null,
+                ];
+            }
+
+            usort($rows, fn (array $a, array $b): int => [$b['checked'], $b['visitors']] <=> [$a['checked'], $a['visitors']]);
+
+            return $rows;
         });
     }
 
