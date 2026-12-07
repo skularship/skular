@@ -23,7 +23,7 @@ class BlockAbusiveBots
     public function handle(Request $request, Closure $next): Response
     {
         // The readiness probe stays reachable for any monitor.
-        if (! config('bots.enabled', true) || $request->is('health')) {
+        if (! config('bots.enabled', true) || $request->is('health') || $this->isQaRun($request)) {
             return $next($request);
         }
 
@@ -42,6 +42,18 @@ class BlockAbusiveBots
         }
 
         return $response;
+    }
+
+    /**
+     * Whether the request comes from the team's QA crawler: the `X-Skular-QA` header matches `bots.qa_token`
+     * (staging only; an empty token turns this off).
+     */
+    private function isQaRun(Request $request): bool
+    {
+        $token = (string) config('bots.qa_token', '');
+        $sent = (string) $request->header('X-Skular-QA', '');
+
+        return $token !== '' && $sent !== '' && hash_equals($token, $sent);
     }
 
     /**

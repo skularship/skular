@@ -45,6 +45,20 @@ test('guests are limited per minute while signed-in users are not', function () 
     expect($this->actingAs(User::factory()->create())->get(route('home'))->status())->not->toBe(429);
 });
 
+test('the QA crawler passes only with the right staging token', function () {
+    $headless = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36';
+
+    $this->withHeaders(['User-Agent' => $headless, 'X-Skular-QA' => 'anything'])->get(route('home'))->assertForbidden();
+
+    config(['bots.qa_token' => 'staging-secret', 'bots.guest_per_minute' => 1]);
+
+    $this->withHeaders(['User-Agent' => $headless, 'X-Skular-QA' => 'wrong'])->get(route('home'))->assertForbidden();
+
+    foreach (range(1, 3) as $i) {
+        $this->withHeaders(['User-Agent' => $headless, 'X-Skular-QA' => 'staging-secret'])->get(route('home'))->assertOk();
+    }
+});
+
 test('robots.txt asks AI crawlers to stay away but keeps search engines', function () {
     $robots = file_get_contents(public_path('robots.txt'));
 
