@@ -64,6 +64,9 @@ import './fx';
 // Revisi 2026-12-05 (perf): looping decorations only play while on screen (.sk-offscreen pauses them).
 import './anim-budget';
 
+// Automatic page snapshot for Laporkan.
+import './screen-capture';
+
 
 /**
  * Page-navigation progress bar.
