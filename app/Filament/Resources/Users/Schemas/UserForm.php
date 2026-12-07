@@ -6,6 +6,7 @@ use App\Enums\AdminRole;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
 use App\Models\User;
+use App\Rules\DeliverableEmail;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -37,6 +38,8 @@ class UserForm
                 TextInput::make('email')
                     ->label('Email address')
                     ->email()
+                    // Mistyped domains ("gmail.con") bounce and count towards the hosting's hourly failure limit.
+                    ->rule(new DeliverableEmail)
                     ->required(),
                 DateTimePicker::make('email_verified_at'),
                 TextInput::make('password')

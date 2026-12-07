@@ -24,6 +24,7 @@ use App\Contracts\DiamondEventServiceInterface;
 use App\Contracts\DiamondShopServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\EffortRewardServiceInterface;
+use App\Contracts\EmailVerificationServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\EventServiceInterface;
 use App\Contracts\GameServiceInterface;
@@ -121,6 +122,7 @@ use App\Services\DiamondEventService;
 use App\Services\DiamondShopService;
 use App\Services\DocumentExampleService;
 use App\Services\EffortRewardService;
+use App\Services\EmailVerificationService;
 use App\Services\EntitlementService;
 use App\Services\EventService;
 use App\Services\GameService;
@@ -402,6 +404,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(SkularDashboardReportsInterface::class, SkularDashboardReports::class);
         $this->app->bind(SkularDashboardSyncInterface::class, SkularDashboardSync::class);
         $this->app->scoped(DocumentExampleServiceInterface::class, DocumentExampleService::class);
+        // Scoped: the Fortify response reads the outcome of the send made earlier in the same request.
+        $this->app->scoped(EmailVerificationServiceInterface::class, EmailVerificationService::class);
         $this->app->bind(AiFeedbackServiceInterface::class, AiFeedbackService::class);
         $this->app->bind(CheckoutServiceInterface::class, CheckoutService::class);
         $this->app->bind(ConsentServiceInterface::class, ConsentService::class);

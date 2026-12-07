@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Contracts\EmailVerificationServiceInterface;
 use App\Enums\AdminRole;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
@@ -116,6 +117,15 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
     public function preferredLocale(): string
     {
         return 'id';
+    }
+
+    /**
+     * Send the account verification email through EmailVerificationService (cooldown, hourly cap, mailer failures
+     * reported instead of thrown). Used by the Registered listener, Fortify's resend route and the settings page.
+     */
+    public function sendEmailVerificationNotification(): void
+    {
+        app(EmailVerificationServiceInterface::class)->send($this);
     }
 
     /**

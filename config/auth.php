@@ -114,4 +114,27 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Email Verification Delivery
+    |--------------------------------------------------------------------------
+    |
+    | The hosting discards every outgoing email of the domain for the rest of
+    | the hour once a few deliveries failed or were deferred ("max defers and
+    | failures per hour"). Verification emails are therefore limited per
+    | mentee (EmailVerificationService) and addresses that cannot receive mail
+    | are refused at sign-up (App\Rules\DeliverableEmail).
+    |
+    | resend_cooldown_seconds: wait between two verification emails.
+    | max_per_hour: verification emails per mentee per hour.
+    | check_dns: refuse domains without mail server (off in tests).
+    |
+    */
+
+    'email_verification' => [
+        'resend_cooldown_seconds' => 60,
+        'max_per_hour' => 5,
+        'check_dns' => (bool) env('AUTH_EMAIL_DNS_CHECK', true),
+    ],
+
 ];

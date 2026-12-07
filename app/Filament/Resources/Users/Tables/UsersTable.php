@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Tables;
 
 use App\Contracts\AdminGrantServiceInterface;
+use App\Filament\Actions\ResendVerificationEmailAction;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -127,12 +128,16 @@ class UsersTable
                         true: fn (Builder $query) => $query->whereHas('proSubscription', fn (Builder $inner) => $inner->where('active_until', '>', now())),
                         false: fn (Builder $query) => $query->whereDoesntHave('proSubscription', fn (Builder $inner) => $inner->where('active_until', '>', now())),
                     ),
+                TernaryFilter::make('email_verified_at')
+                    ->label('Email terverifikasi')
+                    ->nullable(),
             ])
             ->recordActions([
                 ActionGroup::make([
                     self::setProAction(),
                     self::sendDiamondAction(),
                 ])->label('Pro & Diamond')->icon(Heroicon::OutlinedGift)->button()->visible(fn (): bool => self::canGrant()),
+                ResendVerificationEmailAction::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

@@ -3,6 +3,7 @@
 use App\Enums\LegalDocument;
 use App\Http\Controllers\ArcadeController;
 use App\Http\Controllers\ArenaWalletController;
+use App\Http\Controllers\Auth\ChangeUnverifiedEmailController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\BehaviorDurationController;
 use App\Http\Controllers\EventCalendarController;
@@ -91,6 +92,12 @@ Route::middleware('throttle:30,1')->group(function () {
     Route::get('auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
     Route::get('auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 });
+
+// Fix a mistyped address on the verification notice. Part of Fortify's verification flow, so like Fortify's own
+// routes it stays outside the under construction group (unverified mentees must still be able to finish sign-up).
+Route::post('email/verify/ganti-email', ChangeUnverifiedEmailController::class)
+    ->middleware(['auth', 'throttle:6,1'])
+    ->name('verification.email.update');
 
 // Public and mentee pages: show the under construction page while the switch is on.
 Route::middleware($under_construction_middleware)->group(function () {

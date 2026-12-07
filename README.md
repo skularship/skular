@@ -108,6 +108,7 @@ Nilai rahasia tidak pernah ditulis di dokumentasi. Daftar lengkap ada di [`.env.
 | `BLAZE_ENABLED` | Default `true`. `false` hanya untuk debugging komponen Blade, lalu `php artisan view:clear` | Opsional |
 | `PERFORMANCE_LOG_SLOW_REQUESTS`, `PERFORMANCE_SLOW_REQUEST_MS`, `PERFORMANCE_LOG_SLOW_QUERIES`, `PERFORMANCE_SLOW_QUERY_MS` | Log request/query lambat (`config/performance.php`) | Opsional |
 | `MAIL_*` | Pengiriman email (verifikasi, reset password, pengingat). Semua email berbahasa Indonesia lewat `User::preferredLocale()` + `lang/id.json` | Wajib di production |
+| `AUTH_EMAIL_DNS_CHECK` | Tolak domain email tanpa server email saat daftar/ganti email (default `true`, `false` di test). Jeda dan batas kirim ulang verifikasi di `config/auth.php` `email_verification` | Opsional |
 | `FILESYSTEM_DISK`, `AWS_*` | Penyimpanan file bila memakai S3 | Opsional |
 | `LOG_*`, `BCRYPT_ROUNDS`, `BROADCAST_CONNECTION`, `VITE_APP_NAME` | Default framework | Opsional |
 
