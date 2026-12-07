@@ -84,7 +84,7 @@ test('the path shows the requirements, the clouds and the stages of the chosen s
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
         ->set('show_all', true)
         ->assertSeeInOrder([
-            'Baca Syaratnya',
+            'Cek Kecocokanmu',
             'Persiapkan Berkasnya',
             'Khusus Beasiswa Jalan Lengkap',
             'Tulis Esai',
@@ -98,7 +98,7 @@ test('the path shows the requirements, the clouds and the stages of the chosen s
         ->assertDontSeeHtml('data-test="sheet-cerita"');
 });
 
-test('a document-only scholarship skips the story steps and starts at Baca Syaratnya', function () {
+test('a document-only scholarship skips the story steps and starts at Cek Kecocokanmu', function () {
     $application = ScholarshipApplication::factory()->primary()->create([
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->berkasOnly()->create()->id,

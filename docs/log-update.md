@@ -27,6 +27,13 @@ dengan goal Skular**.
 
 ---
 
+## V2.2.0 (2026-12-07)
+
+- [Insting Farhan] Langkah v2 tahap 2: Langkah 1 "Baca Syaratnya" jadi **Cek Kecocokanmu**. Lembarnya di Daftar langsung menunjukkan cocok atau belum (label, maksimal 3 syarat yang kurang + tombol solusi) dan benefit beasiswa dalam satu baris; selesai dengan satu ketukan "Sip, lanjut siapin berkas" tanpa pindah halaman. Menekan *Cek kecocokan* di detail beasiswa juga menyelesaikan langkah ini.
+  - Goal/Value: "lebih tepat" (syarat + benefit cocok dulu sebelum capek nyiapin) dan lebih sedikit pindah halaman.
+  - Lolos tes ChatGPT? Ya: dicocokkan otomatis dari Profil Diri yang tersimpan ke data beasiswa yang dicek tim, untuk setiap beasiswa pilihan sekaligus; AI biasa harus ditanya ulang satu per satu dan tidak tahu profilmu.
+  - Ukur dengan: rasio mentee yang menyelesaikan Langkah 1 dalam 1 hari setelah memilih beasiswa, dan rasio klik "Carikan yang lebih cocok" pada hasil Kurang Cocok.
+
 ## V2.1.0 (2026-12-07)
 
 - [Insting Farhan] [Feedback user] Langkah v2 tahap 1: jalan di Daftar sekarang hanya tahapan beasiswa itu (syarat, berkas, lalu esai/tes/wawancara sesuai urutan aslinya bila sudah tertulis, Paket Daftar, kirim). Langkah cerita tidak lagi di depan dan tidak mengunci esai/wawancara; muncul sebagai pintasan kecil "Butuh bahan cerita?" di lembar Esai dan Wawancara. Semua langkah langsung bisa dibuka.

@@ -11,7 +11,7 @@
 @php
     $stops = [
         ['icon' => 'academic-cap', 'tone' => 'sunrise', 'title' => __('Pilih beasiswa'), 'sub' => __('yang cocok sama profilmu')],
-        ['icon' => 'clipboard-document-check', 'tone' => 'ocean', 'title' => __('Baca syaratnya'), 'sub' => __('kamu boleh daftar?')],
+        ['icon' => 'clipboard-document-check', 'tone' => 'ocean', 'title' => __('Cek kecocokan'), 'sub' => __('syarat & benefitnya pas?')],
         ['icon' => 'sparkles', 'tone' => 'coral', 'title' => __('Penuhi bareng Skular'), 'chips' => [__('Esai'), __('Berkas'), __('Tes'), __('Wawancara')]],
         ['icon' => 'arrow-down-tray', 'tone' => 'leaf', 'title' => __('Export hasilnya'), 'sub' => __('salin atau simpan PDF')],
         ['icon' => 'paper-airplane', 'tone' => 'dawn', 'title' => __('Daftar di situs resmi'), 'sub' => __('kamu sendiri yang kirim')],

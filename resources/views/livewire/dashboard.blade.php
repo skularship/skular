@@ -1,7 +1,9 @@
 {{-- "Daftar" (App\Livewire\Dashboard), Duolingo style (revisi 2026-12-05).
      1. "Lagi kamu kejar": ONE stacked card of the main scholarship (benefit, deadline, progress) with the other picks
         peeking behind it; up/down (or a vertical swipe) goes to the previous/next scholarship.
-     2. The path of that scholarship (JourneyService::path()): the shared story steps (only when the scholarship asks
+     2. The path of that scholarship (JourneyService::path(), Langkah v2: Cek Kecocokan with the real match in its sheet,
+        berkas, then its own stages in order; the story material is a helper in the essay/interview sheets). Older note:
+        the shared story steps (only when the scholarship asks
         for an essay/motlet or interview), a cloud divider, then only the selection steps it needs. Only the first
         locked step of each zone is drawn; the rest fold into one "+N langkah" stub. A "Hanya informasi" scholarship
         without special steps shows a waiting card while the AI studies it. Nodes open a sheet that leads with a
@@ -513,8 +515,44 @@
                                     <span><span class="font-display font-extrabold text-leaf-ink">{{ __('Hasilnya:') }}</span> <x-edit.text :key="'ui:langkah.'.$leg['key'].'.result'" :default="$leg['result']" :label="__('Hasil langkah :title', ['title' => $leg['title']])" multiline /></span>
                                 </p>
 
+                                {{-- Langkah v2 "Cek Kecocokan" (2026-12-07): the real match of this scholarship right in the
+                                     sheet (rule-based, label only), its benefit in one line, and a solution for every gap. --}}
+                                @if ($leg['key'] === 'syarat' && $primary !== null)
+                                    <div class="mt-4 rounded-[22px] border-2 border-brand-line p-4" data-test="sheet-match">
+                                        @if ($match)
+                                            @php($gaps = $match->warnings())
+                                            <x-ui.pill :variant="match ($match->tier->getColor()) { 'success' => 'success', 'warning' => 'warning', default => 'info' }" icon="sparkles" data-test="sheet-match-tier">{{ $match->tier->label() }}</x-ui.pill>
+                                            @if ($gaps === [])
+                                                <p class="mt-2 text-sm text-zinc-700">{{ __('Syarat utamanya pas sama profilmu.') }}</p>
+                                            @else
+                                                <ul class="mt-2 space-y-1.5" data-test="sheet-match-gaps">
+                                                    @foreach (array_slice($gaps, 0, 3) as $gap)
+                                                        <li class="flex items-start gap-2 text-sm text-zinc-700"><x-icons.app-icon name="exclamation-triangle" class="mt-0.5 size-4 text-amber-500" /><span><span class="font-display font-bold">{{ $gap->label }}:</span> {{ $gap->detail }}</span></li>
+                                                    @endforeach
+                                                </ul>
+                                                <div class="mt-3 flex flex-wrap gap-2">
+                                                    <a href="{{ route('profile.self') }}" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Datamu salah? Perbarui Profil Diri') }}</a>
+                                                    @if ($match->tier === \App\Enums\MatchTier::Low)
+                                                        <a href="{{ route('scholarships.index', ['cocokkan' => 1]) }}#rekomendasi" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-find-better">{{ __('Carikan yang lebih cocok') }}</a>
+                                                    @endif
+                                                </div>
+                                            @endif
+                                        @elseif ($can_match)
+                                            <p class="text-sm text-zinc-700">{{ __('Beasiswa ini di luar jenjangmu.') }}</p>
+                                            <a href="{{ route('scholarships.index', ['cocokkan' => 1]) }}#rekomendasi" wire:navigate class="mt-2 inline-block font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-find-better">{{ __('Carikan yang lebih cocok') }}</a>
+                                        @else
+                                            <p class="text-sm text-zinc-700">{{ __('Lengkapi Profil Diri dulu biar kecocokanmu bisa dicek.') }}</p>
+                                            <a href="{{ route('profile.self') }}" wire:navigate class="mt-2 inline-block font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-need-profile">{{ __('Lengkapi profil') }}</a>
+                                        @endif
+
+                                        @if (filled($scholarship?->funding_summary))
+                                            <p class="mt-3 flex items-start gap-2 border-t border-brand-line pt-3 text-sm text-brand-ink" data-test="sheet-benefit"><x-icons.app-icon name="gift" class="mt-0.5 size-4 text-leaf-ink" /><span><span class="font-display font-extrabold">{{ __('Benefit:') }}</span> {{ $scholarship->funding_summary }}</span></p>
+                                        @endif
+                                    </div>
+                                @endif
+
                                 {{-- Example first: a filled, good result instead of a long explanation. --}}
-                                @if ($leg['example'] !== '')
+                                @if ($leg['example'] !== '' && ! ($leg['key'] === 'syarat' && $primary !== null))
                                     <div class="mt-5 rounded-[22px] bg-leaf-soft/60 p-4" data-test="example-{{ $leg['key'] }}">
                                         <p class="flex items-center gap-1.5 font-display text-xs font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" class="size-4" />{{ __('Contoh hasil yang bagus') }}</p>
                                         <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-brand-ink"><x-edit.text :key="'ui:langkah.'.$leg['key'].'.example'" :default="$leg['example']" :label="__('Contoh hasil langkah :title', ['title' => $leg['title']])" multiline /></p>
@@ -555,12 +593,20 @@
 
                                 <x-journey.why :step="$leg['key']" class="mt-4" />
 
+                                @if ($leg['key'] === 'syarat' && $primary !== null && $leg['state'] !== 'done' && $match)
+                                    {{-- Langkah v2: the match is already here, so finishing the step needs no page hop. --}}
+                                    <x-actions.button type="button" wire:click="confirmRequirements({{ $primary->id }})" x-on:click="sheet = null" size="lg" icon="check" class="mt-5 w-full justify-center" data-sfx="check" data-test="sheet-confirm-syarat">
+                                        {{ __('Sip, lanjut siapin berkas') }}
+                                    </x-actions.button>
+                                    <a href="{{ $leg['url'] }}" wire:navigate class="mt-3 block text-center font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat syarat lengkap') }}</a>
+                                @else
                                 <x-actions.link-button :href="$leg['url']" wire:navigate size="lg" iconTrailing="arrow-right" class="mt-5 w-full justify-center" data-sfx="next" data-test="sheet-go-{{ $leg['key'] }}">
                                     {{ match ($leg['state']) {
                                         'done' => __('Buka lagi'),
                                         default => $leg['progress'] > 0 ? __('Lanjutkan') : __('Mulai langkah ini'),
                                     } }}
                                 </x-actions.link-button>
+                                @endif
                             @endif
                         </div>
                     </div>

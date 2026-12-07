@@ -98,6 +98,14 @@ interface ScholarshipApplicationServiceInterface
     public function setPrimary(User $user, ScholarshipApplication $application): void;
 
     /**
+     * Finish the "Cek Kecocokan" step (Langkah v2): the mentee saw the requirements and their match. The first call
+     * counts, later calls change nothing.
+     *
+     * @return bool True when this call finished the step.
+     */
+    public function markRequirementsChecked(User $user, ScholarshipApplication $application): bool;
+
+    /**
      * Record the mentee's confirmation that they submitted the application externally.
      */
     public function confirmSubmission(

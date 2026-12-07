@@ -199,7 +199,7 @@
         @if ($scholarship->verification_date)
             <p class="text-xs text-zinc-500">{{ __('Tanggal verifikasi: :date', ['date' => $scholarship->verification_date->translatedFormat('d M Y')]) }}</p>
         @endif
-        {{-- Revisi 2026-12-06 malam: the "Baca Syaratnya" step of the path, done with one tap here. --}}
+        {{-- The "Cek Kecocokanmu" step of the path (Langkah v2), done with one tap here or by checking the match. --}}
         @if ($application)
             <div class="flex flex-wrap items-center gap-3 border-t border-brand-line pt-4" data-test="requirements-read">
                 @if ($application->requirements_read_at)

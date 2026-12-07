@@ -243,32 +243,36 @@ class Show extends Component
     }
 
     /**
-     * "Aku sudah baca syaratnya" (revisi 2026-12-06 malam): finishes the "Baca Syaratnya" step of this scholarship's
-     * path. Only for a scholarship the mentee picked; the first tap counts, later taps change nothing.
+     * "Aku sudah baca syaratnya": finishes the "Cek Kecocokan" step of this scholarship's path (Langkah v2) for a
+     * mentee without a finished profile. Only for a scholarship the mentee picked; the first tap counts.
      */
-    public function markRequirementsRead(): void
+    public function markRequirementsRead(ScholarshipApplicationServiceInterface $application_service): void
     {
         /** @var User $user */
         $user = Auth::user();
         $application = $this->application($user);
 
-        if (! $application instanceof ScholarshipApplication) {
-            return;
-        }
-
-        if ($application->requirements_read_at === null) {
-            $application->forceFill(['requirements_read_at' => CarbonImmutable::now()])->save();
+        if ($application instanceof ScholarshipApplication && $application_service->markRequirementsChecked($user, $application)) {
             $this->dispatch('sfx', name: 'success');
-            $this->dispatch('small-win', text: __('Syarat beres dibaca. Lanjut siapin berkasnya!'));
+            $this->dispatch('small-win', text: __('Syarat beres dicek. Lanjut siapin berkasnya!'));
         }
     }
 
     /**
-     * Show the match with the profile (after the matching animation in the browser).
+     * Show the match with the profile (after the matching animation in the browser). For a picked scholarship this
+     * also finishes its "Cek Kecocokan" step (Langkah v2).
      */
-    public function checkMatch(): void
+    public function checkMatch(ScholarshipApplicationServiceInterface $application_service): void
     {
         $this->show_match = true;
+
+        /** @var User $user */
+        $user = Auth::user();
+        $application = $this->application($user);
+
+        if ($application instanceof ScholarshipApplication) {
+            $application_service->markRequirementsChecked($user, $application);
+        }
     }
 
     /**

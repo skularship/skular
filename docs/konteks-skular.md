@@ -1,6 +1,6 @@
 # Konteks Skular (file hidup untuk melanjutkan di chat lain)
 
-**Versi konteks:** 1.3 | **Diperbarui:** 2026-12-07 (malam, Langkah v2 tahap 1) | **Pemilik:** Farhan (CEO + Design System)
+**Versi konteks:** 1.4 | **Diperbarui:** 2026-12-07 (malam, Langkah v2 tahap 2) | **Pemilik:** Farhan (CEO + Design System)
 **Cara pakai di chat baru:** tempel kalimat ini: *"Baca `docs/konteks-skular.md`, lalu `AGENTS.md`. Lanjutkan dari bagian 9 (Status & langkah berikutnya)."*
 **Aturan file ini:** setiap sesi yang mengubah keputusan, temuan, atau status WAJIB memperbarui file ini di commit yang sama (naikkan versi konteks + tanggal). Riwayat rilis fitur ada di `docs/log-update.md`. Bila isi file ini beda dengan kode, kode yang benar (lalu perbaiki file ini).
 
@@ -145,7 +145,7 @@ flowchart LR
 
 | Bagian | Sekarang di kode | Jadi |
 |---|---|---|
-| Langkah 1 | "Baca syarat" (tautan ke detail #syarat, dicentang manual) | **Cek kecocokan**: syarat dicek otomatis dari profil + benefit ringkas; status Cocok / Kurang X (dengan tombol solusi) |
+| Langkah 1 | (sebelum V2.2.0) "Baca syarat" (tautan ke detail #syarat, dicentang manual) | **Cek kecocokan**: syarat dicek otomatis dari profil + benefit ringkas; status Cocok / Kurang X (dengan tombol solusi) |
 | Urutan langkah | (sebelum V2.1.0) Legs tetap dari flag `requires_*` (default `true`) | **Urut tahapan asli** dari `scholarship_steps` (`position`, `kind` berkas/tes/esai/wawancara/lainnya/kirim, `timing`); flag hanya cadangan bila tahapan belum ada |
 | Cerita (Kenali Diri) | (sebelum V2.1.0) 3 langkah bersama di depan, Esai terkunci sampai selesai | Alat bantu **di dalam** tahap esai/wawancara, tidak mengunci apa pun; progresnya tetap tersimpan (aturan 9) |
 | Banyak beasiswa | Satu jalan per beasiswa, pindah lewat switcher | Ringkasan semua pilihan: siap berapa %, tahap berikutnya, tenggat terdekat |
@@ -231,4 +231,5 @@ Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan b
 - **2026-12-07 (malam, revisi kedua):** logika desain Langkah v2 dicatat (bagian 3 & 5); login/daftar Google dulu (`data-test="email-login-toggle"` membuka form email, crawler sudah menyesuaikan); kunci OpenRouter tersimpan sebagai network secret environment cloud (host `openrouter.ai`, kode memakai placeholder `proxy-injected`). Kunci sempat tertulis di chat: sebaiknya diganti (rotate) lalu simpan yang baru lewat pengaturan environment.
 - **2026-12-07 (malam), Langkah v2 tahap 1 = V2.1.0 (di `staging`, auto-deploy):** jalan Daftar hanya tahapan beasiswa; urutan ikut `scholarship_steps.position` (flag hanya cadangan, tahapan tertulis selalu tampil); semua langkah terbuka; langkah cerita keluar dari jalan, jadi pintasan "Butuh bahan cerita?" di lembar Esai/Wawancara (`JourneyService::path()['story']`). Test diperbarui (`DashboardRedesignTest`, `Journey/DaftarStackTest`) tapi **belum dijalankan** (sesi cloud tidak bisa `composer install`): Farhan jalankan di laptop lalu kirim yang merah.
 - **Cara kerja sementara (Remote Control tidak bisa dipakai, folder laptop `not_available`):** Claude menulis kode di sesi cloud -> push `staging` (auto-deploy) -> Farhan `git pull origin staging` + `composer test` di laptop -> hasil merah ditempel ke chat.
-- **Berikutnya:** (1) hasil test laptop -> perbaiki; (2) Langkah v2 tahap 2: "Baca Syaratnya" jadi **Cek kecocokan** (syarat dicek otomatis dari profil + benefit ringkas, status Cocok / Kurang X + tombol solusi); (3) ringkasan kesiapan semua beasiswa pilihan; (4) antrean QC Aqilah untuk tahapan + flag; (5) crawl penuh staging dengan akun uji -> daftar bug berperingkat.
+- **2026-12-07 (malam), Langkah v2 tahap 2 = V2.2.0 (di `staging`):** Langkah 1 jadi **Cek Kecocokanmu**: hasil kecocokan (rule-based, tanpa AI) + yang kurang + solusi + benefit langsung di lembar Daftar, selesai satu ketukan (`Dashboard::confirmRequirements()`, `ScholarshipApplicationServiceInterface::markRequirementsChecked()`); *Cek kecocokan* di detail ikut menyelesaikan. Farhan cek di lokal (staging belum bisa dibuka dari sisinya). Test baru di `Journey/HowToApplyTest`, belum dijalankan.
+- **Berikutnya:** (1) hasil test laptop -> perbaiki; (2) (selesai V2.2.0); (3) ringkasan kesiapan semua beasiswa pilihan; (4) antrean QC Aqilah untuk tahapan + flag; (5) crawl penuh staging dengan akun uji -> daftar bug berperingkat.

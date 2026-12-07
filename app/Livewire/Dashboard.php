@@ -7,7 +7,9 @@ use App\Contracts\JourneyServiceInterface;
 use App\Contracts\PricingServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
+use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Data\PriceQuote;
+use App\Data\UserProfileData;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\ScholarshipApplication;
 use App\Models\ScholarshipStep;
@@ -57,6 +59,7 @@ class Dashboard extends Component
         PricingServiceInterface $pricing,
         EventServiceInterface $events,
         JourneyServiceInterface $journey,
+        ScholarshipMatchingServiceInterface $matching,
     ): View {
         $user = $this->user();
 
@@ -83,6 +86,11 @@ class Dashboard extends Component
             'next_event' => $events->nextFor($user),
             'stack_index' => $index,
             'analysis_pending' => $scholarship !== null && app(ScholarshipAnalysisServiceInterface::class)->isPending($scholarship),
+            // Langkah v2 "Cek Kecocokan": rule-based match of the shown scholarship (no AI), shown in its step sheet.
+            'can_match' => $user->hasCompletedProfile(),
+            'match' => $scholarship !== null && $user->hasCompletedProfile()
+                ? $matching->matchOne(UserProfileData::fromUser($user->loadMissing('cluster')), $scholarship)
+                : null,
             'special_steps' => $scholarship === null
                 ? collect()
                 : $scholarship->steps()->get()->groupBy(fn (ScholarshipStep $step): string => $step->kind->value),
@@ -103,6 +111,21 @@ class Dashboard extends Component
         $this->show_all = false;
 
         $this->dispatch('sfx', name: 'select');
+    }
+
+    /**
+     * "Cek Kecocokan" done from its step sheet (Langkah v2): the mentee saw their match here, no page hop needed.
+     *
+     * @param  int  $application_id  One of the mentee's own applications.
+     */
+    public function confirmRequirements(int $application_id, ScholarshipApplicationServiceInterface $application_service): void
+    {
+        $application = $this->user()->scholarshipApplications()->findOrFail($application_id);
+
+        if ($application_service->markRequirementsChecked($this->user(), $application)) {
+            $this->dispatch('sfx', name: 'success');
+            $this->smallWin(__('Kecocokan beres dicek. Lanjut siapin berkasnya!'));
+        }
     }
 
     /**

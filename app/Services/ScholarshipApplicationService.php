@@ -11,6 +11,7 @@ use App\Models\EssayBlock;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
@@ -322,6 +323,25 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
             $user->scholarshipApplications()->whereKeyNot($application->id)->update(['is_primary' => false]);
             $application->forceFill(['is_primary' => true])->save();
         });
+    }
+
+    /**
+     * Finish the "Cek Kecocokan" step (Langkah v2): the mentee saw the requirements and their match. The first call
+     * counts, later calls change nothing.
+     *
+     * @return bool True when this call finished the step.
+     */
+    public function markRequirementsChecked(User $user, ScholarshipApplication $application): bool
+    {
+        $this->authorizeOwnership($user, $application);
+
+        if ($application->requirements_read_at !== null) {
+            return false;
+        }
+
+        $application->forceFill(['requirements_read_at' => CarbonImmutable::now()])->save();
+
+        return true;
     }
 
     /**
