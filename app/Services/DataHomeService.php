@@ -81,7 +81,8 @@ class DataHomeService implements DataHomeServiceInterface
                 'key' => 'cv',
                 'title' => __('CV Saya'),
                 'note' => __('Data diri rapi dalam satu halaman'),
-                'status' => $this->cv->sections($user)->isNotEmpty() ? 'siap' : ($user->hasCompletedProfile() ? 'sebagian' : 'kosong'),
+                // The CV header is built from Profil Diri; the old module sections are extra, never required.
+                'status' => $user->hasCompletedProfile() ? 'siap' : ($this->cv->sections($user)->isNotEmpty() ? 'sebagian' : 'kosong'),
                 'used_by' => 0,
                 'url' => route('cv.show'),
                 'icon' => 'document-text',

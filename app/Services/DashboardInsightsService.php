@@ -158,7 +158,10 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
                 'scholarship' => ['label' => 'Pilih beasiswa', 'hint' => 'Centang minimal 1 di menu Beasiswa', 'count' => (int) $applications()->distinct()->count('user_id')],
                 // Langkah v2 (North Star = completion of the application steps): the steps every scholarship path has.
                 'match' => ['label' => 'Cek kecocokan', 'hint' => 'Langkah pertama di Daftar selesai', 'count' => (int) $applications()->whereNotNull('requirements_read_at')->distinct()->count('user_id')],
-                'berkas' => ['label' => 'Simpan checklist berkas', 'hint' => 'Persiapkan Berkasnya: berkas yang sudah ada dicentang', 'count' => (int) $applications()->whereNotNull('documents_confirmed_at')->distinct()->count('user_id')],
+                'berkas' => ['label' => 'Mulai siapkan berkas', 'hint' => 'Checklist berkas disimpan, atau minimal 1 berkas dicentang/dilampirkan', 'count' => (int) $applications()
+                    ->where(fn (Builder $query) => $query->whereNotNull('documents_confirmed_at')
+                        ->orWhereHas('checklistItems', fn (Builder $items) => $items->where('is_done', true)->orWhereNotNull('vault_document_id')))
+                    ->distinct()->count('user_id')],
                 'export' => ['label' => 'Ambil Paket Daftar', 'hint' => 'Salin, unduh, atau cetak paket untuk situs resmi', 'count' => (int) $applications()->whereNotNull('exported_at')->distinct()->count('user_id')],
                 'submitted' => ['label' => 'Kirim pendaftaran', 'hint' => 'Mentee mencatat sudah submit ke beasiswa', 'count' => (int) $applications()
                     ->where(fn (Builder $query) => $query->whereNotNull('submitted_at')->orWhereIn('status', [ApplicationStatus::Submitted->value, ApplicationStatus::ResultReported->value]))

@@ -1,5 +1,5 @@
 {{-- "Cara daftar beasiswa pakai Skular" (revisi 2026-12-06 malam, masukan mentee: "kak, cara daftarnya gimana?").
-     Six stops as one flowing line, visual first and two-to-five words each: pilih → baca syarat → penuhi bareng
+     Six stops as one flowing line, visual first and two-to-five words each: pilih → cek kecocokan → penuhi bareng
      Skular → export → daftar sendiri di situs resmi → daftar lagi (bahan dipakai ulang). A soft highlight walks the
      line (transform/opacity only, off with reduced motion). Phones: vertical rail; sm+: horizontal row.
      Props: current (1-6, shows "Kamu di sini"), title (show the heading). --}}
@@ -12,7 +12,7 @@
     $stops = [
         ['icon' => 'academic-cap', 'tone' => 'sunrise', 'title' => __('Pilih beasiswa'), 'sub' => __('yang cocok sama profilmu')],
         ['icon' => 'clipboard-document-check', 'tone' => 'ocean', 'title' => __('Cek kecocokan'), 'sub' => __('syarat & benefitnya pas?')],
-        ['icon' => 'sparkles', 'tone' => 'coral', 'title' => __('Penuhi bareng Skular'), 'chips' => [__('Esai'), __('Berkas'), __('Tes'), __('Wawancara')]],
+        ['icon' => 'sparkles', 'tone' => 'coral', 'title' => __('Penuhi bareng Skular'), 'chips' => [__('Berkas'), __('Tes'), __('Esai'), __('Wawancara')]],
         ['icon' => 'arrow-down-tray', 'tone' => 'leaf', 'title' => __('Export hasilnya'), 'sub' => __('salin atau simpan PDF')],
         ['icon' => 'paper-airplane', 'tone' => 'dawn', 'title' => __('Daftar di situs resmi'), 'sub' => __('kamu sendiri yang kirim')],
         ['icon' => 'arrow-path', 'tone' => 'mist', 'title' => __('Daftar lagi'), 'sub' => __('tinggal isi yang kurang'), 'loop' => true],
@@ -64,7 +64,7 @@
                     @endisset
                     @if ($stop['loop'] ?? false)
                         <span class="mt-1 inline-flex items-center gap-1 font-display text-[0.625rem] font-extrabold text-brand-teal-deep">
-                            <x-icons.app-icon name="check-circle" variant="s" class="size-3" />{{ __('cerita & esai kepakai lagi') }}
+                            <x-icons.app-icon name="check-circle" variant="s" class="size-3" />{{ __('data & berkas kepakai lagi') }}
                         </span>
                     @endif
                 </span>

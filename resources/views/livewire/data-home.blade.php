@@ -39,4 +39,5 @@
         @endforeach
     </ul>
 
+    <livewire:onboarding.product-tour tour="data_home" />
 </div>

@@ -19,6 +19,7 @@ class DataHome extends Component
     /**
      * Render the data items of the signed-in mentee.
      *
+     * @param  DataHomeServiceInterface  $data  Builds the items from the mentee's own data.
      * @return View The livewire.data-home view.
      */
     public function render(DataHomeServiceInterface $data): View

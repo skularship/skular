@@ -31,7 +31,7 @@ class ProductTourService implements ProductTourServiceInterface
                 [null, 'Selamat datang di Skular', 'Di sini kamu nyiapin banyak beasiswa sekaligus: temukan yang cocok, siapkan berkasnya sekali, lalu latihan sampai pede.'],
                 ['#manfaat', 'Tiga langkah, itu aja', 'Temukan beberapa beasiswa yang pas, siapkan berkasnya bareng kami, lalu latihan sampai siap wawancara.'],
                 ['#cek-kesiapan', 'Cek kesiapanmu dulu', 'Penasaran seberapa siap kamu sekarang? Cobain Profiling Kilat di sini tanpa perlu login.'],
-                ['#beda', 'Kenapa Skular beda', 'Ceritamu disiapkan sekali, lalu dipakai ulang buat banyak beasiswa. AI cuma bantu merapikan, kamu yang nulis.'],
+                ['#beda', 'Kenapa Skular beda', 'Data dan berkasmu disiapkan sekali, lalu dipakai ulang buat banyak beasiswa. AI cuma bantu merapikan, kamu yang nulis.'],
                 ['#mulai', 'Siap mulai?', 'Daftar gratis, isi Profil Diri, dan biar Skular yang urutin langkah persiapanmu.'],
             ],
             ProductTour::Scholarships => [
@@ -61,6 +61,10 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sesuai jatah paketmu di menu Beasiswa. Nggak semua beasiswa minta esai atau wawancara, jadi jalannya menyesuaikan.'],
                 ['[data-tour="main-nav"]', 'Menu utamamu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari target, Latihan dan Game buat asah kemampuan, Pengaturan buat sisanya. Kabar baru muncul di lonceng kanan atas.'],
                 ['[data-tour="live-mentor"]', 'Bingung? Tanya Mentor', 'Mentor AI tahu halaman dan soal yang lagi kamu buka.'],
+            ],
+            ProductTour::DataHome => [
+                ['[data-test="data-home-hero"]', 'Rumah Datamu', 'Semua yang kamu isi sekali ngumpul di sini, lalu dipakai ulang buat tiap beasiswa pilihanmu.'],
+                ['[data-test="data-home-items"]', 'Siap, Sebagian, atau Belum', 'Ketuk satu baris buat melengkapinya. "Dipakai di N beasiswamu" nunjukin seberapa sering data itu kepakai.'],
             ],
             ProductTour::KenaliDiri => [
                 ['[data-tour="hero"]', 'Kenali dirimu lewat cerita', 'Bahan esai dan wawancara terbaik datang dari pengalamanmu sendiri. Di sini kamu mengumpulkannya pelan-pelan.'],
@@ -98,7 +102,7 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::Tryout => [
                 ['[data-tour="tryout-hero"]', 'Try Out', 'Simulasi IELTS, TOEFL, SAT, TOEFL ITP, dan Tes Bakat Skolastik dengan format mirip aslinya.'],
                 ['[data-test="exam-list"]', 'Pilih jenis tes', 'Ketuk satu jenis tes untuk melihat paket soalnya, pilih mode Latihan atau Ujian, lalu mulai. Waktu berjalan dari server, jadi kamu bisa lanjut kalau koneksi putus.'],
-                [null, 'Hasilnya gratis', 'Setelah selesai, kamu langsung melihat band estimasi dan level per subtes. Ini estimasi latihan, bukan skor resmi.'],
+                [null, 'Lihat hasilmu', 'Setelah selesai, band estimasi dan pembahasannya dibuka di halaman hasil. Ini estimasi latihan, bukan skor resmi.'],
             ],
             ProductTour::Iq => [
                 ['[data-tour="iq-hero"]', 'Tes IQ Latihan', 'Soal Numerik, Visuospasial, Verbal, Logika, dan Teks dalam waktu terbatas. Ini latihan, bukan tes IQ resmi.'],
