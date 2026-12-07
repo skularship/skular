@@ -27,6 +27,33 @@ dengan goal Skular**.
 
 ---
 
+## V2.3.0 (2026-12-07)
+
+- [Insting Farhan] Daftar sekarang memegang **semua beasiswa pilihan**: kolom samping meringkas progres, langkah berikutnya, dan tenggat tiap beasiswa, dan kartu atas punya tombol **Langkah hari ini** yang langsung membuka langkah yang perlu dikerjakan.
+  - Goal/Value: "banyak" (daftar beberapa beasiswa tanpa hilang arah) dan "cepat" (satu ketukan ke pekerjaan hari ini).
+  - Lolos tes ChatGPT? Ya: status tiap tahap dan tenggat semua beasiswamu tersimpan dan dihitung dari data yang kamu isi; AI biasa tidak tahu sudah sampai mana kamu.
+  - Ukur dengan: rasio klik *Langkah hari ini* per kunjungan Daftar dan jumlah beasiswa per mentee yang progresnya > 0.
+- [Insting Farhan] Tahapan seleksi yang tidak punya alat khusus (LGD, psikotes, tes kesehatan, dll.) tampil sebagai **Siapkan Tahap Lainnya**: hanya info, tidak pernah menahan *Langkah hari ini*. Tiket hasil di halaman pendaftaran memakai **nama tahapan asli** beasiswa itu, dan hasil Lolos akhir tidak bisa tertimpa laporan tahap baru.
+  - Goal/Value: "cepat" (mengikuti tahapan asli) dan data hasil tahap yang akurat (moat data outcome).
+  - Lolos tes ChatGPT? Ya: tahapan per beasiswa dari data yang dicek tim, dan hasil tiap tahap tercatat untuk dipakai mentee berikutnya.
+  - Ukur dengan: jumlah hasil tahap yang dicatat per minggu.
+- [Insting Farhan] **Rumah Data** (`/data-saya`, Pengaturan + kartu di Daftar): Profil Diri, cerita, CV, berkas, dan skor tes di satu tempat, dengan label Siap / Sebagian / Belum diisi dan "Dipakai di N beasiswamu". Ada tur singkatnya.
+  - Goal/Value: "banyak" (isi sekali, kepakai di semua beasiswa) dan data mentee terasa sebagai aset.
+  - Lolos tes ChatGPT? Ya: AI biasa tidak menyimpan berkas, skor, dan ceritamu lalu memakainya ulang di beasiswa lain.
+  - Ukur dengan: kunjungan `/data-saya` per mentee aktif dan rasio item berlabel Siap.
+- [Feedback user] **Latihan Wawancara selalu terbuka**: menulis jawaban sendiri tidak lagi menunggu langkah cerita (hanya bantuan AI per pertanyaan yang punya syarat, dengan tombol solusinya). Tombol "Datamu salah?" di Cek Kecocokanmu membawa ke Profil Diri, dan hasil Kurang Cocok mendahulukan "Carikan yang lebih cocok".
+  - Goal/Value: cerita tidak pernah mengunci jalan (keputusan Langkah v2).
+  - Ukur dengan: rasio mentee yang membuka Latihan Wawancara tanpa menyelesaikan cerita.
+- [Insting Farhan] **Mentor AI di Daftar** membaca jalan beasiswa yang sedang tampil (langkah selesai/sekarang/terbuka) tanpa nama, email, atau HP, dan menjelaskan alur v2.
+  - Goal/Value: bantuan AI yang tahu posisimu, bukan saran umum.
+  - Lolos tes ChatGPT? Ya: AI biasa tidak melihat progres langkahmu per beasiswa.
+  - Ukur dengan: masukan "membantu" di Live Mentor dari halaman Daftar.
+- [Insting Farhan] Dasbor CEO: funnel Ringkasan sekarang **North Star Langkah v2**: daftar -> profiling -> pilih beasiswa -> Cek kecocokan -> mulai siapkan berkas -> Ambil Paket Daftar -> kirim -> bayar. Langkah cerita tidak lagi diukur di sini.
+  - Goal/Value: tim melihat titik macet jalur utama, bukan langkah lama.
+  - Ukur dengan: titik macet terbesar di funnel tiap minggu.
+- [QC agent] Perbaikan dari QC 3 putaran: "Bukti prestasi" (dari cerita) tidak lagi menahan progres Berkas di 100%; status CV di Rumah Data bisa Siap; tur Try Out tidak menjanjikan hasil gratis; Kebijakan Privasi 1.7 (batas beasiswa per paket, cek kecocokan, hasil tiap tahap) sehingga semua mentee menyetujui ulang sekali; dokumen (README, arsitektur, routes, blueprint, AGENTS) diselaraskan dengan Langkah v2.
+  - Goal/Value: nol janji yang salah, data mentee aman (aturan 9).
+
 ## V2.2.0 (2026-12-07)
 
 - [Insting Farhan] Langkah v2 tahap 2: Langkah 1 "Baca Syaratnya" jadi **Cek Kecocokanmu**. Lembarnya di Daftar langsung menunjukkan cocok atau belum (label, maksimal 3 syarat yang kurang + tombol solusi) dan benefit beasiswa dalam satu baris; selesai dengan satu ketukan "Sip, lanjut siapin berkas" tanpa pindah halaman. Menekan *Cek kecocokan* di detail beasiswa juga menyelesaikan langkah ini.

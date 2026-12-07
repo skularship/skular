@@ -64,7 +64,7 @@ sequenceDiagram
     SA->>SA: lockForUpdate baris user, cek MAX_SELECTIONS = 5;<br/>deselect ditolak bila sudah ada persiapan
     M->>D: kartu pengganti beasiswa + jalan per beasiswa
     D->>J: paths(user, snapshot, antrean)
-    J-->>D: langkah bersama (cerita, nyambung, mimpi) + langkah khusus sesuai requires_*
+    J-->>D: Cek Kecocokanmu + berkas + tahapan asli (scholarship_steps, requires_* cadangan) + paket + kirim; cerita = pintasan
 ```
 
 ## 4. Alur modul pembelajaran

@@ -1,6 +1,6 @@
 # Konteks Skular (file hidup untuk melanjutkan di chat lain)
 
-**Versi konteks:** 1.4 | **Diperbarui:** 2026-12-07 (malam, Langkah v2 tahap 2) | **Pemilik:** Farhan (CEO + Design System)
+**Versi konteks:** 1.5 | **Diperbarui:** 2026-12-07 (malam, Jalur Inti V2.3.0 + QC 3 putaran) | **Pemilik:** Farhan (CEO + Design System)
 **Cara pakai di chat baru:** tempel kalimat ini: *"Baca `docs/konteks-skular.md`, lalu `AGENTS.md`. Lanjutkan dari bagian 9 (Status & langkah berikutnya)."*
 **Aturan file ini:** setiap sesi yang mengubah keputusan, temuan, atau status WAJIB memperbarui file ini di commit yang sama (naikkan versi konteks + tanggal). Riwayat rilis fitur ada di `docs/log-update.md`. Bila isi file ini beda dengan kode, kode yang benar (lalu perbaiki file ini).
 
@@ -97,7 +97,7 @@
 
 ---
 
-## 5. User flow (kondisi kode per 2026-12-07)
+## 5. User flow (kondisi kode per 2026-12-07, V2.3.0)
 
 ```mermaid
 flowchart TD
@@ -105,24 +105,23 @@ flowchart TD
   B --> C[Verifikasi email] --> D[Persetujuan S&K /persetujuan]
   D --> E[Profiling 8 langkah /profiling +30 Diamond]
   E --> F[Beasiswa /scholarships: Pilihanku, Rekomendasi, Semua]
-  F -->|centang, batas Gratis 2 / Pro 7| G[Daftar /dashboard: jalan per beasiswa]
-  G --> S1[1 Baca Syarat: detail beasiswa #syarat]
+  F -->|centang, batas Gratis 2 / Pro 7| G[Daftar /dashboard: Langkah hari ini + ringkasan semua pilihan]
+  G --> S1[1 Cek Kecocokanmu: hasil cocok + yang kurang + benefit di lembar Daftar]
+  S1 -->|Kurang Cocok| F
   S1 --> S2[2 Persiapkan Berkas /jalur/id/berkas]
-  S2 --> C1{Butuh esai atau wawancara?}
-  C1 -->|ya| K1[Ceritain Pengalaman /kenali-diri STAR+L x5, pilih jagoan]
-  K1 --> K2[Jadikan Cerita yang Nyambung SWOT+Ikigai l2]
-  K2 --> K3[Kamu Mau Jadi Apa? Arah l3a + Kontribusi l3b]
-  K3 --> J1
-  C1 -->|tidak| J4
-  subgraph Khusus beasiswa
+  S2 --> T{Tahapan asli beasiswa: scholarship_steps, flag requires_* cadangan}
+  subgraph Tahapan seleksi sesuai urutan aslinya
     J1[Tulis Esai /jalur/id/esai - Pro]
     J2[Skor Bahasa /jalur/id/tes]
-    J3[Latihan Wawancara l5]
-    J4[Ambil Paket Daftar /jalur/id/paket]
-    J5[Daftar di situs resmi & Catat Hasil /jalur/id]
-    J1 --> J2 --> J3 --> J4 --> J5
+    J3[Latihan Wawancara l5, selalu terbuka]
+    J6[Siapkan Tahap Lainnya: LGD, psikotes, info saja]
   end
+  T --> J1 & J2 & J3 & J6
+  J1 & J3 -.->|pintasan kecil, tidak mengunci| K[Butuh bahan cerita? Kenali Diri STAR+L, l2, l3a/l3b]
+  J1 & J2 & J3 & J6 --> J4[Ambil Paket Daftar /jalur/id/paket]
+  J4 --> J5[Daftar di situs resmi & Catat hasil per tahap asli /jalur/id]
   J5 -->|hasil tahap = data outcome| F
+  R[Rumah Data /data-saya: profil, cerita, CV, berkas, skor] -.->|isi sekali, dipakai semua beasiswa| G
 ```
 
 **Pendukung di sekitar jalur utama:** Latihan (Try Out, Tes IQ), Game (+ Arena), Toko (Pro, Diamond, voucher, Lucky Draw), Pengaturan (Profil Diri, CV, Event, Setoran Berkas, paket, tampilan, Panduan, Bantuan), lonceng + banner promo, badge Diamond/EXP + misi, tombol Mentor AI + Laporkan melayang, tur produk, small win, perayaan layar penuh, musik ambience, SFX.
@@ -148,8 +147,8 @@ flowchart LR
 | Langkah 1 | (sebelum V2.2.0) "Baca syarat" (tautan ke detail #syarat, dicentang manual) | **Cek kecocokan**: syarat dicek otomatis dari profil + benefit ringkas; status Cocok / Kurang X (dengan tombol solusi) |
 | Urutan langkah | (sebelum V2.1.0) Legs tetap dari flag `requires_*` (default `true`) | **Urut tahapan asli** dari `scholarship_steps` (`position`, `kind` berkas/tes/esai/wawancara/lainnya/kirim, `timing`); flag hanya cadangan bila tahapan belum ada |
 | Cerita (Kenali Diri) | (sebelum V2.1.0) 3 langkah bersama di depan, Esai terkunci sampai selesai | Alat bantu **di dalam** tahap esai/wawancara, tidak mengunci apa pun; progresnya tetap tersimpan (aturan 9) |
-| Banyak beasiswa | Satu jalan per beasiswa, pindah lewat switcher | Ringkasan semua pilihan: siap berapa %, tahap berikutnya, tenggat terdekat |
-| North Star | `percent` dari legs | Completion = tahap selesai / tahap beasiswa itu, + snapshot harian |
+| Banyak beasiswa | (sebelum V2.3.0) Satu jalan per beasiswa, pindah lewat switcher | Ringkasan semua pilihan di kolom samping Daftar: progres, langkah berikutnya, tenggat (V2.3.0) + Rumah Data `/data-saya` |
+| North Star | `percent` dari legs + funnel Ringkasan admin (V2.3.0: daftar -> profiling -> pilih -> cek kecocokan -> mulai berkas -> Paket Daftar -> kirim -> bayar) | Completion = tahap selesai / tahap beasiswa itu, + snapshot harian (belum) |
 
 **Tes ChatGPT:** AI biasa bisa menyebut tahapan umum. Tidak bisa: mencocokkan syarat dengan profil tersimpan di banyak beasiswa sekaligus, memakai ulang berkas/skor/cerita lintas beasiswa, melacak status tiap tahap + tenggat banyak beasiswa, dan belajar dari hasil tahap mentee lain. **Lolos, dengan syarat data tahapan & syarat dicek Aqilah.**
 
@@ -162,7 +161,7 @@ flowchart LR
 **Skala:** ~85 komponen Livewire, 102 service, 116 migration (~85 tabel), 12 agent AI, admin 38 resource + 5 halaman + 19 widget dalam 10 grup menu, 5 role.
 
 1. **Jalur utama tersebar di ~12 halaman** untuk satu beasiswa (Daftar -> detail #syarat -> berkas -> kenali-diri -> editor pengalaman 8 bagian -> gambaran langkah -> tanya/{key} -> profil-diri -> esai -> tes -> paket -> jalur). Banyak pindah halaman = loading + hilang arah.
-2. **"Manajemen Database" user tercecer:** Profil Diri, CV, Setoran Berkas (di Pengaturan), Kenali Diri. Belum ada satu "Rumah Data" yang terasa sebagai aset user.
+2. **"Manajemen Database" user tercecer:** Profil Diri, CV, Setoran Berkas (di Pengaturan), Kenali Diri. Belum ada satu "Rumah Data" yang terasa sebagai aset user. **Selesai V2.3.0:** `/data-saya` (Rumah Data) + kartu di Daftar.
 3. **Kebisingan di sekitar inti:** >12 lapisan melayang/pop-up/gamifikasi/monetisasi bersaing dengan langkah utama. Bertentangan dengan "emak-emak bisa pakai".
 4. **Monetisasi berlapis:** Pro, Max (segera), Diamond (harga Pro, 2x non-Pro), voucher, referral, 2 Lucky Draw, penyelamat, nudge, voucher kejutan, event Diamond, misi, Arena, Tukar Diamond. Sulit dijelaskan dalam 1 kalimat. (Cek biaya AI/coach sebelum mengubah harga.)
 5. **Tracking perilaku:** `page_views` (pihak pertama, bagus) + `activity_logs` 28 event yang mayoritas era modul/Try Out/IQ. **Belum ada event level-langkah untuk jalur utama** (buka langkah, macet, tinggalkan, AI dipakai vs ditulis ulang, paket diekspor, klik ke situs resmi). Progres jalur hanya terbaca tidak langsung dari `xp_events`.
@@ -171,7 +170,7 @@ flowchart LR
 8. **AI belum punya knowledge Skular bersama:** agent membaca prompt + halaman scrape + data user. Belum ada knowledge per beasiswa yang sudah di-QC (masukan Aqilah) yang dipakai semua agent, dan belum ada eval set (pertanyaan emas) sebelum rilis. Risiko reverse-thinking #2.
 9. **Role tidak cocok dengan tim nyata:** 5 role (Super Admin, Co-Admin, Staff Divisi, Staff Modul tanpa permission, Admin Product) untuk 3 orang. Staff Divisi ~ duplikat Admin Product.
 10. **Sisa kurikulum modul lama** masih hidup di kode/admin (Fase, Modul, Praktik, Quick Question, Checkpoint, `/akses-gratis`, Brainstorming) walau mentee tidak memakainya.
-11. **Dokumentasi drift:** `docs/product-blueprint.md` masih menulis "Koin belum ada" dan "maks 5 beasiswa" (kode: Diamond ada, batas 2/7/12 di `config/plans.php`). `docs/routes.md` masih menyebut `/kenali-diri/jagoan` sebagai halaman (sekarang redirect).
+11. **Dokumentasi drift:** `docs/product-blueprint.md` masih menulis "Koin belum ada" dan "maks 5 beasiswa" (kode: Diamond ada, batas 2/7/12 di `config/plans.php`). `docs/routes.md` masih menyebut `/kenali-diri/jagoan` sebagai halaman (sekarang redirect). **Selesai V2.3.0** (blueprint, routes, README, architecture, Kebijakan Privasi 1.7).
 12. **QA otomatis ke staging terblokir** oleh proteksi bot kita sendiri (`BlockAbusiveBots`). Solusi (2026-12-07): token `BOT_QA_TOKEN` + crawler `tests/Qa/crawl.mjs` (lihat bagian 9).
 13. **Akar "kenapa harus cerita dulu":** `scholarships.requires_essay` default `true` (migration 2026-12-04), jadi hampir semua beasiswa dianggap butuh esai -> 3 langkah cerita selalu muncul; lalu leg Esai di Daftar **terkunci sampai 3 langkah cerita selesai** (`JourneyService::path()`, `$story_done`). Halaman esai sendiri tidak terkunci (hanya Pro). Perbaikan = Fase 1 + QC flag syarat oleh Aqilah.
 14. **Halaman login/daftar/lupa password masih bahasa Inggris** ("Log in", "Forgot your password?", "Sign up") karena `APP_LOCALE=en`. Diperbaiki 2026-12-07 (copy langsung Indonesia di view auth).
@@ -213,6 +212,7 @@ Setiap fase memakai kartu blueprint: **Mentee | Admin + role | Tangga (Gratis/Pr
 | 2026-12-07 | Logika desain Langkah: tepat (syarat & benefit cocok) -> cepat (tahapan seleksi asli) -> banyak (data dipakai ulang). Cerita hanya alat bantu esai/wawancara | Farhan |
 | 2026-12-07 | Login/daftar: Google dulu, form email disembunyikan di balik tautan kecil (akun email lama tetap bisa masuk) | Farhan |
 | 2026-12-07 | Training/evaluasi AI Skular memakai AI Skular langsung (OpenRouter, model dari `config/ai.php`). Kunci disimpan sebagai network secret environment cloud, tidak pernah di repo | Farhan |
+| 2026-12-07 | Kerjakan seluruh Jalur Inti sekaligus (Informasi Beasiswa, Langkah, Rumah Data, Bantuan AI, Export & Submit), QC agent 3 putaran (catat -> perbaiki -> ulangi), push `staging`, Farhan hanya lihat hasil akhir | Farhan |
 
 Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan bertanggal "keputusan Farhan").
 
@@ -232,4 +232,5 @@ Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan b
 - **2026-12-07 (malam), Langkah v2 tahap 1 = V2.1.0 (di `staging`, auto-deploy):** jalan Daftar hanya tahapan beasiswa; urutan ikut `scholarship_steps.position` (flag hanya cadangan, tahapan tertulis selalu tampil); semua langkah terbuka; langkah cerita keluar dari jalan, jadi pintasan "Butuh bahan cerita?" di lembar Esai/Wawancara (`JourneyService::path()['story']`). Test diperbarui (`DashboardRedesignTest`, `Journey/DaftarStackTest`) tapi **belum dijalankan** (sesi cloud tidak bisa `composer install`): Farhan jalankan di laptop lalu kirim yang merah.
 - **Cara kerja sementara (Remote Control tidak bisa dipakai, folder laptop `not_available`):** Claude menulis kode di sesi cloud -> push `staging` (auto-deploy) -> Farhan `git pull origin staging` + `composer test` di laptop -> hasil merah ditempel ke chat.
 - **2026-12-07 (malam), Langkah v2 tahap 2 = V2.2.0 (di `staging`):** Langkah 1 jadi **Cek Kecocokanmu**: hasil kecocokan (rule-based, tanpa AI) + yang kurang + solusi + benefit langsung di lembar Daftar, selesai satu ketukan (`Dashboard::confirmRequirements()`, `ScholarshipApplicationServiceInterface::markRequirementsChecked()`); *Cek kecocokan* di detail ikut menyelesaikan. Farhan cek di lokal (staging belum bisa dibuka dari sisinya). Test baru di `Journey/HowToApplyTest`, belum dijalankan.
-- **Berikutnya:** (1) hasil test laptop -> perbaiki; (2) (selesai V2.2.0); (3) ringkasan kesiapan semua beasiswa pilihan; (4) antrean QC Aqilah untuk tahapan + flag; (5) crawl penuh staging dengan akun uji -> daftar bug berperingkat.
+- **2026-12-07 (malam), Jalur Inti = V2.3.0 (di `staging`):** ringkasan semua beasiswa pilihan + tombol *Langkah hari ini* di Daftar; **Siapkan Tahap Lainnya** (LGD/psikotes, info saja, tidak pernah jadi langkah sekarang); tiket hasil memakai nama tahapan asli + hasil Lolos final tidak tertimpa; **Rumah Data** `/data-saya` (+ tur); Latihan Wawancara selalu terbuka (cerita hanya pintasan); Mentor AI di Daftar membaca jalan beasiswa yang tampil; funnel Ringkasan admin = North Star Langkah v2; Kebijakan Privasi 1.7 (semua mentee setuju ulang sekali). QC agent 3 putaran: temuan dicatat dan diperbaiki (lihat `docs/log-update.md` V2.3.0). Test diperbarui/ditambah, **belum dijalankan** (temuan 16).
+- **Berikutnya:** (1) Farhan/Rafi `composer test` di laptop -> tempel yang merah; (2) antrean QC Aqilah untuk tahapan + flag syarat (kesesuaian langkah >= 80%); (3) snapshot harian completion rate + event per langkah (buka, macet, ekspor, klik situs resmi); (4) crawl penuh staging dengan akun uji -> daftar bug berperingkat; (5) keputusan monetisasi + role (Menunggu Farhan).
