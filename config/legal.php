@@ -47,7 +47,8 @@ return [
             // 1.4 (2026-12-05): Live Mentor AI (page context, a profile summary when needed, feedback learning).
             // 1.5 (2026-12-05): first-party page-view tracking (source, previous page, visible time, device).
             // 1.6 (2026-12-07): Laporkan attaches a snapshot of the open page automatically (sent only with the report).
-            'version' => '1.6',
+            // 1.7 (2026-12-07): the scholarship cap follows the plan, match check and stage results are named.
+            'version' => '1.7',
             'effective_at' => '2026-12-07',
         ],
         'terms' => [
