@@ -15,7 +15,7 @@
         wa: '',
         shot: null,
         shotBusy: false,
-        canCapture: !! (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
+        canCapture: true,
         last: window.scrollY,
         idle: null,
         hint: false,
@@ -65,31 +65,15 @@
             ['key' => 'confusing', 'label' => __('Terlalu ribet'), 'icon' => 'question-mark-circle'],
             ['key' => 'other', 'label' => __('Lainnya'), 'icon' => 'chat-bubble-left-ellipsis'],
         ]),
-        // Revisi 2026-12-07: a screenshot of this tab (browser screen share, the sheet hides itself first), a pasted
-        // image, or a picked file. Uploaded only when the report is sent.
+        // Revisi 2026-12-07: the page is snapshotted from the DOM as soon as the sheet opens (no permission prompt,
+        // the dock is skipped); the mentee can remove it, retake it, or pick a file. Uploaded only when sent.
         async capture() {
-            if (this.shotBusy) { return; }
+            if (this.shotBusy || ! window.skularCaptureScreen) { return; }
             this.shotBusy = true;
-            const sheet = this.$refs.sheet;
-            let stream = null;
             try {
-                stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'browser' }, audio: false, preferCurrentTab: true, selfBrowserSurface: 'include' });
-                sheet.style.visibility = 'hidden';
-                const video = document.createElement('video');
-                video.srcObject = stream; video.muted = true;
-                await video.play();
-                await new Promise((r) => setTimeout(r, 350));
-                const canvas = document.createElement('canvas');
-                const scale = Math.min(1, 1600 / (video.videoWidth || 1600));
-                canvas.width = Math.round(video.videoWidth * scale); canvas.height = Math.round(video.videoHeight * scale);
-                canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-                const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.85));
-                if (blob) { this.setShot(new File([blob], 'layar.jpg', { type: 'image/jpeg' })); }
-            } catch (e) {
-                // Cancelled or not allowed: the mentee can still paste or pick a file.
+                const file = await window.skularCaptureScreen();
+                if (file && ! this.shot) { this.setShot(file); }
             } finally {
-                stream && stream.getTracks().forEach((t) => t.stop());
-                sheet.style.visibility = '';
                 this.shotBusy = false;
             }
         },
@@ -148,6 +132,7 @@
     x-on:scroll.window.passive="scrolled()"
     x-on:keydown.escape.window="close()"
     x-effect="open ? (document.documentElement.dataset.reportOpen = '1') : delete document.documentElement.dataset.reportOpen"
+    x-init="$watch('open', (value) => { if (value && ! shot && ! sent) { capture(); } })"
     data-float-dock="report"
     class="pointer-events-none fixed end-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] z-40 flex flex-col items-end gap-3 lg:end-6 lg:bottom-6"
     data-no-reveal
@@ -209,7 +194,7 @@
                     <div x-show="! shot" class="flex gap-2">
                         <button type="button" x-show="canCapture" x-on:click="capture()" x-bind:disabled="shotBusy" data-sfx="select"
                             class="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-brand-line px-2 font-display text-[12px] font-extrabold text-zinc-600 hover:border-brand-teal/60 hover:text-brand-teal-deep" data-test="quick-report-capture">
-                            <x-icons.app-icon name="camera" class="size-4" />{{ __('Ambil layar') }}
+                            <x-icons.app-icon name="camera" class="size-4" /><span x-text="shotBusy ? @js(__('Memotret layar...')) : @js(__('Ambil layar'))"></span>
                         </button>
                         <label class="inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-brand-line px-2 font-display text-[12px] font-extrabold text-zinc-600 hover:border-brand-teal/60 hover:text-brand-teal-deep">
                             <x-icons.app-icon name="photo" class="size-4" />{{ __('Pilih gambar') }}
