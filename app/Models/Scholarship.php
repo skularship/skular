@@ -486,12 +486,48 @@ class Scholarship extends Model
     }
 
     /**
-     * Whether this scholarship needs the Kenali diri story (Langkah 1-3): only an essay, motivation letter or
-     * interview uses it.
+     * Whether this scholarship needs the Kenali diri story: only an essay, motivation letter or interview uses it.
+     *
+     * @param  array<int, string>|null  $written_kinds  Kinds of its written steps when the caller already read them (see selectionNeeds()).
      */
-    public function needsStory(): bool
+    public function needsStory(?array $written_kinds = null): bool
     {
-        return $this->requires_essay !== false || $this->requires_interview !== false;
+        $needs = $this->selectionNeeds($written_kinds);
+
+        return $needs['esai'] || $needs['wawancara'];
+    }
+
+    /**
+     * Which selection stages this scholarship asks for (Langkah v2, 2026-12-07). Once the team or the AI research
+     * wrote at least one selection stage (esai, tes, wawancara, lainnya) in `scholarship_steps`, those stages are the
+     * truth; the `requires_*` flags (default on) are only the fallback while nothing is written.
+     *
+     * @param  array<int, string>|null  $written_kinds  Kinds of the written steps when the caller already read them (null = read them now).
+     * @return array{esai: bool, tes: bool, wawancara: bool, lainnya: bool}
+     */
+    public function selectionNeeds(?array $written_kinds = null): array
+    {
+        $written_kinds ??= ($this->relationLoaded('steps') ? $this->steps : $this->steps()->get(['id', 'scholarship_id', 'kind']))
+            ->map(fn (ScholarshipStep $step): string => $step->kind->value)
+            ->all();
+
+        $written = array_values(array_intersect($written_kinds, ['esai', 'tes', 'wawancara', 'lainnya']));
+
+        if ($written !== []) {
+            return [
+                'esai' => in_array('esai', $written, true),
+                'tes' => in_array('tes', $written, true),
+                'wawancara' => in_array('wawancara', $written, true),
+                'lainnya' => in_array('lainnya', $written, true),
+            ];
+        }
+
+        return [
+            'esai' => $this->requires_essay !== false,
+            'tes' => $this->requires_language_test !== false,
+            'wawancara' => $this->requires_interview !== false,
+            'lainnya' => false,
+        ];
     }
 
     /**

@@ -39,7 +39,7 @@
             'art' => 'prepare',
             'eyebrow' => 'Langkah 2',
             'title' => 'Siapkan berkasnya bareng kami',
-            'text' => 'Ceritakan pengalamanmu sekali aja. Bahannya kepakai lagi buat esai dan berkas di semua beasiswa pilihanmu, jadi kamu nggak mulai dari nol tiap daftar.',
+            'text' => 'Cek syarat dan benefitnya cocok, lalu ikuti tahapan asli tiap beasiswa. Profil dan berkasmu kepakai lagi di semua beasiswa pilihanmu.',
             'ink' => 'text-coral-ink',
             'wash' => 'sk-grad-dawn',
         ],

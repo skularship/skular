@@ -234,7 +234,7 @@
 
     {{-- Tahapan seleksi: special steps; a scholarship still being studied says when they appear. --}}
     @if ($scholarship->steps->isNotEmpty())
-        <x-ui.card class="flex flex-col gap-4" data-test="detail-steps">
+        <x-ui.card id="tahapan-seleksi" class="flex scroll-mt-24 flex-col gap-4" data-test="detail-steps">
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="map" tone="teal" />
                 <h2 class="text-lg font-black text-brand-ink">{{ __('Tahapan seleksi') }}</h2>

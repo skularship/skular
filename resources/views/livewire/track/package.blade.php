@@ -27,7 +27,7 @@
         <span class="absolute -end-10 -top-12 size-44 rounded-full bg-white/10" aria-hidden="true"></span>
         <p class="relative font-display text-[0.8125rem] font-bold text-white/85">{{ __('Paket Daftar') }}</p>
         <h1 class="relative mt-1 text-2xl leading-tight font-black sm:text-3xl">{{ $scholarship->scholarship_name }}</h1>
-        <p class="relative mt-1 text-sm text-white/85">{{ __('Semua hasilmu, siap tempel ke formulir resmi.') }}</p>
+        <p class="relative mt-1 text-sm text-white/85">{{ __('Semua hasilmu, siap tempel ke formulir pendaftarannya.') }}</p>
 
         <div class="relative mt-5 grid grid-cols-3 gap-2 print:hidden">
             <button type="button" x-on:click="copy(@js($plain), 'all')" class="flex flex-col items-center gap-1 rounded-2xl bg-white/15 px-2 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-copy-all">

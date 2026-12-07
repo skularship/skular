@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\JourneyContentServiceInterface;
 use App\Contracts\JourneyServiceInterface;
@@ -55,6 +56,7 @@ class JourneyService implements JourneyServiceInterface
         private readonly XpServiceInterface $xp,
         private readonly ScholarshipTrackServiceInterface $tracks,
         private readonly EffortRewardServiceInterface $rewards,
+        private readonly ApplicationAccessServiceInterface $access,
     ) {}
 
     /**
@@ -737,29 +739,36 @@ class JourneyService implements JourneyServiceInterface
             $intro[] = $this->leg('pilih', 0, route('scholarships.index'), true, null, false);
         } else {
             $intro[] = $this->leg('syarat', $application->requirements_read_at !== null ? 100 : 0, route('scholarships.show', $scholarship).'#syarat-pendaftar', true, null, false);
-            $intro[] = $this->leg('berkas', $summary['berkas_percent'] ?? 0, route('jalur.berkas', $application), true, null, false);
+            // Without Pro (or a Diamond unlock) the free tick list on the scholarship page is the way to finish Berkas.
+            $berkas_url = $this->access->can($application->user, $application, 'checklist')
+                ? route('jalur.berkas', $application)
+                : route('scholarships.show', $scholarship).'#checklist-berkas';
+            $intro[] = $this->leg('berkas', $summary['berkas_percent'] ?? 0, $berkas_url, true, null, false);
         }
 
         if ($has_scholarship) {
-            // A stage written in scholarship_steps always shows, even when its flag is off; the flags only add.
-            if ($scholarship->requires_essay || isset($stages['esai'])) {
+            // Written stages decide; the requires_* flags are only the fallback (Scholarship::selectionNeeds()).
+            $needs = $scholarship->selectionNeeds(array_keys($stages));
+
+            if ($needs['esai']) {
                 $total = count((array) config('journey.essay.blocks', []));
                 $finished = $summary['essay_done'] ?? 0;
-                $selection[] = $this->leg('esai', $total > 0 ? (int) floor(min($finished, $total) / $total * 100) : 0, route('jalur.esai', $application), true, null, false);
+                $selection[] = [...$this->leg('esai', $total > 0 ? (int) floor(min($finished, $total) / $total * 100) : 0, route('jalur.esai', $application), true, null, false),
+                    'pro' => ! $this->access->can($application->user, $application, 'essay')];
             }
 
-            if ($scholarship->requires_language_test || isset($stages['tes'])) {
+            if ($needs['tes']) {
                 $selection[] = $this->leg('tes', filled($application->test_score) ? 100 : 0, route('jalur.tes', $application), true, null, false);
             }
 
-            if ($scholarship->requires_interview || isset($stages['wawancara'])) {
+            if ($needs['wawancara']) {
                 $selection[] = $this->leg('wawancara', min(100, $percent(['l5'])), $resume(['l5'], route('profile.self')), true, null, true);
             }
 
             // Other written stages (LGD, psikotes, ...): one leg listing them. They happen after submitting, so the leg
             // is done once the mentee submitted and it is never the "current" step that holds the path back.
-            if (isset($stages['lainnya'])) {
-                $selection[] = $this->leg('lainnya', in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true) ? 100 : 0, route('jalur.show', $application), true, null, false);
+            if ($needs['lainnya']) {
+                $selection[] = $this->leg('lainnya', in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true) ? 100 : 0, route('scholarships.show', $scholarship).'#tahapan-seleksi', true, null, false);
             }
 
             // The scholarship's own order when it is known; stages without a position keep the default order after them.
@@ -811,7 +820,8 @@ class JourneyService implements JourneyServiceInterface
                 $state = match (true) {
                     $leg['progress'] >= 100 => 'done',
                     ! $leg['open'] => 'locked',
-                    $leg['key'] === 'lainnya' => 'open',
+                    // Info-only and Pro-locked legs never hold "Langkah hari ini" back.
+                    $leg['key'] === 'lainnya', $leg['pro'] ?? false => 'open',
                     ! $has_current => 'current',
                     default => 'open',
                 };
@@ -821,8 +831,11 @@ class JourneyService implements JourneyServiceInterface
                     $current = $leg['key'];
                 }
 
-                $done += $state === 'done' ? 1 : 0;
-                $sum += min(100, $leg['progress']);
+                // "Siapkan Tahap Lainnya" is info only, so it does not count toward completion.
+                if ($leg['key'] !== 'lainnya') {
+                    $done += $state === 'done' ? 1 : 0;
+                    $sum += min(100, $leg['progress']);
+                }
                 $after = $leg['after'];
 
                 unset($leg['open'], $leg['after']);
@@ -837,7 +850,7 @@ class JourneyService implements JourneyServiceInterface
             }
         }
 
-        $total = count($intro) + count($shared) + count($special);
+        $total = max(1, count(array_filter([...$intro, ...$shared, ...$special], fn (array $leg): bool => $leg['key'] !== 'lainnya')));
 
         return [
             'needs_story' => $needs_story,

@@ -140,11 +140,11 @@
                             <li class="flex items-center justify-between gap-2 rounded-2xl bg-white/8 px-3 py-2.5">
                                 <span class="font-display text-sm font-bold">{{ $stage }}</span>
                                 @if (isset($results[$stage]))
-                                    <x-ui.pill :variant="$results[$stage] === 'lolos' ? 'leaf' : 'white'">{{ $results[$stage] === 'lolos' ? __('Lolos') : __('Belum') }}</x-ui.pill>
+                                    <x-ui.pill :variant="$results[$stage] === 'lolos' ? 'leaf' : 'white'">{{ $results[$stage] === 'lolos' ? __('Lolos') : __('Tidak lolos') }}</x-ui.pill>
                                 @elseif (! $failed && ! $passed)
                                     <span class="flex gap-1">
                                         <button type="button" wire:click="report(@js($stage), 'lolos')" class="h-8 rounded-lg bg-leaf px-2.5 font-display text-xs font-bold text-white" data-sfx="none">{{ __('Lolos') }}</button>
-                                        <button type="button" wire:click="report(@js($stage), 'tidak')" class="h-8 rounded-lg bg-white/15 px-2.5 font-display text-xs font-bold" data-sfx="none">{{ __('Belum') }}</button>
+                                        <button type="button" wire:click="report(@js($stage), 'tidak')" wire:confirm="{{ __('Yakin tidak lolos di tahap ini?') }}" class="h-8 rounded-lg bg-white/15 px-2.5 font-display text-xs font-bold" data-sfx="none">{{ __('Nggak lolos') }}</button>
                                     </span>
                                 @endif
                             </li>

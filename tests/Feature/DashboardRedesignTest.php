@@ -275,7 +275,7 @@ test('the stages follow the order written for the scholarship', function () {
     expect(array_column($path['special'], 'key'))->toBe(['tes', 'wawancara', 'esai', 'export', 'kirim']);
 });
 
-test('a stage written for the scholarship shows even when its flag is off', function () {
+test('written stages decide the path even when a flag says otherwise', function () {
     $scholarship = Scholarship::factory()->create(['requires_interview' => false, 'requires_language_test' => false]);
     $application = ScholarshipApplication::factory()->primary()->create([
         'user_id' => $this->mentee->id,
@@ -287,7 +287,7 @@ test('a stage written for the scholarship shows even when its flag is off', func
     $journey = app(JourneyServiceInterface::class);
     $path = $journey->path($journey->snapshot($this->mentee), $application);
 
-    expect(array_column($path['special'], 'key'))->toBe(['wawancara', 'esai', 'export', 'kirim']);
+    expect(array_column($path['special'], 'key'))->toBe(['wawancara', 'export', 'kirim']);
 });
 
 test('interview practice is open without the story steps (Langkah v2)', function () {

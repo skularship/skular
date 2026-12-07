@@ -613,9 +613,9 @@ return [
         'export' => [
             'title' => 'Ambil Paket Daftarmu',
             'subtitle' => 'Semua hasilmu dalam satu halaman',
-            'why' => 'Formulir resmi minta esai, data, dan berkas. Di sini semuanya udah rapi, tinggal salin atau unduh.',
+            'why' => 'Formulir pendaftarannya minta esai, data, dan berkas. Di sini semuanya udah rapi, tinggal salin atau unduh.',
             'inside' => 'Esai, checklist berkas, skor tes, dan cerita jagoanmu, siap disalin atau disimpan PDF.',
-            'result' => 'Paket siap tempel ke formulir pendaftaran resmi.',
+            'result' => 'Paket siap tempel ke formulir pendaftarannya.',
             'example' => 'Esai 612 kata disalin, 7 dari 8 berkas siap, skor IELTS 6.5 dicatat, PDF paket tersimpan.',
             'icon' => 'arrow-down-tray',
         ],

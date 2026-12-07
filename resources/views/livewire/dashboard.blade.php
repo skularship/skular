@@ -97,7 +97,7 @@
         : ($points === [] ? 0 : end($points)['y']) + $node_size / 2 + 40;
 
     $cloud_label = $scholarship !== null
-        ? __('Khusus :name', ['name' => $scholarship->scholarship_name])
+        ? __('Tahapan seleksi :name', ['name' => $scholarship->scholarship_name])
         : __('Setelah kamu pilih beasiswa');
 
     $node_class = [
@@ -434,6 +434,9 @@
                             @endif
                             <p @class(['font-display text-[0.9375rem] leading-snug font-extrabold text-balance', 'text-brand-ink' => ! $is_locked, 'text-zinc-400' => $is_locked])>
                                 <x-edit.text :key="'ui:langkah.'.$leg['key'].'.title'" :default="$leg['title']" :label="__('Judul langkah :title', ['title' => $leg['title']])" />
+                                @if ($leg['pro'] ?? false)
+                                    <span class="ms-1 rounded-full bg-honey-soft px-1.5 py-0.5 align-middle text-[0.65rem] font-bold text-honey-ink" data-test="leg-pro">{{ __('Pro') }}</span>
+                                @endif
                             </p>
                         </div>
                     </li>
@@ -488,7 +491,7 @@
                                     @if ($leg['shared'])
                                         <p class="flex items-center gap-1 font-display text-xs font-bold text-brand-teal-deep"><x-icons.app-icon name="link" class="size-3" />{{ __('Progresnya berlaku di semua beasiswamu') }}</p>
                                     @elseif ($scholarship !== null && $leg['key'] !== 'pilih')
-                                        <p class="truncate font-display text-xs font-bold text-brand-orange">{{ __('Khusus :name', ['name' => $scholarship->scholarship_name]) }}</p>
+                                        <p class="truncate font-display text-xs font-bold text-brand-orange">{{ __('Tahapan seleksi :name', ['name' => $scholarship->scholarship_name]) }}</p>
                                     @endif
                                 </div>
                             </div>
