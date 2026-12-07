@@ -107,7 +107,7 @@ Nilai rahasia tidak pernah ditulis di dokumentasi. Daftar lengkap ada di [`.env.
 | `AI_ANALYSIS_MODEL` | Model khusus untuk analisa Tahapan khusus beasiswa; kosong = model default (keputusan tim) | Opsional |
 | `BLAZE_ENABLED` | Default `true`. `false` hanya untuk debugging komponen Blade, lalu `php artisan view:clear` | Opsional |
 | `PERFORMANCE_LOG_SLOW_REQUESTS`, `PERFORMANCE_SLOW_REQUEST_MS`, `PERFORMANCE_LOG_SLOW_QUERIES`, `PERFORMANCE_SLOW_QUERY_MS` | Log request/query lambat (`config/performance.php`) | Opsional |
-| `MAIL_*` | Pengiriman email (verifikasi, reset password, pengingat). Semua email berbahasa Indonesia lewat `User::preferredLocale()` + `lang/id.json` | Wajib di production |
+| `MAIL_*` | Pengiriman email (verifikasi, reset password, pengingat). Semua email berbahasa Indonesia lewat `User::preferredLocale()` + `lang/id.json`. Production memakai Resend: `MAIL_MAILER=resend` + `RESEND_API_KEY` (API HTTPS, tidak kena batas email per jam hosting), `MAIL_FROM_ADDRESS` di domain yang sudah diverifikasi di Resend | Wajib di production |
 | `AUTH_EMAIL_DNS_CHECK` | Tolak domain email tanpa server email saat daftar/ganti email (default `true`, `false` di test). Jeda dan batas kirim ulang verifikasi di `config/auth.php` `email_verification` | Opsional |
 | `FILESYSTEM_DISK`, `AWS_*` | Penyimpanan file bila memakai S3 | Opsional |
 | `LOG_*`, `BCRYPT_ROUNDS`, `BROADCAST_CONNECTION`, `VITE_APP_NAME` | Default framework | Opsional |
@@ -314,7 +314,7 @@ Risiko yang tersisa: tab yang sudah terbuka sebelum mode aktif masih bisa mengir
 |---|---|
 | Queue worker | Wajib bila `PREMIUM_ENABLED=true` atau ada event terbit (email pengingat event masuk antrean `reminders`): `php artisan queue:work --queue=payments,reminders,default` di bawah Supervisor (restart otomatis). Tanpa worker, pembayaran masuk tapi Pro belum aktif dan email tidak terkirim; panel admin menampilkan "Notifikasi tertahan" |
 | Scheduler | Cron `* * * * * php artisan schedule:run`: pengingat deadline dan Pro berakhir, pengingat event (`events:remind` tiap 15 menit), antrean ulang pembayaran tertahan (`payments:requeue-stuck`), pengecekan order pending lebih dari 25 jam ke API Midtrans (`payments:reconcile-pending` tiap jam; order yang tidak pernah dibayar menjadi kedaluwarsa), dan sinkron ke dashboard tim (`dashboard:sync` tiap 10 menit, `--snapshot` 23:55 WIB) |
-| Email | `MAIL_MAILER` nyata (bukan `log`) untuk pengingat |
+| Email | `MAIL_MAILER=resend` + `RESEND_API_KEY`, domain pengirim terverifikasi di Resend (bukan SMTP hosting: email domain dibuang sejam bila beberapa pengiriman gagal) |
 | URL notifikasi Midtrans | Isi di dashboard Midtrans: `{APP_URL}/payments/midtrans/notification` |
 | PHP | 8.3+ dengan OPcache aktif; reload PHP-FPM setiap deploy bila `validate_timestamps=0` |
 | Database | MySQL 8+ atau PostgreSQL 15+ (bukan SQLite) |
