@@ -1,6 +1,6 @@
 # Konteks Skular (file hidup untuk melanjutkan di chat lain)
 
-**Versi konteks:** 1.0 | **Diperbarui:** 2026-12-07 | **Pemilik:** Farhan (CEO + Design System)
+**Versi konteks:** 1.1 | **Diperbarui:** 2026-12-07 (malam) | **Pemilik:** Farhan (CEO + Design System)
 **Cara pakai di chat baru:** tempel kalimat ini: *"Baca `docs/konteks-skular.md`, lalu `AGENTS.md`. Lanjutkan dari bagian 9 (Status & langkah berikutnya)."*
 **Aturan file ini:** setiap sesi yang mengubah keputusan, temuan, atau status WAJIB memperbarui file ini di commit yang sama (naikkan versi konteks + tanggal). Riwayat rilis fitur ada di `docs/log-update.md`. Bila isi file ini beda dengan kode, kode yang benar (lalu perbaiki file ini).
 
@@ -55,16 +55,18 @@
 
 ## 4. Samakan pikiran (draft jawaban, tunggu konfirmasi Farhan)
 
-### 4.1 Pesan & kesan
-- **Pesan (satu kalimat):** *"Sekali cerita, siap daftar banyak beasiswa."* Skular menyimpan semua bahan beasiswamu, menunjukkan langkah berikutnya, dan makin kenal kamu setiap kamu pakai.
-- **Kesan yang dicari:** tenang dan jelas ("aku tahu harus ngapain hari ini"), personal ("ini tentang aku, bukan template"), aman ("dataku rapi dan tidak hilang").
-- **Bukan:** toko yang ramai, game, atau ensiklopedia beasiswa.
+### 4.1 Pesan & kesan (dikoreksi Farhan 2026-12-07)
+- **Inti Skular:** user **tembus lebih banyak beasiswa dengan lebih gampang**. Bukan "cerita mereka". Langkah cerita (pengalaman, SWOT/Ikigai, arah) hanya alat untuk beasiswa yang meminta **esai atau wawancara**.
+- **Pesan (draft):** *"Daftar lebih banyak beasiswa, lebih gampang."* Skular menunjukkan langkah yang benar untuk tiap beasiswa, menyiapkan berkasnya dari data yang sudah kamu isi sekali, dan mencatat sampai hasilnya.
+- **Kesan yang dicari:** gampang dan jelas ("aku tahu harus ngapain hari ini"), cepat ("data sekali isi, kepakai di mana-mana"), aman ("dataku rapi dan tidak hilang").
+- **Bukan:** toko yang ramai, game, ensiklopedia beasiswa, atau kelas menulis cerita.
+- **Pelajaran:** banyak user bingung "kenapa mau daftar beasiswa harus ceritain pengalaman dulu?". Penyebab di kode: lihat temuan 13.
 
 ### 4.2 Fitur unggulan (lolos tes ChatGPT)
 | Fitur | AI biasa bisa? | Kenapa Skular tidak tergantikan |
 |---|---|---|
-| **Daftar (jalan per beasiswa)** | Bisa kasih checklist umum | Langkah sesuai syarat beasiswa itu (flag esai/tes/wawancara, tahapan riset), progres tersimpan, langkah cerita dipakai bersama semua beasiswa |
-| **Bank cerita (Kenali Diri, STAR+L, jagoan)** | Lupa setelah chat ditutup | Cerita disimpan, dipilah, dipakai ulang untuk esai/wawancara/CV di semua beasiswa = switching cost |
+| **Daftar (jalan per beasiswa)** = fitur utama | Bisa kasih checklist umum | Langkah sesuai syarat beasiswa itu (flag esai/tes/wawancara, tahapan riset), progres tersimpan, tenggat, langkah berikutnya selalu jelas |
+| **Bahan esai & wawancara (Kenali Diri, STAR+L, jagoan)** = pendukung | Lupa setelah chat ditutup | Hanya muncul bila beasiswa butuh esai/wawancara; sekali isi, dipakai ulang di semua beasiswa = switching cost |
 | **Rumah data (Profil, CV, Setoran Berkas)** | Tidak bisa | Satu kali setor, terpakai di semua jalur + Paket Daftar |
 | **Bantuan AI menulis** | Menulis esai generik | Hanya dari fakta yang user simpan, tidak menambah fakta, meter "Kata-katamu", mentee wajib tulis ulang |
 | **Paket Daftar + Catat Hasil** | Tidak bisa | Semua bahan satu beasiswa siap salin/PDF, hasil tahap jadi data outcome |
@@ -118,6 +120,14 @@ flowchart TD
 
 **Pendukung di sekitar jalur utama:** Latihan (Try Out, Tes IQ), Game (+ Arena), Toko (Pro, Diamond, voucher, Lucky Draw), Pengaturan (Profil Diri, CV, Event, Setoran Berkas, paket, tampilan, Panduan, Bantuan), lonceng + banner promo, badge Diamond/EXP + misi, tombol Mentor AI + Laporkan melayang, tur produk, small win, perayaan layar penuh, musik ambience, SFX.
 
+**Usulan alur baru Fase 1 (menunggu persetujuan desain Farhan):**
+1. Cek syarat (aku memenuhi atau belum, per syarat, termasuk semester)
+2. Siapkan berkas (terisi otomatis dari Rumah Data)
+3. Skor bahasa (bila diminta)
+4. Esai / motlet (bila diminta): **langsung terbuka**; bahan cerita muncul di dalam langkah esai sebagai bantuan ("butuh bahan? ceritain 1 pengalaman"), bukan gerbang di depan
+5. Latihan wawancara (bila diminta), memakai bahan yang sama
+6. Ambil Paket Daftar -> daftar di situs resmi -> catat hasil
+
 **Visual lengkap (HTML):** lihat artifact "Skular V2: Samakan Pikiran & Rencana Perapihan" (link dikirim di chat 2026-12-07).
 
 ---
@@ -137,7 +147,11 @@ flowchart TD
 9. **Role tidak cocok dengan tim nyata:** 5 role (Super Admin, Co-Admin, Staff Divisi, Staff Modul tanpa permission, Admin Product) untuk 3 orang. Staff Divisi ~ duplikat Admin Product.
 10. **Sisa kurikulum modul lama** masih hidup di kode/admin (Fase, Modul, Praktik, Quick Question, Checkpoint, `/akses-gratis`, Brainstorming) walau mentee tidak memakainya.
 11. **Dokumentasi drift:** `docs/product-blueprint.md` masih menulis "Koin belum ada" dan "maks 5 beasiswa" (kode: Diamond ada, batas 2/7/12 di `config/plans.php`). `docs/routes.md` masih menyebut `/kenali-diri/jagoan` sebagai halaman (sekarang redirect).
-12. **QA otomatis ke staging terblokir** oleh proteksi bot kita sendiri (`BlockAbusiveBots`, "Akses otomatis tidak diizinkan"). QA responsif dijalankan lokal dengan data seed, atau perlu jalur QA khusus.
+12. **QA otomatis ke staging terblokir** oleh proteksi bot kita sendiri (`BlockAbusiveBots`). Solusi (2026-12-07): token `BOT_QA_TOKEN` + crawler `tests/Qa/crawl.mjs` (lihat bagian 9).
+13. **Akar "kenapa harus cerita dulu":** `scholarships.requires_essay` default `true` (migration 2026-12-04), jadi hampir semua beasiswa dianggap butuh esai -> 3 langkah cerita selalu muncul; lalu leg Esai di Daftar **terkunci sampai 3 langkah cerita selesai** (`JourneyService::path()`, `$story_done`). Halaman esai sendiri tidak terkunci (hanya Pro). Perbaikan = Fase 1 + QC flag syarat oleh Aqilah.
+14. **Halaman login/daftar/lupa password masih bahasa Inggris** ("Log in", "Forgot your password?", "Sign up") karena `APP_LOCALE=en`. Diperbaiki 2026-12-07 (copy langsung Indonesia di view auth).
+15. **QA crawler pertama (halaman publik staging):** landing di HP butuh ~9 detik sampai jaringan tenang, Beasiswa ~6,6 detik; tautan kecil di footer (<32px) di HP. Halaman login belum dicek (butuh akun uji).
+16. **Batas sesi cloud:** sesi Claude di cloud tidak bisa mengunduh paket PHP dari GitHub (akses GitHub dibatasi ke repo skular), jadi `composer install` dan `composer test` tidak bisa jalan di sini. Perubahan PHP dari sesi cloud wajib dites dulu oleh Rafi (`composer test`) atau dikerjakan dari Claude Code di laptop.
 
 ---
 
@@ -155,7 +169,7 @@ Setiap fase memakai kartu blueprint: **Mentee | Admin + role | Tangga (Gratis/Pr
 | **5. Admin per role + iterasi harian** | Beranda admin per role (Farhan/Rafi/Aqilah), event langkah + tombol "Bingung?", digest harian -> usulan perbaikan | Digest pagi berisi 5 masalah teratas |
 | **6. Bersih-bersih** | Rapikan lapisan melayang & monetisasi (keputusan Farhan), arsipkan kode modul lama, perbaiki doc drift | Navigasi & layar inti lebih sepi |
 
-**North Star (usulan, tunggu keputusan):** jumlah mentee yang mencatat **"Sudah daftar"** per minggu. Pendukung: aktivasi (profiling + 1 beasiswa dipilih), completion per langkah, retensi minggu ke-4, outcome dicatat.
+**North Star (keputusan Farhan 2026-12-07):** **completion rate langkah-langkah daftar beasiswa** (langkah selesai dibagi langkah yang dibutuhkan beasiswa itu, rata-rata mentee aktif), dibaca lebih luas sebagai **funnel user journey** (daftar akun -> profiling -> pilih beasiswa -> tiap langkah -> paket -> sudah daftar -> hasil). Angka per mentee sudah dihitung `JourneyService::path()` (`percent`, `done/total`); yang belum ada: snapshot harian + event per langkah (Fase 1/5). Cek biaya AI per langkah saat completion naik.
 
 ---
 
@@ -166,19 +180,25 @@ Setiap fase memakai kartu blueprint: **Mentee | Admin + role | Tangga (Gratis/Pr
 | 2026-12-07 | Mulai dengan "samakan pikiran" + rencana perapihan per user flow, fitur utama dulu, sekaligus admin per role | Farhan |
 | 2026-12-07 | Logika wajib fitur utama: masalah yang rela dibayar + tes "kenapa tidak pakai ChatGPT" | Farhan |
 | 2026-12-07 | Fitur dari insting dicatat di `docs/log-update.md` dengan nomor versi + sumber + kaitan goal/value | Farhan |
+| 2026-12-07 | Push hanya ke `staging` (aturan push ke `main` dicabut). Staging = ruang bebas Farhan + developer selama sesuai goal | Farhan |
+| 2026-12-07 | Boleh atur jalur QA otomatis di staging | Farhan |
+| 2026-12-07 | North Star = completion rate langkah daftar beasiswa / funnel user journey | Farhan |
+| 2026-12-07 | Mulai Opsi A (jalur inti dulu). Inti Skular = tembus lebih banyak beasiswa lebih gampang; langkah cerita hanya untuk beasiswa yang butuh esai/wawancara | Farhan |
+| 2026-12-07 | Setiap fitur utama wajib dites "apa maksimal AI biasa vs apa yang tidak bisa digantikan" | Farhan |
 
 Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan bertanggal "keputusan Farhan").
 
 **Menunggu Farhan:**
-1. Konfirmasi pesan & kesan (4.1) dan North Star (7).
-2. Fase mana yang dikerjakan pertama (opsi A/B/C di chat 2026-12-07).
+1. Setujui usulan alur baru Fase 1 (bagian 5): Esai langsung terbuka, bahan cerita pindah ke dalam langkah esai/wawancara.
+2. Kalimat pesan final (4.1).
 3. Role admin disederhanakan jadi 3 beranda (CEO/Produk, Teknis, Konten)?
-4. Kebijakan push: `AGENTS.md` bilang selalu push ke `main`, sesi cloud ini dibatasi ke branch `staging`. Mana yang berlaku?
-5. Boleh buat jalur QA otomatis untuk staging (akun test + izin bot khusus) atau QA cukup lokal?
-6. Seberapa jauh monetisasi disederhanakan (temuan 4)?
+4. Seberapa jauh monetisasi disederhanakan (temuan 4)?
 
 ---
 
 ## 9. Status & langkah berikutnya
 
-- **2026-12-07:** audit kode selesai, file konteks + log update dibuat, visual flow dipublikasikan. **Berikutnya:** tunggu jawaban "Menunggu Farhan" no. 1-2, lalu jalankan Fase 0 (QA crawler + daftar bug) dan fase pertama yang dipilih.
+- **2026-12-07 (siang):** audit kode selesai, file konteks + log update dibuat, visual flow dipublikasikan.
+- **2026-12-07 (malam), Fase 0 jalan:** aturan push -> `staging`; jalur QA staging (`BOT_QA_TOKEN` di `config/bots.php`, header `X-Skular-QA`); crawler `tests/Qa/crawl.mjs` (HP 390px + desktop: status, error, tumpang tindih, melebar, terpotong, lambat, target kecil; laporan `qa-report/report.md`); copy halaman auth jadi Indonesia.
+- **Butuh Rafi di server staging (sekali):** (1) isi `BOT_QA_TOKEN=<rahasia acak>` di `.env` staging lalu `php artisan config:cache`; (2) `php artisan skular:qc-account` (cetak password akun uji `qc.mentee@skular.test`); (3) `composer test` untuk commit PHP dari sesi cloud (temuan 16). Token + password disimpan Farhan/Rafi, jangan ditulis di repo.
+- **Berikutnya:** crawl penuh staging dengan akun uji -> daftar bug berperingkat -> perbaiki; desain Fase 1 setelah Farhan setuju (Menunggu no. 1).
