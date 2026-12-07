@@ -1,7 +1,7 @@
 {{-- Fortify registration screen. After registering, mentees are sent to the profiling wizard (RegisterResponse). --}}
-<x-layouts::auth :title="__('Register')">
+<x-layouts::auth :title="__('Daftar')">
     <div class="flex flex-col gap-6">
-        <x-auth.auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+        <x-auth.auth-header :title="__('Buat akun')" :description="__('Isi data di bawah untuk membuat akun.')" />
 
         <!-- Session Status -->
         <x-feedback.auth-session-status class="text-center" :status="session('status')" />
@@ -13,19 +13,19 @@
             <!-- Name -->
             <x-forms.input
                 name="name"
-                :label="__('Name')"
+                :label="__('Nama')"
                 :value="old('name')"
                 type="text"
                 required
                 autofocus
                 autocomplete="name"
-                :placeholder="__('Full name')"
+                :placeholder="__('Nama lengkap')"
             />
 
             <!-- Email Address -->
             <x-forms.input
                 name="email"
-                :label="__('Email address')"
+                :label="__('Alamat email')"
                 :value="old('email')"
                 type="email"
                 required
@@ -48,11 +48,11 @@
             <!-- Confirm Password -->
             <x-forms.input
                 name="password_confirmation"
-                :label="__('Confirm password')"
+                :label="__('Ulangi password')"
                 type="password"
                 required
                 autocomplete="new-password"
-                :placeholder="__('Confirm password')"
+                :placeholder="__('Ulangi password')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
@@ -83,14 +83,14 @@
 
             <div class="flex items-center justify-end">
                 <x-actions.button type="submit" class="w-full" loading="auth.submit" data-test="register-user-button">
-                    {{ __('Create account') }}
+                    {{ __('Buat akun') }}
                 </x-actions.button>
             </div>
         </form>
 
         <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600">
-            <span>{{ __('Already have an account?') }}</span>
-            <x-actions.link :href="route('login')" wire:navigate>{{ __('Log in') }}</x-actions.link>
+            <span>{{ __('Sudah punya akun?') }}</span>
+            <x-actions.link :href="route('login')" wire:navigate>{{ __('Masuk') }}</x-actions.link>
         </div>
     </div>
 </x-layouts::auth>

@@ -2,9 +2,9 @@
 @props([
     'optionsRoute' => 'passkey.login-options',
     'submitRoute' => 'passkey.login',
-    'label' => __('Sign in with a passkey'),
+    'label' => __('Masuk dengan passkey'),
     'loadingLabel' => __('Authenticating...'),
-    'separator' => __('Or continue with email'),
+    'separator' => __('Atau lanjut dengan email'),
 ])
 
 @assets

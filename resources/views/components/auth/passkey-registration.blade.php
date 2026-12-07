@@ -67,7 +67,7 @@
     }"
 >
     <template x-if="!supported">
-        <x-display.text>{{ __('Passkeys are not supported in this browser.') }}</x-display.text>
+        <x-display.text>{{ __('Browser ini belum mendukung passkey.') }}</x-display.text>
     </template>
 
     <template x-if="supported && !showForm">
@@ -85,14 +85,14 @@
     <template x-if="supported && showForm">
         <div class="space-y-4 rounded-lg border border-zinc-200 bg-zinc-50 p-4">
             <x-forms.input
-                :label="__('Passkey name')"
+                :label="__('Nama passkey')"
                 x-model="name"
-                placeholder="{{ __('e.g., MacBook Pro, iPhone') }}"
+                placeholder="{{ __('mis. Laptop atau HP') }}"
                 x-on:keydown.enter.prevent="register()"
                 x-ref="passkeyNameInput"
                 x-init="$nextTick(() => $refs.passkeyNameInput?.focus())"
             />
-            <x-display.text class="!mt-1">{{ __('Give this passkey a name to help you identify it later.') }}</x-display.text>
+            <x-display.text class="!mt-1">{{ __('Beri nama passkey ini supaya mudah dikenali nanti.') }}</x-display.text>
 
             <p x-show="error" x-text="error" x-cloak class="text-sm text-red-600"></p>
 
@@ -102,14 +102,14 @@
                     x-on:click="register()"
                     x-bind:disabled="loading || !name.trim()"
                 >
-                    <span x-show="!loading">{{ __('Register passkey') }}</span>
-                    <span x-show="loading" x-cloak>{{ __('Registering...') }}</span>
+                    <span x-show="!loading">{{ __('Daftarkan passkey') }}</span>
+                    <span x-show="loading" x-cloak>{{ __('Mendaftarkan...') }}</span>
                 </x-actions.button>
                 <x-actions.button
                     variant="ghost"
                     x-on:click="cancel()"
                 >
-                    {{ __('Cancel') }}
+                    {{ __('Batal') }}
                 </x-actions.button>
             </div>
         </div>

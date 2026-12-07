@@ -27,6 +27,15 @@ dengan goal Skular**.
 
 ---
 
+## V2.0.1 (2026-12-07)
+
+- [Bug] Halaman masuk, daftar, lupa password, atur ulang password, dan verifikasi dua langkah sekarang berbahasa Indonesia (sebelumnya "Log in", "Sign up", "Forgot your password?").
+  - Goal/Value: mudah dipakai semua kalangan; pintu pertama tidak boleh membingungkan.
+  - Ukur dengan: rasio daftar akun -> verifikasi email -> profiling di funnel.
+- [Teknis Rafi] Jalur QA otomatis untuk staging: token `BOT_QA_TOKEN` + crawler `tests/Qa/crawl.mjs` yang memeriksa semua halaman mentee di HP dan desktop (tumpang tindih, melebar, terpotong, error, lambat).
+  - Goal/Value: nol bug + responsif; setiap rilis bisa dicek dalam hitungan menit.
+  - Ukur dengan: jumlah temuan di `qa-report/report.md` turun tiap rilis.
+
 ## V2.0.0 (2026-12-07)
 
 - [Insting Farhan] Titik awal Skular V2: dokumentasi konteks bersama (`docs/konteks-skular.md`) dan log update ini.
