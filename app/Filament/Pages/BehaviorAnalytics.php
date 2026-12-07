@@ -28,6 +28,9 @@ class BehaviorAnalytics extends Page
 
     protected static ?int $navigationSort = -2;
 
+    /** Revisi 2026-12-07 (Farhan): data menus live in dashboard.skularship.com; the URL still opens. */
+    protected static bool $shouldRegisterNavigation = false;
+
     /**
      * @var view-string
      */

@@ -132,6 +132,9 @@ test('the CEO dashboard shows the CEO widgets and the shortcuts moved to Operasi
     $this->actingAs($ceo)->get('/admin')
         ->assertOk()
         ->assertSee('data-test="weekly-insight"', false)
+        ->assertSee('Insight lengkap')
+        ->assertSee((string) config('skular_dashboard.public_url'), false)
+        ->assertDontSee('data-test="user-trend"', false)
         ->assertDontSee('Ubah apa yang mentee lihat');
 
     $this->actingAs($ceo)->get(Operational::getUrl())

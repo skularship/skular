@@ -60,7 +60,9 @@ class Dashboard extends BaseDashboard
      */
     public function getWidgets(): array
     {
-        return [WeeklyInsight::class, UserTrend::class, MenteeBehavior::class, ScholarshipInterest::class, IssueBoard::class, ActionInbox::class];
+        // Revisi 2026-12-07 (Farhan): only what the CEO acts on here. Charts, behaviour and complaints live in
+        // dashboard.skularship.com (menu "Insight lengkap"); the widget classes stay for that sync and their tests.
+        return [WeeklyInsight::class, ScholarshipInterest::class, ActionInbox::class];
     }
 
     /**

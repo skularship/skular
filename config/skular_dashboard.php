@@ -19,6 +19,9 @@ return [
 
     'key' => (string) env('SKULAR_DASHBOARD_KEY', ''),
 
+    // Address the "Insight lengkap" admin menu opens (revisi 2026-12-07); defaults to the sync url.
+    'public_url' => rtrim((string) env('SKULAR_DASHBOARD_PUBLIC_URL', env('SKULAR_DASHBOARD_URL', 'https://dashboard.skularship.com')), '/'),
+
     'hash_salt' => (string) env('SKULAR_HASH_SALT', ''),
 
     // The dashboard accepts at most 500 events per request.

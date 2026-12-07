@@ -2,16 +2,20 @@
 
 namespace App\Providers\Filament;
 
+use App\Enums\AdminRole;
 use App\Filament\Pages\Dashboard;
+use App\Models\User;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
+use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Icons\Heroicon;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -105,6 +109,15 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Pemantauan Mentee')->collapsed(),
                 NavigationGroup::make('Pengaturan Situs')->collapsed(),
                 NavigationGroup::make('Administrasi Sistem')->collapsed(),
+            ])
+            // Revisi 2026-12-07 (Farhan): charts, behaviour, retention and complaints live in the team dashboard; the
+            // panel keeps only what is acted on here. Super Admin only (the dashboard has its own login).
+            ->navigationItems([
+                NavigationItem::make('Insight lengkap')
+                    ->url((string) config('skular_dashboard.public_url'), shouldOpenInNewTab: true)
+                    ->icon(Heroicon::OutlinedPresentationChartLine)
+                    ->sort(-10)
+                    ->visible(fn (): bool => auth()->user() instanceof User && auth()->user()->hasRole(AdminRole::SuperAdmin->value)),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
