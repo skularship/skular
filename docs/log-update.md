@@ -27,6 +27,12 @@ dengan goal Skular**.
 
 ---
 
+## V2.0.2 (2026-12-07)
+
+- [Insting Farhan] Masuk dan daftar sekarang Google dulu: tombol Google besar di atas, form email tersembunyi di balik "Masuk pakai email" / "Daftar pakai email" (akun email lama tetap bisa masuk).
+  - Goal/Value: daftar secepat mungkin; akun Google langsung terverifikasi, tidak macet di email verifikasi.
+  - Ukur dengan: persentase pendaftar baru lewat Google dan rasio daftar -> profiling.
+
 ## V2.0.1 (2026-12-07)
 
 - [Bug] Halaman masuk, daftar, lupa password, atur ulang password, dan verifikasi dua langkah sekarang berbahasa Indonesia (sebelumnya "Log in", "Sign up", "Forgot your password?").

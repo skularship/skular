@@ -47,7 +47,10 @@ function note(page, viewport, kind, detail) {
 
 async function login(context) {
     const page = await context.newPage();
-    await page.goto(`${BASE}/login`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE}/login`, { waitUntil: 'networkidle' });
+    // Since 2026-12-07 the email form hides behind "Masuk pakai email" (Google first).
+    const toggle = page.locator('[data-test="email-login-toggle"]');
+    if (await toggle.isVisible().catch(() => false)) await toggle.click();
     await page.fill('input[name="email"]', EMAIL);
     await page.fill('input[name="password"]', PASSWORD);
     await Promise.all([page.waitForURL((url) => !url.pathname.startsWith('/login'), { timeout: 30000 }), page.click('[data-test="login-button"]')]);
