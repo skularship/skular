@@ -27,6 +27,14 @@ dengan goal Skular**.
 
 ---
 
+## V2.14.0 (2026-12-08)
+- [Insting Farhan, objektif 5] **Eval set AI sebelum rilis**: `php artisan ai:eval` menjalankan 10 kasus tetap (`database/data/ai-eval/*.json`) ke model dari `config/ai.php`: Mentor AI (menjawab dari konteks, tidak menulis esai mentee, tidak menyebut angka IQ, menolak injeksi), Rapikan AI (tanpa angka/fakta baru, tetap "aku"), dan riset beasiswa (tanpa berkas karangan seperti SKTM, kutipan harus ada di sumber, flag sesuai teks). Rilis prompt/model lulus bila >= `AI_EVAL_MIN_PASS_PERCENT` (80%); setiap run tersimpan di `storage/app/ai-eval/`. `--dry` hanya cek format (ikut test suite, tanpa biaya).
+- [Insting Farhan, objektif 5] **Mentor AI membedakan data dicek tim vs riset AI** di halaman beasiswa (berkas dan tahapan), dan meminta mentee memastikan data yang belum dicek di situs resmi.
+  - Goal/Value: AI yang dievaluasi, bukan asal jalan; kepercayaan ke info beasiswa.
+  - Lolos tes ChatGPT? Ya: jawaban memakai data beasiswa yang dicek tim, ChatGPT tidak tahu mana yang sudah diverifikasi.
+  - Ukur dengan: persen lulus ai:eval per rilis; aduan info beasiswa per minggu.
+  - **Cek biaya:** satu run penuh = 10 panggilan model (2 di antaranya model analisa).
+
 ## V2.13.0 (2026-12-08)
 - [Insting Farhan, objektif 1] **Daftar makin satu layar**: *Siapkan Skor Bahasamu* dan *Ambil Paket Daftarmu* dikerjakan langsung di lembar langkahnya (isi skor, unduh .zip, "Tandai sudah kirim" membuka langkah Kirim di halaman yang sama); tautan kecil *Buka layar penuh* tetap ada (PDF hanya di layar penuh). Esai dan Latihan Wawancara tetap halaman sendiri karena menulis panjang butuh layar penuh.
 - [Insting Farhan, objektif 1 "Bantuan AI"] **Satu titik bantuan AI per langkah**: tombol *Tanya Mentor AI soal langkah ini* di setiap lembar; Mentor AI menerima langkah yang dibuka + tahapan asli beasiswa itu (`data-mentor-focus="langkah:{key}"`, `LiveMentorContextService::dashboard()`).

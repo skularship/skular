@@ -252,3 +252,18 @@ test('asking about one open Daftar step gives the mentor that step and the schol
     // A focus that is not a path key falls back to the whole path.
     expect(app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'dashboard', [], 'langkah:<script>')->label)->toBe('Daftar');
 });
+
+test('on a scholarship page the mentor tells team-checked data apart from unchecked AI research (P4)', function () {
+    $mentee = User::factory()->profiled()->create();
+    $scholarship = Scholarship::factory()->create(['research_documents' => [
+        ['key' => 'ktp', 'name' => 'KTP', 'detail' => null, 'required' => true, 'example' => null, 'source_url' => 'https://x.test', 'verified' => true],
+        ['key' => 'cv', 'name' => 'CV', 'detail' => null, 'required' => true, 'example' => null, 'source_url' => 'https://x.test', 'verified' => false],
+    ]]);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'wawancara', 'title' => 'Wawancara akhir', 'source' => ScholarshipStep::SOURCE_AI]);
+
+    $text = app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'scholarships.show', ['scholarship' => $scholarship->id])->text;
+
+    expect($text)->toContain('Berkas (dicek tim Skular): KTP')
+        ->toContain('belum dicek tim): CV')
+        ->toContain('Wawancara akhir (riset AI, belum dicek tim)');
+});

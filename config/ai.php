@@ -153,6 +153,12 @@ return [
     |
     */
 
+    // P4 2026-12-08 (objektif 5): `php artisan ai:eval` (cases in database/data/ai-eval) must pass at least this share
+    // of cases before a prompt or model change is released. The model itself still comes only from providers below.
+    'eval' => [
+        'min_pass_percent' => (int) env('AI_EVAL_MIN_PASS_PERCENT', 80),
+    ],
+
     'caching' => [
         'embeddings' => [
             'cache' => false,

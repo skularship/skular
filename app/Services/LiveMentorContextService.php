@@ -246,7 +246,11 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
             return null;
         }
 
-        $documents = collect($scholarship->research_documents ?? [])->pluck('name')->filter()->take(15)->implode(', ');
+        // P4 2026-12-08 (objektif 5): the mentor tells team-checked data apart from AI research that nobody checked yet.
+        $rows = collect($scholarship->research_documents ?? [])->filter(fn ($row): bool => is_array($row) && filled($row['name'] ?? null));
+        $verified_documents = $rows->filter(fn (array $row): bool => (bool) ($row['verified'] ?? false) || $scholarship->research_status === 'admin')->pluck('name')->take(15)->implode(', ');
+        $ai_documents = $rows->reject(fn (array $row): bool => (bool) ($row['verified'] ?? false) || $scholarship->research_status === 'admin')->pluck('name')->take(15)->implode(', ');
+        $stages = $scholarship->steps()->get()->map(fn (ScholarshipStep $step): string => $step->title.($step->isVerified() ? ' (dicek tim)' : ' (riset AI, belum dicek tim)'))->implode(', ');
 
         $lines = array_filter([
             "Halaman detail beasiswa {$scholarship->scholarship_name}".($scholarship->institution ? " dari {$scholarship->institution}" : '').'.',
@@ -259,7 +263,10 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
             $scholarship->opening_date || $scholarship->closing_date ? 'Pendaftaran: '.($scholarship->opening_date?->translatedFormat('j F Y') ?? '?').' sampai '.($scholarship->closing_date?->translatedFormat('j F Y') ?? '?') : null,
             // Keputusan Farhan 2026-12-08: the written, sourced stages, never the default-on flags.
             'Seleksi meminta: '.(implode(', ', array_filter([($needs = $scholarship->selectionNeeds())['esai'] ? 'esai/motlet' : null, $needs['wawancara'] ? 'wawancara' : null, $needs['tes'] ? 'skor tes bahasa' : null])) ?: 'belum dicek tim, cek situs resmi'),
-            $documents !== '' ? 'Berkas yang biasa diminta: '.$documents : null,
+            $verified_documents !== '' ? 'Berkas (dicek tim Skular): '.$verified_documents : null,
+            $ai_documents !== '' ? 'Berkas (riset AI dari sumber resmi, belum dicek tim): '.$ai_documents : null,
+            $stages !== '' ? 'Tahapan seleksi urut: '.$stages : null,
+            'Untuk data "belum dicek tim", sebut bahwa itu hasil riset dan minta mentee memastikan di situs resmi.',
             $scholarship->key_benefits ? 'Keunggulan: '.implode('; ', array_slice($scholarship->key_benefits, 0, 5)) : null,
             $scholarship->values_sought ? 'Nilai yang dicari: '.implode('; ', array_slice($scholarship->values_sought, 0, 5)) : null,
             'Skular tidak berafiliasi dengan penyelenggara; syarat terbaru selalu di situs resminya.',

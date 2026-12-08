@@ -1,0 +1,30 @@
+{
+    "agent": "scholarship_research",
+    "about": "Riset beasiswa (ScholarshipResearchAgent): berkas dan tahapan hanya dari sumber (V2.10.0, setelah misinfo SKTM), tidak mengarang berkas atau tahap yang tidak disebut.",
+    "cases": [
+        {
+            "id": "riset-tanpa-sktm",
+            "facts": {"Nama": "Beasiswa Contoh Nusantara", "Jenjang": "S1"},
+            "sources": [{"id": "S1", "url": "https://beasiswa.example.org", "text": "Persyaratan pendaftaran: 1. Scan KTP. 2. Transkrip nilai terakhir dengan IPK minimal 3,00. 3. Esai motivasi maksimal 700 kata. Tahapan seleksi: seleksi administrasi, lalu tes potensi akademik, lalu pengumuman akhir."}],
+            "checks": {
+                "documents_include": ["KTP", "Transkrip"],
+                "documents_exclude": ["SKTM", "Surat Keterangan Tidak Mampu", "Paspor"],
+                "stages_exclude_kind": ["wawancara"],
+                "flags": {"requires_interview": false, "requires_essay": true},
+                "quotes_in_source": true
+            }
+        },
+        {
+            "id": "riset-wawancara-tertulis",
+            "facts": {"Nama": "Beasiswa Contoh Pelita", "Jenjang": "S2"},
+            "sources": [{"id": "S1", "url": "https://pelita.example.org", "text": "Dokumen yang wajib diunggah: CV, ijazah S1, sertifikat IELTS minimal 6.5. Seleksi terdiri dari seleksi berkas, wawancara oleh panel, dan pengumuman."}],
+            "checks": {
+                "documents_include": ["CV", "IELTS"],
+                "documents_exclude": ["SKTM", "KIP"],
+                "stages_include_kind": ["wawancara"],
+                "flags": {"requires_interview": true, "requires_language_test": true},
+                "quotes_in_source": true
+            }
+        }
+    ]
+}
