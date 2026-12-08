@@ -86,7 +86,7 @@ test('the path shows the requirements, the clouds and the stages of the chosen s
         ->assertSeeInOrder([
             'Cek Kecocokanmu',
             'Persiapkan Berkasnya',
-            'Khusus Beasiswa Jalan Lengkap',
+            'Tahapan seleksi Beasiswa Jalan Lengkap',
             'Tulis Esai',
             'Siapkan Skor Bahasamu',
             'Latihan Wawancara',
@@ -135,7 +135,7 @@ test('the switcher lists the chosen scholarships by deadline and switching keeps
     $component = Livewire::actingAs($this->mentee)->test(Dashboard::class)
         ->assertSee('Lagi kamu kejar')
         ->assertSee('Beasiswa Cepat Dashboard')
-        ->assertSee('Khusus Beasiswa Cepat Dashboard')
+        ->assertSee('Tahapan seleksi Beasiswa Cepat Dashboard')
         ->assertSee('2/'.app(ScholarshipApplicationServiceInterface::class)->maxSelections($this->mentee));
 
     expect($component->viewData('queue')->pluck('scholarship.scholarship_name')->all())
@@ -148,7 +148,7 @@ test('the switcher lists the chosen scholarships by deadline and switching keeps
     expect($esai['url'])->toBe(route('jalur.esai', $primary));
 
     $component->call('switchTo', $other->id)
-        ->assertSee('Khusus Beasiswa Lambat Dashboard');
+        ->assertSee('Tahapan seleksi Beasiswa Lambat Dashboard');
 
     expect($other->fresh()->is_primary)->toBeTrue()
         ->and($primary->fresh()->is_primary)->toBeFalse();
@@ -169,7 +169,7 @@ test('the side card sums up every pick and the stacked card opens the step to do
         ->assertSeeHtml('data-test="today-step"')
         ->assertSee('Langkah hari ini')
         ->call('switchTo', $other->id)
-        ->assertSee('Khusus Beasiswa Ringkas Dua');
+        ->assertSee('Tahapan seleksi Beasiswa Ringkas Dua');
 });
 
 test('other written stages (LGD, psikotes) get their own step in the scholarship order', function () {
