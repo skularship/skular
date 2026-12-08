@@ -95,9 +95,8 @@
                         <livewire:notifications.bell />
                     </div>
 
-                    {{-- Revisi 2026-12-06: notices shown open, sliding like a running billboard (lazy, after the page). --}}
-                    <livewire:notifications.billboard />
-
+                    {{-- Keputusan Farhan 2026-12-08: no billboard across the top any more; notices live in the bell (top
+                         right) and the small promo card above the account (bottom left). --}}
                     {{ $slot }}
 
                     {{-- The desktop sidebar carries these links; phones get them under the page. --}}
