@@ -74,7 +74,7 @@ enum ProductTour: string implements HasLabel
             self::Recommendation => 'Pilih beasiswa yang paling pas sesuai jatah paketmu, lalu tandai satu sebagai fokus utamamu.',
             self::Dashboard => 'Satu jalan per beasiswa: cek kecocokan dan berkas, lalu tahapan seleksi beasiswa itu sesuai urutan aslinya.',
             self::DataHome => 'Profil, cerita, CV, berkas, dan skor tesmu di satu tempat. Isi sekali, kepakai di semua beasiswa.',
-            self::KenaliDiri => 'Tulis 5 pengalaman dengan pola STAR+L, pilih jagoanmu, lalu temukan peta diri dan arahmu.',
+            self::KenaliDiri => 'Bahan esai dan wawancara: pengalaman STAR+L, jagoan, peta diri, dan arahmu. Nggak wajib buat mulai daftar.',
             self::Roadmap => 'Cicil modul di fase aktif secara berurutan. Fase berikutnya auto kebuka begitu fase ini kelar.',
             self::Module => 'Pembukaan singkat, langsung Praktik ditemani contekan materi & feedback AI, Quick Question, lalu Checkpoint.',
             self::Jalur => 'Cek berkas, tulis esai per blok dengan kata-katamu sendiri, siapkan tes, lalu submit di situs resmi.',

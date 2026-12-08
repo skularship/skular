@@ -118,6 +118,11 @@
                     <x-actions.button type="button" disabled icon="lock-closed" data-test="limit-reached">
                         {{ __('Kuota :count beasiswa penuh', ['count' => $max_selections]) }}
                     </x-actions.button>
+                    {{-- Restricted -> solusi: free a slot or get more with Pro. --}}
+                    <x-actions.link-button variant="outline" :href="route('scholarships.index').'#pilihanku-title'" wire:navigate data-test="limit-manage">{{ __('Kelola pilihan') }}</x-actions.link-button>
+                    @if (config('pricing.enabled'))
+                        <x-actions.link-button variant="outline" icon="sparkles" :href="route('premium')" wire:navigate data-test="limit-pro">{{ __('Tambah slot dengan Pro') }}</x-actions.link-button>
+                    @endif
                 @elseif ($documents !== [])
                     <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
                         {{ __('Pelajari') }}

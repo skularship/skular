@@ -58,7 +58,7 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-tour="lane"]', 'Satu jalan, langkah demi langkah', 'Mulai dari syarat dan berkas, lalu tahapan seleksi beasiswa itu sesuai urutan aslinya. Semua langkah bisa langsung dibuka.'],
                 ['[data-test="today-step"]', 'Langkah hari ini', 'Bingung mulai dari mana? Ketuk ini, Skular langsung bukain langkah berikutnya.'],
                 ['[data-test="daftar-data-home"]', 'Rumah Data', 'Profil, cerita, CV, dan berkasmu ngumpul di sini. Isi sekali, kepakai di semua beasiswa.'],
-                ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sesuai jatah paketmu di menu Beasiswa. Nggak semua beasiswa minta esai atau wawancara, jadi jalannya menyesuaikan.'],
+                ['[data-tour="tracks"]', 'Semua beasiswamu', 'Progres, langkah berikutnya, dan tenggat tiap beasiswa ada di sini. Ketuk satu buat ganti jalannya.'],
                 ['[data-tour="main-nav"]', 'Menu utamamu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari target, Latihan dan Game buat asah kemampuan, Pengaturan buat sisanya. Kabar baru muncul di lonceng kanan atas.'],
                 ['[data-tour="live-mentor"]', 'Bingung? Tanya Mentor', 'Mentor AI tahu halaman dan soal yang lagi kamu buka.'],
             ],
@@ -102,7 +102,7 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::Tryout => [
                 ['[data-tour="tryout-hero"]', 'Try Out', 'Simulasi IELTS, TOEFL, SAT, TOEFL ITP, dan Tes Bakat Skolastik dengan format mirip aslinya.'],
                 ['[data-test="exam-list"]', 'Pilih jenis tes', 'Ketuk satu jenis tes untuk melihat paket soalnya, pilih mode Latihan atau Ujian, lalu mulai. Waktu berjalan dari server, jadi kamu bisa lanjut kalau koneksi putus.'],
-                [null, 'Lihat hasilmu', 'Setelah selesai, band estimasi dan pembahasannya dibuka di halaman hasil. Ini estimasi latihan, bukan skor resmi.'],
+                [null, 'Lihat hasilmu', 'Setelah selesai, hasil dan pembahasannya ada di halaman hasil (dibuka dengan Pro atau Diamond). Ini estimasi latihan, bukan skor resmi.'],
             ],
             ProductTour::Iq => [
                 ['[data-tour="iq-hero"]', 'Tes IQ Latihan', 'Soal Numerik, Visuospasial, Verbal, Logika, dan Teks dalam waktu terbatas. Ini latihan, bukan tes IQ resmi.'],

@@ -17,7 +17,7 @@
 
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white print:hidden">
                     <x-icons.app-icon name="sparkles" class="size-3.5 text-brand-amber" />
-                    {{ __('Terisi otomatis dari latihan modul') }}
+                    {{ __('Terisi otomatis dari datamu') }}
                 </span>
             </div>
 
@@ -46,9 +46,9 @@
         <x-ui.empty-state
             icon="document-text"
             :title="__('Belum ada isi CV')"
-            :description="__('Sambil nunggu, isi Langkah 1.')"
-            :action-label="__('Ke Daftar')"
-            :action-url="route('dashboard')"
+            :description="__('Isi Profil Diri dan ceritamu, CV-mu ikut terisi.')"
+            :action-label="__('Ke Rumah Data')"
+            :action-url="route('data.home')"
             action-icon-trailing="arrow-right"
             data-test="cv-empty"
         />
