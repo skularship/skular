@@ -118,7 +118,7 @@
                         <div class="absolute inset-0 bg-brand-ink/45" x-show="how" x-transition.opacity x-on:click="how = false"></div>
                         <div x-show="how" x-transition class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-t-[26px] bg-white p-6 shadow-xl sm:rounded-[26px]">
                             <button type="button" x-on:click="how = false" class="absolute end-4 top-4 grid size-9 place-items-center rounded-xl text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Tutup') }}" data-sfx="back"><x-icons.app-icon name="x-mark" class="size-5" /></button>
-                            <x-guide.how-it-works />
+                            <x-guide.how-it-works :application="$primary_application" />
                         </div>
                     </div>
                 </template>

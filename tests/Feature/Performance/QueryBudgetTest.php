@@ -126,6 +126,8 @@ test('mentee hot pages stay within their query budget', function () {
     // Revisi 2026-12-08 (Fase B + Feedback T1): +1 tour relevance check (tour waits for the first pick),
     // +1 "Langkah ini jelas?" answers of the scholarship shown.
     // P5 2026-12-08 (objektif 7): +1 grouped count for "N mentee lain lagi menyiapkan ini" (cached 60 minutes).
+    // Revisi 2026-12-08 malam: "Cara daftar" links reuse the page's main pick (dashboard and catalog) and the paths
+    // reuse the loaded mentee instead of one user query per pick (-2).
     expect($dashboard['count'])->toBeLessThanOrEqual(31)
         ->and($module['count'])->toBeLessThanOrEqual(25)
         ->and($catalog['count'])->toBeLessThanOrEqual(10);

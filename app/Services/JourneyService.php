@@ -672,6 +672,11 @@ class JourneyService implements JourneyServiceInterface
         $paths = [];
 
         foreach ($applications as $application) {
+            // The applications are this mentee's own: reuse the loaded user instead of one query per application.
+            if (! $application->relationLoaded('user') && (int) $application->user_id === (int) $user->id) {
+                $application->setRelation('user', $user);
+            }
+
             $paths[$application->id] = $this->buildPath($snapshot, $application, $summaries[$application->id] ?? null, $stages[$application->scholarship_id] ?? []);
         }
 

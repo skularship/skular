@@ -3,15 +3,19 @@
      pilih → baca syarat & alur → isi berkas → latihan → export & daftar → daftar lagi (bahan dipakai ulang). Links
      follow the mentee's main scholarship when there is one; guests go to sign up. A soft highlight walks the line
      (transform/opacity only, off with reduced motion). Phones: vertical rail; sm+: horizontal row.
-     Props: current (1-6, shows "Kamu di sini"), title (show the heading). --}}
+     Props: current (1-6, shows "Kamu di sini"), title (show the heading), application (the scholarship application
+     the caller already holds, null = none; left out = the mentee's main one is looked up). --}}
 @props([
     'current' => null,
     'title' => true,
+    'application' => false,
 ])
 
 @php
     $viewer = auth()->user();
-    $primary = $viewer instanceof \App\Models\User ? $viewer->primaryApplication()->first() : null;
+    $primary = $application !== false
+        ? $application
+        : ($viewer instanceof \App\Models\User ? $viewer->primaryApplication()->first() : null);
     $guest_url = \Illuminate\Support\Facades\Route::has('register') ? route('register') : url('/');
     $link = fn (string $url): string => $viewer === null ? $guest_url : $url;
     $list_url = $link(route('scholarships.index').'#rekomendasi');

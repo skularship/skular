@@ -479,6 +479,8 @@ class Index extends Component
             'sorts' => self::SORTS,
             'locations' => $this->locations(),
             'selected_ids' => $selected_ids,
+            // "Cara daftar" links follow the main pick; reuse the loaded picks instead of a second query.
+            'primary_application' => $mine->firstWhere('is_primary', true),
             'selected_count' => $selected_count,
             'max_selections' => $max,
             'at_limit' => $selected_count >= $max,

@@ -27,9 +27,9 @@ test('the Premium page shows the price and sells only Pro features that exist', 
 
     $this->get(route('premium'))->assertOk()
         ->assertSeeText('Daftar banyak beasiswa, sekali isi.')
-        ->assertSee('Rp20.833')
-        ->assertSee('Rp250.000')
-        ->assertSee('Hemat 58%')
+        ->assertSee('Rp12.500')
+        ->assertSee('Rp150.000')
+        ->assertSee('Hemat 75%')
         ->assertDontSee('Promo berakhir')
         ->assertSee('Rp50.000')
         ->assertSee('Live class khusus Pro dan rekamannya')
@@ -50,9 +50,9 @@ test('after launching the Premium page shows the normal price and a proven strik
     config(['pricing.enabled' => true, 'pricing.launching_until' => null]);
 
     $this->get(route('premium'))->assertOk()
-        ->assertSee('Rp20.833')
-        ->assertSee('Rp250.000')
-        ->assertSee('Hemat 58%')
+        ->assertSee('Rp12.500')
+        ->assertSee('Rp150.000')
+        ->assertSee('Hemat 75%')
         ->assertDontSee('Promo berakhir');
 });
 

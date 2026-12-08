@@ -103,7 +103,8 @@ test('a mentee can upload last year\'s booklet, a wrong one is refused kindly', 
 
 test('a scholarship without known stages shows the selection step on Daftar until a booklet is read', function () {
     $mentee = User::factory()->profiled()->create();
-    $scholarship = Scholarship::factory()->infoOnly()->create();
+    // Already studied, no stage found in any source (while the AI still studies it, Daftar shows the waiting card).
+    $scholarship = Scholarship::factory()->infoOnly()->create(['analysis_status' => 'unsourced', 'analyzed_at' => now()]);
     $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $mentee->id, 'scholarship_id' => $scholarship->id])->load('scholarship');
     $journey = app(JourneyServiceInterface::class);
 

@@ -123,7 +123,7 @@ test('a referral code and the Lucky Draw stack on Diamond, and the Diamond refer
 });
 
 test('the Pro and Diamond Lucky Draws are separate: own tickets and each win only discounts its own purchase', function () {
-    config(['voucher.spins_per_day' => 1, 'voucher.spin_weights' => [10 => 1]]);
+    config(['voucher.spins_per_day' => 1, 'voucher.spin_weights' => [10 => 1], 'voucher.diamond_spins_per_day' => 1, 'voucher.diamond_spin_weights' => [10 => 1]]);
     $buyer = User::factory()->create();
     $vouchers = app(VoucherServiceInterface::class);
 

@@ -62,7 +62,7 @@
                 <button type="button" x-on:click="open = false; localStorage.setItem('skular.how.folded', '1'); localStorage.removeItem('skular.how.open')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
                     <x-icons.app-icon name="chevron-up" class="size-5" />
                 </button>
-                <x-guide.how-it-works :current="$how_step" />
+                <x-guide.how-it-works :current="$how_step" :application="$primary" />
             </section>
             <button type="button" x-show="! open" x-cloak x-on:click="open = true; localStorage.removeItem('skular.how.folded'); localStorage.setItem('skular.how.open', '1')" class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-brand-teal-deep hover:border-brand-teal/50" data-sfx="select" data-test="how-open">
                 <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar pakai Skular') }}
