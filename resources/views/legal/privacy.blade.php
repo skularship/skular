@@ -125,6 +125,7 @@
 
         <x-legal.section id="berbagi" number="7" :title="$sections[6]['title']">
             <p>{{ __('Skular tidak menjual data pribadimu. Kami hanya membagikan data kepada pihak lain dalam bentuk agregat atau anonim yang tidak bisa dipakai untuk mengenali kamu, misalnya jumlah pengguna per jenjang. Data yang bisa mengenali kamu hanya dibagikan kepada pihak lain bila kamu memberi persetujuan terpisah untuk keperluan itu.') }}</p>
+            <p>{{ __('Di halaman beasiswa dan Daftar, mentee lain bisa melihat angka gabungan anonim dari pilihan dan laporan para mentee, misalnya berapa mentee yang sedang menyiapkan beasiswa itu, berapa yang satu rumpun jurusan dengannya, dan berapa yang melaporkan lolos suatu tahap. Angka hanya tampil bila berasal dari minimal :min mentee, tanpa nama atau identitas apa pun, dan angkamu sendiri tidak dihitung di layarmu.', ['min' => max(3, (int) config('community.min_count'))]) }}</p>
         </x-legal.section>
 
         <x-legal.section id="anak" number="8" :title="$sections[7]['title']">

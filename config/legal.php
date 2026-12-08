@@ -51,7 +51,8 @@ return [
             // 1.8 (2026-12-08): Tanya / lapor (automatic check, AI sorting and answer, "Langkah ini jelas?").
             // 1.9 (2026-12-08): profiling asks campus kind, campus, study field, major and province (matching).
             // 1.10 (2026-12-08): Setoran Berkas also on Gratis, up to plans.free.vault_files documents.
-            'version' => '1.10',
+            // 1.11 (2026-12-08): anonymous community numbers (sinyal komunitas) may show to other mentees.
+            'version' => '1.11',
             'effective_at' => '2026-12-08',
         ],
         'terms' => [
