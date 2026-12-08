@@ -31,6 +31,14 @@ interface ProductTourServiceInterface
     public function shouldAutoStart(User $user, ProductTour $tour): bool;
 
     /**
+     * Determine whether the page shows what the tour explains yet, so an automatic tour never describes empty parts.
+     *
+     * @param  User  $user  The signed-in mentee.
+     * @param  ProductTour  $tour  The tour on the current page.
+     */
+    public function isRelevantNow(User $user, ProductTour $tour): bool;
+
+    /**
      * Remember that the mentee finished or skipped a tour.
      *
      * @param  User  $user  The signed-in mentee.

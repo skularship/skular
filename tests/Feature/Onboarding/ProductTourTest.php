@@ -4,6 +4,7 @@ use App\Contracts\ProductTourServiceInterface;
 use App\Enums\ProductTour;
 use App\Livewire\Onboarding\Guide;
 use App\Livewire\Onboarding\ProductTour as ProductTourComponent;
+use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
@@ -36,6 +37,8 @@ test('the module tour quotes the configured AI Mentor quota and never promises a
 });
 
 test('a tour opens by itself until the mentee finishes it', function () {
+    ScholarshipApplication::factory()->for($this->mentee)->create();
+
     $component = Livewire::actingAs($this->mentee)
         ->test(ProductTourComponent::class, ['tour' => ProductTour::Dashboard->value])
         ->assertViewHas('auto_start', true)
@@ -141,4 +144,24 @@ test('an unknown tour key is ignored by the guide', function () {
         ->test(Guide::class)
         ->call('replay', 'admin')
         ->assertNoRedirect();
+});
+
+test('automatic tours wait until the page shows what they explain', function () {
+    $newcomer = User::factory()->create();
+
+    Livewire::actingAs($newcomer)
+        ->test(ProductTourComponent::class, ['tour' => ProductTour::Profiling->value])
+        ->assertViewHas('auto_start', false);
+    Livewire::actingAs($this->mentee)
+        ->test(ProductTourComponent::class, ['tour' => ProductTour::Dashboard->value])
+        ->assertViewHas('auto_start', false);
+
+    ScholarshipApplication::factory()->for($this->mentee)->create();
+
+    Livewire::actingAs($this->mentee)
+        ->test(ProductTourComponent::class, ['tour' => ProductTour::Dashboard->value])
+        ->assertViewHas('auto_start', true);
+    Livewire::actingAs($this->mentee)
+        ->test(ProductTourComponent::class, ['tour' => ProductTour::Profiling->value])
+        ->assertViewHas('auto_start', true);
 });

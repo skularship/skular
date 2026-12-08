@@ -36,6 +36,9 @@ dengan goal Skular**.
 - [Bug] Perbaikan alur dari QA otomatis: tanggal tetap berbahasa Indonesia setelah klik, lembar Cek Kecocokan/Berkas tidak lagi berlabel "Tahapan seleksi", alasan kecocokan memakai "kamu", tombol Beli Diamond tidak tertutup bar bayar Pro di HP, judul profiling fokus untuk mentee baru, tombol landing "Lanjut persiapan", dan target ketuk kecil diperbesar.
   - Goal/Value: mudah dipakai (HP dulu) dan uang (Diamond bisa dibeli di HP).
   - Ukur dengan: laporan crawler `tests/Qa/crawl.mjs` (0 error, 0 tumpang tindih) dan pembelian Diamond dari HP.
+- [Perilaku user] Tur panduan tidak lagi menutupi layar saat mentee baru mengisi profil atau saat Daftar masih kosong: tur Daftar baru muncul setelah beasiswa pertama dipilih, dan tur Beasiswa tidak lagi menjelaskan tombol yang tidak ada.
+  - Goal/Value: mudah dipakai (lebih sedikit lapisan melayang di langkah pertama).
+  - Ukur dengan: rasio profiling selesai dan "pilih beasiswa" di funnel mentee baru.
 - [Insting Farhan] Kurikulum modul lama diarsipkan: tautan lama ke modul dan layar akses gratis kini membuka Daftar. Jawaban lama tetap tersimpan (CV tetap memakainya).
   - Goal/Value: layar inti lebih sepi, satu jalur utama.
   - Ukur dengan: kunjungan `/modules/*` di Perilaku Pengguna turun ke 0 tanpa tiket Bantuan baru.

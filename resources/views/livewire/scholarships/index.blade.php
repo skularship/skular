@@ -343,7 +343,7 @@
 
     {{-- Rekomendasi, or the profiling invitation. --}}
     @if (! $has_profile)
-        <section class="rounded-[26px] sk-grad-sunrise p-[2.5px] shadow-[0_5px_0_var(--color-brand-gold-edge)]" data-tour="match-cta" data-test="match-cta">
+        <section class="rounded-[26px] sk-grad-sunrise p-[2.5px] shadow-[0_5px_0_var(--color-brand-gold-edge)]" data-tour="list" data-test="match-cta">
             <div class="flex flex-col gap-4 rounded-[24px] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div class="flex items-start gap-4">
                     <x-ui.icon-badge icon="sparkles" tone="amber" size="lg" solid />

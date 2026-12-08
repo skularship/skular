@@ -36,8 +36,9 @@ class ProductTourService implements ProductTourServiceInterface
             ],
             ProductTour::Scholarships => [
                 [null, 'Semua beasiswa di satu halaman', 'Pilihanmu di paling atas, lalu rekomendasi buatmu, lalu semua beasiswa lain. Santai, lihat-lihat dulu aja.'],
-                ['[data-tour="match-cta"]', 'Biar Skular yang pilihin', 'Klik tombol ini, jawab 8 pertanyaan singkat, dan Skular bakal nyariin beasiswa yang paling klop sama profilmu.'],
-                ['[data-tour="list"]', 'Rekomendasi buatmu', 'Kartu berbingkai ini paling cocok sama Profil Dirimu. Labelnya Sangat Cocok, Cocok, atau Kurang Cocok.'],
+                // One step for both states (Fase B 2026-12-08): the profiling invitation and the recommendations
+                // never show together, and a missing target used to open a centred card with the wrong copy.
+                ['[data-tour="list"]', 'Rekomendasi buatmu', 'Skular nyocokin beasiswa sama Profil Dirimu, lalu kasih label Sangat Cocok, Cocok, atau Kurang Cocok.'],
                 ['[data-tour="mine"]', 'Centang, langsung naik ke Pilihanku', 'Tekan tombol bulat di kartu buat masukin beasiswa ke Pilihanku, sesuai jatah paketmu. Tiap beasiswa langsung dapat jalannya sendiri di Daftar.'],
                 ['[data-tour="scholarship-filters"]', 'Cari dan filter', 'Ketik nama beasiswa, atau buka Filter buat saring jenjang, cakupan, dan lokasi. Filternya rapi terlipat biar halamannya tetap lega.'],
             ],
@@ -155,6 +156,23 @@ class ProductTourService implements ProductTourServiceInterface
         }
 
         return ! $this->isCompleted($user, $tour);
+    }
+
+    /**
+     * Fase B 2026-12-08 (fewer floating layers): onboarding profiling already says what to do, so its tour waits;
+     * the Daftar tour explains the scholarship stack and path, so it waits for the first chosen scholarship.
+     * "Ulangi tur" in Pengaturan still opens any tour.
+     *
+     * @param  User  $user  The signed-in mentee.
+     * @param  ProductTour  $tour  The tour on the current page.
+     */
+    public function isRelevantNow(User $user, ProductTour $tour): bool
+    {
+        return match ($tour) {
+            ProductTour::Profiling => $user->hasCompletedProfile(),
+            ProductTour::Dashboard => $user->scholarshipApplications()->exists(),
+            default => true,
+        };
     }
 
     /**
