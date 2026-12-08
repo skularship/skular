@@ -54,14 +54,12 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
      */
     public function stages(ScholarshipApplication $application): array
     {
-        $own = $application->scholarship === null
-            ? []
-            : $application->scholarship->steps()->pluck('title')
-                ->map(fn (string $title): string => mb_substr(trim($title), 0, 80))
-                ->filter(fn (string $title): bool => $title !== '')
-                ->unique()
-                ->values()
-                ->all();
+        $own = $application->scholarship->steps()->pluck('title')
+            ->map(fn (string $title): string => mb_substr(trim($title), 0, 80))
+            ->filter(fn (string $title): bool => $title !== '')
+            ->unique()
+            ->values()
+            ->all();
 
         /** @var array<int, string> $stages */
         $stages = $own !== [] ? $own : config('journey.default_stages', ['Administrasi', 'Wawancara', 'Pengumuman']);

@@ -461,7 +461,7 @@ class Essay extends Component
             ->where('body', '!=', '')
             ->with('application.scholarship')
             ->get()
-            ->map(fn (EssayBlock $block): array => ['id' => (int) $block->scholarship_application_id, 'name' => (string) $block->application?->scholarship?->scholarship_name])
+            ->map(fn (EssayBlock $block): array => ['id' => (int) $block->scholarship_application_id, 'name' => (string) $block->application->scholarship->scholarship_name])
             ->all();
 
         return view('livewire.track.essay', [

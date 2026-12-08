@@ -46,7 +46,7 @@ class DataHomeService implements DataHomeServiceInterface
             ->map(fn ($steps): array => $steps->map(fn (ScholarshipStep $step): string => $step->kind->value)->unique()->values()->all());
         $has = fn (ScholarshipApplication $application, string $kind): bool => in_array($kind, $written->get($application->scholarship_id, []), true);
 
-        $needs_story = $applications->filter(fn (ScholarshipApplication $application): bool => ($application->scholarship?->needsStory() ?? false)
+        $needs_story = $applications->filter(fn (ScholarshipApplication $application): bool => $application->scholarship->needsStory()
             || $has($application, 'esai') || $has($application, 'wawancara'));
         $needs_test = $applications->filter(fn (ScholarshipApplication $application): bool => $application->scholarship->selectionNeeds($written->get($application->scholarship_id, []))['tes']
             || $has($application, 'tes'));
