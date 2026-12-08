@@ -1,6 +1,6 @@
 {{-- Paket Daftar (App\Livewire\Track\Package), revisi 2026-12-06 malam: step "Export hasilnya" of the how-it-works
      flow. Readiness tiles, then each part ready to copy (esai, benang merah/arah, berkas, skor, cerita jagoan), three
-     export buttons (unduh semua .zip = berkas yang dilampirkan + esai + ringkasan, simpan PDF via print; revisi
+     export buttons (unduh semua .zip = berkas yang pernah diunggah + esai .docx (revisi 2026-12-08 malam: tanpa .txt), simpan PDF via print; revisi
      2026-12-08: "Salin semua" removed, berkas are files), the two last moves (situs resmi → tandai kirim) and
      "Daftar lagi" folded by default. Visual first, one line per idea. --}}
 @php
@@ -45,7 +45,7 @@
             </button>
             @endunless
         </div>
-        <p class="relative mt-2 text-xs text-white/80 print:hidden">{{ __('Isinya: semua berkas yang kamu lampirkan + esai dan ringkasanmu.') }}</p>
+        <p class="relative mt-2 text-xs text-white/80 print:hidden">{{ __('Isinya: semua berkas yang pernah kamu unggah + esaimu (.docx), siap diunggah ke situs resmi.') }}</p>
     </section>
 
     {{-- Readiness at a glance. --}}

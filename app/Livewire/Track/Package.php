@@ -71,20 +71,24 @@ class Package extends Component
     }
 
     /**
-     * Download the package as one .zip (keputusan Farhan 2026-12-08): every file the mentee attached to this
-     * scholarship's berkas, plus the essay and a summary made with Skular. Only the mentee's own data.
+     * Download the package as one .zip (keputusan Farhan 2026-12-08, revisi malam: "isi .zip berkas yang pernah
+     * diunggah, bukan .txt"): the files the mentee uploaded (this scholarship's berkas first, then the rest of Setoran
+     * Berkas) plus the essay as a Word .docx. Nothing uploaded and no essay yet = a nudge instead of an empty zip.
      */
-    public function download(PackageExportServiceInterface $export): StreamedResponse
+    public function download(PackageExportServiceInterface $export): ?StreamedResponse
     {
-        $this->markExported();
         $data = $this->package();
-        $texts = ['Ringkasan paket.txt' => $this->plainText()];
+        $documents = $data['needs_essay'] && $data['essay'] !== '' ? ['Esai' => $data['essay']."\n"] : [];
+        $zip = $export->zip($this->application(), $documents);
 
-        if ($data['needs_essay'] && $data['essay'] !== '') {
-            $texts['Esai.txt'] = $data['essay']."\n";
+        if ($zip['files'] === 0 && $documents === []) {
+            @unlink($zip['path']);
+            $this->dispatch('toast', variant: 'info', text: __('Belum ada berkas yang kamu unggah. Taruh berkasmu di langkah Persiapkan Berkasnya dulu ya.'));
+
+            return null;
         }
 
-        $zip = $export->zip($this->application(), $texts);
+        $this->markExported();
         $name = 'paket-daftar-'.Str::slug($data['scholarship']->scholarship_name).'.zip';
 
         return response()->streamDownload(function () use ($zip): void {

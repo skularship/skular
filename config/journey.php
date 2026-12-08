@@ -655,6 +655,11 @@ return [
         'khusus' => ['title' => 'Berkas khusus', 'note' => 'Disiapkan lewat langkah tersendiri'],
     ],
 
+    // Paket Daftar .zip (keputusan Farhan 2026-12-08 malam): the files the mentee uploaded, at most this many MB.
+    'package' => [
+        'max_mb' => 100,
+    ],
+
     'essay' => [
         'target' => 1750,
         'min' => 1500,

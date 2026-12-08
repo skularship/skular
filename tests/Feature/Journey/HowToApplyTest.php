@@ -80,6 +80,19 @@ test('the Paket Daftar belongs to its owner and exporting finishes its step', fu
         ->get(route('jalur.paket', $this->application))
         ->assertNotFound();
 
+    // Nothing uploaded yet: a nudge, not an empty zip, and the step stays open.
+    Livewire::actingAs($this->mentee)
+        ->test(Package::class, ['application' => $this->application])
+        ->call('download')
+        ->assertDispatched('toast')
+        ->assertNoFileDownloaded();
+
+    expect($this->application->fresh()->exported_at)->toBeNull();
+
+    Storage::fake('local');
+    Storage::disk('local')->put('vault/1/rapor.pdf', 'PDF-RAPOR');
+    VaultDocument::query()->create(['user_id' => $this->mentee->id, 'title' => 'Rapor', 'path' => 'vault/1/rapor.pdf', 'original_name' => 'rapor.pdf', 'mime' => 'application/pdf', 'size_kb' => 1]);
+
     Livewire::actingAs($this->mentee)
         ->test(Package::class, ['application' => $this->application])
         ->assertSee('Beasiswa Paket Uji')
@@ -91,23 +104,26 @@ test('the Paket Daftar belongs to its owner and exporting finishes its step', fu
     expect($this->application->fresh()->exported_at)->not->toBeNull();
 });
 
-test('the package zip holds the mentee\'s own attached berkas in checklist order, plus the texts', function () {
+test('the package zip holds the files the mentee uploaded and the essay as .docx, never a .txt summary', function () {
     Storage::fake('local');
     Storage::disk('local')->put('vault/1/ijazah.pdf', 'PDF-IJAZAH');
     Storage::disk('local')->put('vault/2/lain.pdf', 'PDF-ORANG-LAIN');
+    Storage::disk('local')->put('vault/1/ktp.jpg', 'JPG-KTP');
     $own = VaultDocument::query()->create(['user_id' => $this->mentee->id, 'title' => 'Ijazah', 'path' => 'vault/1/ijazah.pdf', 'original_name' => 'ijazah.pdf', 'mime' => 'application/pdf', 'size_kb' => 1]);
     $foreign = VaultDocument::query()->create(['user_id' => User::factory()->create()->id, 'title' => 'Lain', 'path' => 'vault/2/lain.pdf', 'original_name' => 'lain.pdf', 'mime' => 'application/pdf', 'size_kb' => 1]);
+    VaultDocument::query()->create(['user_id' => $this->mentee->id, 'title' => 'KTP', 'path' => 'vault/1/ktp.jpg', 'original_name' => 'ktp.jpg', 'mime' => 'image/jpeg', 'size_kb' => 1]);
     ChecklistItem::query()->create(['scholarship_application_id' => $this->application->id, 'label' => 'Ijazah / SKL', 'is_done' => true, 'vault_document_id' => $own->id, 'position' => 1]);
     ChecklistItem::query()->create(['scholarship_application_id' => $this->application->id, 'label' => 'Bukan miliknya', 'is_done' => true, 'vault_document_id' => $foreign->id, 'position' => 2]);
 
-    $zip_file = app(PackageExportServiceInterface::class)->zip($this->application, ['Ringkasan paket.txt' => "Halo\n", 'Kosong.txt' => '']);
+    $zip_file = app(PackageExportServiceInterface::class)->zip($this->application, ['Esai' => "Paragraf satu\nParagraf dua\n", 'Kosong' => '']);
     $zip = new ZipArchive;
     $zip->open($zip_file['path']);
     $names = collect(range(0, $zip->numFiles - 1))->map(fn (int $i): string => (string) $zip->getNameIndex($i))->all();
 
-    expect($zip_file['files'])->toBe(1)
-        ->and($names)->toBe(['Ringkasan paket.txt', 'Berkas/01 - Ijazah SKL.pdf'])
-        ->and($zip->getFromName('Berkas/01 - Ijazah SKL.pdf'))->toBe('PDF-IJAZAH');
+    expect($zip_file['files'])->toBe(2)
+        ->and($names)->toBe(['Esai.docx', 'Berkas/01 - Ijazah SKL.pdf', 'Berkas lain/KTP.jpg'])
+        ->and($zip->getFromName('Berkas/01 - Ijazah SKL.pdf'))->toBe('PDF-IJAZAH')
+        ->and(collect($names)->contains(fn (string $name): bool => str_ends_with($name, '.txt')))->toBeFalse();
 
     $zip->close();
     unlink($zip_file['path']);
