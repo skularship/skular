@@ -264,8 +264,8 @@
             @include('partials.daftar-stats', ['journey' => $journey])
         </div>
 
-        {{-- Free Diamond events the team placed on Daftar (Event Diamond gratis). --}}
-        <livewire:wallet.diamond-events place="daftar" />
+        {{-- Keputusan Farhan 2026-12-08: Daftar shows only the steps (Pro and Diamond where a step needs them); free
+             Diamond events, Lucky Draw, missions and Arena live in Toko and the Diamond panel. --}}
 
         {{-- Langkah v2 "banyak beasiswa": every pick at a glance (progress, the next step, the deadline); a tap
              switches the path to it. --}}

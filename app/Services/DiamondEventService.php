@@ -35,7 +35,10 @@ class DiamondEventService implements DiamondEventServiceInterface
      */
     public function forPlace(User $user, string $place): Collection
     {
-        $events = $this->live()->filter(fn (DiamondEvent $event): bool => in_array($place, $event->places, true))->values();
+        $events = $this->live()->filter(fn (DiamondEvent $event): bool => in_array($place, array_map(
+            fn (string $saved): string => self::MOVED_PLACES[$saved] ?? $saved,
+            $event->places,
+        ), true))->values();
 
         if ($events->isEmpty()) {
             return collect();

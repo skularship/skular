@@ -40,7 +40,7 @@ class DiamondEventsTable
                 TextColumn::make('places')
                     ->label('Tempat')
                     ->badge()
-                    ->formatStateUsing(fn (string $state): string => DiamondEventServiceInterface::PLACES[$state] ?? $state),
+                    ->formatStateUsing(fn (string $state): string => DiamondEventServiceInterface::PLACES[DiamondEventServiceInterface::MOVED_PLACES[$state] ?? $state] ?? $state),
                 TextColumn::make('claims')
                     ->label('Klaim')
                     ->state(fn (DiamondEvent $record): string => CoinTransaction::query()->where('reference', $record->claimReference())->count().($record->max_claims !== null ? ' / '.$record->max_claims : '')),

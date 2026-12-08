@@ -18,11 +18,19 @@ interface DiamondEventServiceInterface
      * Places an event can show in (key => admin label).
      */
     public const PLACES = [
-        'daftar' => 'Halaman Daftar',
         'wallet' => 'Panel Diamond (header)',
         'mentor' => 'Panel Mentor AI',
         'toko' => 'Toko',
         'lonceng' => 'Lonceng notifikasi',
+    ];
+
+    /**
+     * Places that no longer host events and where their events show now (old key => new key). Keputusan Farhan
+     * 2026-12-08 ("rapikan tampilan monetisasi"): step pages only show Pro and Diamond, so events once placed on
+     * Daftar show in the Diamond panel.
+     */
+    public const MOVED_PLACES = [
+        'daftar' => 'wallet',
     ];
 
     /**

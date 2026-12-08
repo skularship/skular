@@ -76,6 +76,11 @@
                 </header>
 
                 <main data-page-root data-auto-reveal class="min-w-0 flex-1 overflow-x-clip px-4 pt-6 pb-28 sm:px-6 lg:p-8 lg:pt-5">
+                    @if (request()->routeIs('dashboard', 'journey.*', 'jalur.*'))
+                        {{-- Step page (keputusan Farhan 2026-12-08): only the steps, Pro and Diamond here; the promo
+                             banners (Lucky Draw, Arena, ...) step aside (promo-banner view). --}}
+                        <span hidden data-step-page></span>
+                    @endif
                     @if (request()->routeIs('journey.*', 'jalur.*'))
                         {{-- Ambience zone (revisi 2026-12-05): the calm music only plays inside the langkah pages. --}}
                         <span hidden data-ambient-zone></span>
