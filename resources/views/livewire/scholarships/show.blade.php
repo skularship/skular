@@ -226,6 +226,8 @@
     </x-ui.card>
 
 
+    <x-scholarship.community :signals="$community" />
+
     {{-- Sekilas: the facts as big tiles. --}}
     @if ($tiles !== [])
         <section aria-label="{{ __('Sekilas') }}" class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-test="detail-tiles">

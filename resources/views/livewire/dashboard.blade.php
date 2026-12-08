@@ -175,6 +175,11 @@
                                     <x-icons.app-icon name="gift" class="size-4" />{{ $benefit }}
                                 </p>
                             @endif
+                            @if (($community['preparing'] ?? null) !== null)
+                                <p class="mt-1 flex items-center gap-1.5 text-xs text-white/85" data-test="community-preparing">
+                                    <x-icons.app-icon name="user-group" class="size-4" />{{ __(':count mentee lain lagi menyiapkan ini juga', ['count' => $community['preparing']]) }}
+                                </p>
+                            @endif
                         </div>
 
                         @if ($stack_count > 1)

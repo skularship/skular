@@ -3,6 +3,7 @@
 namespace App\Livewire\Scholarships;
 
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\CommunitySignalServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
@@ -353,6 +354,8 @@ class Show extends Component
             'remaining_slots' => $application_service->remainingSlots($user),
             'max_selections' => $application_service->maxSelections($user),
             'active_application_id' => $application_service->activeApplication($user)?->scholarship_id,
+            // P5 2026-12-08 (objektif 7): anonymous counts from other mentees (k >= community.min_count).
+            'community' => app(CommunitySignalServiceInterface::class)->forScholarship($this->scholarship, $user),
         ]);
     }
 

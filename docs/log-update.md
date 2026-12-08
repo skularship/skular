@@ -27,6 +27,13 @@ dengan goal Skular**.
 
 ---
 
+## V2.15.0 (2026-12-08)
+- [Insting Farhan, objektif 7] **Sinyal komunitas** (agregat anonim, minimal 5 mentee per angka, mentee yang melihat tidak dihitung): di info beasiswa satu lipatan "N mentee Skular lain lagi menyiapkan beasiswa ini" berisi juga yang serumpun jurusan, yang sudah kirim, dan "Tahap X: M dari N yang melapor lolos" dari Catat Hasil; di kartu Daftar satu baris "N mentee lain lagi menyiapkan ini juga".
+  - Goal/Value: network effect; makin banyak mentee mencatat hasil, makin berharga info tiap beasiswa (moat data).
+  - Lolos tes ChatGPT? Ya: hanya Skular yang punya data siapa menyiapkan apa dan siapa lolos tahap apa.
+  - Ukur dengan: persen mentee yang Catat Hasil (makin banyak, makin banyak beasiswa punya sinyal tahap); klik lipatan sinyal.
+  - Hanya jumlah tanpa nama/id, cache 60 menit (`config/community.php`). Perlu keputusan Farhan: tambahkan kalimat "angka gabungan anonim bisa tampil ke mentee lain" di Kebijakan Privasi berikutnya (bukan data pribadi, jadi belum dinaikkan versinya).
+
 ## V2.14.0 (2026-12-08)
 - [Insting Farhan, objektif 5] **Eval set AI sebelum rilis**: `php artisan ai:eval` menjalankan 10 kasus tetap (`database/data/ai-eval/*.json`) ke model dari `config/ai.php`: Mentor AI (menjawab dari konteks, tidak menulis esai mentee, tidak menyebut angka IQ, menolak injeksi), Rapikan AI (tanpa angka/fakta baru, tetap "aku"), dan riset beasiswa (tanpa berkas karangan seperti SKTM, kutipan harus ada di sumber, flag sesuai teks). Rilis prompt/model lulus bila >= `AI_EVAL_MIN_PASS_PERCENT` (80%); setiap run tersimpan di `storage/app/ai-eval/`. `--dry` hanya cek format (ikut test suite, tanpa biaya).
 - [Insting Farhan, objektif 5] **Mentor AI membedakan data dicek tim vs riset AI** di halaman beasiswa (berkas dan tahapan), dan meminta mentee memastikan data yang belum dicek di situs resmi.
