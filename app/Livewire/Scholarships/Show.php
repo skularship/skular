@@ -7,6 +7,7 @@ use App\Contracts\CommunitySignalServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
+use App\Contracts\ScholarshipBookletServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Contracts\ScholarshipReportServiceInterface;
@@ -354,6 +355,8 @@ class Show extends Component
             'research_status' => $this->scholarship->research_status,
             'researching' => $research->needsResearch($this->scholarship) || $research->isRunning($this->scholarship),
             'can_refresh' => $research->canRefresh($this->scholarship, $user),
+            // Keputusan Farhan 2026-12-08 malam: no booklet found, so mentees can upload last year's.
+            'needs_booklet' => app(ScholarshipBookletServiceInterface::class)->needsHelp($this->scholarship),
             'next_refresh' => $next_refresh === null ? null : CarbonImmutable::instance($next_refresh),
             'steps_pending' => $application?->documents_confirmed_at !== null && $analysis->isPending($this->scholarship),
             'can_match' => $user->hasCompletedProfile(),

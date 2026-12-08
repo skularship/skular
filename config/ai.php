@@ -140,6 +140,16 @@ return [
             'agent_timeout_seconds' => 120,
             'max_attempts' => 2,
         ],
+        // Booklet (keputusan Farhan 2026-12-08 malam, Beasiswa Garuda): the newest booklet or last year's from the
+        // official site; else an internet search for "booklet beasiswa {nama} {tahun lalu}" through OpenRouter's web
+        // search plugin (about USD 0.02 per search at 5 results, once per scholarship per `search_every_days`; check
+        // the provider bill before raising it); else mentees upload it (`uploads_per_day` per mentee).
+        'booklet' => [
+            'web_search' => (bool) env('AI_BOOKLET_WEB_SEARCH', true),
+            'web_results' => 5,
+            'search_every_days' => 30,
+            'uploads_per_day' => 3,
+        ],
     ],
 
     /*

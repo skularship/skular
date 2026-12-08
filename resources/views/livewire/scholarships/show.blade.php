@@ -471,6 +471,12 @@
                 @endif
             </div>
 
+            @if ($needs_booklet && ! ($documents === [] && $researching))
+                <div class="mb-3">
+                    <livewire:scholarships.booklet-upload :scholarship="$scholarship" :key="'booklet-'.$scholarship->id" />
+                </div>
+            @endif
+
             @if ($documents === [] && $researching)
                 <div wire:init="runResearch" wire:poll.6s.keep-alive data-test="research-waiting">
                     <x-ui.thinking lines="berkas" scene="scan" :title="__('Lagi kepoin berkas beasiswa ini…')" :note="__('Santai, kamu boleh buka tab lain. Hasilnya tetap kesimpen buat kamu.')" />

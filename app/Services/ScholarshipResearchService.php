@@ -6,6 +6,7 @@ use App\Ai\Agents\ScholarshipResearchAgent;
 use App\Ai\AiConfiguration;
 use App\Concerns\ExtractsStructuredResponse;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
+use App\Contracts\ScholarshipBookletServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\AiFailureReason;
@@ -25,7 +26,6 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Process;
 use Throwable;
 
 /**
@@ -89,9 +89,15 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      */
     private bool $deep = false;
 
+    /**
+     * Where the booklet read in the current run came from, for the sources list.
+     */
+    private ?string $booklet_label = null;
+
     public function __construct(
         private ScholarshipLogoServiceInterface $logos,
         private ScholarshipAnalysisServiceInterface $analysis,
+        private ScholarshipBookletServiceInterface $booklets,
     ) {}
 
     /**
@@ -167,8 +173,16 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             $sources = $page_read ? [['id' => 'S1', 'url' => (string) $scholarship->link, 'text' => $page]] : [];
             $sources = [...$sources, ...$this->readSubpages($html, (string) $scholarship->link, count($sources) + 1)];
 
-            // Deep run: the official booklet / guide PDFs linked from the page (selection timeline, requirements).
-            $sources = [...$sources, ...($deep ? $this->readBooklets($links) : [])];
+            // Booklet (keputusan Farhan 2026-12-08 malam, Beasiswa Garuda): the deep run looks for the newest booklet or
+            // last year's (official site, then the internet); every run reads the booklet once one is found or a
+            // mentee uploaded it, so the selection stages and berkas can be read even when the page says little.
+            $booklet = $deep ? $this->booklets->discover($scholarship, $links) : $this->booklets->current($scholarship);
+            $booklet_text = $booklet === null ? '' : $this->booklets->text($booklet);
+            $this->booklet_label = $booklet?->sourceLabel();
+
+            if ($booklet !== null && $booklet_text !== '') {
+                $sources[] = ['id' => 'B1', 'url' => $booklet->url ?? (string) $scholarship->link, 'text' => $booklet_text];
+            }
 
             // The agent reads only the relevant lines of each source (smaller, faster prompt); quotes are checked
             // against the full text.
@@ -177,7 +191,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 'url' => $source['url'],
                 'text' => $this->focusedText($source['text'], match (true) {
                     $source['id'] === 'S1' => $this->budget('prompt_chars', 6000),
-                    str_starts_with($source['id'], 'B') => $this->budget('booklet_prompt_chars', 12000),
+                    str_starts_with($source['id'], 'B') => $this->budget('booklet_prompt_chars', 8000),
                     default => $this->budget('extra_prompt_chars', 3000),
                 }),
             ], $sources);
@@ -276,6 +290,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             return $documents !== [];
         } finally {
             $this->deep = false;
+            $this->booklet_label = null;
             $lock->release();
         }
     }
@@ -826,83 +841,6 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     }
 
     /**
-     * Deep run only: the text of the official booklet / guide PDFs the page links to (up to `deep.booklets`), read
-     * with pdftotext. Public addresses only, no redirects, at most `deep.booklet_max_bytes`; a server without
-     * pdftotext simply skips them (the research still runs on the pages).
-     *
-     * @param  array<int, array{title: string, url: string}>  $links  File links found on the official page.
-     * @return array<int, array{id: string, url: string, text: string}>
-     */
-    private function readBooklets(array $links): array
-    {
-        $limit = (int) config('ai.scholarship_research.deep.booklets', 2);
-        $candidates = array_values(array_filter($links, fn (array $link): bool => str_contains(strtolower((string) parse_url($link['url'], PHP_URL_PATH)), '.pdf')
-            && ! preg_match('/(formulir|form\b|template|surat-pernyataan|pakta)/i', $link['url'].' '.$link['title'])));
-
-        // Booklets, guides and selection rules first.
-        usort($candidates, fn (array $a, array $b): int => (int) (preg_match('/(booklet|guide|panduan|pedoman|juknis|petunjuk|ketentuan|handbook)/i', $b['url'].' '.$b['title']) === 1)
-            <=> (int) (preg_match('/(booklet|guide|panduan|pedoman|juknis|petunjuk|ketentuan|handbook)/i', $a['url'].' '.$a['title']) === 1));
-
-        $booklets = [];
-
-        foreach (array_slice($candidates, 0, max(0, $limit)) as $link) {
-            $text = $this->pdfText($link['url']);
-
-            if ($text !== '') {
-                $booklets[] = ['id' => 'B'.(count($booklets) + 1), 'url' => $link['url'], 'text' => $text];
-            }
-        }
-
-        return $booklets;
-    }
-
-    /**
-     * Plain text of one public PDF, or "" when it cannot be read.
-     */
-    private function pdfText(string $url): string
-    {
-        if (! $this->isPublicUrl($url)) {
-            return '';
-        }
-
-        try {
-            $response = Http::timeout((int) config('ai.scholarship_research.deep.booklet_timeout_seconds', 20))
-                ->withOptions(['allow_redirects' => false])
-                ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; SkularBot/1.0; +https://skularship.com)', 'Accept' => 'application/pdf'])
-                ->get($url);
-        } catch (Throwable) {
-            return '';
-        }
-
-        $body = $response->successful() ? $response->body() : '';
-
-        if (! str_starts_with($body, '%PDF') || strlen($body) > (int) config('ai.scholarship_research.deep.booklet_max_bytes', 15000000)) {
-            return '';
-        }
-
-        $path = tempnam(sys_get_temp_dir(), 'skular-booklet-');
-
-        if ($path === false) {
-            return '';
-        }
-
-        try {
-            file_put_contents($path, $body);
-            $result = Process::timeout(30)->run([
-                (string) config('ai.scholarship_research.deep.pdftotext', 'pdftotext'),
-                '-l', (string) (int) config('ai.scholarship_research.deep.booklet_pages', 40),
-                '-enc', 'UTF-8', $path, '-',
-            ]);
-
-            return $result->successful() ? mb_substr(trim((string) preg_replace('/[ \t]+/u', ' ', $result->output())), 0, (int) config('ai.scholarship_research.deep.booklet_chars', 60000)) : '';
-        } catch (Throwable) {
-            return '';
-        } finally {
-            @unlink($path);
-        }
-    }
-
-    /**
      * Normalized full text of every source, by id.
      *
      * @param  array<int, array{id: string, url: string, text: string}>  $sources
@@ -1251,7 +1189,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
         foreach ($read as $source) {
             if (str_starts_with($source['id'], 'B')) {
-                $sources[] = ['label' => 'Booklet / panduan resmi', 'url' => $source['url'], 'note' => 'Dibaca AI untuk tahapan seleksi, syarat, dan jadwal.'];
+                $sources[] = ['label' => $this->booklet_label ?? 'Booklet / panduan resmi', 'url' => $source['url'], 'note' => 'Dibaca AI untuk tahapan seleksi, syarat, dan jadwal.'];
             } elseif (! $this->sameUrl($source['url'], (string) $scholarship->link)) {
                 $sources[] = ['label' => 'Halaman resmi terkait', 'url' => $source['url'], 'note' => 'Dibaca AI untuk cek ulang syarat dan berkas.'];
             }

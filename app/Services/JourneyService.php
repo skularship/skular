@@ -45,6 +45,14 @@ class JourneyService implements JourneyServiceInterface
     private const INFO_FIELDS = ['name' => 160, 'role' => 120, 'level' => 40, 'stage' => 40, 'year' => 8, 'status' => 40];
 
     /**
+     * Info-only legs: never "Langkah hari ini" and not counted in the progress ("Siapkan Tahap Lainnya", and "Cek Tahap
+     * Seleksinya" while no selection stage is written yet).
+     *
+     * @var list<string>
+     */
+    private const INFO_LEGS = ['lainnya', 'seleksi'];
+
+    /**
      * @param  JourneyContentServiceInterface  $content  Questions and texts.
      * @param  OriginalityCheckerInterface  $originality  "Kata-katamu" meter.
      * @param  XpServiceInterface  $xp  Small wins.
@@ -770,11 +778,19 @@ class JourneyService implements JourneyServiceInterface
                 $selection[] = $this->leg('lainnya', $application->result !== null ? 100 : 0, $this->daftarAnchor($application, 'lainnya'), true, null, false);
             }
 
+            // Keputusan Farhan 2026-12-08 malam ("kenapa langkah-langkah sekarang ini gak ada seleksi"): with no written
+            // stage yet (no booklet read) on a scholarship the team has not learned, the path still shows the selection as one step. It is info only: it shows
+            // what is known, the official site, and lets the mentee upload last year's booklet so the system reads the
+            // real stages, which then replace this step.
+            if ($selection === [] && $stages === [] && ! $scholarship->isLearned()) {
+                $selection[] = $this->leg('seleksi', 0, $this->daftarAnchor($application, 'seleksi'), true, null, false);
+            }
+
             // Keputusan Farhan 2026-12-08 ("wawancara itu setelah pengumuman seleksi, sistem kita harus jeli"): the path
             // follows the real timeline. What is prepared and sent with the application (berkas, esai, a test score)
             // comes before Kirim; what happens after submitting (wawancara, LGD, psikotes, selection tests) comes after
             // it, then the results. Within each phase the scholarship's own order wins.
-            $default_after = ['esai' => false, 'tes' => false, 'wawancara' => true, 'lainnya' => true];
+            $default_after = ['esai' => false, 'tes' => false, 'wawancara' => true, 'lainnya' => true, 'seleksi' => false];
             $default_order = array_flip(array_column($selection, 'key'));
             $order = fn (array $a, array $b): int => [$stages[$a['key']]['position'] ?? PHP_INT_MAX, $default_order[$a['key']]]
                 <=> [$stages[$b['key']]['position'] ?? PHP_INT_MAX, $default_order[$b['key']]];
@@ -836,7 +852,7 @@ class JourneyService implements JourneyServiceInterface
                     $leg['progress'] >= 100 => 'done',
                     ! $leg['open'] => 'locked',
                     // Info-only and Pro-locked legs never hold "Langkah hari ini" back.
-                    $leg['key'] === 'lainnya', $leg['pro'] ?? false => 'open',
+                    in_array($leg['key'], self::INFO_LEGS, true), $leg['pro'] ?? false => 'open',
                     ! $has_current => 'current',
                     default => 'open',
                 };
@@ -847,7 +863,7 @@ class JourneyService implements JourneyServiceInterface
                 }
 
                 // "Siapkan Tahap Lainnya" is info only, so it does not count toward completion.
-                if ($leg['key'] !== 'lainnya') {
+                if (! in_array($leg['key'], self::INFO_LEGS, true)) {
                     $done += $state === 'done' ? 1 : 0;
                     $sum += min(100, $leg['progress']);
                 }
@@ -865,7 +881,7 @@ class JourneyService implements JourneyServiceInterface
             }
         }
 
-        $total = max(1, count(array_filter([...$intro, ...$shared, ...$special], fn (array $leg): bool => $leg['key'] !== 'lainnya')));
+        $total = max(1, count(array_filter([...$intro, ...$shared, ...$special], fn (array $leg): bool => ! in_array($leg['key'], self::INFO_LEGS, true))));
 
         return [
             'needs_story' => $needs_story,

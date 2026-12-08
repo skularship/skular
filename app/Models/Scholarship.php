@@ -41,6 +41,7 @@ use Illuminate\Support\Facades\Storage;
  * @property string|null $minimum_value
  * @property int|null $duplicate_of_id The row this one repeats (hidden from mentees, never deleted, 2026-12-08).
  * @property bool $not_duplicate Marked by the team: never treated as a duplicate.
+ * @property CarbonImmutable|null $booklet_searched_at Last time the booklet was looked for (official site, then internet).
  * @property int|null $minimum_report Minimum average report grade 0-100 for school-level scholarships (2026-12-08).
  * @property int|null $maximum_age
  * @property int|null $min_semester Lowest current semester accepted (null = no lower limit).
@@ -300,6 +301,7 @@ class Scholarship extends Model
             'minimum_report' => 'integer',
             'duplicate_of_id' => 'integer',
             'not_duplicate' => 'boolean',
+            'booklet_searched_at' => 'immutable_datetime',
             'maximum_age' => 'integer',
             'min_semester' => 'integer',
             'max_semester' => 'integer',
@@ -368,6 +370,16 @@ class Scholarship extends Model
     protected function visible(Builder $query): void
     {
         $query->whereIn('status', [ScholarshipStatus::Active, ScholarshipStatus::Closed])->whereNull('duplicate_of_id');
+    }
+
+    /**
+     * Booklets read for this scholarship (keputusan Farhan 2026-12-08 malam).
+     *
+     * @return HasMany<ScholarshipBooklet, $this>
+     */
+    public function booklets(): HasMany
+    {
+        return $this->hasMany(ScholarshipBooklet::class);
     }
 
     /**

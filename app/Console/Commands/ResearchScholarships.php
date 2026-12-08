@@ -53,9 +53,13 @@ class ResearchScholarships extends Command
             ->whereNotNull('link')
             ->where(fn ($query) => $query->whereNull('research_status')->orWhere('research_status', '!=', 'admin'))
             ->when($ids !== [], fn ($query) => $query->whereKey($ids))
-            ->when($ids === [] && ! $this->option('all'), fn ($query) => $query
-                ->whereNull('deep_researched_at')
-                ->where('deep_research_attempts', '<', max(1, (int) config('ai.scholarship_research.deep.max_attempts', 2))))
+            ->when($ids === [] && ! $this->option('all'), fn ($query) => $query->where(fn ($query) => $query
+                ->where(fn ($query) => $query
+                    ->whereNull('deep_researched_at')
+                    ->where('deep_research_attempts', '<', max(1, (int) config('ai.scholarship_research.deep.max_attempts', 2))))
+                // Keputusan Farhan 2026-12-08 malam: every scholarship gets one booklet search (official site, then the
+                // internet), also the ones studied before the booklet search existed.
+                ->orWhereNull('booklet_searched_at')))
             ->orderByRaw('CASE status WHEN ? THEN 0 WHEN ? THEN 1 ELSE 2 END', [ScholarshipStatus::Active->value, ScholarshipStatus::Draft->value])
             ->orderBy('deep_research_attempts')
             ->orderBy('id')

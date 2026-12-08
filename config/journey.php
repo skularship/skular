@@ -575,6 +575,16 @@ return [
         ],
         // Langkah v2 (2026-12-07): the scholarship's other written stages (LGD, psikotes, rekomendasi, ...), shown
         // only when scholarship_steps has kind "lainnya"; its sheet lists them in order with their timing.
+        // Keputusan Farhan 2026-12-08 malam: shown while the selection stages of the scholarship are still unknown.
+        'seleksi' => [
+            'title' => 'Cek Tahap Seleksinya',
+            'subtitle' => 'Tahapnya belum ketemu',
+            'why' => 'Tahu tahapnya dari awal bikin kamu siap: esai, tes, atau wawancara.',
+            'inside' => 'Tahapan seleksi beasiswa ini dari booklet atau situs resminya.',
+            'result' => 'Kamu tahu urutan seleksinya.',
+            'example' => 'Seleksi berkas, lalu tes online, lalu wawancara.',
+            'icon' => 'queue-list',
+        ],
         'lainnya' => [
             'title' => 'Siapkan Tahap Lainnya',
             'subtitle' => 'Tahap khusus beasiswa ini',

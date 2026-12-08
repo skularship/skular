@@ -43,6 +43,20 @@
         </a>
     @endif
 
+    {{-- Keputusan Farhan 2026-12-08 malam: no selection stage known yet. One line, the official site, and the booklet
+         upload: once a booklet is read, the real stages (esai, tes, wawancara, ...) replace this step. --}}
+    @if ($leg['key'] === 'seleksi' && $primary !== null)
+        <div class="mt-4 space-y-3" data-test="sheet-seleksi">
+            <p class="text-sm text-zinc-700">{{ __('Tahapan seleksi beasiswa ini belum ketemu. Cek situs resminya, atau bantu unggah booklet tahun lalu.') }}</p>
+            <livewire:scholarships.booklet-upload :scholarship="$scholarship" :compact="true" :key="'booklet-sheet-'.$scholarship->id" />
+            @if (filled($scholarship->link))
+                <a href="{{ route('scholarships.official', $scholarship) }}" target="_blank" rel="noopener" class="inline-flex min-h-8 items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-seleksi-official">
+                    <x-icons.app-icon name="arrow-top-right-on-square" class="size-4" />{{ __('Situs resmi') }}
+                </a>
+            @endif
+        </div>
+    @endif
+
     {{-- Langkah v2 "Cek Kecocokan" (2026-12-07): the real match of this scholarship right in the
          sheet (rule-based, label only), its benefit in one line, and a solution for every gap. --}}
     @if ($leg['key'] === 'syarat' && $primary !== null)
