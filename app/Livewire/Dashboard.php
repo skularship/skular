@@ -20,15 +20,17 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use InvalidArgumentException;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * "Daftar", the mentee home (route dashboard), Duolingo style: one stacked scholarship card (up/down or a swipe
- * goes to the previous/next chosen scholarship, revisi 2026-12-05), the path of that scholarship
- * (JourneyService::path(): its requirements and berkas, a cloud divider, then its own selection stages in their
- * real order; the story material is a helper inside the essay and interview sheets, Langkah v2) and a few small
- * side cards. Far locked steps fold into one "+N langkah" stub until the mentee opens them.
+ * "Daftar", the mentee home (route dashboard) and the "Langkah" page of the 2 halaman design (keputusan Farhan
+ * 2026-12-08: Info beasiswa + Langkah). One stacked scholarship card (up/down or a swipe goes to the previous/next
+ * chosen scholarship), then the steps of that scholarship as numbered dropdowns (JourneyService::path(): Cek
+ * Kecocokan, Seleksi administrasi with the berkas checklist inline, its own selection stages in their real order,
+ * Paket Daftar, Kirim & catat hasil inline) and a few small side cards. Esai, tes, wawancara and Paket Daftar keep
+ * their own page; everything else is done inside its dropdown. ?jalur={id} opens that scholarship (old /jalur links).
  *
  * A "Hanya informasi" scholarship without special steps shows a waiting card while the AI studies it
  * (ScholarshipAnalysisServiceInterface, started from the page with wire:init, one run per scholarship).
@@ -42,17 +44,37 @@ class Dashboard extends Component
     use CelebratesSmallWins;
 
     /**
-     * Whether every locked step is shown instead of the folded "+N langkah" stub.
-     */
-    public bool $show_all = false;
-
-    /**
      * Direction of the last card switch (up | down), so the stacked card slides the right way.
      */
     public string $switch_direction = 'down';
 
     /**
-     * Render the Daftar path.
+     * Open Daftar; ?jalur={id} (old /jalur links, step links from other pages) shows that scholarship when it is the
+     * mentee's own.
+     */
+    public function mount(ScholarshipApplicationServiceInterface $application_service): void
+    {
+        $jalur = filter_var(request()->query('jalur'), FILTER_VALIDATE_INT);
+
+        if ($jalur === false) {
+            return;
+        }
+
+        $application = $this->user()->scholarshipApplications()->find($jalur);
+
+        if ($application instanceof ScholarshipApplication && ! $application->is_primary) {
+            $application_service->setPrimary($this->user(), $application);
+        }
+    }
+
+    /**
+     * Redraw the progress after a change inside a dropdown (berkas ticked, submit recorded).
+     */
+    #[On('daftar-refresh')]
+    public function refreshPath(): void {}
+
+    /**
+     * Render the Daftar steps.
      *
      * @return View The livewire.dashboard view.
      */
@@ -112,8 +134,6 @@ class Dashboard extends Component
         $application = $this->user()->scholarshipApplications()->findOrFail($application_id);
 
         $application_service->setPrimary($this->user(), $application);
-        $this->show_all = false;
-
         $this->dispatch('sfx', name: 'select');
     }
 
@@ -182,7 +202,6 @@ class Dashboard extends Component
 
         $application_service->setPrimary($user, $target);
         $this->switch_direction = $delta < 0 ? 'up' : 'down';
-        $this->show_all = false;
 
         $this->dispatch('sfx', name: 'select');
     }

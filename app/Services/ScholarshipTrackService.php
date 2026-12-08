@@ -582,4 +582,47 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
 
         return JourneyAiDraft::query()->where('user_id', $user->id)->find($draft_id);
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function adoptResearchDocuments(ScholarshipApplication $application, array $have_keys): void
+    {
+        $documents = $application->scholarship->research_documents ?? [];
+        $have = array_map('strval', $have_keys);
+
+        DB::transaction(function () use ($application, $documents, $have): void {
+            $existing = $application->checklistItems()->get()->keyBy(fn (ChecklistItem $item): string => mb_strtolower(trim($item->label)));
+            $position = (int) $application->checklistItems()->max('position');
+
+            foreach ($documents as $document) {
+                $label = mb_substr((string) $document['name'], 0, 160);
+                $is_done = in_array((string) $document['key'], $have, true);
+                $item = $existing->get(mb_strtolower(trim($label)));
+
+                if ($item === null) {
+                    $application->checklistItems()->create(['label' => $label, 'is_done' => $is_done, 'position' => ++$position]);
+                } elseif ($is_done && ! $item->is_done) {
+                    $item->forceFill(['is_done' => true])->save();
+                }
+            }
+
+            $application->forceFill(['documents_confirmed_at' => now()])->save();
+        });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function toggleChecklistItem(ScholarshipApplication $application, int $item_id): bool
+    {
+        $item = ChecklistItem::query()
+            ->where('scholarship_application_id', $application->id)
+            ->whereKey($item_id)
+            ->firstOrFail();
+
+        $item->forceFill(['is_done' => ! $item->is_done])->save();
+
+        return $item->is_done;
+    }
 }

@@ -130,7 +130,7 @@
                     $total_items = $application->checklistItems->count();
                     $done_items = $application->checklistItems->filter(fn ($item): bool => $item->is_done || $item->vault_document_id !== null)->count();
                 @endphp
-                <a href="{{ route('jalur.berkas', $application) }}" wire:navigate class="flex items-center justify-between gap-3 border-b border-zinc-100 px-5 py-4 last:border-b-0 hover:bg-brand-cream">
+                <a href="{{ route('dashboard', ['jalur' => $application->id]).'#langkah-berkas' }}" wire:navigate class="flex items-center justify-between gap-3 border-b border-zinc-100 px-5 py-4 last:border-b-0 hover:bg-brand-cream">
                     <span class="min-w-0">
                         <span class="block truncate font-display font-extrabold text-zinc-900">{{ $application->scholarship->scholarship_name }}</span>
                         <span class="mt-1 block h-1.5 w-40 overflow-hidden rounded-full bg-zinc-100"><span class="block h-full rounded-full bg-leaf" style="width: {{ $total_items > 0 ? (int) round($done_items / $total_items * 100) : 0 }}%"></span></span>

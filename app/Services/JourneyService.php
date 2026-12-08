@@ -738,12 +738,10 @@ class JourneyService implements JourneyServiceInterface
         if (! $has_scholarship) {
             $intro[] = $this->leg('pilih', 0, route('scholarships.index'), true, null, false);
         } else {
-            $intro[] = $this->leg('syarat', $application->requirements_read_at !== null ? 100 : 0, route('scholarships.show', $scholarship).'#syarat-pendaftar', true, null, false);
-            // Without Pro (or a Diamond unlock) the free tick list on the scholarship page is the way to finish Berkas.
-            $berkas_url = $this->access->can($application->user, $application, 'checklist')
-                ? route('jalur.berkas', $application)
-                : route('scholarships.show', $scholarship).'#checklist-berkas';
-            $intro[] = $this->leg('berkas', $summary['berkas_percent'] ?? 0, $berkas_url, true, null, false);
+            // 2 halaman (keputusan Farhan 2026-12-08): syarat, berkas, tahap lain and kirim are done inside their own
+            // dropdown on Daftar; only esai, tes, wawancara and Paket Daftar keep a page of their own.
+            $intro[] = $this->leg('syarat', $application->requirements_read_at !== null ? 100 : 0, $this->daftarAnchor($application, 'syarat'), true, null, false);
+            $intro[] = $this->leg('berkas', $summary['berkas_percent'] ?? 0, $this->daftarAnchor($application, 'berkas'), true, null, false);
         }
 
         if ($has_scholarship) {
@@ -768,7 +766,7 @@ class JourneyService implements JourneyServiceInterface
             // Other written stages (LGD, psikotes, ...): one leg listing them. They happen after submitting, so the leg
             // is done once the mentee submitted and it is never the "current" step that holds the path back.
             if ($needs['lainnya']) {
-                $selection[] = $this->leg('lainnya', in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true) ? 100 : 0, route('scholarships.show', $scholarship).'#tahapan-seleksi', true, null, false);
+                $selection[] = $this->leg('lainnya', in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true) ? 100 : 0, $this->daftarAnchor($application, 'lainnya'), true, null, false);
             }
 
             // The scholarship's own order when it is known; stages without a position keep the default order after them.
@@ -782,7 +780,7 @@ class JourneyService implements JourneyServiceInterface
                 ApplicationStatus::ResultReported => 100,
                 ApplicationStatus::Submitted => 60,
                 default => 0,
-            }, route('jalur.show', $application), true, null, false);
+            }, $this->daftarAnchor($application, 'kirim'), true, null, false);
         }
 
         $needs_story = collect($selection)->contains(fn (array $leg): bool => in_array($leg['key'], ['esai', 'wawancara'], true));
@@ -959,11 +957,11 @@ class JourneyService implements JourneyServiceInterface
             $name = $primary->scholarship->scholarship_name;
 
             if (! in_array($primary->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true)) {
-                return ['title' => 'Siapkan berkas '.$name, 'note' => 'Profil Diri sudah lengkap. Saatnya jalur beasiswa.', 'url' => route('jalur.show', $primary), 'label' => 'Lanjutkan', 'icon' => 'squares-2x2'];
+                return ['title' => 'Siapkan berkas '.$name, 'note' => 'Profil Diri sudah lengkap. Saatnya jalur beasiswa.', 'url' => $this->daftarAnchor($primary, 'berkas'), 'label' => 'Lanjutkan', 'icon' => 'squares-2x2'];
             }
 
             if ($primary->status === ApplicationStatus::Submitted) {
-                return ['title' => 'Lapor hasil '.$name, 'note' => 'Isi hasil tiap tahap seleksi begitu keluar.', 'url' => route('jalur.show', $primary), 'label' => 'Lapor hasil', 'icon' => 'paper-airplane'];
+                return ['title' => 'Lapor hasil '.$name, 'note' => 'Isi hasil tiap tahap seleksi begitu keluar.', 'url' => $this->daftarAnchor($primary, 'kirim'), 'label' => 'Lapor hasil', 'icon' => 'paper-airplane'];
             }
         }
 
@@ -992,5 +990,16 @@ class JourneyService implements JourneyServiceInterface
         }
 
         return JourneyAiDraft::query()->where('user_id', $user->id)->find($draft_id);
+    }
+
+    /**
+     * The dropdown of one step of a Jalur on Daftar (2 halaman, 2026-12-08): ?jalur= shows that scholarship.
+     *
+     * @param  ScholarshipApplication  $application  The Jalur.
+     * @param  string  $key  Path key of the step.
+     */
+    private function daftarAnchor(ScholarshipApplication $application, string $key): string
+    {
+        return route('dashboard', ['jalur' => $application->id]).'#langkah-'.$key;
     }
 }

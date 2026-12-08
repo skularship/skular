@@ -450,7 +450,7 @@ class Index extends Component
                 $best = [
                     'name' => (string) $application->scholarship->scholarship_name,
                     'left' => $left,
-                    'url' => $berkas > 0 ? route('jalur.berkas', $application) : route('jalur.esai', $application),
+                    'url' => $berkas > 0 ? route('dashboard', ['jalur' => $application->id]).'#langkah-berkas' : route('jalur.esai', $application),
                 ];
             }
         }

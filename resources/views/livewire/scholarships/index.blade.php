@@ -326,7 +326,7 @@
                         <span class="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
                         <a href="{{ route('scholarships.show', $application->scholarship) }}" wire:navigate class="inline-flex min-h-8 items-center font-display font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="mine-detail">{{ __('Detail') }}</a>
                         @if ($application->is_primary)
-                            <a href="{{ route('jalur.show', $application) }}" wire:navigate class="inline-flex min-h-7 items-center font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Ringkasan jalur') }}</a>
+                            <a href="{{ route('dashboard', ['jalur' => $application->id]) }}" wire:navigate class="inline-flex min-h-7 items-center font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Buka langkahnya') }}</a>
                         @else
                             <button type="button" wire:click="makePrimary({{ $application->scholarship_id }})" class="inline-flex min-h-8 items-center font-display font-extrabold text-brand-teal-deep hover:underline" data-test="make-primary">{{ __('Jadikan utama') }}</button>
                         @endif

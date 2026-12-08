@@ -22,7 +22,6 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -40,13 +39,6 @@ class Show extends Component
     use CelebratesSmallWins;
 
     public Scholarship $scholarship;
-
-    /**
-     * Keys of the researched documents the mentee already has.
-     *
-     * @var array<int, string>
-     */
-    public array $have = [];
 
     /**
      * Whether the mentee asked to see the match with their profile.
@@ -182,67 +174,6 @@ class Show extends Component
     }
 
     /**
-     * Save the berkas checklist: puts the scholarship in Pilihanku when needed (plan cap checked by the service),
-     * adds every researched document to the application's checklist (ticked = already have), and lets the AI study
-     * the selection steps next.
-     */
-    public function saveDocuments(
-        ScholarshipApplicationServiceInterface $application_service,
-        ScholarshipAnalysisServiceInterface $analysis,
-    ): void {
-        /** @var User $user */
-        $user = Auth::user();
-        $documents = $this->scholarship->research_documents ?? [];
-
-        if ($documents === []) {
-            return;
-        }
-
-        $application = $this->application($user);
-
-        if (! $application instanceof ScholarshipApplication) {
-            $this->addToSelection($application_service);
-            $application = $this->application($user);
-
-            if (! $application instanceof ScholarshipApplication) {
-                return;
-            }
-        }
-
-        $keys = array_column($documents, 'key');
-        $have = array_values(array_intersect($keys, array_map('strval', $this->have)));
-
-        DB::transaction(function () use ($application, $documents, $have): void {
-            $existing = $application->checklistItems()->get()->keyBy(fn ($item): string => mb_strtolower(trim($item->label)));
-            $position = (int) $application->checklistItems()->max('position');
-
-            foreach ($documents as $document) {
-                $label = mb_substr($document['name'], 0, 160);
-                $is_done = in_array($document['key'], $have, true);
-                $item = $existing->get(mb_strtolower(trim($label)));
-
-                if ($item === null) {
-                    $application->checklistItems()->create(['label' => $label, 'is_done' => $is_done, 'position' => ++$position]);
-                } elseif ($is_done && ! $item->is_done) {
-                    // Only ever ticks: an item the mentee already ticked is never unticked from here.
-                    $item->forceFill(['is_done' => true])->save();
-                }
-            }
-
-            $application->forceFill(['documents_confirmed_at' => CarbonImmutable::now()])->save();
-        });
-
-        $this->dispatch('sfx', name: 'check');
-        $this->smallWin(__('Checklist berkas tersimpan. Gas ke langkah berikutnya!'));
-
-        // The steps come after the berkas (revisi 2026-12-06). A closed tab does not stop it.
-        if ($analysis->isPending($this->scholarship)) {
-            $analysis->analyze($this->scholarship);
-            $this->scholarship->refresh();
-        }
-    }
-
-    /**
      * "Oke, syaratnya sudah kucek": finishes the "Cek Kecocokan" step of this scholarship's path (Langkah v2). Only
      * for a scholarship the mentee picked; the first tap counts.
      */
@@ -288,20 +219,6 @@ class Show extends Component
         }
 
         $this->scholarship = $scholarship->loadMissing('cluster');
-
-        /** @var User $user */
-        $user = Auth::user();
-        $application = $this->application($user);
-
-        if ($application instanceof ScholarshipApplication) {
-            $done = $application->checklistItems()->where('is_done', true)->pluck('label')->map(fn (string $label): string => mb_strtolower(trim($label)))->all();
-
-            foreach ($scholarship->research_documents ?? [] as $document) {
-                if (in_array(mb_strtolower(trim($document['name'])), $done, true)) {
-                    $this->have[] = $document['key'];
-                }
-            }
-        }
 
         $tracker->track(ActivityName::ScholarshipOpened, ['scholarship_id' => $scholarship->id]);
     }
@@ -426,7 +343,6 @@ class Show extends Component
             'researching' => $research->needsResearch($this->scholarship) || $research->isRunning($this->scholarship),
             'can_refresh' => $research->canRefresh($this->scholarship, $user),
             'next_refresh' => $next_refresh === null ? null : CarbonImmutable::instance($next_refresh),
-            'documents_saved' => $application?->documents_confirmed_at !== null,
             'steps_pending' => $application?->documents_confirmed_at !== null && $analysis->isPending($this->scholarship),
             'can_match' => $user->hasCompletedProfile(),
             'match_chips' => $this->matchChips($user),

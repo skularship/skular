@@ -3,6 +3,7 @@
 use App\Contracts\VaultServiceInterface;
 use App\Exceptions\VaultException;
 use App\Livewire\Checklist\Show as ChecklistShow;
+use App\Livewire\Track\Berkas;
 use App\Livewire\Vault\Index as VaultIndex;
 use App\Models\ChecklistItem;
 use App\Models\ScholarshipApplication;
@@ -201,18 +202,26 @@ test('a Gratis mentee sees the checklist locked and cannot change it', function 
     expect($application->checklistItems()->count())->toBe(0);
 });
 
-test('the Checklist Berkas is Pro: free mentees see a sample under the cloud with both solutions', function () {
+test('the berkas list and ticks are free, samples and Setoran Berkas are Pro (2 halaman)', function () {
     $free = User::factory()->profiled()->create();
     $free_application = ScholarshipApplication::factory()->primary()->create(['user_id' => $free->id]);
+    $item = $free_application->checklistItems()->create(['label' => 'Ijazah', 'is_done' => false, 'position' => 1]);
 
-    $this->actingAs($free)->get(route('jalur.berkas', $free_application))->assertOk()
-        ->assertSee('Checklist berkas ada di Pro')
+    Livewire::actingAs($free)->test(Berkas::class, ['application' => $free_application])
+        ->assertSee('Ijazah')
+        ->assertSee('Contoh & format tiap berkas ada di Pro')
         ->assertSee('Buka beasiswa ini saja')
-        ->assertSeeHtml('data-test="pro-cloud"');
+        ->assertDontSee('Setor')
+        ->call('toggleItem', $item->id)
+        ->assertDispatched('daftar-refresh');
+
+    expect($item->fresh()->is_done)->toBeTrue();
 
     $pro = proUser();
     $pro_application = ScholarshipApplication::factory()->primary()->create(['user_id' => $pro->id]);
+    $pro_application->checklistItems()->create(['label' => 'Ijazah', 'is_done' => false, 'position' => 1]);
 
-    $this->actingAs($pro)->get(route('jalur.berkas', $pro_application))->assertOk()
-        ->assertDontSee('Persiapan berkas mendalam ada di Pro');
+    Livewire::actingAs($pro)->test(Berkas::class, ['application' => $pro_application])
+        ->assertSee('Setor')
+        ->assertDontSee('Contoh & format tiap berkas ada di Pro');
 });

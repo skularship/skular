@@ -50,10 +50,8 @@ use App\Livewire\Scholarships\Show as ScholarshipShow;
 use App\Livewire\Scholarships\Tracker;
 use App\Livewire\Settings\Hub as SettingsHub;
 use App\Livewire\Support\Help;
-use App\Livewire\Track\Berkas as TrackBerkas;
 use App\Livewire\Track\Essay as TrackEssay;
 use App\Livewire\Track\Package as TrackPackage;
-use App\Livewire\Track\Show as TrackShow;
 use App\Livewire\Track\Test as TrackTest;
 use App\Livewire\Tryout\Index as TryoutIndex;
 use App\Livewire\Tryout\Result as TryoutResult;
@@ -140,9 +138,10 @@ Route::middleware($under_construction_middleware)->group(function () {
         // Rumah Data (Langkah v2): everything filled once and reused by every chosen scholarship.
         Route::livewire('data-saya', DataHome::class)->name('data.home');
 
-        // Jalur beasiswa per chosen scholarship: ticket, berkas, esai per blok, tes bahasa.
-        Route::livewire('jalur/{application}', TrackShow::class)->name('jalur.show');
-        Route::livewire('jalur/{application}/berkas', TrackBerkas::class)->name('jalur.berkas');
+        // Jalur beasiswa per chosen scholarship: esai per blok, tes bahasa, Paket Daftar. 2 halaman (keputusan Farhan
+        // 2026-12-08): the ticket/submit page and the berkas checklist live in the Daftar dropdowns; old links land there.
+        Route::get('jalur/{application}', fn (string $application) => redirect()->to(route('dashboard', ['jalur' => $application]).'#langkah-kirim'))->whereNumber('application')->name('jalur.show');
+        Route::get('jalur/{application}/berkas', fn (string $application) => redirect()->to(route('dashboard', ['jalur' => $application]).'#langkah-berkas'))->whereNumber('application')->name('jalur.berkas');
         Route::livewire('jalur/{application}/esai', TrackEssay::class)->name('jalur.esai');
         Route::livewire('jalur/{application}/tes', TrackTest::class)->name('jalur.tes');
         Route::livewire('jalur/{application}/paket', TrackPackage::class)->name('jalur.paket');

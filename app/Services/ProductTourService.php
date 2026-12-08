@@ -56,7 +56,7 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::Dashboard => [
                 ['[data-tour="dashboard-hero"]', 'Ganti beasiswa di sini', 'Tiap kartu adalah beasiswa pilihanmu. Ketuk salah satu, jalannya langsung berganti. Yang sudah kamu isi kepakai lagi di beasiswa lain.'],
                 ['[data-test="how-it-works"]', 'Cara daftar pakai Skular', 'Pilih beasiswa, cek kecocokanmu, penuhi bareng Skular, ambil paketnya, lalu kamu daftar sendiri di situs resmi.'],
-                ['[data-tour="lane"]', 'Satu jalan, langkah demi langkah', 'Mulai dari syarat dan berkas, lalu tahapan seleksi beasiswa itu sesuai urutan aslinya. Semua langkah bisa langsung dibuka.'],
+                ['[data-tour="lane"]', 'Semua langkah di satu halaman', 'Ketuk langkah buat buka isinya. Berkas dicentang dan hasil seleksi dicatat langsung di sini, sesuai urutan seleksi aslinya.'],
                 ['[data-test="today-step"]', 'Langkah hari ini', 'Bingung mulai dari mana? Ketuk ini, Skular langsung bukain langkah berikutnya.'],
                 ['[data-test="daftar-data-home"]', 'Rumah Data', 'Profil, cerita, CV, dan berkasmu ngumpul di sini. Isi sekali, kepakai di semua beasiswa.'],
                 ['[data-tour="tracks"]', 'Semua beasiswamu', 'Progres, langkah berikutnya, dan tenggat tiap beasiswa ada di sini. Ketuk satu buat ganti jalannya.'],

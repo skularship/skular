@@ -47,7 +47,7 @@ test('an open step sheet leads with a filled example and no teaser lock', functi
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
         ->assertSeeHtml('data-test="sheet-match"')
         ->assertDontSeeHtml('data-test="example-syarat"')
-        ->assertSeeHtml('data-test="example-berkas"')
+        ->assertSeeHtml('data-test="example-esai"')
         ->assertSee('Contoh hasil yang bagus')
         ->assertDontSee('Nanti hasilmu kira-kira begini');
 });

@@ -5,10 +5,13 @@ use App\Ai\Agents\ScholarshipResearchAgent;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipReportServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
+use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\ReportedField;
 use App\Livewire\Scholarships\Show;
+use App\Livewire\Track\Berkas;
 use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
 use App\Models\ScholarshipInfoReport;
 use App\Models\ScholarshipStep;
 use App\Models\User;
@@ -260,7 +263,7 @@ test('a report after the AI already read one from the same mentee goes to the te
     expect($report->escalated_at)->not->toBeNull();
 });
 
-test('saving the checklist picks the scholarship and adds the berkas with the ticked ones done', function () {
+test('the first tick in the Daftar berkas step saves the researched berkas with that one done', function () {
     $mentee = User::factory()->profiled()->create();
     $scholarship = Scholarship::factory()->forLevel(EducationLevel::S1)->create([
         'research_status' => 'done',
@@ -271,15 +274,27 @@ test('saving the checklist picks the scholarship and adds the berkas with the ti
         ],
     ]);
 
-    Livewire::actingAs($mentee)->test(Show::class, ['scholarship' => $scholarship])
-        ->set('have', ['ktp'])
-        ->call('saveDocuments')
-        ->assertDispatched('small-win');
+    $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $mentee->id, 'scholarship_id' => $scholarship->id]);
 
-    $application = $mentee->scholarshipApplications()->where('scholarship_id', $scholarship->id)->firstOrFail();
+    // The info page only lists the berkas (2 halaman, 2026-12-08); ticking happens on Daftar.
+    $this->actingAs($mentee)->get(route('scholarships.show', $scholarship))->assertOk()
+        ->assertSee('Berkas yang dibutuhkan')
+        ->assertDontSeeHtml('data-test="document-check"')
+        ->assertSeeHtml('data-test="go-checklist"');
 
-    expect($application->documents_confirmed_at)->not->toBeNull()
+    Livewire::actingAs($mentee)->test(Berkas::class, ['application' => $application])
+        ->assertSeeHtml('data-test="document-check"')
+        ->call('tickDocument', 'ktp')
+        ->assertDispatched('small-win')
+        ->assertDispatched('daftar-refresh')
+        ->assertSee('Ijazah');
+
+    expect($application->fresh()->documents_confirmed_at)->not->toBeNull()
         ->and($application->checklistItems()->pluck('is_done', 'label')->all())->toBe(['KTP' => true, 'Ijazah' => false]);
+
+    // A second save never unticks and never duplicates.
+    app(ScholarshipTrackServiceInterface::class)->adoptResearchDocuments($application, []);
+    expect($application->checklistItems()->pluck('is_done', 'label')->all())->toBe(['KTP' => true, 'Ijazah' => false]);
 });
 
 test('a scholarship without a checklist yet may be refreshed again after one day', function () {

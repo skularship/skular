@@ -128,4 +128,22 @@ interface ScholarshipTrackServiceInterface
      * @throws ValidationException When a finished essay is empty.
      */
     public function saveEssayCanvas(User $user, ScholarshipApplication $application, string $body, bool $done, ?int $draft_id): void;
+
+    /**
+     * Put the berkas the AI found on the scholarship page into the mentee's checklist (once per label), tick the
+     * ones the mentee has and mark the checklist as saved (2 halaman, 2026-12-08: done right in Daftar). Never unticks.
+     *
+     * @param  ScholarshipApplication  $application  The mentee's own Jalur.
+     * @param  array<int, string>  $have_keys  Keys of scholarships.research_documents the mentee already has.
+     */
+    public function adoptResearchDocuments(ScholarshipApplication $application, array $have_keys): void;
+
+    /**
+     * Tick or untick one checklist item of this Jalur (free for every plan, AGENTS rule 17).
+     *
+     * @param  ScholarshipApplication  $application  The mentee's own Jalur.
+     * @param  int  $item_id  Checklist item id of this Jalur.
+     * @return bool Whether the item is ticked now.
+     */
+    public function toggleChecklistItem(ScholarshipApplication $application, int $item_id): bool;
 }

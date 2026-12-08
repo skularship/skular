@@ -22,7 +22,9 @@ test('a non-Pro mentee sees both locks with the two solutions', function () {
     $this->actingAs($application->user);
 
     Livewire::test(Essay::class, ['application' => $application])->assertSee('Buka beasiswa ini saja')->assertSee('3.000');
-    Livewire::test(Berkas::class, ['application' => $application])->assertSee('Checklist berkas ada di Pro')->assertSee('Buka beasiswa ini saja');
+    // 2 halaman (2026-12-08): the berkas list and ticks are free (AGENTS rule 17); samples and format are the lock.
+    $application->checklistItems()->create(['label' => 'KTP', 'is_done' => false, 'position' => 1]);
+    Livewire::test(Berkas::class, ['application' => $application])->assertSee('KTP')->assertSee('Contoh & format tiap berkas ada di Pro')->assertSee('Buka beasiswa ini saja');
 });
 
 test('3000 Diamond opens only that scholarship', function () {
@@ -37,7 +39,8 @@ test('3000 Diamond opens only that scholarship', function () {
     expect(app(CoinServiceInterface::class)->balance($user->fresh()))->toBe(0);
     Livewire::test(Essay::class, ['application' => $one])->assertSet('pro_locked', false);
     Livewire::test(Essay::class, ['application' => $two])->assertSet('pro_locked', true);
-    Livewire::test(Berkas::class, ['application' => $one])->assertDontSee('Checklist berkas ada di Pro');
+    $one->checklistItems()->create(['label' => 'KTP', 'is_done' => false, 'position' => 1]);
+    Livewire::test(Berkas::class, ['application' => $one])->assertDontSee('Contoh & format tiap berkas ada di Pro');
 });
 
 test('with the Toko off the essay and berkas tools are open for everyone', function () {
@@ -46,7 +49,8 @@ test('with the Toko off the essay and berkas tools are open for everyone', funct
     $this->actingAs($application->user);
 
     Livewire::test(Essay::class, ['application' => $application])->assertSet('pro_locked', false);
-    Livewire::test(Berkas::class, ['application' => $application])->assertDontSee('Checklist berkas ada di Pro');
+    $application->checklistItems()->create(['label' => 'KTP', 'is_done' => false, 'position' => 1]);
+    Livewire::test(Berkas::class, ['application' => $application])->assertDontSee('Contoh & format tiap berkas ada di Pro');
 });
 
 test('a short balance refuses the unlock and opens the top-up sheet', function () {

@@ -72,7 +72,7 @@ test('a new mentee is asked to fill Profil Diri and starts by picking a scholars
     expect(legStates($component->viewData('path')))->toBe(['pilih' => 'current']);
 });
 
-test('the path shows the requirements, the clouds and the stages of the chosen scholarship without story steps', function () {
+test('the path shows the requirements, the stage label and the stages of the chosen scholarship without story steps', function () {
     ScholarshipApplication::factory()->primary()->create([
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Jalan Lengkap'])->id,
@@ -82,11 +82,11 @@ test('the path shows the requirements, the clouds and the stages of the chosen s
     $this->actingAs($this->mentee)->get(route('dashboard'))->assertOk()->assertDontSeeHtml('data-test="langkah-stub"');
 
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
-        ->set('show_all', true)
         ->assertSeeInOrder([
             'Cek Kecocokanmu',
-            'Persiapkan Berkasnya',
+            // The administrative selection (berkas) opens the scholarship's own stages.
             'Tahapan seleksi Beasiswa Jalan Lengkap',
+            'Persiapkan Berkasnya',
             'Tulis Esai',
             'Siapkan Skor Bahasamu',
             'Latihan Wawancara',
@@ -94,7 +94,7 @@ test('the path shows the requirements, the clouds and the stages of the chosen s
             'Catat Hasilnya',
         ])
         ->assertSeeHtml('data-test="daftar-path"')
-        ->assertSeeHtml('data-test="path-clouds"')
+        ->assertSeeHtml('data-test="stages-label"')
         ->assertDontSeeHtml('data-test="sheet-cerita"');
 });
 
@@ -353,8 +353,9 @@ test('every step starts with a closed "Kenapa langkah ini penting?" fold', funct
         'cerita' => route('journey.index'),
         'esai' => route('jalur.esai', $application),
         'tes' => route('jalur.tes', $application),
-        'kirim' => route('jalur.show', $application),
-        'berkas' => route('jalur.berkas', $application),
+        // 2 halaman (2026-12-08): berkas and kirim are dropdowns on Daftar.
+        'berkas' => route('dashboard'),
+        'kirim' => route('dashboard'),
     ] as $step => $url) {
         $this->actingAs($this->mentee)->get($url)->assertOk()
             ->assertSeeHtml('data-test="why-'.$step.'"')
@@ -369,7 +370,7 @@ test('every step starts with a closed "Kenapa langkah ini penting?" fold', funct
     $this->actingAs($this->mentee)->get(route('journey.question', ['key' => $second_question]))->assertDontSeeHtml('data-test="why-nyambung"');
 });
 
-test('Persiapkan Berkasnya explains the scholarship and shows the video only when admin set one', function () {
+test('the info page explains the scholarship and shows the video only when admin set one (2 halaman)', function () {
     $scholarship = Scholarship::factory()->create([
         'scholarship_name' => 'Beasiswa Info Berkas',
         'key_benefits' => ['Biaya kuliah penuh'],
@@ -377,34 +378,39 @@ test('Persiapkan Berkasnya explains the scholarship and shows the video only whe
         'link' => 'https://contoh.example/beasiswa',
         'video_url' => null,
     ]);
-    $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $this->mentee->id, 'scholarship_id' => $scholarship->id]);
-    unlockApplicationFor($application);
 
-    $this->actingAs($this->mentee)->get(route('jalur.berkas', $application))->assertOk()
-        ->assertSeeHtml('data-test="berkas-info"')
-        ->assertSee('Informasi umum beasiswa')
+    $this->actingAs($this->mentee)->get(route('scholarships.show', $scholarship))->assertOk()
         ->assertSee('Biaya kuliah penuh')
         ->assertSee('Kepemimpinan')
         ->assertSee('Situs resmi')
         ->assertSee('tidak berafiliasi')
-        ->assertDontSeeHtml('data-test="berkas-video"')
-        ->assertSeeHtml('data-tour-overlay="berkas"');
+        ->assertDontSeeHtml('data-test="scholarship-video"');
 
     $scholarship->update(['video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
 
-    $this->actingAs($this->mentee)->get(route('jalur.berkas', $application))
-        ->assertSeeHtml('data-test="berkas-video"')
+    $this->actingAs($this->mentee)->get(route('scholarships.show', $scholarship))
+        ->assertSeeHtml('data-test="scholarship-video"')
         ->assertSeeHtml('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
 });
 
-test('a document-only scholarship sends Persiapkan Berkasnya on to submit instead of the essay', function () {
-    $application = ScholarshipApplication::factory()->primary()->create([
+test('old Jalur links land on the right Daftar dropdown, and a document-only scholarship has no essay step', function () {
+    $application = ScholarshipApplication::factory()->create([
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->berkasOnly()->create()->id,
     ]);
-    unlockApplicationFor($application);
+    $other_pick = ScholarshipApplication::factory()->primary()->create(['user_id' => $this->mentee->id]);
 
-    $this->actingAs($this->mentee)->get(route('jalur.berkas', $application))->assertOk()
-        ->assertSee('Lanjut: submit &amp; catat hasil', false)
-        ->assertDontSee('Lanjut ke esai');
+    $this->actingAs($this->mentee)->get(route('jalur.berkas', $application))
+        ->assertRedirect(route('dashboard', ['jalur' => $application->id]).'#langkah-berkas');
+    $this->actingAs($this->mentee)->get(route('jalur.show', $application))
+        ->assertRedirect(route('dashboard', ['jalur' => $application->id]).'#langkah-kirim');
+
+    // ?jalur= shows that scholarship (it becomes the primary one, like switching the card).
+    $this->actingAs($this->mentee)->get(route('dashboard', ['jalur' => $application->id]))->assertOk()
+        ->assertSeeHtml('data-test="langkah-berkas"')
+        ->assertSeeHtml('data-test="langkah-kirim"')
+        ->assertDontSeeHtml('data-test="langkah-esai"');
+
+    expect($application->fresh()->is_primary)->toBeTrue()
+        ->and($other_pick->fresh()->is_primary)->toBeFalse();
 });

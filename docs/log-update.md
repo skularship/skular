@@ -27,6 +27,13 @@ dengan goal Skular**.
 
 ---
 
+## V2.8.0 (2026-12-08)
+- [Insting Farhan] Beasiswa jadi 2 halaman inti: **Info beasiswa** (halaman detail, landing page tiap beasiswa: info umum, syarat, tahapan, berkas yang ditemukan AI, video materi) dan **Langkah** (menu Daftar). Daftar tidak lagi berupa jalan Duolingo + pop-up, tapi daftar dropdown bernomor: Cek Kecocokanmu, lalu tahapan seleksi dimulai dari seleksi administrasi (centang berkas langsung di dropdown), esai/tes/wawancara sesuai urutan asli, Paket Daftar, dan Kirim & catat hasil (juga langsung di dropdown). `/jalur/{id}` dan `/jalur/{id}/berkas` hanya mengalihkan ke dropdown-nya; centang berkas di halaman detail dipindah ke Daftar.
+  - Goal/Value: mudah dipakai, "simpel aja but sure": dari 3 kali pindah halaman (jalur → berkas → detail#checklist) jadi 0 untuk syarat, berkas, tahap lain, dan kirim. Hanya esai, tes, wawancara, dan Paket Daftar yang punya halaman sendiri karena butuh sistem sendiri.
+  - Lolos tes ChatGPT? Ya: urutan langkah mengikuti tahapan seleksi asli tiap beasiswa (riset AI + tim), checklist berkas tersimpan dan dipakai ulang lintas beasiswa, dan hasil tiap tahap tercatat.
+  - Perubahan akses: daftar berkas + centang kini gratis untuk semua (sesuai aturan 17, dulu Gratis mencentang lewat detail beasiswa); contoh & format tiap berkas dan Setoran Berkas tetap Pro.
+  - Ukur dengan: funnel "mulai siapkan berkas" dan "kirim" di Dasbor CEO, jumlah *Bingung* per langkah, pemakaian *Tanya / lapor* dari Daftar.
+
 ## V2.7.0 (2026-12-08)
 - [Feedback user] Profiling punya langkah baru **Kampus & jurusan** (jenis kampus PTN/PTS/luar negeri, nama kampus, rumpun jurusan, jurusan, provinsi domisili); mentee lama diminta sekali lewat kartu kecil di Rekomendasi, rumpun ditebak dari bidang minatnya.
   - Goal/Value: tepat (aduan: rekomendasi tidak cocok karena beasiswa khusus PTN / STEM / jurusan tertentu)

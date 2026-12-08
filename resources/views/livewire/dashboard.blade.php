@@ -1,12 +1,13 @@
-{{-- "Daftar" (App\Livewire\Dashboard), Duolingo style (revisi 2026-12-05, Langkah v2 2026-12-07).
+{{-- "Daftar" (App\Livewire\Dashboard), the "Langkah" page of the 2 halaman design (keputusan Farhan 2026-12-08:
+     Info beasiswa = scholarships.show, Langkah = here).
      1. "Lagi kamu kejar": ONE stacked card of the shown scholarship (benefit, deadline, progress) with the other picks
-        peeking behind it; up/down (or a vertical swipe) goes to the previous/next scholarship. "Langkah hari ini" on it
-        opens the current step's sheet.
-     2. The path of that scholarship (JourneyService::path()): Cek Kecocokanmu with the real match in its sheet, berkas,
-        a cloud divider, then its own selection stages in their real order (Siapkan Tahap Lainnya is info only), Paket
-        Daftar and Kirim. Every step is open; the story material is a helper in the essay/interview sheets. Nodes open a
-        sheet that leads with a filled example ("Contoh hasil"). A "Hanya informasi" scholarship without special steps
-        shows a waiting card while the AI studies it.
+        peeking behind it; up/down (or a vertical swipe) goes to the previous/next scholarship. "Langkah hari ini" opens
+        the current step; "Info beasiswa" goes to page 1.
+     2. The steps of that scholarship as numbered dropdowns (JourneyService::path()): Cek Kecocokanmu with the real match,
+        Seleksi administrasi with the berkas checklist inline (Track\Berkas), its own selection stages in their real
+        order (Tahap Lainnya is info only), Paket Daftar and Kirim & catat hasil inline (Track\Show). Esai, tes,
+        wawancara and Paket Daftar keep their own page. A "Hanya informasi" scholarship without stages shows a waiting
+        card while the AI studies it.
      3. A slim side column: every pick with its progress and next step, Rumah Data, next event, Pro.
      Every copy line is editable by Admin Product (<x-edit.text>, "ui:daftar.*" and "ui:langkah.{key}.*"). --}}
 @php
@@ -14,91 +15,18 @@
     $scholarship = $primary?->scholarship;
     $days_left = $scholarship?->daysRemaining();
 
-    // Path geometry: a fixed-width column so the SVG line never scales. Node centre = (x, y). The nodes zigzag and
-    // each label sits beside its node on the side away from the line. A cloud band sits between the two zones.
-    $column_width = 340;
-    $row_height = 136;
-    $top_gap = 52;
-    $node_size = 76;
-    $cloud_gap = 150;
-    $cloud_band = $row_height + $cloud_gap - $node_size - 60;
-    $offsets = [-70, 70, -70, 70, -70, 70, -70, 70, -70, 70];
-
-    // Only the first locked step of each zone is drawn; the other locked ones fold into one stub placed where the
-    // first hidden step was. While the AI studies the scholarship, its own zone becomes the waiting card.
-    $zone_legs = function (array $zone_list, string $zone) use ($show_all): array {
-        $out = [];
-        $hidden = [];
-        $locked_seen = false;
-        $stub_at = null;
-
-        foreach ($zone_list as $leg) {
-            if (! $show_all && $leg['state'] === 'locked') {
-                if ($locked_seen) {
-                    $hidden[] = $leg;
-                    $stub_at ??= count($out);
-
-                    continue;
-                }
-
-                $locked_seen = true;
-            }
-
-            $out[] = $leg;
-        }
-
-        if ($hidden !== []) {
-            array_splice($out, $stub_at, 0, [[
-                'key' => 'stub-'.$zone,
-                'stub' => true,
-                'count' => count($hidden),
-                'titles' => array_column($hidden, 'title'),
-                'state' => 'locked',
-            ]]);
-        }
-
-        return $out;
-    };
-
-    // Revisi 2026-12-06 malam: intro (this scholarship first) → a small "bahan bersama" label → shared story steps
-    // → clouds → steps that use them, export and applying on the official site.
-    $intro_legs = $path['intro'] ?? [];
-    $shared_legs = $zone_legs($path['shared'], 'shared');
-    $special_legs = $analysis_pending ? [] : $zone_legs($path['special'], 'special');
-    $legs = [...$intro_legs, ...$shared_legs, ...$special_legs];
-    $all_legs = [...$intro_legs, ...$path['shared'], ...$path['special']];
-    $has_stub = collect($legs)->contains(fn (array $leg): bool => $leg['stub'] ?? false);
-    // "Langkah hari ini" (Langkah v2): the one step to do now, opened from the stacked card.
-    $today_leg = collect($legs)->first(fn (array $leg): bool => ! ($leg['stub'] ?? false) && $leg['state'] === 'current');
-    // Step titles edited by Admin Product (ui:langkah.{key}.title) win here too, like on the path nodes.
+    // 2 halaman (keputusan Farhan 2026-12-08): every step of this scholarship is a numbered dropdown. While the AI
+    // studies a "Hanya informasi" scholarship, its own stages become the waiting card.
+    $intro_legs = [...($path['intro'] ?? []), ...$path['shared']];
+    $special_legs = $analysis_pending ? [] : $path['special'];
+    $legs = [...$intro_legs, ...$special_legs];
+    // "Langkah hari ini" (Langkah v2): the one step to do now, open by default and one tap away on the card.
+    $today_leg = collect($legs)->first(fn (array $leg): bool => $leg['state'] === 'current');
+    // Step titles edited by Admin Product (ui:langkah.{key}.title) win here too.
     $content_overrides = app(\App\Contracts\ContentOverrideServiceInterface::class);
     $leg_title = fn (array $leg): string => $content_overrides->get('ui:langkah.'.$leg['key'].'.title', (string) $leg['title']);
-    $intro_count = count($intro_legs);
-    $intro_gap = $intro_count > 0 && $shared_legs !== [] ? 64 : 0;
-    $shared_count = $intro_count + count($shared_legs);
-    $has_special_zone = $special_legs !== [] || $analysis_pending;
-    $points = [];
-
-    foreach ($legs as $index => $leg) {
-        $points[] = [
-            'x' => $column_width / 2 + ($offsets[$index] ?? 0),
-            'y' => $top_gap + $node_size / 2 + $index * $row_height
-                + ($index >= $intro_count ? $intro_gap : 0)
-                + ($index >= $shared_count && $has_special_zone ? $cloud_gap : 0),
-        ];
-    }
-
-    $shared_label_y = $intro_gap > 0 ? $points[$intro_count]['y'] - $node_size / 2 - $intro_gap + 6 : null;
-    $first_special_y = $points[$shared_count]['y'] ?? ($top_gap + $node_size / 2 + $shared_count * $row_height + $intro_gap + $cloud_gap);
-    $cloud_top = $first_special_y - $node_size / 2 - 30 - $cloud_band;
-    $waiting_height = 260;
-    $path_height = $analysis_pending
-        ? $first_special_y - $node_size / 2 + $waiting_height + 40
-        : ($points === [] ? 0 : end($points)['y']) + $node_size / 2 + 40;
-
-    $cloud_label = $scholarship !== null
-        ? __('Tahapan seleksi :name', ['name' => $scholarship->scholarship_name])
-        : __('Setelah kamu pilih beasiswa');
+    // Steps done inside their dropdown; the others lead to a page of their own (esai, tes, wawancara, paket).
+    $inline_keys = ['syarat', 'berkas', 'lainnya', 'kirim'];
 
     $node_class = [
         'done' => 'sk-grad-leaf text-white shadow-[0_6px_0_var(--color-leaf-ink)]',
@@ -267,7 +195,7 @@
 
                     @if ($today_leg)
                         <div class="relative px-5 pt-4 sm:px-6">
-                            <button type="button" x-on:click="$dispatch('open-sheet', @js($today_leg['key']))" class="flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left text-brand-ink shadow-[0_4px_0_var(--color-brand-teal-deep)] transition hover:-translate-y-0.5 active:translate-y-0.5" data-sfx="next" data-test="today-step">
+                            <button type="button" x-on:click="$dispatch('open-step', @js($today_leg['key']))" class="flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left text-brand-ink shadow-[0_4px_0_var(--color-brand-teal-deep)] transition hover:-translate-y-0.5 active:translate-y-0.5" data-sfx="next" data-test="today-step">
                                 <span class="sk-grad-sunrise grid size-10 shrink-0 place-items-center rounded-xl"><x-icons.app-icon :name="$today_leg['icon']" class="size-5" /></span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-display text-xs font-bold text-zinc-500">{{ __('Langkah hari ini') }}</span>
@@ -288,9 +216,9 @@
                                     <x-icons.app-icon name="plus" class="size-5" />
                                 </a>
                             @endif
-                            <a href="{{ route('jalur.show', $primary) }}" wire:navigate class="flex items-center gap-2 rounded-xl border-2 border-white/40 px-3.5 py-2 font-display text-sm font-extrabold transition hover:bg-white/10 active:scale-[0.97]" data-test="daftar-jalur">
-                                <x-icons.app-icon name="squares-2x2" class="size-4" />
-                                {{ __('Ringkasan') }}
+                            <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="flex items-center gap-2 rounded-xl border-2 border-white/40 px-3.5 py-2 font-display text-sm font-extrabold transition hover:bg-white/10 active:scale-[0.97]" data-test="daftar-info">
+                                <x-icons.app-icon name="information-circle" class="size-4" />
+                                {{ __('Info beasiswa') }}
                             </a>
                         </div>
                     </div>
@@ -298,219 +226,78 @@
             </section>
         @endif
 
-        {{-- The path of the selected scholarship. Keyed by scholarship so a switch redraws it with its entrance. --}}
+        {{-- The steps of the selected scholarship as numbered dropdowns (2 halaman, keputusan Farhan 2026-12-08). The
+             "Langkah hari ini" step is open; #langkah-{key} or the card button opens another one. Keyed by scholarship. --}}
         <section
-            class="relative mx-auto mt-4 max-w-full"
-            style="width: {{ $column_width }}px; height: {{ $path_height }}px"
+            class="mt-5 space-y-3"
             aria-label="{{ __('Langkah persiapanmu') }}"
             data-tour="lane"
             data-test="daftar-path"
             data-no-reveal
             wire:key="path-{{ $primary?->id ?? 'none' }}"
-            x-data="{ sheet: null }"
-            x-on:open-sheet.window="sheet = $event.detail"
+            x-data="{
+                open: @js($today_leg['key'] ?? null),
+                show(key) {
+                    this.open = key;
+                    this.$nextTick(() => document.getElementById('langkah-' + key)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                },
+            }"
+            x-init="if (location.hash.startsWith('#langkah-')) { show(location.hash.slice(9)) }"
+            x-on:open-step.window="show($event.detail)"
+            x-on:hashchange.window="if (location.hash.startsWith('#langkah-')) { show(location.hash.slice(9)) }"
         >
-            <svg class="pointer-events-none absolute inset-0" width="{{ $column_width }}" height="{{ $path_height }}" viewBox="0 0 {{ $column_width }} {{ $path_height }}" fill="none" aria-hidden="true">
-                <defs>
-                    <linearGradient id="sk-path-done" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" style="stop-color: var(--color-brand-teal-light)" />
-                        <stop offset="1" style="stop-color: var(--color-leaf)" />
-                    </linearGradient>
-                </defs>
-                @foreach ($points as $index => $point)
-                    @if (isset($points[$index + 1]))
-                        @php
-                            $next = $points[$index + 1];
-                            $half = ($next['y'] - $point['y']) / 2;
-                            $segment = sprintf('M %d %d C %d %d, %d %d, %d %d', $point['x'], $point['y'], $point['x'], $point['y'] + $half, $next['x'], $next['y'] - $half, $next['x'], $next['y']);
-                            $segment_done = $legs[$index]['state'] === 'done';
-                        @endphp
-                        <path d="{{ $segment }}" stroke="var(--color-brand-line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18" />
-                        @if ($segment_done)
-                            <path d="{{ $segment }}" stroke="url(#sk-path-done)" stroke-width="10" stroke-linecap="round" pathLength="1" class="sk-path-draw" style="animation-delay: {{ $index * 160 }}ms" />
-                        @endif
-                    @endif
-                @endforeach
-            </svg>
-
-            {{-- Clouds between the shared steps and this scholarship's own steps. --}}
-            @if ($has_special_zone)
-                <x-journey.cloud-divider :label="$cloud_label" class="absolute left-1/2 w-[min(560px,100vw)] -translate-x-1/2" style="top: {{ $cloud_top }}px; height: {{ $cloud_band }}px" />
-            @endif
-
-            @if ($shared_label_y !== null)
-                {{-- The story steps are "bahan": filled once, reused by every scholarship (no rewriting). --}}
-                <div class="absolute inset-x-0 flex justify-center" style="top: {{ $shared_label_y }}px" data-test="shared-label">
-                    <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-dashed border-brand-teal/40 bg-white px-3 py-1 font-display text-xs font-extrabold text-brand-teal-deep shadow-sm">
-                        <x-icons.app-icon name="arrow-path-rounded-square" class="size-3.5" />{{ __('Bahan esai & wawancara · sekali isi, dipakai semua beasiswa') }}
-                    </span>
-                </div>
-            @endif
-
-            @if ($analysis_pending)
-                {{-- The AI is studying this "Hanya informasi" scholarship: its own steps appear when it is done. --}}
-                <div
-                    class="absolute inset-x-0 mx-auto w-[min(340px,100%)]"
-                    style="top: {{ $first_special_y - $node_size / 2 }}px"
-                    wire:init="analyzeScholarship"
-                    wire:poll.8s.keep-alive
-                    data-test="analysis-waiting"
-                >
-                    {{-- Revisi 2026-12-06: fun slang lines; the analysis keeps running when the mentee leaves the tab. --}}
-                    <x-ui.thinking lines="scholarship" :title="__('Lagi kepoin :name…', ['name' => $scholarship?->scholarship_name])" :note="__('Sambil nunggu, lanjut langkah lain aja.')" />
-                </div>
-            @endif
-
-            <ol>
-                @foreach ($legs as $index => $leg)
-                    @if ($leg['stub'] ?? false)
-                        @php $point = $points[$index]; @endphp
-                        <li class="sk-node-in absolute" style="left: {{ $point['x'] - $node_size / 2 }}px; top: {{ $point['y'] - $node_size / 2 }}px; width: {{ $node_size }}px; height: {{ $node_size }}px; animation-delay: {{ $index * 70 }}ms" data-test="langkah-stub">
-                            <button
-                                type="button"
-                                wire:click="$set('show_all', true)"
-                                data-sfx="select"
-                                class="grid size-full place-items-center rounded-full border-2 border-dashed border-brand-line bg-white/70 font-display text-lg font-black text-zinc-400 transition hover:-translate-y-0.5 hover:text-brand-teal-deep"
-                                aria-label="{{ __('Tampilkan :count langkah lagi', ['count' => $leg['count']]) }}"
-                                title="{{ implode(', ', $leg['titles']) }}"
-                            >+{{ $leg['count'] }}</button>
-                            <p @class([
-                                'absolute top-1/2 w-[148px] -translate-y-1/2 font-display text-[0.8125rem] leading-snug font-bold text-zinc-400',
-                                'left-[calc(100%+14px)] text-left' => ($offsets[$index] ?? 0) <= 0,
-                                'right-[calc(100%+14px)] text-right' => ($offsets[$index] ?? 0) > 0,
-                            ])>{{ __(':count langkah lagi, kebuka nanti', ['count' => $leg['count']]) }}</p>
-                        </li>
-                        @continue
-                    @endif
-                    @php
-                        $point = $points[$index];
-                        $is_locked = $leg['state'] === 'locked';
-                        $label_right = ($offsets[$index] ?? 0) <= 0;
-                        $icon = match ($leg['state']) {
-                            'done' => 'check',
-                            'locked' => 'lock-closed',
-                            default => $leg['icon'],
-                        };
-                    @endphp
-
-                    <li class="sk-node-in absolute" style="left: {{ $point['x'] - $node_size / 2 }}px; top: {{ $point['y'] - $node_size / 2 }}px; width: {{ $node_size }}px; height: {{ $node_size }}px; animation-delay: {{ $index * 70 }}ms" data-test="langkah-{{ $leg['key'] }}" data-state="{{ $leg['state'] }}">
-                        @if ($leg['state'] === 'current')
-                            <span class="sk-bubble absolute -top-11 left-1/2 -translate-x-1/2 rounded-xl border-2 border-brand-line bg-white px-3 py-1 font-display text-xs font-black whitespace-nowrap text-brand-orange uppercase shadow-[0_3px_0_var(--color-brand-line)]">
-                                {{ $leg['progress'] > 0 ? __('Lanjut') : __('Mulai') }}
-                            </span>
-                        @endif
-
-                        <button
-                            type="button"
-                            x-on:click="sheet = @js($leg['key'])"
-                            data-sfx="{{ $is_locked ? 'select' : 'next' }}"
-                            @class([
-                                'relative grid size-full place-items-center rounded-full transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-1 active:shadow-none',
-                                $node_class[$leg['state']],
-                            ])
-                            aria-haspopup="dialog"
-                            aria-label="{{ __('Langkah :number: :title', ['number' => $leg['number'], 'title' => $leg['title']]) }}{{ $is_locked ? ' '.__('(terkunci, ketuk untuk intip)') : '' }}"
-                        >
-                            @if ($leg['state'] === 'current')
-                                <span class="sk-node-pulse absolute inset-0 rounded-full" aria-hidden="true"></span>
-                            @endif
-                            <x-icons.app-icon :name="$icon" variant="{{ $leg['state'] === 'done' ? 'm' : 'o' }}" class="relative size-8" />
-                        </button>
-
-                        <div @class([
-                            'absolute top-1/2 w-[148px] -translate-y-1/2',
-                            'left-[calc(100%+14px)] text-left' => $label_right,
-                            'right-[calc(100%+14px)] text-right' => ! $label_right,
-                        ])>
-                            <p @class(['flex items-center gap-1 font-display text-[0.75rem] font-bold text-zinc-500', 'justify-end' => ! $label_right])>
-                                @if ($leg['shared'])
-                                    <x-icons.app-icon name="link" class="size-3 text-brand-teal" />
-                                @endif
-                                <span>{{ __('Langkah :number', ['number' => $leg['number']]) }}</span>
-                            </p>
-                            {{-- Revisi 2026-12-06: step progress as a small cute bar, never a percentage. --}}
-                            @if (! $is_locked && $leg['state'] !== 'done' && $leg['progress'] > 0)
-                                <x-ui.cute-progress :value="$leg['progress']" size="sm" @class(['mt-1 w-24', 'ms-auto' => ! $label_right]) :label="__('Progres langkah :number', ['number' => $leg['number']])" />
-                            @endif
-                            <p @class(['font-display text-[0.9375rem] leading-snug font-extrabold text-balance', 'text-brand-ink' => ! $is_locked, 'text-zinc-400' => $is_locked])>
-                                <x-edit.text :key="'ui:langkah.'.$leg['key'].'.title'" :default="$leg['title']" :label="__('Judul langkah :title', ['title' => $leg['title']])" />
-                                @if ($leg['pro'] ?? false)
-                                    <span class="ms-1 rounded-full bg-honey-soft px-1.5 py-0.5 align-middle text-[0.65rem] font-bold text-honey-ink" data-test="leg-pro">{{ __('Pro') }}</span>
-                                @endif
-                            </p>
-                        </div>
-                    </li>
-                @endforeach
-            </ol>
-
-            @if ($show_all && ! $has_stub && collect($all_legs)->where('state', 'locked')->count() > 1)
-                <button type="button" wire:click="$set('show_all', false)" class="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-white px-4 py-1.5 font-display text-xs font-extrabold text-zinc-500 shadow-[0_3px_0_var(--color-brand-line)] hover:text-brand-ink" data-test="path-collapse">{{ __('Ringkas lagi') }}</button>
-            @endif
-
-            {{-- One sheet per leg: the subtitle and "why" stay hidden until the node is tapped; locked legs can be
-                 peeked at (what is inside, what you get, how to open it). --}}
             @foreach ($legs as $leg)
-                @continue($leg['stub'] ?? false)
                 @php
                     $is_locked = $leg['state'] === 'locked';
                     $own_steps = $special_steps->get($leg['key'], collect());
                 @endphp
-                <template x-teleport="body">
-                    <div
-                        x-show="sheet === @js($leg['key'])"
-                        x-cloak
-                        x-on:keydown.escape.window="sheet = null"
-                        class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="sheet-{{ $leg['key'] }}-title"
-                        data-test="sheet-{{ $leg['key'] }}"
+
+                @if ($leg['key'] === 'berkas' && $scholarship !== null)
+                    {{-- This scholarship's selection stages follow, starting with the administrative one (berkas), in their real order. --}}
+                    <p class="flex items-center gap-2 pt-3 font-display text-xs font-extrabold text-brand-orange" data-test="stages-label">
+                        <x-icons.app-icon name="map" class="size-4" />{{ __('Tahapan seleksi :name', ['name' => $scholarship->scholarship_name]) }}
+                    </p>
+                @endif
+
+                <article id="langkah-{{ $leg['key'] }}" wire:key="leg-{{ $leg['key'] }}" @class(['scroll-mt-24 rounded-[22px] border-2 bg-white transition', 'border-brand-orange/50 shadow-[0_4px_0_var(--color-brand-gold-edge)]' => $leg['state'] === 'current', 'border-brand-line' => $leg['state'] !== 'current']) data-test="langkah-{{ $leg['key'] }}" data-state="{{ $leg['state'] }}">
+                    <button
+                        type="button"
+                        x-on:click="open = open === @js($leg['key']) ? null : @js($leg['key'])"
+                        x-bind:aria-expanded="open === @js($leg['key']) ? 'true' : 'false'"
+                        aria-controls="sheet-{{ $leg['key'] }}"
+                        data-sfx="select"
+                        class="flex w-full items-center gap-3 p-4 text-left"
                     >
-                        <div class="absolute inset-0 bg-brand-ink/45" x-show="sheet === @js($leg['key'])" x-transition.opacity x-on:click="sheet = null"></div>
-
-                        <div
-                            x-show="sheet === @js($leg['key'])"
-                            x-transition:enter="transition duration-300 ease-out"
-                            x-transition:enter-start="translate-y-10 opacity-0 sm:translate-y-4 sm:scale-95"
-                            x-transition:enter-end="translate-y-0 opacity-100 sm:scale-100"
-                            x-transition:leave="transition duration-200 ease-in"
-                            x-transition:leave-start="translate-y-0 opacity-100"
-                            x-transition:leave-end="translate-y-8 opacity-0"
-                            class="relative max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-[26px] bg-white p-6 pb-8 shadow-xl sm:rounded-[26px]"
-                        >
-                            <button type="button" x-on:click="sheet = null" class="absolute top-4 right-4 grid size-9 place-items-center rounded-xl text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Tutup') }}" data-sfx="back">
-                                <x-icons.app-icon name="x-mark" class="size-5" />
-                            </button>
-
-                            <div class="flex flex-wrap items-center gap-2 pe-10">
-                                <span @class(['grid size-12 place-items-center rounded-2xl', $node_class[$leg['state']]])>
-                                    <x-icons.app-icon :name="$is_locked ? 'lock-closed' : $leg['icon']" class="size-6" />
-                                </span>
-                                <div class="min-w-0">
-                                    <p class="font-display text-xs font-bold text-zinc-500">{{ __('Langkah :number', ['number' => $leg['number']]) }}</p>
-                                    @if ($leg['shared'])
-                                        <p class="flex items-center gap-1 font-display text-xs font-bold text-brand-teal-deep"><x-icons.app-icon name="link" class="size-3" />{{ __('Progresnya berlaku di semua beasiswamu') }}</p>
-                                    @elseif ($scholarship !== null && in_array($leg['key'], ['esai', 'tes', 'wawancara', 'lainnya'], true))
-                                        <p class="truncate font-display text-xs font-bold text-brand-orange">{{ __('Tahapan seleksi :name', ['name' => $scholarship->scholarship_name]) }}</p>
-                                    @elseif ($scholarship !== null && $leg['key'] !== 'pilih')
-                                        <p class="truncate font-display text-xs font-bold text-brand-orange">{{ $scholarship->scholarship_name }}</p>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <h2 id="sheet-{{ $leg['key'] }}-title" class="mt-4 text-2xl leading-tight font-black text-brand-ink">
-                                <x-edit.text :key="'ui:langkah.'.$leg['key'].'.title'" :default="$leg['title']" :label="__('Judul langkah :title', ['title' => $leg['title']])" />
-                            </h2>
-                            <p class="mt-1 text-[0.9375rem] text-zinc-600">
-                                <x-edit.text :key="'ui:langkah.'.$leg['key'].'.subtitle'" :default="$leg['subtitle']" :label="__('Subjudul langkah :title', ['title' => $leg['title']])" />
-                            </p>
-
-                            @if (! $is_locked && $leg['progress'] > 0)
-                                <div class="mt-4">
-                                    <p class="font-display text-xs font-bold text-zinc-500">{{ $leg['state'] === 'done' ? __('Selesai') : __('Progresmu') }}</p>
-                                    <x-ui.cute-progress :value="$leg['progress']" class="mt-1" />
-                                </div>
+                        <span @class(['num grid size-11 shrink-0 place-items-center rounded-2xl font-display text-base font-black', $node_class[$leg['state']]])>
+                            @if ($leg['state'] === 'done')
+                                <x-icons.app-icon name="check" variant="m" class="size-5" />
+                            @elseif ($is_locked)
+                                <x-icons.app-icon name="lock-closed" class="size-5" />
+                            @else
+                                {{ $leg['number'] }}
                             @endif
+                        </span>
+                        <span class="min-w-0 flex-1">
+                            <span class="sr-only">{{ __('Langkah :number:', ['number' => $leg['number']]) }}</span>
+                            <span @class(['block font-display text-[0.9375rem] leading-snug font-extrabold', 'text-brand-ink' => ! $is_locked, 'text-zinc-400' => $is_locked])>
+                                <x-edit.text :key="'ui:langkah.'.$leg['key'].'.title'" :default="$leg['title']" :label="__('Judul langkah :title', ['title' => $leg['title']])" />
+                                @if ($leg['pro'] ?? false)
+                                    <span class="ms-1 rounded-full bg-honey-soft px-1.5 py-0.5 align-middle text-[0.65rem] font-bold text-honey-ink" data-test="leg-pro">{{ __('Pro') }}</span>
+                                @endif
+                            </span>
+                            @if ($leg['state'] === 'current')
+                                <span class="block font-display text-xs font-bold text-brand-orange">{{ $leg['progress'] > 0 ? __('Lanjut di sini') : __('Mulai di sini') }}</span>
+                            @elseif (! $is_locked && $leg['state'] !== 'done' && $leg['progress'] > 0)
+                                <x-ui.cute-progress :value="$leg['progress']" size="sm" class="mt-1 w-28" :label="__('Progres langkah :number', ['number' => $leg['number']])" />
+                            @endif
+                        </span>
+                        <x-icons.app-icon name="chevron-down" class="size-5 shrink-0 text-zinc-400 transition-transform" x-bind:class="open === '{{ $leg['key'] }}' && 'rotate-180'" />
+                    </button>
+
+                    <div id="sheet-{{ $leg['key'] }}" x-show="open === @js($leg['key'])" x-cloak x-transition.opacity class="border-t border-brand-line px-4 pt-1 pb-5 sm:px-5" data-test="sheet-{{ $leg['key'] }}">
+                        <p class="mt-3 text-[0.9375rem] text-zinc-600">
+                            <x-edit.text :key="'ui:langkah.'.$leg['key'].'.subtitle'" :default="$leg['subtitle']" :label="__('Subjudul langkah :title', ['title' => $leg['title']])" />
+                        </p>
 
                             @if ($is_locked)
                                 {{-- Teaser: the filled example sinks under a cloud, so the step looks worth opening. --}}
@@ -538,6 +325,13 @@
                                     <x-icons.app-icon name="gift" class="mt-0.5 size-4 shrink-0 text-leaf-ink" />
                                     <span><span class="font-display font-extrabold text-leaf-ink">{{ __('Hasilnya:') }}</span> <x-edit.text :key="'ui:langkah.'.$leg['key'].'.result'" :default="$leg['result']" :label="__('Hasil langkah :title', ['title' => $leg['title']])" multiline /></span>
                                 </p>
+
+                                {{-- 2 halaman (2026-12-08): the work of these steps happens right here, first thing in the dropdown. --}}
+                                @if ($leg['key'] === 'berkas' && $primary !== null)
+                                    <div class="mt-4"><livewire:track.berkas :application="$primary" lazy :key="'berkas-'.$primary->id" /></div>
+                                @elseif ($leg['key'] === 'kirim' && $primary !== null)
+                                    <div class="mt-4"><livewire:track.show :application="$primary" lazy :key="'kirim-'.$primary->id" /></div>
+                                @endif
 
                                 {{-- Langkah v2 "Cek Kecocokan" (2026-12-07): the real match of this scholarship right in the
                                      sheet (rule-based, label only), its benefit in one line, and a solution for every gap. --}}
@@ -573,7 +367,7 @@
                                 @endif
 
                                 {{-- Example first: a filled, good result instead of a long explanation. --}}
-                                @if ($leg['example'] !== '' && ! ($leg['key'] === 'syarat' && $primary !== null))
+                                @if ($leg['example'] !== '' && ! in_array($leg['key'], ['syarat', 'berkas', 'kirim'], true))
                                     <div class="mt-5 rounded-[22px] bg-leaf-soft/60 p-4" data-test="example-{{ $leg['key'] }}">
                                         <p class="flex items-center gap-1.5 font-display text-xs font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" class="size-4" />{{ __('Contoh hasil yang bagus') }}</p>
                                         <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-brand-ink"><x-edit.text :key="'ui:langkah.'.$leg['key'].'.example'" :default="$leg['example']" :label="__('Contoh hasil langkah :title', ['title' => $leg['title']])" multiline /></p>
@@ -581,19 +375,15 @@
                                 @endif
 
                                 @if ($own_steps->isNotEmpty())
-                                    <div class="mt-4" data-test="own-steps-{{ $leg['key'] }}">
-                                        <p class="font-display text-xs font-extrabold text-brand-orange">{{ __('Khusus beasiswa ini') }}</p>
-                                        <ol class="mt-2 space-y-2">
-                                            @foreach ($own_steps as $own)
-                                                <li class="rounded-2xl border border-brand-line p-3">
-                                                    <p class="font-display text-sm font-extrabold text-brand-ink">{{ $own->title }}@if ($own->timing) <span class="font-sans text-xs font-normal text-zinc-500">· {{ $own->timing }}</span>@endif</p>
-                                                    @if ($own->body)
-                                                        <x-ui.more :text="$own->body" class="mt-0.5 text-sm text-zinc-700" />
-                                                    @endif
-                                                </li>
-                                            @endforeach
-                                        </ol>
-                                    </div>
+                                    @if (in_array($leg['key'], ['berkas', 'kirim'], true))
+                                        {{-- The checklist / submit card leads; the stage description stays folded. --}}
+                                        <x-ui.fold :title="__('Khusus beasiswa ini')" icon="map" tone="leaf" class="mt-4" data-test="own-steps-{{ $leg['key'] }}">@include('partials.daftar-own-steps', ['own_steps' => $own_steps])</x-ui.fold>
+                                    @else
+                                        <div class="mt-4" data-test="own-steps-{{ $leg['key'] }}">
+                                            <p class="font-display text-xs font-extrabold text-brand-orange">{{ __('Khusus beasiswa ini') }}</p>
+                                            @include('partials.daftar-own-steps', ['own_steps' => $own_steps])
+                                        </div>
+                                    @endif
                                 @endif
 
                                 {{-- Langkah v2 (2026-12-07): the story material is a helper here, never a lock. One line; it
@@ -619,14 +409,14 @@
                                     <x-actions.link-button :href="route('scholarships.index', ['cocokkan' => 1]).'#rekomendasi'" wire:navigate size="lg" icon="sparkles" class="mt-5 w-full justify-center" data-sfx="next" data-test="sheet-find-better">
                                         {{ __('Carikan yang lebih cocok') }}
                                     </x-actions.link-button>
-                                    <button type="button" wire:click="confirmRequirements({{ $primary->id }})" x-on:click="sheet = null" class="mt-3 block w-full text-center font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-sfx="check" data-test="sheet-confirm-syarat">{{ __('Tetap lanjut di beasiswa ini') }}</button>
+                                    <button type="button" wire:click="confirmRequirements({{ $primary->id }})" class="mt-3 block w-full text-center font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-sfx="check" data-test="sheet-confirm-syarat">{{ __('Tetap lanjut di beasiswa ini') }}</button>
                                 @elseif ($leg['key'] === 'syarat' && $primary !== null && $leg['state'] !== 'done' && $match)
                                     {{-- Langkah v2: the match is already here, so finishing the step needs no page hop. --}}
-                                    <x-actions.button type="button" wire:click="confirmRequirements({{ $primary->id }})" x-on:click="sheet = null" size="lg" icon="check" class="mt-5 w-full justify-center" data-sfx="check" data-test="sheet-confirm-syarat">
+                                    <x-actions.button type="button" wire:click="confirmRequirements({{ $primary->id }})" size="lg" icon="check" class="mt-5 w-full justify-center" data-sfx="check" data-test="sheet-confirm-syarat">
                                         {{ __('Sip, lanjut siapin berkas') }}
                                     </x-actions.button>
-                                    <a href="{{ $leg['url'] }}" wire:navigate class="mt-3 block text-center font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat syarat lengkap') }}</a>
-                                @else
+                                    <a href="{{ route('scholarships.show', $scholarship) }}#syarat-pendaftar" wire:navigate class="mt-3 block text-center font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-full-requirements">{{ __('Lihat syarat lengkap') }}</a>
+                                @elseif (! in_array($leg['key'], $inline_keys, true))
                                 <x-actions.link-button :href="$leg['url']" wire:navigate size="lg" iconTrailing="arrow-right" class="mt-5 w-full justify-center" data-sfx="next" data-test="sheet-go-{{ $leg['key'] }}">
                                     {{ match ($leg['state']) {
                                         'done' => __('Buka lagi'),
@@ -641,14 +431,20 @@
                                     <div class="mt-5 flex items-center justify-center gap-2 border-t border-brand-line pt-3 text-xs text-zinc-500" data-test="step-feedback-{{ $leg['key'] }}">
                                         <span>{{ __('Langkah ini jelas?') }}</span>
                                         <button type="button" wire:click="rateStep({{ $primary->id }}, '{{ $leg['key'] }}', 'clear')" data-sfx="select" @class(['inline-flex min-h-8 items-center gap-1 rounded-full border px-3 font-display font-extrabold transition', 'border-leaf bg-leaf-soft text-leaf-ink' => $verdict === 'clear', 'border-brand-line text-zinc-600 hover:border-leaf' => $verdict !== 'clear']) data-test="step-clear-{{ $leg['key'] }}">👍 {{ __('Jelas') }}</button>
-                                        <button type="button" wire:click="rateStep({{ $primary->id }}, '{{ $leg['key'] }}', 'confused')" x-on:click="sheet = null" data-sfx="select" @class(['inline-flex min-h-8 items-center gap-1 rounded-full border px-3 font-display font-extrabold transition', 'border-coral bg-coral-soft text-coral-ink' => $verdict === 'confused', 'border-brand-line text-zinc-600 hover:border-brand-orange' => $verdict !== 'confused']) data-test="step-confused-{{ $leg['key'] }}">😕 {{ __('Bingung') }}</button>
+                                        <button type="button" wire:click="rateStep({{ $primary->id }}, '{{ $leg['key'] }}', 'confused')" data-sfx="select" @class(['inline-flex min-h-8 items-center gap-1 rounded-full border px-3 font-display font-extrabold transition', 'border-coral bg-coral-soft text-coral-ink' => $verdict === 'confused', 'border-brand-line text-zinc-600 hover:border-brand-orange' => $verdict !== 'confused']) data-test="step-confused-{{ $leg['key'] }}">😕 {{ __('Bingung') }}</button>
                                     </div>
                                 @endif
                             @endif
-                        </div>
                     </div>
-                </template>
+                </article>
             @endforeach
+
+            @if ($analysis_pending)
+                {{-- The AI is studying this "Hanya informasi" scholarship: its own stages appear when it is done. --}}
+                <div class="pt-2" wire:init="analyzeScholarship" wire:poll.8s.keep-alive data-test="analysis-waiting">
+                    <x-ui.thinking lines="scholarship" :title="__('Lagi kepoin :name…', ['name' => $scholarship?->scholarship_name])" :note="__('Sambil nunggu, lanjut langkah lain aja.')" />
+                </div>
+            @endif
         </section>
     </div>
 

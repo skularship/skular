@@ -6,6 +6,8 @@ use App\Enums\ApplicationResult;
 use App\Enums\ApplicationStatus;
 use App\Enums\EducationLevel;
 use App\Livewire\Journey\Index;
+use App\Livewire\Track\Berkas as TrackBerkas;
+use App\Livewire\Track\Show as TrackShow;
 use App\Models\ApplicationStageResult;
 use App\Models\JourneyAnswer;
 use App\Models\JourneyExperience;
@@ -58,7 +60,9 @@ test('another mentee cannot open an experience or a track', function () {
     $application = ScholarshipApplication::factory()->for($owner)->create();
 
     $this->actingAs($other)->get(route('journey.experience', ['experience' => $experience->id, 'part' => 'situasi']))->assertNotFound();
-    $this->actingAs($other)->get(route('jalur.show', $application))->assertNotFound();
+    // /jalur/{id} only redirects to Daftar (2 halaman); Daftar ignores a Jalur that is not the mentee's own.
+    $this->actingAs($other)->get(route('dashboard', ['jalur' => $application->id]))->assertOk()->assertDontSee($application->scholarship->scholarship_name);
+    expect($application->fresh()->is_primary)->toBe($application->is_primary);
     $this->actingAs($other)->get(route('jalur.esai', $application))->assertNotFound();
 });
 
@@ -81,8 +85,8 @@ test('track pages render for the owner', function () {
     $application = ScholarshipApplication::factory()->for($user)->for($scholarship)->create(['is_primary' => true, 'status' => ApplicationStatus::Selected]);
     JourneyAnswer::query()->create(['user_id' => $user->id, 'question_key' => 'arah.keresahan', 'body' => 'Teman berhenti sekolah.', 'mode' => 'self', 'attempts' => 1]);
 
-    $this->actingAs($user)->get(route('jalur.show', $application))->assertOk()->assertSee('Submit di situs resmi');
-    $this->actingAs($user)->get(route('jalur.berkas', $application))->assertOk()->assertSee('Checklist berkas');
+    Livewire::actingAs($user)->test(TrackShow::class, ['application' => $application])->assertSee('Submit di situs resmi');
+    Livewire::actingAs($user)->test(TrackBerkas::class, ['application' => $application])->assertSeeHtml('data-test="berkas-checklist"');
     $this->actingAs($user)->get(route('jalur.esai', $application))->assertOk()->assertSee('Esaimu, per blok');
     $this->actingAs($user)->get(route('jalur.tes', $application))->assertOk()->assertSee('Rencana tes bahasa');
     $this->actingAs($user)->get(route('profile.self'))->assertOk();
@@ -121,7 +125,7 @@ test('an acceptance stays final when the scholarship stages change later', funct
     expect(fn () => $tracks->reportStage($user, $application->fresh(), 'Wawancara panel', 'tidak'))->toThrow(ValidationException::class)
         ->and($application->fresh()->result)->toBe(ApplicationResult::Accepted);
 
-    $this->actingAs($user)->get(route('jalur.show', $application))->assertOk()->assertSee('Selamat, kamu lolos');
+    Livewire::actingAs($user)->test(TrackShow::class, ['application' => $application])->assertSee('Selamat, kamu lolos');
 });
 
 test('a mentee removes an experience from the list without losing the row, and jagoan close the gap', function () {
@@ -167,4 +171,20 @@ test('each step starts with an overview of what the mentee will make, then lets 
         ->assertSeeHtml('data-test="question-swipe"');
 
     $this->actingAs($user)->get(route('journey.step', ['step' => 'zz']))->assertNotFound();
+});
+
+test('the Kirim dropdown records the submission and the stage results, then asks Daftar to redraw', function () {
+    $user = journeyMentee();
+    $application = ScholarshipApplication::factory()->for($user)->create(['is_primary' => true, 'status' => ApplicationStatus::Selected]);
+
+    Livewire::actingAs($user)->test(TrackShow::class, ['application' => $application])
+        ->assertSeeHtml('data-test="submit-flow"')
+        ->call('submit')
+        ->assertDispatched('daftar-refresh')
+        ->assertSee('Lapor hasil tiap tahap')
+        ->call('report', 'Administrasi', 'lolos')
+        ->assertDispatched('daftar-refresh');
+
+    expect($application->fresh()->status)->toBe(ApplicationStatus::Submitted)
+        ->and(app(ScholarshipTrackServiceInterface::class)->stageResults($application->fresh()))->toMatchArray(['Administrasi' => 'lolos']);
 });

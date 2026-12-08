@@ -5,26 +5,24 @@ namespace App\Livewire\Track;
 use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\JourneyServiceInterface;
+use App\Contracts\ScholarshipAnalysisServiceInterface;
+use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Track\Concerns\LoadsOwnApplication;
-use App\Models\ChecklistItem;
 use App\Models\ScholarshipApplication;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * Berkas checklist of one track (/jalur/{application}/berkas), ESTAFET
- * BerkasView: "Siap otomatis" from Profiling and Profil Diri, "Berkas
- * administrasi" (the list the AI found on the scholarship page plus the Pro
- * checklist, one upload in Setoran Berkas reused across tracks) and "Berkas
- * khusus" (esai, tes) prepared on their own pages. Revisi 2026-12-06: the
- * administrative list comes first, each item can be ticked here and shows an
- * example of a good document.
+ * The berkas checklist of one Jalur, shown inside the "Seleksi administrasi" dropdown of Daftar (2 halaman,
+ * keputusan Farhan 2026-12-08: Info beasiswa + Langkah, no page hops). Before the mentee has a checklist it lists
+ * the berkas the AI found on the official page (the first tick saves them all); after that every administrative
+ * item is ticked right here, free for every plan (AGENTS rule 17), with "Siap otomatis" items from the profile.
+ * Samples and format per berkas are Pro (berkas_deep); Setoran Berkas is Pro (checklist). Every change asks Daftar
+ * to redraw its progress (event daftar-refresh).
  */
-#[Title('Checklist berkas')]
 class Berkas extends Component
 {
     use CelebratesSmallWins;
@@ -37,9 +35,9 @@ class Berkas extends Component
     public int $application_id = 0;
 
     /**
-     * Open the checklist.
+     * Open the checklist of one of the mentee's own applications.
      *
-     * @param  ScholarshipApplication  $application  Route model.
+     * @param  ScholarshipApplication  $application  The Jalur shown on Daftar.
      */
     public function mount(ScholarshipApplication $application): void
     {
@@ -54,23 +52,75 @@ class Berkas extends Component
      *
      * @param  int  $item_id  Checklist item id.
      */
-    public function toggleItem(int $item_id): void
+    public function toggleItem(int $item_id, ScholarshipTrackServiceInterface $tracks): void
     {
-        abort_unless(app(ApplicationAccessServiceInterface::class)->can($this->mentee(), $this->application(), 'checklist'), 403);
-
-        $item = ChecklistItem::query()
-            ->where('scholarship_application_id', $this->application()->id)
-            ->whereKey($item_id)
-            ->firstOrFail();
-
-        $item->forceFill(['is_done' => ! $item->is_done])->save();
-
-        if ($item->is_done) {
+        if ($tracks->toggleChecklistItem($this->application(), $item_id)) {
             $this->dispatch('sfx', name: 'check');
             $this->smallWin(__('Satu berkas beres, mantap!'));
         } else {
             $this->dispatch('sfx', name: 'back');
         }
+
+        $this->dispatch('daftar-refresh');
+    }
+
+    /**
+     * First tick on the researched list: saves every researched berkas into the checklist with this one done.
+     *
+     * @param  string  $key  research_documents key.
+     */
+    public function tickDocument(string $key, ScholarshipTrackServiceInterface $tracks): void
+    {
+        $this->adopt($tracks, [$key]);
+        $this->smallWin(__('Satu berkas beres, mantap!'));
+    }
+
+    /**
+     * Save the researched list without ticks (the mentee has none of them yet).
+     */
+    public function saveDocuments(ScholarshipTrackServiceInterface $tracks): void
+    {
+        $this->adopt($tracks, []);
+        $this->smallWin(__('Daftar berkas tersimpan. Centang satu-satu ya!'));
+    }
+
+    /**
+     * First research of a scholarship nobody studied yet (called by the studying card on load).
+     */
+    public function runResearch(ScholarshipResearchServiceInterface $research): void
+    {
+        $scholarship = $this->application()->scholarship;
+
+        if ($research->needsResearch($scholarship) && $research->research($scholarship)) {
+            $this->dispatch('sfx', name: 'unlock');
+            $this->smallWin(__('Checklist berkasnya udah siap!'));
+            $this->dispatch('daftar-refresh');
+        }
+    }
+
+    /**
+     * Save the researched berkas, then let the AI study the selection steps when they are still missing.
+     *
+     * @param  array<int, string>  $have  Keys the mentee already has.
+     */
+    private function adopt(ScholarshipTrackServiceInterface $tracks, array $have): void
+    {
+        $application = $this->application();
+
+        if (($application->scholarship->research_documents ?? []) === []) {
+            return;
+        }
+
+        $tracks->adoptResearchDocuments($application, $have);
+        $this->dispatch('sfx', name: 'check');
+
+        $analysis = app(ScholarshipAnalysisServiceInterface::class);
+
+        if ($analysis->isPending($application->scholarship)) {
+            $analysis->analyze($application->scholarship);
+        }
+
+        $this->dispatch('daftar-refresh');
     }
 
     /**
@@ -82,38 +132,39 @@ class Berkas extends Component
     {
         $user = $this->mentee();
         $application = $this->application();
+        $scholarship = $application->scholarship;
         $access = app(ApplicationAccessServiceInterface::class);
-
-        // Revisi 2026-12-06 malam (Farhan): the Checklist Berkas is Pro, or Diamond for this one scholarship.
-        if (! $access->can($user, $application, 'checklist')) {
-            return view('livewire.track.berkas-locked', ['application' => $application]);
-        }
+        $research = app(ScholarshipResearchServiceInterface::class);
+        $deep = $access->can($user, $application, 'berkas_deep');
 
         $snapshot = app(JourneyServiceInterface::class)->snapshot($user);
-        $items = app(ScholarshipTrackServiceInterface::class)->berkas($application, $snapshot->profile_complete);
-        $groups = [];
-
-        foreach ((array) config('journey.berkas_groups', []) as $type => $group) {
-            $groups[] = [...$group, 'type' => $type, 'items' => array_values(array_filter($items, fn (array $item): bool => $item['type'] === $type))];
-        }
-
-        // Examples and details from the AI research of the scholarship, matched by label.
-        $research = collect($application->scholarship->research_documents ?? [])
-            ->keyBy(fn (array $document): string => mb_strtolower(trim($document['name'])))
-            ->all();
+        // Esai and tes are steps of their own on Daftar, so the "khusus" group is not repeated here.
+        $items = array_values(array_filter(
+            app(ScholarshipTrackServiceInterface::class)->berkas($application, $snapshot->profile_complete),
+            fn (array $item): bool => $item['type'] !== 'khusus',
+        ));
+        // "Bukti prestasi" follows the story steps and is never counted, like the Daftar progress (pathSummaries()).
+        $counted = array_filter($items, fn (array $item): bool => $item['id'] !== 'prestasi');
+        $documents = $scholarship->research_documents ?? [];
+        $has_list = collect($items)->contains(fn (array $item): bool => $item['type'] === 'unggah');
 
         return view('livewire.track.berkas', [
             'application' => $application,
-            'research' => $research,
-            // Shared example picture per kind of document (KTP, KK, rapor, ...), matched by the item label.
-            'visuals' => collect($items)->mapWithKeys(fn (array $item): array => [$item['id'] => app(DocumentExampleServiceInterface::class)->forName((string) $item['label'])])->all(),
+            'scholarship' => $scholarship,
             'items' => $items,
-            'groups' => $groups,
-            'ready' => count(array_filter($items, fn (array $item): bool => $item['status'] === 'siap')),
-            'others' => $user->scholarshipApplications()->whereKeyNot($application->id)->count(),
-            'is_pro' => true,
-            // Revisi 2026-12-05: per-document samples, tips and details are Pro (plans.*.berkas_deep).
-            'deep' => $access->can($user, $application, 'berkas_deep'),
+            'has_list' => $has_list,
+            'documents' => $has_list ? [] : $documents,
+            'researching' => ! $has_list && $documents === [] && ($research->needsResearch($scholarship) || $research->isRunning($scholarship)),
+            // Examples and details from the AI research of the scholarship, matched by label.
+            'research' => collect($documents)->keyBy(fn (array $document): string => mb_strtolower(trim($document['name'])))->all(),
+            // Shared example picture per kind of document (KTP, KK, rapor, ...), matched by the item label (Pro).
+            'visuals' => $deep
+                ? collect($items)->mapWithKeys(fn (array $item): array => [$item['id'] => app(DocumentExampleServiceInterface::class)->forName((string) $item['label'])])->all()
+                : [],
+            'ready' => count(array_filter($counted, fn (array $item): bool => $item['status'] === 'siap')),
+            'total' => count($counted),
+            'deep' => $deep,
+            'can_setor' => $access->can($user, $application, 'checklist'),
         ]);
     }
 }

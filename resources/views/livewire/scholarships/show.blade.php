@@ -4,8 +4,11 @@
      3. Syarat Pendaftar (right under the hero): requirement chips grouped (tes, dokumen, seleksi) plus IPK/usia/SKTM tiles.
      4. Tahapan seleksi: the special steps (team or AI, shown the same) as a timeline.
      Then the match reasons, benefits, values, note and "Informasi Tidak Akurat?".
-     Masukan mentee 2026-12-06: "Syarat Berkas" (Checklist berkas) moved to the bottom, folded. Revisi 2026-12-06: "Checklist berkas" (AI research, save → steps); the match shows only
-     after "Cocokkan dengan profilku" with the matching animation; test chips lead to Latihan. --}}
+     Masukan mentee 2026-12-06: "Syarat Berkas" moved to the bottom, folded; the match shows only after "Cek kecocokan"
+     with the matching animation; test chips lead to Latihan.
+     2 halaman (keputusan Farhan 2026-12-08): this is page 1, "Info beasiswa" (the landing page of one scholarship:
+     general info, requirements, stages, the berkas the AI found, the material video). Everything the mentee does
+     (ticking berkas, submitting, reporting results) happens on page 2, the steps on Daftar. --}}
 @php
     $days = $scholarship->daysRemaining();
     $is_open = $scholarship->isOpen();
@@ -98,17 +101,10 @@
             @enderror
 
             <div class="flex flex-wrap items-center gap-3">
-                @if ($application && $documents !== [] && ! $documents_saved)
-                    {{-- The primary button always points at the next thing to do: here, the berkas checklist. --}}
-                    <x-actions.link-button href="#checklist-berkas" iconTrailing="arrow-down" data-test="go-checklist">
-                        {{ __('Centang berkasmu dulu') }}
-                    </x-actions.link-button>
-                    <x-actions.button type="button" variant="outline" icon="academic-cap" wire:click="study" data-test="study-scholarship">
-                        {{ __('Pelajari') }}
-                    </x-actions.button>
-                @elseif ($application)
+                @if ($application)
+                    {{-- 2 halaman (2026-12-08): page 1 informs, the steps live on Daftar. --}}
                     <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
-                        {{ __('Pelajari') }}
+                        {{ __('Buka langkahnya') }}
                     </x-actions.button>
                 @elseif (! $is_open)
                     <x-actions.button type="button" disabled icon="lock-closed">
@@ -123,16 +119,6 @@
                     @if (config('pricing.enabled'))
                         <x-actions.link-button variant="outline" icon="sparkles" :href="route('premium')" wire:navigate data-test="limit-pro">{{ __('Tambah slot dengan Pro') }}</x-actions.link-button>
                     @endif
-                @elseif ($documents !== [])
-                    <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
-                        {{ __('Pelajari') }}
-                    </x-actions.button>
-                    <x-actions.link-button href="#checklist-berkas" variant="outline" iconTrailing="arrow-down" data-test="go-checklist">
-                        {{ __('Cek berkasnya dulu') }}
-                    </x-actions.link-button>
-                    <x-actions.button type="button" variant="outline" icon="plus" wire:click="addToSelection" loading="scholarship.save" data-test="add-selection">
-                        {{ __('Masukkan ke Pilihanku') }}
-                    </x-actions.button>
                 @else
                     <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
                         {{ __('Pelajari') }}
@@ -209,7 +195,7 @@
             <div class="flex flex-wrap items-center gap-3 border-t border-brand-line pt-4" data-test="requirements-read">
                 @if ($application->requirements_read_at)
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 font-display text-sm font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" variant="s" class="size-4" />{{ __('Kecocokan sudah dicek') }}</span>
-                    <a href="#checklist-berkas" class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lanjut ke berkas') }}</a>
+                    <a href="{{ route('dashboard', ['jalur' => $application->id]) }}#langkah-berkas" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lanjut ke berkas') }}</a>
                 @else
                     <x-actions.button type="button" wire:click="markRequirementsRead" icon="check" data-sfx="check" data-test="requirements-read-button">{{ __('Oke, syaratnya sudah kucek') }}</x-actions.button>
                 @endif
@@ -399,6 +385,15 @@
         </x-ui.card>
     @endif
 
+    @if ($scholarship->videoEmbedUrl() !== null)
+        {{-- 2 halaman (2026-12-08): the material video is general information, so it lives on this page. --}}
+        <x-ui.fold :title="__('Video materi beasiswa')" icon="play-circle" tone="coral" data-test="scholarship-video">
+            <div class="aspect-video overflow-hidden rounded-2xl bg-brand-ink/5">
+                <iframe src="{{ $scholarship->videoEmbedUrl() }}" title="{{ __('Video materi :name', ['name' => $scholarship->scholarship_name]) }}" class="size-full" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </x-ui.fold>
+    @endif
+
     @if (filled($scholarship->note))
         {{-- Revisi 2026-12-05: folded by default, so the page stays clean. --}}
         <x-ui.fold :title="__('Catatan')" icon="document-text" tone="ocean" data-test="scholarship-note">
@@ -406,8 +401,8 @@
         </x-ui.fold>
     @endif
 
-    {{-- Syarat Berkas (masukan mentee 2026-12-06): long list, so it sits low on the page and starts folded; the
-         hero buttons and Jalur links (#checklist-berkas) open it. The content stays in the HTML (research still runs). --}}
+    {{-- Syarat Berkas (masukan mentee 2026-12-06): long list, so it sits low on the page and starts folded; links to
+         #checklist-berkas open it. Read-only since 2 halaman (2026-12-08): the ticks live in the berkas step on Daftar. --}}
     <div id="checklist-berkas" class="scroll-mt-24" x-data="{ open: location.hash === '#checklist-berkas' }" x-on:hashchange.window="if (location.hash === '#checklist-berkas') { open = true }" data-test="berkas-fold">
         <button type="button" x-on:click="open = ! open" x-bind:aria-expanded="open ? 'true' : 'false'" data-sfx="select" class="flex w-full items-center gap-3 rounded-[20px] border border-brand-line bg-white px-4 py-3 text-start hover:bg-brand-cream/60" data-test="berkas-fold-toggle">
             <x-ui.icon-badge icon="clipboard-document-check" tone="teal" />
@@ -426,8 +421,8 @@
                 <div class="flex items-center gap-3">
                     <x-ui.icon-badge icon="clipboard-document-check" tone="teal" />
                     <div>
-                        <h2 class="text-lg font-black text-brand-ink">{{ __('Checklist berkas') }}</h2>
-                        <p class="text-sm text-zinc-600">{{ __('Centang yang udah kamu punya. Sisanya jadi PR di Jalur-mu.') }}</p>
+                        <h2 class="text-lg font-black text-brand-ink">{{ __('Berkas yang dibutuhkan') }}</h2>
+                        <p class="text-sm text-zinc-600">{{ __('Dirangkum dari sumber resminya.') }}</p>
                     </div>
                 </div>
 
@@ -496,15 +491,14 @@
                 @endif
                 <ul class="grid gap-2" data-test="document-list">
                     @foreach ($documents as $document)
-                        @php $checked = in_array($document['key'], $have, true); @endphp
-                        <li wire:key="doc-{{ $document['key'] }}" x-data="{ source: false, example: false, visual: false }" @class(['rounded-[18px] border-2 transition', 'border-brand-teal/40 bg-brand-teal-soft/40' => $checked, 'border-brand-line bg-white' => ! $checked])>
+                        <li wire:key="doc-{{ $document['key'] }}" x-data="{ source: false, example: false, visual: false }" class="rounded-[18px] border-2 border-brand-line bg-white">
                             <div class="flex items-start gap-3 p-3">
-                                <input type="checkbox" id="doc-{{ $document['key'] }}" value="{{ $document['key'] }}" wire:model.live="have" data-sfx="check" class="mt-1 size-5 shrink-0 rounded-md border-2 border-brand-line text-brand-teal focus:ring-brand-teal" data-test="document-check" />
+                                <x-icons.app-icon name="document-text" class="mt-0.5 size-5 shrink-0 text-brand-teal" />
                                 <div class="min-w-0 flex-1">
-                                    <label for="doc-{{ $document['key'] }}" class="flex cursor-pointer flex-wrap items-center gap-2 font-display text-[0.9375rem] font-extrabold text-brand-ink">
-                                        <span @class(['line-through decoration-brand-teal/60' => $checked])>{{ $document['name'] }}</span>
+                                    <p class="flex flex-wrap items-center gap-2 font-display text-[0.9375rem] font-extrabold text-brand-ink">
+                                        <span>{{ $document['name'] }}</span>
                                         <span @class(['rounded-full px-2 py-0.5 text-[0.6875rem] font-extrabold', 'bg-coral-soft text-coral-ink' => $document['required'], 'bg-zinc-100 text-zinc-500' => ! $document['required']])>{{ $document['required'] ? __('Wajib') : __('Opsional') }}</span>
-                                    </label>
+                                    </p>
                                     @if (filled($document['detail']))
                                         <p class="mt-0.5 text-sm text-zinc-600">{{ $document['detail'] }}</p>
                                     @endif
@@ -556,26 +550,13 @@
                     <p class="text-xs text-zinc-500">{{ __('Cek ulang di situs resminya sebelum submit.') }}</p>
                 @endif
 
-                @php
-                    $have_count = count(array_intersect($have, array_column($documents, 'key')));
-                    $can_save = $application || ($is_open && ! $at_limit);
-                @endphp
-
-                <div class="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-brand-cream/70 px-4 py-3">
-                    <p class="font-display text-sm font-extrabold text-brand-ink">
-                        <span class="num">{{ $have_count }}/{{ count($documents) }}</span> {{ __('berkas udah kamu punya') }}
-                    </p>
-                    @if ($documents_saved)
-                        <div class="flex flex-wrap items-center gap-2">
-                            <x-actions.button type="button" variant="outline" icon="check" wire:click="saveDocuments" loading="save" data-test="update-documents">{{ __('Update centang') }}</x-actions.button>
-                            <x-actions.link-button :href="route('dashboard')" wire:navigate iconTrailing="arrow-right" data-test="documents-next">{{ __('Lanjut ke langkah berikutnya') }}</x-actions.link-button>
-                        </div>
-                    @elseif ($can_save)
-                        <x-actions.button type="button" icon="check-circle" wire:click="saveDocuments" loading="save" data-sfx="success" data-test="save-documents">
-                            {{ $application ? __('Simpan & lanjut') : __('Simpan & masukkan ke Pilihanku') }}
-                        </x-actions.button>
-                    @elseif ($at_limit)
-                        <x-actions.link-button :href="route('premium')" wire:navigate variant="outline" icon="lock-closed">{{ __('Slot penuh, tambah slot dengan Pro') }}</x-actions.link-button>
+                {{-- 2 halaman (2026-12-08): this page only informs; the mentee ticks in the berkas step on Daftar. --}}
+                <div class="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-brand-cream/70 px-4 py-3" data-test="berkas-cta">
+                    <p class="font-display text-sm font-extrabold text-brand-ink">{{ __('Centang berkasmu di langkah persiapan.') }}</p>
+                    @if ($application)
+                        <x-actions.link-button :href="route('dashboard', ['jalur' => $application->id]).'#langkah-berkas'" wire:navigate iconTrailing="arrow-right" data-test="go-checklist">{{ __('Centang berkasku') }}</x-actions.link-button>
+                    @elseif ($is_open && ! $at_limit)
+                        <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-from-berkas">{{ __('Mulai persiapan') }}</x-actions.button>
                     @endif
                 </div>
 
@@ -660,6 +641,13 @@
         </section>
         </div>
     </div>
+
+    <x-ui.disclaimer align="start" :label="__('Catatan sumber')" data-test="scholarship-disclaimer">
+        {{ __('Cek syarat terbaru di sumbernya. Skular tidak berafiliasi dengan penyelenggara.') }}
+        @if (filled($scholarship->link))
+            <a href="{{ $scholarship->link }}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-brand-teal-deep hover:underline">{{ __('Situs resmi') }}</a>
+        @endif
+    </x-ui.disclaimer>
 
     {{-- "Informasi Tidak Akurat?": mentees flag wrong data; admins review it in Filament (ScholarshipInfoReports). --}}
     <div class="flex flex-col gap-3 rounded-3xl border border-dashed border-brand-teal/25 bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="report-info">
