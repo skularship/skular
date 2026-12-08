@@ -27,6 +27,12 @@ dengan goal Skular**.
 
 ---
 
+## V2.17.1 (2026-12-08)
+- [QC Farhan "uji coba sendiri, composer test maksimal"] Uji ulang penuh: 1476 test Pest lulus, alur mentee -> admin dicek di browser lokal (pilih beasiswa, Bingung, Tanya / lapor, bayar lewat webhook bertanda tangan, digest harian, dasbor `/admin`).
+  - Perbaikan: penanda duplikat hanya dari beasiswa aktif/tutup (draf tidak pernah jadi baris utama), penanda lama yang tidak berlaku dibersihkan, halaman duplikat yang baris utamanya draf tetap terbuka sendiri; unggah booklet ditolak bila booklet sudah ada (biaya AI); contoh hasil tidak tampil lagi di langkah yang sudah menampilkan hasil asli mentee (Cek Kecocokanmu, berkas, Kirim, Hasil); query Daftar turun 32 -> 29 dan Beasiswa 11 -> 10.
+  - Goal/Value: data mentee aman, biaya AI terkendali, halaman tetap ringan.
+  - Ukur dengan: Kesehatan langkah + Perlu diperbaiki hari ini setelah deploy.
+
 ## V2.17.0 (2026-12-08)
 - [Insting Farhan, uang] **Pro Rp150.000, closing Rp25-75 rb**: harga dasar Pro 12 bulan turun, diskon bertumpuk (voucher, referral, Lucky Draw) dengan lantai Rp25.000. **Promo Desember** sampai 31 Des 2026 WIB: voucher dadakan 50-60%, Lucky Draw Pro 10-40%, 5 tiket/hari; Diamond tidak ikut promo. Kode voucher sistem jadi personal dan slang (mis. RAKA-GASPOL55).
   - Goal/Value: kepercayaan dulu; uang masuk dari banyak pembeli kecil.
