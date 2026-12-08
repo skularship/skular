@@ -31,7 +31,7 @@
             'art' => 'find',
             'eyebrow' => 'Langkah 1',
             'title' => 'Temukan beberapa beasiswa yang pas buatmu',
-            'text' => 'Jawab 8 pertanyaan santai. Skular langsung kasih beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Simpan beberapa sekaligus, nggak cuma satu.',
+            'text' => 'Isi profil singkat soal dirimu. Skular langsung kasih beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Simpan beberapa sekaligus, nggak cuma satu.',
             'ink' => 'text-tangerine-ink',
             'wash' => 'sk-grad-mist',
         ],
@@ -286,7 +286,7 @@
                         </h1>
 
                         <p class="sk-fade-up mx-auto mt-5 max-w-md text-lg leading-relaxed font-medium text-zinc-700 sm:text-xl lg:mx-0">
-                            {{ __('Cara seru dan terarah buat siap daftar lebih banyak beasiswa, lebih cepat.') }}
+                            {{ __('Daftar banyak beasiswa dalam satu website, lebih cepat, lebih tepat.') }}
                         </p>
 
                         <div class="sk-fade-up sk-fade-up--late mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 lg:mx-0">

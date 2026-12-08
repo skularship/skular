@@ -48,10 +48,10 @@
     $compare = [
         [__('Info semua beasiswa'), true, true, false],
         [__('Beasiswa yang bisa dipilih sekaligus'), __(':n beasiswa', ['n' => $limits['free']]), __(':n beasiswa', ['n' => $limits['pro']]), false],
-        [__('Profiling, rekomendasi, dan roadmap belajar'), true, true, false],
-        [__('Setoran Berkas'), false, true, false],
-        [__('Checklist berkas per beasiswa'), false, true, false],
+        [__('Profiling dan rekomendasi beasiswa'), true, true, false],
+        [__('Setoran Berkas (simpan berkas di Skular)'), __(':n berkas', ['n' => (int) config('plans.free.vault_files', 3)]), __('Tanpa batas'), false],
         [__('Daftar berkas tiap beasiswa (centang sendiri)'), true, true, false],
+        [__('Halaman checklist + lampiran dari Setoran Berkas'), false, true, false],
         [__('Contoh berkas yang oke dan detail format tiap berkas'), false, true, false],
         [__('Editor esai per blok, Kanvas, dan contoh esai'), false, true, false],
         [__('Reminder deadline lewat email (H-7, H-3, H-1)'), __('1 beasiswa'), true, false],
@@ -68,7 +68,7 @@
 
     $faqs = [
         [__('Worth it nggak sih?'), $year ? __('Hitung per bulan: paket 12 bulan hanya :price per bulan. Satu beasiswa yang lolos bernilai jauh lebih besar dari itu.', ['price' => Rupiah::format($year->monthly)]) : __('Hitung per bulan: paket 12 bulan jauh lebih murah dari paket 1 bulan.')],
-        [__('Bedanya Pro sama gratis apa?'), __('Info beasiswa, profiling, rekomendasi, dan roadmap belajar tetap gratis. Pro membuka Setoran Berkas, checklist berkas tiap beasiswa, pengingat deadline untuk semua beasiswa pilihanmu, live class khusus Pro dan rekamannya, hasil, pembahasan, dan mentor AI Try Out, serta hasil lengkap Tes IQ Latihan.')],
+        [__('Bedanya Pro sama gratis apa?'), __('Info beasiswa, profiling, rekomendasi, centang berkas, dan Setoran Berkas sampai :n berkas tetap gratis. Pro membuka Setoran Berkas tanpa batas, halaman checklist berkas tiap beasiswa, pengingat deadline untuk semua beasiswa pilihanmu, live class khusus Pro dan rekamannya, hasil, pembahasan, dan mentor AI Try Out, serta hasil lengkap Tes IQ Latihan.', ['n' => (int) config('plans.free.vault_files', 3)])],
         [__('Paket yang lebih lama, fiturnya lebih banyak?'), __('Fitur sama. Bedanya di lama aktif dan harga per bulan.')],
         [__('Try Out dan Tes IQ bisa dicoba gratis?'), __('Bisa. Semua subtes Try Out bisa kamu kerjakan gratis sekali per paket, dan soal Tes IQ Latihan bisa dikerjakan gratis. Pro membuka skor dan band estimasi, pembahasan, Pelajari soal, mentor AI, teori, dan hasil lengkap Tes IQ, plus semua pemakaian Diamond jadi hemat 2x. Tanpa Pro, hasil dan pembahasan satu Try Out bisa dibuka pakai Diamond. Semua skor adalah estimasi latihan, bukan skor resmi.')],
         [__('Kalau aku nggak sempat ikut live class?'), __('Tenang, rekamannya bisa kamu tonton kapan saja di halaman Event selama Pro aktif.')],

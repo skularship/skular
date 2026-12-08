@@ -88,7 +88,7 @@
                     <x-brand.app-logo href="{{ route('home') }}" class="me-0" />
 
                     <p class="mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
-                        {{ __('Platform persiapan beasiswa: profiling, matching beasiswa, roadmap belajar, dan latihan berskor.') }}
+                        {{ __('Platform persiapan beasiswa: cocokkan syarat beasiswa dengan dirimu, ikuti tahapan seleksinya, dan pakai ulang datamu di banyak beasiswa.') }}
                     </p>
                 </div>
 

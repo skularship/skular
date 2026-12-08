@@ -27,6 +27,12 @@ dengan goal Skular**.
 
 ---
 
+## V2.17.2 (2026-12-08)
+- [QC Farhan "review staging terhadap objektif"] **Copy publik mengikuti keputusan terbaru**: tabel Toko Gratis vs Pro menulis Setoran Berkas Gratis 3 berkas (bukan "Terkunci"), "roadmap belajar" dihapus dari Toko dan footer publik, baris checklist tidak lagi bertentangan, landing tidak menyebut jumlah pertanyaan profiling, subjudul landing memakai janji "lebih cepat, lebih tepat", Profiling Kilat menulis SMP/SMA/SMK.
+  - Goal/Value: Toko jujur soal apa yang gratis (aturan pemicu penjualan harus benar), pesan landing sama dengan janji Skular.
+  - Temuan review: staging masih menjalankan aset V2.10.2 dan harga Pro Rp250.000, jadi V2.17.0 belum ter-deploy (butuh Rafi: deploy + `migrate --force`).
+  - Ukur dengan: Toko staging menampilkan Rp150.000 dan Setoran Berkas "3 berkas" setelah deploy.
+
 ## V2.17.1 (2026-12-08)
 - [QC Farhan "uji coba sendiri, composer test maksimal"] Uji ulang penuh: 1476 test Pest lulus, alur mentee -> admin dicek di browser lokal (pilih beasiswa, Bingung, Tanya / lapor, bayar lewat webhook bertanda tangan, digest harian, dasbor `/admin`).
   - Perbaikan: penanda duplikat hanya dari beasiswa aktif/tutup (draf tidak pernah jadi baris utama), penanda lama yang tidak berlaku dibersihkan, halaman duplikat yang baris utamanya draf tetap terbuka sendiri; unggah booklet ditolak bila booklet sudah ada (biaya AI); contoh hasil tidak tampil lagi di langkah yang sudah menampilkan hasil asli mentee (Cek Kecocokanmu, berkas, Kirim, Hasil); query Daftar turun 32 -> 29 dan Beasiswa 11 -> 10.
