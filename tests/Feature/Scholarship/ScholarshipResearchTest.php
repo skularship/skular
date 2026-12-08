@@ -75,7 +75,7 @@ test('the research keeps only berkas found in a source, and keeps only real file
         ->and($scholarship->researched_at)->not->toBeNull();
 });
 
-test('a quote is traced to the source it is really in, exactly or by most of its words, and linked pages are read too', function () {
+test('a quote is traced to the source it is really in, only word for word, and linked pages are read too', function () {
     $research = fakeResearch();
     $research['documents'][0]['source_quote'] = 'Wajib transkrip legalisir rektor';
     $research['documents'][1]['source_id'] = 'S2';
@@ -88,12 +88,10 @@ test('a quote is traced to the source it is really in, exactly or by most of its
     $scholarship->refresh();
     $by_name = collect($scholarship->research_documents)->keyBy('name');
 
-    // The made-up quote is dropped with its document.
-    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Surat rekomendasi', 'Rekomendasi dosen'])
+    // Made-up and reworded quotes ("Unggahlah ...", the loose 75%-of-words match, TPA in BU) are dropped.
+    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Surat rekomendasi'])
         ->and($by_name['Surat rekomendasi']['source_url'])->toBe('https://93.184.215.14/persyaratan')
         ->and($by_name['Surat rekomendasi']['source_quote'])->toBe('surat rekomendasi dari dosen pembimbing')
-        ->and($by_name['Rekomendasi dosen']['source_url'])->toBe('https://93.184.215.14/persyaratan')
-        ->and($by_name['Rekomendasi dosen']['source_quote'])->toBeNull()
         ->and(array_column($scholarship->research_sources, 'url'))->toContain('https://93.184.215.14/persyaratan');
 
     ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<sumber id="S2"'));
@@ -370,11 +368,13 @@ test('the strict cleanup removes unsourced AI info but never the team\'s, and qu
     $scholarship = Scholarship::factory()->infoOnly()->create(['eligibility_source' => 'ai', 'sktm_require' => true, 'research_status' => 'done', 'deep_researched_at' => now()]);
     $scholarship->forceFill(['research_documents' => [
         ['key' => 'a', 'name' => 'SKTM', 'source_url' => null, 'verified' => false],
-        ['key' => 'b', 'name' => 'Transkrip', 'source_url' => 'https://93.184.215.14/beasiswa', 'verified' => false],
+        ['key' => 'b', 'name' => 'Transkrip', 'source_url' => 'https://93.184.215.14/beasiswa', 'source_quote' => 'Berkas: transkrip.', 'verified' => false],
+        ['key' => 'd', 'name' => 'CV', 'source_url' => 'https://93.184.215.14/beasiswa', 'source_quote' => null, 'verified' => false],
         ['key' => 'c', 'name' => 'Paspor', 'source_url' => null, 'verified' => true],
     ]])->saveQuietly();
     ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'berkas', 'title' => 'Tanpa sumber', 'body' => 'Unggah SKTM.', 'source' => ScholarshipStep::SOURCE_AI]);
-    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 2, 'kind' => 'wawancara', 'title' => 'Wawancara', 'body' => 'Siapkan SKTM.', 'source' => ScholarshipStep::SOURCE_AI, 'source_url' => 'https://93.184.215.14/beasiswa']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 2, 'kind' => 'wawancara', 'title' => 'Wawancara', 'body' => 'Siapkan SKTM.', 'source' => ScholarshipStep::SOURCE_AI, 'source_url' => 'https://93.184.215.14/beasiswa', 'source_quote' => 'Tahap wawancara.']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 3, 'kind' => 'tes', 'title' => 'Tes potensi akademik', 'source' => ScholarshipStep::SOURCE_AI, 'source_url' => 'https://93.184.215.14/beasiswa']);
 
     $this->artisan('scholarships:strict-cleanup')->assertSuccessful();
     $scholarship->refresh();
@@ -385,4 +385,26 @@ test('the strict cleanup removes unsourced AI info but never the team\'s, and qu
         ->and($scholarship->deep_researched_at)->toBeNull()
         ->and($steps->pluck('title')->all())->toBe(['Wawancara'])
         ->and($steps[0]->body)->toBeNull();
+});
+
+test('a stage whose quote is not about it, or whose title names a test no source states, is dropped, and flags never guess', function () {
+    // Keputusan Farhan 2026-12-08: TPA in BU, Esai in KIP-K.
+    $research = fakeResearch();
+    $research['stages'][] = ['kind' => 'tes', 'title' => 'Tes potensi akademik', 'needs' => '', 'example' => '', 'timing' => '', 'source_id' => 'S1', 'source_quote' => 'Berkas: transkrip.'];
+    $research['stages'][] = ['kind' => 'esai', 'title' => 'Esai motivasi', 'needs' => '', 'example' => '', 'timing' => '', 'source_id' => 'S1', 'source_quote' => 'Berkas: transkrip.'];
+    $research['requires_essay'] = true;
+    ScholarshipResearchAgent::fake([$research])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa', 'requirement_tags' => []]);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+    $scholarship->refresh();
+
+    expect($scholarship->steps()->pluck('title')->all())->toBe(['Seleksi administrasi', 'Pengumuman'])
+        ->and(array_filter($scholarship->selectionNeeds()))->toBe(['lainnya' => true])
+        // "rekomendasi" is written on the requirements page, so the tag stays.
+        ->and($scholarship->requirement_tags)->toBe(['rekomendasi']);
+
+    $blank = Scholarship::factory()->infoOnly()->create(['requires_essay' => true, 'requires_interview' => true]);
+
+    expect($blank->selectionNeeds()['esai'])->toBeFalse();
 });

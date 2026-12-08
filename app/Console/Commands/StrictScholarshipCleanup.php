@@ -11,8 +11,8 @@ use Illuminate\Console\Command;
 
 /**
  * One-off cleanup after the research turned strict (keputusan Farhan 2026-12-08, misinfo berkas such as SKTM for BU):
- * removes what the old lenient research stored without a source (documents, stages, the text of stages, SKTM/GPA/age
- * limits), never touching what the team wrote or verified, and queues every cleaned scholarship for one new deep
+ * removes what the old lenient research stored without an exact source quote (documents, stages, the text of stages,
+ * the SKTM limit), never touching what the team wrote or verified, and queues every cleaned scholarship for one new deep
  * research night. Safe to run again.
  */
 class StrictScholarshipCleanup extends Command
@@ -44,7 +44,7 @@ class StrictScholarshipCleanup extends Command
             $updates = [];
 
             if ($scholarship->research_status !== ScholarshipResearchServiceInterface::STATUS_ADMIN && is_array($scholarship->research_documents)) {
-                $kept = array_values(array_filter($scholarship->research_documents, fn (array $document): bool => (bool) ($document['verified'] ?? false) || filled($document['source_url'] ?? null)));
+                $kept = array_values(array_filter($scholarship->research_documents, fn (array $document): bool => (bool) ($document['verified'] ?? false) || (filled($document['source_url'] ?? null) && filled($document['source_quote'] ?? null))));
 
                 if (count($kept) !== count($scholarship->research_documents)) {
                     $updates['research_documents'] = $kept;
@@ -69,7 +69,8 @@ class StrictScholarshipCleanup extends Command
 
                 if (! $dry) {
                     // The text of an old AI stage was never checked against its source: only the title stays.
-                    $scholarship->steps()->where('source', ScholarshipStep::SOURCE_AI)->whereNull('source_url')->delete();
+                    // No exact quote (the old 75%-of-words match stored none): the stage may be made up, like TPA in BU.
+                    $scholarship->steps()->where('source', ScholarshipStep::SOURCE_AI)->where(fn ($query) => $query->whereNull('source_url')->orWhereNull('source_quote'))->delete();
                     $scholarship->steps()->where('source', ScholarshipStep::SOURCE_AI)->update(['body' => null, 'example' => null]);
                 }
             }

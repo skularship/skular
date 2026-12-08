@@ -37,6 +37,11 @@ dengan goal Skular**.
   - Lolos tes ChatGPT? Ya: AI biasa menebak berkas; Skular hanya menampilkan yang ada kutipan sumbernya dan yang dicek tim.
   - Ukur dengan: jumlah aduan info beasiswa per minggu, % berkas/tahapan "Dicek tim", kartu Kesehatan data.
   - Catatan biaya: riset ulang malam memakai kuota OpenRouter untuk setiap beasiswa yang dibersihkan.
+- [Feedback Farhan] Analisa bottleneck info salah (TPA dan CV di BU, Esai di KIP-K), tiga lubang ditutup:
+  1. **Flag tahapan default "ya"**: beasiswa yang tahapannya belum tertulis otomatis dapat Esai, Skor Bahasa, Wawancara. Sekarang flag hanya dipakai untuk beasiswa "Sudah dipelajari"; selain itu tahapan hanya dari yang tertulis bersumber. AI tidak lagi mengisi flag; tag syarat AI hanya disimpan bila istilahnya ada di sumber.
+  2. **Kutipan longgar**: dulu kutipan dianggap ketemu bila 75% katanya ada di mana saja di halaman (kutipan karangan lolos). Sekarang kutipan harus persis (tanpa tanda baca), kutipan tahap harus menyebut jenis tahap itu (tes/esai/wawancara), dan nama tes seleksi di judul (TPA, psikotes, LGD, dll.) harus tertulis di sumber.
+  3. **Prompt memancing**: contoh "TPA, TBS" di instruksi AI dihapus.
+  - Data lama yang lolos lewat kutipan longgar ikut dibersihkan (migration `2026_12_19_130000`).
 
 ## V2.9.0 (2026-12-08)
 - [Insting Farhan] Langkah di Daftar mengikuti **urutan asli seleksi**: berkas, esai, dan skor bahasa disiapkan sebelum kirim; **wawancara, tes seleksi (TPA/psikotes), dan LGD tampil setelah "Kirim Pendaftaranmu"** di bawah pembatas "Setelah kamu kirim", lalu ditutup **Catat Hasil Seleksi**. AI riset menandai tiap tahap sebelum/sesudah kirim (`after_submit`), tim bisa mengoreksi di admin ("Terjadi kapan?").

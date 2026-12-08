@@ -226,13 +226,13 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             // The team's own facts win: flags and tags are only filled while the scholarship is "Hanya informasi".
             if ($scholarship->knowledge_status === ScholarshipKnowledge::Info) {
-                foreach (['requires_essay', 'requires_interview', 'requires_language_test'] as $flag) {
-                    if (is_bool($payload[$flag] ?? null)) {
-                        $updates[$flag] = $payload[$flag];
-                    }
-                }
-
-                $tags = ScholarshipRequirement::sanitize(is_array($payload['requirement_tags'] ?? null) ? $payload['requirement_tags'] : []);
+                // Keputusan Farhan 2026-12-08 (Esai di KIP-K): the requires_* flags are not taken from the AI any more;
+                // the written, sourced stages decide. A requirement tag is kept only when its term is in the sources.
+                $corpus = $this->normalize(implode(' ', array_column($sources, 'text')));
+                $tags = array_values(array_filter(
+                    ScholarshipRequirement::sanitize(is_array($payload['requirement_tags'] ?? null) ? $payload['requirement_tags'] : []),
+                    fn (string $tag): bool => $this->tagIsInSources($tag, $corpus),
+                ));
 
                 if (ScholarshipRequirement::sanitize($scholarship->requirement_tags) === [] && $tags !== []) {
                     $updates['requirement_tags'] = $tags;
@@ -761,9 +761,13 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             }
 
             [$source_url, $quote] = $this->traceQuote($stage, $haystacks);
+            $kind = (ScholarshipStepKind::tryFrom(is_string($stage['kind'] ?? null) ? $stage['kind'] : '') ?? ScholarshipStepKind::Lainnya)->value;
 
-            // Strict (keputusan Farhan 2026-12-08): a stage no source names is never shown.
-            if ($source_url === null) {
+            // Strict (keputusan Farhan 2026-12-08): a stage no source names is never shown, its quote must be about
+            // that kind of stage, and every test/document term of its title must be written in the sources.
+            if ($source_url === null
+                || ! $this->stageQuoteIsAbout((string) $quote, $kind)
+                || $this->unsupportedClaims($title, implode(' ', array_column($haystacks, 'text'))) !== []) {
                 continue;
             }
 
@@ -942,17 +946,13 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             }
         }
 
-        $words = array_values(array_unique($this->words($needle)));
-
-        if (count($words) < 2) {
-            return [null, null];
-        }
+        // Keputusan Farhan 2026-12-08 (TPA dan CV di BU): the old "75% of the words anywhere on the page" match let
+        // made-up quotes through, so only the quote itself counts, compared without punctuation.
+        $bare = $this->bare($needle);
 
         foreach ($order as $haystack) {
-            $hits = count(array_filter($words, fn (string $word): bool => isset($haystack['words'][$word])));
-
-            if ($hits / count($words) >= 0.75) {
-                return [$haystack['url'], null];
+            if ($bare !== '' && str_contains($this->bare($haystack['text']), $bare)) {
+                return [$haystack['url'], $quote];
             }
         }
 
@@ -989,7 +989,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $sentence = $this->normalize($sentence);
         $missing = [];
 
-        foreach (self::DOCUMENT_KINDS as $terms) {
+        foreach ([...self::DOCUMENT_KINDS, 'selection_test' => self::SELECTION_TEST_TERMS] as $terms) {
             foreach ($terms as $term) {
                 $pattern = '/(?<![\p{L}\p{N}])'.preg_quote($term, '/').'/u';
 
@@ -1033,6 +1033,65 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $new = array_filter($documents, fn (array $document): bool => ! isset($taken[$document['key']]) && ! isset($taken[mb_strtolower(trim($document['name']))]));
 
         return [...$verified, ...array_values($new)];
+    }
+
+    /**
+     * Words that show a quote really names a selection stage of that kind (keputusan Farhan 2026-12-08: a "tes" stage
+     * quoted from a sentence about documents put a TPA into BU).
+     *
+     * @var array<string, list<string>>
+     */
+    private const SELECTION_TEST_TERMS = ['potensi akademik', 'tpa', 'psikotes', 'psikologi', 'skolastik', 'tbs', 'cbt', 'lgd', 'leaderless', 'fgd', 'medical check', 'tes kesehatan', 'tes substansi', 'esai on the spot', 'on the spot'];
+
+    /**
+     * Words that show a requirement tag is really written in the sources.
+     *
+     * @var array<string, list<string>>
+     */
+    private const TAG_TERMS = [
+        'ielts' => ['ielts'], 'toefl_ibt' => ['toefl'], 'toefl_itp' => ['toefl'], 'duolingo' => ['duolingo'], 'toeic' => ['toeic'],
+        'sat' => ['sat '], 'gre' => ['gre '], 'gmat' => ['gmat'],
+        'loa_unconditional' => ['loa', 'letter of acceptance', 'unconditional', 'surat penerimaan'], 'loa_conditional' => ['loa', 'letter of acceptance', 'conditional', 'surat penerimaan'],
+        'rekomendasi' => ['rekomendasi', 'recommend', 'reference', 'referee'], 'esai' => ['esai', 'essay', 'motivation', 'motivasi', 'personal statement'],
+        'wawancara' => ['wawancara', 'interview'], 'portofolio' => ['portofolio', 'portfolio'], 'proposal' => ['proposal'],
+        'cv' => ['cv', 'curriculum vitae', 'resume', 'riwayat hidup'], 'prestasi' => ['prestasi', 'achievement', 'award'],
+        'sktm' => ['sktm', 'tidak mampu', 'kip'], 'surat_sehat' => ['sehat', 'health', 'medical'],
+    ];
+
+    /**
+     * Whether a requirement tag's term is written in the sources (normalized text).
+     */
+    private function tagIsInSources(string $tag, string $corpus): bool
+    {
+        foreach (self::TAG_TERMS[$tag] ?? [] as $term) {
+            if (preg_match('/(?<![\p{L}\p{N}])'.preg_quote($term, '/').'/u', $corpus) === 1) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Selection stage terms by kind.
+     *
+     * @var array<string, list<string>>
+     */
+    private const STAGE_TERMS = [
+        'esai' => ['esai', 'essay', 'motivation', 'motivasi', 'statement', 'proposal', 'rencana studi', 'study plan', 'karya tulis'],
+        'tes' => ['tes', 'test', 'ujian', 'exam', 'tpa', 'potensi', 'skolastik', 'ielts', 'toefl', 'toeic', 'duolingo', 'gre', 'gmat', 'sat', 'bahasa inggris', 'english', 'cbt', 'online test'],
+        'wawancara' => ['wawancara', 'interview'],
+    ];
+
+    /**
+     * Whether a stage quote names a stage of that kind; kinds without terms (berkas, kirim, lainnya) need no check.
+     */
+    private function stageQuoteIsAbout(string $quote, string $kind): bool
+    {
+        $terms = self::STAGE_TERMS[$kind] ?? [];
+        $quote = $this->normalize($quote);
+
+        return $terms === [] || array_filter($terms, fn (string $term): bool => preg_match('/(?<![\p{L}\p{N}])'.preg_quote($term, '/').'/u', $quote) === 1) !== [];
     }
 
     /**
@@ -1204,6 +1263,14 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         }
 
         return $sources;
+    }
+
+    /**
+     * A normalized text without punctuation, for comparing quotes.
+     */
+    private function bare(string $text): string
+    {
+        return trim((string) preg_replace('/\s+/u', ' ', (string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', $text)));
     }
 
     /**

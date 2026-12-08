@@ -547,7 +547,8 @@ class Scholarship extends Model
     /**
      * Which selection stages this scholarship asks for (Langkah v2, 2026-12-07). Once the team or the AI research
      * wrote at least one selection stage (esai, tes, wawancara, lainnya) in `scholarship_steps`, those stages are the
-     * truth; the `requires_*` flags (default on) are only the fallback while nothing is written.
+     * truth; the `requires_*` flags (default on) are only the fallback while nothing is written, and only for a
+     * scholarship the team marked "Sudah dipelajari".
      *
      * @param  array<int, string>|null  $written_kinds  Kinds of the written steps when the caller already read them (null = read them now).
      * @return array{esai: bool, tes: bool, wawancara: bool, lainnya: bool}
@@ -567,6 +568,12 @@ class Scholarship extends Model
                 'wawancara' => in_array('wawancara', $written, true),
                 'lainnya' => in_array('lainnya', $written, true),
             ];
+        }
+
+        // Keputusan Farhan 2026-12-08 (Esai di KIP-K): the flags default to on, so for a scholarship the team has not
+        // learned yet they say nothing. Nothing written = no essay, test or interview step is guessed.
+        if ($this->knowledge_status !== ScholarshipKnowledge::Learned) {
+            return ['esai' => false, 'tes' => false, 'wawancara' => false, 'lainnya' => false];
         }
 
         return [
