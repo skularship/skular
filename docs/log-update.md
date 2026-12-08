@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.10.1 (2026-12-08)
+- [Feedback Farhan] **Paket Daftar**: "Salin semua" diganti **Unduh semua (.zip)**: folder `Berkas/` berisi semua file yang dilampirkan untuk beasiswa itu (urut checklist), plus `Esai.txt` dan `Ringkasan paket.txt`. Simpan PDF tetap ada; salin per bagian tetap ada.
+- [Feedback Farhan] "Daftar lagi ke beasiswa lain" di Paket Daftar terlipat dulu.
+- [Audit info salah] Semua pembaca flag `requires_*` (Paket Daftar, Game Kuis Beasiswa, Mentor AI, Rumah Data, checklist berkas khusus, Toko) kini memakai tahapan tertulis yang sama (`selectionNeeds()`). Game hanya membuat soal tahapan untuk beasiswa "Sudah dipelajari", jadi tidak ada lagi "mitos" yang diajarkan dari data tebakan.
+
 ## V2.10.0 (2026-12-08)
 - [Feedback Farhan] Info berkas dan tahapan dari AI sekarang **ketat**: hanya yang tertulis di sumber resmi (kutipan dicek server) yang tampil. Kasus pemicu: tahapan BU menyuruh unggah SKTM/KIP dan menulis IPK 3.25 tanpa sumber.
   - Berkas/tahapan tanpa kutipan sumber dibuang (bukan lagi "lazim diminta"); kalimat di keterangan/kebutuhan tahap yang menyebut berkas atau angka yang tidak ada di sumber dihapus otomatis; SKTM, IPK, usia, jurusan, kampus, provinsi, dan tanggal hanya diisi bila ada kutipannya.

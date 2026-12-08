@@ -48,7 +48,7 @@ class DataHomeService implements DataHomeServiceInterface
 
         $needs_story = $applications->filter(fn (ScholarshipApplication $application): bool => ($application->scholarship?->needsStory() ?? false)
             || $has($application, 'esai') || $has($application, 'wawancara'));
-        $needs_test = $applications->filter(fn (ScholarshipApplication $application): bool => (bool) $application->scholarship?->requires_language_test
+        $needs_test = $applications->filter(fn (ScholarshipApplication $application): bool => $application->scholarship->selectionNeeds($written->get($application->scholarship_id, []))['tes']
             || $has($application, 'tes'));
         $scores = $applications->pluck('test_score')->filter(fn ($score): bool => filled($score))->unique()->values();
 

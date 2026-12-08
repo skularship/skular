@@ -555,7 +555,8 @@ class Scholarship extends Model
      */
     public function selectionNeeds(?array $written_kinds = null): array
     {
-        $written_kinds ??= ($this->relationLoaded('steps') ? $this->steps : $this->steps()->get(['id', 'scholarship_id', 'kind']))
+        // Loaded once per model, so the several readers of one page share one query.
+        $written_kinds ??= $this->loadMissing('steps')->steps
             ->map(fn (ScholarshipStep $step): string => $step->kind->value)
             ->all();
 

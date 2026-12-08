@@ -1,11 +1,15 @@
 <?php
 
+use App\Contracts\PackageExportServiceInterface;
 use App\Livewire\Dashboard;
 use App\Livewire\Scholarships\Show as ScholarshipShow;
 use App\Livewire\Track\Package;
+use App\Models\ChecklistItem;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use App\Models\VaultDocument;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
 /**
@@ -77,9 +81,32 @@ test('the Paket Daftar belongs to its owner and exporting finishes its step', fu
     Livewire::actingAs($this->mentee)
         ->test(Package::class, ['application' => $this->application])
         ->assertSee('Beasiswa Paket Uji')
-        ->assertSeeHtml('data-test="reuse-card"')
+        ->assertSeeHtml('data-test="reuse-fold"')
+        ->assertDontSeeHtml('data-test="package-copy-all"')
         ->call('download')
-        ->assertFileDownloaded('paket-daftar-beasiswa-paket-uji.txt');
+        ->assertFileDownloaded('paket-daftar-beasiswa-paket-uji.zip');
 
     expect($this->application->fresh()->exported_at)->not->toBeNull();
+});
+
+test('the package zip holds the mentee\'s own attached berkas in checklist order, plus the texts', function () {
+    Storage::fake('local');
+    Storage::disk('local')->put('vault/1/ijazah.pdf', 'PDF-IJAZAH');
+    Storage::disk('local')->put('vault/2/lain.pdf', 'PDF-ORANG-LAIN');
+    $own = VaultDocument::query()->create(['user_id' => $this->mentee->id, 'title' => 'Ijazah', 'path' => 'vault/1/ijazah.pdf', 'original_name' => 'ijazah.pdf', 'mime' => 'application/pdf', 'size_kb' => 1]);
+    $foreign = VaultDocument::query()->create(['user_id' => User::factory()->create()->id, 'title' => 'Lain', 'path' => 'vault/2/lain.pdf', 'original_name' => 'lain.pdf', 'mime' => 'application/pdf', 'size_kb' => 1]);
+    ChecklistItem::query()->create(['scholarship_application_id' => $this->application->id, 'label' => 'Ijazah / SKL', 'is_done' => true, 'vault_document_id' => $own->id, 'position' => 1]);
+    ChecklistItem::query()->create(['scholarship_application_id' => $this->application->id, 'label' => 'Bukan miliknya', 'is_done' => true, 'vault_document_id' => $foreign->id, 'position' => 2]);
+
+    $zip_file = app(PackageExportServiceInterface::class)->zip($this->application, ['Ringkasan paket.txt' => "Halo\n", 'Kosong.txt' => '']);
+    $zip = new ZipArchive;
+    $zip->open($zip_file['path']);
+    $names = collect(range(0, $zip->numFiles - 1))->map(fn (int $i): string => (string) $zip->getNameIndex($i))->all();
+
+    expect($zip_file['files'])->toBe(1)
+        ->and($names)->toBe(['Ringkasan paket.txt', 'Berkas/01 - Ijazah SKL.pdf'])
+        ->and($zip->getFromName('Berkas/01 - Ijazah SKL.pdf'))->toBe('PDF-IJAZAH');
+
+    $zip->close();
+    unlink($zip_file['path']);
 });

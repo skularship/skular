@@ -1,7 +1,8 @@
 {{-- Paket Daftar (App\Livewire\Track\Package), revisi 2026-12-06 malam: step "Export hasilnya" of the how-it-works
      flow. Readiness tiles, then each part ready to copy (esai, benang merah/arah, berkas, skor, cerita jagoan), three
-     export buttons (salin semua, unduh .txt, simpan PDF via print), the two last moves (situs resmi → tandai kirim)
-     and "Daftar lagi" showing what carries over to the next scholarship. Visual first, one line per idea. --}}
+     export buttons (unduh semua .zip = berkas yang dilampirkan + esai + ringkasan, simpan PDF via print; revisi
+     2026-12-08: "Salin semua" removed, berkas are files), the two last moves (situs resmi → tandai kirim) and
+     "Daftar lagi" folded by default. Visual first, one line per idea. --}}
 @php
     $berkas_total = count($berkas);
     $tiles = array_values(array_filter([
@@ -29,18 +30,17 @@
         <h1 class="relative mt-1 text-2xl leading-tight font-black sm:text-3xl">{{ $scholarship->scholarship_name }}</h1>
         <p class="relative mt-1 text-sm text-white/85">{{ __('Semua hasilmu, siap tempel ke formulir pendaftarannya.') }}</p>
 
-        <div class="relative mt-5 grid grid-cols-3 gap-2 print:hidden">
-            <button type="button" x-on:click="copy(@js($plain), 'all')" class="flex flex-col items-center gap-1 rounded-2xl bg-white/15 px-2 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-copy-all">
-                <x-icons.app-icon name="clipboard-document" class="size-6" />
-                <span x-text="copied === 'all' ? @js(__('Tersalin!')) : @js(__('Salin semua'))"></span>
+        <div class="relative mt-5 grid grid-cols-[1fr_auto] gap-2 print:hidden">
+            <button type="button" wire:click="download" wire:loading.attr="disabled" wire:target="download" class="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-3 py-3 font-display text-sm font-black text-leaf-ink hover:bg-white/90 disabled:opacity-70" data-sfx="upload" data-test="package-download">
+                <x-icons.app-icon name="arrow-down-tray" class="size-5" />
+                <span wire:loading.remove wire:target="download">{{ __('Unduh semua (.zip)') }}</span>
+                <span wire:loading wire:target="download">{{ __('Menyiapkan...') }}</span>
             </button>
-            <button type="button" wire:click="download" class="flex flex-col items-center gap-1 rounded-2xl bg-white/15 px-2 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="upload" data-test="package-download">
-                <x-icons.app-icon name="arrow-down-tray" class="size-6" />{{ __('Unduh') }}
-            </button>
-            <button type="button" x-on:click="$wire.markExported(); window.print()" class="flex flex-col items-center gap-1 rounded-2xl bg-white/15 px-2 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-print">
-                <x-icons.app-icon name="printer" class="size-6" />{{ __('Simpan PDF') }}
+            <button type="button" x-on:click="$wire.markExported(); window.print()" class="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white/15 px-3 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-print">
+                <x-icons.app-icon name="printer" class="size-5" /><span class="hidden sm:inline">{{ __('Simpan PDF') }}</span><span class="sm:hidden">{{ __('PDF') }}</span>
             </button>
         </div>
+        <p class="relative mt-2 text-xs text-white/80 print:hidden">{{ __('Isinya: semua berkas yang kamu lampirkan + esai dan ringkasanmu.') }}</p>
     </section>
 
     {{-- Readiness at a glance. --}}
@@ -158,7 +158,10 @@
         </div>
     </section>
 
-    <x-guide.reuse class="print:hidden" />
+    {{-- Keputusan Farhan 2026-12-08: folded by default. --}}
+    <x-ui.fold :title="__('Daftar lagi ke beasiswa lain?')" icon="arrow-path" tone="ocean" class="print:hidden" data-test="reuse-fold">
+        <x-guide.reuse bare />
+    </x-ui.fold>
 
     <x-ui.disclaimer :text="__('Skular tidak berafiliasi dengan penyelenggara. Pendaftaran tetap di situs resminya.')" align="start" />
 </div>
