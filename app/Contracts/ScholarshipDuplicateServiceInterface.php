@@ -10,8 +10,9 @@ use App\Models\Scholarship;
 interface ScholarshipDuplicateServiceInterface
 {
     /**
-     * Mark every duplicate group: the row that stays keeps duplicate_of_id null, the others point to it.
-     * Rows are never deleted, and a row the team marked "Bukan duplikat" (not_duplicate) is not marked again unless $force.
+     * Mark every duplicate group: the row that stays keeps duplicate_of_id null, the others point to it. Only active and
+     * closed rows take part; marks that no longer hold are cleared. Rows are never deleted, and a row the team marked
+     * "Bukan duplikat" (not_duplicate) stays out of every group unless $force.
      *
      * @return array{groups: int, marked: int} How many groups were found and how many rows were newly marked.
      */

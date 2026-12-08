@@ -8,7 +8,7 @@ Versi 1.0, 8 Desember 2026. Dokumen ini menjawab permintaan Farhan: "saya mau li
 |---|---|---|
 | Mentee membuka detail beasiswa yang belum diriset atau sudah lebih dari 7 hari | Biasa | Maks sekali per 7 hari per beasiswa, kecuali ada aduan "Info salah" yang belum dibaca AI |
 | Malam, 02:40 WIB (`scholarships:research`) | Mendalam | Beasiswa yang belum pernah diriset mendalam, atau belum pernah dicarikan booklet. Maks 25 per malam, maks 2 percobaan per beasiswa |
-| Mentee mengunggah booklet | Mendalam (paksa) | Langsung setelah unggahan diterima |
+| Mentee mengunggah booklet | Biasa (paksa), membaca booklet itu | Langsung setelah unggahan diterima, hanya bila booklet itu jadi yang dibaca riset. Kotak unggah hilang (dan server menolak) begitu booklet sudah ada |
 | Admin menekan riset ulang | Sesuai tombol | Checklist buatan tim tidak pernah ditimpa |
 
 ## 2. Urutan kerja (satu kali riset)
@@ -18,7 +18,7 @@ Versi 1.0, 8 Desember 2026. Dokumen ini menjawab permintaan Farhan: "saya mau li
 3. **Cari booklet** (hanya riset mendalam, keputusan Farhan 2026-12-08 malam):
    1. **Situs resmi dulu**: tautan PDF di halaman resmi yang namanya mirip booklet/panduan/pedoman/guidebook, tahun ini atau tahun lalu. Maks 2 file, maks 15 MB, maks 3 redirect, alamat publik saja.
    2. **Kalau tidak ada, cari di internet** dengan kata kunci "booklet beasiswa {nama} tahun {tahun lalu}" (`BookletSearchAgent`, pencarian web OpenRouter). Maks sekali per 30 hari per beasiswa. Hasilnya hanya dipakai bila: file benar-benar PDF, bisa dibaca teksnya, menyebut nama beasiswa itu, dan tahunnya minimal tahun lalu.
-   3. **Kalau masih tidak ada, minta bantuan mentee**: di detail beasiswa dan di langkah "Cek Tahap Seleksinya" muncul kotak *Bantu kami temukan booklet-nya* (tombol "Cari di Google" + unggah PDF). Unggahan dicek: PDF asli, ada teksnya, menyebut nama beasiswa. Maks 3 unggahan per mentee per hari. Begitu diterima, riset mendalam langsung jalan.
+   3. **Kalau masih tidak ada, minta bantuan mentee**: di detail beasiswa dan di langkah "Cek Tahap Seleksinya" muncul kotak *Bantu kami temukan booklet-nya* (tombol "Cari di Google" + unggah PDF). Unggahan dicek: PDF asli, ada teksnya, menyebut nama beasiswa. Maks 3 unggahan per mentee per hari. Begitu diterima, riset langsung jalan dan membaca booklet itu.
    4. Booklet yang dipakai: tahun terbaru; bila tahunnya sama, urutan sumber situs resmi, lalu unggahan mentee, lalu internet.
 4. **AI membaca semua sumber** (`ScholarshipResearchAgent`): hanya baris yang relevan (syarat, berkas, tahapan, jadwal) masuk prompt agar cepat; teks penuh disimpan untuk cek kutipan. Model dari `config/ai.php` (analisa boleh `AI_ANALYSIS_MODEL`).
 5. **Verifikasi ketat** (keputusan Farhan 2026-12-08, kasus SKTM di BU):
@@ -49,7 +49,7 @@ Perbaikan 2026-12-08 malam:
 
 ## 5. Duplikat beasiswa
 
-`scholarships:dedupe` (03:50 WIB setiap malam, juga sekali saat deploy) mengelompokkan beasiswa dengan **jenjang sama** dan **nama yang sama setelah dinormalkan** (tanpa tahun, tanda baca, kata umum) **atau tautan resmi yang sama**. Satu baris dipilih sebagai utama (paling banyak dipilih mentee, lalu yang "Sudah dipelajari", lalu yang sudah dicek, lalu id terkecil), sisanya ditandai `duplicate_of_id` dan disembunyikan dari mentee. Mentee yang sudah memilih baris duplikat tetap melihatnya. Tim bisa menandai *Bukan duplikat* di admin Beasiswa, dan tanda itu tidak pernah ditimpa.
+`scholarships:dedupe` (03:50 WIB setiap malam, juga sekali saat deploy) mengelompokkan beasiswa yang tampil ke mentee (aktif atau tutup, bukan draf/arsip) dengan **jenjang sama** dan **nama yang sama setelah dinormalkan** (tanpa tahun, tanda baca, kata umum) **atau tautan resmi yang sama**. Satu baris dipilih sebagai utama (paling banyak dipilih mentee, lalu yang "Sudah dipelajari", lalu yang sudah dicek, lalu id terkecil), sisanya ditandai `duplicate_of_id` dan disembunyikan dari mentee. Mentee yang sudah memilih baris duplikat tetap melihatnya. Tim bisa menandai *Bukan duplikat* di admin Beasiswa: baris itu keluar dari kelompok dan tanda itu tidak pernah ditimpa. Tanda yang sudah tidak berlaku (nama diganti, baris utama jadi draf) dibersihkan di putaran berikutnya, dan halaman duplikat yang baris utamanya draf tetap terbuka.
 
 ## 6. Biaya (cek sebelum menaikkan angka)
 

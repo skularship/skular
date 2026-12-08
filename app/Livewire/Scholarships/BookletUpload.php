@@ -72,8 +72,17 @@ class BookletUpload extends Component
         $file = $this->booklet;
         abort_unless($file instanceof TemporaryUploadedFile, 422);
 
+        // The box only shows while help is needed; the server checks again so a stale page cannot keep starting
+        // paid research runs once a booklet is already there.
+        if (! $booklets->needsHelp($scholarship)) {
+            $this->reset('booklet');
+            $this->sent = true;
+
+            return;
+        }
+
         try {
-            $booklets->upload($scholarship, $this->user(), $file);
+            $booklet = $booklets->upload($scholarship, $this->user(), $file);
         } catch (ValidationException $exception) {
             $this->addError('booklet', (string) collect($exception->errors())->flatten()->first());
 
@@ -83,6 +92,13 @@ class BookletUpload extends Component
         $this->reset('booklet');
         $this->sent = true;
         $id = $scholarship->id;
+
+        // Only a booklet that is now the one research reads starts a run (an older year changes nothing).
+        if ($booklets->current($scholarship)?->id !== $booklet->id) {
+            $this->smallWin(__('Makasih! Booklet-nya sudah kami simpan.'));
+
+            return;
+        }
 
         dispatch(function () use ($id): void {
             $scholarship = Scholarship::query()->find($id);

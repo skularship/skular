@@ -224,7 +224,8 @@ class Show extends Component
         // already picked this one (their data stays where it is).
         if ($scholarship->duplicate_of_id !== null
             && ! ScholarshipApplication::query()->where('user_id', Auth::id())->where('scholarship_id', $scholarship->id)->exists()
-            && ($canonical = Scholarship::query()->find($scholarship->duplicate_of_id)) instanceof Scholarship) {
+            && ($canonical = Scholarship::query()->find($scholarship->duplicate_of_id)) instanceof Scholarship
+            && in_array($canonical->status, ScholarshipStatus::publiclyVisible(), true)) {
             $this->scholarship = $scholarship;
             $this->redirect(route('scholarships.show', $canonical), navigate: true);
 

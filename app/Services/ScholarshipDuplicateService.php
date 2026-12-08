@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Contracts\ScholarshipDuplicateServiceInterface;
 use App\Enums\ScholarshipKnowledge;
+use App\Enums\ScholarshipStatus;
 use App\Models\Scholarship;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -32,33 +33,47 @@ class ScholarshipDuplicateService implements ScholarshipDuplicateServiceInterfac
         $rows = Scholarship::query()
             ->withCount('applications')
             ->orderBy('id')
-            ->get(['id', 'scholarship_name', 'level', 'link', 'knowledge_status', 'eligibility_checked_at', 'duplicate_of_id', 'not_duplicate']);
+            ->get(['id', 'scholarship_name', 'level', 'link', 'status', 'knowledge_status', 'eligibility_checked_at', 'duplicate_of_id', 'not_duplicate']);
 
-        $groups = $this->groups($rows);
-        $marked = 0;
+        // Only rows mentees can see take part: a draft or archived row must never become the row that stays, or the
+        // live scholarship would vanish. A row the team marked "Bukan duplikat" is out of every group (it and its
+        // look-alike both stay), unless $force.
+        $groups = $this->groups($rows->filter(fn (Scholarship $row): bool => $this->takesPart($row, $force))->values());
+        $target = [];
 
         foreach ($groups as $group) {
             $canonical = $this->pick($group);
 
             foreach ($group as $row) {
-                if ($row->id === $canonical->id) {
-                    if ($row->duplicate_of_id !== null) {
-                        $row->forceFill(['duplicate_of_id' => null])->saveQuietly();
-                    }
-
-                    continue;
+                if ($row->id !== $canonical->id) {
+                    $target[$row->id] = $canonical->id;
                 }
+            }
+        }
 
-                if ((! $force && $row->not_duplicate) || $row->duplicate_of_id === $canonical->id) {
-                    continue;
-                }
+        $marked = 0;
+        $changed = false;
 
-                $row->forceFill(['duplicate_of_id' => $canonical->id])->saveQuietly();
+        // Every row ends up exactly as this run says: stale marks (renamed rows, a row that left its group, a row whose
+        // canonical went to draft) are cleared, so a scholarship is never hidden behind a row mentees cannot open.
+        foreach ($rows as $row) {
+            $wanted = $target[$row->id] ?? null;
+
+            if ($row->duplicate_of_id === $wanted) {
+                continue;
+            }
+
+            $row->forceFill(['duplicate_of_id' => $wanted])->saveQuietly();
+            $changed = true;
+
+            if ($wanted !== null) {
                 $marked++;
             }
         }
 
-        if ($marked > 0) {
+        if ($changed) {
+            // saveQuietly skips the model hooks, so the content cache is refreshed here once.
+            ContentCache::bump();
             Log::info('Scholarship duplicates marked', ['groups' => count($groups), 'marked' => $marked]);
         }
 
@@ -76,9 +91,9 @@ class ScholarshipDuplicateService implements ScholarshipDuplicateServiceInterfac
         $rows = Scholarship::query()
             ->withCount('applications')
             ->where('level', $scholarship->level)
-            ->get(['id', 'scholarship_name', 'level', 'link', 'knowledge_status', 'eligibility_checked_at', 'duplicate_of_id'])
-            ->filter(fn (Scholarship $row): bool => $this->nameKey($row->scholarship_name) === $name
-                || ($link !== null && $this->linkKey($row->link) === $link));
+            ->get(['id', 'scholarship_name', 'level', 'link', 'status', 'knowledge_status', 'eligibility_checked_at', 'duplicate_of_id', 'not_duplicate'])
+            ->filter(fn (Scholarship $row): bool => $this->takesPart($row, false)
+                && ($this->nameKey($row->scholarship_name) === $name || ($link !== null && $this->linkKey($row->link) === $link)));
 
         if ($rows->count() < 2) {
             return null;
@@ -126,6 +141,14 @@ class ScholarshipDuplicateService implements ScholarshipDuplicateServiceInterfac
         }
 
         return $host.$path;
+    }
+
+    /**
+     * Whether a row takes part in duplicate groups: mentee-facing (active or closed) and not marked "Bukan duplikat".
+     */
+    private function takesPart(Scholarship $row, bool $force): bool
+    {
+        return in_array($row->status, ScholarshipStatus::publiclyVisible(), true) && ($force || ! $row->not_duplicate);
     }
 
     /**
