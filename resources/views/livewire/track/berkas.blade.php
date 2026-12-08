@@ -70,22 +70,25 @@
                                 <button type="button" x-on:click="store = ! store" data-sfx="select" class="flex items-center gap-2 rounded-xl border-2 border-brand-line bg-white px-3 py-2.5 text-left font-display text-sm font-bold text-brand-ink transition hover:border-brand-teal/50 hover:bg-brand-cream" data-test="keep-skular">
                                     <x-icons.app-icon name="cloud-arrow-up" class="size-5 text-brand-teal-deep" />
                                     <span class="min-w-0 flex-1">{{ __('Taruh di Skular') }}<span class="block text-[0.6875rem] font-semibold text-zinc-500">{{ __('Daftar berikutnya tinggal pakai') }}</span></span>
-                                    @unless ($can_store)
+                                    @if (! $can_store)
                                         <span class="rounded-full bg-honey-soft px-1.5 py-0.5 text-[0.65rem] font-bold text-honey-ink">{{ __('Pro') }}</span>
-                                    @endunless
+                                    @elseif ($free_left !== null)
+                                        <span class="shrink-0 rounded-full bg-leaf-soft px-1.5 py-0.5 text-[0.65rem] font-bold text-leaf-ink" data-test="keep-skular-free">{{ __('Gratis :n lagi', ['n' => $free_left]) }}</span>
+                                    @endif
                                 </button>
                             </div>
 
                             <div x-cloak x-show="store" class="rounded-2xl bg-sky-soft/60 p-3" data-test="keep-skular-panel">
+                                {{-- Reusing a stored document is free on every plan; storing a new one needs Pro or a free slot. --}}
+                                @if ($matching_documents->isNotEmpty())
+                                    <p class="font-display text-xs font-extrabold text-brand-teal-deep">{{ __('Pakai yang sudah kamu simpan') }}</p>
+                                    <div class="mt-1.5 flex flex-wrap gap-1.5">
+                                        @foreach ($matching_documents as $document)
+                                            <button type="button" wire:click="useDocument({{ $item['item_id'] }}, {{ $document->id }})" data-sfx="none" class="rounded-full bg-white px-3 py-1 font-display text-xs font-bold text-brand-ink ring-1 ring-brand-line hover:bg-brand-cream" data-test="use-document">{{ $document->title }}</button>
+                                        @endforeach
+                                    </div>
+                                @endif
                                 @if ($can_store)
-                                    @if ($matching_documents->isNotEmpty())
-                                        <p class="font-display text-xs font-extrabold text-brand-teal-deep">{{ __('Pakai yang sudah kamu simpan') }}</p>
-                                        <div class="mt-1.5 flex flex-wrap gap-1.5">
-                                            @foreach ($matching_documents as $document)
-                                                <button type="button" wire:click="useDocument({{ $item['item_id'] }}, {{ $document->id }})" data-sfx="none" class="rounded-full bg-white px-3 py-1 font-display text-xs font-bold text-brand-ink ring-1 ring-brand-line hover:bg-brand-cream" data-test="use-document">{{ $document->title }}</button>
-                                            @endforeach
-                                        </div>
-                                    @endif
                                     <label class="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-brand-teal/40 bg-white px-3 py-2.5 font-display text-sm font-bold text-brand-teal-deep hover:bg-brand-cream" data-test="upload-berkas">
                                         <x-icons.app-icon name="arrow-up-tray" class="size-5" />
                                         <span wire:loading.remove wire:target="upload, storeUpload">{{ __('Pilih file (PDF/JPG/PNG)') }}</span>
@@ -94,7 +97,7 @@
                                     </label>
                                     @error('upload') <p class="mt-1.5 text-xs font-semibold text-coral-ink" role="alert">{{ $message }}</p> @enderror
                                 @else
-                                    <p class="text-sm text-zinc-700">{{ __('Simpan sekali di Skular, beasiswa berikutnya tinggal pakai. Ada di Pro.') }}</p>
+                                    <p @class(['text-sm text-zinc-700', 'mt-2' => $matching_documents->isNotEmpty()])>{{ (int) config('plans.free.vault_files') > 0 ? __('Jatah :n berkas gratismu sudah kepakai. Simpan sepuasnya di Pro.', ['n' => (int) config('plans.free.vault_files')]) : __('Simpan sekali di Skular, beasiswa berikutnya tinggal pakai. Ada di Pro.') }}</p>
                                     <a href="{{ route('premium') }}" wire:navigate class="mt-1.5 inline-flex font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="keep-skular-pro">{{ __('Lihat Pro') }}</a>
                                 @endif
                             </div>

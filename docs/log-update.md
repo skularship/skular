@@ -27,6 +27,13 @@ dengan goal Skular**.
 
 ---
 
+## V2.9.1 (2026-12-08)
+- [Keputusan Farhan, opsi B] *Taruh di Skular* gratis untuk 3 berkas pertama akun Gratis; selebihnya Pro. Memakai ulang berkas yang sudah tersimpan selalu gratis.
+  - Goal/Value: mentee Gratis merasakan enaknya "setor sekali, beasiswa berikutnya tinggal pakai" sebelum diajak ke Pro (uang + retensi).
+  - Lolos tes ChatGPT? Ya: ChatGPT tidak menyimpan berkas mentee dan tidak memasangnya ke checklist tiap beasiswa.
+  - Ukur dengan: jumlah mentee Gratis yang menyimpan 3 berkas, lalu klik *Lihat Pro* dari lembar berkas; biaya penyimpanan (maks 5 MB per berkas).
+  - Jatah bisa diubah tim di Pengaturan Situs (Toko & Diamond, *Setoran Berkas akun Gratis*, pengaturan uang). Kebijakan Privasi 1.10, Syarat & Ketentuan 1.4, Kebijakan Pengembalian Dana 1.1 ikut diperbarui (mentee menyetujui ulang).
+
 ## V2.9.0 (2026-12-08)
 - [Insting Farhan] Langkah di Daftar mengikuti **urutan asli seleksi**: berkas, esai, dan skor bahasa disiapkan sebelum kirim; **wawancara, tes seleksi (TPA/psikotes), dan LGD tampil setelah "Kirim Pendaftaranmu"** di bawah pembatas "Setelah kamu kirim", lalu ditutup **Catat Hasil Seleksi**. AI riset menandai tiap tahap sebelum/sesudah kirim (`after_submit`), tim bisa mengoreksi di admin ("Terjadi kapan?").
   - Goal/Value: tepat ("SISTEM KITA HARUS JELI BANGET"): mentee tidak lagi disuruh latihan wawancara sebelum berkasnya terkirim.

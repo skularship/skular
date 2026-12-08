@@ -99,7 +99,8 @@ class DataHomeService implements DataHomeServiceInterface
                 'title' => __('Setoran Berkas'),
                 'note' => $documents > 0 ? __(':count berkas tersimpan', ['count' => $documents]) : __('Setor sekali, dipakai di semua beasiswa'),
                 'status' => match (true) {
-                    ! $this->entitlements->can($user, 'vault') => 'pro',
+                    // Gratis has plans.free.vault_files free slots (keputusan Farhan 2026-12-08), so Pro only when none.
+                    $documents === 0 && (int) config('plans.free.vault_files') <= 0 && ! $this->entitlements->can($user, 'vault') => 'pro',
                     $documents > 0 => 'siap',
                     default => 'kosong',
                 },

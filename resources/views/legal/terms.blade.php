@@ -127,7 +127,7 @@
         </x-legal.section>
 
         <x-legal.section id="pro-berakhir" :number="$number('pro-berakhir')" :title="$title('pro-berakhir')">
-            <p>{{ __('Kami mengirim email pengingat sebelum masa Pro berakhir. Setelah Pro berakhir, akunmu kembali ke paket Gratis. Data belajarmu tetap ada. Dokumen di Vault tetap bisa kamu unduh dan hapus, tetapi kamu tidak bisa menambah dokumen baru. Fitur khusus Pro lain, seperti checklist dan pengingat untuk lebih dari satu beasiswa, berhenti sampai kamu membeli Pro lagi.') }}</p>
+            <p>{{ __('Kami mengirim email pengingat sebelum masa Pro berakhir. Setelah Pro berakhir, akunmu kembali ke paket Gratis. Data belajarmu tetap ada. Dokumen di Setoran Berkas (Vault) tetap bisa kamu unduh dan hapus; menambah dokumen baru kembali mengikuti jatah berkas gratis paket Gratis. Fitur khusus Pro lain, seperti checklist dan pengingat untuk lebih dari satu beasiswa, berhenti sampai kamu membeli Pro lagi.') }}</p>
         </x-legal.section>
 
         @if ($showAppreciation)

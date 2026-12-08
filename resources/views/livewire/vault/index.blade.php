@@ -1,7 +1,7 @@
 {{-- "Setoran Berkas" (App\Livewire\Vault\Index; was "Vault Dokumen", revisi 2026-12-06): deposit a document once,
      reuse it in every scholarship checklist. 1. Hero with three small stats. 2. "Yang lagi ditagih": open checklist
      items across the mentee's scholarships, each with "Setor" (fills the name and jumps to the drop zone).
-     3. Drop zone (Pro) or the cloud lock with samples. 4. "Udah disetor": document cards (type, size, used in how many
+     3. Drop zone (Pro, or Gratis while free slots last) or the cloud lock with samples. 4. "Udah disetor": document cards (type, size, used in how many
      checklists). 5. Checklist per scholarship with its progress. --}}
 @php
     $filled = $documents->count();
@@ -10,14 +10,14 @@
 
 <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 py-6">
     <x-ui.page-hero tone="rose" :title="__('Setoran Berkas')" :sub="__('Setor sekali, dipakai di semua beasiswa. Cuma kamu yang bisa buka.')">
-        @if ($can_upload)
+        @if ($is_pro)
             <x-premium.unlocked key="vault" :title="__('Setoran Berkas')" />
         @endif
     </x-ui.page-hero>
 
     <section class="grid grid-cols-3 gap-2.5" aria-label="{{ __('Ringkasan setoran') }}" data-test="vault-stats">
         @foreach ([
-            ['value' => $filled.'/'.$max_files, 'label' => __('berkas disetor'), 'tone' => 'sk-grad-coral text-white'],
+            ['value' => $filled.'/'.($is_pro ? $max_files : max($filled, $free_files)), 'label' => __('berkas disetor'), 'tone' => 'sk-grad-coral text-white'],
             ['value' => count($wanted), 'label' => __('lagi ditagih'), 'tone' => 'sk-grad-sunrise text-brand-ink'],
             ['value' => $linked, 'label' => __('kali dipakai ulang'), 'tone' => 'sk-grad-leaf text-white'],
         ] as $stat)
@@ -53,7 +53,12 @@
 
     @if ($can_upload)
         <x-ui.card class="flex flex-col gap-4" data-test="vault-upload">
-            <h2 class="text-lg font-black text-brand-ink">{{ __('Setor berkas baru') }}</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-black text-brand-ink">{{ __('Setor berkas baru') }}</h2>
+                @if ($free_left !== null)
+                    <span class="rounded-full bg-leaf-soft px-2.5 py-1 font-display text-xs font-bold text-leaf-ink" data-test="vault-free-left">{{ __('Gratis :n lagi', ['n' => $free_left]) }}</span>
+                @endif
+            </div>
             <form wire:submit="save" class="flex flex-col gap-3">
                 <div>
                     <label for="vault-title" class="font-display text-sm font-bold text-zinc-800">{{ __('Nama berkas') }}</label>
@@ -76,7 +81,7 @@
                     @if ($file)
                         <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-brand-ink ring-1 ring-brand-line">{{ $file->getClientOriginalName() }}</span>
                     @endif
-                    <span class="text-xs text-zinc-500">{{ __('PDF, JPG, PNG, DOC, DOCX. Maksimal :mb MB, sampai :n berkas.', ['mb' => (int) config('plans.vault.max_kb') / 1024, 'n' => $max_files]) }}</span>
+                    <span class="text-xs text-zinc-500">{{ __('PDF, JPG, PNG, DOC, DOCX. Maksimal :mb MB, sampai :n berkas.', ['mb' => (int) config('plans.vault.max_kb') / 1024, 'n' => $is_pro ? $max_files : $free_files]) }}</span>
                     <input id="vault-file" type="file" wire:model="file" class="absolute inset-0 cursor-pointer opacity-0" />
                 </label>
                 @error('file') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
@@ -85,7 +90,7 @@
         </x-ui.card>
     @else
         <div data-test="vault-locked">
-            <x-premium.cloud-lock class="min-h-72" :title="__('Setor semua berkasmu di satu tempat')" :text="__('Setor sekali, pakai di semua beasiswa (Pro).')" :cta="__('Lihat paket Pro')">
+            <x-premium.cloud-lock class="min-h-72" :title="__('Setor semua berkasmu di satu tempat')" :text="$free_files > 0 ? __('Jatah :n berkas gratismu sudah kepakai. Simpan sepuasnya di Pro.', ['n' => $free_files]) : __('Setor sekali, pakai di semua beasiswa (Pro).')" :cta="__('Lihat paket Pro')">
                 <div class="grid gap-2 sm:grid-cols-2">
                     @foreach ([[__('Transkrip semester 7'), 'PDF'], [__('CV terbaru'), 'PDF'], [__('Sertifikat IELTS'), 'JPG'], [__('Surat rekomendasi dosen'), 'DOCX']] as [$sample, $type])
                         <div class="flex items-center gap-3 rounded-2xl border border-zinc-100 p-3">

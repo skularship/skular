@@ -99,7 +99,7 @@
         </x-legal.section>
 
         <x-legal.section id="dipakai" number="2" :title="$sections[1]['title']">
-            <p>{{ __('Pro dianggap belum dipakai bila sejak pembayaran itu kamu belum mengunggah dokumen ke Vault dan belum membuat atau mengubah checklist beasiswa. Membaca halaman, belajar modul, dan memakai fitur yang juga ada di paket Gratis tidak dihitung sebagai memakai Pro.') }}</p>
+            <p>{{ __('Pro dianggap belum dipakai bila sejak pembayaran itu kamu belum mengunggah dokumen ke Setoran Berkas (Vault) melebihi jatah berkas gratis paket Gratis dan belum membuat atau mengubah checklist beasiswa. Membaca halaman, belajar modul, dan memakai fitur yang juga ada di paket Gratis tidak dihitung sebagai memakai Pro.') }}</p>
         </x-legal.section>
 
         <x-legal.section id="cara" number="3" :title="$sections[2]['title']">

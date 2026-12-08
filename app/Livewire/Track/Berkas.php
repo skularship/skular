@@ -4,7 +4,6 @@ namespace App\Livewire\Track;
 
 use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
-use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
@@ -27,8 +26,8 @@ use Livewire\WithFileUploads;
  * the berkas the AI found on the official page (the first tick saves them all); after that every administrative
  * item is ticked right here, free for every plan (AGENTS rule 17), with "Siap otomatis" items from the profile.
  * Samples and format per berkas are Pro (berkas_deep). Ticking asks where the berkas is kept (keputusan Farhan
- * 2026-12-08): "Sudah kusimpan sendiri", or "Taruh di Skular" = uploaded right here into Setoran Berkas (Pro, vault)
- * or an earlier Setoran Berkas document, so the next scholarship can reuse it. Every change asks Daftar to redraw its
+ * 2026-12-08): "Sudah kusimpan sendiri", or "Taruh di Skular" = uploaded right here into Setoran Berkas (Pro, or the
+ * first plans.free.vault_files berkas on Gratis) or an earlier Setoran Berkas document, so the next scholarship can reuse it. Every change asks Daftar to redraw its
  * progress (event daftar-refresh).
  */
 class Berkas extends Component
@@ -222,6 +221,8 @@ class Berkas extends Component
         $access = app(ApplicationAccessServiceInterface::class);
         $research = app(ScholarshipResearchServiceInterface::class);
         $deep = $access->can($user, $application, 'berkas_deep');
+        $offer_store = (bool) config('pricing.enabled');
+        $free_left = app(VaultServiceInterface::class)->freeSlotsLeft($user);
 
         $snapshot = app(JourneyServiceInterface::class)->snapshot($user);
         // Esai and tes are steps of their own on Daftar, so the "khusus" group is not repeated here.
@@ -250,13 +251,13 @@ class Berkas extends Component
             'ready' => count(array_filter($counted, fn (array $item): bool => $item['status'] === 'siap')),
             'total' => count($counted),
             'deep' => $deep,
-            // Where each ticked item is kept, and the mentee's Setoran Berkas documents to reuse (Pro).
+            // Where each ticked item is kept, and the mentee's Setoran Berkas documents to reuse (reuse is free on every
+            // plan; storing a new one is Pro, or one of the plans.free.vault_files free slots, keputusan Farhan 2026-12-08).
             'kept' => $application->checklistItems()->with('document:id,title')->get(['id', 'is_done', 'kept_in', 'vault_document_id'])->keyBy('id'),
-            'offer_store' => (bool) config('pricing.enabled'),
-            'can_store' => (bool) config('pricing.enabled') && app(EntitlementServiceInterface::class)->can($user, 'vault'),
-            'vault_documents' => (bool) config('pricing.enabled') && app(EntitlementServiceInterface::class)->can($user, 'vault')
-                ? $user->vaultDocuments()->latest('id')->get(['id', 'title'])
-                : collect(),
+            'offer_store' => $offer_store,
+            'can_store' => $offer_store && ($free_left === null || $free_left > 0),
+            'free_left' => $free_left,
+            'vault_documents' => $offer_store ? $user->vaultDocuments()->latest('id')->get(['id', 'title']) : collect(),
         ]);
     }
 }

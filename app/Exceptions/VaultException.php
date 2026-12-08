@@ -14,7 +14,19 @@ class VaultException extends RuntimeException
      */
     public static function proRequired(): self
     {
-        return new self(__('Vault dokumen hanya untuk paket Pro.'));
+        return new self(__('Setoran Berkas hanya untuk paket Pro.'));
+    }
+
+    /**
+     * A Gratis mentee used every free Setoran Berkas slot (plans.free.vault_files).
+     */
+    public static function freeLimitReached(int $free): self
+    {
+        if ($free <= 0) {
+            return self::proRequired();
+        }
+
+        return new self(__('Jatah :n berkas gratis di Setoran Berkas sudah kepakai. Simpan sepuasnya di Pro.', ['n' => $free]));
     }
 
     /**

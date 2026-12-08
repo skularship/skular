@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * Stores mentee documents on the private disk and builds the default checklist.
- * Uploading needs an active Pro plan; reading and deleting stay possible after Pro ends.
+ * Pro uploads up to plans.vault.max_files; Gratis gets plans.free.vault_files documents free (keputusan Farhan
+ * 2026-12-08, B). Reading and deleting stay possible on every plan.
  */
 class VaultService implements VaultServiceInterface
 {
@@ -31,8 +32,10 @@ class VaultService implements VaultServiceInterface
      */
     public function store(User $user, UploadedFile $file, string $title): VaultDocument
     {
-        if (! $this->entitlements->can($user, 'vault')) {
-            throw VaultException::proRequired();
+        $free_left = $this->freeSlotsLeft($user);
+
+        if ($free_left === 0) {
+            throw VaultException::freeLimitReached((int) config('plans.free.vault_files'));
         }
 
         $max = (int) config('plans.vault.max_files');
@@ -51,6 +54,20 @@ class VaultService implements VaultServiceInterface
             'mime' => $file->getClientMimeType(),
             'size_kb' => (int) ceil($file->getSize() / 1024),
         ]);
+    }
+
+    /**
+     * Free Setoran Berkas slots left for a mentee without the vault feature; null for Pro.
+     */
+    public function freeSlotsLeft(User $user): ?int
+    {
+        if ($this->entitlements->can($user, 'vault')) {
+            return null;
+        }
+
+        $allowed = max(0, (int) config('plans.free.vault_files', 0));
+
+        return max(0, $allowed - VaultDocument::query()->where('user_id', $user->id)->count());
     }
 
     /**

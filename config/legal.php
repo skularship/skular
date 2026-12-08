@@ -50,23 +50,26 @@ return [
             // 1.7 (2026-12-07): the scholarship cap follows the plan, match check and stage results are named.
             // 1.8 (2026-12-08): Tanya / lapor (automatic check, AI sorting and answer, "Langkah ini jelas?").
             // 1.9 (2026-12-08): profiling asks campus kind, campus, study field, major and province (matching).
-            'version' => '1.9',
+            // 1.10 (2026-12-08): Setoran Berkas also on Gratis, up to plans.free.vault_files documents.
+            'version' => '1.10',
             'effective_at' => '2026-12-08',
         ],
         'terms' => [
             // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).
             // 1.2 (2026-12-05): referral no longer needs launching pricing and stacks with voucher and Lucky Draw.
             // 1.3 (2026-12-05): scholarship logos are shown for identification only; organisers can ask for removal.
-            'version' => '1.3',
-            'effective_at' => '2026-12-05',
+            // 1.4 (2026-12-08): after Pro ends, new Setoran Berkas documents follow the Gratis free slots.
+            'version' => '1.4',
+            'effective_at' => '2026-12-08',
         ],
         'cookies' => [
             'version' => '1.0',
             'effective_at' => '2026-11-16',
         ],
         'refund' => [
-            'version' => '1.0',
-            'effective_at' => '2026-11-16',
+            // 1.1 (2026-12-08): only Setoran Berkas uploads beyond the Gratis free slots count as using Pro.
+            'version' => '1.1',
+            'effective_at' => '2026-12-08',
         ],
     ],
 

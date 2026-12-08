@@ -28,6 +28,14 @@ interface VaultServiceInterface
     public function delete(VaultDocument $document): void;
 
     /**
+     * How many more documents a mentee without the vault feature may still put in Setoran Berkas for free
+     * (plans.free.vault_files, keputusan Farhan 2026-12-08). Null when the plan has the vault (only the file cap applies).
+     *
+     * @return int|null Free slots left, never negative, or null for Pro.
+     */
+    public function freeSlotsLeft(User $user): ?int;
+
+    /**
      * Create the default checklist for an application the first time it is opened.
      *
      * @return Collection<int, ChecklistItem>
