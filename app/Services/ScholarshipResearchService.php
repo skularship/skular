@@ -1036,10 +1036,10 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     }
 
     /**
-     * Words that show a quote really names a selection stage of that kind (keputusan Farhan 2026-12-08: a "tes" stage
-     * quoted from a sentence about documents put a TPA into BU).
+     * Names of selection tests and stages that must be written in the sources before a stage title or text may use
+     * them (keputusan Farhan 2026-12-08: a made-up TPA in BU).
      *
-     * @var array<string, list<string>>
+     * @var list<string>
      */
     private const SELECTION_TEST_TERMS = ['potensi akademik', 'tpa', 'psikotes', 'psikologi', 'skolastik', 'tbs', 'cbt', 'lgd', 'leaderless', 'fgd', 'medical check', 'tes kesehatan', 'tes substansi', 'esai on the spot', 'on the spot'];
 
@@ -1073,7 +1073,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     }
 
     /**
-     * Selection stage terms by kind.
+     * Words that show a quote really names a selection stage of that kind (a "tes" stage quoted from a sentence about
+     * documents put a TPA into BU).
      *
      * @var array<string, list<string>>
      */
