@@ -60,7 +60,7 @@ async function login(context) {
 const CLICKABLE = 'a[href], button, input:not([type=hidden]), select, textarea, [role=button], [wire\\:click]';
 
 /** Runs inside the page: layout problems a person would notice. */
-function inspectLayout(isPhone) {
+function inspectLayout({ isPhone, CLICKABLE }) {
     const vw = document.documentElement.clientWidth;
     const visible = (el) => {
         const r = el.getBoundingClientRect();
@@ -181,12 +181,16 @@ async function check(context, viewportName, url) {
     await page.waitForTimeout(700);
 
     const finalPath = new URL(page.url()).pathname;
-    const layout = status && status < 400 ? await page.evaluate(inspectLayout, viewportName === 'hp').catch(() => null) : null;
+    const layout = status && status < 400 ? await page.evaluate(inspectLayout, { isPhone: viewportName === 'hp', CLICKABLE }).catch((e) => {
+        note(url, viewportName, 'error', `crawler: ${String(e).slice(0, 120)}`);
+
+        return null;
+    }) : null;
     if (layout) {
         // Bars come back when the page hits the bottom (float-dock.js), so this is what a mentee sees there.
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)).catch(() => {});
         await page.waitForTimeout(600);
-        layout.overlaps.push(...(await page.evaluate(inspectBottom, CLICKABLE).catch(() => [])));
+        layout.overlaps.push(...(await page.evaluate(inspectBottom, CLICKABLE).catch((e) => [`crawler: ${String(e).slice(0, 120)}`])));
     }
     const links = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href'))).catch(() => []);
 
