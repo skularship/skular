@@ -73,9 +73,10 @@
             </div>
         </div>
 
-        {{-- Revisi 2026-12-08 (QA HP 360px): on a narrow phone the search takes its own row, buttons below it. --}}
+        {{-- Revisi 2026-12-08 (Farhan: "tombol search tertutup filter"): on every phone the search takes its own full row,
+             the Filter / Cara daftar / Urutkan buttons sit below it, so nothing can squeeze or cover the field. --}}
         <div class="relative flex flex-wrap items-center gap-2" data-tour="scholarship-filters">
-            <label class="relative min-w-0 flex-1 max-[420px]:basis-full">
+            <label class="relative min-w-0 flex-1 max-sm:basis-full">
                 <span class="sr-only">{{ __('Cari beasiswa') }}</span>
                 <x-icons.app-icon name="magnifying-glass" class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-zinc-400" />
                 <input
@@ -167,7 +168,8 @@
             </div>
 
             {{-- Folded filters: bottom sheet on phones, drop-down panel from sm up. --}}
-            <div x-show="filters" x-cloak class="fixed inset-0 z-40 bg-brand-ink/40 sm:hidden" x-transition.opacity x-on:click="filters = false"></div>
+            {{-- The phone sheet sits above the bottom nav (z-30) and the Mentor / Tanya dock (z-40). --}}
+            <div x-show="filters" x-cloak class="fixed inset-0 z-[55] bg-brand-ink/40 sm:hidden" x-transition.opacity x-on:click="filters = false"></div>
             <div
                 x-show="filters"
                 x-cloak
@@ -179,7 +181,7 @@
                 x-transition:leave="transition duration-150 ease-in"
                 x-transition:leave-start="opacity-100"
                 x-transition:leave-end="translate-y-4 opacity-0 sm:-translate-y-1"
-                class="fixed inset-x-0 bottom-0 z-50 max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-white p-5 pb-8 shadow-xl sm:absolute sm:inset-x-auto sm:top-[calc(100%+10px)] sm:right-0 sm:bottom-auto sm:w-[420px] sm:rounded-[22px] sm:border-2 sm:border-brand-line sm:pb-5"
+                class="fixed inset-x-0 bottom-0 z-[60] max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-white p-5 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-xl sm:absolute sm:z-50 sm:inset-x-auto sm:top-[calc(100%+10px)] sm:right-0 sm:bottom-auto sm:w-[420px] sm:rounded-[22px] sm:border-2 sm:border-brand-line sm:pb-5"
                 role="dialog"
                 aria-label="{{ __('Filter beasiswa') }}"
                 data-test="filter-panel"
