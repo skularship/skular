@@ -111,12 +111,15 @@ function inspectLayout({ isPhone, CLICKABLE }) {
         if (!top || a.contains(top) || top.contains(a) || floatingOf(top)) continue;
         const blocker = top.closest(CLICKABLE) || top;
         // Cards stacked on purpose (same data-test, e.g. stack-peek) and 1px skip links are not bugs.
-        if ((a.dataset.test && blocker.dataset?.test === a.dataset.test) || ra.width <= 2 || ra.height <= 2) continue;
+        // Visually hidden (sr-only uses clip-path) and peeking cards behind a stack are hidden on purpose.
+        const sa = getComputedStyle(a);
+        if ((a.dataset.test && blocker.dataset?.test === a.dataset.test) || /peek/.test(a.dataset.test || '') || ra.width <= 2 || ra.height <= 2 || sa.clipPath !== 'none' || sa.clip !== 'auto') continue;
         out.overlaps.push(`${label(a)} tertutup ${label(blocker)}`);
     }
     for (const a of clickable) {
         const ra = a.getBoundingClientRect();
-        if (isPhone && ra.bottom > 0 && ra.top < window.innerHeight && (ra.width < 32 || ra.height < 32) && a.tagName !== 'INPUT' && !a.matches('.sr-only, [class*="sr-only"]')) out.small.push(`${label(a)} ${Math.round(ra.width)}x${Math.round(ra.height)}`);
+        // WCAG 2.2 target size (24px); links inside a sentence (display inline) are exempt there too.
+        if (isPhone && ra.bottom > 0 && ra.top < window.innerHeight && (ra.width < 24 || ra.height < 24) && a.tagName !== 'INPUT' && getComputedStyle(a).display !== 'inline' && !a.matches('.sr-only, [class*="sr-only"]')) out.small.push(`${label(a)} ${Math.round(ra.width)}x${Math.round(ra.height)}`);
     }
 
     for (const el of document.querySelectorAll('h1,h2,h3,h4,p,span,button,a,label,td,th')) {
