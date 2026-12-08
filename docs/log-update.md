@@ -27,6 +27,14 @@ dengan goal Skular**.
 
 ---
 
+## V2.12.0 (2026-12-08)
+- [Insting Farhan, objektif 6] **Dasbor per peran** di `/admin`: tiga tampilan dengan tombol di atas (`?tampilan=`), default mengikuti role.
+  - **CEO** (Farhan): Ringkasan, *Langkah yang perlu diperbaiki dulu*, Peminat beasiswa, Perlu ditindak.
+  - **Teknis** (Rafi): *AI 24 jam terakhir* (Mentor AI gagal + persen, penilaian Try Out gagal, riset beasiswa gagal/macet), Teknis (error + sinkron), pembayaran.
+  - **Konten & QC** (Aqilah, Admin Product/Staff): Perlu ditindak, *Antrean QC* (tahapan & berkas dari AI belum dicek, aduan terbuka, beasiswa paling banyak dipilih dulu), langkah membingungkan, Kesehatan data.
+  - Goal/Value: tiap orang hanya melihat yang ia kerjakan; QC diarahkan ke beasiswa yang paling berdampak (KPI kesesuaian langkah >= 80%).
+  - Ukur dengan: antrean QC turun per minggu; AI gagal mendekati 0.
+
 ## V2.11.0 (2026-12-08)
 - [Insting Farhan, objektif 3] **Ukur tiap langkah Daftar**: buka lembar langkah, unduh Paket Daftar, dan klik *Situs resmi* tercatat sebagai event langkah (`step_events`, hanya id + kunci langkah, dedupe 30 menit); setiap malam 23:50 WIB `steps:snapshot` menyimpan per langkah: ada di jalan, selesai, sedang jadi Langkah hari ini, macet (> 7 hari), dibuka minggu ini, dan jawaban "Bingung".
   - Goal/Value: iterasi harian berbasis data; tim tahu langkah mana yang paling perlu diperbaiki (`StepAnalyticsServiceInterface::worstSteps()`).
