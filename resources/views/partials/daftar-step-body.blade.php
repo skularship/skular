@@ -1,5 +1,6 @@
 {{-- The body of one Daftar step, shared by both views (keputusan Farhan 2026-12-08): the "jalan" sheet and the "simpel"
-     dropdown. The work happens right here (Cek Kecocokan match, berkas checklist, Kirim, Catat Hasil); other steps
+     dropdown. The work happens right here (Cek Kecocokan match, berkas checklist, skor tes, Paket Daftar, Kirim, Catat
+     Hasil; P3 2026-12-08 added tes + Paket); esai and wawancara (long writing) keep their own page; other steps
      link to their own page. What the step gives and why it matters stay in the folded "Kenapa langkah ini penting?"
      (minimize by default: a step this simple needs no explanation up front).
      Needs from the parent: $leg, $is_locked, $own_steps, $primary, $scholarship, $match, $can_match, $path,
@@ -30,6 +31,18 @@
         <div class="mt-4"><livewire:track.berkas :application="$primary" lazy :key="'berkas-'.$primary->id" /></div>
     @elseif (in_array($leg['key'], ['kirim', 'hasil'], true) && $primary !== null)
         <div class="mt-4"><livewire:track.show :application="$primary" :part="$leg['key']" lazy :key="$leg['key'].'-'.$primary->id" /></div>
+    @elseif (in_array($leg['key'], ['tes', 'export'], true) && $primary !== null)
+        {{-- P3 2026-12-08 (objektif 1, minim pindah halaman): skor tes and Paket Daftar are done inside the sheet too. --}}
+        <div class="mt-4">
+            @if ($leg['key'] === 'tes')
+                <livewire:track.test :application="$primary" :inline="true" lazy :key="'tes-'.$primary->id" />
+            @else
+                <livewire:track.package :application="$primary" :inline="true" lazy :key="'export-'.$primary->id" />
+            @endif
+        </div>
+        <a href="{{ $leg['url'] }}" wire:navigate class="mt-3 inline-flex min-h-8 items-center gap-1.5 font-display text-xs font-extrabold text-zinc-500 hover:text-brand-teal-deep" data-test="sheet-fullscreen-{{ $leg['key'] }}">
+            <x-icons.app-icon name="arrows-pointing-out" class="size-4" />{{ __('Buka layar penuh') }}
+        </a>
     @endif
 
     {{-- Langkah v2 "Cek Kecocokan" (2026-12-07): the real match of this scholarship right in the
@@ -115,6 +128,16 @@
             default => $leg['progress'] > 0 ? __('Lanjutkan') : __('Mulai langkah ini'),
         } }}
     </x-actions.link-button>
+    @endif
+
+    {{-- P3 2026-12-08 (objektif 1, "Bantuan AI" satu titik per langkah): the Mentor AI opens knowing this step and this
+         scholarship's own stages (data-mentor-focus below, LiveMentorContextService::dashboard()). --}}
+    @if ($primary !== null && $leg['key'] !== 'pilih')
+        <div data-mentor-focus="langkah:{{ $leg['key'] }}" data-mentor-label="{{ $leg['title'] }}">
+            <button type="button" x-on:click="$dispatch('live-mentor-open')" class="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-brand-line bg-white px-4 py-2.5 font-display text-sm font-extrabold text-brand-ink transition hover:border-brand-teal" data-sfx="ai" data-test="step-ask-mentor-{{ $leg['key'] }}">
+                <x-icons.app-icon name="sparkles" class="size-4 text-brand-teal" />{{ __('Tanya Mentor AI soal langkah ini') }}
+            </button>
+        </div>
     @endif
 
     {{-- Feedback T1 (2026-12-08): one tap tells the team whether this step is clear. --}}

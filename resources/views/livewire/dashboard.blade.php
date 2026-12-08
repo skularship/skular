@@ -28,7 +28,7 @@
     $content_overrides = app(\App\Contracts\ContentOverrideServiceInterface::class);
     $leg_title = fn (array $leg): string => $content_overrides->get('ui:langkah.'.$leg['key'].'.title', (string) $leg['title']);
     // Steps done inside their sheet/dropdown; the others lead to a page of their own (esai, tes, wawancara, paket).
-    $inline_keys = ['syarat', 'berkas', 'lainnya', 'kirim', 'hasil'];
+    $inline_keys = ['syarat', 'berkas', 'tes', 'export', 'lainnya', 'kirim', 'hasil'];
 
     $node_class = [
         'done' => 'sk-grad-leaf text-white shadow-[0_6px_0_var(--color-leaf-ink)]',

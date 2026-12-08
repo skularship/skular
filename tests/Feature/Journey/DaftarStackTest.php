@@ -3,6 +3,8 @@
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Enums\EducationLevel;
 use App\Livewire\Dashboard;
+use App\Livewire\Track\Package;
+use App\Livewire\Track\Test;
 use App\Models\Scholarship;
 use App\Models\User;
 use Livewire\Livewire;
@@ -50,4 +52,23 @@ test('an open step sheet leads with a filled example and no teaser lock', functi
         ->assertSeeHtml('data-test="example-esai"')
         ->assertSee('Contoh hasil yang bagus')
         ->assertDontSee('Nanti hasilmu kira-kira begini');
+});
+
+test('skor tes and Paket Daftar are done inside their Daftar step sheet, with a full-screen link (P3)', function () {
+    $application = $this->mentee->scholarshipApplications()->where('scholarship_id', $this->scholarships[0]->id)->firstOrFail();
+
+    Livewire::actingAs($this->mentee)->test(Dashboard::class)
+        ->assertSeeHtml('data-test="sheet-fullscreen-export"')
+        ->assertDontSeeHtml('data-test="sheet-go-export"');
+
+    Livewire::actingAs($this->mentee)->test(Package::class, ['application' => $application, 'inline' => true])
+        ->assertSeeHtml('data-test="package-download"')
+        ->assertDontSeeHtml('data-test="package-print"')
+        ->assertDontSee('Kembali ke jalur');
+
+    Livewire::actingAs($this->mentee)->test(Test::class, ['application' => $application, 'inline' => true])
+        ->assertSeeHtml('data-test="test-score"')
+        ->set('score', 'IELTS 7.0')
+        ->call('save')
+        ->assertDispatched('daftar-refresh');
 });

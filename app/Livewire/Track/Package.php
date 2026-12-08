@@ -37,6 +37,13 @@ class Package extends Component
     public int $application_id = 0;
 
     /**
+     * Shown inside its Daftar step sheet (P3 2026-12-08, objektif 1): no back link, "Tandai sudah kirim" opens the Kirim
+     * step on the same page.
+     */
+    #[Locked]
+    public bool $inline = false;
+
+    /**
      * Open the package; other mentees' applications are 404.
      *
      * @param  ScholarshipApplication  $application  Route model.
@@ -58,6 +65,7 @@ class Package extends Component
 
         if ($application->exported_at === null) {
             $application->forceFill(['exported_at' => now()])->save();
+            $this->dispatch('daftar-refresh');
             $this->smallWin(__('Paketmu siap dibawa ke situs resmi!'));
         }
     }

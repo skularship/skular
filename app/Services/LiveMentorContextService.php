@@ -12,6 +12,7 @@ use App\Data\TryoutReviewItemData;
 use App\Models\Module;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
+use App\Models\ScholarshipStep;
 use App\Models\Tryout;
 use App\Models\TryoutAttempt;
 use App\Models\User;
@@ -67,7 +68,7 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
                 $route === 'scholarships.show' => $this->scholarship($params),
                 str_starts_with($route, 'jalur.') => $this->track($user, $route, $params),
                 str_starts_with($route, 'journey.') || $route === 'profile.self' => $this->journeyPage($route, $params),
-                $route === 'dashboard' => $this->dashboard($user),
+                $route === 'dashboard' => $this->dashboard($user, $focus),
                 $route === 'modules.show' => $this->module($params),
                 default => null,
             };
@@ -325,7 +326,7 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
      * The Daftar page: the path of the scholarship on the front card (Langkah v2), its steps in order with their state
      * and the step to do now, so the mentor answers about this mentee's own path, not a generic one. No names.
      */
-    private function dashboard(User $user): LiveMentorContextData
+    private function dashboard(User $user, ?string $focus = null): LiveMentorContextData
     {
         $applications = $user->scholarshipApplications()->with('scholarship')->get();
         $shown = $applications->firstWhere('is_primary', true) ?? $applications->sortBy('id')->first();
@@ -339,6 +340,22 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
         $head = $shown instanceof ScholarshipApplication
             ? 'Halaman Daftar: jalan persiapan beasiswa '.$shown->scholarship->scholarship_name.' ('.$applications->count().' beasiswa dipilih), urut tahapan seleksi aslinya. Bahan cerita (Kenali Diri) hanya alat bantu esai dan wawancara, bukan syarat.'
             : 'Halaman Daftar: mentee belum memilih beasiswa. Langkah pertama: pilih beasiswa di menu Beasiswa.';
+
+        // P3 2026-12-08: "Tanya Mentor AI soal langkah ini" marks the open step sheet (data-mentor-focus="langkah:{key}").
+        $step_key = $this->focusCode($focus, 'langkah');
+        $open_leg = $step_key === null ? null : collect([...$path['intro'], ...$path['shared'], ...$path['special']])->firstWhere('key', $step_key);
+
+        if (is_array($open_leg)) {
+            $own = $shown instanceof ScholarshipApplication
+                ? $shown->scholarship->steps()->get()->filter(fn (ScholarshipStep $step): bool => $step->pathKey() === $step_key)->map(fn (ScholarshipStep $step): string => '- '.$step->title.(filled($step->body) ? ': '.mb_substr((string) $step->body, 0, 300) : '').(filled($step->timing) ? ' ('.$step->timing.')' : ''))->implode("\n")
+                : '';
+            $head .= "\nMentee sedang membuka langkah \"".$this->legTitle($step_key).'" ('.($states[(string) ($open_leg['state'] ?? '')] ?? 'bisa dibuka').'). Isi langkah: '
+                .(string) config("journey.path.{$step_key}.inside", '').' Hasilnya: '.(string) config("journey.path.{$step_key}.result", '')
+                .($own !== '' ? "\nTahapan asli beasiswa ini di langkah tersebut:\n{$own}" : '')
+                ."\nJawab khusus untuk langkah ini.";
+
+            return new LiveMentorContextData('langkah', $this->legTitle($step_key), $head, 'dashboard');
+        }
 
         return new LiveMentorContextData('langkah', __('Daftar'), $head.($legs !== '' ? "\n{$legs}" : ''), 'dashboard');
     }

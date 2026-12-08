@@ -27,6 +27,13 @@ dengan goal Skular**.
 
 ---
 
+## V2.13.0 (2026-12-08)
+- [Insting Farhan, objektif 1] **Daftar makin satu layar**: *Siapkan Skor Bahasamu* dan *Ambil Paket Daftarmu* dikerjakan langsung di lembar langkahnya (isi skor, unduh .zip, "Tandai sudah kirim" membuka langkah Kirim di halaman yang sama); tautan kecil *Buka layar penuh* tetap ada (PDF hanya di layar penuh). Esai dan Latihan Wawancara tetap halaman sendiri karena menulis panjang butuh layar penuh.
+- [Insting Farhan, objektif 1 "Bantuan AI"] **Satu titik bantuan AI per langkah**: tombol *Tanya Mentor AI soal langkah ini* di setiap lembar; Mentor AI menerima langkah yang dibuka + tahapan asli beasiswa itu (`data-mentor-focus="langkah:{key}"`, `LiveMentorContextService::dashboard()`).
+  - Goal/Value: minim pindah halaman; bantuan selalu di tempat mentee sedang bingung.
+  - Lolos tes ChatGPT? Ya: Mentor tahu beasiswa pilihan, tahapan aslinya, dan posisi mentee di jalannya.
+  - Ukur dengan: event `open` per langkah vs kunjungan halaman `/jalur/*/tes|paket` (harus turun), pertanyaan Mentor dari Daftar.
+
 ## V2.12.0 (2026-12-08)
 - [Insting Farhan, objektif 6] **Dasbor per peran** di `/admin`: tiga tampilan dengan tombol di atas (`?tampilan=`), default mengikuti role.
   - **CEO** (Farhan): Ringkasan, *Langkah yang perlu diperbaiki dulu*, Peminat beasiswa, Perlu ditindak.

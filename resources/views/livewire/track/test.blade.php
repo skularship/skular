@@ -4,7 +4,8 @@
     $closing = $application->scholarship->closing_date;
 @endphp
 
-<div class="mx-auto w-full max-w-[760px] space-y-5">
+<div @class(['mx-auto w-full space-y-5', 'max-w-[760px]' => ! $inline]) data-test="track-test">
+    @unless ($inline)
     <x-ui.page-hero
         tone="leaf"
         :back="route('jalur.show', $application)"
@@ -15,6 +16,7 @@
     />
 
     <x-journey.why step="tes" />
+    @endunless
 
     <ol class="relative space-y-3 pl-8">
         @foreach ($plan as $index => $row)
@@ -41,7 +43,15 @@
         @endif
     </section>
 
-    {{-- Revisi 2026-12-06: the primary button guides. No score yet → practise in Latihan; score saved → next step. --}}
+    {{-- Revisi 2026-12-06: the primary button guides. No score yet → practise in Latihan; score saved → next step.
+         Inside the Daftar sheet (P3) only the practice link stays: the next step is right below on the same page. --}}
+    @if ($inline)
+        @unless ($saved)
+            <a href="{{ route('practice.index') }}" wire:navigate class="inline-flex min-h-8 items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="test-practice">
+                <x-icons.app-icon name="pencil-square" class="size-4" />{{ __('Belum punya skor? Latihan dulu') }}
+            </a>
+        @endunless
+    @else
     <x-ui.cta-bar>
         @if ($saved)
             <x-actions.link-button size="lg" class="flex-1" icon-trailing="arrow-right" :href="route('jalur.show', $application)" wire:navigate data-test="test-next">{{ __('Lanjut ke langkah berikutnya') }}</x-actions.link-button>
@@ -49,4 +59,5 @@
             <x-actions.link-button size="lg" class="flex-1" icon="pencil-square" :href="route('practice.index')" wire:navigate data-test="test-practice">{{ __('Belum punya skor? Latihan dulu') }}</x-actions.link-button>
         @endif
     </x-ui.cta-bar>
+    @endif
 </div>

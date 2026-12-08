@@ -13,15 +13,17 @@
     ]));
 @endphp
 
-<div class="sk-package mx-auto w-full max-w-[920px] space-y-5" x-data="{
+<div @class(['sk-package mx-auto w-full space-y-5', 'max-w-[920px]' => ! $inline]) data-test="track-package" x-data="{
     copied: null,
     copy(text, key) {
         navigator.clipboard?.writeText(text).then(() => { this.copied = key; setTimeout(() => this.copied = null, 1800); $wire.markExported(); });
     },
 }">
+    @unless ($inline)
     <a href="{{ route('jalur.show', $application) }}" wire:navigate class="inline-flex min-h-7 w-fit items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline print:hidden" data-sfx="back">
         <x-icons.app-icon name="arrow-left" class="size-4" />{{ __('Kembali ke jalur') }}
     </a>
+    @endunless
 
     {{-- Hero: the package as a ticket + the three ways to take it. --}}
     <section class="sk-grad-leaf relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_6px_0_var(--color-leaf-ink)] sm:p-7" data-test="package-hero">
@@ -30,15 +32,18 @@
         <h1 class="relative mt-1 text-2xl leading-tight font-black sm:text-3xl">{{ $scholarship->scholarship_name }}</h1>
         <p class="relative mt-1 text-sm text-white/85">{{ __('Semua hasilmu, siap tempel ke formulir pendaftarannya.') }}</p>
 
-        <div class="relative mt-5 grid grid-cols-[1fr_auto] gap-2 print:hidden">
+        <div @class(['relative mt-5 grid gap-2 print:hidden', 'grid-cols-[1fr_auto]' => ! $inline])>
             <button type="button" wire:click="download" wire:loading.attr="disabled" wire:target="download" class="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-3 py-3 font-display text-sm font-black text-leaf-ink hover:bg-white/90 disabled:opacity-70" data-sfx="upload" data-test="package-download">
                 <x-icons.app-icon name="arrow-down-tray" class="size-5" />
                 <span wire:loading.remove wire:target="download">{{ __('Unduh semua (.zip)') }}</span>
                 <span wire:loading wire:target="download">{{ __('Menyiapkan...') }}</span>
             </button>
+            {{-- Printing from the Daftar sheet would print the whole page: PDF stays on the full-screen package. --}}
+            @unless ($inline)
             <button type="button" x-on:click="$wire.markExported(); window.print()" class="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white/15 px-3 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-print">
                 <x-icons.app-icon name="printer" class="size-5" /><span class="hidden sm:inline">{{ __('Simpan PDF') }}</span><span class="sm:hidden">{{ __('PDF') }}</span>
             </button>
+            @endunless
         </div>
         <p class="relative mt-2 text-xs text-white/80 print:hidden">{{ __('Isinya: semua berkas yang kamu lampirkan + esai dan ringkasanmu.') }}</p>
     </section>
@@ -140,7 +145,7 @@
     <section class="sk-card border-2 border-brand-line bg-white p-5 print:hidden" data-test="package-next">
         <div class="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
             @if ($scholarship->link)
-                <a href="{{ $scholarship->link }}" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-2xl bg-honey-soft p-4 hover:-translate-y-0.5 transition" data-sfx="next" data-test="package-official">
+                <a href="{{ route('scholarships.official', $scholarship) }}" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-2xl bg-honey-soft p-4 hover:-translate-y-0.5 transition" data-sfx="next" data-test="package-official">
                     <span class="sk-grad-dawn grid size-11 shrink-0 place-items-center rounded-2xl text-brand-ink"><x-icons.app-icon name="paper-airplane" class="size-5" /></span>
                     <span><span class="block font-display text-sm font-black text-brand-ink">{{ __('Daftar di situs resmi') }}</span><span class="block text-xs text-zinc-600">{{ __('Tempel paketmu di sana') }}</span></span>
                 </a>
@@ -151,7 +156,7 @@
                 </div>
             @endif
             <x-icons.app-icon name="arrow-right" class="mx-auto size-6 rotate-90 text-zinc-300 sm:rotate-0" />
-            <a href="{{ route('jalur.show', $application) }}" wire:navigate class="flex items-center gap-3 rounded-2xl bg-leaf-soft p-4 hover:-translate-y-0.5 transition" data-sfx="next">
+            <a href="{{ route('jalur.show', $application) }}" @if ($inline) x-on:click.prevent="$dispatch('open-step', 'kirim')" @else wire:navigate @endif class="flex items-center gap-3 rounded-2xl bg-leaf-soft p-4 hover:-translate-y-0.5 transition" data-sfx="next" data-test="package-mark-sent">
                 <span class="sk-grad-leaf grid size-11 shrink-0 place-items-center rounded-2xl text-white"><x-icons.app-icon name="check-badge" class="size-5" /></span>
                 <span><span class="block font-display text-sm font-black text-brand-ink">{{ __('Tandai sudah kirim') }}</span><span class="block text-xs text-zinc-600">{{ __('Lalu catat hasil tiap tahap') }}</span></span>
             </a>

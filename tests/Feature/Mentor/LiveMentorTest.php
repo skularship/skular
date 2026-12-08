@@ -17,6 +17,7 @@ use App\Models\LiveMentorFeedback;
 use App\Models\LiveMentorMessage;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
+use App\Models\ScholarshipStep;
 use App\Models\Subscription;
 use App\Models\Tryout;
 use App\Models\User;
@@ -234,4 +235,20 @@ test('on Daftar the mentor sees this mentee path in order, not a generic one (La
         ->toContain('kerjakan sekarang')
         ->toContain('Cek Kecocokanmu')
         ->not->toContain($mentee->email);
+});
+
+test('asking about one open Daftar step gives the mentor that step and the scholarship own stage (P3)', function () {
+    $mentee = User::factory()->profiled()->create();
+    $scholarship = Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Fokus Uji']);
+    ScholarshipApplication::factory()->primary()->create(['user_id' => $mentee->id, 'scholarship_id' => $scholarship->id]);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'wawancara', 'title' => 'Wawancara panel', 'body' => 'Tiga juri, 20 menit.', 'source' => 'team']);
+
+    $context = app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'dashboard', [], 'langkah:wawancara');
+
+    expect($context->label)->not->toBe('Daftar')
+        ->and($context->text)->toContain('sedang membuka langkah')
+        ->toContain('Tiga juri, 20 menit.');
+
+    // A focus that is not a path key falls back to the whole path.
+    expect(app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'dashboard', [], 'langkah:<script>')->label)->toBe('Daftar');
 });

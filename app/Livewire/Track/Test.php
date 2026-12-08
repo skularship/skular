@@ -36,6 +36,12 @@ class Test extends Component
     public string $score = '';
 
     /**
+     * Shown inside its Daftar step sheet (P3 2026-12-08, objektif 1): no page hero, no bottom bar.
+     */
+    #[Locked]
+    public bool $inline = false;
+
+    /**
      * Open the plan.
      *
      * @param  ScholarshipApplication  $application  Route model.
@@ -72,6 +78,7 @@ class Test extends Component
         }
 
         $this->dispatch('sfx', name: 'success');
+        $this->dispatch('daftar-refresh');
         $this->smallWin(__('Skor tesmu tercatat!'));
     }
 
