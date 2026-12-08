@@ -27,6 +27,24 @@ dengan goal Skular**.
 
 ---
 
+## V2.9.0 (2026-12-08)
+- [Insting Farhan] Langkah di Daftar mengikuti **urutan asli seleksi**: berkas, esai, dan skor bahasa disiapkan sebelum kirim; **wawancara, tes seleksi (TPA/psikotes), dan LGD tampil setelah "Kirim Pendaftaranmu"** di bawah pembatas "Setelah kamu kirim", lalu ditutup **Catat Hasil Seleksi**. AI riset menandai tiap tahap sebelum/sesudah kirim (`after_submit`), tim bisa mengoreksi di admin ("Terjadi kapan?").
+  - Goal/Value: tepat ("SISTEM KITA HARUS JELI BANGET"): mentee tidak lagi disuruh latihan wawancara sebelum berkasnya terkirim.
+  - Lolos tes ChatGPT? Ya: urutan dibaca dari booklet/panduan resmi tiap beasiswa, disimpan, dan dipakai semua mentee.
+  - Ukur dengan: jumlah *Bingung* di langkah Wawancara/Tahap Lainnya, laporan "urutan salah" di *Tanya / lapor*.
+- [Insting Farhan] **Riset beasiswa mendalam sekali per beasiswa**: riset malam tidak lagi mengulang beasiswa yang sama tiap malam. Tiap beasiswa diriset sekali secara maksimal (lebih banyak halaman, **booklet/panduan PDF resmi dibaca**, waktu AI lebih panjang), maksimal 2 percobaan bila gagal; `--all` untuk riset ulang sengaja.
+  - Goal/Value: data lebih lengkap dengan biaya AI lebih kecil per bulan (sekali per beasiswa, bukan tiap malam).
+  - Biaya: ±1x panggilan AI besar per beasiswa (booklet menambah ±3 ribu token). Server butuh `pdftotext` (paket `poppler-utils`); tanpa itu booklet dilewati, riset tetap jalan.
+  - Ukur dengan: kartu Kesehatan data (kelengkapan syarat & tahapan), saldo OpenRouter per minggu.
+- [Insting Farhan] **Setiap data hasil AI punya sumber**: tiap tahap seleksi dan tiap syarat (IPK, usia, jurusan, kampus, provinsi, tanggal) menyimpan tautan + kutipan sumbernya. Info beasiswa menampilkan "Sumber syarat ini" (lipatan) dan "Sumber: situs" di tiap tahapan; yang tidak ketemu di sumber ditulis "Info umum, cek ulang di situs resmi".
+  - Goal/Value: kepercayaan: kalau datanya salah, jelas bersandar ke sumber mana, dan mentee bisa cek sendiri.
+- [Insting Farhan] **Dua tampilan Daftar dengan saklar di atas**: **Jalan** (default, gaya Duolingo: node zigzag, awan "Setelah kamu kirim", tap node membuka lembar langkah) dan **Simpel** (dropdown bernomor V2.8.0). Isi tiap langkah sama dan terintegrasi (centang berkas, kirim, catat hasil langsung di lembarnya). Pilihan disimpan per mentee (`users.daftar_view`, jumlah ganti `daftar_view_switches`) dan setiap kunjungan Daftar mencatat tampilannya (`page_views.variant`) untuk melihat mana yang lebih diminati.
+  - Ukur dengan: porsi mentee per tampilan, completion rate langkah per tampilan (tabel `page_views.variant` + funnel).
+- [Insting Farhan] "Hasilnya" dan contoh hasil tiap langkah tidak lagi tampil terbuka: digabung ke lipatan **"Kenapa langkah ini penting?"** (minimize by default).
+- [Insting Farhan] **Centang berkas memberi pilihan**: "Sudah kusimpan sendiri" atau **"Taruh di Skular"** (unggah langsung ke Setoran Berkas dari lembar berkas, atau pakai berkas yang sudah pernah disimpan, supaya daftar beasiswa berikutnya tinggal pakai). Taruh di Skular = Pro (non-Pro melihat ajakan Pro). Pilihannya tercatat (`checklist_items.kept_in`).
+  - Goal/Value: banyak beasiswa lebih cepat (berkas dipakai ulang) + alasan nyata upgrade Pro.
+  - Ukur dengan: rasio "sendiri" vs "skular", klik "Lihat Pro" dari lembar berkas, unggahan Setoran Berkas per minggu.
+
 ## V2.8.0 (2026-12-08)
 - [Insting Farhan] Beasiswa jadi 2 halaman inti: **Info beasiswa** (halaman detail, landing page tiap beasiswa: info umum, syarat, tahapan, berkas yang ditemukan AI, video materi) dan **Langkah** (menu Daftar). Daftar tidak lagi berupa jalan Duolingo + pop-up, tapi daftar dropdown bernomor: Cek Kecocokanmu, lalu tahapan seleksi dimulai dari seleksi administrasi (centang berkas langsung di dropdown), esai/tes/wawancara sesuai urutan asli, Paket Daftar, dan Kirim & catat hasil (juga langsung di dropdown). `/jalur/{id}` dan `/jalur/{id}/berkas` hanya mengalihkan ke dropdown-nya; centang berkas di halaman detail dipindah ke Daftar.
   - Goal/Value: mudah dipakai, "simpel aja but sure": dari 3 kali pindah halaman (jalur → berkas → detail#checklist) jadi 0 untuk syarat, berkas, tahap lain, dan kirim. Hanya esai, tes, wawancara, dan Paket Daftar yang punya halaman sendiri karena butuh sistem sendiri.
