@@ -1,7 +1,7 @@
 {{-- Try Out intro (App\Livewire\Tryout\Show): subtest cards, mode choice (Latihan / Ujian), device checklist,
      disclaimer and the start button. Resumes an attempt in progress.
      Data: tryout (with sections), active_attempt, latest_completed, blocked_reason, modes. --}}
-<div class="mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-[1fr_22rem]">
+<div class="mx-auto grid grid-cols-1 w-full max-w-6xl gap-6 lg:grid-cols-[1fr_22rem]">
     <div class="flex flex-col gap-6">
         <a href="{{ route('tryout.index') }}" wire:navigate class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-zinc-500 hover:text-brand-teal">
             <x-icons.app-icon name="arrow-left" class="size-4" />

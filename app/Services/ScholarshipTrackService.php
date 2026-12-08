@@ -298,8 +298,8 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             }
 
             // Only the special documents this scholarship asks for.
-            if (($row['step'] ?? null) === 'esai' && ! $scholarship->requires_essay
-                || ($row['step'] ?? null) === 'tes' && ! $scholarship->requires_language_test) {
+            // Keputusan Farhan 2026-12-08: the written stages decide (no essay for KIP-K unless a source says so).
+            if (in_array($row['step'] ?? null, ['esai', 'tes'], true) && ! ($needs ??= $scholarship->selectionNeeds())[$row['step']]) {
                 continue;
             }
 

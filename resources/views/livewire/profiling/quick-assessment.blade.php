@@ -18,7 +18,7 @@
     aria-labelledby="quick-assessment-heading"
 >
 
-    <div class="relative mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
+    <div class="relative mx-auto grid grid-cols-1 w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
         <div class="lg:sticky lg:top-24">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-gold px-3 py-1 font-display text-xs font-bold text-brand-ink">
                 <x-icons.app-icon name="bolt" class="size-3.5" />

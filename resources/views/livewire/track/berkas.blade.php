@@ -63,7 +63,7 @@
                     @if ($asks_place)
                         {{-- Where is this berkas kept? Own device, or Skular (Setoran Berkas) so the next scholarship reuses it. --}}
                         <div x-cloak x-show="choose" x-transition.opacity class="mt-3 space-y-2" data-test="berkas-choice">
-                            <div class="grid gap-2 sm:grid-cols-2">
+                            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                 <button type="button" wire:click="keepOwn({{ $item['item_id'] }})" data-sfx="none" class="flex items-center gap-2 rounded-xl border-2 border-brand-line bg-white px-3 py-2.5 text-left font-display text-sm font-bold text-brand-ink transition hover:border-leaf/50 hover:bg-brand-cream" data-test="keep-own">
                                     <x-icons.app-icon name="device-phone-mobile" class="size-5 text-leaf" />{{ __('Sudah kusimpan sendiri') }}
                                 </button>

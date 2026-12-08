@@ -256,7 +256,8 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
             $scholarship->maximum_age ? 'Usia maksimal: '.$scholarship->maximum_age.' tahun' : null,
             $scholarship->sktm_require ? 'Meminta SKTM.' : null,
             $scholarship->opening_date || $scholarship->closing_date ? 'Pendaftaran: '.($scholarship->opening_date?->translatedFormat('j F Y') ?? '?').' sampai '.($scholarship->closing_date?->translatedFormat('j F Y') ?? '?') : null,
-            'Seleksi meminta: '.implode(', ', array_filter([$scholarship->requires_essay ? 'esai/motlet' : null, $scholarship->requires_interview ? 'wawancara' : null, $scholarship->requires_language_test ? 'skor tes bahasa' : null])),
+            // Keputusan Farhan 2026-12-08: the written, sourced stages, never the default-on flags.
+            'Seleksi meminta: '.(implode(', ', array_filter([($needs = $scholarship->selectionNeeds())['esai'] ? 'esai/motlet' : null, $needs['wawancara'] ? 'wawancara' : null, $needs['tes'] ? 'skor tes bahasa' : null])) ?: 'belum dicek tim, cek situs resmi'),
             $documents !== '' ? 'Berkas yang biasa diminta: '.$documents : null,
             $scholarship->key_benefits ? 'Keunggulan: '.implode('; ', array_slice($scholarship->key_benefits, 0, 5)) : null,
             $scholarship->values_sought ? 'Nilai yang dicari: '.implode('; ', array_slice($scholarship->values_sought, 0, 5)) : null,

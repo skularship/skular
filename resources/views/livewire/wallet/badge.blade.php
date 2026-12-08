@@ -36,12 +36,12 @@
     x-on:skular:mission.window="if ($el.offsetParent !== null) $wire.report($event.detail)"
 >
     <button type="button" x-on:click="panel = ! panel; if (panel) $wire.open()"
-        class="relative flex h-10 items-center gap-2.5 rounded-xl border border-brand-line bg-white px-3 font-display text-sm font-black text-brand-ink transition hover:bg-brand-cream"
+        class="relative flex h-10 items-center gap-2.5 rounded-xl border border-brand-line bg-white px-3 font-display max-[400px]:gap-1.5 max-[400px]:px-2 text-sm font-black text-brand-ink transition hover:bg-brand-cream"
         aria-label="{{ __(':d Diamond, :x EXP. Buka misi harian', ['d' => $summary['diamonds'], 'x' => $summary['xp']]) }}"
         x-bind:aria-expanded="panel ? 'true' : 'false'" data-sfx="select" data-test="wallet-badge-button">
         <span class="flex items-center gap-1"><x-icons.diamond class="size-5" :glint="false" /><span class="num" data-test="wallet-diamonds">{{ number_format($summary['diamonds'], 0, ',', '.') }}</span></span>
-        <span class="h-4 w-px bg-brand-line" aria-hidden="true"></span>
-        <span class="flex items-center gap-1"><x-icons.app-icon name="bolt" variant="s" class="size-4 text-brand-orange" /><span class="num" data-test="wallet-xp">{{ number_format($summary['xp'], 0, ',', '.') }}</span><span class="hidden text-xs text-zinc-500 sm:inline">EXP</span></span>
+        <span class="h-4 w-px bg-brand-line max-[359px]:hidden" aria-hidden="true"></span>
+        <span class="flex items-center gap-1 max-[359px]:hidden"><x-icons.app-icon name="bolt" variant="s" class="size-4 text-brand-orange" /><span class="num" data-test="wallet-xp">{{ number_format($summary['xp'], 0, ',', '.') }}</span><span class="hidden text-xs text-zinc-500 sm:inline">EXP</span></span>
         @if ($summary['claimable'] > 0)
             <span class="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-coral font-display text-[0.6875rem] font-black text-white ring-2 ring-white" data-test="wallet-claimable">{{ $summary['claimable'] }}</span>
         @endif

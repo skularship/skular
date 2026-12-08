@@ -3,7 +3,7 @@
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
     <x-ui.page-hero tone="leaf" :title="__('Latihan')" :sub="__('Pilih satu, kerjain sampai selesai.')" />
 
-    <ul class="grid gap-4 sm:grid-cols-2" data-tour="practice-cards">
+    <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2" data-tour="practice-cards">
         @foreach ($cards as $card)
             <li wire:key="practice-{{ $card['key'] }}" x-reveal:up="{{ $loop->index }}">
                 @php $tag = $card['url'] ? 'a' : 'div'; @endphp

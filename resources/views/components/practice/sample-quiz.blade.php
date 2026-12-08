@@ -25,7 +25,7 @@
         <p x-show="q.context" x-cloak class="rounded-2xl bg-brand-cream/70 px-4 py-3 text-[0.9375rem] leading-relaxed text-zinc-700" x-text="q.context"></p>
         <p class="font-display text-base font-extrabold text-brand-ink" x-text="q.question"></p>
 
-        <div class="grid gap-2 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <template x-for="(option, i) in q.options" :key="at + '-' + i">
                 <button
                     type="button"

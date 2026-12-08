@@ -54,6 +54,7 @@ use App\Contracts\ModuleOutlineServiceInterface;
 use App\Contracts\ModuleReadinessServiceInterface;
 use App\Contracts\NoticeServiceInterface;
 use App\Contracts\OriginalityCheckerInterface;
+use App\Contracts\PackageExportServiceInterface;
 use App\Contracts\PaymentGatewayInterface;
 use App\Contracts\PaymentWebhookServiceInterface;
 use App\Contracts\PracticeSubmissionServiceInterface;
@@ -158,6 +159,7 @@ use App\Services\ModuleOutlineService;
 use App\Services\ModuleReadinessService;
 use App\Services\NoticeService;
 use App\Services\OriginalityChecker;
+use App\Services\PackageExportService;
 use App\Services\PaymentWebhookService;
 use App\Services\PracticeSubmissionService;
 use App\Services\PremiumShowcaseService;
@@ -485,6 +487,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(DataHomeServiceInterface::class, DataHomeService::class);
         $this->app->bind(OriginalityCheckerInterface::class, OriginalityChecker::class);
         $this->app->bind(ScholarshipTrackServiceInterface::class, ScholarshipTrackService::class);
+        $this->app->bind(PackageExportServiceInterface::class, PackageExportService::class);
         $this->app->bind(XpServiceInterface::class, XpService::class);
 
         // Diamond Skular: daily missions and the Diamond shop (revisi 2026-12-08).

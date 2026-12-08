@@ -1,11 +1,18 @@
 {{-- "Daftar lagi tanpa nulis ulang" (revisi 2026-12-06 malam): what carries over to the next scholarship (left, ticked)
-     and what is left to fill (right), joined by a looping arrow, plus the button to pick another scholarship. --}}
-<section {{ $attributes->class(['sk-card border-2 border-dashed border-brand-teal/40 bg-white p-5']) }} data-test="reuse-card">
-    <p class="flex items-center gap-2 font-display text-base font-black text-brand-ink">
-        <x-icons.app-icon name="arrow-path" class="size-5 text-brand-teal" />{{ __('Daftar lagi ke beasiswa lain? Nggak mulai dari nol.') }}
-    </p>
+     and what is left to fill (right), joined by a looping arrow, plus the button to pick another scholarship.
+     Prop bare: no card and title (used inside a fold). --}}
+@props(['bare' => false])
 
-    <div class="mt-4 grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+<section {{ $attributes->class(['sk-card border-2 border-dashed border-brand-teal/40 bg-white p-5' => ! $bare]) }} data-test="reuse-card">
+    @if ($bare)
+        <p class="text-sm text-zinc-600">{{ __('Nggak mulai dari nol.') }}</p>
+    @else
+        <p class="flex items-center gap-2 font-display text-base font-black text-brand-ink">
+            <x-icons.app-icon name="arrow-path" class="size-5 text-brand-teal" />{{ __('Daftar lagi ke beasiswa lain? Nggak mulai dari nol.') }}
+        </p>
+    @endif
+
+    <div @class(['grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]', 'mt-4' => ! $bare, 'mt-3' => $bare])>
         <div class="rounded-2xl bg-leaf-soft/70 p-4">
             <p class="font-display text-xs font-extrabold text-leaf-ink">{{ __('Udah siap, kepakai lagi') }}</p>
             <ul class="mt-2 flex flex-wrap gap-1.5">

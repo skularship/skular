@@ -1,4 +1,50 @@
 {
+  "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-opsz-normal.woff2": {
+    "file": "assets/inter-cyrillic-ext-opsz-normal-CfYZpDVp.woff2",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-opsz-normal.woff2"
+  },
+  "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-cyrillic-opsz-normal.woff2": {
+    "file": "assets/inter-cyrillic-opsz-normal-BFQXbQ-f.woff2",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-cyrillic-opsz-normal.woff2"
+  },
+  "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-greek-ext-opsz-normal.woff2": {
+    "file": "assets/inter-greek-ext-opsz-normal-BmPQvyvo.woff2",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-greek-ext-opsz-normal.woff2"
+  },
+  "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-greek-opsz-normal.woff2": {
+    "file": "assets/inter-greek-opsz-normal-BM0NlUE_.woff2",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-greek-opsz-normal.woff2"
+  },
+  "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-latin-ext-opsz-normal.woff2": {
+    "file": "assets/inter-latin-ext-opsz-normal-DpK-iCPk.woff2",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-latin-ext-opsz-normal.woff2"
+  },
+  "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2": {
+    "file": "assets/inter-latin-opsz-normal-BwkfbSeq.woff2",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2"
+  },
+  "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-vietnamese-opsz-normal.woff2": {
+    "file": "assets/inter-vietnamese-opsz-normal-Ci9T9ieq.woff2",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/@fontsource-variable/inter/files/inter-vietnamese-opsz-normal.woff2"
+  },
+  "../../../../Users/farhanarraziq/skular/node_modules/pdfjs-dist/build/pdf.mjs": {
+    "file": "assets/pdf-B2V-lmXZ.js",
+    "name": "pdf",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/pdfjs-dist/build/pdf.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "../../../../Users/farhanarraziq/skular/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?worker": {
+    "file": "assets/pdf.worker.min-CLijz5Ze.js",
+    "name": "pdf.worker.min",
+    "src": "../../../../Users/farhanarraziq/skular/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?worker",
+    "isDynamicEntry": true,
+    "assets": [
+      "assets/pdf.worker.min-BGDxK_8e.js"
+    ]
+  },
   "_fonts-DZ_J4XQ4.css": {
     "file": "assets/fonts-DZ_J4XQ4.css",
     "src": "_fonts-DZ_J4XQ4.css"
@@ -155,54 +201,8 @@
     "file": "assets/rubik-700-normal-KHOtubUA.woff",
     "src": "_rubik-700-normal-KHOtubUA.woff"
   },
-  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-opsz-normal.woff2": {
-    "file": "assets/inter-cyrillic-ext-opsz-normal-CfYZpDVp.woff2",
-    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-opsz-normal.woff2"
-  },
-  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-opsz-normal.woff2": {
-    "file": "assets/inter-cyrillic-opsz-normal-BFQXbQ-f.woff2",
-    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-opsz-normal.woff2"
-  },
-  "node_modules/@fontsource-variable/inter/files/inter-greek-ext-opsz-normal.woff2": {
-    "file": "assets/inter-greek-ext-opsz-normal-BmPQvyvo.woff2",
-    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-ext-opsz-normal.woff2"
-  },
-  "node_modules/@fontsource-variable/inter/files/inter-greek-opsz-normal.woff2": {
-    "file": "assets/inter-greek-opsz-normal-BM0NlUE_.woff2",
-    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-opsz-normal.woff2"
-  },
-  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-opsz-normal.woff2": {
-    "file": "assets/inter-latin-ext-opsz-normal-DpK-iCPk.woff2",
-    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-opsz-normal.woff2"
-  },
-  "node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2": {
-    "file": "assets/inter-latin-opsz-normal-BwkfbSeq.woff2",
-    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2"
-  },
-  "node_modules/@fontsource-variable/inter/files/inter-vietnamese-opsz-normal.woff2": {
-    "file": "assets/inter-vietnamese-opsz-normal-Ci9T9ieq.woff2",
-    "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-opsz-normal.woff2"
-  },
-  "node_modules/pdfjs-dist/build/pdf.mjs": {
-    "file": "assets/pdf-B2V-lmXZ.js",
-    "name": "pdf",
-    "src": "node_modules/pdfjs-dist/build/pdf.mjs",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.js"
-    ]
-  },
-  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs?worker": {
-    "file": "assets/pdf.worker.min-CLijz5Ze.js",
-    "name": "pdf.worker.min",
-    "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs?worker",
-    "isDynamicEntry": true,
-    "assets": [
-      "assets/pdf.worker.min-BGDxK_8e.js"
-    ]
-  },
   "resources/css/app.css": {
-    "file": "assets/app-Bt789rpT.css",
+    "file": "assets/app-BAzliC0r.css",
     "name": "app",
     "names": [
       "app.css"
@@ -234,8 +234,8 @@
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
-      "node_modules/pdfjs-dist/build/pdf.mjs",
-      "node_modules/pdfjs-dist/build/pdf.worker.min.mjs?worker"
+      "../../../../Users/farhanarraziq/skular/node_modules/pdfjs-dist/build/pdf.mjs",
+      "../../../../Users/farhanarraziq/skular/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?worker"
     ]
   },
   "resources/js/passkeys.js": {

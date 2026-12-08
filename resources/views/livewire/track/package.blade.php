@@ -1,7 +1,8 @@
 {{-- Paket Daftar (App\Livewire\Track\Package), revisi 2026-12-06 malam: step "Export hasilnya" of the how-it-works
      flow. Readiness tiles, then each part ready to copy (esai, benang merah/arah, berkas, skor, cerita jagoan), three
-     export buttons (salin semua, unduh .txt, simpan PDF via print), the two last moves (situs resmi → tandai kirim)
-     and "Daftar lagi" showing what carries over to the next scholarship. Visual first, one line per idea. --}}
+     export buttons (unduh semua .zip = berkas yang dilampirkan + esai + ringkasan, simpan PDF via print; revisi
+     2026-12-08: "Salin semua" removed, berkas are files), the two last moves (situs resmi → tandai kirim) and
+     "Daftar lagi" folded by default. Visual first, one line per idea. --}}
 @php
     $berkas_total = count($berkas);
     $tiles = array_values(array_filter([
@@ -29,18 +30,17 @@
         <h1 class="relative mt-1 text-2xl leading-tight font-black sm:text-3xl">{{ $scholarship->scholarship_name }}</h1>
         <p class="relative mt-1 text-sm text-white/85">{{ __('Semua hasilmu, siap tempel ke formulir pendaftarannya.') }}</p>
 
-        <div class="relative mt-5 grid grid-cols-3 gap-2 print:hidden">
-            <button type="button" x-on:click="copy(@js($plain), 'all')" class="flex flex-col items-center gap-1 rounded-2xl bg-white/15 px-2 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-copy-all">
-                <x-icons.app-icon name="clipboard-document" class="size-6" />
-                <span x-text="copied === 'all' ? @js(__('Tersalin!')) : @js(__('Salin semua'))"></span>
+        <div class="relative mt-5 grid grid-cols-[1fr_auto] gap-2 print:hidden">
+            <button type="button" wire:click="download" wire:loading.attr="disabled" wire:target="download" class="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-3 py-3 font-display text-sm font-black text-leaf-ink hover:bg-white/90 disabled:opacity-70" data-sfx="upload" data-test="package-download">
+                <x-icons.app-icon name="arrow-down-tray" class="size-5" />
+                <span wire:loading.remove wire:target="download">{{ __('Unduh semua (.zip)') }}</span>
+                <span wire:loading wire:target="download">{{ __('Menyiapkan...') }}</span>
             </button>
-            <button type="button" wire:click="download" class="flex flex-col items-center gap-1 rounded-2xl bg-white/15 px-2 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="upload" data-test="package-download">
-                <x-icons.app-icon name="arrow-down-tray" class="size-6" />{{ __('Unduh') }}
-            </button>
-            <button type="button" x-on:click="$wire.markExported(); window.print()" class="flex flex-col items-center gap-1 rounded-2xl bg-white/15 px-2 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-print">
-                <x-icons.app-icon name="printer" class="size-6" />{{ __('Simpan PDF') }}
+            <button type="button" x-on:click="$wire.markExported(); window.print()" class="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white/15 px-3 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-print">
+                <x-icons.app-icon name="printer" class="size-5" /><span class="hidden sm:inline">{{ __('Simpan PDF') }}</span><span class="sm:hidden">{{ __('PDF') }}</span>
             </button>
         </div>
+        <p class="relative mt-2 text-xs text-white/80 print:hidden">{{ __('Isinya: semua berkas yang kamu lampirkan + esai dan ringkasanmu.') }}</p>
     </section>
 
     {{-- Readiness at a glance. --}}
@@ -84,7 +84,7 @@
     @endif
 
     @if ($benang_merah !== '' || $arah !== '')
-        <section class="grid gap-3 sm:grid-cols-2" data-test="package-story">
+        <section class="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0" data-test="package-story">
             @foreach ([['key' => 'bm', 'icon' => 'light-bulb', 'title' => __('Benang merah'), 'text' => $benang_merah], ['key' => 'arah', 'icon' => 'flag', 'title' => __('Arahmu'), 'text' => $arah]] as $piece)
                 @continue($piece['text'] === '')
                 <div class="sk-card border border-brand-line bg-white p-4">
@@ -101,7 +101,7 @@
         </section>
     @endif
 
-    <div class="grid gap-3 sm:grid-cols-2">
+    <div class="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
         <section class="sk-card border border-brand-line bg-white p-4" data-test="package-berkas">
             <div class="flex items-center justify-between">
                 <h2 class="flex items-center gap-1.5 font-display text-base font-black text-brand-ink"><x-icons.app-icon name="document-text" class="size-5 text-brand-teal" />{{ __('Berkas') }}</h2>
@@ -109,7 +109,7 @@
             </div>
             <ul class="mt-3 flex flex-wrap gap-1.5">
                 @forelse ($berkas as $item)
-                    <li @class(['inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-display text-xs font-bold', 'bg-leaf-soft text-leaf-ink' => $item['status'] === 'siap', 'bg-brand-cream text-zinc-500' => $item['status'] !== 'siap'])>
+                    <li @class(['inline-flex max-w-full items-center gap-1 rounded-full px-2.5 py-1 font-display text-xs font-bold break-words', 'bg-leaf-soft text-leaf-ink' => $item['status'] === 'siap', 'bg-brand-cream text-zinc-500' => $item['status'] !== 'siap'])>
                         <x-icons.app-icon :name="$item['status'] === 'siap' ? 'check' : 'minus'" class="size-3.5" />{{ $item['label'] }}
                     </li>
                 @empty
@@ -124,7 +124,7 @@
                 @forelse ($champions as $index => $story)
                     <li class="flex items-center gap-2 text-sm text-brand-ink">
                         <span class="num grid size-6 shrink-0 place-items-center rounded-full bg-honey-soft font-display text-xs font-black text-honey-ink">{{ $index + 1 }}</span>
-                        <span class="truncate"><span class="font-bold">{{ $story['name'] }}</span> · {{ $story['role'] }} · {{ $story['year'] }}</span>
+                        <span class="min-w-0 truncate"><span class="font-bold">{{ $story['name'] }}</span> · {{ $story['role'] }} · {{ $story['year'] }}</span>
                     </li>
                 @empty
                     <li><a href="{{ route('journey.index') }}" wire:navigate class="text-sm font-bold text-brand-teal-deep hover:underline">{{ __('Pilih jagoanmu dulu') }}</a></li>
@@ -138,7 +138,7 @@
 
     {{-- The last two moves, as a mini flow. --}}
     <section class="sk-card border-2 border-brand-line bg-white p-5 print:hidden" data-test="package-next">
-        <div class="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+        <div class="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
             @if ($scholarship->link)
                 <a href="{{ $scholarship->link }}" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-2xl bg-honey-soft p-4 hover:-translate-y-0.5 transition" data-sfx="next" data-test="package-official">
                     <span class="sk-grad-dawn grid size-11 shrink-0 place-items-center rounded-2xl text-brand-ink"><x-icons.app-icon name="paper-airplane" class="size-5" /></span>
@@ -158,7 +158,10 @@
         </div>
     </section>
 
-    <x-guide.reuse class="print:hidden" />
+    {{-- Keputusan Farhan 2026-12-08: folded by default. --}}
+    <x-ui.fold :title="__('Daftar lagi ke beasiswa lain?')" icon="arrow-path" tone="ocean" class="print:hidden" data-test="reuse-fold">
+        <x-guide.reuse bare />
+    </x-ui.fold>
 
     <x-ui.disclaimer :text="__('Skular tidak berafiliasi dengan penyelenggara. Pendaftaran tetap di situs resminya.')" align="start" />
 </div>

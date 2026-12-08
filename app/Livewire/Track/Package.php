@@ -4,6 +4,7 @@ namespace App\Livewire\Track;
 
 use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\JourneyServiceInterface;
+use App\Contracts\PackageExportServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\ScholarshipApplication;
@@ -18,7 +19,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Paket Daftar (/jalur/{application}/paket, revisi 2026-12-06 malam, "export hasilnya"): everything the mentee made
- * for one scholarship on one page, ready to copy into the official form, download as text or save as PDF (print).
+ * for one scholarship on one page: each part ready to copy, everything as one .zip (uploaded berkas + texts), or
+ * saved as PDF (print).
  * Also shows what carries over to the next scholarship. Only the mentee's own data; the essay text only when the
  * essay is open for them (plans.*.essay), otherwise a lock with the way to open it.
  */
@@ -59,17 +61,26 @@ class Package extends Component
     }
 
     /**
-     * Download the package as a plain text file (the mentee's own words only).
+     * Download the package as one .zip (keputusan Farhan 2026-12-08): every file the mentee attached to this
+     * scholarship's berkas, plus the essay and a summary made with Skular. Only the mentee's own data.
      */
-    public function download(): StreamedResponse
+    public function download(PackageExportServiceInterface $export): StreamedResponse
     {
         $this->markExported();
-        $text = $this->plainText();
-        $name = 'paket-daftar-'.Str::slug($this->application()->scholarship->scholarship_name).'.txt';
+        $data = $this->package();
+        $texts = ['Ringkasan paket.txt' => $this->plainText()];
 
-        return response()->streamDownload(function () use ($text): void {
-            echo $text;
-        }, $name, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        if ($data['needs_essay'] && $data['essay'] !== '') {
+            $texts['Esai.txt'] = $data['essay']."\n";
+        }
+
+        $zip = $export->zip($this->application(), $texts);
+        $name = 'paket-daftar-'.Str::slug($data['scholarship']->scholarship_name).'.zip';
+
+        return response()->streamDownload(function () use ($zip): void {
+            readfile($zip['path']);
+            @unlink($zip['path']);
+        }, $name, ['Content-Type' => 'application/zip']);
     }
 
     /**
@@ -109,18 +120,20 @@ class Package extends Component
             : implode("\n\n", array_column($blocks, 'body'));
 
         $berkas = $tracks->berkas($application, $snapshot->profile_complete);
+        $needs = $scholarship->selectionNeeds();
 
         return [
             'application' => $application,
             'scholarship' => $scholarship,
-            'needs_essay' => $scholarship->requires_essay,
+            // Keputusan Farhan 2026-12-08 (Esai di KIP-K): the written stages decide, not the default-on flags.
+            'needs_essay' => $needs['esai'],
             'essay_open' => $essay_open,
             'essay' => $essay_open ? $essay : '',
             'essay_words' => $essay === '' ? 0 : str_word_count(preg_replace('/[^\pL\pN\s]/u', ' ', $essay) ?? ''),
             'berkas' => $berkas,
             'berkas_ready' => count(array_filter($berkas, fn (array $item): bool => $item['status'] === 'siap')),
             'test_score' => $application->test_score,
-            'needs_test' => $scholarship->requires_language_test,
+            'needs_test' => $needs['tes'],
             'champions' => $snapshot->champions->map(fn ($experience): array => [
                 'name' => (string) $experience->name,
                 'role' => (string) $experience->role,
@@ -140,6 +153,7 @@ class Package extends Component
         $data = $this->package();
         $lines = [
             'PAKET DAFTAR: '.$data['scholarship']->scholarship_name,
+            'File berkas yang sudah kamu lampirkan ada di folder Berkas.',
             'Dibuat di Skular. Daftar tetap lewat situs resmi'.($data['scholarship']->link ? ': '.$data['scholarship']->link : '.'),
             '',
         ];

@@ -80,7 +80,7 @@
             data-test="tryout-empty"
         />
     @else
-        <div class="grid gap-5 md:grid-cols-2" data-test="tryout-list">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2" data-test="tryout-list">
             @foreach ($cards as $card)
                 @php
                     $tryout = $card['tryout'];

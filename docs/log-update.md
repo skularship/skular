@@ -27,12 +27,41 @@ dengan goal Skular**.
 
 ---
 
-## V2.9.1 (2026-12-08)
+## V2.10.3 (2026-12-08)
 - [Keputusan Farhan, opsi B] *Taruh di Skular* gratis untuk 3 berkas pertama akun Gratis; selebihnya Pro. Memakai ulang berkas yang sudah tersimpan selalu gratis.
   - Goal/Value: mentee Gratis merasakan enaknya "setor sekali, beasiswa berikutnya tinggal pakai" sebelum diajak ke Pro (uang + retensi).
   - Lolos tes ChatGPT? Ya: ChatGPT tidak menyimpan berkas mentee dan tidak memasangnya ke checklist tiap beasiswa.
   - Ukur dengan: jumlah mentee Gratis yang menyimpan 3 berkas, lalu klik *Lihat Pro* dari lembar berkas; biaya penyimpanan (maks 5 MB per berkas).
   - Jatah bisa diubah tim di Pengaturan Situs (Toko & Diamond, *Setoran Berkas akun Gratis*, pengaturan uang). Kebijakan Privasi 1.10, Syarat & Ketentuan 1.4, Kebijakan Pengembalian Dana 1.1 ikut diperbarui (mentee menyetujui ulang).
+
+## V2.10.2 (2026-12-08)
+- [Feedback Farhan] **Responsif HP**: crawler QA dulu buta karena `<main>` memakai `overflow-x: clip` (konten yang keluar layar terpotong diam-diam, halaman tidak pernah bisa digeser), hanya mengecek tombol (bukan teks yang saling menimpa), tidak membuka lipatan, dan hanya di 390px.
+  - Crawler (`tests/Qa/crawl.mjs`) kini mengecek konten yang keluar layar walau terpotong, teks menimpa teks, isi lipatan/dropdown yang dibuka, layar `hp-kecil` 360px, dan animasi dimatikan saat cek.
+  - Temuan utama: pilihan **Ukuran tampilan Besar** (115%) di HP 360px membuat header (Diamond, XP, lonceng, avatar) melebar di **semua halaman**. Besar kini 103% di layar < 400px; header dan badge Diamond merapat, XP disembunyikan di layar < 360px.
+  - Grid yang hanya punya kolom di layar lebar diberi `grid-cols-1` di HP (35 tempat) agar konten panjang tidak mendorong lebar kolom; kolom samping Daftar, Paket Daftar, label "Setelah kamu kirim", dan toolbar cari Beasiswa (cari di baris sendiri di HP sempit) diperbaiki.
+  - Hasil crawl lokal (138 halaman x 3 layar): ukuran Besar 73 melebar menjadi 0; sisa temuan hanya pop-up desktop yang memang menimpa.
+  - Ukur dengan: crawl staging dengan akun uji di tiap ukuran tampilan sebelum rilis.
+
+## V2.10.1 (2026-12-08)
+- [Feedback Farhan] **Paket Daftar**: "Salin semua" diganti **Unduh semua (.zip)**: folder `Berkas/` berisi semua file yang dilampirkan untuk beasiswa itu (urut checklist), plus `Esai.txt` dan `Ringkasan paket.txt`. Simpan PDF tetap ada; salin per bagian tetap ada.
+- [Feedback Farhan] "Daftar lagi ke beasiswa lain" di Paket Daftar terlipat dulu.
+- [Audit info salah] Semua pembaca flag `requires_*` (Paket Daftar, Game Kuis Beasiswa, Mentor AI, Rumah Data, checklist berkas khusus, Toko) kini memakai tahapan tertulis yang sama (`selectionNeeds()`). Game hanya membuat soal tahapan untuk beasiswa "Sudah dipelajari", jadi tidak ada lagi "mitos" yang diajarkan dari data tebakan.
+
+## V2.10.0 (2026-12-08)
+- [Feedback Farhan] Info berkas dan tahapan dari AI sekarang **ketat**: hanya yang tertulis di sumber resmi (kutipan dicek server) yang tampil. Kasus pemicu: tahapan BU menyuruh unggah SKTM/KIP dan menulis IPK 3.25 tanpa sumber.
+  - Berkas/tahapan tanpa kutipan sumber dibuang (bukan lagi "lazim diminta"); kalimat di keterangan/kebutuhan tahap yang menyebut berkas atau angka yang tidak ada di sumber dihapus otomatis; SKTM, IPK, usia, jurusan, kampus, provinsi, dan tanggal hanya diisi bila ada kutipannya.
+  - Agent cadangan (tahapan dari pengetahuan umum) dimatikan, bisa dinyalakan lewat `AI_SCHOLARSHIP_ANALYSIS_FALLBACK`.
+  - **Verifikasi bertahap:** admin menandai tiap berkas "Sudah dicek tim" dan tiap tahapan "Sudah dicek tim" (melihat kutipan sumber). Berkas terverifikasi tidak pernah diubah AI; satu tahapan terverifikasi mengunci semua tahapan beasiswa itu dari AI. Mentee melihat tanda "Dicek tim".
+  - Data lama dibersihkan sekali saat deploy (`scholarships:strict-cleanup`, lewat migration) lalu diriset ulang ketat pada riset malam berikutnya.
+  - Goal/Value: data terverifikasi tim = moat; info salah merusak kepercayaan.
+  - Lolos tes ChatGPT? Ya: AI biasa menebak berkas; Skular hanya menampilkan yang ada kutipan sumbernya dan yang dicek tim.
+  - Ukur dengan: jumlah aduan info beasiswa per minggu, % berkas/tahapan "Dicek tim", kartu Kesehatan data.
+  - Catatan biaya: riset ulang malam memakai kuota OpenRouter untuk setiap beasiswa yang dibersihkan.
+- [Feedback Farhan] Analisa bottleneck info salah (TPA dan CV di BU, Esai di KIP-K), tiga lubang ditutup:
+  1. **Flag tahapan default "ya"**: beasiswa yang tahapannya belum tertulis otomatis dapat Esai, Skor Bahasa, Wawancara. Sekarang flag hanya dipakai untuk beasiswa "Sudah dipelajari"; selain itu tahapan hanya dari yang tertulis bersumber. AI tidak lagi mengisi flag; tag syarat AI hanya disimpan bila istilahnya ada di sumber.
+  2. **Kutipan longgar**: dulu kutipan dianggap ketemu bila 75% katanya ada di mana saja di halaman (kutipan karangan lolos). Sekarang kutipan harus persis (tanpa tanda baca), kutipan tahap harus menyebut jenis tahap itu (tes/esai/wawancara), dan nama tes seleksi di judul (TPA, psikotes, LGD, dll.) harus tertulis di sumber.
+  3. **Prompt memancing**: contoh "TPA, TBS" di instruksi AI dihapus.
+  - Data lama yang lolos lewat kutipan longgar ikut dibersihkan (migration `2026_12_19_130000`).
 
 ## V2.9.0 (2026-12-08)
 - [Insting Farhan] Langkah di Daftar mengikuti **urutan asli seleksi**: berkas, esai, dan skor bahasa disiapkan sebelum kirim; **wawancara, tes seleksi (TPA/psikotes), dan LGD tampil setelah "Kirim Pendaftaranmu"** di bawah pembatas "Setelah kamu kirim", lalu ditutup **Catat Hasil Seleksi**. AI riset menandai tiap tahap sebelum/sesudah kirim (`after_submit`), tim bisa mengoreksi di admin ("Terjadi kapan?").

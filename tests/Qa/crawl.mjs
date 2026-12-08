@@ -36,7 +36,12 @@ const SEEDS = [
 // Jangan pernah dibuka crawler: keluar akun, unduhan, aksi yang mengubah data, runner tes (memulai sesi).
 const SKIP = [/\/logout/, /\/unduh/, /\/proof/, /\/kalender/, /\/sesi\//, /\/baru$/, /\/game\/arena/, /\/admin/, /\/berkas$/, /\.(pdf|zip|ics|png|jpg)$/];
 
-const VIEWPORTS = { hp: { width: 390, height: 844, isMobile: true, hasTouch: true }, desktop: { width: 1366, height: 800 } };
+// Revisi 2026-12-08: + hp-kecil (360px, the most common Android width), where most cut-off text was reported.
+const VIEWPORTS = {
+    'hp-kecil': { width: 360, height: 740, isMobile: true, hasTouch: true },
+    hp: { width: 390, height: 844, isMobile: true, hasTouch: true },
+    desktop: { width: 1366, height: 800 },
+};
 
 const issues = [];
 const pages = [];
@@ -90,11 +95,68 @@ function inspectLayout({ isPhone, CLICKABLE }) {
         out.overflow = wide.slice(0, 5).map((el) => `${label(el)} kanan=${Math.round(el.getBoundingClientRect().right)}px`);
     }
 
+    // Revisi 2026-12-08: <main> uses overflow-x: clip, so content wider than the screen is silently cut instead of
+    // scrolling sideways (the page check above never saw it). Content counts as cut when it leaves the screen and
+    // no component clips or scrolls it on purpose; decoration (aria-hidden) and floating layers are ignored.
+    const decorative = (el) => el.closest('[aria-hidden="true"], [data-float-dock], .sr-only') !== null;
+    const handled = (el) => {
+        for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+            const st = getComputedStyle(p);
+            if (['fixed', 'sticky'].includes(st.position)) return true;
+            if (['auto', 'scroll'].includes(st.overflowX)) return true;
+            if (p.matches('main, [data-page-root]')) return false;
+            if (['hidden', 'clip'].includes(st.overflowX) && p.getBoundingClientRect().right <= vw + 1 && p.getBoundingClientRect().left >= -1) return true;
+        }
+        return false;
+    };
+    const cut = [...document.querySelectorAll('main *')].filter((el) => {
+        if (!visible(el) || decorative(el) || getComputedStyle(el).position === 'fixed') return false;
+        const r = el.getBoundingClientRect();
+        return (r.right > vw + 2 || r.left < -2) && !handled(el);
+    });
+    // Only the outermost cut element per branch, so one wide card is one line.
+    out.overflow.push(...cut.filter((el) => !cut.some((o) => o !== el && o.contains(el))).slice(0, 6)
+        .map((el) => `${label(el)} keluar layar (kiri=${Math.round(el.getBoundingClientRect().left)}, kanan=${Math.round(el.getBoundingClientRect().right)}, layar=${vw})`));
+
+    // Revisi 2026-12-08: text on top of text (two leaves of text whose boxes cross), not only covered buttons.
+    // Layers that sit on top on purpose (floating bars, popovers such as the bell panel) are not in-flow text.
+    const layered = (el) => {
+        for (let p = el; p && p !== document.body; p = p.parentElement) {
+            const st = getComputedStyle(p);
+            if (['fixed', 'sticky'].includes(st.position) || (st.position === 'absolute' && Number(st.zIndex) >= 10)) return true;
+        }
+        return false;
+    };
+    const texts = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main label, main a, main button, main span')]
+        .filter((el) => visible(el) && !decorative(el) && el.innerText.trim() !== '' && ![...el.children].some((c) => c.innerText?.trim()) && !layered(el));
+    const boxes = texts.map((el) => [el, el.getBoundingClientRect()]).filter(([, r]) => r.top < document.documentElement.scrollHeight);
+    for (let i = 0; i < boxes.length && out.overlaps.length < 10; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+            const [a, ra] = boxes[i];
+            const [b, rb] = boxes[j];
+            const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+            const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+            if (w > 6 && h > 6 && !a.contains(b) && !b.contains(a)) {
+                out.overlaps.push(`teks ${label(a)} menimpa ${label(b)}`);
+                break;
+            }
+        }
+    }
+
     const clickable = [...document.querySelectorAll(CLICKABLE)].filter(visible);
     const floatingOf = (el) => {
         for (let p = el; p && p !== document.body; p = p.parentElement) {
             const pos = getComputedStyle(p).position;
             if (pos === 'fixed' || pos === 'sticky') return p;
+        }
+        return null;
+    };
+
+    // An open popover (bell panel, menus) covers the page on purpose.
+    const popoverOf = (el) => {
+        for (let p = el; p && p !== document.body; p = p.parentElement) {
+            const st = getComputedStyle(p);
+            if (st.position === 'absolute' && Number(st.zIndex) >= 10) return p;
         }
         return null;
     };
@@ -108,7 +170,7 @@ function inspectLayout({ isPhone, CLICKABLE }) {
         const cy = ra.top + ra.height / 2;
         if (cy < 0 || cy > window.innerHeight || cx < 0 || cx > vw) continue;
         const top = document.elementFromPoint(cx, cy);
-        if (!top || a.contains(top) || top.contains(a) || floatingOf(top)) continue;
+        if (!top || a.contains(top) || top.contains(a) || floatingOf(top) || popoverOf(top)) continue;
         const blocker = top.closest(CLICKABLE) || top;
         // Cards stacked on purpose (same data-test, e.g. stack-peek) and 1px skip links are not bugs.
         // Visually hidden (sr-only uses clip-path) and peeking cards behind a stack are hidden on purpose.
@@ -187,7 +249,7 @@ async function check(context, viewportName, url) {
     await page.waitForTimeout(700);
 
     const finalPath = new URL(page.url()).pathname;
-    const layout = status && status < 400 ? await page.evaluate(inspectLayout, { isPhone: viewportName === 'hp', CLICKABLE }).catch((e) => {
+    const layout = status && status < 400 ? await page.evaluate(inspectLayout, { isPhone: viewportName !== 'desktop', CLICKABLE }).catch((e) => {
         note(url, viewportName, 'error', `crawler: ${String(e).slice(0, 120)}`);
 
         return null;
@@ -197,6 +259,29 @@ async function check(context, viewportName, url) {
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)).catch(() => {});
         await page.waitForTimeout(600);
         layout.overlaps.push(...(await page.evaluate(inspectBottom, CLICKABLE).catch((e) => [`crawler: ${String(e).slice(0, 120)}`])));
+    }
+    // Revisi 2026-12-08: open what is folded (lipatan, Daftar step dropdowns, details) and look again, since most
+    // reported overlaps were inside opened panels.
+    if (layout) {
+        await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
+        const opened = await page.evaluate(() => {
+            let n = 0;
+            for (const el of document.querySelectorAll('main [aria-expanded="false"], main details:not([open]) > summary')) {
+                if (n >= 15 || el.closest('nav, header, [data-float-dock]') || el.matches('[data-sfx="none"], [aria-haspopup]')) continue;
+                el.click();
+                n++;
+            }
+            return n;
+        }).catch(() => 0);
+        if (opened > 0) {
+            await page.waitForTimeout(700);
+            const again = await page.evaluate(inspectLayout, { isPhone: viewportName !== 'desktop', CLICKABLE }).catch(() => null);
+            if (again) {
+                const seen = new Set([...layout.overflow, ...layout.overlaps]);
+                layout.overflow.push(...again.overflow.filter((d) => !seen.has(d)).map((d) => `(dibuka) ${d}`));
+                layout.overlaps.push(...again.overlaps.filter((d) => !seen.has(d)).map((d) => `(dibuka) ${d}`));
+            }
+        }
     }
     const links = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href'))).catch(() => []);
 
@@ -235,6 +320,8 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
         isMobile: viewport.isMobile ?? false,
         hasTouch: viewport.hasTouch ?? false,
         deviceScaleFactor: 1,
+        // Reveal animations (motion.js) are off, so nothing is caught halfway through sliding in.
+        reducedMotion: 'reduce',
         extraHTTPHeaders: TOKEN ? { 'X-Skular-QA': TOKEN } : {},
     });
     if (EMAIL) await login(context);

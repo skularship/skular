@@ -331,7 +331,7 @@
                 </a>
             </header>
 
-            <div class="grid items-center gap-9 lg:grid-cols-2 lg:gap-14">
+            <div class="grid grid-cols-1 items-center gap-9 lg:grid-cols-2 lg:gap-14">
                 {{-- 2. Illustration + 3. oversized 404 --}}
                 <div class="sk404-rise mx-auto w-full max-w-md lg:order-2 lg:max-w-none" style="--d: 160ms">
                     <div class="sk404-stage">

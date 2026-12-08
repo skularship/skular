@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -15,6 +16,16 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // The first production run failed on MySQL after the table was created (auto unique index name > 64 chars),
+        // leaving an empty, unrecorded table. Drop it only when empty so the migration can run again safely.
+        if (Schema::hasTable('step_feedbacks')) {
+            if (DB::table('step_feedbacks')->exists()) {
+                return;
+            }
+
+            Schema::drop('step_feedbacks');
+        }
+
         Schema::create('step_feedbacks', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
@@ -23,8 +34,8 @@ return new class extends Migration
             $table->string('verdict', 16);
             $table->timestamps();
 
-            $table->unique(['user_id', 'scholarship_application_id', 'step_key']);
-            $table->index(['step_key', 'verdict', 'updated_at']);
+            $table->unique(['user_id', 'scholarship_application_id', 'step_key'], 'step_feedbacks_user_app_step_unique');
+            $table->index(['step_key', 'verdict', 'updated_at'], 'step_feedbacks_step_verdict_idx');
         });
     }
 

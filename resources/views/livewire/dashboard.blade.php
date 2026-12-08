@@ -38,7 +38,7 @@
     ];
 @endphp
 
-<div class="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+<div class="mx-auto grid w-full max-w-5xl grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
     <div class="min-w-0">
         {{-- Phones: the stats sit on top, like Duolingo's top bar. --}}
         <div class="mb-4 flex flex-wrap items-center gap-2 lg:hidden" data-test="daftar-stats-mobile">
@@ -254,7 +254,7 @@
     </div>
 
     {{-- Side column: small, glanceable cards only. --}}
-    <aside class="flex flex-col gap-4 lg:sticky lg:top-8 lg:self-start">
+    <aside class="flex min-w-0 flex-col gap-4 lg:sticky lg:top-8 lg:self-start">
         <div class="hidden flex-wrap items-center gap-2 lg:flex" data-test="daftar-stats">
             @include('partials.daftar-stats', ['journey' => $journey])
         </div>

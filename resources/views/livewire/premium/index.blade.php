@@ -108,7 +108,7 @@
         'rounded-[28px] py-8 sm:py-10' => $in_app,
         'pt-10 pb-12 sm:pt-14 lg:pb-16' => ! $in_app,
     ]) data-tour="premium-hero">
-        <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-12 lg:gap-y-12">
+        <div class="mx-auto grid grid-cols-1 w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-12 lg:gap-y-12">
             {{-- Hero: headline, promises and the logo illustration --}}
             <div class="lg:col-start-1 lg:row-start-1">
                 @guest

@@ -240,7 +240,7 @@
                                     data-test="brainstorm-text"
                                 ></textarea>
                             @else
-                                <div class="grid gap-2 sm:grid-cols-2">
+                                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                     @foreach ($question['options'] as $option)
                                         <label class="block cursor-pointer">
                                             <input

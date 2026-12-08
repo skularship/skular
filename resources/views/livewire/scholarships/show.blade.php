@@ -336,7 +336,7 @@
                     <x-ui.pill :variant="$tier_variant" icon="sparkles" class="sk-congrats-target" x-ref="tier">{{ $match->tier->label() }}</x-ui.pill>
                 </div>
 
-                <ul class="grid gap-2 sm:grid-cols-2">
+                <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     @foreach ($match->reasons as $reason)
                         <li class="flex items-start gap-2 rounded-2xl bg-zinc-50 px-4 py-3 text-sm">
                             <x-icons.app-icon
@@ -562,6 +562,9 @@
                                     @endif
                                     <p x-cloak x-show="example" x-transition.opacity class="mt-2 rounded-xl bg-honey-soft/60 px-3 py-2 text-sm text-zinc-700">{{ $document['example'] }}</p>
                                     <p x-cloak x-show="source" x-transition.opacity class="mt-2 rounded-xl bg-zinc-50 px-3 py-2 text-xs text-zinc-600">
+                                        @if (($document['verified'] ?? false) || $research_status === 'admin')
+                                            <span class="font-bold text-leaf-ink" data-test="document-verified">{{ __('Dicek tim Skular.') }}</span>
+                                        @endif
                                         @if (filled($document['source_url']))
                                             {{ __('Ketemu di sumber resmi penyelenggara.') }}
                                             @if (filled($document['source_quote'] ?? null))

@@ -38,7 +38,7 @@ function fakeResearch(): array
         'stages' => [
             ['kind' => 'berkas', 'title' => 'Seleksi administrasi', 'needs' => 'Berkas dicek lengkap atau belum.', 'example' => 'Semua berkas PDF rapi.', 'timing' => '', 'source_id' => 'S1', 'source_quote' => 'Berkas: transkrip.'],
             ['kind' => 'wawancara', 'title' => 'Wawancara', 'needs' => 'Panel menggali motivasimu.', 'example' => 'Cerita STAR dua menit.', 'timing' => 'Setelah administrasi', 'source_id' => 'umum', 'source_quote' => ''],
-            ['kind' => 'aneh', 'title' => 'Pengumuman', 'needs' => '', 'example' => '', 'timing' => '', 'source_id' => 'umum', 'source_quote' => ''],
+            ['kind' => 'aneh', 'title' => 'Pengumuman', 'needs' => '', 'example' => '', 'timing' => '', 'source_id' => 'S1', 'source_quote' => 'Berkas: transkrip.'],
         ],
         'files' => [
             ['title' => 'Guidebook 2027', 'url' => 'https://93.184.215.14/files/guidebook.pdf', 'kind' => 'guidebook'],
@@ -58,7 +58,7 @@ beforeEach(function () {
     ]);
 });
 
-test('the research keeps every berkas, links the ones found in a source, and keeps only real file links', function () {
+test('the research keeps only berkas found in a source, and keeps only real file links', function () {
     ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
     $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
 
@@ -66,16 +66,16 @@ test('the research keeps every berkas, links the ones found in a source, and kee
 
     $scholarship->refresh();
 
-    // Revisi 2026-12-05 malam (lenient): "Surat rekomendasi" has no quote but is still shown, as common for this kind.
-    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Transkrip nilai', 'Surat rekomendasi'])
+    // Keputusan Farhan 2026-12-08 (strict): "Surat rekomendasi" has no quote, so it is never shown.
+    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Transkrip nilai'])
         ->and($scholarship->research_documents[0]['source_url'])->toBe('https://93.184.215.14/beasiswa')
-        ->and($scholarship->research_documents[1]['source_url'])->toBeNull()
+        ->and($scholarship->research_documents[0]['verified'])->toBeFalse()
         ->and($scholarship->research_status)->toBe('done')
         ->and(array_column($scholarship->research_files ?? [], 'url'))->toBe(['https://93.184.215.14/files/guidebook.pdf'])
         ->and($scholarship->researched_at)->not->toBeNull();
 });
 
-test('a quote is traced to the source it is really in, exactly or by most of its words, and linked pages are read too', function () {
+test('a quote is traced to the source it is really in, only word for word, and linked pages are read too', function () {
     $research = fakeResearch();
     $research['documents'][0]['source_quote'] = 'Wajib transkrip legalisir rektor';
     $research['documents'][1]['source_id'] = 'S2';
@@ -88,13 +88,10 @@ test('a quote is traced to the source it is really in, exactly or by most of its
     $scholarship->refresh();
     $by_name = collect($scholarship->research_documents)->keyBy('name');
 
-    // Sourced documents come first; the made-up quote stays in the list but without a source.
-    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Surat rekomendasi', 'Rekomendasi dosen', 'Transkrip nilai'])
+    // Made-up and reworded quotes ("Unggahlah ...", the loose 75%-of-words match, TPA in BU) are dropped.
+    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Surat rekomendasi'])
         ->and($by_name['Surat rekomendasi']['source_url'])->toBe('https://93.184.215.14/persyaratan')
         ->and($by_name['Surat rekomendasi']['source_quote'])->toBe('surat rekomendasi dari dosen pembimbing')
-        ->and($by_name['Rekomendasi dosen']['source_url'])->toBe('https://93.184.215.14/persyaratan')
-        ->and($by_name['Rekomendasi dosen']['source_quote'])->toBeNull()
-        ->and($by_name['Transkrip nilai']['source_url'])->toBeNull()
         ->and(array_column($scholarship->research_sources, 'url'))->toContain('https://93.184.215.14/persyaratan');
 
     ScholarshipResearchAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<sumber id="S2"'));
@@ -113,8 +110,7 @@ test('a real quote about something else never marks a berkas as found in the sou
     app(ScholarshipResearchServiceInterface::class)->research($scholarship);
     $by_name = collect($scholarship->refresh()->research_documents)->keyBy('name');
 
-    expect($by_name['Transkrip nilai']['source_url'])->toBeNull()
-        ->and($by_name['Transkrip nilai']['source_quote'])->toBeNull()
+    expect($by_name->has('Transkrip nilai'))->toBeFalse()
         ->and($by_name['Surat rekomendasi']['source_url'])->toBe('https://93.184.215.14/persyaratan');
 });
 
@@ -128,9 +124,10 @@ test('the selection stages become the special steps straight away, without a sec
     $scholarship->refresh();
     $steps = $scholarship->steps()->get();
 
-    expect($steps->pluck('title')->all())->toBe(['Seleksi administrasi', 'Wawancara', 'Pengumuman'])
+    // The interview has no quote in any source, so it is not a stage of this scholarship (strict, 2026-12-08).
+    expect($steps->pluck('title')->all())->toBe(['Seleksi administrasi', 'Pengumuman'])
         ->and($steps[0]->body)->toBe('Berkas dicek lengkap atau belum.')
-        ->and($steps[2]->kind->value)->toBe('lainnya')
+        ->and($steps[1]->kind->value)->toBe('lainnya')
         ->and($steps->pluck('source')->unique()->all())->toBe([ScholarshipStep::SOURCE_AI])
         ->and($scholarship->research_stages[0]['source_url'])->toBe('https://93.184.215.14/beasiswa')
         ->and($scholarship->analysis_status)->toBe('done')
@@ -307,4 +304,107 @@ test('a scholarship without a checklist yet may be refreshed again after one day
     $scholarship->update(['researched_at' => now()->subDay()->subMinute()]);
 
     expect($research->canRefresh($scholarship->fresh(), $mentee))->toBeTrue();
+});
+
+test('a stage sentence naming a berkas or a number no source states is dropped, like SKTM for BU', function () {
+    // Keputusan Farhan 2026-12-08: the live run told BU applicants to upload SKTM/KIP and claimed IPK 3.25.
+    $research = fakeResearch();
+    $research['stages'][0]['needs'] = 'Unggah surat rekomendasi, SKTM/KIP, dan transkrip. Pastikan IPK minimal 3.25. Berkas dicek lengkap.';
+    $research['documents'][] = ['name' => 'SKTM', 'detail' => '', 'required' => true, 'example' => '', 'source_id' => 'S1', 'source_quote' => 'Wajib melampirkan SKTM dari kelurahan'];
+    $research['sktm_required'] = true;
+    $research['field_sources'] = [['field' => 'sktm_required', 'source_id' => 'umum', 'source_quote' => '']];
+    ScholarshipResearchAgent::fake([$research])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa', 'sktm_require' => false]);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+    $scholarship->refresh();
+
+    expect($scholarship->steps()->first()->body)->toBe('Berkas dicek lengkap.')
+        ->and(array_column($scholarship->research_documents, 'name'))->not->toContain('SKTM')
+        ->and($scholarship->sktm_require)->toBeFalse();
+});
+
+test('a berkas or stage the team verified is locked from the AI, the rest may still be refreshed', function () {
+    ScholarshipResearchAgent::fake([fakeResearch()])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa']);
+    $scholarship->forceFill([
+        'research_documents' => [
+            ['key' => 'abc', 'name' => 'Transkrip nilai', 'detail' => 'Versi tim.', 'required' => true, 'example' => null, 'source_url' => null, 'source_quote' => null, 'verified' => true],
+            ['key' => 'old', 'name' => 'Tebakan AI', 'detail' => null, 'required' => true, 'example' => null, 'source_url' => null, 'source_quote' => null, 'verified' => false],
+        ],
+        'research_status' => 'done',
+    ])->saveQuietly();
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'berkas', 'title' => 'Tahap dicek tim', 'source' => ScholarshipStep::SOURCE_AI, 'verified_at' => now()]);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship, force: true);
+    $scholarship->refresh();
+
+    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Transkrip nilai'])
+        ->and($scholarship->research_documents[0]['detail'])->toBe('Versi tim.')
+        ->and($scholarship->steps()->pluck('title')->all())->toBe(['Tahap dicek tim']);
+});
+
+test('the admin checklist is the team\'s only once every row is verified', function () {
+    $scholarship = Scholarship::factory()->infoOnly()->create(['research_status' => 'done']);
+
+    $scholarship->update(['research_documents' => [
+        ['key' => 'abc', 'name' => 'Transkrip nilai', 'verified' => true],
+        ['key' => 'def', 'name' => 'Surat rekomendasi', 'verified' => false],
+    ]]);
+
+    expect($scholarship->refresh()->research_status)->toBe('done');
+
+    // A row the team adds itself (no key) is verified.
+    $scholarship->update(['research_documents' => [
+        ['key' => 'abc', 'name' => 'Transkrip nilai', 'verified' => true],
+        ['name' => 'Paspor'],
+    ]]);
+
+    expect($scholarship->refresh()->research_status)->toBe(ScholarshipResearchServiceInterface::STATUS_ADMIN)
+        ->and(array_column($scholarship->research_documents, 'verified'))->toBe([true, true]);
+});
+
+test('the strict cleanup removes unsourced AI info but never the team\'s, and queues one strict deep research', function () {
+    $scholarship = Scholarship::factory()->infoOnly()->create(['eligibility_source' => 'ai', 'sktm_require' => true, 'research_status' => 'done', 'deep_researched_at' => now()]);
+    $scholarship->forceFill(['research_documents' => [
+        ['key' => 'a', 'name' => 'SKTM', 'source_url' => null, 'verified' => false],
+        ['key' => 'b', 'name' => 'Transkrip', 'source_url' => 'https://93.184.215.14/beasiswa', 'source_quote' => 'Berkas: transkrip.', 'verified' => false],
+        ['key' => 'd', 'name' => 'CV', 'source_url' => 'https://93.184.215.14/beasiswa', 'source_quote' => null, 'verified' => false],
+        ['key' => 'c', 'name' => 'Paspor', 'source_url' => null, 'verified' => true],
+    ]])->saveQuietly();
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'berkas', 'title' => 'Tanpa sumber', 'body' => 'Unggah SKTM.', 'source' => ScholarshipStep::SOURCE_AI]);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 2, 'kind' => 'wawancara', 'title' => 'Wawancara', 'body' => 'Siapkan SKTM.', 'source' => ScholarshipStep::SOURCE_AI, 'source_url' => 'https://93.184.215.14/beasiswa', 'source_quote' => 'Tahap wawancara.']);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 3, 'kind' => 'tes', 'title' => 'Tes potensi akademik', 'source' => ScholarshipStep::SOURCE_AI, 'source_url' => 'https://93.184.215.14/beasiswa']);
+
+    $this->artisan('scholarships:strict-cleanup')->assertSuccessful();
+    $scholarship->refresh();
+    $steps = $scholarship->steps()->get();
+
+    expect(array_column($scholarship->research_documents, 'name'))->toBe(['Transkrip', 'Paspor'])
+        ->and($scholarship->sktm_require)->toBeFalse()
+        ->and($scholarship->deep_researched_at)->toBeNull()
+        ->and($steps->pluck('title')->all())->toBe(['Wawancara'])
+        ->and($steps[0]->body)->toBeNull();
+});
+
+test('a stage whose quote is not about it, or whose title names a test no source states, is dropped, and flags never guess', function () {
+    // Keputusan Farhan 2026-12-08: TPA in BU, Esai in KIP-K.
+    $research = fakeResearch();
+    $research['stages'][] = ['kind' => 'tes', 'title' => 'Tes potensi akademik', 'needs' => '', 'example' => '', 'timing' => '', 'source_id' => 'S1', 'source_quote' => 'Berkas: transkrip.'];
+    $research['stages'][] = ['kind' => 'esai', 'title' => 'Esai motivasi', 'needs' => '', 'example' => '', 'timing' => '', 'source_id' => 'S1', 'source_quote' => 'Berkas: transkrip.'];
+    $research['requires_essay'] = true;
+    ScholarshipResearchAgent::fake([$research])->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create(['link' => 'https://93.184.215.14/beasiswa', 'requirement_tags' => []]);
+
+    app(ScholarshipResearchServiceInterface::class)->research($scholarship);
+    $scholarship->refresh();
+
+    expect($scholarship->steps()->pluck('title')->all())->toBe(['Seleksi administrasi', 'Pengumuman'])
+        ->and(array_filter($scholarship->selectionNeeds()))->toBe(['lainnya' => true])
+        // "rekomendasi" is written on the requirements page, so the tag stays.
+        ->and($scholarship->requirement_tags)->toBe(['rekomendasi']);
+
+    $blank = Scholarship::factory()->infoOnly()->create(['requires_essay' => true, 'requires_interview' => true]);
+
+    expect($blank->selectionNeeds()['esai'])->toBeFalse();
 });
