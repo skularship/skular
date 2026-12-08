@@ -12,6 +12,11 @@ use Livewire\Livewire;
  * Esai and Checklist Berkas are Pro, or Diamond for one scholarship (revisi 2026-12-06 malam): the lock always
  * offers both solutions, the unlock opens only that application, and a short balance opens the top-up sheet.
  */
+beforeEach(function () {
+    // The locks only exist while the Toko is on; with it off everything is open (ApplicationAccessService::can()).
+    config(['pricing.enabled' => true]);
+});
+
 test('a non-Pro mentee sees both locks with the two solutions', function () {
     $application = ScholarshipApplication::factory()->create();
     $this->actingAs($application->user);
@@ -33,6 +38,15 @@ test('3000 Diamond opens only that scholarship', function () {
     Livewire::test(Essay::class, ['application' => $one])->assertSet('pro_locked', false);
     Livewire::test(Essay::class, ['application' => $two])->assertSet('pro_locked', true);
     Livewire::test(Berkas::class, ['application' => $one])->assertDontSee('Checklist berkas ada di Pro');
+});
+
+test('with the Toko off the essay and berkas tools are open for everyone', function () {
+    config(['pricing.enabled' => false]);
+    $application = ScholarshipApplication::factory()->create();
+    $this->actingAs($application->user);
+
+    Livewire::test(Essay::class, ['application' => $application])->assertSet('pro_locked', false);
+    Livewire::test(Berkas::class, ['application' => $application])->assertDontSee('Checklist berkas ada di Pro');
 });
 
 test('a short balance refuses the unlock and opens the top-up sheet', function () {

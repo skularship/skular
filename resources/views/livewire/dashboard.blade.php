@@ -542,7 +542,7 @@
                                 @if ($leg['key'] === 'syarat' && $primary !== null)
                                     <div class="mt-4 rounded-[22px] border-2 border-brand-line p-4" data-test="sheet-match">
                                         @if ($match)
-                                            @php($gaps = $match->warnings())
+                                            @php $gaps = $match->warnings(); @endphp
                                             <x-ui.pill :variant="match ($match->tier->getColor()) { 'success' => 'success', 'warning' => 'warning', default => 'info' }" icon="sparkles" data-test="sheet-match-tier">{{ $match->tier->label() }}</x-ui.pill>
                                             @if ($gaps === [])
                                                 <p class="mt-2 text-sm text-zinc-700">{{ __('Syarat utamanya pas sama profilmu.') }}</p>
