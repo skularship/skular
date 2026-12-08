@@ -221,6 +221,7 @@ use App\Services\XpService;
 use App\Support\DiamondEarned;
 use App\Support\DiamondShortfall;
 use App\Support\MaterialStyles;
+use App\Support\VoucherBoost;
 use Carbon\CarbonImmutable;
 use Filament\Navigation\NavigationManager;
 use Filament\Support\Assets\Js;
@@ -262,6 +263,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // Pengaturan Situs: admin overrides replace config values before anything reads them.
         $this->app->make(SiteSettingServiceInterface::class)->applyOverrides();
+        // Promo Desember (keputusan Farhan 2026-12-08): bigger Pro vouchers until voucher.boost.until, then normal.
+        VoucherBoost::apply();
         $this->configureDefaults();
         $this->registerPerformanceInstrumentation();
         $this->optimizeBladeComponents();

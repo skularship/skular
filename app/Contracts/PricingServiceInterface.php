@@ -50,4 +50,13 @@ interface PricingServiceInterface
      * @return array{enabled: bool, min: int, max: int, rate: float, round_to: int, tiers: list<array{from: int, discount: int}>, presets: list<int>}
      */
     public function coinCustomSettings(): array;
+
+    /**
+     * The lowest amount a Pro order may reach after every stacked discount (keputusan Farhan 2026-12-08,
+     * config('pricing.min_pro_price')); never above the plan price itself.
+     *
+     * @param  int  $base_amount  The plan price before discounts.
+     * @return int The floor in rupiah.
+     */
+    public function proFloor(int $base_amount): int;
 }

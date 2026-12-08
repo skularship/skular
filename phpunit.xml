@@ -30,6 +30,7 @@
         <env name="MAIL_MAILER" value="array"/>
         <env name="AUTH_EMAIL_DNS_CHECK" value="false"/>
         <env name="MODULE_PLAYER_ENABLED" value="true"/>
+        <env name="VOUCHER_BOOST_UNTIL" value=""/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>

@@ -86,7 +86,7 @@ class VoucherService implements VoucherServiceInterface
                 throw ValidationException::withMessages(['spin' => __('Kesempatan hari ini udah habis. Balik lagi besok ya!')]);
             }
 
-            $percent = $this->draw();
+            $percent = $this->draw($target);
             $voucher = $percent > 0
                 ? $this->issue($user, $percent, $game, CarbonImmutable::now()->addHours((int) config('voucher.spin_valid_hours', 3)))
                 : null;
@@ -113,7 +113,12 @@ class VoucherService implements VoucherServiceInterface
             ->where('created_at', '>=', CarbonImmutable::now()->startOfDay())
             ->count();
 
-        return max(0, (int) config('voucher.spins_per_day', 3) - $used);
+        // Diamond keeps its own tickets (keputusan Farhan 2026-12-08: Promo Desember only boosts Pro).
+        $per_day = $target === self::TARGET_DIAMOND
+            ? (int) config('voucher.diamond_spins_per_day', config('voucher.spins_per_day', 3))
+            : (int) config('voucher.spins_per_day', 3);
+
+        return max(0, $per_day - $used);
     }
 
     /**
@@ -332,13 +337,11 @@ class VoucherService implements VoucherServiceInterface
     }
 
     /**
-     * Create a voucher with a short unique code.
+     * Create a voucher with a fun, personal, unique code (keputusan Farhan 2026-12-08), e.g. RAKA-GASPOL55.
      */
     private function issue(User $user, int $percent, string $source, ?CarbonImmutable $expires, ?int $voucher_code_id = null): UserVoucher
     {
-        do {
-            $code = 'SKL'.Str::upper(Str::random(7));
-        } while (UserVoucher::query()->where('code', $code)->exists());
+        $code = $this->personalCode($user, $percent);
 
         return UserVoucher::query()->create([
             'user_id' => $user->id,
@@ -351,10 +354,43 @@ class VoucherService implements VoucherServiceInterface
     }
 
     /**
-     * Draw a spin outcome from config('voucher.spin_weights').
+     * {NAMA}-{KATA}{PERSEN}: the first name in capitals (letters only, max 8, "PEJUANG" without a name) and a slang
+     * word from config('voucher.code_words'); two random digits are added only when the code is taken. Max 24 chars.
      */
-    private function draw(): int
+    public function personalCode(User $user, int $percent): string
     {
+        $first = Str::of((string) $user->name)->ascii()->explode(' ')->first() ?? '';
+        $name = Str::substr(Str::upper((string) preg_replace('/[^A-Za-z]/', '', (string) $first)), 0, 8);
+        $name = mb_strlen($name) >= 2 ? $name : 'PEJUANG';
+        /** @var list<string> $words */
+        $words = array_values(array_filter((array) config('voucher.code_words', []), 'is_string')) ?: ['GASPOL'];
+
+        for ($try = 0; $try < 30; $try++) {
+            $word = Str::substr(Str::upper($words[random_int(0, count($words) - 1)]), 0, 8);
+            $code = "{$name}-{$word}{$percent}".($try < 6 ? '' : (string) random_int(10, 99));
+
+            if (! UserVoucher::query()->where('code', $code)->exists()) {
+                return $code;
+            }
+        }
+
+        return 'SKL'.Str::upper(Str::random(9));
+    }
+
+    /**
+     * Draw a spin outcome: the Pro Lucky Draw from config('voucher.spin_weights') (boosted during Promo Desember),
+     * the Diamond one from config('voucher.diamond_spin_weights') with its own cap (keputusan Farhan: Diamond tetap).
+     */
+    private function draw(string $target = self::TARGET_PRO): int
+    {
+        if ($target === self::TARGET_DIAMOND) {
+            /** @var array<int, int> $weights */
+            $weights = (array) config('voucher.diamond_spin_weights', config('voucher.spin_weights', [0 => 1]));
+            $percent = $this->drawFrom($weights);
+
+            return $percent === 0 ? 0 : min($percent, (int) config('voucher.diamond_max_percent', 15));
+        }
+
         /** @var array<int, int> $weights */
         $weights = (array) config('voucher.spin_weights', [0 => 1]);
 

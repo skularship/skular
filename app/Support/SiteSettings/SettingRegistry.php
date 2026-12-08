@@ -215,6 +215,7 @@ final class SettingRegistry
         $out = [
             new D('pricing.enabled', 'toko', 'Toko', 'Toko dan pembayaran aktif', D::TYPE_BOOLEAN, money: true, help: 'Nyalakan hanya bila kunci Midtrans production sudah terpasang.', cost: 'Mematikan Toko menghentikan semua pembelian.'),
             new D('pricing.launching_until', 'toko', 'Toko', 'Promo launching berakhir', D::TYPE_DATETIME, money: true, help: 'Sejak 2026-12-05 diskon launching dihapus (harga launching semua paket kosong); yang berlaku diskon bertumpuk kode voucher + Lucky Draw. Tanggal ini hanya berpengaruh bila ada paket yang diberi harga launching lagi.', nullable: true, cost: 'Selama promo, paket dijual dengan harga launching.'),
+            new D('pricing.min_pro_price', 'toko', 'Toko', 'Harga Pro paling murah setelah semua diskon (Rp)', D::TYPE_INTEGER, money: true, help: 'Referral, voucher, dan Lucky Draw bertumpuk tidak pernah membuat pesanan Pro di bawah angka ini (keputusan Farhan 2026-12-08: closing Rp25.000-75.000).', min: 0, max: 1000000, cost: 'Di bawah biaya Midtrans + biaya AI satu mentee Pro aktif = rugi per penjualan.'),
             new D('pricing.social_proof_min', 'toko', 'Toko', 'Tampilkan jumlah mentee mulai dari', D::TYPE_INTEGER, help: 'Di bawah angka ini kalimat "N+ pejuang beasiswa" disembunyikan.', min: 0, max: 100000),
             new D('coins.rate_idr', 'toko', 'Kurs Diamond (internal)', 'Nilai 1 Diamond (Rp)', D::TYPE_DECIMAL, money: true, help: 'Dasar harga Isi Diamond sesukamu (sebelum diskon volume) dan kurs di tabel Produk. Isi paket Diamond tidak ikut berubah; ubah jumlahnya per produk bila perlu. Tidak pernah tampil ke mentee. Boleh pakai koma, mis. 67,5.', min: 10, max: 1000, cost: 'Kurs lebih kecil = Diamond lebih murah bagi mentee. Bandingkan dengan biaya AI per panggilan dan fee coach di Tukar Diamond.'),
             new D('coins.pack_tags', 'toko', 'Paket Diamond', 'Label paket (dari yang termurah)', D::TYPE_LIST, help: 'Tanpa kurs Rupiah atau angka bonus.', min: 1, max: 8, max_length: 30),
@@ -288,7 +289,7 @@ final class SettingRegistry
         return [
             ...$out,
             new D('voucher.min_percent', 'toko', 'Voucher dan Lucky Draw', 'Diskon voucher paling kecil (%)', D::TYPE_INTEGER, money: true, min: 0, max: 50),
-            new D('voucher.max_percent', 'toko', 'Voucher dan Lucky Draw', 'Diskon voucher paling besar (%)', D::TYPE_INTEGER, money: true, min: 0, max: 50, cost: 'Skenario terburuk satu pesanan: voucher maksimal, lalu Lucky Draw dari sisa harga, lalu biaya Midtrans.'),
+            new D('voucher.max_percent', 'toko', 'Voucher dan Lucky Draw', 'Diskon voucher paling besar (%)', D::TYPE_INTEGER, money: true, min: 0, max: 80, cost: 'Skenario terburuk satu pesanan: voucher maksimal, lalu Lucky Draw dari sisa harga, lalu biaya Midtrans.'),
             new D('voucher.spins_per_day', 'toko', 'Voucher dan Lucky Draw', 'Kesempatan Lucky Draw per hari', D::TYPE_INTEGER, money: true, min: 0, max: 20),
             new D('voucher.spin_valid_hours', 'toko', 'Voucher dan Lucky Draw', 'Hadiah Lucky Draw berlaku (jam)', D::TYPE_INTEGER, money: true, min: 1, max: 168),
             new D('voucher.spin_weights', 'toko', 'Voucher dan Lucky Draw', 'Peluang hasil Lucky Draw', D::TYPE_WEIGHTS, money: true, help: 'Persen diskon dan bobotnya. 0% = zonk. Peluang dihitung dari bobot dibagi total, dan ditampilkan ke mentee.', min: 0, max: 50, cost: 'Naikkan bobot diskon besar = rata-rata diskon naik.'),
@@ -296,6 +297,13 @@ final class SettingRegistry
             new D('voucher.nudge.per_day', 'toko', 'Kode diskon ajakan Pro', 'Kode maksimal per hari', D::TYPE_INTEGER, money: true, min: 0, max: 20),
             new D('voucher.nudge.valid_hours', 'toko', 'Kode diskon ajakan Pro', 'Kode berlaku (jam)', D::TYPE_INTEGER, money: true, min: 1, max: 168),
             new D('voucher.nudge.weights', 'toko', 'Kode diskon ajakan Pro', 'Peluang persen kode', D::TYPE_WEIGHTS, money: true, min: 1, max: 50, cost: 'Persen di atas batas voucher maksimal tetap dipotong ke batas itu.'),
+            // Promo Desember (keputusan Farhan 2026-12-08): replaces the values above until the end date, Pro only.
+            new D('voucher.boost.until', 'toko', 'Promo Desember (Pro)', 'Promo berakhir (WIB)', D::TYPE_DATETIME, money: true, help: 'Sampai tanggal ini angka promo di bawah menggantikan angka voucher biasa. Kosong = promo mati. Diamond tidak ikut.', nullable: true, cost: 'Selama promo, rata-rata diskon Pro naik besar.'),
+            new D('voucher.boost.max_percent', 'toko', 'Promo Desember (Pro)', 'Diskon voucher paling besar selama promo (%)', D::TYPE_INTEGER, money: true, min: 0, max: 80),
+            new D('voucher.boost.spins_per_day', 'toko', 'Promo Desember (Pro)', 'Kesempatan Lucky Draw Pro per hari', D::TYPE_INTEGER, money: true, min: 0, max: 20),
+            new D('voucher.boost.spin_weights', 'toko', 'Promo Desember (Pro)', 'Peluang Lucky Draw Pro', D::TYPE_WEIGHTS, money: true, min: 0, max: 80, cost: 'Bertumpuk dengan voucher; lantai harga Pro tetap berlaku.'),
+            new D('voucher.boost.nudge.weights', 'toko', 'Promo Desember (Pro)', 'Peluang persen kode diskon dadakan', D::TYPE_WEIGHTS, money: true, min: 1, max: 80),
+            new D('voucher.boost.surprise.weights', 'toko', 'Promo Desember (Pro)', 'Peluang persen voucher kejutan', D::TYPE_WEIGHTS, money: true, min: 1, max: 80),
         ];
     }
 

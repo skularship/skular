@@ -111,6 +111,16 @@ interface VoucherServiceInterface
     public function surprise(User $user): ?UserVoucher;
 
     /**
+     * A fun, personal voucher code for this mentee (keputusan Farhan 2026-12-08), e.g. RAKA-GASPOL55: first name,
+     * a slang word from config('voucher.code_words') and the percent; unique, at most 24 characters.
+     *
+     * @param  User  $user  The mentee.
+     * @param  int  $percent  The voucher percent.
+     * @return string The unused code.
+     */
+    public function personalCode(User $user, int $percent): string;
+
+    /**
      * Diamond rescue (revisi 2026-12-06): when a Diamond payment fails for lack of balance, a real time-limited
      * discount on buying Diamond (config('coins.rescue'), source "rescue"), at most rescue.per_day new ones a day.
      * The usable one is returned again while it lasts. Null while premium or the rescue is off, or past the cap.
