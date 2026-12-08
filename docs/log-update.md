@@ -27,6 +27,14 @@ dengan goal Skular**.
 
 ---
 
+## V2.6.0 (2026-12-08)
+
+- [Insting Farhan] **AI Agent perbaikan malam (fondasi).** Laporan yang sudah terbukti (error tercatat atau banyak mentee) masuk antrean khusus yang bisa dibaca AI Agent setiap malam (tanpa data pribadi). Agent memperbaiki di `staging`, lalu menulis catatan "cara cek" di tiket. Tim cukup membuka staging, mengecek, lalu *Tandai selesai* (pelapor otomatis dapat Diamond). Agent tidak bisa menutup tiket, tidak bisa push ke `main`, dan tidak menyentuh pembayaran, legal, atau model AI (langsung *Butuh tim*).
+  - Goal/Value: bug yang dilaporkan mentee beres lebih cepat tanpa menunggu developer, tim tetap memegang keputusan akhir.
+  - Ukur dengan: waktu dari laporan sampai *Sudah beres*, jumlah tiket *Diperbaiki di staging* per minggu, % yang lolos cek manusia.
+  - Biaya: satu sesi Claude Code per malam (maks 3 tiket). Cek pemakaian setelah minggu pertama.
+  - Aktif setelah: token `SUPPORT_AGENT_TOKEN` diisi di server dan jadwal malam dibuat (lihat `docs/agent-perbaikan-malam.md`).
+
 ## V2.5.0 (2026-12-08)
 
 - [Insting Farhan] **Laporan dicek otomatis dan dibalas.** Setiap Tanya / lapor langsung dicek sistem: error yang tercatat di browser = *Terbukti*, mentee lain melapor (atau menekan *Bingung*) di langkah yang sama = *Banyak mentee*, *Info beasiswa salah* diteruskan ke AI riset beasiswa untuk dicek ulang dari situs resminya. AI lalu memilah jenis, prioritas, dan ringkasan untuk tim, dan menulis jawaban pertama untuk mentee hanya dari panduan Skular.

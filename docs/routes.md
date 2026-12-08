@@ -76,6 +76,8 @@ Saat `UNDER_CONSTRUCTION=true` (`config('app.under_construction')`, berlaku sete
 | GET | `/vault/{document}/unduh` | vault.download | `Http\Controllers\VaultDownloadController` | `auth`, `verified`, `legal.consent` (hanya pemilik) |
 | GET | `/scholarships/{application}/checklist` | checklist.show | `Livewire\Checklist\Show (Livewire page)` | `auth`, `verified`, `legal.consent` (hanya pemilik, Pro untuk mengubah) |
 | POST | `/payments/midtrans/notification` | payments.midtrans.notification | `Http\Controllers\MidtransWebhookController` | `throttle:120,1` (tanpa CSRF/session, dimuat dari `routes/payments.php`) |
+| GET | `/agent/support/tickets` | agent.support.index | `Http\Controllers\SupportAgentController@index` | `throttle:30,1` + `AuthenticateSupportAgent` (Bearer `SUPPORT_AGENT_TOKEN`, kosong = 404; `routes/agent.php`, Feedback T3) |
+| POST | `/agent/support/tickets/{ticket}` | agent.support.update | `Http\Controllers\SupportAgentController@update` | idem; agent melapor progres, tidak pernah menutup tiket |
 | GET | `/faq` | faq.index | `Livewire\Faq\Index (Livewire page)` | — |
 | GET | `/kebijakan-privasi` | legal.privacy | `view legal.privacy` (Route::view, loop `LegalDocument`) | — (tetap tampil walau Premium mati) |
 | GET | `/syarat-ketentuan` | legal.terms | `view legal.terms` | — |

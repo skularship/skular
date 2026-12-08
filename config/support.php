@@ -24,7 +24,8 @@ return [
         'batch' => 10,
     ],
 
-    // T3: the nightly AI agent reads verified tickets through /api/support-agent with this bearer token. Empty = off.
+    // T3: the nightly repair agent reads verified tickets through /agent/support with this bearer token (at least 32
+    // characters, docs/agent-perbaikan-malam.md). Empty = the endpoints answer 404.
     'agent' => [
         'token' => env('SUPPORT_AGENT_TOKEN'),
     ],
