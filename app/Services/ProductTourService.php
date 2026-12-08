@@ -19,6 +19,11 @@ use App\Models\User;
 class ProductTourService implements ProductTourServiceInterface
 {
     /**
+     * Key of the "Welcome to Skular" onboarding in users.onboarding_tours (not a page tour).
+     */
+    public const WELCOME = 'welcome';
+
+    /**
      * Get the coach-mark steps of a tour, in order.
      *
      * @param  ProductTour  $tour  The tour.
@@ -190,6 +195,29 @@ class ProductTourService implements ProductTourServiceInterface
         $tours = $this->completedTours($user);
         $tours[$tour->value] = now()->toIso8601String();
 
+        $user->forceFill(['onboarding_tours' => $tours])->save();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function shouldWelcome(User $user): bool
+    {
+        return ! array_key_exists(self::WELCOME, $this->completedTours($user)) && ! $user->hasCompletedProfile();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function markWelcomed(User $user): void
+    {
+        $tours = $this->completedTours($user);
+
+        if (array_key_exists(self::WELCOME, $tours)) {
+            return;
+        }
+
+        $tours[self::WELCOME] = now()->toIso8601String();
         $user->forceFill(['onboarding_tours' => $tours])->save();
     }
 

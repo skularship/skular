@@ -145,6 +145,8 @@
         {{-- Revisi 2026-12-07: personal Pro discount pop-up for non-Pro mentees (every few minutes + after a step). --}}
         <livewire:notifications.pro-nudge />
         <livewire:notifications.gift-welcome />
+        {{-- Keputusan Farhan 2026-12-08: short "Welcome to Skular" for a new account (replaces the first long tour). --}}
+        <livewire:onboarding.welcome />
 
         @persist('toast')
             @include('partials.toast', ['above_mobile_nav' => true])
