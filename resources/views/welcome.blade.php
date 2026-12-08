@@ -196,7 +196,7 @@
                              component's own inline-flex never overrides `hidden`. --}}
                         <span class="hidden sm:flex">
                             <x-actions.link-button :href="route('dashboard')" wire:navigate size="sm" iconTrailing="arrow-right" class="rounded-full">
-                                {{ __('Dashboard') }}
+                                {{ __('Lanjut persiapan') }}
                             </x-actions.link-button>
                         </span>
                     @else
@@ -254,7 +254,7 @@
 
                         @auth
                             <x-actions.link-button :href="route('dashboard')" wire:navigate iconTrailing="arrow-right" class="w-full">
-                                {{ __('Dashboard') }}
+                                {{ __('Lanjut persiapan') }}
                             </x-actions.link-button>
                         @else
                             <x-actions.link-button :href="route('login')" variant="outline" class="w-full">
@@ -464,7 +464,7 @@
                             @auth
                                 <li>
                                     <a href="{{ route('dashboard') }}" wire:navigate class="flex min-h-11 items-center text-sm transition-colors hover:text-brand-amber">
-                                        {{ __('Dashboard') }}
+                                        {{ __('Lanjut persiapan') }}
                                     </a>
                                 </li>
                                 <li>
