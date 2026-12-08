@@ -78,6 +78,7 @@ Saat `UNDER_CONSTRUCTION=true` (`config('app.under_construction')`, berlaku sete
 | POST | `/payments/midtrans/notification` | payments.midtrans.notification | `Http\Controllers\MidtransWebhookController` | `throttle:120,1` (tanpa CSRF/session, dimuat dari `routes/payments.php`) |
 | GET | `/agent/support/tickets` | agent.support.index | `Http\Controllers\SupportAgentController@index` | `throttle:30,1` + `AuthenticateSupportAgent` (Bearer `SUPPORT_AGENT_TOKEN`, kosong = 404; `routes/agent.php`, Feedback T3) |
 | POST | `/agent/support/tickets/{ticket}` | agent.support.update | `Http\Controllers\SupportAgentController@update` | idem; agent melapor progres, tidak pernah menutup tiket |
+| GET | `/agent/support/digest` | agent.support.digest | `Http\Controllers\SupportAgentController@digest` | idem; digest harian "5 hal yang perlu diperbaiki hari ini" (V2.16.0, `DailyDigestServiceInterface`) |
 | GET | `/faq` | faq.index | `Livewire\Faq\Index (Livewire page)` | — |
 | GET | `/kebijakan-privasi` | legal.privacy | `view legal.privacy` (Route::view, loop `LegalDocument`) | — (tetap tampil walau Premium mati) |
 | GET | `/syarat-ketentuan` | legal.terms | `view legal.terms` | — |

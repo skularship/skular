@@ -27,6 +27,22 @@ dengan goal Skular**.
 
 ---
 
+## V2.16.0 (2026-12-08)
+- [Insting Farhan, objektif 6] **Menu admin ikut tampilan**: pilih CEO / Teknis / Konten & QC di dasbor, menu kiri hanya menampilkan grup yang dipakai tampilan itu (diingat sampai keluar). Super Admin punya *Semua menu*. Role lama tidak dihapus, URL lama tetap bisa dibuka sesuai izin.
+  - Goal/Value: admin hanya melihat yang dikerjakan hari itu (Farhan uang + marketing, Rafi teknis, Aqilah QC).
+  - Ukur dengan: keluhan "menu kebanyakan" dari tim; jumlah klik *Semua menu*.
+- [Insting Farhan, objektif 3] **Perlu diperbaiki hari ini**: setiap pagi 05.40 WIB sistem menyusun 5 hal teratas dari jawaban Bingung, laporan mentee berbukti, aduan info beasiswa, langkah macet, dan AI gagal. Tampil paling atas di dasbor (CEO semua, Teknis/Konten miliknya) dan dibaca agent malam (`/agent/support/digest`).
+  - Goal/Value: iterasi harian otomatis; feedback mentee langsung jadi daftar kerja, bukan menumpuk.
+  - Lolos tes ChatGPT? Ya: hanya Skular yang punya feedback + perilaku mentee per langkah.
+  - Ukur dengan: berapa item digest yang selesai dalam 24 jam; jawaban Bingung per langkah turun minggu ke minggu.
+  - Tanpa panggilan AI (aturan skor), tanpa nama/email mentee. Cek biaya: Rp0 per hari.
+- [Insting Farhan, objektif 1 + uang] **Halaman langkah lebih tenang**: di Daftar, Kenali Diri, dan Jalur mentee hanya melihat langkah plus Pro/Diamond yang dibutuhkan langkah itu. Banner promo (Lucky Draw, Arena) minggir di sana; Event Diamond gratis pindah dari Daftar ke panel Diamond. Semua tetap ada di Toko dan panel Diamond. ProNudge tetap.
+  - Goal/Value: "emak-emak bisa pakai" tanpa mematikan pendapatan.
+  - Ukur dengan: completion rate langkah (snapshot) vs pembelian Pro/Diamond 2 minggu sebelum dan sesudah.
+- [Insting Farhan, objektif 7] **Kebijakan Privasi 1.11**: menyebut angka gabungan anonim (sinyal komunitas) yang bisa tampil ke mentee lain, minimal 5 mentee per angka. Mentee menyetujui ulang sekali saat rilis ke production.
+- [Teknis, objektif 5] **Mentor AI tanpa tanda pisah panjang**: eval AI di sesi cloud 9/10 karena satu jawaban memakai tanda pisah panjang; prompt + saringan service diperbaiki, eval ulang 10/10 (~10 panggilan model).
+- [Bug, crawl QA] Crawl lokal 98 halaman (HP + desktop, Toko aktif): 0 error, 0 tumpang tindih, 0 melebar. Crawler tidak lagi menandai dekorasi tanpa teks (preview game) sebagai terpotong. Catatan: detail beasiswa di HP 5,8 dtk sampai jaringan tenang karena pencarian logo/riset ke situs luar setelah halaman tampil.
+
 ## V2.15.1 (2026-12-08)
 - [Bug, crawl QA P6] Gambar **twibbon** (bingkai + hasil) kini dilayani lewat route aplikasi `twibbon.media` (satu origin, hasil hanya untuk pemiliknya), bukan `/storage` yang rusak tanpa `storage:link` (403 di crawl).
 - [Bug, crawl QA P6] Tautan *Lengkapi* di Paket Daftar terlalu kecil di HP (14px): kini min 28px dan, di dalam lembar Daftar, membuka langkah Berkas tanpa pindah halaman.

@@ -1,7 +1,8 @@
 # Konteks Skular (file hidup untuk melanjutkan di chat lain)
 
-**Versi konteks:** 1.7 | **Diperbarui:** 2026-12-08 (mega-proyek P1-P6: V2.11.0-V2.15.0, semua objektif V2 punya fondasi) | **Pemilik:** Farhan (CEO + Design System)
-**Cara pakai di chat baru:** tempel kalimat ini: *"Baca `docs/konteks-skular.md`, lalu `AGENTS.md`. Lanjutkan dari bagian 9 (Status & langkah berikutnya)."*
+**Versi konteks:** 2.0 | **Diperbarui:** 2026-12-08 malam (V2.16.0: menu admin ikut tampilan, monetisasi rapi di halaman langkah, digest harian, Privasi 1.11, review objektif) | **Pemilik:** Farhan (CEO + Design System)
+**Cara pakai di chat baru:** tempel kalimat ini: *"Baca `docs/konteks-skular.md`, lalu `AGENTS.md`. Lanjutkan dari bagian 10 (scorecard) dan 9 (Status & langkah berikutnya)."*
+**Urutan baca cepat:** 2 (objektif) -> 10 (scorecard: sudah/belum per objektif) -> 9 (status + yang menunggu orang) -> 8 (keputusan) -> 3 (logika desain wajib). Bagian 5 = peta alur mentee dan admin saat ini.
 **Aturan file ini:** setiap sesi yang mengubah keputusan, temuan, atau status WAJIB memperbarui file ini di commit yang sama (naikkan versi konteks + tanggal). Riwayat rilis fitur ada di `docs/log-update.md`. Bila isi file ini beda dengan kode, kode yang benar (lalu perbaiki file ini).
 
 ---
@@ -86,8 +87,8 @@
 2. **"Langkah hari ini"** satu tombol jelas di Daftar.
 3. **Bank cerita yang terus tumbuh** = biaya pindah naik.
 4. **Loop hasil:** catat hasil -> rayakan usaha -> beasiswa berikutnya sudah setengah jadi (carry-over).
-5. **Sinyal komunitas (network effect):** "N mentee dengan jurusan mirip lagi menyiapkan ini", "yang lolos administrasi tahun lalu biasanya ...". Hanya agregat anonim.
-6. **Minta feedback di momen tepat** (selesai langkah, setelah pakai AI, setelah catat hasil): 1 ketukan.
+5. **Sinyal komunitas (network effect):** "N mentee dengan jurusan mirip lagi menyiapkan ini", "yang lolos administrasi tahun lalu biasanya ...". Hanya agregat anonim. **Ada sejak V2.15.0** (k >= 5, Privasi 1.11).
+6. **Minta feedback di momen tepat** (selesai langkah, setelah pakai AI, setelah catat hasil): 1 ketukan. **Sebagian:** "Langkah ini jelas?" di tiap lembar langkah (termasuk Kirim dan Catat Hasil), rating kecocokan, masukan sesi Mentor AI, *Tanya / lapor* di semua halaman. Belum: 1 ketukan setelah *Rapikan AI*.
 
 ### 4.5 Memastikan user paham & benar-benar memakai langkah
 - Setiap langkah: **1 tujuan, 1 contoh, 1 tombol**. "Kenapa penting" dilipat.
@@ -97,62 +98,62 @@
 
 ---
 
-## 5. User flow (kondisi kode per 2026-12-07, V2.3.0)
+## 5. User flow (kondisi kode per 2026-12-08, V2.16.0)
 
 ```mermaid
 flowchart TD
-  A[Landing /] -->|Profiling Kilat tanpa login| B[Daftar akun / Google]
-  B --> C[Verifikasi email] --> D[Persetujuan S&K /persetujuan]
-  D --> E[Profiling 8 langkah /profiling +30 Diamond]
-  E --> F[Beasiswa /scholarships: Pilihanku, Rekomendasi, Semua]
-  F -->|centang, batas Gratis 2 / Pro 7| G[Daftar /dashboard: Langkah hari ini + ringkasan semua pilihan]
-  G --> S1[1 Cek Kecocokanmu: hasil cocok + yang kurang + benefit di lembar Daftar]
+  A[Landing /] -->|Profiling Kilat tanpa login| B[Daftar akun: Google dulu, email di balik tautan]
+  B --> C[Verifikasi email] --> D[Persetujuan S&K + Privasi 1.11 /persetujuan]
+  D --> E[Profiling 9 langkah /profiling: jenjang, semester, IPK, usia, SKTM, kampus & jurusan, provinsi, tujuan +30 Diamond]
+  E --> F[Beasiswa /scholarships: Pilihanku, Rekomendasi, Semua; centang = pilih, Gratis 2 / Pro 7]
+  F -->|Info beasiswa: info umum, syarat bersumber, tahapan, berkas temuan AI read-only, sinyal komunitas| F
+  F --> G[Daftar /dashboard = halaman Langkah: saklar Jalan default / Simpel, Langkah hari ini, ringkasan semua pilihan]
+  G --> S1[1 Cek Kecocokanmu: hasil cocok + maks 3 yang kurang + benefit, Sip lanjut]
   S1 -->|Kurang Cocok| F
-  S1 --> S2[2 Persiapkan Berkas /jalur/id/berkas]
-  S2 --> T{Tahapan asli beasiswa: scholarship_steps, flag requires_* cadangan}
-  subgraph Tahapan seleksi sesuai urutan aslinya
-    J1[Tulis Esai /jalur/id/esai - Pro]
-    J2[Skor Bahasa /jalur/id/tes]
-    J3[Latihan Wawancara l5, selalu terbuka]
-    J6[Siapkan Tahap Lainnya: LGD, psikotes, info saja]
-  end
-  T --> J1 & J2 & J3 & J6
-  J1 & J3 -.->|pintasan kecil, tidak mengunci| K[Butuh bahan cerita? Kenali Diri STAR+L, l2, l3a/l3b]
-  J1 & J2 & J3 & J6 --> J4[Ambil Paket Daftar /jalur/id/paket]
-  J4 --> J5[Daftar di situs resmi & Catat hasil per tahap asli /jalur/id]
-  J5 -->|hasil tahap = data outcome| F
+  S1 --> S2[2 Persiapkan Berkasnya: centang gratis, simpan sendiri / taruh di Skular, Gratis 3 berkas]
+  S2 --> T{Tahapan asli beasiswa sebelum kirim, urut scholarship_steps.position}
+  T --> J1[Tulis Esai /jalur/id/esai - Pro bila Toko aktif]
+  T --> J2[Skor Bahasa: inline di lembar]
+  T --> J6[Siapkan Tahap Lainnya: info saja]
+  J1 -.->|pintasan, tidak mengunci| K[Butuh bahan cerita? Kenali Diri]
+  J1 & J2 & J6 --> J4[Ambil Paket Daftar: inline + unduh .zip]
+  J4 --> J5[Kirim Pendaftaranmu: di situs resmi, Skular hanya mencatat]
+  J5 --> AF[Setelah kamu kirim: wawancara l5, tes seleksi, LGD]
+  AF --> H[Catat Hasil Seleksi per tahap asli]
+  H -->|data outcome -> sinyal komunitas| F
   R[Rumah Data /data-saya: profil, cerita, CV, berkas, skor] -.->|isi sekali, dipakai semua beasiswa| G
 ```
 
-**Pendukung di sekitar jalur utama:** Latihan (Try Out, Tes IQ), Game (+ Arena), Toko (Pro, Diamond, voucher, Lucky Draw), Pengaturan (Profil Diri, CV, Event, Setoran Berkas, paket, tampilan, Panduan, Bantuan), lonceng + banner promo, badge Diamond/EXP + misi, tombol Mentor AI + Laporkan melayang, tur produk, small win, perayaan layar penuh, musik ambience, SFX.
+**Di setiap lembar langkah:** "Kenapa langkah ini penting?" (lipat), "Langkah ini jelas? Jelas / Bingung" (Bingung membuka Tanya / lapor), *Tanya Mentor AI soal langkah ini*. Halaman langkah (Daftar, Kenali Diri, Jalur, penanda `data-step-page`) hanya menampilkan langkah + Pro/Diamond yang dibutuhkan langkah itu; banner promo, Lucky Draw, misi, Event Diamond, Arena, Tukar Diamond tinggal di Toko dan panel Diamond (V2.16.0). ProNudge (kode diskon pribadi) tetap.
 
-**Desain Langkah v2 (logika disetujui Farhan 2026-12-07, implementasi Fase 1):**
+**Pendukung di sekitar jalur utama:** Latihan (Try Out, Tes IQ), Game (+ Arena), Toko (Pro, Diamond, voucher, Lucky Draw), Pengaturan (Rumah Data, Profil Diri, CV, Event, Setoran Berkas, paket, tampilan, Panduan, Bantuan), lonceng, badge Diamond/EXP + misi, Mentor AI + *Tanya / lapor* melayang, tur produk, small win, perayaan, musik ambience, SFX.
+
+**Admin (V2.16.0):** `/admin?tampilan=ceo|teknis|konten`, default per role, dan **menu kiri ikut tampilan** (`App\Support\AdminFocus` + `FocusedNavigationManager`; Super Admin punya *Semua menu*; role dengan satu tampilan tidak disaring karena izin Shield sudah memotong menunya). Setiap tampilan dibuka **Perlu diperbaiki hari ini** (digest harian, `FixToday`).
+
+| Tampilan | Untuk | Widget | Grup menu |
+|---|---|---|---|
+| CEO | Farhan (Super Admin, Co-Admin) | Perlu diperbaiki hari ini (semua), Ringkasan, Langkah terburuk, Peminat beasiswa, Perlu ditindak | Toko & Diamond, Pengaturan Situs, Lonceng & Event, Landing & Bantuan, Pemantauan Mentee |
+| Teknis | Rafi | Perlu diperbaiki (teknis), AI gagal, Error & sinkron, Pembayaran | Administrasi Sistem, Toko & Diamond, Pemantauan Mentee, Pengaturan Situs |
+| Konten & QC | Aqilah (Admin Product, Staff) | Perlu diperbaiki (konten), Perlu ditindak, Antrean QC, Langkah terburuk, Kesehatan data | Beasiswa, Latihan, Game, Landing & Bantuan, Lonceng & Event, Pemantauan Mentee, Pengaturan Situs |
+
+**Loop iterasi harian (objektif 3):**
 
 ```mermaid
 flowchart LR
-  P[Profil sekali isi] --> M{Cocok? syarat + benefit}
-  M -->|belum cocok| R[Solusi: yang kurang apa + rekomendasi lain]
-  M -->|cocok| T[Tahapan seleksi asli beasiswa itu, urut + jadwal]
-  T --> A[Administrasi / berkas: Setoran Berkas sekali upload]
-  T --> Te[Tes: skor yang dimiliki + Try Out]
-  T --> E[Esai / motlet: editor + bahan cerita di dalamnya]
-  T --> W[Wawancara: latihan + bahan cerita]
-  T --> L[Tahap lain: LGD, psikotes, rekomendasi, dll.]
-  A & Te & E & W & L --> K[Paket Daftar -> daftar di situs resmi -> catat hasil per tahap]
-  K -->|data dipakai ulang| T2[Beasiswa berikutnya sudah sebagian siap]
+  M[Mentee] -->|Bingung, Tanya/lapor, aduan info, rating| FB[Feedback tersurat]
+  M -->|buka langkah, macet, unduh paket, situs resmi, AI gagal| BH[Perilaku tersirat]
+  FB --> TR[support:triage tiap 5 menit: cek otomatis + AI pilah + jawaban pertama]
+  FB & BH --> SN[steps:snapshot 23:50 WIB]
+  TR & SN --> DG[digest:daily 05:40 WIB: 5 hal teratas, tanpa AI]
+  DG --> AD[Dasbor admin per tampilan]
+  DG --> AG[Agent malam /agent/support: perbaiki di staging]
+  AG --> HM[Manusia cek staging -> Tandai selesai -> mentee dapat balasan + Diamond]
+  AD --> HM
 ```
-
-| Bagian | Sekarang di kode | Jadi |
-|---|---|---|
-| Langkah 1 | (sebelum V2.2.0) "Baca syarat" (tautan ke detail #syarat, dicentang manual) | **Cek kecocokan**: syarat dicek otomatis dari profil + benefit ringkas; status Cocok / Kurang X (dengan tombol solusi) |
-| Urutan langkah | (sebelum V2.1.0) Legs tetap dari flag `requires_*` (default `true`) | **Urut tahapan asli** dari `scholarship_steps` (`position`, `kind` berkas/tes/esai/wawancara/lainnya/kirim, `timing`); flag hanya cadangan bila tahapan belum ada |
-| Cerita (Kenali Diri) | (sebelum V2.1.0) 3 langkah bersama di depan, Esai terkunci sampai selesai | Alat bantu **di dalam** tahap esai/wawancara, tidak mengunci apa pun; progresnya tetap tersimpan (aturan 9) |
-| Banyak beasiswa | (sebelum V2.3.0) Satu jalan per beasiswa, pindah lewat switcher | Ringkasan semua pilihan di kolom samping Daftar: progres, langkah berikutnya, tenggat (V2.3.0) + Rumah Data `/data-saya` |
-| North Star | `percent` dari legs + funnel Ringkasan admin (V2.3.0: daftar -> profiling -> pilih -> cek kecocokan -> mulai berkas -> Paket Daftar -> kirim -> bayar) | Completion = tahap selesai / tahap beasiswa itu, + snapshot harian (belum) |
 
 **Tes ChatGPT:** AI biasa bisa menyebut tahapan umum. Tidak bisa: mencocokkan syarat dengan profil tersimpan di banyak beasiswa sekaligus, memakai ulang berkas/skor/cerita lintas beasiswa, melacak status tiap tahap + tenggat banyak beasiswa, dan belajar dari hasil tahap mentee lain. **Lolos, dengan syarat data tahapan & syarat dicek Aqilah.**
 
-**Visual lengkap (HTML):** lihat artifact "Skular V2: Samakan Pikiran & Rencana Perapihan" (link dikirim di chat 2026-12-07).
+**Visual lengkap (HTML):** artifact "Skular V2 Samakan Pikiran" (slug `c1df69be-fef9-47f4-9de0-afd2ecf92f7c`), diperbarui 2026-12-08 malam dengan review objektif.
 
 ---
 
@@ -162,19 +163,19 @@ flowchart LR
 
 1. **Jalur utama tersebar di ~12 halaman** untuk satu beasiswa (Daftar -> detail #syarat -> berkas -> kenali-diri -> editor pengalaman 8 bagian -> gambaran langkah -> tanya/{key} -> profil-diri -> esai -> tes -> paket -> jalur). Banyak pindah halaman = loading + hilang arah.
 2. **"Manajemen Database" user tercecer:** Profil Diri, CV, Setoran Berkas (di Pengaturan), Kenali Diri. Belum ada satu "Rumah Data" yang terasa sebagai aset user. **Selesai V2.3.0:** `/data-saya` (Rumah Data) + kartu di Daftar.
-3. **Kebisingan di sekitar inti:** >12 lapisan melayang/pop-up/gamifikasi/monetisasi bersaing dengan langkah utama. Bertentangan dengan "emak-emak bisa pakai".
-4. **Monetisasi berlapis:** Pro, Max (segera), Diamond (harga Pro, 2x non-Pro), voucher, referral, 2 Lucky Draw, penyelamat, nudge, voucher kejutan, event Diamond, misi, Arena, Tukar Diamond. Sulit dijelaskan dalam 1 kalimat. (Cek biaya AI/coach sebelum mengubah harga.)
-5. **Tracking perilaku:** `page_views` (pihak pertama, bagus) + `activity_logs` 28 event yang mayoritas era modul/Try Out/IQ. **Belum ada event level-langkah untuk jalur utama** (buka langkah, macet, tinggalkan, AI dipakai vs ditulis ulang, paket diekspor, klik ke situs resmi). Progres jalur hanya terbaca tidak langsung dari `xp_events`.
+3. **Kebisingan di sekitar inti:** >12 lapisan melayang/pop-up/gamifikasi/monetisasi bersaing dengan langkah utama. Bertentangan dengan "emak-emak bisa pakai". **Selesai V2.4.0 + V2.16.0:** tur dikurangi, dock minggir saat scroll, halaman langkah bebas banner promo.
+4. **Monetisasi berlapis:** Pro, Max (segera), Diamond (harga Pro, 2x non-Pro), voucher, referral, 2 Lucky Draw, penyelamat, nudge, voucher kejutan, event Diamond, misi, Arena, Tukar Diamond. Sulit dijelaskan dalam 1 kalimat. (Cek biaya AI/coach sebelum mengubah harga.) **Diputuskan 2026-12-08 (Rapikan tampilan), selesai V2.16.0:** semua tetap jalan, tetapi di halaman langkah mentee hanya melihat Pro + Diamond; sisanya di Toko dan panel Diamond. Penyederhanaan produknya sendiri (mis. menggabung 2 Lucky Draw) belum diputuskan.
+5. **Tracking perilaku:** `page_views` (pihak pertama, bagus) + `activity_logs` 28 event yang mayoritas era modul/Try Out/IQ. **Belum ada event level-langkah untuk jalur utama** (buka langkah, macet, tinggalkan, AI dipakai vs ditulis ulang, paket diekspor, klik ke situs resmi). Progres jalur hanya terbaca tidak langsung dari `xp_events`. **Selesai V2.11.0:** `step_events` (buka, unduh paket, situs resmi) + `steps:snapshot` (macet, Bingung). Belum: event "AI dipakai vs ditulis ulang".
 6. **Feedback tersurat terpecah 6 kanal** (tiket Bantuan, aduan info beasiswa, rating kecocokan, masukan Live Mentor, masukan modul lama, masukan event). Belum ada tombol 1-ketuk "Bingung?/Berguna?" per langkah. **2026-12-08 (Farhan: belum ada mentee yang lapor lewat tombol, semua manual ke WA Farhan):** akar masalah = tidak ada balasan balik ke mentee, bingkai "lapor bug", ikon bendera tidak jelas, dan jalan pintas WA di dalam sheet. **T1 selesai (V2.4.0):** tombol jadi *Tanya / lapor* (tiket dulu, lalu WA membawa nomor tiket) + "Langkah ini jelas? Jelas / Bingung" di tiap lembar langkah Daftar (`step_feedbacks`), masuk daftar keluhan dashboard tim. **T2 selesai (V2.5.0):** cek otomatis (terbukti/pola/diteruskan/ragu), pemilahan + jawaban pertama AI, balasan admin, *Laporanmu* + titik balasan, Kebijakan Privasi 1.8. **T3 fondasi selesai (V2.6.0):** antrean `/agent/support` (token) + lapor balik + panduan `docs/agent-perbaikan-malam.md`; aktif setelah token diisi di server dan jadwal malam dibuat.
-7. **Insight terbelah** antara `/admin` dan dashboard.skularship.com; belum ada digest harian yang langsung jadi daftar perbaikan.
-8. **AI belum punya knowledge Skular bersama:** agent membaca prompt + halaman scrape + data user. Belum ada knowledge per beasiswa yang sudah di-QC (masukan Aqilah) yang dipakai semua agent, dan belum ada eval set (pertanyaan emas) sebelum rilis. Risiko reverse-thinking #2.
-9. **Role tidak cocok dengan tim nyata:** 5 role (Super Admin, Co-Admin, Staff Divisi, Staff Modul tanpa permission, Admin Product) untuk 3 orang. Staff Divisi ~ duplikat Admin Product.
+7. **Insight terbelah** antara `/admin` dan dashboard.skularship.com; belum ada digest harian yang langsung jadi daftar perbaikan. **Selesai V2.16.0:** `digest:daily` (05:40 WIB) -> widget *Perlu diperbaiki hari ini* + `/agent/support/digest`. Grafik panjang tetap di dashboard.skularship.com.
+8. **AI belum punya knowledge Skular bersama:** agent membaca prompt + halaman scrape + data user. Belum ada knowledge per beasiswa yang sudah di-QC (masukan Aqilah) yang dipakai semua agent, dan belum ada eval set (pertanyaan emas) sebelum rilis. Risiko reverse-thinking #2. **Sebagian selesai:** riset ketat bersumber + verifikasi per berkas/tahapan (V2.10.0), Mentor membedakan data dicek tim vs AI (V2.14.0), `ai:eval` 10/10 di sesi cloud 2026-12-08 (setelah perbaikan tanda pisah). Belum: eval set yang tumbuh dari kasus nyata (tiket Bingung/AI gagal).
+9. **Role tidak cocok dengan tim nyata:** 5 role (Super Admin, Co-Admin, Staff Divisi, Staff Modul tanpa permission, Admin Product) untuk 3 orang. Staff Divisi ~ duplikat Admin Product. **Diputuskan 2026-12-08 (Menu ikut tampilan), selesai V2.16.0:** role tidak dihapus; yang dibuat sederhana adalah tampilan + menu per tampilan.
 10. **Sisa kurikulum modul lama** masih hidup di kode/admin (Fase, Modul, Praktik, Quick Question, Checkpoint, `/akses-gratis`, Brainstorming) walau mentee tidak memakainya. **Diarsipkan 2026-12-08:** pintu masuk terakhir (`/modules/{id}`, `/akses-gratis`) mengalihkan ke Daftar (`MODULE_PLAYER_ENABLED`); kode, data, dan test tetap ada.
 11. **Dokumentasi drift:** `docs/product-blueprint.md` masih menulis "Koin belum ada" dan "maks 5 beasiswa" (kode: Diamond ada, batas 2/7/12 di `config/plans.php`). `docs/routes.md` masih menyebut `/kenali-diri/jagoan` sebagai halaman (sekarang redirect). **Selesai V2.3.0** (blueprint, routes, README, architecture, Kebijakan Privasi 1.7).
 12. **QA otomatis ke staging terblokir** oleh proteksi bot kita sendiri (`BlockAbusiveBots`). Solusi (2026-12-07): token `BOT_QA_TOKEN` + crawler `tests/Qa/crawl.mjs` (lihat bagian 9).
 13. **Akar "kenapa harus cerita dulu":** `scholarships.requires_essay` default `true` (migration 2026-12-04), jadi hampir semua beasiswa dianggap butuh esai -> 3 langkah cerita selalu muncul; lalu leg Esai di Daftar **terkunci sampai 3 langkah cerita selesai** (`JourneyService::path()`, `$story_done`). Halaman esai sendiri tidak terkunci (hanya Pro). Perbaikan = Fase 1 + QC flag syarat oleh Aqilah.
 14. **Halaman login/daftar/lupa password masih bahasa Inggris** ("Log in", "Forgot your password?", "Sign up") karena `APP_LOCALE=en`. Diperbaiki 2026-12-07 (copy langsung Indonesia di view auth).
-15. **QA crawler pertama (halaman publik staging):** landing di HP butuh ~9 detik sampai jaringan tenang, Beasiswa ~6,6 detik; tautan kecil di footer (<32px) di HP. Halaman login belum dicek (butuh akun uji).
+15. **QA crawler pertama (halaman publik staging):** landing di HP butuh ~9 detik sampai jaringan tenang, Beasiswa ~6,6 detik; tautan kecil di footer (<32px) di HP. Halaman login belum dicek (butuh akun uji). **Crawl lokal terbaru (2026-12-08 malam, 98 halaman, HP + desktop, Toko aktif):** 0 error, 0 tumpang tindih, 0 melebar; 2 "terpotong" di `/game` ternyata dekorasi tanpa teks (crawler diperbaiki); 1 lambat: detail beasiswa di HP 5,8 dtk sampai jaringan tenang (pencarian logo/riset ke situs luar setelah halaman tampil, bukan render). Crawl staging dengan akun uji masih menunggu token QA di server.
 16. **Batas sesi cloud:** sesi Claude di cloud tidak bisa mengunduh paket PHP dari GitHub (akses GitHub dibatasi ke repo skular), jadi `composer install` dan `composer test` tidak bisa jalan di sini. **Teratasi 2026-12-08:** paket diunduh lewat mirror Composer (persetujuan Farhan), suite penuh bisa dijalankan di sesi cloud. Perubahan PHP dari sesi cloud wajib dites dulu oleh Rafi (`composer test`) atau dikerjakan dari Claude Code di laptop.
 
 ---
@@ -183,15 +184,15 @@ flowchart LR
 
 Setiap fase memakai kartu blueprint: **Mentee | Admin + role | Tangga (Gratis/Pro/Diamond) | Sinyal | Moat | Aturan | Tes**, dan selesai dengan QA HP+desktop.
 
-| Fase | Isi | Hasil yang bisa dicek |
-|---|---|---|
-| **0. Fondasi** | File konteks + log update (selesai), QA crawler lokal semua halaman mentee (HP 390px + desktop, deteksi tumpang tindih/overflow/error), daftar bug | Laporan bug berperingkat |
-| **1. Pilih -> Syarat -> Berkas** | Info beasiswa dengan badge "Dicek tim" (status Learned), antrean QC Aqilah, berkas dalam satu layar | Kesesuaian langkah >= 80% untuk beasiswa teratas |
-| **2. Cerita -> Nyambung -> Mimpi** | Kurangi lompatan halaman (sheet/lipatan + `wire:navigate`), contoh 1 per langkah, AI dengan knowledge | Completion rate langkah 1-3 naik |
-| **3. Esai/Tes/Wawancara -> Paket -> Kirim & Hasil** | Paket Daftar jadi pusat "export & submit", catat hasil = outcome data, carry-over ke beasiswa berikutnya | Jumlah paket diekspor & hasil dicatat |
-| **4. Rumah Data** | Satu tempat "Data Saya": profil, CV, berkas, bank cerita, plus kontrol "yang Skular tahu tentangmu" | User menemukan datanya dalam 1 klik |
-| **5. Admin per role + iterasi harian** | Beranda admin per role (Farhan/Rafi/Aqilah), event langkah + tombol "Bingung?", digest harian -> usulan perbaikan | Digest pagi berisi 5 masalah teratas |
-| **6. Bersih-bersih** | Rapikan lapisan melayang & monetisasi (keputusan Farhan), arsipkan kode modul lama, perbaiki doc drift | Navigasi & layar inti lebih sepi |
+| Fase | Isi | Hasil yang bisa dicek | Status 2026-12-08 |
+|---|---|---|---|
+| **0. Fondasi** | File konteks + log update (selesai), QA crawler lokal semua halaman mentee (HP 390px + desktop, deteksi tumpang tindih/overflow/error), daftar bug | Laporan bug berperingkat | Selesai (crawl staging menunggu token) |
+| **1. Pilih -> Syarat -> Berkas** | Info beasiswa dengan badge "Dicek tim" (status Learned), antrean QC Aqilah, berkas dalam satu layar | Kesesuaian langkah >= 80% untuk beasiswa teratas | Sistem selesai (V2.7-V2.10); angka >= 80% menunggu QC Aqilah |
+| **2. Cerita -> Nyambung -> Mimpi** | Kurangi lompatan halaman (sheet/lipatan + `wire:navigate`), contoh 1 per langkah, AI dengan knowledge | Completion rate langkah 1-3 naik | Diganti Langkah v2: cerita jadi pintasan, Daftar 2 halaman (V2.8.0) |
+| **3. Esai/Tes/Wawancara -> Paket -> Kirim & Hasil** | Paket Daftar jadi pusat "export & submit", catat hasil = outcome data, carry-over ke beasiswa berikutnya | Jumlah paket diekspor & hasil dicatat | Selesai (V2.9.0, V2.10.2 .zip, V2.13.0 inline) |
+| **4. Rumah Data** | Satu tempat "Data Saya": profil, CV, berkas, bank cerita, plus kontrol "yang Skular tahu tentangmu" | User menemukan datanya dalam 1 klik | Selesai (V2.3.0, V2.10.3) |
+| **5. Admin per role + iterasi harian** | Beranda admin per role (Farhan/Rafi/Aqilah), event langkah + tombol "Bingung?", digest harian -> usulan perbaikan | Digest pagi berisi 5 masalah teratas | Selesai (V2.11, V2.12, V2.16.0); agent malam menunggu token |
+| **6. Bersih-bersih** | Rapikan lapisan melayang & monetisasi (keputusan Farhan), arsipkan kode modul lama, perbaiki doc drift | Navigasi & layar inti lebih sepi | Selesai (V2.4.0, V2.16.0) |
 
 **North Star (keputusan Farhan 2026-12-07):** **completion rate langkah-langkah daftar beasiswa** (langkah selesai dibagi langkah yang dibutuhkan beasiswa itu, rata-rata mentee aktif), dibaca lebih luas sebagai **funnel user journey** (daftar akun -> profiling -> pilih beasiswa -> tiap langkah -> paket -> sudah daftar -> hasil). Angka per mentee sudah dihitung `JourneyService::path()` (`percent`, `done/total`); yang belum ada: snapshot harian + event per langkah (Fase 1/5). Cek biaya AI per langkah saat completion naik.
 
@@ -217,14 +218,20 @@ Setiap fase memakai kartu blueprint: **Mentee | Admin + role | Tangga (Gratis/Pr
 | 2026-12-08 | Sistem feedback 3 tahap: T1 feedback masuk sistem (tiket dulu baru WA, "Bingung?" per langkah), T2 triage AI + cek otomatis + balasan ke mentee, T3 AI Agent malam memperbaiki laporan terbukti di `staging` lalu manusia menyetujui. Pop-up kode diskon (ProNudge) dibiarkan | Farhan |
 | 2026-12-08 | *Taruh di Skular* untuk akun Gratis: opsi B, gratis sampai 3 berkas (`plans.free.vault_files`), selebihnya Pro; pakai ulang berkas selalu gratis | Farhan |
 | 2026-12-08 | Langkah mengikuti urutan asli seleksi (wawancara/tes seleksi/LGD setelah kirim), riset beasiswa sekali per beasiswa tapi maksimal (booklet dibaca), setiap data AI bersumber, Daftar punya 2 tampilan (Jalan default, Simpel) dengan saklar + tracking, centang berkas memberi pilihan simpan sendiri / taruh di Skular | Farhan |
+| 2026-12-08 | Menu admin **ikut tampilan** (CEO/Teknis/Konten & QC, default per role, *Semua menu* untuk Super Admin, role lama tidak dihapus, URL lama tetap bisa dibuka) | Farhan |
+| 2026-12-08 | Monetisasi: **rapikan tampilan** saja. Semua tetap jalan; di halaman langkah hanya Pro + Diamond; Lucky Draw, misi, Event Diamond, Arena, Tukar Diamond di Toko + panel Diamond; ProNudge tetap | Farhan |
+| 2026-12-08 | Digest harian **admin + agent malam**: 5 hal teratas dari feedback + perilaku, di atas dasbor CEO dan dibaca agent malam, tanpa email | Farhan |
+| 2026-12-08 | Privasi: tambahkan sekarang kalimat sinyal komunitas anonim (Privasi 1.11) | Farhan |
+| 2026-12-08 | "MARI TUNTASKAN SEMUA DALAM 1x Prompt": cek staging menyeluruh, tanya keputusan sekaligus di awal, review ulang terhadap objektif di akhir | Farhan |
 | 2026-12-07 | Kerjakan seluruh Jalur Inti sekaligus (Informasi Beasiswa, Langkah, Rumah Data, Bantuan AI, Export & Submit), QC agent 3 putaran (catat -> perbaiki -> ulangi), push `staging`, Farhan hanya lihat hasil akhir | Farhan |
 
 Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan bertanggal "keputusan Farhan").
 
-**Menunggu Farhan:**
-1. Cara menjalankan test PHP untuk Fase 1 (temuan 16): Rafi, laptop Farhan (Claude Code desktop), atau sambungkan laptop ke sesi cloud (Remote Control).
-2. Role admin disederhanakan jadi 3 beranda (CEO/Produk, Teknis, Konten)?
-3. Seberapa jauh monetisasi disederhanakan (temuan 4)?
+**Menunggu Farhan (per 2026-12-08 malam):**
+1. Kuota *Taruh di Skular* untuk Gratis: tetap 3 (default dipakai), atau 2 / 5? (cek biaya penyimpanan).
+2. Izin membuat jadwal agent malam setelah Rafi mengisi `SUPPORT_AGENT_TOKEN` (biaya: 1 sesi Claude per malam).
+3. Penyederhanaan produk monetisasi (bukan tampilan): perlu 2 Lucky Draw + penyelamat + voucher kejutan? Putuskan dari data pembelian 2-4 minggu ke depan.
+4. Merge `staging` -> `main` (production) kapan: begitu di-merge, semua mentee menyetujui ulang Privasi 1.11 sekali.
 
 ---
 
@@ -257,5 +264,25 @@ Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan b
   - P5 = V2.15.0 (objektif 7): sinyal komunitas agregat anonim (k >= 5) di info beasiswa + kartu Daftar.
   - P6 = V2.15.1: crawl lokal 135 halaman bersih dari tumpang tindih/melebar/terpotong/lambat; twibbon via `twibbon.media`; suite penuh hijau (1.459 test, PHPStan 0).
   - **Butuh Rafi/Farhan:** (a) jalankan `php artisan ai:eval` sekali di staging (laptop tidak punya kunci OpenRouter; ~10 panggilan model) dan tempel hasilnya; (b) pastikan scheduler staging/production jalan (`steps:snapshot` baru); (c) disk laptop Farhan tinggal < 1 GB, crawl dan PHPStan bisa gagal karena itu.
-  - **Butuh keputusan Farhan:** kalimat "angka gabungan anonim bisa tampil ke mentee lain" di Kebijakan Privasi berikutnya; menu admin per role belum dipangkas (baru dasbor).
-- **Berikutnya:** (2) antrean QC Aqilah untuk tahapan + flag syarat (kesesuaian langkah >= 80%); (3) snapshot harian completion rate + event per langkah (buka, macet, ekspor, klik situs resmi); (4) crawl penuh staging dengan akun uji -> daftar bug berperingkat; (5) keputusan monetisasi + role (Menunggu Farhan).
+  - **Butuh keputusan Farhan:** (terjawab 2026-12-08 malam, lihat bagian 8).
+- **2026-12-08 (malam), V2.16.0 "tuntaskan dalam 1 prompt" (di `staging`):** menu admin ikut tampilan (`AdminFocus`), monetisasi rapi di halaman langkah (`data-step-page`, Event Diamond dari Daftar pindah ke panel Diamond lewat `MOVED_PLACES`), digest harian (`daily_digests`, `digest:daily` 05:40 WIB, widget `FixToday`, `/agent/support/digest`), Privasi 1.11 (sinyal komunitas), Mentor AI tanpa tanda pisah panjang (`ai:eval` 10/10 di sesi cloud), crawl lokal 98 halaman bersih, crawler tidak menandai dekorasi tanpa teks. Review objektif: bagian 10.
+- **Butuh Rafi (masih terbuka):** (1) `SUPPORT_AGENT_TOKEN` di server production + network secret cloud (agent malam); (2) `BOT_QA_TOKEN` + `php artisan skular:qc-account` di staging (crawl staging berakun); (3) `poppler-utils` (`pdftotext`) di server riset malam; (4) pastikan scheduler jalan: `steps:snapshot` 23:50, `digest:daily` 05:40, `support:triage` tiap 5 menit, `scholarships:research` 02:40; (5) `php artisan migrate` di deploy (tabel baru `daily_digests`).
+- **Butuh Aqilah:** verifikasi berkas + tahapan beasiswa terpopuler (Konten & QC -> Antrean QC), target kesesuaian langkah >= 80%; baca *Perlu diperbaiki hari ini* tiap pagi untuk item konten (Bingung, aduan info).
+- **Berikutnya (urut dampak):** (1) aktifkan agent malam (token + izin); (2) Aqilah QC 10 beasiswa terpopuler -> kesesuaian >= 80%; (3) 1 ketukan "Membantu?" setelah *Rapikan AI* + event "AI dipakai vs ditulis ulang" (objektif 3 + 5); (4) eval set AI tumbuh dari tiket nyata (objektif 5); (5) crawl staging berakun; (6) keputusan monetisasi produk dari data pembelian.
+
+---
+
+## 10. Scorecard objektif (review 2026-12-08 malam, V2.16.0)
+
+Skala: **Hijau** = sistem jadi dan teruji; **Kuning** = sistem jadi, tergantung orang/data/server; **Merah** = belum ada.
+
+| # | Objektif | Nilai | Bukti di kode | Yang kurang |
+|---|---|---|---|---|
+| 1 | Mudah & mulus, minim pindah halaman | Hijau | Beasiswa 1 halaman; Daftar = semua langkah dalam 1 halaman (Jalan/Simpel), berkas/skor/paket/kirim/hasil inline; hanya esai, wawancara, Paket penuh punya halaman sendiri | Ukur: waktu per langkah dari `step_events` setelah 2 minggu |
+| 2 | Nol bug + responsif | Kuning | Crawl lokal 98 halaman HP+desktop: 0 error/tumpang tindih/melebar; suite penuh hijau | Crawl staging berakun (token QA Rafi); detail beasiswa 5,8 dtk sampai jaringan tenang di HP |
+| 3 | Iterasi harian otomatis dari feedback + perilaku | Kuning | Bingung per langkah, Tanya/lapor + triage, `step_events`, snapshot, **digest harian** di dasbor + endpoint agent | Agent malam belum terjadwal (token); belum ada 1 ketukan setelah Rapikan AI |
+| 4 | Fitur insting terdokumentasi berversi | Hijau | `docs/log-update.md` V2.1.0-V2.16.0 dengan sumber + goal + ukuran | - |
+| 5 | AI sesuai ekspektasi (knowledge + eval) | Kuning | Riset ketat bersumber + verifikasi tim, Mentor baca data terverifikasi, `ai:eval` 10/10 | Knowledge tergantung QC Aqilah; eval set belum tumbuh dari kasus nyata |
+| 6 | Dasbor per role simpel & informatif | Hijau | 3 tampilan + menu ikut tampilan + *Perlu diperbaiki hari ini* di tiap tampilan | Admin Product masih melihat halaman Operasional (pintasan menu) |
+| 7 | Economic moat dari data + perilaku | Kuning | Rumah Data (sekali isi, dipakai semua), Catat Hasil -> sinyal komunitas anonim, tracking pihak pertama | Moat baru terasa saat cukup mentee mencatat hasil (k >= 5 per angka) |
+| Uang | Duit mengikuti moat | Kuning | Monetisasi tetap jalan, tidak mengganggu langkah; Pro/Diamond muncul tepat di langkah yang butuh | Cek biaya: AI per langkah, riset malam, penyimpanan berkas Gratis; keputusan penyederhanaan produk dari data |
