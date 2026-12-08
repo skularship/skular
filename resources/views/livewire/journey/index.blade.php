@@ -175,7 +175,7 @@
 
     <x-ui.cta-bar data-tour="cta">
         @if ($snapshot->l1_done)
-            <a href="{{ route('dashboard') }}" wire:navigate data-sfx="back" data-test="step-prev" class="flex shrink-0 items-center gap-1.5 rounded-2xl px-2 py-1.5 text-left text-muted transition-colors hover:bg-sand/40 hover:text-ink">
+            <a href="{{ route('dashboard') }}" wire:navigate data-sfx="back" data-test="step-prev" class="flex min-h-11 min-w-10 shrink-0 items-center gap-1.5 rounded-2xl px-2 py-1.5 text-left text-muted transition-colors hover:bg-sand/40 hover:text-ink">
                 <x-icons.app-icon name="arrow-left" class="size-4" />
                 <span class="hidden leading-tight sm:block">
                     <span class="block font-display text-[13px] font-bold">{{ __('Sebelumnya') }}</span>
@@ -187,7 +187,7 @@
         <x-actions.link-button size="lg" class="flex-1" icon="plus" :href="route('journey.experience.new')" wire:navigate data-test="add-experience"><span class="sm:hidden">{{ __('Tambah') }}</span><span class="hidden sm:inline">{{ __('Tambah pengalaman') }}</span></x-actions.link-button>
 
         @if ($snapshot->l1_done)
-            <a href="{{ $next['url'] }}" wire:navigate data-sfx="next" data-test="step-next" class="flex shrink-0 items-center gap-1.5 rounded-2xl px-2 py-1.5 text-right text-ink transition-colors hover:bg-sand/40">
+            <a href="{{ $next['url'] }}" wire:navigate data-sfx="next" data-test="step-next" class="flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl px-2 py-1.5 text-right text-ink transition-colors hover:bg-sand/40">
                 <span class="leading-tight">
                     <span class="block font-display text-[13px] font-bold">{{ __('Lanjut') }}</span>
                     <span class="hidden max-w-[9rem] truncate text-[11px] text-muted sm:block">{{ __('Bahan cerita 2 · :title', ['title' => $next['title']]) }}</span>

@@ -108,8 +108,8 @@
 
             {{-- "Cara daftar" (revisi 2026-12-06 malam): the six-stop flow in a sheet. --}}
             <div x-data="{ how: false }" class="contents">
-                <button type="button" x-on:click="how = true" class="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3.5 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="select" data-test="open-how">
-                    <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar') }}
+                <button type="button" x-on:click="how = true" class="inline-flex size-10 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-brand-line bg-white font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50 sm:w-auto sm:px-4" aria-label="{{ __('Cara daftar') }}" data-sfx="select" data-test="open-how">
+                    <x-icons.app-icon name="map" class="size-4" /><span class="hidden sm:inline">{{ __('Cara daftar') }}</span>
                 </button>
                 <template x-teleport="body">
                     <div x-show="how" x-cloak x-on:keydown.escape.window="how = false" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="{{ __('Cara daftar beasiswa pakai Skular') }}">
@@ -123,8 +123,8 @@
             </div>
 
             {{-- Kalender Beasiswa (masukan mentee 2026-12-06). --}}
-            <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3.5 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="next" data-test="open-calendar">
-                <x-icons.app-icon name="calendar-days" class="size-4" />{{ __('Kalender') }}
+            <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex size-10 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-brand-line bg-white font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50 sm:w-auto sm:px-4" aria-label="{{ __('Kalender') }}" data-sfx="next" data-test="open-calendar">
+                <x-icons.app-icon name="calendar-days" class="size-4" /><span class="hidden sm:inline">{{ __('Kalender') }}</span>
             </a>
 
             {{-- "Urutkan" on its own (revisi 2026-12-06): one tap, no panel to scroll through. --}}
@@ -324,11 +324,11 @@
                     <x-scholarships.pick-card :scholarship="$application->scholarship" :selected="true" :primary="$application->is_primary" :just-moved="$just_moved === $application->scholarship_id">
                         {{-- Revisi 2026-12-05: a plain "Detail" link, so the details are one tap away without the preview. --}}
                         <span class="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-                        <a href="{{ route('scholarships.show', $application->scholarship) }}" wire:navigate class="font-display font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="mine-detail">{{ __('Detail') }}</a>
+                        <a href="{{ route('scholarships.show', $application->scholarship) }}" wire:navigate class="inline-flex min-h-8 items-center font-display font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="mine-detail">{{ __('Detail') }}</a>
                         @if ($application->is_primary)
                             <a href="{{ route('jalur.show', $application) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Ringkasan jalur') }}</a>
                         @else
-                            <button type="button" wire:click="makePrimary({{ $application->scholarship_id }})" class="font-display font-extrabold text-brand-teal-deep hover:underline" data-test="make-primary">{{ __('Jadikan utama') }}</button>
+                            <button type="button" wire:click="makePrimary({{ $application->scholarship_id }})" class="inline-flex min-h-8 items-center font-display font-extrabold text-brand-teal-deep hover:underline" data-test="make-primary">{{ __('Jadikan utama') }}</button>
                         @endif
                         </span>
                     </x-scholarships.pick-card>
