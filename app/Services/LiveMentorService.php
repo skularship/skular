@@ -147,7 +147,8 @@ class LiveMentorService implements LiveMentorServiceInterface
                 ? $agent->prompt($agent->buildPrompt($question))
                 : $agent->withMessages($messages)->prompt($agent->buildPrompt($question));
 
-            $answer = trim((string) $response);
+            // Farhan's house style (and the eval set): no em-dash in what mentees read; a comma reads the same.
+            $answer = trim((string) preg_replace('/\s*—\s*/u', ', ', trim((string) $response)));
 
             if ($answer === '') {
                 throw new AiMentorException(__('Mentor belum memberi jawaban. Diamond-mu sudah dikembalikan, coba kirim lagi ya.'));
