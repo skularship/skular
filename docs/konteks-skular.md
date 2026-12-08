@@ -1,6 +1,6 @@
 # Konteks Skular (file hidup untuk melanjutkan di chat lain)
 
-**Versi konteks:** 1.6 | **Diperbarui:** 2026-12-08 (V2.10.0 info beasiswa ketat + verifikasi bertahap) | **Pemilik:** Farhan (CEO + Design System)
+**Versi konteks:** 1.7 | **Diperbarui:** 2026-12-08 (mega-proyek P1-P6: V2.11.0-V2.15.0, semua objektif V2 punya fondasi) | **Pemilik:** Farhan (CEO + Design System)
 **Cara pakai di chat baru:** tempel kalimat ini: *"Baca `docs/konteks-skular.md`, lalu `AGENTS.md`. Lanjutkan dari bagian 9 (Status & langkah berikutnya)."*
 **Aturan file ini:** setiap sesi yang mengubah keputusan, temuan, atau status WAJIB memperbarui file ini di commit yang sama (naikkan versi konteks + tanggal). Riwayat rilis fitur ada di `docs/log-update.md`. Bila isi file ini beda dengan kode, kode yang benar (lalu perbaiki file ini).
 
@@ -249,4 +249,13 @@ Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan b
 - **2026-12-08, V2.10.1-V2.10.2 (di `staging`):** analisa bottleneck info salah (flag tahapan default aktif, kutipan longgar 75% kata, prompt memancing) dan perbaikannya; Paket Daftar jadi unduhan .zip; crawler QA diperbaiki (melihat konten terpotong, teks menimpa, lipatan terbuka, 360px) dan responsif HP diperbaiki (penyebab utama: ukuran tampilan Besar di HP sempit). Crawl lokal: `NODE_PATH=<playwright> QA_TOKEN=... QA_EMAIL=... QA_PASSWORD=... node tests/Qa/crawl.mjs`, ulangi dengan `users.ui_density` = large/normal.
 - **2026-12-08, V2.10.3 (di `staging`):** Setoran Berkas terbuka untuk akun Gratis sampai `plans.free.vault_files` (3) dokumen (`VaultServiceInterface::freeSlotsLeft()`, `VaultException::freeLimitReached()`), pill "Gratis N lagi" di lembar berkas Daftar dan `/vault`, pakai ulang dokumen gratis di semua paket; legal: Privasi 1.10, S&K 1.4, Refund 1.1.
 - **2026-12-08 (sore), sesi laptop:** `composer test` penuh di laptop Farhan HIJAU (Pint, PHPStan 0 error setelah 3 cek null mati dirapikan, Pest 1.435 lulus). Temuan 16 selesai.
+- **2026-12-08 (malam), mega-proyek P1-P6 (di `staging`):** keputusan Farhan "semua target & objektif awal tercentang".
+  - P1 = V2.11.0 (objektif 3): `step_events` (buka lembar, unduh Paket, klik Situs resmi via `scholarships.official`) + `steps:snapshot` 23:50 WIB + `StepAnalyticsServiceInterface::worstSteps()`.
+  - P2 = V2.12.0 (objektif 6): `/admin?tampilan=ceo|teknis|konten`, default per role; widget `StepHealth`, `AiHealth`, `QcQueue`.
+  - P3 = V2.13.0 (objektif 1): skor tes + Paket Daftar di lembar langkah (`inline`), tombol *Tanya Mentor AI soal langkah ini* (`data-mentor-focus="langkah:{key}"`).
+  - P4 = V2.14.0 (objektif 5): `php artisan ai:eval` (`database/data/ai-eval/*.json`, lulus >= 80%), Mentor membedakan data dicek tim vs riset AI.
+  - P5 = V2.15.0 (objektif 7): sinyal komunitas agregat anonim (k >= 5) di info beasiswa + kartu Daftar.
+  - P6: suite penuh hijau di laptop (1.457 test, PHPStan 0); crawl lokal (lihat log update V2.15.1).
+  - **Butuh Rafi/Farhan:** (a) jalankan `php artisan ai:eval` sekali di staging (laptop tidak punya kunci OpenRouter; ~10 panggilan model) dan tempel hasilnya; (b) pastikan scheduler staging/production jalan (`steps:snapshot` baru); (c) disk laptop Farhan tinggal < 1 GB, crawl dan PHPStan bisa gagal karena itu.
+  - **Butuh keputusan Farhan:** kalimat "angka gabungan anonim bisa tampil ke mentee lain" di Kebijakan Privasi berikutnya; menu admin per role belum dipangkas (baru dasbor).
 - **Berikutnya:** (2) antrean QC Aqilah untuk tahapan + flag syarat (kesesuaian langkah >= 80%); (3) snapshot harian completion rate + event per langkah (buka, macet, ekspor, klik situs resmi); (4) crawl penuh staging dengan akun uji -> daftar bug berperingkat; (5) keputusan monetisasi + role (Menunggu Farhan).
