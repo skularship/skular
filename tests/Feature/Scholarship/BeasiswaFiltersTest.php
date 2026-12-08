@@ -16,6 +16,7 @@ use Livewire\Livewire;
 beforeEach(function () {
     $this->mentee = User::factory()->profiled()->create([
         'level' => EducationLevel::S1,
+        'desired_level' => EducationLevel::S1,
         'desired_location' => LocationScope::DalamNegeri,
     ]);
 });

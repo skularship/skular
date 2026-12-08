@@ -50,7 +50,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
     /**
      * Match available scholarships against the mentee profile.
      *
-     * Education level and location scope are hard filters. GPA, age, SKTM,
+     * Education level (current or aimed-for, UserProfileData::eligibleLevelValues()) and location scope are hard filters. GPA, age, SKTM,
      * deadline, cluster and desired level only affect the score and reasons so
      * the mentee always sees why a scholarship is (not) a fit.
      *
@@ -60,7 +60,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
     {
         $candidates = Scholarship::query()
             ->where('status', ScholarshipStatus::Active)
-            ->whereIn('level', $profile_data->level->matchingLevelValues())
+            ->whereIn('level', $profile_data->eligibleLevelValues())
             ->where(function (Builder $query) use ($profile_data): void {
                 // Only a study-destination scope (dalam/luar negeri) can rule a
                 // scholarship out. A null scope, or a funding category stored in
@@ -109,7 +109,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             return false;
         }
 
-        if (! in_array($scholarship->level->value, $profile_data->level->matchingLevelValues(), true)) {
+        if (! in_array($scholarship->level->value, $profile_data->eligibleLevelValues(), true)) {
             return false;
         }
 
@@ -147,7 +147,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             $reasons[] = new MatchReasonData(
                 'IPK',
                 sprintf(
-                    'IPK Anda (%s) %s syarat minimum (%s).',
+                    'IPK kamu (%s) %s syarat minimum (%s).',
                     $gpa === null ? 'belum tersedia' : number_format($gpa, 2),
                     $gpa_satisfied ? 'memenuhi' : 'belum memenuhi',
                     number_format($minimum_gpa, 2),
@@ -176,8 +176,8 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             $reasons[] = new MatchReasonData(
                 'Usia',
                 $age_satisfied
-                    ? sprintf('Usia Anda (%d tahun) memenuhi syarat maksimal (%d tahun).', $profile_data->age, $maximum_age)
-                    : sprintf('Usia Anda (%d tahun) melebihi batas maksimal (%d tahun).', $profile_data->age, $maximum_age),
+                    ? sprintf('Usia kamu (%d tahun) memenuhi syarat maksimal (%d tahun).', $profile_data->age, $maximum_age)
+                    : sprintf('Usia kamu (%d tahun) melebihi batas maksimal (%d tahun).', $profile_data->age, $maximum_age),
                 $age_satisfied,
             );
 
@@ -222,8 +222,8 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             $reasons[] = new MatchReasonData(
                 'SKTM/KHI',
                 $sktm_satisfied
-                    ? 'Anda memiliki SKTM/KHI yang dipersyaratkan.'
-                    : 'Beasiswa ini memerlukan SKTM/KHI yang belum Anda miliki.',
+                    ? 'Kamu punya SKTM/KHI yang dipersyaratkan.'
+                    : 'Beasiswa ini memerlukan SKTM/KHI yang belum kamu punya.',
                 $sktm_satisfied,
             );
 

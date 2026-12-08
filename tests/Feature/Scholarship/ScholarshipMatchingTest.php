@@ -15,6 +15,7 @@ beforeEach(function () {
 test('scholarships of an unrelated education level are not matched', function () {
     $mentee = User::factory()->profiled()->create([
         'level' => EducationLevel::S1,
+        'desired_level' => EducationLevel::S1,
         'desired_location' => LocationScope::DalamNegeri,
     ]);
 
@@ -25,6 +26,22 @@ test('scholarships of an unrelated education level are not matched', function ()
     $matches = $this->matching->match(UserProfileData::fromUser($mentee));
 
     expect($matches)->toHaveCount(0);
+});
+
+test('an s1 mentee aiming for s2 is matched with s2 scholarships too', function () {
+    $mentee = User::factory()->profiled()->create([
+        'level' => EducationLevel::S1,
+        'desired_level' => EducationLevel::S2,
+        'desired_location' => LocationScope::LuarNegeri,
+    ]);
+
+    Scholarship::factory()->forLevel(EducationLevel::S2)->create(['scope' => LocationScope::LuarNegeri]);
+    Scholarship::factory()->forLevel(EducationLevel::SMA)->create(['scope' => LocationScope::LuarNegeri]);
+
+    $matches = $this->matching->match(UserProfileData::fromUser($mentee));
+
+    expect($matches)->toHaveCount(1)
+        ->and($matches->first()->scholarship->level)->toBe(EducationLevel::S2);
 });
 
 test('a sma mentee is also matched with smk scholarships', function () {

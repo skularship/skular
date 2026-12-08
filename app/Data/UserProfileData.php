@@ -54,6 +54,17 @@ class UserProfileData extends Data
     }
 
     /**
+     * Get the scholarship levels this mentee can be matched with: the ones open to their current education level
+     * plus the level they aim for (QA 2026-12-08: an S1 graduate aiming for S2 must see S2 scholarships).
+     *
+     * @return array<int, string>
+     */
+    public function eligibleLevelValues(): array
+    {
+        return array_values(array_unique([...$this->level->matchingLevelValues(), $this->desired_level->value]));
+    }
+
+    /**
      * Determine whether every profiling field required for matching is present.
      */
     public function isComplete(): bool
