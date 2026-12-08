@@ -30,10 +30,30 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $handled_by Admin who last changed the status.
  * @property CarbonImmutable|null $resolved_at
  * @property string|null $admin_note Internal note, never shown to the mentee.
+ * @property array{errors?: list<string>, failed?: list<string>, path?: string, step?: string, scholarship_id?: int, forwarded?: bool, checks?: list<string>}|null $evidence
+ *                                                                                                                                                                           Automatic facts (Feedback T2): browser errors and failed requests sent with the report, the page path, the
+ *                                                                                                                                                                           Daftar step or scholarship it was about, and what the automatic check found.
+ * @property string|null $triage_status pending | done | failed (null on tickets older than T2).
+ * @property int $triage_attempts AI calls made for this ticket.
+ * @property string|null $triage_kind bug | bingung | info_beasiswa | pertanyaan | saran | lainnya (from the AI).
+ * @property string|null $triage_severity tinggi | sedang | rendah.
+ * @property string|null $triage_summary One redacted sentence for the team.
+ * @property string|null $verification terbukti (evidence) | pola (several mentees) | diteruskan (to the research AI) | belum.
+ * @property string|null $verification_note What the automatic check saw.
+ * @property int|null $duplicate_of_id The first open ticket about the same thing.
+ * @property CarbonImmutable|null $triaged_at
+ * @property string|null $reply Answer shown to the mentee in Tanya / lapor.
+ * @property string|null $reply_source ai | admin.
+ * @property CarbonImmutable|null $replied_at
+ * @property string|null $agent_status T3 agent progress: dikerjakan | diperbaiki_staging | butuh_manusia.
+ * @property string|null $agent_note What the agent did (admin only).
+ * @property string|null $agent_ref Commit or branch of the agent's fix.
+ * @property CarbonImmutable|null $agent_updated_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User|null $user
  * @property-read User|null $handler
+ * @property-read SupportTicket|null $duplicateOf
  */
 #[Fillable([
     'user_id',
@@ -47,6 +67,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'handled_by',
     'resolved_at',
     'admin_note',
+    'evidence',
+    'triage_status',
+    'triage_attempts',
+    'triage_kind',
+    'triage_severity',
+    'triage_summary',
+    'verification',
+    'verification_note',
+    'duplicate_of_id',
+    'triaged_at',
+    'reply',
+    'reply_source',
+    'replied_at',
+    'agent_status',
+    'agent_note',
+    'agent_ref',
+    'agent_updated_at',
 ])]
 class SupportTicket extends Model
 {
@@ -64,6 +101,11 @@ class SupportTicket extends Model
             'category' => SupportTicketCategory::class,
             'status' => SupportTicketStatus::class,
             'resolved_at' => 'datetime',
+            'evidence' => 'array',
+            'triage_attempts' => 'integer',
+            'triaged_at' => 'datetime',
+            'replied_at' => 'datetime',
+            'agent_updated_at' => 'datetime',
         ];
     }
 
@@ -85,5 +127,15 @@ class SupportTicket extends Model
     public function handler(): BelongsTo
     {
         return $this->belongsTo(User::class, 'handled_by');
+    }
+
+    /**
+     * Get the first open ticket this one repeats (same kind, same page or step, another mentee).
+     *
+     * @return BelongsTo<SupportTicket, $this>
+     */
+    public function duplicateOf(): BelongsTo
+    {
+        return $this->belongsTo(SupportTicket::class, 'duplicate_of_id');
     }
 }

@@ -20,6 +20,7 @@ use App\Models\ScholarshipApplication;
 use App\Models\ScholarshipInfoReport;
 use App\Models\SupportTicket;
 use App\Models\User;
+use App\Support\TextRedactor;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -337,27 +338,35 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
             SupportTicketCategory::Learning->value => 'sedang',
         ];
 
-        return array_values(SupportTicket::query()
+        $tickets = SupportTicket::query()
             ->where(fn (Builder $query) => $query
                 ->whereIn('status', [SupportTicketStatus::New, SupportTicketStatus::InProgress])
                 ->orWhere(fn (Builder $inner) => $inner->whereIn('status', [SupportTicketStatus::Resolved, SupportTicketStatus::Closed])->where('updated_at', '>=', now()->subDays(14))))
             ->latest('id')
             ->limit(200)
-            ->get()
+            ->get();
+
+        // Feedback T2: a report repeated by other mentees is one item with a higher count.
+        $repeats = $tickets->whereNotNull('duplicate_of_id')->countBy('duplicate_of_id');
+        $listed = $tickets->pluck('id')->flip();
+        $proof = ['terbukti' => 'Terbukti: ', 'pola' => 'Banyak mentee: ', 'diteruskan' => 'Diteruskan ke AI riset: ', 'ragu' => 'Kurang jelas: '];
+
+        return array_values($tickets
+            ->reject(fn (SupportTicket $ticket): bool => $ticket->duplicate_of_id !== null && $listed->has($ticket->duplicate_of_id))
             ->map(fn (SupportTicket $ticket): array => [
                 'id' => 'ticket-'.$ticket->id,
                 'kind' => 'keluhan',
                 'source' => 'Laporan mentee',
                 'category' => $ticket->category->getLabel(),
-                'title' => $this->redact($ticket->subject, 150),
-                'detail' => $this->redact($ticket->description, 500),
-                'count' => 1,
+                'title' => $this->redact(filled($ticket->triage_summary) ? $ticket->triage_summary : $ticket->subject, 150),
+                'detail' => $this->redact(($proof[$ticket->verification] ?? '').(filled($ticket->verification_note) ? $ticket->verification_note.' ' : '').$ticket->description, 500),
+                'count' => 1 + (int) ($repeats[$ticket->id] ?? 0),
                 'status' => match ($ticket->status) {
                     SupportTicketStatus::New => 'baru',
                     SupportTicketStatus::InProgress => 'dikerjakan',
                     default => 'diperbaiki',
                 },
-                'severity' => $severity[$ticket->category->value] ?? 'rendah',
+                'severity' => in_array($ticket->triage_severity, ['tinggi', 'sedang', 'rendah'], true) ? $ticket->triage_severity : ($severity[$ticket->category->value] ?? 'rendah'),
                 'page' => $ticket->page_url === null ? '' : $this->normalise((string) (parse_url($ticket->page_url, PHP_URL_PATH) ?: '')),
                 'at' => $this->iso($ticket->created_at),
                 'link' => $this->adminLink('support-tickets'),
@@ -623,12 +632,7 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
      */
     private function redact(?string $text, int $limit): string
     {
-        $text = (string) $text;
-        $text = (string) preg_replace('/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i', '[email]', $text);
-        $text = (string) preg_replace('~https?://\S+|www\.\S+~i', '[tautan]', $text);
-        $text = (string) preg_replace('/\+?\d[\d\s().-]{7,}\d/', '[nomor]', $text);
-
-        return mb_substr(trim((string) preg_replace('/\s+/', ' ', $text)), 0, $limit);
+        return TextRedactor::redact($text, $limit);
     }
 
     /**

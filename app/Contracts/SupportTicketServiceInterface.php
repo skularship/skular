@@ -42,10 +42,11 @@ interface SupportTicketServiceInterface
      * private `local` disk.
      *
      * @param  User  $user  The mentee asking for help.
-     * @param  array<string, mixed>  $input  Keys: category, subject, description, page_url.
+     * @param  array<string, mixed>  $input  Keys: category, subject, description, page_url, and optionally evidence
+     *                                       (errors, failed, step, scholarship_id: untrusted browser facts, cleaned here).
      * @param  UploadedFile|null  $screenshot  Optional, already validated image.
      * @param  string|null  $user_agent  Browser string from the request.
-     * @return SupportTicket The stored ticket with status "new".
+     * @return SupportTicket The stored ticket with status "new", waiting for triage (Feedback T2).
      *
      * @throws ValidationException When the input is invalid or the daily limit is reached.
      */
@@ -84,4 +85,33 @@ interface SupportTicketServiceInterface
      * @return string|null Display number, or null when none is configured.
      */
     public function whatsappDisplayNumber(): ?string;
+
+    /**
+     * Answer a ticket as the team (Feedback T2): the mentee sees it in Tanya / lapor, with a dot on the button until
+     * they open it. Replaces a Mentor AI answer; a new ticket moves to "in progress".
+     *
+     * @param  SupportTicket  $ticket  The ticket to answer.
+     * @param  User  $admin  The answering admin.
+     * @param  string  $reply  Plain text, at most MAX_DESCRIPTION_LENGTH characters.
+     * @return SupportTicket The updated ticket.
+     *
+     * @throws ValidationException When the reply is empty.
+     */
+    public function reply(SupportTicket $ticket, User $admin, string $reply): SupportTicket;
+
+    /**
+     * The mentee's latest tickets with their status and answer, for the "Laporanmu" list in Tanya / lapor.
+     *
+     * @param  User  $user  The signed-in mentee.
+     * @param  int  $limit  Tickets to show.
+     * @return list<array{id: int, kind: string, status: string, tone: string, at: string, reply: string|null, from_ai: bool}>
+     */
+    public function inbox(User $user, int $limit = 5): array;
+
+    /**
+     * Clear the unread-answer dot of the mentee.
+     *
+     * @param  User  $user  The signed-in mentee.
+     */
+    public function markRepliesRead(User $user): void;
 }

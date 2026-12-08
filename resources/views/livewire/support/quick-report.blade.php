@@ -5,7 +5,9 @@
      opens a clean sheet: pick what is wrong, optionally add a sentence, send. The browser adds the page, title, screen
      size and the last JS errors (window.skularErrors, resources/js/app.js); nothing else is collected.
      Revisi 2026-12-05: every minute (counted across pages in sessionStorage) a small bubble "Ada masalah? Laporkan!"
-     points at the button for 10 seconds, then shrinks smoothly into it. Off when $hint is false (Try Out runner). --}}
+     points at the button for 10 seconds, then shrinks smoothly into it. Off when $hint is false (Try Out runner).
+     Feedback T2 2026-12-08: "Laporanmu" lists the mentee's reports with their status and the answer of the team or
+     Mentor AI; a dot on the button (users.support_reply_unread_at) means an answer is waiting and opens the list. --}}
 <div
     x-data="{
         open: false,
@@ -14,6 +16,9 @@
         note: '',
         sent: false,
         sending: false,
+        showInbox: false,
+        step: '',
+        scholarship: null,
         wa: '',
         shot: null,
         shotBusy: false,
@@ -32,6 +37,9 @@
             this.sent = false;
             this.kind = (detail && this.kinds.some((option) => option.key === detail.kind)) ? detail.kind : '';
             this.note = (detail && typeof detail.note === 'string') ? detail.note.slice(0, 300) : '';
+            this.step = (detail && typeof detail.step === 'string') ? detail.step.slice(0, 32) : '';
+            this.scholarship = (detail && Number.isInteger(detail.scholarship)) ? detail.scholarship : null;
+            this.showInbox = false;
             this.hidden = false;
             this.open = true;
             this.$nextTick(() => this.$refs.sheet?.querySelector('textarea')?.focus());
@@ -101,8 +109,15 @@
             if (this.shot) { URL.revokeObjectURL(this.shot.url); }
             this.shot = null;
         },
+        openInbox() {
+            this.hideHint();
+            this.showInbox = true;
+            this.open = true;
+            $wire.loadInbox();
+        },
         close() {
             this.open = false;
+            setTimeout(() => { this.showInbox = false }, 200);
             if (this.sent) { setTimeout(() => { this.sent = false; this.kind = '' }, 200); }
         },
         scrolled() {
@@ -133,18 +148,20 @@
                 device: [navigator.userAgentData?.platform || navigator.platform || '', window.matchMedia('(pointer: coarse)').matches ? 'layar sentuh' : 'mouse', 'zoom ' + Math.round((window.devicePixelRatio || 1) * 100) + '%'].filter(Boolean).join(', '),
                 network: (navigator.onLine ? 'online' : 'offline') + (navigator.connection?.effectiveType ? ' (' + navigator.connection.effectiveType + ')' : ''),
                 stay: Math.round(performance.now() / 1000) + ' detik di halaman ini',
+                step: this.step,
+                scholarship: this.scholarship,
             });
             this.sending = false;
             // Revisi 2026-12-07: the WhatsApp link is read from the component after sending, because a Blade if-block inside
             // <template x-if> is never refreshed by Livewire (the urgent box never showed).
-            if (ok) { this.wa = $wire.urgent_url || ''; this.sent = true; this.note = ''; this.dropShot(); }
+            if (ok) { this.wa = $wire.urgent_url || ''; this.sent = true; this.note = ''; this.step = ''; this.scholarship = null; this.dropShot(); }
         },
     }"
     x-on:scroll.window.passive="scrolled()"
     x-on:keydown.escape.window="close()"
     x-on:quick-report-open.window="openWith($event.detail)"
     x-effect="open ? (document.documentElement.dataset.reportOpen = '1') : delete document.documentElement.dataset.reportOpen"
-    x-init="$watch('open', (value) => { if (value && ! shot && ! sent) { capture(); } })"
+    x-init="$watch('open', (value) => { if (value && ! shot && ! sent && ! showInbox) { capture(); } })"
     data-float-dock="report"
     class="pointer-events-none fixed end-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] z-40 flex flex-col items-end gap-3 lg:end-6 lg:bottom-6"
     data-no-reveal
@@ -165,7 +182,41 @@
         role="dialog"
         aria-label="{{ __('Tanya atau lapor ke tim') }}"
     >
-        <template x-if="! sent">
+        {{-- Laporanmu (Feedback T2): outside the x-if templates so Livewire refreshes it after loadInbox. --}}
+        <div x-show="showInbox" x-cloak data-test="quick-report-inbox">
+            <div class="flex items-center justify-between gap-2">
+                <p class="font-display text-[15px] font-extrabold text-brand-ink">{{ __('Laporanmu') }}</p>
+                <button type="button" x-on:click="showInbox = false; if (! shot && ! sent) { capture(); }" class="font-display text-xs font-extrabold text-brand-teal-deep" data-test="quick-report-new">{{ __('+ Lapor baru') }}</button>
+            </div>
+            <div class="mt-2 max-h-80 space-y-2 overflow-y-auto">
+                <p wire:loading wire:target="loadInbox" class="text-xs text-zinc-500">{{ __('Memuat…') }}</p>
+                @if ($inbox_loaded)
+                    @forelse ($inbox as $item)
+                        <div class="rounded-2xl border border-brand-line p-3" data-test="inbox-item-{{ $item['id'] }}">
+                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                <span class="font-display font-extrabold text-zinc-600">#{{ $item['id'] }} · {{ $item['kind'] }}</span>
+                                <span @class([
+                                    'shrink-0 rounded-full px-2 py-0.5 font-display font-extrabold',
+                                    'bg-leaf-soft text-leaf-ink' => $item['tone'] === 'leaf',
+                                    'bg-honey-soft text-honey-ink' => $item['tone'] === 'honey',
+                                    'bg-zinc-100 text-zinc-600' => $item['tone'] === 'mist',
+                                ])>{{ $item['status'] }}</span>
+                            </div>
+                            @if (filled($item['reply']))
+                                <p class="mt-2 text-sm text-brand-ink" data-test="inbox-reply-{{ $item['id'] }}">{{ $item['reply'] }}</p>
+                                <p class="mt-1 text-[10px] text-zinc-400">{{ $item['from_ai'] ? __('Jawaban cepat Mentor AI · tim tetap mengecek') : __('Dari tim Skular') }}</p>
+                            @else
+                                <p class="mt-1 text-xs text-zinc-500">{{ __('Belum ada balasan.') }} <span class="text-zinc-400">{{ $item['at'] }}</span></p>
+                            @endif
+                        </div>
+                    @empty
+                        <p class="text-xs text-zinc-500">{{ __('Belum ada laporan. Kalau bingung, tanya aja.') }}</p>
+                    @endforelse
+                @endif
+            </div>
+        </div>
+
+        <template x-if="! sent && ! showInbox">
             <div>
                 <p class="font-display text-[15px] font-extrabold text-brand-ink">{{ __('Bingung atau ada yang salah?') }}</p>
                 <p class="mt-0.5 text-xs text-zinc-500">{{ __('Pilih satu, sisanya sistem yang catat.') }}</p>
@@ -234,13 +285,15 @@
                     <span x-show="! sending">{{ __('Kirim ke tim') }}</span>
                     <span x-show="sending" x-cloak>{{ __('Mengirim…') }}</span>
                 </button>
+
+                <button type="button" x-on:click="openInbox()" class="mt-2 w-full text-center font-display text-xs font-extrabold text-zinc-500 hover:text-brand-teal-deep" data-test="quick-report-inbox-open">{{ __('Laporan & balasanmu') }}</button>
             </div>
         </template>
-        <template x-if="sent">
+        <template x-if="sent && ! showInbox">
             <div class="py-3 text-center">
                 <span class="sk-ov-pop mx-auto grid size-12 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" class="size-6" /></span>
                 <p class="mt-2 font-display text-[15px] font-extrabold text-brand-ink">{{ __('Terkirim, makasih!') }}</p>
-                <p class="text-xs text-zinc-500">{{ __('Tim Skular cek secepatnya. Kalau sudah diperbaiki, kamu dapat :n Diamond.', ['n' => (int) config('coins.report_fixed_reward', 1)]) }}</p>
+                <p class="text-xs text-zinc-500">{{ __('Balasannya muncul di tombol ini. Kalau sudah diperbaiki, kamu dapat :n Diamond.', ['n' => (int) config('coins.report_fixed_reward', 1)]) }}</p>
                 {{-- Feedback T1 2026-12-08: mentees already chat with the team on WhatsApp, so every report offers it,
                      with the report number in the message (the report itself is already stored). --}}
                 <template x-if="wa">
@@ -285,15 +338,19 @@
 
     <button
         type="button"
-        x-on:click="hideHint(); open = ! open"
+        x-on:click="if (! open && $el.dataset.unread === '1') { openInbox() } else { hideHint(); open = ! open }"
         x-bind:aria-expanded="open ? 'true' : 'false'"
+        data-unread="{{ $unread ? '1' : '0' }}"
         x-bind:class="[hidden && ! open ? 'translate-y-24 opacity-0' : 'translate-y-0 opacity-100', hint ? 'gap-2 pe-4 text-brand-teal-deep ring-2 ring-brand-teal/40' : '']"
         data-sfx="select"
-        class="group pointer-events-auto inline-flex h-11 items-center gap-0 rounded-full border border-brand-line bg-white/95 ps-3 pe-3 text-zinc-600 shadow-[0_14px_30px_-16px_rgb(27_27_24/0.55)] transition-[transform,opacity,padding,gap] duration-300 hover:gap-2 hover:pe-4 hover:text-brand-teal-deep focus-visible:gap-2 focus-visible:pe-4"
+        class="group pointer-events-auto relative inline-flex h-11 items-center gap-0 rounded-full border border-brand-line bg-white/95 ps-3 pe-3 text-zinc-600 shadow-[0_14px_30px_-16px_rgb(27_27_24/0.55)] transition-[transform,opacity,padding,gap] duration-300 hover:gap-2 hover:pe-4 hover:text-brand-teal-deep focus-visible:gap-2 focus-visible:pe-4"
         aria-label="{{ __('Tanya atau lapor ke tim') }}"
         data-test="quick-report-button"
     >
         <x-icons.app-icon name="chat-bubble-oval-left-ellipsis" class="size-5" />
+        @if ($unread)
+            <span class="absolute -end-0.5 -top-0.5 size-3 rounded-full bg-coral ring-2 ring-white" data-test="quick-report-unread"><span class="sr-only">{{ __('Ada balasan untukmu') }}</span></span>
+        @endif
         <span x-bind:class="hint ? 'max-w-28' : ''" class="max-w-0 overflow-hidden font-display text-sm font-extrabold whitespace-nowrap transition-[max-width] duration-300 group-hover:max-w-28 group-focus-visible:max-w-28">{{ __('Tanya / lapor') }}</span>
     </button>
 </div>

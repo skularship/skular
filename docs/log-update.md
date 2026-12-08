@@ -27,6 +27,16 @@ dengan goal Skular**.
 
 ---
 
+## V2.5.0 (2026-12-08)
+
+- [Insting Farhan] **Laporan dicek otomatis dan dibalas.** Setiap Tanya / lapor langsung dicek sistem: error yang tercatat di browser = *Terbukti*, mentee lain melapor (atau menekan *Bingung*) di langkah yang sama = *Banyak mentee*, *Info beasiswa salah* diteruskan ke AI riset beasiswa untuk dicek ulang dari situs resminya. AI lalu memilah jenis, prioritas, dan ringkasan untuk tim, dan menulis jawaban pertama untuk mentee hanya dari panduan Skular.
+  - Goal/Value: mentee merasa didengar (ada balasan, bukan kotak sunyi), tim langsung tahu mana yang benar-benar rusak, dan data siap dipakai AI Agent perbaikan (T3).
+  - Lolos tes ChatGPT? Ya: laporan terikat ke halaman, langkah, dan error teknis di akun mentee, lalu digabung dengan laporan mentee lain.
+  - Ukur dengan: % laporan berbalasan < 1 jam, % laporan *Terbukti*/*Banyak mentee*, jumlah chat manual ke WA Farhan.
+- [Insting Farhan] **Laporanmu**: mentee melihat status (Diterima, Lagi dicek, Sudah beres) dan balasan tim atau Mentor AI di tombol Tanya / lapor; titik merah muncul saat ada balasan baru. Admin membalas lewat *Balas mentee* di Tiket bantuan, dan balasan tim selalu menggantikan jawaban AI.
+  - Biaya: maksimal 1 panggilan AI per laporan (+ maks 2 ulang bila gagal), dan tiap mentee maksimal 5 laporan per hari. Cek biaya AI bila laporan per hari naik tajam.
+- Kebijakan Privasi 1.8: Tanya / lapor (cek otomatis, pemilahan + jawaban AI dari teks yang disamarkan, "Langkah ini jelas?"). Semua mentee setuju ulang sekali.
+
 ## V2.4.0 (2026-12-08)
 
 - [Insting Farhan] Tombol *Laporkan* jadi **Tanya / lapor** (ikon gelembung chat): pilihan "Aku bingung", "Ada error", "Info beasiswa salah", "Saran / lainnya". Pesan selalu tersimpan dulu sebagai tiket, baru setelah itu mentee bisa *Lanjut chat di WhatsApp* dengan nomor laporan di pesannya.

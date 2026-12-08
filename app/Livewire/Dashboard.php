@@ -151,7 +151,7 @@ class Dashboard extends Component
         }
 
         if ($verdict === 'confused') {
-            $this->dispatch('quick-report-open', kind: 'confusing', note: __('Bingung di langkah ":step" (:name): ', [
+            $this->dispatch('quick-report-open', kind: 'confusing', step: $step, scholarship: $application->scholarship_id, note: __('Bingung di langkah ":step" (:name): ', [
                 'step' => (string) (config('journey.path.'.$step.'.title') ?? $step),
                 'name' => (string) $application->scholarship->scholarship_name,
             ]));

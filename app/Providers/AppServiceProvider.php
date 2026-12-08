@@ -84,6 +84,7 @@ use App\Contracts\SpeakingAssessmentServiceInterface;
 use App\Contracts\StepFeedbackServiceInterface;
 use App\Contracts\SubscriptionServiceInterface;
 use App\Contracts\SupportTicketServiceInterface;
+use App\Contracts\SupportTriageServiceInterface;
 use App\Contracts\TryoutAnswerServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Contracts\TryoutBankImportServiceInterface;
@@ -184,6 +185,7 @@ use App\Services\SpeakingAssessmentService;
 use App\Services\StepFeedbackService;
 use App\Services\SubscriptionService;
 use App\Services\SupportTicketService;
+use App\Services\SupportTriageService;
 use App\Services\TryoutAnswerService;
 use App\Services\TryoutAttemptService;
 use App\Services\TryoutBankImportService;
@@ -466,6 +468,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ScholarshipPathServiceInterface::class, ScholarshipPathService::class);
         $this->app->bind(ScholarshipReportServiceInterface::class, ScholarshipReportService::class);
         $this->app->bind(SupportTicketServiceInterface::class, SupportTicketService::class);
+        $this->app->bind(SupportTriageServiceInterface::class, SupportTriageService::class);
         $this->app->bind(TwibbonServiceInterface::class, TwibbonService::class);
 
         // Kenali Diri journey, scholarship tracks and Admin Product in-place editing.

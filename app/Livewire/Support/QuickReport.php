@@ -3,6 +3,7 @@
 namespace App\Livewire\Support;
 
 use App\Contracts\SupportTicketServiceInterface;
+use App\Contracts\SupportTriageServiceInterface;
 use App\Enums\SupportTicketCategory;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\User;
@@ -64,6 +65,20 @@ class QuickReport extends Component
     public ?string $urgent_url = null;
 
     /**
+     * The mentee's latest reports and answers, loaded only when they open "Laporanmu" (Feedback T2).
+     *
+     * @var list<array{id: int, kind: string, status: string, tone: string, at: string, reply: string|null, from_ai: bool}>
+     */
+    #[Locked]
+    public array $inbox = [];
+
+    /**
+     * Whether "Laporanmu" was loaded in this page view.
+     */
+    #[Locked]
+    public bool $inbox_loaded = false;
+
+    /**
      * Store one quick report.
      *
      * @param  string  $kind  One of KINDS.
@@ -101,7 +116,7 @@ class QuickReport extends Component
             'Request gagal' => is_array($context['failed'] ?? null)
                 ? Str::limit(implode(' | ', array_map(fn (mixed $failed): string => Str::limit((string) (is_scalar($failed) ? $failed : ''), 120, ''), array_slice($context['failed'], -3))), 400, '')
                 : null,
-            'Waktu (WIB)' => now()->setTimezone('Asia/Jakarta')->format('d M Y H:i'),
+            'Waktu (WIB)' => now()->setTimezone('Asia/Jakarta')->translatedFormat('d M Y H:i'),
             'Error di browser' => is_array($context['errors'] ?? null)
                 ? Str::limit(implode(' | ', array_map(fn (mixed $error): string => Str::limit((string) (is_scalar($error) ? $error : ''), 200, ''), array_slice($context['errors'], -3))), 600, '')
                 : null,
@@ -128,6 +143,13 @@ class QuickReport extends Component
                 'subject' => Str::limit(__('Laporan cepat: :kind', ['kind' => $category->getLabel()]).($title !== '' ? ' · '.$title : ''), 150, ''),
                 'description' => implode("\n", $lines),
                 'page_url' => $url,
+                // Feedback T2: the same facts kept structured for the automatic check (cleaned in the service).
+                'evidence' => [
+                    'errors' => $context['errors'] ?? null,
+                    'failed' => $context['failed'] ?? null,
+                    'step' => $context['step'] ?? null,
+                    'scholarship_id' => $context['scholarship'] ?? null,
+                ],
             ], $shot, request()->userAgent());
         } catch (ValidationException $exception) {
             $this->addError('report', (string) collect($exception->errors())->flatten()->first());
@@ -138,9 +160,27 @@ class QuickReport extends Component
         $this->reset('shot');
         $this->resetErrorBag();
         $this->urgent_url = $tickets->urgentWhatsappUrl($user, $ticket);
+        app(SupportTriageServiceInterface::class)->triageAfterResponse($ticket);
         $this->smallWin(__('Makasih! Pesanmu sudah sampai ke tim.'));
 
         return true;
+    }
+
+    /**
+     * Load the mentee's latest reports with their status and answer ("Laporanmu", Feedback T2) and clear the
+     * unread-answer dot.
+     */
+    public function loadInbox(SupportTicketServiceInterface $tickets): void
+    {
+        $user = Auth::user();
+
+        if (! $user instanceof User) {
+            return;
+        }
+
+        $this->inbox = $tickets->inbox($user);
+        $this->inbox_loaded = true;
+        $tickets->markRepliesRead($user);
     }
 
     /**
@@ -173,6 +213,11 @@ class QuickReport extends Component
      */
     public function render(): View
     {
-        return view('livewire.support.quick-report');
+        $user = Auth::user();
+
+        // Read from the signed-in user, so the dot costs no query on every page.
+        return view('livewire.support.quick-report', [
+            'unread' => $user instanceof User && $user->support_reply_unread_at !== null,
+        ]);
     }
 }

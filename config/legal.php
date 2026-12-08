@@ -48,8 +48,9 @@ return [
             // 1.5 (2026-12-05): first-party page-view tracking (source, previous page, visible time, device).
             // 1.6 (2026-12-07): Laporkan attaches a snapshot of the open page automatically (sent only with the report).
             // 1.7 (2026-12-07): the scholarship cap follows the plan, match check and stage results are named.
-            'version' => '1.7',
-            'effective_at' => '2026-12-07',
+            // 1.8 (2026-12-08): Tanya / lapor (automatic check, AI sorting and answer, "Langkah ini jelas?").
+            'version' => '1.8',
+            'effective_at' => '2026-12-08',
         ],
         'terms' => [
             // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).

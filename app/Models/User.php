@@ -51,6 +51,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string $ui_density Text size of the app (App\Enums\UiDensity value: compact, normal, large).
  * @property Carbon|null $ui_density_chosen_at When the mentee picked a text size (null = phones get small).
  * @property bool $tours_enabled Whether page tours open by themselves (default true).
+ * @property Carbon|null $support_reply_unread_at When a Tanya / lapor answer arrived that the mentee has not opened yet.
  * @property bool $promo_banner_enabled Whether promo banners and the Pro offer pop-up show (default true, revisi 2026-12-05).
  * @property string|null $acquisition_source First-touch traffic source before sign-up (BehaviorTracker), e.g. instagram, google.
  * @property string|null $acquisition_campaign First-touch utm_campaign, if any.
@@ -226,6 +227,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'notices_seen_at' => 'datetime',
             'tours_enabled' => 'boolean',
             'ui_density_chosen_at' => 'datetime',
+            'support_reply_unread_at' => 'datetime',
             'promo_banner_enabled' => 'boolean',
             'coin_balance' => 'integer',
             'tags' => 'array',
