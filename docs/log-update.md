@@ -27,6 +27,13 @@ dengan goal Skular**.
 
 ---
 
+## V2.3.1 (2026-12-08)
+
+- [Insting Farhan] "Isi sekali, kepakai di semua beasiswa" sekarang benar untuk esai dan skor: blok esai yang sudah ditulis di beasiswa lain bisa dipakai lewat *Pakai dari:* lalu disesuaikan, dan skor tes terisi dari beasiswa lain. Saat Toko mati, Esai dan Checklist Berkas terbuka untuk semua.
+  - Goal/Value: "banyak" dan North Star (tidak ada jalan buntu).
+  - Lolos tes ChatGPT? Ya: esai dan skor tersimpan per beasiswa dan dipakai ulang; AI biasa tidak menyimpannya.
+  - Ukur dengan: klik *Pakai dari:* dan jumlah beasiswa per mentee dengan esai > 0.
+
 ## V2.3.0 (2026-12-07)
 
 - [Insting Farhan] Daftar sekarang memegang **semua beasiswa pilihan**: kolom samping meringkas progres, langkah berikutnya, dan tenggat tiap beasiswa, dan kartu atas punya tombol **Langkah hari ini** yang langsung membuka langkah yang perlu dikerjakan.

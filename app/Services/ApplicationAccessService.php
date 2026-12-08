@@ -33,7 +33,9 @@ class ApplicationAccessService implements ApplicationAccessServiceInterface
      */
     public function can(User $user, ScholarshipApplication $application, string $feature): bool
     {
-        if ($this->entitlements->can($user, $feature)) {
+        // Toko off = nothing can be bought, so the berkas and essay tools are open for everyone (same rule as the
+        // Try Out result, AGENTS rule 5) instead of a dead-end "Buka Pro".
+        if (! config('pricing.enabled') || $this->entitlements->can($user, $feature)) {
             return true;
         }
 

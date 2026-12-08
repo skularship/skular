@@ -209,6 +209,14 @@
                 </div>
                 <div class="p-5">
                     <p class="text-[15px] font-semibold text-ink"><x-edit.text :key="$content->key('essay', $this->active, 'tip')" :value="$block['tip'] ?? ''" :label="__('Tip blok esai')" multiline /></p>
+                    @if ($reuse !== [])
+                        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs" data-test="essay-reuse">
+                            <span class="font-semibold text-muted">{{ __('Pakai dari:') }}</span>
+                            @foreach ($reuse as $other)
+                                <button type="button" wire:click="useFromOther({{ $other['id'] }})" class="rounded-full border border-brand-line bg-white px-2.5 py-1 font-display font-bold text-brand-ink hover:bg-brand-cream" data-sfx="select">{{ $other['name'] }}</button>
+                            @endforeach
+                        </div>
+                    @endif
                     <div class="mt-3">
                         @include('livewire.journey.partials.answer-card', [
                             'mode' => $mode,

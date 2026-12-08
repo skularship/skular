@@ -120,6 +120,28 @@ class Essay extends Component
     }
 
     /**
+     * Banyak (Langkah v2): put this block's text from another of the mentee's scholarships into the editor. Nothing
+     * is saved and the other scholarship's block is untouched; the mentee adjusts it and saves (rule 9).
+     *
+     * @param  int  $application_id  Another application of the same mentee.
+     */
+    public function useFromOther(int $application_id): void
+    {
+        $other = $this->mentee()->scholarshipApplications()->whereKeyNot($this->application()->id)->whereKey($application_id)->first();
+
+        if ($other === null || $this->essay_mode !== 'blocks') {
+            return;
+        }
+
+        $body = (string) (app(ScholarshipTrackServiceInterface::class)->essayBlocks($other)[$this->active]->body ?? '');
+
+        if (trim($body) !== '') {
+            $this->answer = $body;
+            $this->smallWin(__('Teksnya masuk. Sesuaikan dengan beasiswa ini, lalu simpan.'));
+        }
+    }
+
+    /**
      * Switch block; unsaved text of the current block is kept as a draft first.
      *
      * @param  string  $key  Block key.
@@ -432,7 +454,18 @@ class Essay extends Component
 
         $colors = ['tangerine' => 'var(--color-tangerine)', 'coral' => 'var(--color-coral)', 'honey' => 'var(--color-honey)', 'leaf' => 'var(--color-leaf)', 'sky' => 'var(--color-sky)', 'navy' => 'var(--color-navy)'];
 
+        // Same block already written for another pick: offered as a starting point (useFromOther()).
+        $reuse = EssayBlock::query()
+            ->whereIn('scholarship_application_id', $user->scholarshipApplications()->whereKeyNot($application->id)->select('id'))
+            ->where('block_key', $this->active)
+            ->where('body', '!=', '')
+            ->with('application.scholarship')
+            ->get()
+            ->map(fn (EssayBlock $block): array => ['id' => (int) $block->scholarship_application_id, 'name' => (string) $block->application?->scholarship?->scholarship_name])
+            ->all();
+
         return view('livewire.track.essay', [
+            'reuse' => $reuse,
             'application' => $application,
             'essay' => $essay,
             'blocks' => $blocks,
