@@ -7,7 +7,16 @@
 @endphp
 
 <div class="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-6 print:gap-4">
-    @include('livewire.profiling.partials.header-tabs', ['activeTab' => $tab])
+    @if (! $has_profile && $tab !== 'cv')
+        {{-- QA 2026-12-08: a brand-new mentee lands here right after signing up; show the questions, not the
+             Profil Diri settings chrome (title, Pengaturan Akun, tabs) that pushed the first question below the fold. --}}
+        <header class="print:hidden" data-test="profiling-onboarding-header">
+            <h1 class="text-2xl font-extrabold text-zinc-900 sm:text-3xl">{{ __('Cari beasiswa yang cocok buatmu') }}</h1>
+            <p class="mt-1 text-sm text-zinc-500">{{ __('Jawab 8 pertanyaan singkat dulu, ya.') }}</p>
+        </header>
+    @else
+        @include('livewire.profiling.partials.header-tabs', ['activeTab' => $tab])
+    @endif
 
     @if ($tab === 'cv')
         @include('livewire.profiling.partials.cv-tab', [

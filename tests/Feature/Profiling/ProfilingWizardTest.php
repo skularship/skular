@@ -388,3 +388,14 @@ test('a scholarship outside the mentee semester range does not meet eligibility'
         ->and($scholarship->acceptsSemester(4))->toBeTrue()
         ->and(collect($match?->reasons)->first(fn ($reason): bool => $reason->label === 'Semester')?->satisfied)->toBeFalse();
 });
+
+test('a mentee without a profile sees the focused onboarding header instead of the Profil Diri tabs', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('profiling'))
+        ->assertOk()
+        ->assertSeeHtml('data-test="profiling-onboarding-header"')
+        ->assertSee('Cari beasiswa yang cocok buatmu')
+        ->assertDontSeeHtml('data-test="profil-diri-tabs"');
+});
