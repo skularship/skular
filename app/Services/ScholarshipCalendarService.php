@@ -35,6 +35,7 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
 
         $scholarships = Scholarship::query()
             ->whereIn('status', [ScholarshipStatus::Active, ScholarshipStatus::Closed])
+            ->whereNull('duplicate_of_id')
             ->orderBy('scholarship_name')
             ->get(['id', 'scholarship_name', 'level', 'opening_date', 'closing_date', 'usual_open_month']);
 
@@ -91,6 +92,7 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
 
         $scholarships = Scholarship::query()
             ->whereIn('status', [ScholarshipStatus::Active, ScholarshipStatus::Closed])
+            ->whereNull('duplicate_of_id')
             ->orderBy('scholarship_name')
             ->get(['id', 'scholarship_name', 'level', 'opening_date', 'closing_date', 'usual_open_month']);
 

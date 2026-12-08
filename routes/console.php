@@ -15,6 +15,8 @@ Schedule::command('events:remind')->everyFifteenMinutes()->withoutOverlapping();
 Schedule::command('subscriptions:remind-expiry')->dailyAt('07:10')->timezone('Asia/Jakarta')->withoutOverlapping();
 // Data beasiswa 2026-12-08: the AI fills scholarships nobody opened yet, a few per night (cost stays small).
 Schedule::command('scholarships:research')->dailyAt('02:40')->timezone('Asia/Jakarta')->withoutOverlapping();
+// Keputusan Farhan 2026-12-08: rows that repeat another scholarship are hidden from mentees (never deleted).
+Schedule::command('scholarships:dedupe')->dailyAt('03:50')->timezone('Asia/Jakarta')->withoutOverlapping();
 Schedule::command('behavior:prune')->dailyAt('03:20')->timezone('Asia/Jakarta')->withoutOverlapping();
 Schedule::command('tryout:close-expired')->everyMinute()->withoutOverlapping();
 Schedule::command('iq:close-expired')->everyFiveMinutes()->withoutOverlapping();

@@ -39,6 +39,8 @@ use Illuminate\Support\Facades\Storage;
  * @property LocationScope|null $scope
  * @property bool $sktm_require
  * @property string|null $minimum_value
+ * @property int|null $duplicate_of_id The row this one repeats (hidden from mentees, never deleted, 2026-12-08).
+ * @property bool $not_duplicate Marked by the team: never treated as a duplicate.
  * @property int|null $minimum_report Minimum average report grade 0-100 for school-level scholarships (2026-12-08).
  * @property int|null $maximum_age
  * @property int|null $min_semester Lowest current semester accepted (null = no lower limit).
@@ -108,6 +110,8 @@ use Illuminate\Support\Facades\Storage;
     'sktm_require',
     'minimum_value',
     'minimum_report',
+    'duplicate_of_id',
+    'not_duplicate',
     'maximum_age',
     'min_semester',
     'max_semester',
@@ -294,6 +298,8 @@ class Scholarship extends Model
             'requires_language_test' => 'boolean',
             'minimum_value' => 'decimal:2',
             'minimum_report' => 'integer',
+            'duplicate_of_id' => 'integer',
+            'not_duplicate' => 'boolean',
             'maximum_age' => 'integer',
             'min_semester' => 'integer',
             'max_semester' => 'integer',
@@ -361,7 +367,18 @@ class Scholarship extends Model
     #[Scope]
     protected function visible(Builder $query): void
     {
-        $query->whereIn('status', [ScholarshipStatus::Active, ScholarshipStatus::Closed]);
+        $query->whereIn('status', [ScholarshipStatus::Active, ScholarshipStatus::Closed])->whereNull('duplicate_of_id');
+    }
+
+    /**
+     * Scope the query to rows that repeat no other scholarship (keputusan Farhan 2026-12-08: "beasiswa double").
+     *
+     * @param  Builder<$this>  $query
+     */
+    #[Scope]
+    protected function original(Builder $query): void
+    {
+        $query->whereNull('duplicate_of_id');
     }
 
     /**
@@ -373,6 +390,7 @@ class Scholarship extends Model
     protected function open(Builder $query): void
     {
         $query->where('status', ScholarshipStatus::Active)
+            ->whereNull('duplicate_of_id')
             ->where(fn (Builder $query) => $query
                 ->whereNull('closing_date')
                 ->orWhereDate('closing_date', '>=', CarbonImmutable::today()));

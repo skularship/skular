@@ -10,6 +10,7 @@ use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipStatus;
 use App\Filament\Actions\MarkScholarshipLearnedAction;
 use App\Models\Scholarship;
+use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -42,7 +43,11 @@ class ScholarshipsTable
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->withCount('steps'))
             ->columns([
                 TextColumn::make('scholarship_name')
-                    ->searchable(),
+                    ->searchable()
+                    // Keputusan Farhan 2026-12-08: a row that repeats another one is hidden from mentees.
+                    ->description(fn (Scholarship $record): ?string => $record->duplicate_of_id !== null
+                        ? 'Duplikat dari #'.$record->duplicate_of_id.', disembunyikan dari mentee'
+                        : null),
                 TextColumn::make('knowledge_status')
                     ->label('Tahap')
                     ->badge()
@@ -189,10 +194,24 @@ class ScholarshipsTable
                 SelectFilter::make('sktm_require')
                     ->label('Butuh SKTM')
                     ->options(['1' => 'Ya', '0' => 'Tidak']),
+                Filter::make('duplicates')
+                    ->label('Duplikat (disembunyikan)')
+                    ->query(fn (Builder $query): Builder => $query->whereNotNull('duplicate_of_id')),
             ])
             ->recordActions([
                 EditAction::make(),
                 MarkScholarshipLearnedAction::make(),
+                // The nightly `scholarships:dedupe` never marks this row again.
+                Action::make('not_duplicate')
+                    ->label('Bukan duplikat')
+                    ->icon('heroicon-o-arrow-uturn-left')
+                    ->visible(fn (Scholarship $record): bool => $record->duplicate_of_id !== null)
+                    ->requiresConfirmation()
+                    ->action(function (Scholarship $record): void {
+                        $record->forceFill(['duplicate_of_id' => null, 'not_duplicate' => true])->save();
+
+                        Notification::make()->title('Beasiswa tampil lagi untuk mentee')->success()->send();
+                    }),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

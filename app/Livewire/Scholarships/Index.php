@@ -450,6 +450,7 @@ class Index extends Component
             ->whereIn('scholarship_name', collect($scholarships->items())->pluck('scholarship_name')
                 ->merge($recommended->pluck('scholarship.scholarship_name'))->unique()->values()->all())
             ->whereIn('status', $this->include_closed ? [ScholarshipStatus::Active, ScholarshipStatus::Closed] : [ScholarshipStatus::Active])
+            ->whereNull('duplicate_of_id')
             ->get(['id', 'scholarship_name', 'level', 'status'])
             ->groupBy('scholarship_name');
 
@@ -466,7 +467,7 @@ class Index extends Component
             'on_profile' => $on_profile,
             // Empty on the profile filter while other open scholarships exist: offer "Lihat semua beasiswa".
             'others_beyond_profile' => $on_profile && $scholarships->isEmpty()
-                && Scholarship::query()->where('status', ScholarshipStatus::Active)->whereNotIn('id', $hidden_ids)->exists(),
+                && Scholarship::query()->where('status', ScholarshipStatus::Active)->whereNull('duplicate_of_id')->whereNotIn('id', $hidden_ids)->exists(),
             'has_profile_filters' => $profile_filters !== [],
             'active_filters' => $this->activeFilters(),
             'levels' => EducationLevel::cases(),
@@ -688,6 +689,7 @@ class Index extends Component
     private function query(): Builder
     {
         return Scholarship::query()
+            ->whereNull('duplicate_of_id')
             ->whereIn('status', $this->include_closed
                 ? [ScholarshipStatus::Active, ScholarshipStatus::Closed]
                 : [ScholarshipStatus::Active])

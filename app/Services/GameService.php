@@ -95,6 +95,7 @@ class GameService implements GameServiceInterface
 
         $groups = Scholarship::query()
             ->whereIn('status', [ScholarshipStatus::Active->value, ScholarshipStatus::Closed->value])
+            ->whereNull('duplicate_of_id')
             ->latest('updated_at')
             ->limit(200)
             ->get()

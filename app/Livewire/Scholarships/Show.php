@@ -219,6 +219,17 @@ class Show extends Component
             abort(404);
         }
 
+        // Keputusan Farhan 2026-12-08 ("beasiswa double"): a duplicate row opens the row that stays, unless the mentee
+        // already picked this one (their data stays where it is).
+        if ($scholarship->duplicate_of_id !== null
+            && ! ScholarshipApplication::query()->where('user_id', Auth::id())->where('scholarship_id', $scholarship->id)->exists()
+            && ($canonical = Scholarship::query()->find($scholarship->duplicate_of_id)) instanceof Scholarship) {
+            $this->scholarship = $scholarship;
+            $this->redirect(route('scholarships.show', $canonical), navigate: true);
+
+            return;
+        }
+
         $this->scholarship = $scholarship->loadMissing('cluster');
 
         $tracker->track(ActivityName::ScholarshipOpened, ['scholarship_id' => $scholarship->id]);

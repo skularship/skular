@@ -73,6 +73,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
     {
         $candidates = Scholarship::query()
             ->where('status', ScholarshipStatus::Active)
+            ->whereNull('duplicate_of_id')
             ->whereIn('level', $profile_data->eligibleLevelValues())
             ->where(function (Builder $query) use ($profile_data): void {
                 // Only a study-destination scope (dalam/luar negeri) can rule a
