@@ -27,6 +27,12 @@ dengan goal Skular**.
 
 ---
 
+## V2.16.1 (2026-12-08)
+- [Bug, server staging] **Migrate tidak lagi berhenti di "Table 'step_events' already exists"**: di MySQL, migrate yang gagal setelah membuat tabel meninggalkan tabelnya tanpa catatan di `migrations`, jadi setiap migrate berikutnya berhenti. Tiga migration baru (`step_events`, `step_daily_snapshots`, `daily_digests`) sekarang melewati tabel yang sudah ada; `step_events` melengkapi index yang belum ada. Skema tidak berubah.
+  - Goal/Value: deploy staging lancar lagi; digest harian dan ukur langkah bisa jalan.
+  - Ukur dengan: `php artisan migrate --force` selesai tanpa error di server.
+- [Insting Farhan] Kuota *Taruh di Skular* Gratis tetap 3 berkas (opsi A, tanpa perubahan kode).
+
 ## V2.16.0 (2026-12-08)
 - [Insting Farhan, objektif 6] **Menu admin ikut tampilan**: pilih CEO / Teknis / Konten & QC di dasbor, menu kiri hanya menampilkan grup yang dipakai tampilan itu (diingat sampai keluar). Super Admin punya *Semua menu*. Role lama tidak dihapus, URL lama tetap bisa dibuka sesuai izin.
   - Goal/Value: admin hanya melihat yang dikerjakan hari itu (Farhan uang + marketing, Rafi teknis, Aqilah QC).

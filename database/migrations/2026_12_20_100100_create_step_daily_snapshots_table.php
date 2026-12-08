@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Objektif 3 (P1 2026-12-08): the daily completion snapshot per Daftar step (steps:snapshot, 23:50 WIB), so the team sees
  * which step mentees finish, get stuck on, or find confusing, day by day. Aggregates only.
+ *
+ * Idempotent (fix V2.16.1): skipped when the table already exists, because a failed MySQL run can leave it behind
+ * without a `migrations` row.
  */
 return new class extends Migration
 {
@@ -15,6 +18,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('step_daily_snapshots')) {
+            return;
+        }
+
         Schema::create('step_daily_snapshots', function (Blueprint $table): void {
             $table->id();
             $table->date('date');

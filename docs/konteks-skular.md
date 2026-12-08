@@ -220,6 +220,7 @@ Setiap fase memakai kartu blueprint: **Mentee | Admin + role | Tangga (Gratis/Pr
 | 2026-12-08 | Langkah mengikuti urutan asli seleksi (wawancara/tes seleksi/LGD setelah kirim), riset beasiswa sekali per beasiswa tapi maksimal (booklet dibaca), setiap data AI bersumber, Daftar punya 2 tampilan (Jalan default, Simpel) dengan saklar + tracking, centang berkas memberi pilihan simpan sendiri / taruh di Skular | Farhan |
 | 2026-12-08 | Menu admin **ikut tampilan** (CEO/Teknis/Konten & QC, default per role, *Semua menu* untuk Super Admin, role lama tidak dihapus, URL lama tetap bisa dibuka) | Farhan |
 | 2026-12-08 | Monetisasi: **rapikan tampilan** saja. Semua tetap jalan; di halaman langkah hanya Pro + Diamond; Lucky Draw, misi, Event Diamond, Arena, Tukar Diamond di Toko + panel Diamond; ProNudge tetap | Farhan |
+| 2026-12-08 | Kuota *Taruh di Skular* Gratis **tetap 3** (opsi A, tanpa perubahan kode) | Farhan |
 | 2026-12-08 | Digest harian **admin + agent malam**: 5 hal teratas dari feedback + perilaku, di atas dasbor CEO dan dibaca agent malam, tanpa email | Farhan |
 | 2026-12-08 | Privasi: tambahkan sekarang kalimat sinyal komunitas anonim (Privasi 1.11) | Farhan |
 | 2026-12-08 | "MARI TUNTASKAN SEMUA DALAM 1x Prompt": cek staging menyeluruh, tanya keputusan sekaligus di awal, review ulang terhadap objektif di akhir | Farhan |
@@ -228,7 +229,7 @@ Setiap fase memakai kartu blueprint: **Mentee | Admin + role | Tangga (Gratis/Pr
 Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan bertanggal "keputusan Farhan").
 
 **Menunggu Farhan (per 2026-12-08 malam):**
-1. Kuota *Taruh di Skular* untuk Gratis: tetap 3 (default dipakai), atau 2 / 5? (cek biaya penyimpanan).
+1. ~~Kuota *Taruh di Skular* Gratis~~: diputuskan tetap 3 (opsi A).
 2. Izin membuat jadwal agent malam setelah Rafi mengisi `SUPPORT_AGENT_TOKEN` (biaya: 1 sesi Claude per malam).
 3. Penyederhanaan produk monetisasi (bukan tampilan): perlu 2 Lucky Draw + penyelamat + voucher kejutan? Putuskan dari data pembelian 2-4 minggu ke depan.
 4. Merge `staging` -> `main` (production) kapan: begitu di-merge, semua mentee menyetujui ulang Privasi 1.11 sekali.
