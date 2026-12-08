@@ -230,15 +230,27 @@ class Berkas extends Component
             app(ScholarshipTrackServiceInterface::class)->berkas($application, $snapshot->profile_complete),
             fn (array $item): bool => $item['type'] !== 'khusus',
         ));
+        $documents = $scholarship->research_documents ?? [];
+        // Keputusan Farhan 2026-12-08: optional berkas and the ones that are only a guess (no source, not checked by
+        // the team) go to the bottom, folded, and are not counted in "N dari M siap".
+        $uncertain = collect($documents)
+            ->filter(fn (array $document): bool => ! ($document['required'] ?? true) || (blank($document['source_url'] ?? null) && ! ($document['verified'] ?? false)))
+            ->map(fn (array $document): string => mb_strtolower(trim($document['name'])))
+            ->all();
+        $optional_items = array_values(array_filter($items, fn (array $item): bool => $item['type'] === 'unggah' && in_array(mb_strtolower(trim((string) $item['label'])), $uncertain, true)));
+        $items = array_values(array_filter($items, fn (array $item): bool => ! in_array($item, $optional_items, true)));
         // "Bukti prestasi" follows the story steps and is never counted, like the Daftar progress (pathSummaries()).
         $counted = array_filter($items, fn (array $item): bool => $item['id'] !== 'prestasi');
-        $documents = $scholarship->research_documents ?? [];
-        $has_list = collect($items)->contains(fn (array $item): bool => $item['type'] === 'unggah');
+        // Before the list exists: the sure berkas first, the guesses last (same rule).
+        $documents = collect($documents)->sortBy(fn (array $document): int => in_array(mb_strtolower(trim($document['name'])), $uncertain, true) ? 1 : 0)->values()->all();
+        $has_list = collect([...$items, ...$optional_items])->contains(fn (array $item): bool => $item['type'] === 'unggah');
 
         return view('livewire.track.berkas', [
             'application' => $application,
             'scholarship' => $scholarship,
             'items' => $items,
+            'optional_items' => $optional_items,
+            'uncertain' => $uncertain,
             'has_list' => $has_list,
             'documents' => $has_list ? [] : $documents,
             'researching' => ! $has_list && $documents === [] && ($research->needsResearch($scholarship) || $research->isRunning($scholarship)),
@@ -246,7 +258,7 @@ class Berkas extends Component
             'research' => collect($documents)->keyBy(fn (array $document): string => mb_strtolower(trim($document['name'])))->all(),
             // Shared example picture per kind of document (KTP, KK, rapor, ...), matched by the item label (Pro).
             'visuals' => $deep
-                ? collect($items)->mapWithKeys(fn (array $item): array => [$item['id'] => app(DocumentExampleServiceInterface::class)->forName((string) $item['label'])])->all()
+                ? collect([...$items, ...$optional_items])->mapWithKeys(fn (array $item): array => [$item['id'] => app(DocumentExampleServiceInterface::class)->forName((string) $item['label'])])->all()
                 : [],
             'ready' => count(array_filter($counted, fn (array $item): bool => $item['status'] === 'siap')),
             'total' => count($counted),
