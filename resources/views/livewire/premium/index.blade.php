@@ -82,13 +82,21 @@
     x-data="{
         loading: false,
         stickyBar: false,
+        pastCard: false,
+        inDiamond: false,
         @include('livewire.premium.partials.snap-open')
     }"
     x-on:open-snap.window="openSnap($event.detail)"
     x-init="
         const card = $refs.priceCard;
         if (card && 'IntersectionObserver' in window) {
-            new IntersectionObserver(([entry]) => { stickyBar = ! entry.isIntersecting && entry.boundingClientRect.top < 0 }).observe(card);
+            // QA 2026-12-08: the Pro bar hides while Isi Diamond is on screen, so it never covers the Diamond Beli button.
+            const sync = () => { stickyBar = pastCard && ! inDiamond };
+            new IntersectionObserver(([entry]) => { pastCard = ! entry.isIntersecting && entry.boundingClientRect.top < 0; sync() }).observe(card);
+            const diamond = document.getElementById('diamond');
+            if (diamond) {
+                new IntersectionObserver(([entry]) => { inDiamond = entry.isIntersecting; sync() }).observe(diamond);
+            }
         }
     "
     @class(['pb-36', 'bg-warm-cream' => ! $in_app])
