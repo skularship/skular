@@ -45,6 +45,8 @@ class ScholarshipFactory extends Factory
             'funding_summary' => null,
             'benefit_value' => null,
             'requirement_tags' => null,
+            // Checked by default so the classic matching tests read as before; the unchecked case is tested on purpose.
+            'eligibility_checked_at' => now(),
             'knowledge_status' => ScholarshipKnowledge::Learned,
         ];
     }

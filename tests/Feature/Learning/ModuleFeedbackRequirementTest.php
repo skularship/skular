@@ -171,6 +171,8 @@ test('profiling goes straight to the recommendations, the commitment waits until
             'desired_level' => 'S2',
             'desired_location' => 'luar_negeri',
             'cluster' => (string) $cluster->id,
+            'study_field' => 'sains',
+            'campus_type' => 'negeri',
             'phone' => '081234567890',
         ])
         ->assertRedirect(route('scholarships.index').'#rekomendasi');

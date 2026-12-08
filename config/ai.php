@@ -113,6 +113,9 @@ return [
         'max_documents' => 12,
         'max_stages' => 7,
         'max_files' => 6,
+        // Data beasiswa 2026-12-08: scholarships researched per night by `scholarships:research` (never opened ones
+        // first). One run is one small text-model call per scholarship; check the provider bill before raising it.
+        'backfill_per_run' => (int) env('AI_SCHOLARSHIP_BACKFILL_PER_RUN', 25),
     ],
 
     /*

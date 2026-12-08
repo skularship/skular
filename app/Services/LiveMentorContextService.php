@@ -444,7 +444,7 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
             str_starts_with($route, 'game.') => 'menu Game',
             str_starts_with($route, 'settings.') => 'Pengaturan',
             $route === 'premium' => 'Toko',
-            $route === 'profiling' => 'profiling 8 langkah untuk rekomendasi beasiswa',
+            $route === 'profiling' => 'profiling 9 langkah untuk rekomendasi beasiswa',
             $route === 'vault.index' => 'Setoran Berkas',
             $route === 'cv.show' => 'CV Saya',
             $route === 'practice.index' => 'menu Latihan',

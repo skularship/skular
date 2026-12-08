@@ -41,4 +41,11 @@ interface ProfilingServiceInterface
      * @param  array<string, mixed>  $answers
      */
     public function complete(User $user, array $answers): User;
+
+    /**
+     * Persisted sub-answers of the "Kampus & jurusan" step (data beasiswa 2026-12-08).
+     *
+     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null}
+     */
+    public function studyFieldParts(User $user): array;
 }

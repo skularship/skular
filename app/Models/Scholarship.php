@@ -5,12 +5,14 @@ namespace App\Models;
 use App\Contracts\ScholarshipImageServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStatus;
+use App\Enums\StudyField;
 use App\Http\Controllers\ScholarshipMediaController;
 use App\Services\ContentCache;
 use Carbon\CarbonImmutable;
@@ -40,6 +42,12 @@ use Illuminate\Support\Facades\Storage;
  * @property int|null $maximum_age
  * @property int|null $min_semester Lowest current semester accepted (null = no lower limit).
  * @property int|null $max_semester Highest current semester accepted (null = no upper limit).
+ * @property array<int, string>|null $study_fields StudyField values accepted (null/empty = every field).
+ * @property array<int, string>|null $campus_types CampusType values accepted (null/empty = every kind).
+ * @property array<int, string>|null $campuses Only these campuses (names, null/empty = any campus).
+ * @property array<int, string>|null $provinces Only mentees from these provinces (config/regions.php, null/empty = all).
+ * @property string|null $eligibility_source Who checked the eligibility limits: ai | admin (admin is never overwritten by the AI).
+ * @property CarbonImmutable|null $eligibility_checked_at When the eligibility limits were last checked (null = never: matching never calls it "Sangat Cocok").
  * @property CarbonImmutable|null $opening_date
  * @property CarbonImmutable|null $closing_date
  * @property int|null $usual_open_month Month (1-12) it usually opens, for the Kalender Beasiswa.
@@ -98,6 +106,12 @@ use Illuminate\Support\Facades\Storage;
     'maximum_age',
     'min_semester',
     'max_semester',
+    'study_fields',
+    'campus_types',
+    'campuses',
+    'provinces',
+    'eligibility_source',
+    'eligibility_checked_at',
     'opening_date',
     'closing_date',
     'usual_open_month',
@@ -163,6 +177,14 @@ class Scholarship extends Model
         // The cached requirement count drives "Syarat paling sedikit" without JSON functions in SQL.
         static::saving(function (Scholarship $scholarship): void {
             $scholarship->requirement_count = $scholarship->countRequirements();
+
+            // Data beasiswa 2026-12-08: limits the team marks as checked (or edits while marked) are stamped checked
+            // now; clearing the mark means "not checked" again, so matching stops calling it "Sangat Cocok".
+            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'maximum_age', 'sktm_require', 'min_semester', 'max_semester'])) {
+                $scholarship->eligibility_checked_at = CarbonImmutable::now();
+            } elseif ($scholarship->eligibility_source === null && $scholarship->isDirty('eligibility_source')) {
+                $scholarship->eligibility_checked_at = null;
+            }
 
             // A logo saved from the admin form (not by the AI fetcher, which also stamps logo_fetched_at) belongs to
             // the team from now on, so the AI never replaces it; clearing it lets the AI pick one again.
@@ -255,6 +277,11 @@ class Scholarship extends Model
             'maximum_age' => 'integer',
             'min_semester' => 'integer',
             'max_semester' => 'integer',
+            'study_fields' => 'array',
+            'campus_types' => 'array',
+            'campuses' => 'array',
+            'provinces' => 'array',
+            'eligibility_checked_at' => 'immutable_datetime',
             'estimated_quota' => 'integer',
             'opening_date' => 'date',
             'closing_date' => 'date',
@@ -639,5 +666,132 @@ class Scholarship extends Model
 
         return ($this->min_semester === null || $semester >= $this->min_semester)
             && ($this->max_semester === null || $semester <= $this->max_semester);
+    }
+
+    /**
+     * Study fields this scholarship is limited to (empty = every field).
+     *
+     * @return list<StudyField>
+     */
+    public function acceptedStudyFields(): array
+    {
+        return array_map(fn (string $value): StudyField => StudyField::from($value), StudyField::sanitize($this->study_fields));
+    }
+
+    /**
+     * Campus kinds this scholarship is limited to (empty = every kind, also when all three are ticked).
+     *
+     * @return list<CampusType>
+     */
+    public function acceptedCampusTypes(): array
+    {
+        $types = CampusType::sanitize($this->campus_types);
+
+        if (count($types) === count(CampusType::scholarshipOptions())) {
+            return [];
+        }
+
+        return array_map(fn (string $value): CampusType => CampusType::from($value), $types);
+    }
+
+    /**
+     * Campuses this scholarship is limited to (empty = any campus).
+     *
+     * @return list<string>
+     */
+    public function campusList(): array
+    {
+        return array_values(array_filter(array_map(
+            fn (string $name): string => trim($name),
+            $this->campuses ?? [],
+        ), fn (string $name): bool => $name !== ''));
+    }
+
+    /**
+     * Provinces this scholarship is limited to (empty = every province).
+     *
+     * @return list<string>
+     */
+    public function provinceList(): array
+    {
+        $known = (array) config('regions.provinces', []);
+
+        return array_values(array_unique(array_filter($this->provinces ?? [], fn (string $name): bool => in_array($name, $known, true))));
+    }
+
+    /**
+     * Whether the named campus is on this scholarship's campus list. Lenient on purpose: "UGM", "Universitas Gadjah
+     * Mada" and "Universitas Gadjah Mada (UGM)" match each other; an empty list accepts every campus.
+     */
+    public function acceptsCampus(?string $campus): bool
+    {
+        $list = $this->campusList();
+
+        if ($list === []) {
+            return true;
+        }
+
+        $mine = self::campusVariants((string) $campus);
+
+        if ($mine === []) {
+            return false;
+        }
+
+        foreach ($list as $entry) {
+            foreach (self::campusVariants($entry) as $variant) {
+                foreach ($mine as $own) {
+                    if ($own === $variant || (mb_strlen($own) >= 8 && mb_strlen($variant) >= 8 && (str_contains($own, $variant) || str_contains($variant, $own)))) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Whether the eligibility limits were ever checked by the AI research or the team.
+     */
+    public function eligibilityChecked(): bool
+    {
+        return $this->eligibility_checked_at !== null;
+    }
+
+    /**
+     * Comparable forms of a campus name: the full name without the generic words, its acronym in brackets, and the
+     * initials of its words.
+     *
+     * @return list<string>
+     */
+    private static function campusVariants(string $name): array
+    {
+        $name = mb_strtolower(trim($name));
+
+        if ($name === '') {
+            return [];
+        }
+
+        $variants = [];
+
+        if (preg_match('/\(([^)]+)\)/u', $name, $match) === 1) {
+            $variants[] = preg_replace('/[^a-z0-9]/u', '', $match[1]) ?? '';
+            $name = trim((string) preg_replace('/\([^)]*\)/u', ' ', $name));
+        }
+
+        $words = array_values(array_filter(preg_split('/[^\p{L}\p{N}]+/u', $name) ?: [], fn (string $word): bool => $word !== ''));
+        $core = array_values(array_filter($words, fn (string $word): bool => ! in_array($word, ['universitas', 'university', 'institut', 'institute', 'politeknik', 'sekolah', 'tinggi', 'negeri', 'of', 'the', 'dan'], true)));
+
+        $variants[] = implode('', $words);
+
+        if ($core !== []) {
+            $variants[] = implode('', $core);
+        }
+
+        if (count($words) > 1) {
+            $variants[] = implode('', array_map(fn (string $word): string => mb_substr($word, 0, 1), $words));
+        }
+
+        return array_values(array_unique(array_filter($variants, fn (string $variant): bool => mb_strlen($variant) >= 2)));
     }
 }

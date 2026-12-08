@@ -2,8 +2,10 @@
 
 namespace App\Data;
 
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
+use App\Enums\StudyField;
 use App\Models\User;
 use Spatie\LaravelData\Data;
 
@@ -22,6 +24,10 @@ class UserProfileData extends Data
      * @param  int|null  $cluster_id  Field of study cluster.
      * @param  string|null  $cluster_name  Cluster label for match explanations.
      * @param  int|null  $current_semester  Current college semester, null when unknown or not in college.
+     * @param  CampusType|null  $campus_type  Campus kind now (or aimed for when not in college yet), null when unknown.
+     * @param  string|null  $campus_name  Campus name as typed.
+     * @param  StudyField|null  $study_field  Rumpun jurusan, current or planned.
+     * @param  string|null  $province  Domicile province.
      */
     public function __construct(
         public EducationLevel $level,
@@ -33,6 +39,10 @@ class UserProfileData extends Data
         public ?int $cluster_id = null,
         public ?string $cluster_name = null,
         public ?int $current_semester = null,
+        public ?CampusType $campus_type = null,
+        public ?string $campus_name = null,
+        public ?StudyField $study_field = null,
+        public ?string $province = null,
     ) {}
 
     /**
@@ -50,6 +60,10 @@ class UserProfileData extends Data
             cluster_id: $user->cluster_id,
             cluster_name: $user->cluster?->label,
             current_semester: $user->current_semester,
+            campus_type: $user->campus_type,
+            campus_name: $user->campus_name,
+            study_field: $user->study_field,
+            province: $user->province,
         );
     }
 

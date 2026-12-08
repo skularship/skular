@@ -49,7 +49,8 @@ return [
             // 1.6 (2026-12-07): Laporkan attaches a snapshot of the open page automatically (sent only with the report).
             // 1.7 (2026-12-07): the scholarship cap follows the plan, match check and stage results are named.
             // 1.8 (2026-12-08): Tanya / lapor (automatic check, AI sorting and answer, "Langkah ini jelas?").
-            'version' => '1.8',
+            // 1.9 (2026-12-08): profiling asks campus kind, campus, study field, major and province (matching).
+            'version' => '1.9',
             'effective_at' => '2026-12-08',
         ],
         'terms' => [

@@ -2,8 +2,10 @@
 
 use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Data\UserProfileData;
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
+use App\Enums\StudyField;
 use App\Livewire\Profiling\Wizard;
 use App\Models\Cluster;
 use App\Models\Scholarship;
@@ -25,6 +27,8 @@ function validProfilingAnswers(int $cluster_id): array
         'desired_level' => 'S2',
         'desired_location' => 'luar_negeri',
         'cluster' => (string) $cluster_id,
+        'study_field' => 'sains',
+        'campus_type' => 'negeri',
         'phone' => '081234567890',
     ];
 }
@@ -227,7 +231,7 @@ test('the phone question only accepts digits, plus, dash and spaces', function (
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'phone' => 'nomor saya 0812'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 8)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 9)
         ->assertHasErrors(['phone']);
 });
 
@@ -398,4 +402,49 @@ test('a mentee without a profile sees the focused onboarding header instead of t
         ->assertSeeHtml('data-test="profiling-onboarding-header"')
         ->assertSee('Cari beasiswa yang cocok buatmu')
         ->assertDontSeeHtml('data-test="profil-diri-tabs"');
+});
+
+test('the campus step stores the campus, study field, major and province, and points back to itself when incomplete', function () {
+    $cluster = Cluster::factory()->create();
+    $user = User::factory()->create();
+
+    Livewire::actingAs($user)
+        ->test(Wizard::class)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'campus_type' => null])
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 8)
+        ->assertHasErrors(['campus_type']);
+
+    Livewire::actingAs($user)
+        ->test(Wizard::class)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'province' => 'Atlantis'])
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 8);
+
+    Livewire::actingAs($user)
+        ->test(Wizard::class)
+        ->call('submit', [
+            ...validProfilingAnswers($cluster->id),
+            'campus_type' => 'swasta',
+            'campus_name' => '  Universitas Contoh  ',
+            'study_field' => 'sosial_hukum',
+            'major' => 'Ilmu Hukum',
+            'province' => 'Jawa Timur',
+        ])
+        ->assertReturned(['ok' => true]);
+
+    $user->refresh();
+    expect($user->campus_type)->toBe(CampusType::Swasta)
+        ->and($user->campus_name)->toBe('Universitas Contoh')
+        ->and($user->study_field)->toBe(StudyField::SosialHukum)
+        ->and($user->major)->toBe('Ilmu Hukum')
+        ->and($user->province)->toBe('Jawa Timur');
+});
+
+test('a mentee profiled before the campus step starts from a study field guessed from their bidang', function () {
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
+    $user = User::factory()->profiled()->create(['cluster_id' => $cluster->id, 'study_field' => null]);
+
+    Livewire::actingAs($user)
+        ->test(Wizard::class)
+        ->assertSet('answers.study_field', 'teknik')
+        ->assertSet('answers.campus_type', null);
 });

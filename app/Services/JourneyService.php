@@ -909,7 +909,7 @@ class JourneyService implements JourneyServiceInterface
         $min = (int) config('journey.min_experiences', 5);
 
         if (! $user->hasCompletedProfile()) {
-            return ['title' => 'Isi profiling dulu', 'note' => 'Delapan pertanyaan singkat untuk mencari beasiswa yang cocok.', 'url' => route('profiling'), 'label' => 'Mulai profiling', 'icon' => 'user'];
+            return ['title' => 'Isi profiling dulu', 'note' => 'Sembilan pertanyaan singkat untuk mencari beasiswa yang cocok.', 'url' => route('profiling'), 'label' => 'Mulai profiling', 'icon' => 'user'];
         }
 
         if ($applications->isEmpty()) {

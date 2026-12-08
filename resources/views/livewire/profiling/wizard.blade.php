@@ -12,7 +12,7 @@
              Profil Diri settings chrome (title, Pengaturan Akun, tabs) that pushed the first question below the fold. --}}
         <header class="print:hidden" data-test="profiling-onboarding-header">
             <h1 class="text-2xl font-extrabold text-zinc-900 sm:text-3xl">{{ __('Cari beasiswa yang cocok buatmu') }}</h1>
-            <p class="mt-1 text-sm text-zinc-500">{{ __('Jawab 8 pertanyaan singkat dulu, ya.') }}</p>
+            <p class="mt-1 text-sm text-zinc-500">{{ __('Jawab 9 pertanyaan singkat dulu, ya.') }}</p>
         </header>
     @else
         @include('livewire.profiling.partials.header-tabs', ['activeTab' => $tab])
@@ -151,6 +151,10 @@
                     return value === null || value === undefined || String(value).trim() === '';
                 },
                 isAnswered(key) {
+                    if (key === 'study_field') {
+                        return ! this.isEmpty(this.answers.study_field) && ! this.isEmpty(this.answers.campus_type);
+                    }
+
                     return ! this.isEmpty(this.answers[key]);
                 },
                 hasError(key) {
@@ -163,6 +167,14 @@
                 },
                 validateStep(key) {
                     const value = this.answers[key];
+
+                    if (key === 'study_field' && this.isEmpty(this.answers.campus_type)) {
+                        return 'Pilih jenis kampusmu dulu ya.';
+                    }
+
+                    if (key === 'study_field' && this.isEmpty(value)) {
+                        return 'Rumpun jurusan belum dipilih nih.';
+                    }
 
                     if (this.isEmpty(value)) {
                         return this.requiredMessage(key);
@@ -339,6 +351,10 @@
                     });
 
                     data.semester = this.answers.semester || null;
+
+                    ['campus_type', 'campus_name', 'major', 'province'].forEach((part) => {
+                        data[part] = this.answers[part] || null;
+                    });
 
                     const sktm = this.answers.has_sktm;
 
@@ -829,6 +845,63 @@
                     <p id="error-cluster" class="{{ $errorClass }}" role="alert" x-show="hasError('cluster')" x-cloak>
                         <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
                         <span x-text="fieldErrors.cluster"></span>
+                    </p>
+                </fieldset>
+
+                {{-- Data beasiswa 2026-12-08 (masukan mentee): many scholarships limit the study field, PTN/PTS, the campus or
+                     the province. Campus kind + rumpun are required; campus name, major and province are optional. --}}
+                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="study_field" x-show="currentKey === 'study_field'" {!! $stepAttributes !!} @if ($this->activeStep !== 'study_field') x-cloak @endif>
+                    <legend class="mb-5 w-full">
+                        @include('livewire.profiling.partials.question', ['key' => 'study_field', 'question' => __('Kamu kuliah di mana, jurusan apa?'), 'hint' => __('Belum kuliah? Isi kampus dan jurusan tujuanmu.')])
+                    </legend>
+
+                    <div class="grid gap-4">
+                        <div role="radiogroup" aria-label="{{ __('Jenis kampus') }}" class="grid grid-cols-2 gap-2">
+                            @foreach ($this->campusTypeOptions as $value => $label)
+                                <label class="flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border-2 bg-white px-3 py-2 font-display text-sm font-bold text-zinc-800 transition-colors"
+                                    x-bind:class="answers.campus_type === @js($value) ? 'border-brand-teal bg-brand-teal/5' : 'border-brand-line'"
+                                    data-test="option-campus-type-{{ $value }}">
+                                    <input type="radio" name="campus_type" value="{{ $value }}" x-model="answers.campus_type" class="size-4 accent-brand-teal" data-sfx="select" />
+                                    <span>{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+
+                        <div x-show="answers.campus_type && answers.campus_type !== 'belum'" x-cloak>
+                            <label for="input-campus-name" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Nama kampus') }} <span class="font-normal text-zinc-500">{{ __('(opsional)') }}</span></label>
+                            <input id="input-campus-name" type="text" maxlength="120" x-model="answers.campus_name" class="sk-field h-12 w-full px-4" placeholder="{{ __('mis. Universitas Brawijaya') }}" autocomplete="organization" data-test="input-campus-name" />
+                        </div>
+
+                        <div>
+                            <label for="input-study-field" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Rumpun jurusan') }}</label>
+                            <select id="input-study-field" x-model="answers.study_field" class="sk-field h-12 w-full px-3" aria-describedby="error-study_field" data-test="input-study-field">
+                                <option value="">{{ __('Pilih rumpun jurusan') }}</option>
+                                @foreach ($this->studyFieldOptions as $value => $option)
+                                    <option value="{{ $value }}">{{ $option['label'] }} ({{ $option['examples'] }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="input-major" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Jurusan') }} <span class="font-normal text-zinc-500">{{ __('(opsional)') }}</span></label>
+                                <input id="input-major" type="text" maxlength="120" x-model="answers.major" class="sk-field h-12 w-full px-4" placeholder="{{ __('mis. Teknik Sipil') }}" data-test="input-major" />
+                            </div>
+                            <div>
+                                <label for="input-province" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Provinsi domisili') }} <span class="font-normal text-zinc-500">{{ __('(opsional)') }}</span></label>
+                                <select id="input-province" x-model="answers.province" class="sk-field h-12 w-full px-3" data-test="input-province">
+                                    <option value="">{{ __('Pilih provinsi') }}</option>
+                                    @foreach ($this->provinceOptions as $province)
+                                        <option value="{{ $province }}">{{ $province }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="error-study_field" class="{{ $errorClass }}" role="alert" x-show="hasError('study_field')" x-cloak>
+                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
+                        <span x-text="fieldErrors.study_field"></span>
                     </p>
                 </fieldset>
 

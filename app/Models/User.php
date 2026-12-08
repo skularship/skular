@@ -4,8 +4,10 @@ namespace App\Models;
 
 use App\Contracts\EmailVerificationServiceInterface;
 use App\Enums\AdminRole;
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
+use App\Enums\StudyField;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
@@ -37,6 +39,11 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $avatar_url
  * @property EducationLevel|null $level
  * @property int|null $current_semester Current college semester from profiling (null = not in college / not answered).
+ * @property CampusType|null $campus_type Campus kind now, or aimed for when not in college yet (profiling, 2026-12-08).
+ * @property string|null $campus_name Campus name as typed (optional).
+ * @property StudyField|null $study_field Rumpun jurusan, current or planned.
+ * @property string|null $major Major as typed (optional).
+ * @property string|null $province Domicile province (config/regions.php).
  * @property int|null $age
  * @property string|null $gpa
  * @property bool|null $has_sktm
@@ -217,6 +224,8 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'password' => 'hashed',
             'level' => EducationLevel::class,
             'current_semester' => 'integer',
+            'campus_type' => CampusType::class,
+            'study_field' => StudyField::class,
             'desired_level' => EducationLevel::class,
             'desired_location' => LocationScope::class,
             'gpa' => 'decimal:2',

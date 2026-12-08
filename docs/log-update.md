@@ -27,6 +27,19 @@ dengan goal Skular**.
 
 ---
 
+## V2.7.0 (2026-12-08)
+- [Feedback user] Profiling punya langkah baru **Kampus & jurusan** (jenis kampus PTN/PTS/luar negeri, nama kampus, rumpun jurusan, jurusan, provinsi domisili); mentee lama diminta sekali lewat kartu kecil di Rekomendasi, rumpun ditebak dari bidang minatnya.
+  - Goal/Value: tepat (aduan: rekomendasi tidak cocok karena beasiswa khusus PTN / STEM / jurusan tertentu)
+  - Lolos tes ChatGPT? Ya: AI biasa tidak tahu kampus/jurusan mentee dan tidak menyaring puluhan beasiswa sekaligus dengan data yang dicek tim.
+  - Ukur dengan: rating "Seberapa cocok" (match_feedbacks) naik dari ~60%, completion profiling tidak turun.
+- [Feedback user] Pencocokan: rumpun jurusan, jenis kampus (hanya untuk beasiswa di jenjang yang sedang dijalani), dan provinsi yang tidak sesuai = **Kurang Cocok** dengan alasannya; kampus yang tidak ada di daftar kampus mitra = "cek lagi"; beasiswa yang syaratnya belum pernah dicek **tidak pernah "Sangat Cocok"** (dulu data kosong dihitung 100).
+  - Goal/Value: tepat
+  - Ukur dengan: rating kecocokan 1-2 per minggu turun
+- [Insting Farhan] AI riset beasiswa sekarang juga mengisi syarat kelayakan (IPK, usia, SKTM, rumpun jurusan, PTN/PTS, kampus tertentu, provinsi) dan jadwal (buka, tutup, bulan biasa buka); data yang ditandai "Sudah dicek tim" tidak pernah diubah AI. `scholarships:research` meriset 25 beasiswa yang belum dicek tiap malam 02:40 WIB, tanpa menunggu mentee membuka detail.
+  - Goal/Value: moat data (database beasiswa terisi lengkap), kalender beasiswa terisi otomatis
+  - Ukur dengan: kartu **Kesehatan data beasiswa** di admin Beasiswa (target "Lengkap untuk pencocokan" >= 80%)
+- [Teknis Rafi] Admin Beasiswa: kartu Kesehatan data, kolom Kelengkapan data (yang kurang), filter "Syarat kelayakan belum dicek" / "dari AI, belum dicek tim", aksi massal "Riset ulang dengan AI (maks 3)". Tombol Kalender di halaman Beasiswa kini berteks. Kebijakan Privasi 1.9 (data kampus, jurusan, provinsi).
+
 ## V2.6.0 (2026-12-08)
 
 - [Insting Farhan] **AI Agent perbaikan malam (fondasi).** Laporan yang sudah terbukti (error tercatat atau banyak mentee) masuk antrean khusus yang bisa dibaca AI Agent setiap malam (tanpa data pribadi). Agent memperbaiki di `staging`, lalu menulis catatan "cara cek" di tiket. Tim cukup membuka staging, mengecek, lalu *Tandai selesai* (pelapor otomatis dapat Diamond). Agent tidak bisa menutup tiket, tidak bisa push ke `main`, dan tidak menyentuh pembayaran, legal, atau model AI (langsung *Butuh tim*).

@@ -123,8 +123,8 @@
             </div>
 
             {{-- Kalender Beasiswa (masukan mentee 2026-12-06). --}}
-            <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex size-10 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-brand-line bg-white font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50 sm:w-auto sm:px-4" aria-label="{{ __('Kalender') }}" data-sfx="next" data-test="open-calendar">
-                <x-icons.app-icon name="calendar-days" class="size-4" /><span class="hidden sm:inline">{{ __('Kalender') }}</span>
+            <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-4 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="next" data-test="open-calendar">
+                <x-icons.app-icon name="calendar-days" class="size-4" /><span>{{ __('Kalender') }}</span>
             </a>
 
             {{-- "Urutkan" on its own (revisi 2026-12-06): one tap, no panel to scroll through. --}}
@@ -377,6 +377,14 @@
         </section>
     @elseif ($show_recommendations && $recommended->isNotEmpty())
         <section id="rekomendasi" aria-labelledby="rekomendasi-title" data-test="recommendation-section" data-tour="list" x-show="! matching" x-transition.opacity.duration.400ms>
+            {{-- Data beasiswa 2026-12-08: mentees profiled before the "Kampus & jurusan" step are asked once, in one tap. --}}
+            @if (auth()->user()?->hasCompletedProfile() && (auth()->user()->campus_type === null || auth()->user()->study_field === null))
+                <a href="{{ route('profiling', ['step' => array_search('study_field', \App\Services\ProfilingService::STEPS, true) + 1]) }}" wire:navigate class="mb-3 flex items-center gap-3 rounded-2xl border-2 border-brand-line bg-white px-4 py-3 text-sm text-zinc-700 hover:border-brand-teal/50" data-test="complete-campus">
+                    <x-icons.app-icon name="academic-cap" class="size-5 shrink-0 text-brand-teal" />
+                    <span class="min-w-0 flex-1"><span class="font-display font-bold text-brand-ink">{{ __('Isi kampus & jurusanmu') }}</span> {{ __('biar rekomendasinya lebih tepat.') }}</span>
+                    <x-icons.app-icon name="chevron-right" class="size-4 shrink-0 text-zinc-400" />
+                </a>
+            @endif
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 id="rekomendasi-title" class="flex items-center gap-2 text-xl font-black text-brand-ink">
                     <span class="grid size-8 place-items-center rounded-xl sk-grad-sunrise text-brand-ink"><x-icons.app-icon name="sparkles" variant="s" class="size-4" /></span>

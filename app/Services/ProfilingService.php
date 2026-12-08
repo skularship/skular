@@ -4,14 +4,17 @@ namespace App\Services;
 
 use App\Concerns\ProfilingRules;
 use App\Contracts\ProfilingServiceInterface;
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
+use App\Enums\StudyField;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 /**
- * Reads and persists the eight profiling answers on the users table in one transaction.
+ * Reads and persists the profiling answers on the users table in one transaction (the "Kampus & jurusan" step
+ * since data beasiswa 2026-12-08: campus kind, campus, study field, major, province).
  */
 class ProfilingService implements ProfilingServiceInterface
 {
@@ -30,6 +33,7 @@ class ProfilingService implements ProfilingServiceInterface
         'desired_level',
         'desired_location',
         'cluster',
+        'study_field',
         'phone',
     ];
 
@@ -120,6 +124,11 @@ class ProfilingService implements ProfilingServiceInterface
                 'desired_level' => EducationLevel::from((string) $validated['desired_level']),
                 'desired_location' => LocationScope::from((string) $validated['desired_location']),
                 'cluster_id' => (int) $validated['cluster'],
+                'study_field' => StudyField::from((string) $validated['study_field']),
+                'campus_type' => CampusType::from((string) $validated['campus_type']),
+                'campus_name' => self::cleanText($validated['campus_name'] ?? null),
+                'major' => self::cleanText($validated['major'] ?? null),
+                'province' => filled($validated['province'] ?? null) ? (string) $validated['province'] : null,
                 'phone' => (string) $validated['phone'],
                 'profile_completed_at' => now(),
             ])->save();
@@ -134,6 +143,31 @@ class ProfilingService implements ProfilingServiceInterface
     public static function isCollegeLevel(?EducationLevel $level): bool
     {
         return in_array($level, [EducationLevel::D3, EducationLevel::D4, EducationLevel::S1, EducationLevel::S2, EducationLevel::S3], true);
+    }
+
+    /**
+     * Persisted sub-answers of the "Kampus & jurusan" step.
+     *
+     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null}
+     */
+    public function studyFieldParts(User $user): array
+    {
+        return [
+            'campus_type' => $user->campus_type?->value,
+            'campus_name' => $user->campus_name,
+            'major' => $user->major,
+            'province' => $user->province,
+        ];
+    }
+
+    /**
+     * Trimmed free text, or null when empty.
+     */
+    private static function cleanText(mixed $value): ?string
+    {
+        $value = is_string($value) ? trim(strip_tags($value)) : '';
+
+        return $value === '' ? null : mb_substr($value, 0, 120);
     }
 
     /**
@@ -162,6 +196,7 @@ class ProfilingService implements ProfilingServiceInterface
             'desired_level' => $user->desired_level?->value,
             'desired_location' => $user->desired_location?->value,
             'cluster' => $user->cluster_id,
+            'study_field' => $user->study_field?->value,
             'phone' => $user->phone,
             default => null,
         };

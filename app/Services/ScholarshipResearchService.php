@@ -9,9 +9,11 @@ use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\AiFailureReason;
+use App\Enums\CampusType;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStepKind;
+use App\Enums\StudyField;
 use App\Models\Scholarship;
 use App\Models\ScholarshipInfoReport;
 use App\Models\User;
@@ -65,7 +67,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     /**
      * Words that mark a line of a source as relevant for berkas and stages (the prompt keeps these lines first).
      */
-    private const FOCUS_PATTERN = '/(syarat|persyaratan|berkas|dokumen|document|requirement|eligib|unggah|upload|lampir|legalisir|scan|ijazah|transkrip|ipk|gpa|sertifikat|certificate|ielts|toefl|toeic|duolingo|rekomendasi|recommendation|esai|essay|motivation|motivasi|cv|curriculum|portofolio|portfolio|proposal|ktp|kartu keluarga|paspor|passport|surat|letter|tahap|seleksi|selection|stage|alur|timeline|jadwal|schedule|deadline|batas|pendaftaran|registration|wawancara|interview|tes |test|ujian|exam|psikotes|substansi|administrasi|pengumuman|announcement|sktm|kesehatan|health)/u';
+    private const FOCUS_PATTERN = '/(syarat|persyaratan|berkas|dokumen|document|requirement|eligib|unggah|upload|lampir|legalisir|scan|ijazah|transkrip|ipk|gpa|sertifikat|certificate|ielts|toefl|toeic|duolingo|rekomendasi|recommendation|esai|essay|motivation|motivasi|cv|curriculum|portofolio|portfolio|proposal|ktp|kartu keluarga|paspor|passport|surat|letter|tahap|seleksi|selection|stage|alur|timeline|jadwal|schedule|deadline|batas|pendaftaran|registration|wawancara|interview|tes |test|ujian|exam|psikotes|substansi|administrasi|pengumuman|announcement|sktm|kesehatan|health|jurusan|program studi|prodi|fakultas|major|field of study|perguruan tinggi|\bptn\b|\bpts\b|swasta|domisili|provinsi|kabupaten|penduduk|resident|usia|umur|years old|age limit|maximum age|\bstem\b|sains|dibuka|ditutup|opens|closes|bulan|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/u';
 
     /**
      * Words that mark a link as an official file worth showing.
@@ -222,6 +224,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                     $updates['max_semester'] = $max === false ? null : $max;
                 }
             }
+
+            // Data beasiswa 2026-12-08: eligibility limits and schedule, for matching and the Kalender Beasiswa.
+            $updates = [...$updates, ...$this->eligibilityUpdates($scholarship, $payload)];
 
             $scholarship->forceFill($updates)->save();
 
@@ -608,7 +613,12 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             'SKTM' => $scholarship->sktm_require ? 'wajib' : '',
             'Semester pendaftar' => (string) $scholarship->semesterLabel(),
             'Syarat' => implode(', ', array_map(fn (ScholarshipRequirement $tag): string => $tag->label(), $scholarship->requirements())),
+            'Dibuka' => (string) $scholarship->opening_date?->toDateString(),
             'Ditutup' => (string) $scholarship->closing_date?->toDateString(),
+            'Rumpun jurusan' => implode(', ', array_map(fn (StudyField $field): string => $field->label(), $scholarship->acceptedStudyFields())),
+            'Jenis kampus' => implode(', ', array_map(fn (CampusType $type): string => $type->label(), $scholarship->acceptedCampusTypes())),
+            'Kampus tertentu' => implode(', ', $scholarship->campusList()),
+            'Provinsi' => implode(', ', $scholarship->provinceList()),
             'Situs resmi' => (string) $scholarship->link,
             'Catatan tim' => (string) $scholarship->note,
         ];
@@ -1006,5 +1016,159 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $value = trim(strip_tags($value));
 
         return $value === '' ? null : mb_substr($value, 0, $limit);
+    }
+
+    /**
+     * Eligibility limits and schedule from the research (data beasiswa 2026-12-08). Limits checked by the team
+     * (`eligibility_source` admin) are never touched; GPA, age and dates the team entered are only filled when empty;
+     * the AI-owned lists (study fields, campus kinds, campuses, provinces) follow the latest research. An empty list
+     * is stored as [] = "checked, not limited", so matching can tell it from "never checked" (null).
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    private function eligibilityUpdates(Scholarship $scholarship, array $payload): array
+    {
+        $updates = [];
+        $now = CarbonImmutable::now();
+
+        // Schedule: empty dates are filled; a closed period is replaced by a newer one the source states.
+        $opening = $this->sourceDate($payload['opening_date'] ?? null);
+        $closing = $this->sourceDate($payload['closing_date'] ?? null);
+
+        if ($opening !== null && $closing !== null && $closing->lt($opening)) {
+            $opening = null;
+            $closing = null;
+        }
+
+        $stale = $scholarship->closing_date !== null && $scholarship->closing_date->lt($now->startOfDay());
+
+        if ($closing !== null && ($scholarship->closing_date === null || ($stale && $closing->gt($scholarship->closing_date)))) {
+            $updates['closing_date'] = $closing->toDateString();
+
+            if ($opening !== null) {
+                $updates['opening_date'] = $opening->toDateString();
+            }
+        } elseif ($opening !== null && $scholarship->opening_date === null) {
+            $updates['opening_date'] = $opening->toDateString();
+        }
+
+        if ($scholarship->usual_open_month === null) {
+            $month = filter_var($payload['usual_open_month'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 12]]);
+            $updates['usual_open_month'] = $month !== false ? $month : $opening?->month;
+        }
+
+        if ($scholarship->eligibility_source === 'admin') {
+            return $updates;
+        }
+
+        $gpa = is_numeric($payload['min_gpa'] ?? null) ? round((float) $payload['min_gpa'], 2) : 0.0;
+
+        if ($scholarship->minimum_value === null && $gpa > 0 && $gpa <= 4) {
+            $updates['minimum_value'] = number_format($gpa, 2, '.', '');
+        }
+
+        $age = filter_var($payload['max_age'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 15, 'max_range' => 70]]);
+
+        if ($scholarship->maximum_age === null && $age !== false) {
+            $updates['maximum_age'] = $age;
+        }
+
+        if (! $scholarship->sktm_require && ($payload['sktm_required'] ?? false) === true) {
+            $updates['sktm_require'] = true;
+        }
+
+        $fields = StudyField::sanitize(is_array($payload['study_fields'] ?? null) ? $payload['study_fields'] : []);
+        $types = CampusType::sanitize(is_array($payload['campus_types'] ?? null) ? $payload['campus_types'] : []);
+
+        return [
+            ...$updates,
+            'study_fields' => count($fields) === count(StudyField::cases()) ? [] : $fields,
+            'campus_types' => count($types) === count(CampusType::scholarshipOptions()) ? [] : $types,
+            'campuses' => $this->campusNames($payload['campuses'] ?? null),
+            'provinces' => $this->provinceNames($payload['provinces'] ?? null),
+            'eligibility_source' => 'ai',
+            'eligibility_checked_at' => $now,
+        ];
+    }
+
+    /**
+     * A YYYY-MM-DD date from the research, only within two years of today (the agent must not guess).
+     */
+    private function sourceDate(mixed $value): ?CarbonImmutable
+    {
+        if (! is_string($value) || preg_match('/^\d{4}-\d{2}-\d{2}$/', trim($value)) !== 1) {
+            return null;
+        }
+
+        try {
+            $date = CarbonImmutable::createFromFormat('!Y-m-d', trim($value));
+        } catch (Throwable) {
+            return null;
+        }
+
+        if (! $date instanceof CarbonImmutable || $date->format('Y-m-d') !== trim($value) || abs($date->year - CarbonImmutable::now()->year) > 2) {
+            return null;
+        }
+
+        return $date;
+    }
+
+    /**
+     * Clean campus names from the research (max 30, short, without duplicates).
+     *
+     * @return list<string>
+     */
+    private function campusNames(mixed $values): array
+    {
+        $names = [];
+
+        foreach (is_array($values) ? $values : [] as $value) {
+            $name = $this->text($value, 120);
+
+            if ($name !== null && ! in_array(mb_strtolower($name), array_map('mb_strtolower', $names), true)) {
+                $names[] = $name;
+            }
+        }
+
+        return array_slice($names, 0, 30);
+    }
+
+    /**
+     * Province names from the research, mapped onto config/regions.php (case and "Provinsi" prefix ignored).
+     *
+     * @return list<string>
+     */
+    private function provinceNames(mixed $values): array
+    {
+        $known = [];
+
+        foreach ((array) config('regions.provinces', []) as $province) {
+            $known[$this->provinceKey((string) $province)] = (string) $province;
+        }
+
+        $names = [];
+
+        foreach (is_array($values) ? $values : [] as $value) {
+            $key = is_string($value) ? $this->provinceKey($value) : '';
+
+            if (isset($known[$key]) && ! in_array($known[$key], $names, true)) {
+                $names[] = $known[$key];
+            }
+        }
+
+        return $names;
+    }
+
+    /**
+     * Comparable form of a province name.
+     */
+    private function provinceKey(string $name): string
+    {
+        $name = mb_strtolower(trim($name));
+        $name = (string) preg_replace('/^provinsi\s+/u', '', $name);
+        $name = str_replace(['daerah istimewa', 'daerah khusus ibukota', 'daerah khusus jakarta'], ['di', 'dki', 'dki'], $name);
+
+        return (string) preg_replace('/[^a-z]/u', '', $name);
     }
 }

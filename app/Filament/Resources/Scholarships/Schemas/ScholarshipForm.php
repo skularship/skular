@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Scholarships\Schemas;
 use App\Contracts\ScholarshipImageServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
@@ -12,6 +13,7 @@ use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStatus;
 use App\Enums\ScholarshipStepKind;
+use App\Enums\StudyField;
 use App\Filament\Schemas\ListRepeater;
 use App\Models\Module;
 use App\Models\Scholarship;
@@ -24,6 +26,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -207,6 +210,40 @@ class ScholarshipForm
                                     ->maxValue(14)
                                     ->gte('min_semester')
                                     ->helperText('Kosongkan bila tidak ada batas.'),
+                                Section::make('Syarat kelayakan (dipakai pencocokan)')
+                                    ->description('Diisi AI riset dari situs resmi bila kosong. Pilih "Sudah dicek tim" agar AI tidak mengubahnya lagi. Kosong = tidak dibatasi.')
+                                    ->schema([
+                                        CheckboxList::make('study_fields')
+                                            ->label('Rumpun jurusan yang boleh daftar')
+                                            ->options(StudyField::options())
+                                            ->columns(3)
+                                            ->bulkToggleable()
+                                            ->helperText('STEM = Sains, Teknologi, Teknik. Kosongkan bila semua jurusan boleh.')
+                                            ->columnSpanFull(),
+                                        CheckboxList::make('campus_types')
+                                            ->label('Jenis kampus yang boleh')
+                                            ->options(CampusType::scholarshipOptions())
+                                            ->columns(3)
+                                            ->columnSpanFull(),
+                                        TagsInput::make('campuses')
+                                            ->label('Hanya kampus tertentu')
+                                            ->placeholder('mis. Universitas Gadjah Mada (UGM)')
+                                            ->helperText('Tulis nama lengkap + singkatan dalam kurung. Kosongkan bila semua kampus boleh.')
+                                            ->columnSpanFull(),
+                                        Select::make('provinces')
+                                            ->label('Hanya dari provinsi')
+                                            ->multiple()
+                                            ->options(array_combine((array) config('regions.provinces'), (array) config('regions.provinces')))
+                                            ->searchable()
+                                            ->helperText('Untuk beasiswa pemda. Kosongkan bila terbuka untuk semua provinsi.'),
+                                        Select::make('eligibility_source')
+                                            ->label('Status syarat kelayakan')
+                                            ->options(['ai' => 'Diisi AI (boleh diperbarui riset)', 'admin' => 'Sudah dicek tim (dikunci)'])
+                                            ->placeholder('Belum dicek')
+                                            ->helperText('Beasiswa yang belum dicek tidak pernah tampil "Sangat Cocok" ke mentee.'),
+                                    ])
+                                    ->columns(2)
+                                    ->columnSpanFull(),
                                 TextInput::make('estimated_quota')
                                     ->label('Estimasi kuota')
                                     // Upper bound of the unsigned int column.

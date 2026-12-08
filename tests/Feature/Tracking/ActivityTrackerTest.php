@@ -100,6 +100,8 @@ test('profiling records start and completion once', function () {
             'desired_level' => 'S2',
             'desired_location' => 'luar_negeri',
             'cluster' => (string) $cluster->id,
+            'study_field' => 'sains',
+            'campus_type' => 'negeri',
             'phone' => '081234567890',
         ]);
 
