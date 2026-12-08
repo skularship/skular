@@ -15,13 +15,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $label
  * @property bool $is_done
  * @property int|null $vault_document_id
+ * @property string|null $kept_in Where the mentee keeps the ticked berkas: sendiri | skular (null = not asked).
  * @property int $position
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read ScholarshipApplication $application
  * @property-read VaultDocument|null $document
  */
-#[Fillable(['scholarship_application_id', 'label', 'is_done', 'vault_document_id', 'position'])]
+#[Fillable(['scholarship_application_id', 'label', 'is_done', 'vault_document_id', 'kept_in', 'position'])]
 class ChecklistItem extends Model
 {
     /**

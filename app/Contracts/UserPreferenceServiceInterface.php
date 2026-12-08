@@ -30,4 +30,12 @@ interface UserPreferenceServiceInterface
      * Switch the promo banners and the Pro offer pop-up on or off (users.promo_banner_enabled).
      */
     public function setPromoBannerEnabled(User $user, bool $enabled): void;
+
+    /**
+     * Save the Daftar view the mentee picked (keputusan Farhan 2026-12-08: two views, "jalan" Duolingo style by
+     * default and "simpel" dropdowns; which one mentees prefer is measured). Switching counts users.daftar_view_switches.
+     *
+     * @param  string  $view  jalan | simpel; anything else is ignored.
+     */
+    public function setDaftarView(User $user, string $view): void;
 }

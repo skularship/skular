@@ -22,12 +22,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $body What to do, in short casual sentences.
  * @property string|null $example A filled, good example of the result.
  * @property string|null $timing When it usually happens (free text, e.g. "2 minggu setelah berkas ditutup").
+ * @property bool|null $after_submit Whether the stage happens after the mentee submits (null = decided by kind, see happensAfterSubmit()).
+ * @property string|null $source_url Where the stage was read (null = common for this kind of scholarship).
+ * @property string|null $source_quote The sentence of that source naming the stage.
  * @property string $source ai | team
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Scholarship $scholarship
  */
-#[Fillable(['scholarship_id', 'position', 'kind', 'title', 'body', 'example', 'timing', 'source'])]
+#[Fillable(['scholarship_id', 'position', 'kind', 'title', 'body', 'example', 'timing', 'after_submit', 'source_url', 'source_quote', 'source'])]
 class ScholarshipStep extends Model
 {
     public const SOURCE_AI = 'ai';
@@ -53,6 +56,7 @@ class ScholarshipStep extends Model
         return [
             'kind' => ScholarshipStepKind::class,
             'position' => 'integer',
+            'after_submit' => 'boolean',
         ];
     }
 
@@ -64,6 +68,40 @@ class ScholarshipStep extends Model
     public function scholarship(): BelongsTo
     {
         return $this->belongsTo(Scholarship::class);
+    }
+
+    /**
+     * Whether the stage happens after the mentee submits the application (keputusan Farhan 2026-12-08: "wawancara itu
+     * setelah pengumuman seleksi"). The stored answer wins (AI research or the team); otherwise interviews and other
+     * stages (LGD, psikotes) come after submitting, while berkas, esai and a test score are prepared before it. A
+     * "tes" written as a selection test (not a language score) is after submitting too.
+     */
+    public function happensAfterSubmit(): bool
+    {
+        if ($this->after_submit !== null) {
+            return $this->after_submit;
+        }
+
+        return match ($this->kind) {
+            ScholarshipStepKind::Wawancara, ScholarshipStepKind::Lainnya => true,
+            ScholarshipStepKind::Tes => preg_match('/\b(seleksi|ujian|tpa|tbs|psikotes|online test|tes potensi|tes akademik|tes tertulis)\b/i', $this->title) === 1,
+            default => false,
+        };
+    }
+
+    /**
+     * The Daftar step this stage belongs to: its kind, except a selection test held after submitting, which is listed
+     * with the other later stages ("lainnya") instead of the language-score step ("tes").
+     *
+     * @return string berkas | esai | tes | wawancara | lainnya | kirim.
+     */
+    public function pathKey(): string
+    {
+        if ($this->kind === ScholarshipStepKind::Tes && $this->happensAfterSubmit()) {
+            return ScholarshipStepKind::Lainnya->value;
+        }
+
+        return $this->kind->value;
     }
 
     /**

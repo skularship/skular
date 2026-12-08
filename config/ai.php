@@ -116,6 +116,28 @@ return [
         // Data beasiswa 2026-12-08: scholarships researched per night by `scholarships:research` (never opened ones
         // first). One run is one small text-model call per scholarship; check the provider bill before raising it.
         'backfill_per_run' => (int) env('AI_SCHOLARSHIP_BACKFILL_PER_RUN', 25),
+        // Riset massal (keputusan Farhan 2026-12-08: "cukup 1 kali riset tapi maksimal"): the nightly job studies each
+        // scholarship ONCE with this bigger budget (more pages, the official booklet PDF, a longer agent timeout; it
+        // runs in the console, so the 60 s web limit does not apply), then never again unless the team asks
+        // (`--all`, `--id`). A site that keeps failing is tried at most `max_attempts` nights. Check the provider bill
+        // before raising the budget: a booklet adds roughly 3k prompt tokens per scholarship, once.
+        'deep' => [
+            'extra_pages' => 4,
+            'deep_pages' => 2,
+            'extra_page_chars' => 30000,
+            'prompt_chars' => 9000,
+            'extra_prompt_chars' => 4000,
+            'booklets' => 2,
+            'booklet_pages' => 40,
+            'booklet_chars' => 60000,
+            'booklet_prompt_chars' => 12000,
+            'booklet_timeout_seconds' => 20,
+            'booklet_max_bytes' => 15000000,
+            // Poppler's pdftotext (apt install poppler-utils); without it the booklets are skipped.
+            'pdftotext' => env('PDFTOTEXT_PATH', 'pdftotext'),
+            'agent_timeout_seconds' => 120,
+            'max_attempts' => 2,
+        ],
     ],
 
     /*

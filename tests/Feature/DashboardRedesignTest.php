@@ -89,9 +89,11 @@ test('the path shows the requirements, the stage label and the stages of the cho
             'Persiapkan Berkasnya',
             'Tulis Esai',
             'Siapkan Skor Bahasamu',
-            'Latihan Wawancara',
             'Ambil Paket Daftarmu',
-            'Catat Hasilnya',
+            'Kirim Pendaftaranmu',
+            // Keputusan Farhan 2026-12-08: the interview comes after submitting, the results last.
+            'Latihan Wawancara',
+            'Catat Hasil Seleksi',
         ])
         ->assertSeeHtml('data-test="daftar-path"')
         ->assertSeeHtml('data-test="stages-label"')
@@ -109,7 +111,7 @@ test('a document-only scholarship skips the story steps and starts at Cek Kecoco
 
     expect($path['needs_story'])->toBeFalse()
         ->and($path['shared'])->toBe([])
-        ->and(legStates($path))->toBe(['syarat' => 'current', 'berkas' => 'open', 'export' => 'open', 'kirim' => 'open'])
+        ->and(legStates($path))->toBe(['syarat' => 'current', 'berkas' => 'open', 'export' => 'open', 'kirim' => 'open', 'hasil' => 'open'])
         ->and($path['intro'][0]['number'])->toBe(1);
 });
 
@@ -122,7 +124,7 @@ test('only the selection steps a scholarship asks for are shown', function () {
     $path = app(JourneyServiceInterface::class)->path(app(JourneyServiceInterface::class)->snapshot($this->mentee), $application->load('scholarship'));
 
     expect(array_column($path['intro'], 'key'))->toBe(['syarat', 'berkas'])
-        ->and(array_column($path['special'], 'key'))->toBe(['esai', 'export', 'kirim']);
+        ->and(array_column($path['special'], 'key'))->toBe(['esai', 'export', 'kirim', 'hasil']);
 });
 
 test('the switcher lists the chosen scholarships by deadline and switching keeps the choice as primary', function () {
@@ -186,7 +188,8 @@ test('other written stages (LGD, psikotes) get their own step in the scholarship
     $journey = app(JourneyServiceInterface::class);
     $path = $journey->path($journey->snapshot($this->mentee), $application);
 
-    expect(array_column($path['special'], 'key'))->toBe(['esai', 'lainnya', 'wawancara', 'export', 'kirim'])
+    // LGD and the interview happen after submitting: they follow Kirim, in the written order, then Catat Hasil.
+    expect(array_column($path['special'], 'key'))->toBe(['esai', 'export', 'kirim', 'lainnya', 'wawancara', 'hasil'])
         // It happens after submitting, so it never holds "Langkah hari ini" back.
         ->and(collect($path['special'])->firstWhere('key', 'lainnya')['state'])->not->toBe('current');
 
@@ -272,7 +275,8 @@ test('the stages follow the order written for the scholarship', function () {
     $journey = app(JourneyServiceInterface::class);
     $path = $journey->path($journey->snapshot($this->mentee), $application);
 
-    expect(array_column($path['special'], 'key'))->toBe(['tes', 'wawancara', 'esai', 'export', 'kirim']);
+    // Before submitting the written order holds (tes, esai); the interview comes after Kirim (keputusan Farhan 2026-12-08).
+    expect(array_column($path['special'], 'key'))->toBe(['tes', 'esai', 'export', 'kirim', 'wawancara', 'hasil']);
 });
 
 test('written stages decide the path even when a flag says otherwise', function () {
@@ -287,7 +291,7 @@ test('written stages decide the path even when a flag says otherwise', function 
     $journey = app(JourneyServiceInterface::class);
     $path = $journey->path($journey->snapshot($this->mentee), $application);
 
-    expect(array_column($path['special'], 'key'))->toBe(['wawancara', 'export', 'kirim']);
+    expect(array_column($path['special'], 'key'))->toBe(['export', 'kirim', 'wawancara', 'hasil']);
 });
 
 test('interview practice is open without the story steps (Langkah v2)', function () {
@@ -403,7 +407,7 @@ test('old Jalur links land on the right Daftar dropdown, and a document-only sch
     $this->actingAs($this->mentee)->get(route('jalur.berkas', $application))
         ->assertRedirect(route('dashboard', ['jalur' => $application->id]).'#langkah-berkas');
     $this->actingAs($this->mentee)->get(route('jalur.show', $application))
-        ->assertRedirect(route('dashboard', ['jalur' => $application->id]).'#langkah-kirim');
+        ->assertRedirect(route('dashboard', ['jalur' => $application->id]));
 
     // ?jalur= shows that scholarship (it becomes the primary one, like switching the card).
     $this->actingAs($this->mentee)->get(route('dashboard', ['jalur' => $application->id]))->assertOk()

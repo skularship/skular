@@ -187,6 +187,28 @@
             </div>
         @endforeach
 
+        {{-- Keputusan Farhan 2026-12-08: every value the AI filled names its source (folded, minimize by default). --}}
+        @php $field_sources = $scholarship->fieldSourceRows(); @endphp
+        @if ($field_sources !== [])
+            <x-ui.fold :title="__('Sumber syarat ini')" icon="link" tone="mist" data-test="field-sources">
+                <ul class="space-y-1.5 text-sm text-zinc-700">
+                    @foreach ($field_sources as $row)
+                        <li class="flex flex-wrap items-baseline gap-x-2" data-test="field-source">
+                            <span class="font-display text-xs font-bold text-zinc-500">{{ $row['label'] }}</span>
+                            @if ($row['url'])
+                                <a href="{{ $row['url'] }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-teal-deep underline">{{ parse_url($row['url'], PHP_URL_HOST) }}</a>
+                                @if ($row['quote'])
+                                    <span class="w-full text-xs italic text-zinc-500">"{{ $row['quote'] }}"</span>
+                                @endif
+                            @else
+                                <span class="text-xs text-zinc-500">{{ __('Info umum, cek ulang di situs resmi') }}</span>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+            </x-ui.fold>
+        @endif
+
         @if ($scholarship->verification_date)
             <p class="text-xs text-zinc-500">{{ __('Tanggal verifikasi: :date', ['date' => $scholarship->verification_date->translatedFormat('d M Y')]) }}</p>
         @endif
@@ -234,12 +256,22 @@
                 @foreach ($scholarship->steps as $step)
                     <li class="relative">
                         <span class="sk-grad-ocean absolute top-0 -left-[37px] grid size-6 place-items-center rounded-full text-white ring-4 ring-white"><span class="num font-display text-xs font-black">{{ $loop->iteration }}</span></span>
-                        <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ $step->title }}</p>
+                        <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">
+                            {{ $step->title }}
+                            @if ($step->happensAfterSubmit())
+                                <span class="ms-1 inline-block rounded-full bg-sky-soft px-2 py-0.5 align-middle font-display text-[0.6875rem] font-extrabold text-sky-ink" data-test="stage-after-submit">{{ __('Setelah kirim') }}</span>
+                            @endif
+                        </p>
                         @if ($step->timing)
                             <p class="text-xs text-zinc-500">{{ $step->timing }}</p>
                         @endif
                         @if ($step->body)
                             <x-ui.more :text="$step->body" class="mt-0.5 text-sm text-zinc-700" />
+                        @endif
+                        @if ($step->source_url)
+                            <a href="{{ $step->source_url }}" target="_blank" rel="noopener noreferrer" class="mt-0.5 inline-block text-xs font-bold text-brand-teal-deep underline" data-test="stage-source">{{ __('Sumber: :host', ['host' => parse_url($step->source_url, PHP_URL_HOST)]) }}</a>
+                        @elseif ($step->isFromAi())
+                            <p class="mt-0.5 text-xs text-zinc-500" data-test="stage-source-general">{{ __('Info umum, cek ulang di situs resmi') }}</p>
                         @endif
                     </li>
                 @endforeach

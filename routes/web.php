@@ -140,7 +140,7 @@ Route::middleware($under_construction_middleware)->group(function () {
 
         // Jalur beasiswa per chosen scholarship: esai per blok, tes bahasa, Paket Daftar. 2 halaman (keputusan Farhan
         // 2026-12-08): the ticket/submit page and the berkas checklist live in the Daftar dropdowns; old links land there.
-        Route::get('jalur/{application}', fn (string $application) => redirect()->to(route('dashboard', ['jalur' => $application]).'#langkah-kirim'))->whereNumber('application')->name('jalur.show');
+        Route::get('jalur/{application}', fn (string $application) => redirect()->route('dashboard', ['jalur' => $application]))->whereNumber('application')->name('jalur.show');
         Route::get('jalur/{application}/berkas', fn (string $application) => redirect()->to(route('dashboard', ['jalur' => $application]).'#langkah-berkas'))->whereNumber('application')->name('jalur.berkas');
         Route::livewire('jalur/{application}/esai', TrackEssay::class)->name('jalur.esai');
         Route::livewire('jalur/{application}/tes', TrackTest::class)->name('jalur.tes');

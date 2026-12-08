@@ -510,8 +510,9 @@ return [
 
     /*
     | The Daftar path (revisi 2026-12-04 malam, Langkah v2 2026-12-07). Each scholarship's path is its own stages:
-    | "syarat" (Cek Kecocokanmu), "berkas", then esai/tes/wawancara/lainnya in the scholarship's real order
-    | (scholarship_steps, scholarships.requires_* as fallback), "export" and "kirim". "cerita", "nyambung" and "mimpi"
+    | "syarat" (Cek Kecocokanmu), "berkas", what is sent with the application (esai, tes), "export" and "kirim",
+    | then what happens after submitting (wawancara, lainnya) and "hasil", each phase in the scholarship's real order
+    | (scholarship_steps.position + after_submit, scholarships.requires_* as fallback). "cerita", "nyambung" and "mimpi"
     | are the story material, a helper inside the essay and interview sheets that never gates the path. Revisi 2026-12-05: every text is short and casual; "example"
     | is a filled, good result the mentee can copy the shape of (shown instead of long explanations), "why",
     | "inside" and "result" stay folded until tapped. Admin Product can override every text in place
@@ -592,14 +593,25 @@ return [
             'example' => '"Kenapa kami harus pilih kamu?" Karena aku sudah mulai: 2 tahun ngajar baca 30 anak di desaku. Beasiswa ini bikin programnya bisa jalan di 5 desa lagi.',
             'icon' => 'chat-bubble-left-right',
         ],
+        // Keputusan Farhan 2026-12-08: "Kirim" is only the moment the mentee submits on the official site; what
+        // happens after it (wawancara, LGD, ...) comes next on the path, and "hasil" records every stage at the end.
         'kirim' => [
-            'title' => 'Daftar di Situs Resmi & Catat Hasilnya',
-            'subtitle' => 'Kamu yang kirim, Skular yang pantau',
-            'why' => 'Skular nggak pernah daftar atas namamu. Kamu kirim sendiri, lalu catat biar tiap tahap kepantau.',
-            'inside' => 'Tandai sudah kirim, lalu lapor hasil tiap tahap.',
-            'result' => 'Riwayat seleksi yang rapi, plus twibbon kalau lolos.',
-            'example' => 'Dikirim 3 Maret. Lolos administrasi 20 Maret. Wawancara 2 April. Pengumuman akhir 30 April.',
+            'title' => 'Kirim Pendaftaranmu',
+            'subtitle' => 'Kamu yang kirim di situs resminya',
+            'why' => 'Skular nggak pernah daftar atas namamu. Kamu kirim sendiri sebelum tenggat, lalu tandai di sini biar tahap berikutnya kepantau.',
+            'inside' => 'Ambil paket, buka situs resmi, lalu tandai sudah kirim.',
+            'result' => 'Pendaftaranmu masuk sebelum tenggat.',
+            'example' => 'Dikirim 3 Maret jam 20.15, nomor pendaftaran disimpan.',
             'icon' => 'paper-airplane',
+        ],
+        'hasil' => [
+            'title' => 'Catat Hasil Seleksi',
+            'subtitle' => 'Lapor lolos atau belum tiap tahap',
+            'why' => 'Tiap pengumuman dicatat biar kamu tahu tahap berikutnya, dan pengalamanmu bantu mentee lain.',
+            'inside' => 'Daftar tahap seleksi beasiswa ini, tinggal tap Lolos atau Nggak lolos.',
+            'result' => 'Riwayat seleksi yang rapi, plus twibbon kalau lolos.',
+            'example' => 'Lolos administrasi 20 Maret. Wawancara 2 April. Pengumuman akhir 30 April.',
+            'icon' => 'trophy',
         ],
         'syarat' => [
             'title' => 'Cek Kecocokanmu',

@@ -125,7 +125,7 @@ test('an acceptance stays final when the scholarship stages change later', funct
     expect(fn () => $tracks->reportStage($user, $application->fresh(), 'Wawancara panel', 'tidak'))->toThrow(ValidationException::class)
         ->and($application->fresh()->result)->toBe(ApplicationResult::Accepted);
 
-    Livewire::actingAs($user)->test(TrackShow::class, ['application' => $application])->assertSee('Selamat, kamu lolos');
+    Livewire::actingAs($user)->test(TrackShow::class, ['application' => $application, 'part' => 'hasil'])->assertSee('Selamat, kamu lolos');
 });
 
 test('a mentee removes an experience from the list without losing the row, and jagoan close the gap', function () {
@@ -173,14 +173,23 @@ test('each step starts with an overview of what the mentee will make, then lets 
     $this->actingAs($user)->get(route('journey.step', ['step' => 'zz']))->assertNotFound();
 });
 
-test('the Kirim dropdown records the submission and the stage results, then asks Daftar to redraw', function () {
+test('Kirim records the submission and Catat Hasil the stage results, each asking Daftar to redraw', function () {
     $user = journeyMentee();
     $application = ScholarshipApplication::factory()->for($user)->create(['is_primary' => true, 'status' => ApplicationStatus::Selected]);
+
+    // Catat Hasil waits for the submission (it is the last step, after the stages that follow submitting).
+    Livewire::actingAs($user)->test(TrackShow::class, ['application' => $application, 'part' => 'hasil'])
+        ->assertSeeHtml('data-test="result-after-submit"')
+        ->assertDontSeeHtml('data-test="stage-row"');
 
     Livewire::actingAs($user)->test(TrackShow::class, ['application' => $application])
         ->assertSeeHtml('data-test="submit-flow"')
         ->call('submit')
         ->assertDispatched('daftar-refresh')
+        ->assertSeeHtml('data-test="submit-done"')
+        ->assertDontSee('Lapor hasil tiap tahap');
+
+    Livewire::actingAs($user)->test(TrackShow::class, ['application' => $application->fresh(), 'part' => 'hasil'])
         ->assertSee('Lapor hasil tiap tahap')
         ->call('report', 'Administrasi', 'lolos')
         ->assertDispatched('daftar-refresh');

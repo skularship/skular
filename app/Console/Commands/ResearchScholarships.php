@@ -9,9 +9,13 @@ use Illuminate\Console\Command;
 
 /**
  * Fill the scholarship database without waiting for a mentee to open each detail page (data beasiswa 2026-12-08):
- * runs the AI research (berkas, stages, eligibility limits, schedule) for scholarships whose limits were never
- * checked, open ones first. Checklists written by the team (research_status admin) are skipped. Runs daily with a
- * small limit (ai.scholarship_research.backfill_per_run) so the cost stays predictable; safe to run again.
+ * runs the AI research (berkas, stages in their real timeline, eligibility limits, schedule, each with its source).
+ *
+ * Riset massal (keputusan Farhan 2026-12-08: "jangan diriset terus beasiswa yang sama setiap malam, cukup 1 kali
+ * riset tapi maksimal"): each scholarship gets ONE deep run (more pages + the official booklet PDF, see
+ * ai.scholarship_research.deep) and is never picked again once deep_researched_at is set. A site that keeps failing
+ * is tried at most deep.max_attempts nights. Open scholarships first; checklists written by the team (research_status
+ * admin) are skipped. `--all` / `--id` study chosen scholarships again on purpose.
  */
 class ResearchScholarships extends Command
 {
@@ -20,7 +24,7 @@ class ResearchScholarships extends Command
      */
     protected $signature = 'scholarships:research
         {--limit= : Most scholarships researched in one run (default ai.scholarship_research.backfill_per_run)}
-        {--all : Also research scholarships whose limits were already checked by the AI}
+        {--all : Study again scholarships that already had their deep research}
         {--id=* : Only these scholarship ids}';
 
     /**
@@ -49,9 +53,11 @@ class ResearchScholarships extends Command
             ->whereNotNull('link')
             ->where(fn ($query) => $query->whereNull('research_status')->orWhere('research_status', '!=', 'admin'))
             ->when($ids !== [], fn ($query) => $query->whereKey($ids))
-            ->when($ids === [] && ! $this->option('all'), fn ($query) => $query->whereNull('eligibility_checked_at'))
+            ->when($ids === [] && ! $this->option('all'), fn ($query) => $query
+                ->whereNull('deep_researched_at')
+                ->where('deep_research_attempts', '<', max(1, (int) config('ai.scholarship_research.deep.max_attempts', 2))))
             ->orderByRaw('CASE status WHEN ? THEN 0 WHEN ? THEN 1 ELSE 2 END', [ScholarshipStatus::Active->value, ScholarshipStatus::Draft->value])
-            ->orderBy('eligibility_checked_at')
+            ->orderBy('deep_research_attempts')
             ->orderBy('id')
             ->limit($limit)
             ->get();
@@ -59,7 +65,7 @@ class ResearchScholarships extends Command
         $done = 0;
 
         foreach ($scholarships as $scholarship) {
-            $ok = $research->research($scholarship, force: true);
+            $ok = $research->research($scholarship, force: true, deep: true);
             $scholarship->refresh();
 
             if ($scholarship->eligibilityChecked() && $ok) {
@@ -71,10 +77,13 @@ class ResearchScholarships extends Command
 
         $left = Scholarship::query()
             ->whereIn('status', [ScholarshipStatus::Active, ScholarshipStatus::Closed, ScholarshipStatus::Draft])
-            ->whereNull('eligibility_checked_at')
+            ->whereNotNull('link')
+            ->where(fn ($query) => $query->whereNull('research_status')->orWhere('research_status', '!=', 'admin'))
+            ->whereNull('deep_researched_at')
+            ->where('deep_research_attempts', '<', max(1, (int) config('ai.scholarship_research.deep.max_attempts', 2)))
             ->count();
 
-        $this->info("Selesai: {$done} dari {$scholarships->count()} beasiswa terisi. Belum dicek: {$left}. Lihat Admin > Kesehatan data beasiswa.");
+        $this->info("Selesai: {$done} dari {$scholarships->count()} beasiswa terisi. Belum diriset mendalam: {$left}. Lihat Admin > Kesehatan data beasiswa.");
 
         return self::SUCCESS;
     }

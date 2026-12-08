@@ -60,6 +60,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property bool $tours_enabled Whether page tours open by themselves (default true).
  * @property Carbon|null $support_reply_unread_at When a Tanya / lapor answer arrived that the mentee has not opened yet.
  * @property bool $promo_banner_enabled Whether promo banners and the Pro offer pop-up show (default true, revisi 2026-12-05).
+ * @property string|null $daftar_view Daftar view the mentee picked: jalan (Duolingo, default) | simpel (dropdowns); null = not picked.
+ * @property int $daftar_view_switches How often the mentee switched the Daftar view.
  * @property string|null $acquisition_source First-touch traffic source before sign-up (BehaviorTracker), e.g. instagram, google.
  * @property string|null $acquisition_campaign First-touch utm_campaign, if any.
  * @property string|null $acquisition_landing First page of that visit.
@@ -115,6 +117,19 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+
+    /**
+     * Daftar views (keputusan Farhan 2026-12-08): "jalan" (Duolingo style, the default) and "simpel" (dropdowns).
+     */
+    public const DAFTAR_VIEWS = ['jalan', 'simpel'];
+
+    /**
+     * The Daftar view to show: the one the mentee picked, else "jalan".
+     */
+    public function daftarView(): string
+    {
+        return in_array($this->daftar_view, self::DAFTAR_VIEWS, true) ? (string) $this->daftar_view : 'jalan';
+    }
 
     /**
      * Locale every email and notification to this user is rendered in.
@@ -238,6 +253,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'ui_density_chosen_at' => 'datetime',
             'support_reply_unread_at' => 'datetime',
             'promo_banner_enabled' => 'boolean',
+            'daftar_view_switches' => 'integer',
             'coin_balance' => 'integer',
             'tags' => 'array',
             'onboarding_tours' => 'array',

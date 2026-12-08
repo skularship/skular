@@ -79,10 +79,13 @@ use Illuminate\Support\Facades\Storage;
  * @property array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote?: string|null}>|null $research_documents Berkas checklist (AI or team); source_url null = not found in a source read (common for this kind).
  * @property array<int, array{label: string, url: string|null, note: string}>|null $research_sources What the AI read ("Cek sumber").
  * @property array<int, array{title: string, url: string, kind: string}>|null $research_files Official files (guidebook, juknis).
- * @property array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, source_url: string|null}>|null $research_stages Selection stages and what each needs, read by the AI (revisi 2026-12-05).
+ * @property array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, source_url: string|null, after_submit?: bool|null, source_quote?: string|null}>|null $research_stages Selection stages and what each needs, read by the AI (revisi 2026-12-05), with their phase and source quote (2026-12-08).
  * @property string|null $research_status processing | done | failed | unverified (the AI found no berkas at all) | admin (written by the team, never replaced), null = never researched.
  * @property CarbonImmutable|null $research_started_at
  * @property CarbonImmutable|null $researched_at "Last updated" of the AI research.
+ * @property array<string, array{url: string|null, quote: string|null}>|null $research_field_sources Where each eligibility/schedule value the AI filled was read (url null = general knowledge).
+ * @property CarbonImmutable|null $deep_researched_at When the one-time deep research (pages + booklet) finished; the nightly job skips it afterwards.
+ * @property int $deep_research_attempts Deep research runs tried (a failing site is tried at most ai.scholarship_research.deep.max_attempts times).
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read string|null $image_url Public URL of the card image, or null for the placeholder.
@@ -146,6 +149,9 @@ use Illuminate\Support\Facades\Storage;
     'research_status',
     'research_started_at',
     'researched_at',
+    'research_field_sources',
+    'deep_researched_at',
+    'deep_research_attempts',
 ])]
 class Scholarship extends Model
 {
@@ -160,6 +166,7 @@ class Scholarship extends Model
     protected $attributes = [
         'knowledge_status' => 'info',
         'requirement_count' => 0,
+        'deep_research_attempts' => 0,
     ];
 
     /**
@@ -302,6 +309,9 @@ class Scholarship extends Model
             'research_stages' => 'array',
             'research_started_at' => 'immutable_datetime',
             'researched_at' => 'immutable_datetime',
+            'research_field_sources' => 'array',
+            'deep_researched_at' => 'immutable_datetime',
+            'deep_research_attempts' => 'integer',
             'logo_fetched_at' => 'immutable_datetime',
         ];
     }
@@ -555,6 +565,49 @@ class Scholarship extends Model
             'wawancara' => $this->requires_interview !== false,
             'lainnya' => false,
         ];
+    }
+
+    /**
+     * The sources of the eligibility and schedule values the AI filled (keputusan Farhan 2026-12-08: every value names
+     * where it was read), in reading order, for the "Sumber syarat" fold. Values the team checked (eligibility_source
+     * admin) need no AI source and return nothing.
+     *
+     * @return array<int, array{label: string, url: string|null, quote: string|null}> url null = general knowledge, check again.
+     */
+    public function fieldSourceRows(): array
+    {
+        if ($this->eligibility_source !== 'ai' || ! is_array($this->research_field_sources)) {
+            return [];
+        }
+
+        $labels = [
+            'min_gpa' => 'IPK minimum',
+            'max_age' => 'Usia maksimal',
+            'sktm_required' => 'SKTM/KHI',
+            'semester' => 'Semester',
+            'study_fields' => 'Jurusan',
+            'campus_types' => 'Jenis kampus',
+            'campuses' => 'Kampus',
+            'provinces' => 'Provinsi',
+            'opening_date' => 'Tanggal buka',
+            'closing_date' => 'Tanggal tutup',
+            'usual_open_month' => 'Biasanya buka',
+        ];
+        $rows = [];
+
+        foreach ($labels as $field => $label) {
+            $source = $this->research_field_sources[$field] ?? null;
+
+            if (is_array($source)) {
+                $rows[] = [
+                    'label' => $label,
+                    'url' => is_string($source['url'] ?? null) && $source['url'] !== '' ? $source['url'] : null,
+                    'quote' => is_string($source['quote'] ?? null) && $source['quote'] !== '' ? $source['quote'] : null,
+                ];
+            }
+        }
+
+        return $rows;
     }
 
     /**

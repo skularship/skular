@@ -25,6 +25,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Process;
 use Throwable;
 
 /**
@@ -70,6 +71,11 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     private const FOCUS_PATTERN = '/(syarat|persyaratan|berkas|dokumen|document|requirement|eligib|unggah|upload|lampir|legalisir|scan|ijazah|transkrip|ipk|gpa|sertifikat|certificate|ielts|toefl|toeic|duolingo|rekomendasi|recommendation|esai|essay|motivation|motivasi|cv|curriculum|portofolio|portfolio|proposal|ktp|kartu keluarga|paspor|passport|surat|letter|tahap|seleksi|selection|stage|alur|timeline|jadwal|schedule|deadline|batas|pendaftaran|registration|wawancara|interview|tes |test|ujian|exam|psikotes|substansi|administrasi|pengumuman|announcement|sktm|kesehatan|health|jurusan|program studi|prodi|fakultas|major|field of study|perguruan tinggi|\bptn\b|\bpts\b|swasta|domisili|provinsi|kabupaten|penduduk|resident|usia|umur|years old|age limit|maximum age|\bstem\b|sains|dibuka|ditutup|opens|closes|bulan|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/u';
 
     /**
+     * Eligibility and schedule fields whose source is kept (research_field_sources).
+     */
+    public const SOURCED_FIELDS = ['min_gpa', 'max_age', 'sktm_required', 'study_fields', 'campus_types', 'campuses', 'provinces', 'opening_date', 'closing_date', 'usual_open_month', 'semester'];
+
+    /**
      * Words that mark a link as an official file worth showing.
      */
     private const FILE_HINTS = ['guide', 'panduan', 'pedoman', 'juknis', 'booklet', 'handbook', 'faq', 'peraturan', 'ketentuan', 'persyaratan', 'requirement', 'alur', 'timeline', 'jadwal', 'formulir', 'template'];
@@ -78,6 +84,11 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      * @param  ScholarshipLogoServiceInterface  $logos  Picks the scholarship logo from the page the research already read.
      * @param  ScholarshipAnalysisServiceInterface  $analysis  Turns the stages found into the special steps.
      */
+    /**
+     * Whether the current run is the one-time deep research (bigger page/booklet budget).
+     */
+    private bool $deep = false;
+
     public function __construct(
         private ScholarshipLogoServiceInterface $logos,
         private ScholarshipAnalysisServiceInterface $analysis,
@@ -112,7 +123,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     /**
      * {@inheritDoc}
      */
-    public function research(Scholarship $scholarship, bool $force = false): bool
+    public function research(Scholarship $scholarship, bool $force = false, bool $deep = false): bool
     {
         if (! $this->enabled()) {
             return $scholarship->research_documents !== null && $scholarship->research_documents !== [];
@@ -139,7 +150,13 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 return $scholarship->research_documents !== null && $scholarship->research_documents !== [];
             }
 
-            $scholarship->forceFill(['research_status' => 'processing', 'research_started_at' => CarbonImmutable::now()])->saveQuietly();
+            $this->deep = $deep;
+            $scholarship->forceFill([
+                'research_status' => 'processing',
+                'research_started_at' => CarbonImmutable::now(),
+                // A deep run is tried a few times at most, so a site that never answers is not studied every night.
+                ...($deep ? ['deep_research_attempts' => min(255, $scholarship->deep_research_attempts + 1)] : []),
+            ])->saveQuietly();
 
             [$page, $links, $page_read, $html] = $this->readOfficialPage((string) $scholarship->link);
 
@@ -150,14 +167,19 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             $sources = $page_read ? [['id' => 'S1', 'url' => (string) $scholarship->link, 'text' => $page]] : [];
             $sources = [...$sources, ...$this->readSubpages($html, (string) $scholarship->link, count($sources) + 1)];
 
+            // Deep run: the official booklet / guide PDFs linked from the page (selection timeline, requirements).
+            $sources = [...$sources, ...($deep ? $this->readBooklets($links) : [])];
+
             // The agent reads only the relevant lines of each source (smaller, faster prompt); quotes are checked
             // against the full text.
             $prompt_sources = array_map(fn (array $source): array => [
                 'id' => $source['id'],
                 'url' => $source['url'],
-                'text' => $this->focusedText($source['text'], $source['id'] === 'S1'
-                    ? (int) config('ai.scholarship_research.prompt_chars', 6000)
-                    : (int) config('ai.scholarship_research.extra_prompt_chars', 3000)),
+                'text' => $this->focusedText($source['text'], match (true) {
+                    $source['id'] === 'S1' => $this->budget('prompt_chars', 6000),
+                    str_starts_with($source['id'], 'B') => $this->budget('booklet_prompt_chars', 12000),
+                    default => $this->budget('extra_prompt_chars', 3000),
+                }),
             ], $sources);
             $reports = $this->pendingReports($scholarship);
             $started_at = microtime(true);
@@ -171,13 +193,14 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                     $links,
                     array_values(array_map(fn (ScholarshipInfoReport $report): string => trim($report->field->label().': '.$report->suggested_value.' '.(string) $report->note), $reports)),
                 );
-                $payload = $this->structuredPayload($agent->prompt($agent->buildPrompt(), model: $model));
+                $payload = $this->structuredPayload($agent->prompt($agent->buildPrompt(), model: $model, timeout: $deep ? $this->budget('agent_timeout_seconds', 120) : null));
             } catch (Throwable $exception) {
                 $scholarship->forceFill(['research_status' => 'failed'])->saveQuietly();
 
                 Log::warning('Scholarship research failed', [
                     'scholarship_id' => $scholarship->id,
                     'reason' => AiFailureReason::fromThrowable($exception)->value,
+                    'deep' => $deep,
                     'exception' => $exception::class,
                     'message' => $exception->getMessage(),
                 ]);
@@ -191,10 +214,12 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             $updates = [
                 'research_documents' => $documents,
                 'research_stages' => $this->stages($payload, $sources),
+                'research_field_sources' => $this->fieldSources($payload, $sources),
                 'research_files' => $this->files($payload, $links),
                 'research_sources' => $this->sources($scholarship, $page_read, $sources, count($reports)),
                 'research_status' => $documents === [] ? self::STATUS_UNVERIFIED : 'done',
                 'researched_at' => CarbonImmutable::now(),
+                ...($deep ? ['deep_researched_at' => CarbonImmutable::now()] : []),
             ];
 
             // The team's own facts win: flags and tags are only filled while the scholarship is "Hanya informasi".
@@ -248,6 +273,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             return $documents !== [];
         } finally {
+            $this->deep = false;
             $lock->release();
         }
     }
@@ -366,7 +392,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      */
     private function readSubpages(string $html, string $base, int $first_number): array
     {
-        $limit = (int) config('ai.scholarship_research.extra_pages', 2);
+        $limit = $this->budget('extra_pages', 2);
 
         if ($limit < 1 || $html === '' || $this->siteHost($base) === '') {
             return [];
@@ -374,7 +400,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
         $first = $this->fetchPages(array_slice($this->subpageCandidates($html, $base, [$base]), 0, $limit));
         $read = [$base, ...array_keys($first)];
-        $deep_limit = (int) config('ai.scholarship_research.deep_pages', 1);
+        $deep_limit = $this->budget('deep_pages', 1);
         $deep_urls = [];
 
         foreach ($first as $url => $page) {
@@ -502,7 +528,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             $text = $this->plainText($html);
 
             if ($text !== '') {
-                $pages[$url] = ['html' => $html, 'text' => mb_substr($text, 0, (int) config('ai.scholarship_research.extra_page_chars', 5000))];
+                $pages[$url] = ['html' => $html, 'text' => mb_substr($text, 0, $this->budget('extra_page_chars', 5000))];
             }
         }
 
@@ -715,7 +741,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      *
      * @param  array<string, mixed>  $payload
      * @param  array<int, array{id: string, url: string, text: string}>  $sources
-     * @return array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, source_url: string|null}>
+     * @return array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, after_submit: bool|null, source_url: string|null, source_quote: string|null}>
      */
     private function stages(array $payload, array $sources): array
     {
@@ -733,17 +759,137 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 continue;
             }
 
+            [$source_url, $quote] = $this->traceQuote($stage, $haystacks);
+
             $stages[] = [
                 'kind' => (ScholarshipStepKind::tryFrom(is_string($stage['kind'] ?? null) ? $stage['kind'] : '') ?? ScholarshipStepKind::Lainnya)->value,
                 'title' => $title,
                 'body' => $this->text($stage['needs'] ?? null, 600),
                 'example' => $this->text($stage['example'] ?? null, 900),
                 'timing' => $this->text($stage['timing'] ?? null, 120),
-                'source_url' => $this->traceQuote($stage, $haystacks)[0],
+                'after_submit' => is_bool($stage['after_submit'] ?? null) ? $stage['after_submit'] : null,
+                'source_url' => $source_url,
+                'source_quote' => $quote,
             ];
         }
 
         return $stages;
+    }
+
+    /**
+     * Where each eligibility and schedule value the AI filled was read (keputusan Farhan 2026-12-08: every data the AI
+     * takes names its source, so a wrong value points to the source, not to Skular). A value without a traceable quote
+     * is kept as "umum" (general knowledge, check again).
+     *
+     * @param  array<string, mixed>  $payload
+     * @param  array<int, array{id: string, url: string, text: string}>  $sources
+     * @return array<string, array{url: string|null, quote: string|null}> Field => source.
+     */
+    private function fieldSources(array $payload, array $sources): array
+    {
+        $haystacks = $this->haystacks($sources);
+        $fields = [];
+
+        foreach ((array) ($payload['field_sources'] ?? []) as $item) {
+            $field = is_array($item) && is_string($item['field'] ?? null) ? trim($item['field']) : '';
+
+            if (! in_array($field, self::SOURCED_FIELDS, true) || isset($fields[$field])) {
+                continue;
+            }
+
+            [$url, $quote] = $this->traceQuote($item, $haystacks);
+            $fields[$field] = ['url' => $url, 'quote' => $quote];
+        }
+
+        return $fields;
+    }
+
+    /**
+     * The value of a research budget: the deep run's own value when it has one (config ...scholarship_research.deep),
+     * else the normal one.
+     */
+    private function budget(string $key, int $default): int
+    {
+        $normal = (int) config('ai.scholarship_research.'.$key, $default);
+
+        return $this->deep ? (int) config('ai.scholarship_research.deep.'.$key, $normal) : $normal;
+    }
+
+    /**
+     * Deep run only: the text of the official booklet / guide PDFs the page links to (up to `deep.booklets`), read
+     * with pdftotext. Public addresses only, no redirects, at most `deep.booklet_max_bytes`; a server without
+     * pdftotext simply skips them (the research still runs on the pages).
+     *
+     * @param  array<int, array{title: string, url: string}>  $links  File links found on the official page.
+     * @return array<int, array{id: string, url: string, text: string}>
+     */
+    private function readBooklets(array $links): array
+    {
+        $limit = (int) config('ai.scholarship_research.deep.booklets', 2);
+        $candidates = array_values(array_filter($links, fn (array $link): bool => str_contains(strtolower((string) parse_url($link['url'], PHP_URL_PATH)), '.pdf')
+            && ! preg_match('/(formulir|form\b|template|surat-pernyataan|pakta)/i', $link['url'].' '.$link['title'])));
+
+        // Booklets, guides and selection rules first.
+        usort($candidates, fn (array $a, array $b): int => (int) (preg_match('/(booklet|guide|panduan|pedoman|juknis|petunjuk|ketentuan|handbook)/i', $b['url'].' '.$b['title']) === 1)
+            <=> (int) (preg_match('/(booklet|guide|panduan|pedoman|juknis|petunjuk|ketentuan|handbook)/i', $a['url'].' '.$a['title']) === 1));
+
+        $booklets = [];
+
+        foreach (array_slice($candidates, 0, max(0, $limit)) as $link) {
+            $text = $this->pdfText($link['url']);
+
+            if ($text !== '') {
+                $booklets[] = ['id' => 'B'.(count($booklets) + 1), 'url' => $link['url'], 'text' => $text];
+            }
+        }
+
+        return $booklets;
+    }
+
+    /**
+     * Plain text of one public PDF, or "" when it cannot be read.
+     */
+    private function pdfText(string $url): string
+    {
+        if (! $this->isPublicUrl($url)) {
+            return '';
+        }
+
+        try {
+            $response = Http::timeout((int) config('ai.scholarship_research.deep.booklet_timeout_seconds', 20))
+                ->withOptions(['allow_redirects' => false])
+                ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; SkularBot/1.0; +https://skularship.com)', 'Accept' => 'application/pdf'])
+                ->get($url);
+        } catch (Throwable) {
+            return '';
+        }
+
+        $body = $response->successful() ? $response->body() : '';
+
+        if (! str_starts_with($body, '%PDF') || strlen($body) > (int) config('ai.scholarship_research.deep.booklet_max_bytes', 15000000)) {
+            return '';
+        }
+
+        $path = tempnam(sys_get_temp_dir(), 'skular-booklet-');
+
+        if ($path === false) {
+            return '';
+        }
+
+        try {
+            file_put_contents($path, $body);
+            $result = Process::timeout(30)->run([
+                (string) config('ai.scholarship_research.deep.pdftotext', 'pdftotext'),
+                '-l', (string) (int) config('ai.scholarship_research.deep.booklet_pages', 40),
+                '-enc', 'UTF-8', $path, '-',
+            ]);
+
+            return $result->successful() ? mb_substr(trim((string) preg_replace('/[ \t]+/u', ' ', $result->output())), 0, (int) config('ai.scholarship_research.deep.booklet_chars', 60000)) : '';
+        } catch (Throwable) {
+            return '';
+        } finally {
+            @unlink($path);
+        }
     }
 
     /**
@@ -962,7 +1108,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         }
 
         foreach ($read as $source) {
-            if (! $this->sameUrl($source['url'], (string) $scholarship->link)) {
+            if (str_starts_with($source['id'], 'B')) {
+                $sources[] = ['label' => 'Booklet / panduan resmi', 'url' => $source['url'], 'note' => 'Dibaca AI untuk tahapan seleksi, syarat, dan jadwal.'];
+            } elseif (! $this->sameUrl($source['url'], (string) $scholarship->link)) {
                 $sources[] = ['label' => 'Halaman resmi terkait', 'url' => $source['url'], 'note' => 'Dibaca AI untuk cek ulang syarat dan berkas.'];
             }
         }

@@ -626,10 +626,11 @@ class JourneyService implements JourneyServiceInterface
     }
 
     /**
-     * First position of each stage kind per scholarship, from `scholarship_steps`, in one query.
+     * First position and phase of each path stage per scholarship, from `scholarship_steps`, in one query. A stage is
+     * keyed by its place on the path (ScholarshipStep::pathKey(): a selection test after submitting joins "lainnya").
      *
      * @param  array<int, int|null>  $scholarship_ids  Scholarships to read.
-     * @return array<int, array<string, int>> Scholarship id => [kind => first position].
+     * @return array<int, array<string, array{position: int, after_submit: bool}>> Scholarship id => [path key => first position + phase].
      */
     private function stageOrders(array $scholarship_ids): array
     {
@@ -641,8 +642,8 @@ class JourneyService implements JourneyServiceInterface
 
         $orders = [];
 
-        foreach (ScholarshipStep::query()->whereIn('scholarship_id', $ids)->orderBy('position')->orderBy('id')->get(['scholarship_id', 'kind', 'position']) as $step) {
-            $orders[$step->scholarship_id][$step->kind->value] ??= $step->position;
+        foreach (ScholarshipStep::query()->whereIn('scholarship_id', $ids)->orderBy('position')->orderBy('id')->get(['id', 'scholarship_id', 'kind', 'title', 'position', 'after_submit']) as $step) {
+            $orders[$step->scholarship_id][$step->pathKey()] ??= ['position' => $step->position, 'after_submit' => $step->happensAfterSubmit()];
         }
 
         return $orders;
@@ -675,7 +676,7 @@ class JourneyService implements JourneyServiceInterface
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  ScholarshipApplication|null  $application  The scholarship, or null before choosing one.
      * @param  array{berkas_percent: int, essay_done: int}|null  $summary  Berkas and essay progress of that scholarship.
-     * @param  array<string, int>  $stages  First position of each stage kind of the scholarship (see stageOrders()).
+     * @param  array<string, array{position: int, after_submit: bool}>  $stages  First position and phase of each path stage of the scholarship (see stageOrders()).
      * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
      */
     private function buildPath(JourneySnapshot $snapshot, ?ScholarshipApplication $application, ?array $summary, array $stages = []): array
@@ -763,24 +764,40 @@ class JourneyService implements JourneyServiceInterface
                 $selection[] = $this->leg('wawancara', min(100, $percent(['l5'])), $resume(['l5'], route('profile.self')), true, null, true);
             }
 
-            // Other written stages (LGD, psikotes, ...): one leg listing them. They happen after submitting, so the leg
-            // is done once the mentee submitted and it is never the "current" step that holds the path back.
+            // Other written stages (LGD, psikotes, a selection test, ...): one leg listing them. They happen after
+            // submitting, are info only and never the "current" step; done once the final result is in.
             if ($needs['lainnya']) {
-                $selection[] = $this->leg('lainnya', in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true) ? 100 : 0, $this->daftarAnchor($application, 'lainnya'), true, null, false);
+                $selection[] = $this->leg('lainnya', $application->result !== null ? 100 : 0, $this->daftarAnchor($application, 'lainnya'), true, null, false);
             }
 
-            // The scholarship's own order when it is known; stages without a position keep the default order after them.
+            // Keputusan Farhan 2026-12-08 ("wawancara itu setelah pengumuman seleksi, sistem kita harus jeli"): the path
+            // follows the real timeline. What is prepared and sent with the application (berkas, esai, a test score)
+            // comes before Kirim; what happens after submitting (wawancara, LGD, psikotes, selection tests) comes after
+            // it, then the results. Within each phase the scholarship's own order wins.
+            $default_after = ['esai' => false, 'tes' => false, 'wawancara' => true, 'lainnya' => true];
             $default_order = array_flip(array_column($selection, 'key'));
-            usort($selection, fn (array $a, array $b): int => [$stages[$a['key']] ?? PHP_INT_MAX, $default_order[$a['key']]]
-                <=> [$stages[$b['key']] ?? PHP_INT_MAX, $default_order[$b['key']]]);
+            $order = fn (array $a, array $b): int => [$stages[$a['key']]['position'] ?? PHP_INT_MAX, $default_order[$a['key']]]
+                <=> [$stages[$b['key']]['position'] ?? PHP_INT_MAX, $default_order[$b['key']]];
+            $after = fn (array $leg): bool => $stages[$leg['key']]['after_submit'] ?? $default_after[$leg['key']] ?? false;
+            $before_submit = array_values(array_filter($selection, fn (array $leg): bool => ! $after($leg)));
+            $after_submit = array_values(array_filter($selection, $after));
+            usort($before_submit, $order);
+            usort($after_submit, $order);
+            $submitted = in_array($application->status, [ApplicationStatus::Submitted, ApplicationStatus::ResultReported], true);
 
-            $special = $selection;
+            $special = $before_submit;
             $special[] = $this->leg('export', $application->exported_at !== null ? 100 : 0, route('jalur.paket', $application), true, null, false);
-            $special[] = $this->leg('kirim', match ($application->status) {
-                ApplicationStatus::ResultReported => 100,
-                ApplicationStatus::Submitted => 60,
+            $special[] = [...$this->leg('kirim', $submitted ? 100 : 0, $this->daftarAnchor($application, 'kirim'), true, null, false), 'phase' => 'submit'];
+
+            foreach ($after_submit as $leg) {
+                $special[] = [...$leg, 'phase' => 'after'];
+            }
+
+            $special[] = [...$this->leg('hasil', match (true) {
+                $application->result !== null => 100,
+                $application->status === ApplicationStatus::ResultReported => 50,
                 default => 0,
-            }, $this->daftarAnchor($application, 'kirim'), true, null, false);
+            }, $this->daftarAnchor($application, 'hasil'), true, null, false), 'phase' => 'after'];
         }
 
         $needs_story = collect($selection)->contains(fn (array $leg): bool => in_array($leg['key'], ['esai', 'wawancara'], true));
@@ -961,7 +978,7 @@ class JourneyService implements JourneyServiceInterface
             }
 
             if ($primary->status === ApplicationStatus::Submitted) {
-                return ['title' => 'Lapor hasil '.$name, 'note' => 'Isi hasil tiap tahap seleksi begitu keluar.', 'url' => $this->daftarAnchor($primary, 'kirim'), 'label' => 'Lapor hasil', 'icon' => 'paper-airplane'];
+                return ['title' => 'Lapor hasil '.$name, 'note' => 'Isi hasil tiap tahap seleksi begitu keluar.', 'url' => $this->daftarAnchor($primary, 'hasil'), 'label' => 'Lapor hasil', 'icon' => 'paper-airplane'];
             }
         }
 

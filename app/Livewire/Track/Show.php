@@ -19,9 +19,10 @@ use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
- * "Kirim & Catat Hasilnya" of one Jalur, shown inside its dropdown on Daftar (2 halaman, keputusan Farhan
- * 2026-12-08; /jalur/{application} only redirects there). The mentee submits on the official site; Skular only
- * records "Aku sudah submit" and the result of each stage (stage names from ScholarshipTrackService::stages()).
+ * Submitting and the results of one Jalur, shown inside their dropdowns on Daftar (2 halaman, keputusan Farhan
+ * 2026-12-08; /jalur/{application} only redirects there). Part "kirim": the mentee submits on the official site and
+ * Skular records "Aku sudah submit". Part "hasil" (the last step, after the stages that follow submitting): the result
+ * of each stage (stage names from ScholarshipTrackService::stages()).
  */
 class Show extends Component
 {
@@ -34,6 +35,12 @@ class Show extends Component
     public int $application_id = 0;
 
     /**
+     * Which part this dropdown shows: kirim | hasil.
+     */
+    #[Locked]
+    public string $part = 'kirim';
+
+    /**
      * "Aku sudah submit" asks once more before saving.
      */
     public bool $confirming = false;
@@ -42,12 +49,14 @@ class Show extends Component
      * Open the track; other mentees' applications are 404.
      *
      * @param  ScholarshipApplication  $application  Route model.
+     * @param  string  $part  kirim | hasil.
      */
-    public function mount(ScholarshipApplication $application): void
+    public function mount(ScholarshipApplication $application, string $part = 'kirim'): void
     {
         abort_unless($application->user_id === $this->user()->id, 404);
 
         $this->application_id = $application->id;
+        $this->part = $part === 'hasil' ? 'hasil' : 'kirim';
     }
 
     /**
@@ -119,7 +128,7 @@ class Show extends Component
     }
 
     /**
-     * Render the submit and report card.
+     * Render the submit card (kirim) or the result card (hasil).
      *
      * @return View The livewire.track.show view.
      */
@@ -135,6 +144,7 @@ class Show extends Component
         $results = $tracks->stageResults($application);
 
         return view('livewire.track.show', [
+            'part' => $this->part,
             'application' => $application,
             'scholarship' => $application->scholarship,
             'stages' => $stages,

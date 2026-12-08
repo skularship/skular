@@ -367,6 +367,18 @@ class ScholarshipForm
                                             ->label('Kapan')
                                             ->maxLength(120)
                                             ->placeholder('Contoh: Minggu ke-2 setelah berkas ditutup'),
+                                        // Keputusan Farhan 2026-12-08: the Daftar path puts after-submit stages after "Kirim".
+                                        Select::make('after_submit')
+                                            ->label('Terjadi kapan?')
+                                            ->options([0 => 'Disiapkan sebelum kirim', 1 => 'Setelah kirim pendaftaran'])
+                                            ->placeholder('Otomatis dari jenis tahap')
+                                            ->formatStateUsing(fn (mixed $state): ?int => $state === null || $state === '' ? null : (int) (bool) $state)
+                                            ->dehydrateStateUsing(fn (mixed $state): ?bool => $state === null || $state === '' ? null : (bool) (int) $state)
+                                            ->helperText('Wawancara, LGD, dan tes seleksi biasanya setelah kirim.'),
+                                        TextInput::make('source_url')
+                                            ->label('Sumber (URL)')
+                                            ->url()
+                                            ->maxLength(2048),
                                         Textarea::make('body')
                                             ->label('Yang dikerjakan (1-2 kalimat santai)')
                                             ->rows(2)

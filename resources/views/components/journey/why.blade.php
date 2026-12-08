@@ -1,10 +1,12 @@
 {{-- "Kenapa langkah ini penting?" (revisi 2026-12-04 malam): a closed fold at the start of every Daftar step that
      explains, simply and logically, what the step is for, what the mentee will do and what they get. Texts come
      from config('journey.path.{step}') and Admin Product can edit them in place (ui:langkah.{step}.*).
-     Props: step (syarat | berkas | esai | tes | wawancara | lainnya | export | kirim; legacy cerita | nyambung | mimpi). --}}
+     Props: step (syarat | berkas | esai | tes | wawancara | lainnya | export | kirim | hasil; legacy cerita | nyambung | mimpi),
+     withExample (also show the filled example; Daftar, keputusan Farhan 2026-12-08: the step's output lives in this fold). --}}
 @props([
     'step',
     'open' => false,
+    'withExample' => false,
 ])
 
 @php
@@ -25,5 +27,12 @@
                 <dd class="mt-0.5 text-sm text-brand-ink"><x-edit.text :key="'ui:langkah.'.$step.'.result'" :default="$text['result'] ?? ''" :label="__('Hasil langkah :step', ['step' => $text['title'] ?? $step])" multiline /></dd>
             </div>
         </dl>
+
+        @if ($withExample && filled($text['example'] ?? null))
+            <div class="mt-2 rounded-2xl bg-leaf-soft/60 p-3" data-test="example-{{ $step }}">
+                <p class="flex items-center gap-1.5 font-display text-xs font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" class="size-4" />{{ __('Contoh hasil yang bagus') }}</p>
+                <p class="mt-1 text-sm leading-relaxed text-brand-ink"><x-edit.text :key="'ui:langkah.'.$step.'.example'" :default="$text['example']" :label="__('Contoh hasil langkah :step', ['step' => $text['title'] ?? $step])" multiline /></p>
+            </div>
+        @endif
     </x-ui.fold>
 @endif

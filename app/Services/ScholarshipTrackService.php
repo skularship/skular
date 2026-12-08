@@ -15,10 +15,12 @@ use App\Models\EssayBlock;
 use App\Models\JourneyAiDraft;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use App\Models\VaultDocument;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 
 /**
  * The per-scholarship steps of a Jalur (ESTAFET "Langkah dinamis").
@@ -621,8 +623,36 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             ->whereKey($item_id)
             ->firstOrFail();
 
-        $item->forceFill(['is_done' => ! $item->is_done])->save();
+        // Unticking makes the item not ready again: the Setoran Berkas document stays in the vault, only detached.
+        $item->forceFill($item->is_done || $item->vault_document_id !== null
+            ? ['is_done' => false, 'kept_in' => null, 'vault_document_id' => null]
+            : ['is_done' => true])->save();
 
         return $item->is_done;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function keepChecklistItem(ScholarshipApplication $application, int $item_id, string $kept_in, ?int $document_id = null): void
+    {
+        if (! in_array($kept_in, ['sendiri', 'skular'], true) || ($kept_in === 'skular' && $document_id === null)) {
+            throw new InvalidArgumentException('Unknown place for a berkas.');
+        }
+
+        $item = ChecklistItem::query()
+            ->where('scholarship_application_id', $application->id)
+            ->whereKey($item_id)
+            ->firstOrFail();
+
+        if ($kept_in === 'skular') {
+            VaultDocument::query()->where('user_id', $application->user_id)->whereKey($document_id)->firstOrFail();
+        }
+
+        $item->forceFill([
+            'is_done' => true,
+            'kept_in' => $kept_in,
+            'vault_document_id' => $kept_in === 'skular' ? $document_id : null,
+        ])->save();
     }
 }

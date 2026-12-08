@@ -9,6 +9,7 @@ use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Contracts\StepFeedbackServiceInterface;
+use App\Contracts\UserPreferenceServiceInterface;
 use App\Data\PriceQuote;
 use App\Data\UserProfileData;
 use App\Livewire\Concerns\CelebratesSmallWins;
@@ -27,10 +28,12 @@ use Livewire\Component;
 /**
  * "Daftar", the mentee home (route dashboard) and the "Langkah" page of the 2 halaman design (keputusan Farhan
  * 2026-12-08: Info beasiswa + Langkah). One stacked scholarship card (up/down or a swipe goes to the previous/next
- * chosen scholarship), then the steps of that scholarship as numbered dropdowns (JourneyService::path(): Cek
- * Kecocokan, Seleksi administrasi with the berkas checklist inline, its own selection stages in their real order,
- * Paket Daftar, Kirim & catat hasil inline) and a few small side cards. Esai, tes, wawancara and Paket Daftar keep
- * their own page; everything else is done inside its dropdown. ?jalur={id} opens that scholarship (old /jalur links).
+ * chosen scholarship), then the steps of that scholarship in their real timeline (JourneyService::path(): Cek
+ * Kecocokan, berkas checklist inline, what is sent with the application, Paket Daftar, Kirim inline, then the stages
+ * after submitting and Catat Hasil inline) and a few small side cards. Two views with a toggle (keputusan Farhan
+ * 2026-12-08): "jalan" (Duolingo nodes, a tap opens the step's sheet, default) and "simpel" (numbered dropdowns); both
+ * show the same step body. Esai, tes, wawancara and Paket Daftar keep their own page; everything else is done inside
+ * its step. ?jalur={id} opens that scholarship (old /jalur links).
  *
  * A "Hanya informasi" scholarship without special steps shows a waiting card while the AI studies it
  * (ScholarshipAnalysisServiceInterface, started from the page with wire:init, one run per scholarship).
@@ -117,10 +120,25 @@ class Dashboard extends Component
                 : null,
             // Feedback T1 (2026-12-08): the mentee's "Jelas / Bingung" per step of the shown scholarship.
             'step_verdicts' => $primary === null ? [] : app(StepFeedbackServiceInterface::class)->verdictsFor($user, $primary->id),
+            // Each written stage under the Daftar step it belongs to (a selection test after submitting joins "lainnya").
             'special_steps' => $scholarship === null
                 ? collect()
-                : $scholarship->steps()->get()->groupBy(fn (ScholarshipStep $step): string => $step->kind->value),
+                : $scholarship->steps()->get()->groupBy(fn (ScholarshipStep $step): string => $step->pathKey()),
+            // Keputusan Farhan 2026-12-08: two views, "jalan" (Duolingo, default) and "simpel" (dropdowns).
+            'daftar_view' => $user->daftarView(),
         ]);
+    }
+
+    /**
+     * Switch the Daftar view (toggle at the top of the steps): jalan | simpel. The choice is kept per mentee and every
+     * Daftar visit records which view it used (page_views.variant), so the team can see which one mentees prefer.
+     *
+     * @param  string  $view  jalan | simpel.
+     */
+    public function setView(string $view, UserPreferenceServiceInterface $preferences): void
+    {
+        $preferences->setDaftarView($this->user(), $view);
+        $this->dispatch('sfx', name: 'select');
     }
 
     /**

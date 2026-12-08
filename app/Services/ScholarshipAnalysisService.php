@@ -157,7 +157,7 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
     /**
      * Save the special steps (source = ai) and, from an AI payload, the requirement flags and tags.
      *
-     * @param  array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null}>  $steps
+     * @param  array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, after_submit?: bool|null, source_url?: string|null, source_quote?: string|null}>  $steps
      * @param  array<string, mixed>  $payload  Structured analysis output; empty when the steps came from the research.
      */
     private function saveSteps(Scholarship $scholarship, array $steps, array $payload): void
@@ -196,7 +196,7 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
     /**
      * Steps from the selection stages the research found (revisi 2026-12-05 malam), in the steps' own shape.
      *
-     * @return array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null}>
+     * @return array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, after_submit?: bool|null, source_url?: string|null, source_quote?: string|null}>
      */
     private function stepsFromResearch(Scholarship $scholarship): array
     {
@@ -213,6 +213,10 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
                 'body' => filled($stage['body']) ? mb_substr($stage['body'], 0, 600) : null,
                 'example' => filled($stage['example']) ? mb_substr($stage['example'], 0, 900) : null,
                 'timing' => filled($stage['timing']) ? mb_substr($stage['timing'], 0, 120) : null,
+                // Keputusan Farhan 2026-12-08: the real phase (before/after submitting) and the source of the stage.
+                'after_submit' => is_bool($stage['after_submit'] ?? null) ? $stage['after_submit'] : null,
+                'source_url' => filled($stage['source_url'] ?? null) ? mb_substr((string) $stage['source_url'], 0, 2048) : null,
+                'source_quote' => filled($stage['source_quote'] ?? null) ? mb_substr((string) $stage['source_quote'], 0, 300) : null,
             ];
         }
 

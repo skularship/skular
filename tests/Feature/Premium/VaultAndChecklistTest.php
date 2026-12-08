@@ -211,17 +211,57 @@ test('the berkas list and ticks are free, samples and Setoran Berkas are Pro (2 
         ->assertSee('Ijazah')
         ->assertSee('Contoh & format tiap berkas ada di Pro')
         ->assertSee('Buka beasiswa ini saja')
-        ->assertDontSee('Setor')
-        ->call('toggleItem', $item->id)
-        ->assertDispatched('daftar-refresh');
+        ->assertSeeHtml('data-test="keep-skular-pro"')
+        ->call('keepOwn', $item->id)
+        ->assertDispatched('daftar-refresh')
+        ->assertSeeHtml('data-test="berkas-kept-own"');
 
-    expect($item->fresh()->is_done)->toBeTrue();
+    expect($item->fresh())->is_done->toBeTrue()->kept_in->toBe('sendiri');
 
     $pro = proUser();
     $pro_application = ScholarshipApplication::factory()->primary()->create(['user_id' => $pro->id]);
     $pro_application->checklistItems()->create(['label' => 'Ijazah', 'is_done' => false, 'position' => 1]);
 
     Livewire::actingAs($pro)->test(Berkas::class, ['application' => $pro_application])
-        ->assertSee('Setor')
+        ->assertSeeHtml('data-test="upload-berkas"')
+        ->assertDontSeeHtml('data-test="keep-skular-pro"')
         ->assertDontSee('Contoh & format tiap berkas ada di Pro');
+});
+
+test('a berkas put in Skular lands in Setoran Berkas and is offered again on the next scholarship (2026-12-08)', function () {
+    $pro = proUser();
+    $first = ScholarshipApplication::factory()->primary()->create(['user_id' => $pro->id]);
+    $ktp = $first->checklistItems()->create(['label' => 'KTP', 'is_done' => false, 'position' => 1]);
+
+    Livewire::actingAs($pro)->test(Berkas::class, ['application' => $first])
+        ->set('upload', UploadedFile::fake()->create('ktp.pdf', 120, 'application/pdf'))
+        ->call('storeUpload', $ktp->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('daftar-refresh')
+        ->assertSeeHtml('data-test="berkas-kept-skular"');
+
+    $document = VaultDocument::query()->where('user_id', $pro->id)->sole();
+
+    expect($document->title)->toBe('KTP')
+        ->and($ktp->fresh())->kept_in->toBe('skular')->vault_document_id->toBe($document->id);
+    Storage::disk('local')->assertExists($document->path);
+
+    // The next scholarship offers the same document, one tap.
+    $second = ScholarshipApplication::factory()->create(['user_id' => $pro->id]);
+    $next_ktp = $second->checklistItems()->create(['label' => 'Scan KTP', 'is_done' => false, 'position' => 1]);
+    // Same label on another scholarship is already ready; this one has another label, so it asks.
+    Livewire::actingAs($pro)->test(Berkas::class, ['application' => $second])
+        ->assertSeeHtml('data-test="use-document"')
+        ->call('useDocument', $next_ktp->id, $document->id)
+        ->call('toggleItem', $next_ktp->id);
+
+    // Unticking detaches the document but keeps it in Setoran Berkas.
+    expect($next_ktp->fresh())->is_done->toBeFalse()->kept_in->toBeNull()->vault_document_id->toBeNull()
+        ->and(VaultDocument::query()->whereKey($document->id)->exists())->toBeTrue();
+
+    // Someone else's document is never attached.
+    $foreign = VaultDocument::query()->create(['user_id' => User::factory()->create()->id, 'title' => 'KTP', 'path' => 'vault/x/ktp.pdf', 'original_name' => 'ktp.pdf', 'mime' => 'application/pdf', 'size_kb' => 1]);
+    Livewire::actingAs($pro)->test(Berkas::class, ['application' => $second])
+        ->call('useDocument', $next_ktp->id, $foreign->id)
+        ->assertNotFound();
 });

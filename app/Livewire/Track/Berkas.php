@@ -4,35 +4,51 @@ namespace App\Livewire\Track;
 
 use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
+use App\Contracts\VaultServiceInterface;
+use App\Exceptions\VaultException;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Track\Concerns\LoadsOwnApplication;
 use App\Models\ScholarshipApplication;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\UploadedFile;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 /**
  * The berkas checklist of one Jalur, shown inside the "Seleksi administrasi" dropdown of Daftar (2 halaman,
  * keputusan Farhan 2026-12-08: Info beasiswa + Langkah, no page hops). Before the mentee has a checklist it lists
  * the berkas the AI found on the official page (the first tick saves them all); after that every administrative
  * item is ticked right here, free for every plan (AGENTS rule 17), with "Siap otomatis" items from the profile.
- * Samples and format per berkas are Pro (berkas_deep); Setoran Berkas is Pro (checklist). Every change asks Daftar
- * to redraw its progress (event daftar-refresh).
+ * Samples and format per berkas are Pro (berkas_deep). Ticking asks where the berkas is kept (keputusan Farhan
+ * 2026-12-08): "Sudah kusimpan sendiri", or "Taruh di Skular" = uploaded right here into Setoran Berkas (Pro, vault)
+ * or an earlier Setoran Berkas document, so the next scholarship can reuse it. Every change asks Daftar to redraw its
+ * progress (event daftar-refresh).
  */
 class Berkas extends Component
 {
     use CelebratesSmallWins;
     use LoadsOwnApplication;
+    use WithFileUploads;
 
     /**
      * The mentee's application.
      */
     #[Locked]
     public int $application_id = 0;
+
+    /**
+     * The file being put in Setoran Berkas for one item ("Taruh di Skular").
+     *
+     * @var TemporaryUploadedFile|null
+     */
+    public $upload = null;
 
     /**
      * Open the checklist of one of the mentee's own applications.
@@ -47,8 +63,8 @@ class Berkas extends Component
     }
 
     /**
-     * Tick or untick one administrative item of this application (only the mentee's own items). An item with a
-     * document from Setoran Berkas stays ready.
+     * Tick or untick one administrative item of this application (only the mentee's own items). Unticking an item
+     * kept in Skular only detaches its Setoran Berkas document (the document stays in the vault).
      *
      * @param  int  $item_id  Checklist item id.
      */
@@ -61,6 +77,76 @@ class Berkas extends Component
             $this->dispatch('sfx', name: 'back');
         }
 
+        $this->dispatch('daftar-refresh');
+    }
+
+    /**
+     * Tick an item the mentee keeps on their own ("Sudah kusimpan sendiri").
+     *
+     * @param  int  $item_id  Checklist item id.
+     */
+    public function keepOwn(int $item_id, ScholarshipTrackServiceInterface $tracks): void
+    {
+        $tracks->keepChecklistItem($this->application(), $item_id, 'sendiri');
+        $this->ticked();
+    }
+
+    /**
+     * Tick an item with one of the mentee's earlier Setoran Berkas documents ("Taruh di Skular", reuse).
+     *
+     * @param  int  $item_id  Checklist item id.
+     * @param  int  $document_id  One of the mentee's own vault documents.
+     */
+    public function useDocument(int $item_id, int $document_id, ScholarshipTrackServiceInterface $tracks): void
+    {
+        $tracks->keepChecklistItem($this->application(), $item_id, 'skular', $document_id);
+        $this->ticked(__('Berkas dari Setoran Berkas terpasang!'));
+    }
+
+    /**
+     * Put the uploaded file into Setoran Berkas under the item's name, then tick the item with it ("Taruh di Skular").
+     *
+     * @param  int  $item_id  Checklist item id.
+     */
+    public function storeUpload(int $item_id, VaultServiceInterface $vault, ScholarshipTrackServiceInterface $tracks): void
+    {
+        $item = $this->application()->checklistItems()->whereKey($item_id)->firstOrFail();
+
+        $this->validate([
+            'upload' => ['required', 'file', 'mimes:'.implode(',', (array) config('plans.vault.mimes')), 'max:'.(int) config('plans.vault.max_kb')],
+        ], [
+            'upload.required' => __('Pilih file dulu.'),
+            'upload.mimes' => __('Format file harus PDF, JPG, PNG, DOC, atau DOCX.'),
+            'upload.max' => __('Ukuran file maksimal :mb MB.', ['mb' => (int) config('plans.vault.max_kb') / 1024]),
+        ]);
+
+        $file = $this->upload;
+
+        if (! $file instanceof UploadedFile) {
+            return;
+        }
+
+        try {
+            $document = $vault->store($this->mentee(), $file, $item->label);
+        } catch (VaultException $exception) {
+            $this->addError('upload', $exception->getMessage());
+
+            return;
+        }
+
+        $this->reset('upload');
+        $tracks->keepChecklistItem($this->application(), $item->id, 'skular', $document->id);
+        $this->dispatch('sfx', name: 'upload');
+        $this->ticked(__('Tersimpan di Skular. Beasiswa berikutnya tinggal pakai!'));
+    }
+
+    /**
+     * Celebrate a ticked berkas and ask Daftar to redraw.
+     */
+    private function ticked(?string $message = null): void
+    {
+        $this->dispatch('sfx', name: 'check');
+        $this->smallWin($message ?? __('Satu berkas beres, mantap!'));
         $this->dispatch('daftar-refresh');
     }
 
@@ -164,7 +250,13 @@ class Berkas extends Component
             'ready' => count(array_filter($counted, fn (array $item): bool => $item['status'] === 'siap')),
             'total' => count($counted),
             'deep' => $deep,
-            'can_setor' => $access->can($user, $application, 'checklist'),
+            // Where each ticked item is kept, and the mentee's Setoran Berkas documents to reuse (Pro).
+            'kept' => $application->checklistItems()->with('document:id,title')->get(['id', 'is_done', 'kept_in', 'vault_document_id'])->keyBy('id'),
+            'offer_store' => (bool) config('pricing.enabled'),
+            'can_store' => (bool) config('pricing.enabled') && app(EntitlementServiceInterface::class)->can($user, 'vault'),
+            'vault_documents' => (bool) config('pricing.enabled') && app(EntitlementServiceInterface::class)->can($user, 'vault')
+                ? $user->vaultDocuments()->latest('id')->get(['id', 'title'])
+                : collect(),
         ]);
     }
 }

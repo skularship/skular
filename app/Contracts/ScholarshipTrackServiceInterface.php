@@ -5,8 +5,10 @@ namespace App\Contracts;
 use App\Models\EssayBlock;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 
 /**
  * The per-scholarship steps of a Jalur: berkas, esai per blok, tes, submit and stage results.
@@ -146,4 +148,18 @@ interface ScholarshipTrackServiceInterface
      * @return bool Whether the item is ticked now.
      */
     public function toggleChecklistItem(ScholarshipApplication $application, int $item_id): bool;
+
+    /**
+     * Tick one checklist item with where the mentee keeps it (keputusan Farhan 2026-12-08): "sendiri" (on their own
+     * device) or "skular" (a Setoran Berkas document of theirs, attached so the next scholarship can reuse it).
+     *
+     * @param  ScholarshipApplication  $application  The mentee's own Jalur.
+     * @param  int  $item_id  Checklist item id of this Jalur.
+     * @param  string  $kept_in  sendiri | skular.
+     * @param  int|null  $document_id  One of the mentee's own Setoran Berkas documents (required for skular).
+     *
+     * @throws ModelNotFoundException When the item or the document is not the mentee's.
+     * @throws InvalidArgumentException When the place is unknown or skular comes without a document.
+     */
+    public function keepChecklistItem(ScholarshipApplication $application, int $item_id, string $kept_in, ?int $document_id = null): void;
 }
