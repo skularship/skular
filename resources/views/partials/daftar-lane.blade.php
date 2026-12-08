@@ -71,7 +71,7 @@
 
     @if ($cloud_top !== null)
         {{-- Keputusan Farhan 2026-12-08: what happens after submitting (wawancara, LGD, ...) follows Kirim. --}}
-        <x-journey.cloud-divider :label="__('Setelah kamu kirim')" class="absolute left-1/2 w-[min(560px,100vw)] -translate-x-1/2" style="top: {{ $cloud_top }}px; height: {{ $cloud_band }}px" data-test="after-submit-label" />
+        <x-journey.cloud-divider :label="__('Setelah kamu kirim')" class="absolute left-1/2 w-[min(560px,100%)] -translate-x-1/2" style="top: {{ $cloud_top }}px; height: {{ $cloud_band }}px" data-test="after-submit-label" />
     @endif
 
     @if ($analysis_pending)

@@ -1997,6 +1997,14 @@ html[data-density='large'] {
     font-size: 115%;
 }
 
+/* Revisi 2026-12-08 (QA HP 360px): 115% on a narrow phone pushed the header and cards off the screen. "Besar" stays
+   bigger than the default there, but within what a 360-400px screen can hold. */
+@media (width < 25rem) {
+    html[data-density='large'] {
+        font-size: 103%;
+    }
+}
+
 /* Revisi 2026-12-06: until the mentee picks a size, phones start on "Kecil" so the screen feels roomy. */
 @media (width < 64rem) {
     html[data-density='auto'] {

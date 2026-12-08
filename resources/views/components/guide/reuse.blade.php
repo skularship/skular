@@ -12,7 +12,7 @@
         </p>
     @endif
 
-    <div @class(['grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]', 'mt-4' => ! $bare, 'mt-3' => $bare])>
+    <div @class(['grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]', 'mt-4' => ! $bare, 'mt-3' => $bare])>
         <div class="rounded-2xl bg-leaf-soft/70 p-4">
             <p class="font-display text-xs font-extrabold text-leaf-ink">{{ __('Udah siap, kepakai lagi') }}</p>
             <ul class="mt-2 flex flex-wrap gap-1.5">

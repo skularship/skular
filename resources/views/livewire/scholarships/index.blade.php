@@ -73,8 +73,9 @@
             </div>
         </div>
 
-        <div class="relative flex items-center gap-2" data-tour="scholarship-filters">
-            <label class="relative min-w-0 flex-1">
+        {{-- Revisi 2026-12-08 (QA HP 360px): on a narrow phone the search takes its own row, buttons below it. --}}
+        <div class="relative flex flex-wrap items-center gap-2" data-tour="scholarship-filters">
+            <label class="relative min-w-0 flex-1 max-[420px]:basis-full">
                 <span class="sr-only">{{ __('Cari beasiswa') }}</span>
                 <x-icons.app-icon name="magnifying-glass" class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-zinc-400" />
                 <input
@@ -319,7 +320,7 @@
                 <x-edit.text key="ui:beasiswa.mine.empty" :default="__('Belum ada. Tekan + di kartu beasiswa.')" :label="__('Beasiswa: Pilihanku kosong')" />
             </p>
         @else
-            <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-test="mine-grid">
+            <ul class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-test="mine-grid">
                 @foreach ($mine as $application)
                     <x-scholarships.pick-card :scholarship="$application->scholarship" :selected="true" :primary="$application->is_primary" :just-moved="$just_moved === $application->scholarship_id">
                         {{-- Revisi 2026-12-05: a plain "Detail" link, so the details are one tap away without the preview. --}}
@@ -397,8 +398,8 @@
             {{-- Revisi 2026-12-06 malam (Farhan): a fresh random pick and layout on every visit, popping in each time. --}}
             <ul @class([
                 'sk-rec-pop mt-3',
-                'grid gap-4 sm:grid-cols-2 lg:grid-cols-3' => $recommend_layout === 'grid',
-                'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:[&>*:first-child]:col-span-2 sm:[&>*:first-child]:row-span-1' => $recommend_layout === 'spotlight',
+                'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3' => $recommend_layout === 'grid',
+                'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:[&>*:first-child]:col-span-2 sm:[&>*:first-child]:row-span-1' => $recommend_layout === 'spotlight',
                 'flex snap-x gap-4 overflow-x-auto pb-3 [&>*]:w-[85%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] lg:[&>*]:w-[31%]' => $recommend_layout === 'carousel',
             ]) data-test="recommendation-grid" data-layout="{{ $recommend_layout }}" wire:key="rec-{{ implode('-', $recommended_ids) }}">
                 @foreach ($recommended as $match)

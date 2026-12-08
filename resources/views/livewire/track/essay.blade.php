@@ -38,7 +38,7 @@
 
     <x-journey.why step="esai" />
 
-    <div class="grid gap-3 sm:grid-cols-[auto_1fr] sm:items-stretch">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-[auto_1fr] sm:items-stretch">
         {{-- Mode switch: six guided blocks or one free canvas. --}}
         <div class="grid grid-cols-2 gap-1.5 self-start rounded-[20px] bg-surface-alt p-1.5" role="radiogroup" aria-label="{{ __('Cara menulis esai') }}" data-test="essay-mode">
             @foreach (['blocks' => [__('Per blok'), 'squares-2x2'], 'canvas' => [__('Kanvas bebas'), 'document-text']] as $option => [$option_label, $option_icon])
@@ -240,7 +240,7 @@
                 </div>
             </div>
 
-            <div class="grid gap-3 sm:grid-cols-2" data-tour="source">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" data-tour="source">
                 <div class="rounded-[22px] bg-navy p-4 text-white">
                     <p class="font-display text-[13px] font-bold text-white/60">{{ __('Bahan dari Profil Diri') }}</p>
                     <div class="mt-2 flex flex-wrap gap-1.5">

@@ -27,6 +27,14 @@ dengan goal Skular**.
 
 ---
 
+## V2.10.2 (2026-12-08)
+- [Feedback Farhan] **Responsif HP**: crawler QA dulu buta karena `<main>` memakai `overflow-x: clip` (konten yang keluar layar terpotong diam-diam, halaman tidak pernah bisa digeser), hanya mengecek tombol (bukan teks yang saling menimpa), tidak membuka lipatan, dan hanya di 390px.
+  - Crawler (`tests/Qa/crawl.mjs`) kini mengecek konten yang keluar layar walau terpotong, teks menimpa teks, isi lipatan/dropdown yang dibuka, layar `hp-kecil` 360px, dan animasi dimatikan saat cek.
+  - Temuan utama: pilihan **Ukuran tampilan Besar** (115%) di HP 360px membuat header (Diamond, XP, lonceng, avatar) melebar di **semua halaman**. Besar kini 103% di layar < 400px; header dan badge Diamond merapat, XP disembunyikan di layar < 360px.
+  - Grid yang hanya punya kolom di layar lebar diberi `grid-cols-1` di HP (35 tempat) agar konten panjang tidak mendorong lebar kolom; kolom samping Daftar, Paket Daftar, label "Setelah kamu kirim", dan toolbar cari Beasiswa (cari di baris sendiri di HP sempit) diperbaiki.
+  - Hasil crawl lokal (138 halaman x 3 layar): ukuran Besar 73 melebar menjadi 0; sisa temuan hanya pop-up desktop yang memang menimpa.
+  - Ukur dengan: crawl staging dengan akun uji di tiap ukuran tampilan sebelum rilis.
+
 ## V2.10.1 (2026-12-08)
 - [Feedback Farhan] **Paket Daftar**: "Salin semua" diganti **Unduh semua (.zip)**: folder `Berkas/` berisi semua file yang dilampirkan untuk beasiswa itu (urut checklist), plus `Esai.txt` dan `Ringkasan paket.txt`. Simpan PDF tetap ada; salin per bagian tetap ada.
 - [Feedback Farhan] "Daftar lagi ke beasiswa lain" di Paket Daftar terlipat dulu.

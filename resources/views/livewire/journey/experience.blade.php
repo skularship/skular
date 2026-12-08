@@ -66,7 +66,7 @@
         </x-ui.page-hero>
 
         <div class="sk-rise mt-5 rounded-[24px] border border-line bg-white p-5" data-tour="answer">
-            <div class="grid gap-4 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label class="sm:col-span-2">
                     <span class="font-display text-sm font-bold text-ink">{{ __('Nama kegiatan') }}</span>
                     <input wire:model="info.name" maxlength="160" class="mt-1.5 h-12 w-full rounded-2xl border-2 border-line px-4 text-base text-ink outline-none focus:border-gold" placeholder="{{ __('Contoh: Kelas kebun di desa KKN') }}" data-test="info-name" />

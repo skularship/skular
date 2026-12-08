@@ -336,7 +336,7 @@
                     <x-ui.pill :variant="$tier_variant" icon="sparkles" class="sk-congrats-target" x-ref="tier">{{ $match->tier->label() }}</x-ui.pill>
                 </div>
 
-                <ul class="grid gap-2 sm:grid-cols-2">
+                <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     @foreach ($match->reasons as $reason)
                         <li class="flex items-start gap-2 rounded-2xl bg-zinc-50 px-4 py-3 text-sm">
                             <x-icons.app-icon

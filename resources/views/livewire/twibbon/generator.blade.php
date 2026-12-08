@@ -33,7 +33,7 @@
         </div>
     </header>
 
-    <div class="grid gap-6 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <x-ui.card class="flex flex-col gap-4">
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="photo" tone="peach" />

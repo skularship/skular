@@ -84,7 +84,7 @@
     @endif
 
     @if ($benang_merah !== '' || $arah !== '')
-        <section class="grid gap-3 sm:grid-cols-2" data-test="package-story">
+        <section class="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0" data-test="package-story">
             @foreach ([['key' => 'bm', 'icon' => 'light-bulb', 'title' => __('Benang merah'), 'text' => $benang_merah], ['key' => 'arah', 'icon' => 'flag', 'title' => __('Arahmu'), 'text' => $arah]] as $piece)
                 @continue($piece['text'] === '')
                 <div class="sk-card border border-brand-line bg-white p-4">
@@ -101,7 +101,7 @@
         </section>
     @endif
 
-    <div class="grid gap-3 sm:grid-cols-2">
+    <div class="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
         <section class="sk-card border border-brand-line bg-white p-4" data-test="package-berkas">
             <div class="flex items-center justify-between">
                 <h2 class="flex items-center gap-1.5 font-display text-base font-black text-brand-ink"><x-icons.app-icon name="document-text" class="size-5 text-brand-teal" />{{ __('Berkas') }}</h2>
@@ -109,7 +109,7 @@
             </div>
             <ul class="mt-3 flex flex-wrap gap-1.5">
                 @forelse ($berkas as $item)
-                    <li @class(['inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-display text-xs font-bold', 'bg-leaf-soft text-leaf-ink' => $item['status'] === 'siap', 'bg-brand-cream text-zinc-500' => $item['status'] !== 'siap'])>
+                    <li @class(['inline-flex max-w-full items-center gap-1 rounded-full px-2.5 py-1 font-display text-xs font-bold break-words', 'bg-leaf-soft text-leaf-ink' => $item['status'] === 'siap', 'bg-brand-cream text-zinc-500' => $item['status'] !== 'siap'])>
                         <x-icons.app-icon :name="$item['status'] === 'siap' ? 'check' : 'minus'" class="size-3.5" />{{ $item['label'] }}
                     </li>
                 @empty
@@ -124,7 +124,7 @@
                 @forelse ($champions as $index => $story)
                     <li class="flex items-center gap-2 text-sm text-brand-ink">
                         <span class="num grid size-6 shrink-0 place-items-center rounded-full bg-honey-soft font-display text-xs font-black text-honey-ink">{{ $index + 1 }}</span>
-                        <span class="truncate"><span class="font-bold">{{ $story['name'] }}</span> · {{ $story['role'] }} · {{ $story['year'] }}</span>
+                        <span class="min-w-0 truncate"><span class="font-bold">{{ $story['name'] }}</span> · {{ $story['role'] }} · {{ $story['year'] }}</span>
                     </li>
                 @empty
                     <li><a href="{{ route('journey.index') }}" wire:navigate class="text-sm font-bold text-brand-teal-deep hover:underline">{{ __('Pilih jagoanmu dulu') }}</a></li>
@@ -138,7 +138,7 @@
 
     {{-- The last two moves, as a mini flow. --}}
     <section class="sk-card border-2 border-brand-line bg-white p-5 print:hidden" data-test="package-next">
-        <div class="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+        <div class="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
             @if ($scholarship->link)
                 <a href="{{ $scholarship->link }}" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-2xl bg-honey-soft p-4 hover:-translate-y-0.5 transition" data-sfx="next" data-test="package-official">
                     <span class="sk-grad-dawn grid size-11 shrink-0 place-items-center rounded-2xl text-brand-ink"><x-icons.app-icon name="paper-airplane" class="size-5" /></span>

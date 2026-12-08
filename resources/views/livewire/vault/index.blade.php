@@ -86,7 +86,7 @@
     @else
         <div data-test="vault-locked">
             <x-premium.cloud-lock class="min-h-72" :title="__('Setor semua berkasmu di satu tempat')" :text="__('Setor sekali, pakai di semua beasiswa (Pro).')" :cta="__('Lihat paket Pro')">
-                <div class="grid gap-2 sm:grid-cols-2">
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     @foreach ([[__('Transkrip semester 7'), 'PDF'], [__('CV terbaru'), 'PDF'], [__('Sertifikat IELTS'), 'JPG'], [__('Surat rekomendasi dosen'), 'DOCX']] as [$sample, $type])
                         <div class="flex items-center gap-3 rounded-2xl border border-zinc-100 p-3">
                             <span class="grid size-10 place-items-center rounded-xl bg-brand-rose-soft font-display text-[10px] font-black text-brand-ink">{{ $type }}</span>

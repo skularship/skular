@@ -84,7 +84,7 @@
             </ul>
         </x-ui.card>
 
-        <div class="grid gap-6 lg:grid-cols-[1fr_22rem]">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_22rem]">
             <section class="flex flex-col gap-3" data-test="iq-review">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-base font-extrabold text-zinc-900">{{ __('Pembahasan') }}</h2>

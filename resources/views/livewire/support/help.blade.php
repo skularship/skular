@@ -13,7 +13,7 @@
         :description="__('Ada yang error atau bikin bingung? Spill di sini.')"
     />
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {{-- Report form --}}
         <x-ui.card class="flex flex-col gap-5 lg:col-span-2" data-test="support-form-card">
             <div class="flex items-start gap-3">
@@ -31,7 +31,7 @@
             @enderror
 
             <form wire:submit="submit" class="flex flex-col gap-4" data-test="support-form">
-                <div class="grid gap-4 sm:grid-cols-2">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <x-forms.select wire:model="category" :label="__('Jenis masalah')" required>
                         <option value="">{{ __('Pilih jenis masalah') }}</option>
                         @foreach ($categories as $value => $label)
