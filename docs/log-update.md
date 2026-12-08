@@ -27,6 +27,28 @@ dengan goal Skular**.
 
 ---
 
+## V2.17.0 (2026-12-08)
+- [Insting Farhan, uang] **Pro Rp150.000, closing Rp25-75 rb**: harga dasar Pro 12 bulan turun, diskon bertumpuk (voucher, referral, Lucky Draw) dengan lantai Rp25.000. **Promo Desember** sampai 31 Des 2026 WIB: voucher dadakan 50-60%, Lucky Draw Pro 10-40%, 5 tiket/hari; Diamond tidak ikut promo. Kode voucher sistem jadi personal dan slang (mis. RAKA-GASPOL55).
+  - Goal/Value: kepercayaan dulu; uang masuk dari banyak pembeli kecil.
+  - Ukur dengan: widget *Uang & closing* di `/admin` (harga closing rata-rata, % closing dalam target).
+  - Cek biaya: Rp25 rb dikurangi biaya Midtrans dan biaya AI per mentee Pro (tagihan OpenRouter) harus tetap positif.
+- [Insting Farhan] **Billboard notifikasi dihapus**: cukup lonceng kanan atas dan kartu kecil kiri bawah.
+- [Insting Farhan, objektif 1] **Rekomendasi rasio benefit/berkas**, kartu diurutkan dari yang buka paling dekat, kartu beasiswa menampilkan rentang buka-tutup + chip *Sedang buka / Buka N hari lagi*.
+- [Insting Farhan] **Semua beasiswa: sedang buka dulu**, lalu yang paling dekat buka, perkiraan bulan, tanpa info, dan yang sudah tutup paling akhir.
+- [Insting Farhan] **Kalender Beasiswa bulanan** (grid Sen-Min, buka hijau, tutup merah, Pilihanku bercincin; HP titik + agenda).
+- [Insting Farhan] **Berkas opsional/dugaan** pindah ke lipatan paling bawah dengan satu baris disclaimer, tidak dihitung di "N dari M berkas siap".
+- [Insting Farhan, objektif 1] **Cara daftar pakai Skular** tertutup dulu, nama 6 langkah baru, tiap langkah bisa diklik; lipatan *Kenapa penting & contoh hasilnya* menggabungkan "contoh hasil".
+- [Insting Farhan, retensi] **Welcome to Skular**: tiga layar singkat untuk akun baru, berakhir di Profil Diri (+30 Diamond).
+- [Insting Farhan, objektif 2] **Profiling jenjang dulu**: SMP/SMA/SMK/Kuliah (+ semester), lalu IPK atau rata-rata rapor (SMP/SMA/SMK dan semester 1), provinsi wajib. Admin bisa mengisi *Nilai rapor minimum* per beasiswa.
+  - Ukur dengan: rating "Seberapa cocok" naik untuk siswa SMA dan mahasiswa semester 1.
+- [Insting Farhan, data] **Beasiswa dobel ditandai** otomatis tiap malam (dan sekali saat deploy), tidak dihapus; admin bisa *Bukan duplikat*.
+- [Insting Farhan, objektif 5] **AI membaca booklet** (kasus Beasiswa Garuda): situs resmi dulu, lalu internet "booklet beasiswa X tahun lalu", lalu mentee boleh mengunggah booklet. Selama tahapan belum ketemu, Daftar menampilkan langkah info **Cek Tahap Seleksinya**. Logika lengkap: `docs/riset-beasiswa-ai.md`.
+  - Lolos tes ChatGPT? Ya: booklet terverifikasi + kutipan sumber per tahap, bukan tebakan.
+  - Cek biaya: pencarian internet sekitar USD 0,02 per pencarian, maks sekali per 30 hari per beasiswa.
+- [Feedback Farhan] **Paket Daftar .zip berisi berkas asli** (`Berkas/`, `Berkas lain/`) + `Esai.docx`, tanpa ringkasan .txt.
+- [Insting Farhan, objektif 6] **`/admin` satu-satunya dashboard**: dashboard.skularship.com dan sinkronnya dilepas; tampilan CEO memuat lagi grafik pengguna, perilaku & retensi, keluhan, plus widget baru *Uang & closing (30 hari)*. Menu Perilaku Pengguna dan Google Analytics tampil lagi.
+- [Insting Farhan, Bug HP] **HP ringan**: kolom cari beasiswa selalu satu baris penuh (tidak tertutup tombol Filter), lembar filter di atas bar bawah, kaca tanpa blur dan tanpa animasi muncul di bawah layar laptop.
+
 ## V2.16.1 (2026-12-08)
 - [Bug, server staging] **Migrate tidak lagi berhenti di "Table 'step_events' already exists"**: di MySQL, migrate yang gagal setelah membuat tabel meninggalkan tabelnya tanpa catatan di `migrations`, jadi setiap migrate berikutnya berhenti. Tiga migration baru (`step_events`, `step_daily_snapshots`, `daily_digests`) sekarang melewati tabel yang sudah ada; `step_events` melengkapi index yang belum ada. Skema tidak berubah.
   - Goal/Value: deploy staging lancar lagi; digest harian dan ukur langkah bisa jalan.
