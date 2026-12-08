@@ -205,6 +205,7 @@ use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Foundation\Events\LocaleUpdated;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -514,6 +515,9 @@ class AppServiceProvider extends ServiceProvider
         // QC mobile 2026-12-06: the UI is Indonesian, so translatedFormat()/diffForHumans() read "Des", "Desember",
         // "2 minggu lagi" instead of English month names. APP_LOCALE itself stays as configured (AGENTS.md).
         Date::setLocale('id');
+        // QA 2026-12-08: every Livewire update calls app()->setLocale() with APP_LOCALE, and Laravel then resets
+        // Carbon to it, so dates re-rendered after a click read "May" instead of "Mei". Keep Carbon Indonesian.
+        Event::listen(LocaleUpdated::class, fn () => Date::setLocale('id'));
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),

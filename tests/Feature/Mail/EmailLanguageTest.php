@@ -3,6 +3,7 @@
 use App\Jobs\SendProExpiryReminder;
 use App\Models\Subscription;
 use App\Models\User;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Password;
 use Symfony\Component\Mime\Email;
 
@@ -57,4 +58,11 @@ test('reminder emails print Indonesian month names', function () {
     expect(lastSentEmail()->getHtmlBody())
         ->toContain('8 Desember 2026', 'Hak cipta dilindungi.')
         ->not->toContain('December');
+});
+
+test('dates stay Indonesian after a request switches the app locale', function () {
+    // Livewire restores APP_LOCALE on every update, and Carbon used to follow it ("May" instead of "Mei").
+    app()->setLocale('en');
+
+    expect(Date::parse('2027-05-07')->translatedFormat('d M Y'))->toBe('07 Mei 2027');
 });

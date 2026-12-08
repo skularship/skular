@@ -490,8 +490,10 @@
                                     <p class="font-display text-xs font-bold text-zinc-500">{{ __('Langkah :number', ['number' => $leg['number']]) }}</p>
                                     @if ($leg['shared'])
                                         <p class="flex items-center gap-1 font-display text-xs font-bold text-brand-teal-deep"><x-icons.app-icon name="link" class="size-3" />{{ __('Progresnya berlaku di semua beasiswamu') }}</p>
-                                    @elseif ($scholarship !== null && $leg['key'] !== 'pilih')
+                                    @elseif ($scholarship !== null && in_array($leg['key'], ['esai', 'tes', 'wawancara', 'lainnya'], true))
                                         <p class="truncate font-display text-xs font-bold text-brand-orange">{{ __('Tahapan seleksi :name', ['name' => $scholarship->scholarship_name]) }}</p>
+                                    @elseif ($scholarship !== null && $leg['key'] !== 'pilih')
+                                        <p class="truncate font-display text-xs font-bold text-brand-orange">{{ $scholarship->scholarship_name }}</p>
                                     @endif
                                 </div>
                             </div>
