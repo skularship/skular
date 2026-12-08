@@ -35,7 +35,7 @@
                     @elseif ($mission['done'])
                         <span class="font-display text-xs font-black text-brand-teal">{{ __('Klaim dari badge di atas') }}</span>
                     @else
-                        <a href="{{ $mission['url'] }}" wire:navigate class="font-display text-xs font-black text-brand-teal hover:underline">{{ __('Kerjakan') }}</a>
+                        <a href="{{ $mission['url'] }}" wire:navigate class="inline-flex min-h-7 items-center font-display text-xs font-black text-brand-teal hover:underline">{{ __('Kerjakan') }}</a>
                     @endif
                 </li>
             @endforeach

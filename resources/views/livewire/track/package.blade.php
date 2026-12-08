@@ -18,7 +18,7 @@
         navigator.clipboard?.writeText(text).then(() => { this.copied = key; setTimeout(() => this.copied = null, 1800); $wire.markExported(); });
     },
 }">
-    <a href="{{ route('jalur.show', $application) }}" wire:navigate class="inline-flex w-fit items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline print:hidden" data-sfx="back">
+    <a href="{{ route('jalur.show', $application) }}" wire:navigate class="inline-flex min-h-7 w-fit items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline print:hidden" data-sfx="back">
         <x-icons.app-icon name="arrow-left" class="size-4" />{{ __('Kembali ke jalur') }}
     </a>
 

@@ -4,7 +4,7 @@
         <a
             href="{{ route('scholarships.tracker') }}"
             wire:navigate
-            class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-zinc-500 transition hover:text-brand-teal"
+            class="inline-flex min-h-7 w-fit items-center gap-1.5 text-sm font-semibold text-zinc-500 transition hover:text-brand-teal"
         >
             <x-icons.app-icon name="arrow-left" class="size-4" />
             {{ __('Beasiswa Saya') }}

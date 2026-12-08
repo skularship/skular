@@ -14,7 +14,7 @@
         x-on:click="open = ! open"
         x-bind:aria-expanded="open ? 'true' : 'false'"
         data-sfx="select"
-        class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-700"
+        class="inline-flex min-h-7 items-center gap-1 rounded-full px-2.5 py-1 font-semibold text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-700"
     >
         <x-icons.app-icon name="information-circle" class="size-3.5" />
         <span>{{ $label ?? __('Disclaimer') }}</span>

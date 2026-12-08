@@ -284,7 +284,7 @@
                     </button>
                 @endforeach
                 @if ($active_filters !== [])
-                    <button type="button" wire:click="showEverything" class="font-display text-[0.8125rem] font-extrabold text-brand-teal-deep hover:underline" data-test="show-everything">{{ __('Lihat semua beasiswa') }}</button>
+                    <button type="button" wire:click="showEverything" class="inline-flex min-h-7 items-center font-display text-[0.8125rem] font-extrabold text-brand-teal-deep hover:underline" data-test="show-everything">{{ __('Lihat semua beasiswa') }}</button>
                 @endif
                 @if ($has_profile_filters && ! $on_profile)
                     <button type="button" wire:click="applyProfileFilters" class="inline-flex items-center gap-1 rounded-full border-2 border-dashed border-brand-teal/50 px-3 py-0.5 font-display text-[0.8125rem] font-extrabold text-brand-teal-deep hover:bg-brand-teal-soft" data-test="apply-profile">
@@ -308,8 +308,8 @@
             </h2>
             @if ($mine->isNotEmpty())
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <a href="{{ route('scholarships.tracker') }}" wire:navigate class="font-display text-sm font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="open-tracker">{{ __('Bukti daftar & hasil') }}</a>
-                    <a href="{{ route('dashboard') }}" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat jalannya di Daftar') }}</a>
+                    <a href="{{ route('scholarships.tracker') }}" wire:navigate class="inline-flex min-h-7 items-center font-display text-sm font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="open-tracker">{{ __('Bukti daftar & hasil') }}</a>
+                    <a href="{{ route('dashboard') }}" wire:navigate class="inline-flex min-h-7 items-center font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat jalannya di Daftar') }}</a>
                 </div>
             @endif
         </div>
@@ -326,7 +326,7 @@
                         <span class="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
                         <a href="{{ route('scholarships.show', $application->scholarship) }}" wire:navigate class="inline-flex min-h-8 items-center font-display font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="mine-detail">{{ __('Detail') }}</a>
                         @if ($application->is_primary)
-                            <a href="{{ route('jalur.show', $application) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Ringkasan jalur') }}</a>
+                            <a href="{{ route('jalur.show', $application) }}" wire:navigate class="inline-flex min-h-7 items-center font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Ringkasan jalur') }}</a>
                         @else
                             <button type="button" wire:click="makePrimary({{ $application->scholarship_id }})" class="inline-flex min-h-8 items-center font-display font-extrabold text-brand-teal-deep hover:underline" data-test="make-primary">{{ __('Jadikan utama') }}</button>
                         @endif

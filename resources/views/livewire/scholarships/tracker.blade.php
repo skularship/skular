@@ -1,6 +1,6 @@
 {{-- "Beasiswa Saya" tracker (App\Livewire\Scholarships\Tracker): status, proof upload and result per selected scholarship. --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
-    <a href="{{ route('scholarships.index') }}" wire:navigate class="inline-flex w-fit items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-sfx="back">
+    <a href="{{ route('scholarships.index') }}" wire:navigate class="min-h-7 inline-flex w-fit items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-sfx="back">
         <x-icons.app-icon name="arrow-left" class="size-4" />{{ __('Kembali ke Beasiswa') }}
     </a>
 
