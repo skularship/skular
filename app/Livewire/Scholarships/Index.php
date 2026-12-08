@@ -733,14 +733,18 @@ class Index extends Component
                 $today = CarbonImmutable::today()->toDateString();
                 $month = CarbonImmutable::today()->month;
 
-                $soon = 'opening_date is not null and opening_date > ?';
-                $undated = 'opening_date is null and closing_date is null';
+                // Keputusan Farhan 2026-12-08: open now first (closing soonest first, no closing date last), then the
+                // ones opening soonest (a set date, then the usual month), then unknown, and closed ones last.
+                $open = '(opening_date is null or opening_date <= ?) and (closing_date >= ? or (closing_date is null and opening_date is not null))';
+                $soon = 'opening_date > ?';
+                $usual = 'usual_open_month is not null';
+                $closed = 'closing_date < ?';
 
                 $query
-                    ->orderByRaw("case when {$soon} then 1 when {$undated} then 2 else 0 end", [$today])
-                    ->orderByRaw("case when not ({$soon}) and closing_date is null then 1 else 0 end", [$today])
-                    ->orderByRaw("case when {$soon} then opening_date else closing_date end", [$today])
-                    ->orderByRaw('case when usual_open_month is null then 99 else (usual_open_month - ? + 12) % 12 end', [$month]);
+                    ->orderByRaw("case when {$open} then 0 when {$soon} then 1 when {$usual} then 2 when {$closed} then 4 else 3 end", [$today, $today, $today, $today])
+                    ->orderByRaw("case when {$open} then (case when closing_date is null then '9999-12-31' else closing_date end) when {$soon} then opening_date else '9999-12-31' end", [$today, $today, $today])
+                    ->orderByRaw('case when usual_open_month is null then 99 else (usual_open_month - ? + 12) % 12 end', [$month])
+                    ->orderByDesc('closing_date');
             })
             ->orderBy('id');
     }
