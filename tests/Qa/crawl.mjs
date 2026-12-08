@@ -110,6 +110,8 @@ function inspectLayout({ isPhone, CLICKABLE }) {
         const top = document.elementFromPoint(cx, cy);
         if (!top || a.contains(top) || top.contains(a) || floatingOf(top)) continue;
         const blocker = top.closest(CLICKABLE) || top;
+        // Cards stacked on purpose (same data-test, e.g. stack-peek) and 1px skip links are not bugs.
+        if ((a.dataset.test && blocker.dataset?.test === a.dataset.test) || ra.width <= 2 || ra.height <= 2) continue;
         out.overlaps.push(`${label(a)} tertutup ${label(blocker)}`);
     }
     for (const a of clickable) {
@@ -156,7 +158,8 @@ function inspectBottom(selector) {
         if (cy < 0 || cy > window.innerHeight) continue;
         const top = document.elementFromPoint(cx, cy);
         const bar = top && !a.contains(top) && !top.contains(a) ? floatingOf(top) : null;
-        if (bar) out.push(`melayang ${label(bar)} menutupi ${label(a)}`);
+        // Only bars at the bottom matter: content under a top header scrolls free by scrolling up.
+        if (bar && bar.getBoundingClientRect().top > window.innerHeight / 2) out.push(`melayang ${label(bar)} menutupi ${label(a)}`);
     }
 
     return out;
