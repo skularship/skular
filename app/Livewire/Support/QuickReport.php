@@ -16,8 +16,10 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 
 /**
- * Floating "Laporkan" button on every app page (revisi 2026-12-05, Farhan): one tap opens a small sheet, the mentee
- * picks what is wrong (error, kurang menarik, terlalu ribet, lainnya) and may add a sentence or two. The system fills
+ * Floating "Tanya / lapor" button on every app page (revisi 2026-12-05, Farhan; Feedback T1 2026-12-08: framed as
+ * asking the team, with "Aku bingung" first and "Info beasiswa salah"): one tap opens a small sheet, the mentee picks
+ * what is going on and may add a sentence or two. After sending, WhatsApp opens with the report number, because mentees
+ * already chat with the team there; the report itself is stored first so it can be checked and fixed automatically. The system fills
  * the rest: subject, page, page title, screen size and the last browser errors, so a report takes seconds. It is stored
  * as a SupportTicket through SupportTicketServiceInterface (same daily limit) and shows in Filament under
  * Pemantauan Mentee > Aduan & tiket bantuan.
@@ -40,14 +42,16 @@ class QuickReport extends Component
      * @var array<string, SupportTicketCategory>
      */
     public const KINDS = [
-        'error' => SupportTicketCategory::Error,
-        'design' => SupportTicketCategory::Design,
         'confusing' => SupportTicketCategory::Confusing,
+        'error' => SupportTicketCategory::Error,
+        'scholarship' => SupportTicketCategory::Scholarship,
         'other' => SupportTicketCategory::Other,
+        // Kept for reports sent from an older page (the chip is merged into "Saran / lainnya" since 2026-12-08).
+        'design' => SupportTicketCategory::Design,
     ];
 
     /**
-     * Whether the gentle "Ada masalah? Laporkan!" hint pops up every minute (revisi 2026-12-05). Off in the Try Out
+     * Whether the gentle "Bingung? Tanya tim!" hint pops up every minute (revisi 2026-12-05). Off in the Try Out
      * runner so a test is never interrupted.
      */
     #[Locked]
@@ -103,7 +107,7 @@ class QuickReport extends Component
                 : null,
         ], fn (?string $value): bool => filled($value));
 
-        $lines = [$note !== '' ? $note : __('(Tanpa catatan, laporan cepat lewat tombol Laporkan.)'), '', __('Konteks otomatis:')];
+        $lines = [$note !== '' ? $note : __('(Tanpa catatan, laporan cepat lewat tombol Tanya / lapor.)'), '', __('Konteks otomatis:')];
 
         foreach ($facts as $label => $value) {
             $lines[] = "- {$label}: {$value}";
@@ -134,7 +138,7 @@ class QuickReport extends Component
         $this->reset('shot');
         $this->resetErrorBag();
         $this->urgent_url = $tickets->urgentWhatsappUrl($user, $ticket);
-        $this->smallWin(__('Makasih! Laporanmu sudah sampai ke tim.'));
+        $this->smallWin(__('Makasih! Pesanmu sudah sampai ke tim.'));
 
         return true;
     }

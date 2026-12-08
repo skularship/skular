@@ -98,7 +98,7 @@ it('attaches a screenshot, keeps the page link on a www host and fills the urgen
         ->and(Storage::disk('local')->exists((string) $ticket->screenshot_path))->toBeTrue()
         ->and($ticket->description)->toContain('Kartu beasiswa')->not->toContain('evil.example')
         ->and($component->get('shot'))->toBeNull()
-        ->and($message)->toContain('URGENT')->toContain('#'.$ticket->id)->toContain('https://www.skularship.com/scholarships');
+        ->and($message)->toContain('Lanjut dari laporan #'.$ticket->id)->toContain('https://www.skularship.com/scholarships');
 });
 
 it('drops a page link that points to another site', function (): void {

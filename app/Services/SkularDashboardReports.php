@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\SkularDashboardReportsInterface;
+use App\Contracts\StepFeedbackServiceInterface;
 use App\Enums\AdminRole;
 use App\Enums\OrderStatus;
 use App\Enums\ReportStatus;
@@ -170,6 +171,7 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
             ...$this->infoReports(),
             ...$this->mentorComplaints(),
             ...$this->matchComplaints(),
+            ...$this->stepConfusion(),
             ...$this->mentorFailures(),
             ...$this->mentorTopics(),
             ...$this->unpaidCheckouts(),
@@ -457,6 +459,28 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
                 'detail' => $count.' penilaian 1-2 bintang dalam 30 hari.',
                 'count' => $count, 'status' => 'baru', 'severity' => $count >= 10 ? 'tinggi' : 'sedang',
                 'page' => '/scholarships', 'at' => $this->iso($row->latest), 'link' => '',
+            ];
+        }
+
+        return $items;
+    }
+
+    /**
+     * Daftar steps mentees marked "Bingung" in the last 14 days (Feedback T1, revisi 2026-12-08), one item per step.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function stepConfusion(): array
+    {
+        $items = [];
+
+        foreach (app(StepFeedbackServiceInterface::class)->confusingSteps(14) as $step) {
+            $items[] = [
+                'id' => 'step-confused-'.$step['step'], 'kind' => 'keluhan', 'source' => 'Langkah membingungkan', 'category' => 'Daftar',
+                'title' => 'Langkah "'.$step['title'].'" dinilai membingungkan',
+                'detail' => $step['confused'].' mentee bingung, '.$step['clear'].' bilang jelas (14 hari).',
+                'count' => $step['confused'], 'status' => 'baru', 'severity' => $step['confused'] >= 3 ? 'tinggi' : 'sedang',
+                'page' => '/dashboard', 'at' => $this->iso($step['last_at']), 'link' => '',
             ];
         }
 

@@ -634,6 +634,16 @@
                                     } }}
                                 </x-actions.link-button>
                                 @endif
+
+                                {{-- Feedback T1 (2026-12-08): one tap tells the team whether this step is clear. --}}
+                                @if ($primary !== null && $leg['key'] !== 'pilih')
+                                    @php $verdict = $step_verdicts[$leg['key']] ?? null; @endphp
+                                    <div class="mt-5 flex items-center justify-center gap-2 border-t border-brand-line pt-3 text-xs text-zinc-500" data-test="step-feedback-{{ $leg['key'] }}">
+                                        <span>{{ __('Langkah ini jelas?') }}</span>
+                                        <button type="button" wire:click="rateStep({{ $primary->id }}, '{{ $leg['key'] }}', 'clear')" data-sfx="select" @class(['inline-flex min-h-8 items-center gap-1 rounded-full border px-3 font-display font-extrabold transition', 'border-leaf bg-leaf-soft text-leaf-ink' => $verdict === 'clear', 'border-brand-line text-zinc-600 hover:border-leaf' => $verdict !== 'clear']) data-test="step-clear-{{ $leg['key'] }}">👍 {{ __('Jelas') }}</button>
+                                        <button type="button" wire:click="rateStep({{ $primary->id }}, '{{ $leg['key'] }}', 'confused')" x-on:click="sheet = null" data-sfx="select" @class(['inline-flex min-h-8 items-center gap-1 rounded-full border px-3 font-display font-extrabold transition', 'border-coral bg-coral-soft text-coral-ink' => $verdict === 'confused', 'border-brand-line text-zinc-600 hover:border-brand-orange' => $verdict !== 'confused']) data-test="step-confused-{{ $leg['key'] }}">😕 {{ __('Bingung') }}</button>
+                                    </div>
+                                @endif
                             @endif
                         </div>
                     </div>

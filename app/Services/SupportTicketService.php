@@ -162,10 +162,10 @@ class SupportTicketService implements SupportTicketServiceInterface
         }
 
         // Revisi 2026-12-07: a ready-to-send template with the ticket number, problem and page, so the admin can act at once.
+        // Feedback T1 2026-12-08: offered after every report (mentees already chat on WhatsApp), so it is no longer "URGENT".
         $lines = [
-            __('Halo Admin Skular, saya :name. Ada masalah URGENT nih 🙏', ['name' => $user->name]),
+            __('Halo tim Skular, saya :name. Lanjut dari laporan #:id ya 🙏', ['name' => $user->name, 'id' => $ticket->id]),
             '',
-            __('No. laporan: #:id', ['id' => $ticket->id]),
             __('Masalah: :kind', ['kind' => $ticket->category->getLabel()]),
             __('Judul: :subject', ['subject' => Str::limit($ticket->subject, 80)]),
         ];

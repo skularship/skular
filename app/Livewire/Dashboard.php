@@ -8,6 +8,7 @@ use App\Contracts\PricingServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
+use App\Contracts\StepFeedbackServiceInterface;
 use App\Data\PriceQuote;
 use App\Data\UserProfileData;
 use App\Livewire\Concerns\CelebratesSmallWins;
@@ -18,6 +19,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use InvalidArgumentException;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -91,6 +93,8 @@ class Dashboard extends Component
             'match' => $scholarship !== null && $user->hasCompletedProfile()
                 ? $matching->matchOne(UserProfileData::fromUser($user->loadMissing('cluster')), $scholarship)
                 : null,
+            // Feedback T1 (2026-12-08): the mentee's "Jelas / Bingung" per step of the shown scholarship.
+            'step_verdicts' => $primary === null ? [] : app(StepFeedbackServiceInterface::class)->verdictsFor($user, $primary->id),
             'special_steps' => $scholarship === null
                 ? collect()
                 : $scholarship->steps()->get()->groupBy(fn (ScholarshipStep $step): string => $step->kind->value),
@@ -126,6 +130,36 @@ class Dashboard extends Component
             $this->dispatch('sfx', name: 'success');
             $this->smallWin(__('Kecocokan beres dicek. Lanjut siapin berkasnya!'));
         }
+    }
+
+    /**
+     * "Langkah ini jelas?" under a step sheet (Feedback T1, keputusan Farhan 2026-12-08). "Bingung" also opens the
+     * Tanya / lapor sheet with the step named, so the mentee can say what confused them in one sentence.
+     *
+     * @param  int  $application_id  One of the mentee's own applications.
+     * @param  string  $step  Path key of the step.
+     * @param  string  $verdict  clear | confused.
+     */
+    public function rateStep(int $application_id, string $step, string $verdict, StepFeedbackServiceInterface $feedback): void
+    {
+        $application = $this->user()->scholarshipApplications()->with('scholarship')->findOrFail($application_id);
+
+        try {
+            $feedback->record($this->user(), $application, $step, $verdict);
+        } catch (InvalidArgumentException) {
+            return;
+        }
+
+        if ($verdict === 'confused') {
+            $this->dispatch('quick-report-open', kind: 'confusing', note: __('Bingung di langkah ":step" (:name): ', [
+                'step' => (string) (config('journey.path.'.$step.'.title') ?? $step),
+                'name' => (string) $application->scholarship->scholarship_name,
+            ]));
+
+            return;
+        }
+
+        $this->smallWin(__('Makasih, masukanmu dicatat!'));
     }
 
     /**

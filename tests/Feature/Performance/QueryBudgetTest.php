@@ -123,7 +123,9 @@ test('mentee hot pages stay within their query budget', function () {
     // Revisi 2026-12-07: +2 for Pro Terbatas gifts (personal notices in the bell, gift welcome check) on every page.
     // Revisi 2026-12-08 (Langkah v2 Jalur Inti): +6 for the picks summary, Cek Kecocokanmu match, written stages,
     // Rumah Data card and the per-scholarship unlock check (one query per mentee).
-    expect($dashboard['count'])->toBeLessThanOrEqual(28)
+    // Revisi 2026-12-08 (Fase B + Feedback T1): +1 tour relevance check (tour waits for the first pick),
+    // +1 "Langkah ini jelas?" answers of the scholarship shown.
+    expect($dashboard['count'])->toBeLessThanOrEqual(30)
         ->and($module['count'])->toBeLessThanOrEqual(25)
         ->and($catalog['count'])->toBeLessThanOrEqual(10);
 });

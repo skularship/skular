@@ -1,4 +1,6 @@
-{{-- Floating "Laporkan" button (App\Livewire\Support\QuickReport, revisi 2026-12-05). A small round button that tucks
+{{-- Floating "Tanya / lapor" button (App\Livewire\Support\QuickReport, revisi 2026-12-05; Feedback T1 2026-12-08:
+     "Aku bingung" first, WhatsApp with the report number after every send, opened by "Bingung" on a Daftar step through
+     the window event quick-report-open {kind, note}). A small round button that tucks
      away while the mentee scrolls down and comes back when they stop or scroll up; it shows its label on hover. Tapping
      opens a clean sheet: pick what is wrong, optionally add a sentence, send. The browser adds the page, title, screen
      size and the last JS errors (window.skularErrors, resources/js/app.js); nothing else is collected.
@@ -24,6 +26,15 @@
         hintHide: null,
         init() {
             if (this.hintOn) { this.planHint(); }
+        },
+        openWith(detail) {
+            this.hideHint();
+            this.sent = false;
+            this.kind = (detail && this.kinds.some((option) => option.key === detail.kind)) ? detail.kind : '';
+            this.note = (detail && typeof detail.note === 'string') ? detail.note.slice(0, 300) : '';
+            this.hidden = false;
+            this.open = true;
+            this.$nextTick(() => this.$refs.sheet?.querySelector('textarea')?.focus());
         },
         destroy() {
             clearTimeout(this.hintTimer);
@@ -60,10 +71,10 @@
             this.planHint();
         },
         kinds: @js([
+            ['key' => 'confusing', 'label' => __('Aku bingung'), 'icon' => 'question-mark-circle'],
             ['key' => 'error', 'label' => __('Ada error'), 'icon' => 'exclamation-triangle'],
-            ['key' => 'design', 'label' => __('Kurang menarik'), 'icon' => 'paint-brush'],
-            ['key' => 'confusing', 'label' => __('Terlalu ribet'), 'icon' => 'question-mark-circle'],
-            ['key' => 'other', 'label' => __('Lainnya'), 'icon' => 'chat-bubble-left-ellipsis'],
+            ['key' => 'scholarship', 'label' => __('Info beasiswa salah'), 'icon' => 'academic-cap'],
+            ['key' => 'other', 'label' => __('Saran / lainnya'), 'icon' => 'chat-bubble-left-ellipsis'],
         ]),
         // Revisi 2026-12-07: the page is snapshotted from the DOM as soon as the sheet opens (no permission prompt,
         // the dock is skipped); the mentee can remove it, retake it, or pick a file. Uploaded only when sent.
@@ -131,6 +142,7 @@
     }"
     x-on:scroll.window.passive="scrolled()"
     x-on:keydown.escape.window="close()"
+    x-on:quick-report-open.window="openWith($event.detail)"
     x-effect="open ? (document.documentElement.dataset.reportOpen = '1') : delete document.documentElement.dataset.reportOpen"
     x-init="$watch('open', (value) => { if (value && ! shot && ! sent) { capture(); } })"
     data-float-dock="report"
@@ -151,11 +163,11 @@
         x-ref="sheet"
         class="pointer-events-auto w-[min(20rem,calc(100vw-2rem))] origin-bottom-right rounded-3xl border border-brand-line bg-white p-4 shadow-[0_28px_60px_-28px_rgb(27_27_24/0.5)]"
         role="dialog"
-        aria-label="{{ __('Laporkan masalah') }}"
+        aria-label="{{ __('Tanya atau lapor ke tim') }}"
     >
         <template x-if="! sent">
             <div>
-                <p class="font-display text-[15px] font-extrabold text-brand-ink">{{ __('Ada yang ganjal?') }}</p>
+                <p class="font-display text-[15px] font-extrabold text-brand-ink">{{ __('Bingung atau ada yang salah?') }}</p>
                 <p class="mt-0.5 text-xs text-zinc-500">{{ __('Pilih satu, sisanya sistem yang catat.') }}</p>
 
                 <div class="mt-3 grid grid-cols-2 gap-2">
@@ -176,9 +188,9 @@
                     x-model="note"
                     x-show="kind !== ''"
                     x-cloak
-                    rows="2"
+                    rows="3"
                     maxlength="1200"
-                    placeholder="{{ __('Opsional: ceritain singkat, misal tombol apa yang bikin bingung') }}"
+                    placeholder="{{ __('Ceritain singkat, misal bagian mana yang bikin bingung') }}"
                     class="mt-3 w-full resize-none rounded-2xl border-2 border-brand-line px-3 py-2 text-sm outline-none focus:border-brand-teal"
                     data-test="quick-report-note"
                 ></textarea>
@@ -219,7 +231,7 @@
                     class="sk-btn-3d sk-btn--primary mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl font-display text-sm font-black disabled:opacity-50"
                     data-test="quick-report-send"
                 >
-                    <span x-show="! sending">{{ __('Kirim laporan') }}</span>
+                    <span x-show="! sending">{{ __('Kirim ke tim') }}</span>
                     <span x-show="sending" x-cloak>{{ __('Mengirim…') }}</span>
                 </button>
             </div>
@@ -228,15 +240,16 @@
             <div class="py-3 text-center">
                 <span class="sk-ov-pop mx-auto grid size-12 place-items-center rounded-full bg-leaf text-white"><x-icons.app-icon name="check" class="size-6" /></span>
                 <p class="mt-2 font-display text-[15px] font-extrabold text-brand-ink">{{ __('Terkirim, makasih!') }}</p>
-                <p class="text-xs text-zinc-500">{{ __('Tim Skular akan cek secepatnya. Kalau sudah diperbaiki, kamu dapat :n Diamond.', ['n' => (int) config('coins.report_fixed_reward', 1)]) }}</p>
-                {{-- Revisi 2026-12-05: an urgent problem can go straight to the admin, naming this ticket. --}}
+                <p class="text-xs text-zinc-500">{{ __('Tim Skular cek secepatnya. Kalau sudah diperbaiki, kamu dapat :n Diamond.', ['n' => (int) config('coins.report_fixed_reward', 1)]) }}</p>
+                {{-- Feedback T1 2026-12-08: mentees already chat with the team on WhatsApp, so every report offers it,
+                     with the report number in the message (the report itself is already stored). --}}
                 <template x-if="wa">
                     <div class="mt-4 rounded-2xl bg-leaf-soft p-3 text-start" data-test="quick-report-urgent">
-                        <p class="font-display text-[13px] font-extrabold text-leaf-ink">{{ __('Urgent? Fiturnya bermasalah banget?') }}</p>
-                        <p class="mt-0.5 text-[11px] text-leaf-ink/80">{{ __('Hubungi Admin langsung, pesannya sudah disiapkan.') }}</p>
+                        <p class="font-display text-[13px] font-extrabold text-leaf-ink">{{ __('Mau dibalas lebih cepat?') }}</p>
+                        <p class="mt-0.5 text-[11px] text-leaf-ink/80">{{ __('Nomor laporanmu sudah ada di pesannya.') }}</p>
                         <a x-bind:href="wa" target="_blank" rel="noopener noreferrer" data-sfx="select"
                             class="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 font-display text-sm font-black text-white transition hover:brightness-110">
-                            <x-icons.app-icon name="chat-bubble-left-right" class="size-4" />{{ __('Hubungi Admin via WhatsApp') }}
+                            <x-icons.app-icon name="chat-bubble-left-right" class="size-4" />{{ __('Lanjut chat di WhatsApp') }}
                         </a>
                     </div>
                 </template>
@@ -262,8 +275,8 @@
             data-test="quick-report-hint"
         >
             <span class="flex items-center gap-2">
-                <span class="grid size-7 shrink-0 place-items-center rounded-full bg-coral-soft text-coral-ink"><x-icons.app-icon name="flag" variant="s" class="size-3.5" /></span>
-                <span class="font-display text-[13px] leading-tight font-extrabold text-brand-ink">{{ __('Ada masalah?') }} <span class="text-brand-teal-deep">{{ __('Laporkan!') }}</span></span>
+                <span class="grid size-7 shrink-0 place-items-center rounded-full bg-coral-soft text-coral-ink"><x-icons.app-icon name="chat-bubble-oval-left-ellipsis" variant="s" class="size-3.5" /></span>
+                <span class="font-display text-[13px] leading-tight font-extrabold text-brand-ink">{{ __('Bingung?') }} <span class="text-brand-teal-deep">{{ __('Tanya tim!') }}</span></span>
             </span>
             {{-- Little tail pointing down at the flag (revisi 2026-12-06: above the flag; the Mentor button moves up to make room). --}}
             <span class="absolute -bottom-1.5 end-4 size-3 rotate-45 border-e border-b border-brand-line bg-white" aria-hidden="true"></span>
@@ -277,10 +290,10 @@
         x-bind:class="[hidden && ! open ? 'translate-y-24 opacity-0' : 'translate-y-0 opacity-100', hint ? 'gap-2 pe-4 text-brand-teal-deep ring-2 ring-brand-teal/40' : '']"
         data-sfx="select"
         class="group pointer-events-auto inline-flex h-11 items-center gap-0 rounded-full border border-brand-line bg-white/95 ps-3 pe-3 text-zinc-600 shadow-[0_14px_30px_-16px_rgb(27_27_24/0.55)] transition-[transform,opacity,padding,gap] duration-300 hover:gap-2 hover:pe-4 hover:text-brand-teal-deep focus-visible:gap-2 focus-visible:pe-4"
-        aria-label="{{ __('Laporkan masalah') }}"
+        aria-label="{{ __('Tanya atau lapor ke tim') }}"
         data-test="quick-report-button"
     >
-        <x-icons.app-icon name="flag" class="size-5" />
-        <span x-bind:class="hint ? 'max-w-28' : ''" class="max-w-0 overflow-hidden font-display text-sm font-extrabold whitespace-nowrap transition-[max-width] duration-300 group-hover:max-w-28 group-focus-visible:max-w-28">{{ __('Laporkan') }}</span>
+        <x-icons.app-icon name="chat-bubble-oval-left-ellipsis" class="size-5" />
+        <span x-bind:class="hint ? 'max-w-28' : ''" class="max-w-0 overflow-hidden font-display text-sm font-extrabold whitespace-nowrap transition-[max-width] duration-300 group-hover:max-w-28 group-focus-visible:max-w-28">{{ __('Tanya / lapor') }}</span>
     </button>
 </div>

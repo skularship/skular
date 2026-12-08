@@ -5,6 +5,7 @@ use App\Models\MatchFeedback;
 use App\Models\Order;
 use App\Models\PageView;
 use App\Models\ScholarshipApplication;
+use App\Models\StepFeedback;
 use App\Models\SupportTicket;
 use App\Models\User;
 use Illuminate\Http\Client\Request;
@@ -152,6 +153,8 @@ test('the issue list redacts contact details and turns feedback into complaints 
     ]);
     MatchFeedback::query()->create(['user_id' => $mentee->id, 'context' => 'rekomendasi', 'rating' => 1]);
     Order::factory()->for($mentee)->create();
+    $application = ScholarshipApplication::factory()->for($mentee)->create();
+    StepFeedback::query()->create(['user_id' => $mentee->id, 'scholarship_application_id' => $application->id, 'step_key' => 'esai', 'verdict' => 'confused']);
 
     $this->artisan('dashboard:sync')->assertSuccessful();
 
@@ -162,7 +165,9 @@ test('the issue list redacts contact details and turns feedback into complaints 
         ->and($ticket['page'])->toBe('/kenali-diri')
         ->and($ticket['detail'])->toContain('[email]')->toContain('[nomor]')->toContain('[tautan]')
         ->and($items['match-low-rekomendasi']['count'])->toBe(1)
-        ->and($items['checkout-unpaid']['kind'])->toBe('kebutuhan');
+        ->and($items['checkout-unpaid']['kind'])->toBe('kebutuhan')
+        ->and($items['step-confused-esai']['source'])->toBe('Langkah membingungkan')
+        ->and($items['step-confused-esai']['page'])->toBe('/dashboard');
 
     $payload = json_encode($items->all());
     expect($payload)->not->toContain('rahasia@contoh.id')->not->toContain('3456')->not->toContain('Rahasia Nama');

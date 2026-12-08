@@ -27,6 +27,16 @@ dengan goal Skular**.
 
 ---
 
+## V2.4.0 (2026-12-08)
+
+- [Insting Farhan] Tombol *Laporkan* jadi **Tanya / lapor** (ikon gelembung chat): pilihan "Aku bingung", "Ada error", "Info beasiswa salah", "Saran / lainnya". Pesan selalu tersimpan dulu sebagai tiket, baru setelah itu mentee bisa *Lanjut chat di WhatsApp* dengan nomor laporan di pesannya.
+  - Goal/Value: semua masukan masuk sistem (bukan tercecer di WA Farhan), jadi bisa dicek dan diperbaiki otomatis di tahap berikutnya.
+  - Ukur dengan: jumlah tiket per minggu vs chat manual ke WA Farhan.
+- [Insting Farhan] Setiap lembar langkah di Daftar punya **"Langkah ini jelas? Jelas / Bingung"** (satu ketukan, jawaban terakhir per langkah per beasiswa). *Bingung* langsung membuka Tanya / lapor dengan nama langkah dan beasiswa sudah terisi.
+  - Goal/Value: North Star (completion rate langkah): langkah yang paling membingungkan terlihat, lalu copy-nya direvisi duluan.
+  - Lolos tes ChatGPT? Ya: masukan terikat ke langkah dan beasiswa tertentu milik mentee, jadi perbaikan tepat sasaran.
+  - Ukur dengan: daftar "Langkah membingungkan" di Keluhan & kebutuhan dashboard tim (merah bila 3 mentee atau lebih bingung dalam 14 hari).
+
 ## V2.3.2 (2026-12-08)
 
 - [Bug] Lulusan S1 yang ingin lanjut S2 kini melihat beasiswa S2: pencocokan memakai jenjang saat ini **dan** jenjang tujuan. Rekomendasi diurutkan dari yang paling cocok, dan filter profil yang kosong menawarkan "Lihat semua beasiswa".
