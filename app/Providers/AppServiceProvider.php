@@ -86,7 +86,6 @@ use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Contracts\SiteAnalyticsServiceInterface;
 use App\Contracts\SiteSettingServiceInterface;
 use App\Contracts\SkularDashboardReportsInterface;
-use App\Contracts\SkularDashboardSyncInterface;
 use App\Contracts\SpeakingAssessmentServiceInterface;
 use App\Contracts\StepAnalyticsServiceInterface;
 use App\Contracts\StepFeedbackServiceInterface;
@@ -198,7 +197,6 @@ use App\Services\ScholarshipTrackService;
 use App\Services\SiteAnalyticsService;
 use App\Services\SiteSettingService;
 use App\Services\SkularDashboardReports;
-use App\Services\SkularDashboardSync;
 use App\Services\SpeakingAssessmentService;
 use App\Services\StepAnalyticsService;
 use App\Services\StepFeedbackService;
@@ -436,7 +434,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CeoDashboardServiceInterface::class, CeoDashboardService::class);
         $this->app->bind(AdminGrantServiceInterface::class, AdminGrantService::class);
         $this->app->bind(SkularDashboardReportsInterface::class, SkularDashboardReports::class);
-        $this->app->bind(SkularDashboardSyncInterface::class, SkularDashboardSync::class);
         $this->app->scoped(DocumentExampleServiceInterface::class, DocumentExampleService::class);
         // Scoped: the Fortify response reads the outcome of the send made earlier in the same request.
         $this->app->scoped(EmailVerificationServiceInterface::class, EmailVerificationService::class);

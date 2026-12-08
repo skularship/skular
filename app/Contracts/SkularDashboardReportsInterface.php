@@ -5,7 +5,8 @@ namespace App\Contracts;
 use Carbon\CarbonImmutable;
 
 /**
- * Builds the upsert reports sent to dashboard.skularship.com next to the counted events (revisi 2026-12-06):
+ * Builds the aggregated reports the /admin CEO dashboard reads (revisi 2026-12-06; the dashboard.skularship.com sync
+ * was retired 2026-12-08):
  * behavior_day (DAU, pages, flows, paths, sources per WIB day), retention (weekly sign-up cohorts) and issues
  * (mentee complaints to fix and needs to build from). Everything is aggregated or redacted: no name, email, phone,
  * user id or ticket screenshot ever leaves Skular.

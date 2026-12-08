@@ -5,6 +5,7 @@ use App\Enums\AdminRole;
 use App\Filament\Pages\Operational;
 use App\Filament\Widgets\IssueBoard;
 use App\Filament\Widgets\MenteeBehavior;
+use App\Filament\Widgets\MoneyClosing;
 use App\Filament\Widgets\UserTrend;
 use App\Models\LiveMentorMessage;
 use App\Models\Order;
@@ -126,20 +127,37 @@ test('the complaint board keeps technical failures off and lists them on the Tek
         ->assertSeeHtml('data-test="ai-autofix-note"');
 });
 
-test('the CEO dashboard shows the CEO widgets and the shortcuts moved to Operasional & teknis', function () {
+test('the CEO dashboard is the only dashboard: insight, charts and no link out', function () {
     $ceo = ceoAdmin();
 
     $this->actingAs($ceo)->get('/admin')
         ->assertOk()
         ->assertSee('data-test="weekly-insight"', false)
-        ->assertSee('Insight lengkap')
-        ->assertSee((string) config('skular_dashboard.public_url'), false)
-        ->assertDontSee('data-test="user-trend"', false)
+        ->assertSee('data-test="user-trend"', false)
+        ->assertDontSee('Insight lengkap')
+        ->assertDontSee('dashboard.skularship.com')
         ->assertDontSee('Ubah apa yang mentee lihat');
 
     $this->actingAs($ceo)->get(Operational::getUrl())
         ->assertOk()
         ->assertSee('Ubah apa yang mentee lihat');
+});
+
+test('the CEO sees revenue and the Pro closing price against the Rp25-75 rb target', function () {
+    config(['pricing.enabled' => true]);
+    $ceo = ceoAdmin();
+    Permission::findOrCreate('ViewAny:Order', 'web');
+    $ceo->givePermissionTo('ViewAny:Order');
+
+    Order::factory()->paid()->create(['amount' => 50000]);
+    Order::factory()->paid()->create(['amount' => 150000]);
+    Order::factory()->create(['amount' => 30000]);
+
+    Livewire::actingAs($ceo)->test(MoneyClosing::class)
+        ->assertSee('Rp200.000')
+        ->assertSee('Rp100.000')
+        ->assertSee('50%')
+        ->assertSee('1 dari 2 penjualan Pro');
 });
 
 test('scholarship interest counts detail visits and ticks per scholarship, without admins', function () {

@@ -12,6 +12,7 @@ use App\Filament\Widgets\JourneyProgress;
 use App\Filament\Widgets\MenteeBehavior;
 use App\Filament\Widgets\MenteeFunnel;
 use App\Filament\Widgets\ModuleFeedbackSummary;
+use App\Filament\Widgets\MoneyClosing;
 use App\Filament\Widgets\PaymentStats;
 use App\Filament\Widgets\QcQueue;
 use App\Filament\Widgets\ScholarshipDataHealth;
@@ -91,13 +92,13 @@ class Dashboard extends BaseDashboard
      */
     public function getWidgets(): array
     {
-        // Revisi 2026-12-07 (Farhan): only what the CEO acts on here. Charts, behaviour and complaints live in
-        // dashboard.skularship.com (menu "Insight lengkap"); the widget classes stay for that sync and their tests.
+        // Keputusan Farhan 2026-12-08 malam: /admin is the only dashboard (dashboard.skularship.com is retired), so the
+        // CEO view carries the numbers, money, charts, behaviour and complaints again.
         return match ($this->currentView()) {
             // Objektif 3 (keputusan Farhan 2026-12-08): "Perlu diperbaiki hari ini" opens every view.
             'teknis' => [FixToday::class, AiHealth::class, TechHealth::class, PaymentStats::class],
             'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, ScholarshipDataHealth::class],
-            default => [FixToday::class, WeeklyInsight::class, StepHealth::class, ScholarshipInterest::class, ActionInbox::class],
+            default => [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, ScholarshipInterest::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
         };
     }
 
