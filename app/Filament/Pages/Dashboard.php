@@ -2,7 +2,6 @@
 
 namespace App\Filament\Pages;
 
-use App\Enums\AdminRole;
 use App\Filament\Widgets\ActionInbox;
 use App\Filament\Widgets\AiHealth;
 use App\Filament\Widgets\ContentReadiness;
@@ -22,6 +21,7 @@ use App\Filament\Widgets\TechHealth;
 use App\Filament\Widgets\UserTrend;
 use App\Filament\Widgets\WeeklyInsight;
 use App\Models\User;
+use App\Support\AdminFocus;
 use Filament\Actions\Action;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Widgets\WidgetConfiguration;
@@ -39,21 +39,19 @@ use Livewire\Attributes\Url;
  * P2 2026-12-08 (objektif 6 "dashboard per role"): three views on the same page, switched with the header buttons
  * (?tampilan=): CEO (Farhan: angka inti + langkah terburuk), Teknis (Rafi: AI gagal, error, sinkron, pembayaran) and
  * Konten (Aqilah: antrean QC, kesehatan data, langkah membingungkan). The default follows the admin's role.
+ * Revisi 2026-12-08 (keputusan Farhan "menu ikut tampilan"): the chosen view also narrows the left menu
+ * (AdminFocus, FocusedNavigationManager).
  */
 class Dashboard extends BaseDashboard
 {
     protected static ?string $title = 'Dasbor';
 
     /**
-     * Views and who may open them.
+     * Views, who may open them and the menu groups each shows (single source: AdminFocus).
      *
-     * @var array<string, array{label: string, roles: list<string>}>
+     * @var array<string, array{label: string, roles: list<string>, groups: list<string>}>
      */
-    public const VIEWS = [
-        'ceo' => ['label' => 'CEO', 'roles' => [AdminRole::SuperAdmin->value, AdminRole::CoAdmin->value]],
-        'teknis' => ['label' => 'Teknis', 'roles' => [AdminRole::SuperAdmin->value, AdminRole::CoAdmin->value]],
-        'konten' => ['label' => 'Konten & QC', 'roles' => [AdminRole::SuperAdmin->value, AdminRole::CoAdmin->value, AdminRole::AdminProduct->value, AdminRole::StaffDivisi->value, AdminRole::StaffModul->value]],
-    ];
+    public const VIEWS = AdminFocus::VIEWS;
 
     /**
      * The shown view (ceo | teknis | konten); empty = the default of the admin's role.
@@ -108,13 +106,9 @@ class Dashboard extends BaseDashboard
      */
     public function currentView(): string
     {
-        $allowed = $this->allowedViews();
+        $user = Auth::user();
 
-        if (in_array($this->tampilan, $allowed, true)) {
-            return $this->tampilan;
-        }
-
-        return $allowed[0] ?? 'konten';
+        return AdminFocus::current($user instanceof User ? $user : null, $this->tampilan !== '' ? $this->tampilan : null);
     }
 
     /**
@@ -137,9 +131,8 @@ class Dashboard extends BaseDashboard
             ->color($view === $current ? 'primary' : 'gray')
             ->outlined($view !== $current)
             ->extraAttributes(['data-test' => "dashboard-view-{$view}"])
-            ->action(function () use ($view): void {
-                $this->tampilan = $view;
-            }), $allowed);
+            // A full visit so the left menu follows the view too (AdminFocus remembers it in the session).
+            ->url(static::getUrl(['tampilan' => $view])), $allowed);
     }
 
     /**
@@ -151,19 +144,7 @@ class Dashboard extends BaseDashboard
     {
         $user = Auth::user();
 
-        if (! $user instanceof User) {
-            return [];
-        }
-
-        $views = [];
-
-        foreach (self::VIEWS as $view => $definition) {
-            if ($user->hasAnyRole($definition['roles'])) {
-                $views[] = $view;
-            }
-        }
-
-        return $views;
+        return AdminFocus::views($user instanceof User ? $user : null);
     }
 
     /**

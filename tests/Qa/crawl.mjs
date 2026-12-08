@@ -188,8 +188,8 @@ function inspectLayout({ isPhone, CLICKABLE }) {
         if (!visible(el) || el.children.length > 2) continue;
         const s = getComputedStyle(el);
         const r = el.getBoundingClientRect();
-        // Screen-reader-only text and deliberate "..." truncation are not bugs.
-        if (r.width <= 2 || r.height <= 2 || s.clip !== 'auto' || el.matches('.sr-only, [class*="sr-only"]') || s.textOverflow === 'ellipsis' || el.closest('[class*="line-clamp"]')) continue;
+        // Screen-reader-only text, deliberate "..." truncation and textless decoration (game previews) are not bugs.
+        if (!(el.innerText || '').trim() || r.width <= 2 || r.height <= 2 || s.clip !== 'auto' || el.matches('.sr-only, [class*="sr-only"]') || s.textOverflow === 'ellipsis' || el.closest('[class*="line-clamp"]')) continue;
         if (s.overflow === 'hidden' && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 4)) out.clipped.push(label(el));
     }
 

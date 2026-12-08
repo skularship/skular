@@ -107,6 +107,7 @@ use App\Contracts\VaultServiceInterface;
 use App\Contracts\VoucherServiceInterface;
 use App\Contracts\WritingAssessmentServiceInterface;
 use App\Contracts\XpServiceInterface;
+use App\Filament\Navigation\FocusedNavigationManager;
 use App\Filament\RichEditor\FontFamilyPlugin;
 use App\Filament\RichEditor\FontSizePlugin;
 use App\Models\User;
@@ -219,6 +220,7 @@ use App\Support\DiamondEarned;
 use App\Support\DiamondShortfall;
 use App\Support\MaterialStyles;
 use Carbon\CarbonImmutable;
+use Filament\Navigation\NavigationManager;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Auth\Events\Verified;
@@ -247,6 +249,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->registerServiceBindings();
+        // Objektif 6 (keputusan Farhan 2026-12-08): the admin menu only shows the groups of the current view.
+        $this->app->scoped(NavigationManager::class, fn (): NavigationManager => new FocusedNavigationManager);
     }
 
     /**

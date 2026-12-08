@@ -14,6 +14,8 @@ use App\Models\Scholarship;
 use App\Models\ScholarshipInfoReport;
 use App\Models\ScholarshipStep;
 use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Filament\Navigation\NavigationGroup;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Role;
 
@@ -84,4 +86,41 @@ test('AI failures of the last day are counted per feature', function () {
     expect($ai['live_mentor_failed'])->toBe(1)
         ->and($ai['live_mentor_total'])->toBe(2)
         ->and($ai['research_processing_stuck'])->toBe(1);
+});
+
+/**
+ * Keputusan Farhan 2026-12-08 "menu ikut tampilan": the left menu only shows the groups of the current view.
+ *
+ * @return list<string>
+ */
+function adminMenuGroups(): array
+{
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    app()->forgetScopedInstances();
+
+    return array_values(array_filter(array_map(
+        fn (NavigationGroup $group): ?string => $group->getLabel(),
+        Filament\Facades\Filament::getNavigation(),
+    )));
+}
+
+test('the left menu follows the dashboard view and Super Admin can still open every menu', function () {
+    $this->actingAs(roleAdmin(AdminRole::SuperAdmin));
+
+    $this->get('/admin?tampilan=ceo')->assertOk();
+    expect(adminMenuGroups())->toContain('Toko & Diamond')->not->toContain('Latihan', 'Administrasi Sistem');
+
+    $this->get('/admin?tampilan=konten')->assertOk();
+    expect(adminMenuGroups())->toContain('Beasiswa', 'Latihan')->not->toContain('Administrasi Sistem', 'Toko & Diamond');
+
+    $this->get('/admin?menu=semua')->assertOk()->assertSee('Menu ringkas');
+    expect(adminMenuGroups())->toContain('Beasiswa', 'Administrasi Sistem', 'Toko & Diamond');
+});
+
+test('Admin Product keeps the menu its permissions give, without the Super Admin switch', function () {
+    $this->seed(RoleSeeder::class);
+    $this->actingAs(roleAdmin(AdminRole::AdminProduct));
+
+    $this->get('/admin?menu=semua')->assertOk()->assertDontSee('Menu ringkas');
+    expect(adminMenuGroups())->toContain('Beasiswa', 'Toko & Diamond');
 });
