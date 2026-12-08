@@ -17,7 +17,9 @@ interface CommunitySignalServiceInterface
      *
      * @param  Scholarship  $scholarship  The scholarship.
      * @param  User|null  $viewer  The mentee looking (left out of the counts), null for guests.
+     * @param  bool|null  $viewer_chose  Whether the viewer chose this scholarship, when the caller already knows (null = look it up).
+     * @param  bool  $with_stages  Also read the reported stage results (the scholarship page; Daftar only needs the counts).
      * @return array{preparing: int|null, same_field: array{count: int, label: string}|null, submitted: int|null, stages: list<array{stage: string, reported: int, passed: int}>}
      */
-    public function forScholarship(Scholarship $scholarship, ?User $viewer = null): array;
+    public function forScholarship(Scholarship $scholarship, ?User $viewer = null, ?bool $viewer_chose = null, bool $with_stages = true): array;
 }

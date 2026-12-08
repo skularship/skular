@@ -355,7 +355,7 @@ class Show extends Component
             'max_selections' => $application_service->maxSelections($user),
             'active_application_id' => $application_service->activeApplication($user)?->scholarship_id,
             // P5 2026-12-08 (objektif 7): anonymous counts from other mentees (k >= community.min_count).
-            'community' => app(CommunitySignalServiceInterface::class)->forScholarship($this->scholarship, $user),
+            'community' => app(CommunitySignalServiceInterface::class)->forScholarship($this->scholarship, $user, viewer_chose: $application !== null),
         ]);
     }
 

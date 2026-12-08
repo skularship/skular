@@ -130,7 +130,7 @@ class Dashboard extends Component
             // Keputusan Farhan 2026-12-08: two views, "jalan" (Duolingo, default) and "simpel" (dropdowns).
             'daftar_view' => $user->daftarView(),
             // P5 2026-12-08 (objektif 7): "N mentee lain lagi menyiapkan ini" on the stacked card (anonymous, k >= 5).
-            'community' => $scholarship === null ? null : app(CommunitySignalServiceInterface::class)->forScholarship($scholarship, $user),
+            'community' => $scholarship === null ? null : app(CommunitySignalServiceInterface::class)->forScholarship($scholarship, $user, viewer_chose: true, with_stages: false),
         ]);
     }
 

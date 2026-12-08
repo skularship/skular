@@ -13,27 +13,29 @@ use Illuminate\Support\Facades\Cache;
 /**
  * Anonymous community signals per scholarship (P5 2026-12-08, objektif 7). Counts come from chosen scholarships and the
  * stage results mentees reported (Catat Hasil); only counts reach the cache and the page, never ids or names, and each
- * number needs at least community.min_count mentees behind it (k-anonymity).
+ * number needs at least community.min_count mentees behind it (k-anonymity). The chosen-by counts are one grouped
+ * query, the stage results a second one that only the scholarship page asks for.
  */
 class CommunitySignalService implements CommunitySignalServiceInterface
 {
     /**
      * {@inheritDoc}
      */
-    public function forScholarship(Scholarship $scholarship, ?User $viewer = null): array
+    public function forScholarship(Scholarship $scholarship, ?User $viewer = null, ?bool $viewer_chose = null, bool $with_stages = true): array
     {
-        $min = max(3, (int) config('community.min_count', 5));
-        $base = $this->counts($scholarship);
+        $min = $this->minimum();
+        $base = $this->chosenCounts($scholarship);
 
         // The viewer is never counted in "others" numbers.
-        $viewer_has_it = $viewer !== null && $viewer->scholarshipApplications()->where('scholarship_id', $scholarship->id)->exists();
-        $preparing = $base['preparing'] - ($viewer_has_it ? 1 : 0);
+        $viewer_chose ??= $viewer !== null && $viewer->scholarshipApplications()->where('scholarship_id', $scholarship->id)->exists();
+        $mine = $viewer !== null && $viewer_chose ? 1 : 0;
+        $preparing = $base['preparing'] - $mine;
 
         $same_field = null;
         $field = $viewer?->study_field;
 
         if ($field !== null) {
-            $count = (int) ($base['fields'][$field->value] ?? 0) - ($viewer_has_it ? 1 : 0);
+            $count = (int) ($base['fields'][$field->value] ?? 0) - $mine;
             $same_field = $count >= $min ? ['count' => $count, 'label' => (string) $field->getLabel()] : null;
         }
 
@@ -41,49 +43,75 @@ class CommunitySignalService implements CommunitySignalServiceInterface
             'preparing' => $preparing >= $min ? $preparing : null,
             'same_field' => $same_field,
             'submitted' => $base['submitted'] >= $min ? $base['submitted'] : null,
-            'stages' => array_values(array_filter($base['stages'], fn (array $stage): bool => $stage['reported'] >= $min)),
+            'stages' => $with_stages ? array_values(array_filter($this->stageCounts($scholarship), fn (array $stage): bool => $stage['reported'] >= $min)) : [],
         ];
     }
 
     /**
-     * Raw counts of one scholarship, cached for config('community.cache_minutes').
-     *
-     * @return array{preparing: int, submitted: int, fields: array<string, int>, stages: list<array{stage: string, reported: int, passed: int}>}
+     * The k-anonymity floor (never below 3).
      */
-    private function counts(Scholarship $scholarship): array
+    private function minimum(): int
     {
-        $minutes = max(1, (int) config('community.cache_minutes', 60));
+        return max(3, (int) config('community.min_count', 5));
+    }
 
-        return Cache::remember("community:scholarship:{$scholarship->id}", now()->addMinutes($minutes), function () use ($scholarship): array {
-            $applications = ScholarshipApplication::query()->where('scholarship_id', $scholarship->id);
+    /**
+     * Mentees who chose the scholarship, those who submitted, and per study field, in one grouped query (cached).
+     *
+     * @return array{preparing: int, submitted: int, fields: array<string, int>}
+     */
+    private function chosenCounts(Scholarship $scholarship): array
+    {
+        return Cache::remember("community:chosen:{$scholarship->id}", $this->ttl(), function () use ($scholarship): array {
+            $submitted_statuses = [ApplicationStatus::Submitted->value, ApplicationStatus::ResultReported->value];
+            $counts = ['preparing' => 0, 'submitted' => 0, 'fields' => []];
 
-            $fields = (clone $applications)
+            $rows = ScholarshipApplication::query()
+                ->where('scholarship_id', $scholarship->id)
                 ->join('users', 'users.id', '=', 'scholarship_applications.user_id')
-                ->whereNotNull('users.study_field')
-                ->selectRaw('users.study_field as field, COUNT(*) as total')
-                ->groupBy('users.study_field')
+                ->selectRaw('users.study_field as field, scholarship_applications.status as status, COUNT(*) as total')
+                ->groupBy('users.study_field', 'scholarship_applications.status')
                 ->toBase()
-                ->pluck('total', 'field')
-                ->map(fn ($total): int => (int) $total)
-                ->all();
+                ->get();
 
-            $stages = array_values(ApplicationStageResult::query()
-                ->whereIn('scholarship_application_id', (clone $applications)->select('id'))
-                ->selectRaw("stage, COUNT(*) as reported, SUM(CASE WHEN outcome = 'lolos' THEN 1 ELSE 0 END) as passed")
-                ->groupBy('stage')
-                ->orderByDesc('reported')
-                ->limit(3)
-                ->toBase()
-                ->get()
-                ->map(fn ($row): array => ['stage' => (string) $row->stage, 'reported' => (int) $row->reported, 'passed' => (int) $row->passed])
-                ->all());
+            foreach ($rows as $row) {
+                $total = (int) $row->total;
+                $counts['preparing'] += $total;
+                $counts['submitted'] += in_array((string) $row->status, $submitted_statuses, true) ? $total : 0;
 
-            return [
-                'preparing' => (clone $applications)->count(),
-                'submitted' => (clone $applications)->whereIn('status', [ApplicationStatus::Submitted, ApplicationStatus::ResultReported])->count(),
-                'fields' => array_map('intval', $fields),
-                'stages' => $stages,
-            ];
+                if ($row->field !== null) {
+                    $counts['fields'][(string) $row->field] = ($counts['fields'][(string) $row->field] ?? 0) + $total;
+                }
+            }
+
+            return $counts;
         });
+    }
+
+    /**
+     * Reported stage results of the scholarship, the three most reported stages (cached).
+     *
+     * @return list<array{stage: string, reported: int, passed: int}>
+     */
+    private function stageCounts(Scholarship $scholarship): array
+    {
+        return Cache::remember("community:stages:{$scholarship->id}", $this->ttl(), fn (): array => array_values(ApplicationStageResult::query()
+            ->whereIn('scholarship_application_id', ScholarshipApplication::query()->where('scholarship_id', $scholarship->id)->select('id'))
+            ->selectRaw("stage, COUNT(*) as reported, SUM(CASE WHEN outcome = 'lolos' THEN 1 ELSE 0 END) as passed")
+            ->groupBy('stage')
+            ->orderByDesc('reported')
+            ->limit(3)
+            ->toBase()
+            ->get()
+            ->map(fn ($row): array => ['stage' => (string) $row->stage, 'reported' => (int) $row->reported, 'passed' => (int) $row->passed])
+            ->all()));
+    }
+
+    /**
+     * Cache lifetime of the counts.
+     */
+    private function ttl(): \DateTimeInterface
+    {
+        return now()->addMinutes(max(1, (int) config('community.cache_minutes', 60)));
     }
 }

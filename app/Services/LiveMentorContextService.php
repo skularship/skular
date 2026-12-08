@@ -247,7 +247,7 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
         }
 
         // P4 2026-12-08 (objektif 5): the mentor tells team-checked data apart from AI research that nobody checked yet.
-        $rows = collect($scholarship->research_documents ?? [])->filter(fn ($row): bool => is_array($row) && filled($row['name'] ?? null));
+        $rows = collect($scholarship->research_documents ?? [])->filter(fn (array $row): bool => filled($row['name']));
         $verified_documents = $rows->filter(fn (array $row): bool => (bool) ($row['verified'] ?? false) || $scholarship->research_status === 'admin')->pluck('name')->take(15)->implode(', ');
         $ai_documents = $rows->reject(fn (array $row): bool => (bool) ($row['verified'] ?? false) || $scholarship->research_status === 'admin')->pluck('name')->take(15)->implode(', ');
         $stages = $scholarship->steps()->get()->map(fn (ScholarshipStep $step): string => $step->title.($step->isVerified() ? ' (dicek tim)' : ' (riset AI, belum dicek tim)'))->implode(', ');
