@@ -199,11 +199,10 @@ class Index extends Component
             return [];
         }
 
-        $eligible = $user->level->matchingLevels();
-        $level = count($eligible) === 1 ? $eligible[0] : null;
+        $eligible = UserProfileData::fromUser($user)->eligibleLevelValues();
 
         return array_filter([
-            'level' => $level instanceof EducationLevel ? $level->value : '',
+            'level' => count($eligible) === 1 ? $eligible[0] : '',
             'scope' => $user->desired_location?->isStudyDestination() ? $user->desired_location->value : '',
             'semester' => $user->current_semester === null ? '' : (string) $user->current_semester,
         ]);
@@ -462,6 +461,9 @@ class Index extends Component
             'match_chips' => $can_match ? $this->matchChips($user) : [],
             'filtering' => $filtering,
             'on_profile' => $on_profile,
+            // Empty on the profile filter while other open scholarships exist: offer "Lihat semua beasiswa".
+            'others_beyond_profile' => $on_profile && $scholarships->isEmpty()
+                && Scholarship::query()->where('status', ScholarshipStatus::Active)->whereNotIn('id', $hidden_ids)->exists(),
             'has_profile_filters' => $profile_filters !== [],
             'active_filters' => $this->activeFilters(),
             'levels' => EducationLevel::cases(),
@@ -493,8 +495,8 @@ class Index extends Component
         $pool = $this->matchPool($user, $selected_ids);
         $matches = $this->recommended_ids === []
             ? $pool->take(self::RECOMMENDATIONS)->values()
+            // QA 2026-12-08: the draw is random, but the cards stay best first (the pool is already sorted by match).
             : $pool->filter(fn (ScholarshipMatchData $match): bool => in_array($match->scholarship->id, $this->recommended_ids, true))
-                ->sortBy(fn (ScholarshipMatchData $match): int|false => array_search($match->scholarship->id, $this->recommended_ids, true))
                 ->values();
 
         $models = Scholarship::query()->whereIn('id', $matches->map(fn (ScholarshipMatchData $match): int => $match->scholarship->id)->all())->get()->keyBy('id');

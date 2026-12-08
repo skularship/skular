@@ -434,12 +434,12 @@
                 :icon="filled($search) ? 'magnifying-glass' : ($filtering ? 'funnel' : 'academic-cap')"
                 :title="filled($search)
                     ? __('Yah, belum ketemu!')
-                    : ($filtering ? __('Tidak ada hasil untuk filter ini') : ($mine->isNotEmpty() || $recommended->isNotEmpty() ? __('Semua beasiswa sudah tampil di atas') : __('Belum ada beasiswa yang tersedia')))"
+                    : ($filtering ? __('Tidak ada hasil untuk filter ini') : ($mine->isNotEmpty() || $recommended->isNotEmpty() ? __('Semua beasiswa sudah tampil di atas') : ($others_beyond_profile ? __('Belum ada lagi yang pas sama profilmu') : __('Belum ada beasiswa yang tersedia'))))"
                 :description="filled($search)
                     ? __('Coba gunakan kata kunci lain atau periksa kembali penulisan pencarianmu.')
                     : ($filtering
                         ? __('Coba ubah atau reset filter agar kamu bisa menemukan lebih banyak pilihan.')
-                        : __('Katalog akan bertambah begitu admin menambahkan beasiswa. Cek lagi nanti ya.'))"
+                        : ($others_beyond_profile ? __('Intip semua beasiswa, siapa tahu ada yang tetap bisa kamu kejar.') : __('Katalog akan bertambah begitu admin menambahkan beasiswa. Cek lagi nanti ya.')))"
                 data-test="scholarship-empty"
             >
                 @if ($lacking !== [])
@@ -447,6 +447,8 @@
                 @endif
                 @if ($filtering)
                     <x-actions.button type="button" variant="outline" icon="x-mark" wire:click="resetFilters">{{ __('Hapus filter') }}</x-actions.button>
+                @elseif ($others_beyond_profile)
+                    <x-actions.button type="button" variant="outline" icon="academic-cap" wire:click="showEverything" data-test="empty-show-everything">{{ __('Lihat semua beasiswa') }}</x-actions.button>
                 @endif
             </x-ui.empty-state>
         @else

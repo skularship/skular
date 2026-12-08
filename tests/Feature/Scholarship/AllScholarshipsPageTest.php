@@ -254,3 +254,23 @@ test('the catalog works without profiling and offers a visible clear-filter butt
         ->call('resetFilters')
         ->assertSet('level', '');
 });
+
+test('an empty profile filter offers every scholarship when others are open', function () {
+    $mentee = User::factory()->profiled()->create([
+        'level' => EducationLevel::S1,
+        'desired_level' => EducationLevel::S1,
+        'desired_location' => LocationScope::DalamNegeri,
+    ]);
+    Scholarship::factory()->forLevel(EducationLevel::S3)->withoutRequirements()->create([
+        'scholarship_name' => 'Beasiswa Doktor Uji',
+        'scope' => LocationScope::LuarNegeri,
+        'closing_date' => now()->addDays(30)->toDateString(),
+    ]);
+
+    Livewire::actingAs($mentee)
+        ->test(Index::class)
+        ->assertSee('Belum ada lagi yang pas sama profilmu')
+        ->assertSeeHtml('data-test="empty-show-everything"')
+        ->call('showEverything')
+        ->assertSee('Beasiswa Doktor Uji');
+});
