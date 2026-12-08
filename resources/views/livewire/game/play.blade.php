@@ -1,6 +1,8 @@
 {{-- Fullscreen launcher for Skular Arcade games (Skular Bird, Skular Run, Skular vs Zombie). --}}
 <div
     class="fixed inset-0 bg-navy"
+    {{-- Above the in-flow cookie banner (z-60) so "Menu Game" (Keluar) is always reachable; inline so it also beats the landscape rule. --}}
+    style="z-index: 61"
     data-game-root
     x-effect="open ? (document.documentElement.dataset.gameMenu = '1') : delete document.documentElement.dataset.gameMenu"
     data-test="arcade-page-{{ $slug }}"
