@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Contracts\DailyDigestServiceInterface;
 use App\Contracts\SupportAgentServiceInterface;
 use App\Models\SupportTicket;
 use Illuminate\Http\JsonResponse;
@@ -19,6 +20,14 @@ class SupportAgentController extends Controller
     public function index(Request $request, SupportAgentServiceInterface $agent): JsonResponse
     {
         return response()->json(['tickets' => $agent->queue((int) $request->integer('limit', 5))]);
+    }
+
+    /**
+     * Today's digest (DailyDigestServiceInterface): the five things to fix first, without mentee identity.
+     */
+    public function digest(DailyDigestServiceInterface $digest): JsonResponse
+    {
+        return response()->json($digest->today());
     }
 
     /**

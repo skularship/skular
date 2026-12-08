@@ -133,7 +133,8 @@ test('the dashboard no longer pushes the archived module curriculum', function (
     Module::factory()->draft()->create();
 
     $this->actingAs($admin)
-        ->get('/admin')
+        // The Latihan menu lives in the Konten view (keputusan Farhan 2026-12-08, menu ikut tampilan).
+        ->get('/admin?tampilan=konten')
         ->assertOk()
         ->assertSee('Modul teori Try Out')
         ->assertDontSee('Buat modul baru')

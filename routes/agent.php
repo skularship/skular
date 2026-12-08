@@ -11,4 +11,6 @@ use Illuminate\Support\Facades\Route;
 Route::middleware([AuthenticateSupportAgent::class, SubstituteBindings::class])->prefix('agent/support')->name('agent.support.')->group(function (): void {
     Route::get('tickets', [SupportAgentController::class, 'index'])->name('index');
     Route::post('tickets/{ticket}', [SupportAgentController::class, 'update'])->whereNumber('ticket')->name('update');
+    // Objektif 3 (keputusan Farhan 2026-12-08): the same "5 hal yang perlu diperbaiki hari ini" the dashboard shows.
+    Route::get('digest', [SupportAgentController::class, 'digest'])->name('digest');
 });

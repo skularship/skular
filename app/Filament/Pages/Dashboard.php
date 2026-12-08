@@ -6,6 +6,7 @@ use App\Filament\Widgets\ActionInbox;
 use App\Filament\Widgets\AiHealth;
 use App\Filament\Widgets\ContentReadiness;
 use App\Filament\Widgets\CurriculumOverview;
+use App\Filament\Widgets\FixToday;
 use App\Filament\Widgets\IssueBoard;
 use App\Filament\Widgets\JourneyProgress;
 use App\Filament\Widgets\MenteeBehavior;
@@ -93,9 +94,10 @@ class Dashboard extends BaseDashboard
         // Revisi 2026-12-07 (Farhan): only what the CEO acts on here. Charts, behaviour and complaints live in
         // dashboard.skularship.com (menu "Insight lengkap"); the widget classes stay for that sync and their tests.
         return match ($this->currentView()) {
-            'teknis' => [AiHealth::class, TechHealth::class, PaymentStats::class],
-            'konten' => [ActionInbox::class, QcQueue::class, StepHealth::class, ScholarshipDataHealth::class],
-            default => [WeeklyInsight::class, StepHealth::class, ScholarshipInterest::class, ActionInbox::class],
+            // Objektif 3 (keputusan Farhan 2026-12-08): "Perlu diperbaiki hari ini" opens every view.
+            'teknis' => [FixToday::class, AiHealth::class, TechHealth::class, PaymentStats::class],
+            'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, ScholarshipDataHealth::class],
+            default => [FixToday::class, WeeklyInsight::class, StepHealth::class, ScholarshipInterest::class, ActionInbox::class],
         };
     }
 

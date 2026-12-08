@@ -22,4 +22,6 @@ Schedule::command('dashboard:sync')->everyTenMinutes()->withoutOverlapping();
 Schedule::command('support:triage')->everyFiveMinutes()->withoutOverlapping();
 // P1 2026-12-08: completion per Daftar step, read by the Aqilah dashboard (langkah terburuk).
 Schedule::command('steps:snapshot')->dailyAt('23:50')->timezone('Asia/Jakarta')->withoutOverlapping();
+// Objektif 3 (keputusan Farhan 2026-12-08): "5 hal yang perlu diperbaiki hari ini" for the dashboard and the night agent.
+Schedule::command('digest:daily')->dailyAt('05:40')->timezone('Asia/Jakarta')->withoutOverlapping();
 Schedule::command('dashboard:sync --snapshot')->dailyAt('23:55')->timezone('Asia/Jakarta')->withoutOverlapping();
