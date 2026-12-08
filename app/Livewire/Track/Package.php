@@ -6,6 +6,7 @@ use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\PackageExportServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
+use App\Contracts\StepAnalyticsServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
@@ -53,6 +54,7 @@ class Package extends Component
     public function markExported(): void
     {
         $application = $this->application();
+        app(StepAnalyticsServiceInterface::class)->record($this->user(), $application->id, 'export', 'export');
 
         if ($application->exported_at === null) {
             $application->forceFill(['exported_at' => now()])->save();

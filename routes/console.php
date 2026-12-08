@@ -20,4 +20,6 @@ Schedule::command('tryout:close-expired')->everyMinute()->withoutOverlapping();
 Schedule::command('iq:close-expired')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('dashboard:sync')->everyTenMinutes()->withoutOverlapping();
 Schedule::command('support:triage')->everyFiveMinutes()->withoutOverlapping();
+// P1 2026-12-08: completion per Daftar step, read by the Aqilah dashboard (langkah terburuk).
+Schedule::command('steps:snapshot')->dailyAt('23:50')->timezone('Asia/Jakarta')->withoutOverlapping();
 Schedule::command('dashboard:sync --snapshot')->dailyAt('23:55')->timezone('Asia/Jakarta')->withoutOverlapping();

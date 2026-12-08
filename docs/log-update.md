@@ -27,6 +27,13 @@ dengan goal Skular**.
 
 ---
 
+## V2.11.0 (2026-12-08)
+- [Insting Farhan, objektif 3] **Ukur tiap langkah Daftar**: buka lembar langkah, unduh Paket Daftar, dan klik *Situs resmi* tercatat sebagai event langkah (`step_events`, hanya id + kunci langkah, dedupe 30 menit); setiap malam 23:50 WIB `steps:snapshot` menyimpan per langkah: ada di jalan, selesai, sedang jadi Langkah hari ini, macet (> 7 hari), dibuka minggu ini, dan jawaban "Bingung".
+  - Goal/Value: iterasi harian berbasis data; tim tahu langkah mana yang paling perlu diperbaiki (`StepAnalyticsServiceInterface::worstSteps()`).
+  - Lolos tes ChatGPT? Fondasi data perilaku milik Skular (moat), bukan fitur mentee.
+  - Ukur dengan: completion rate per langkah naik minggu ke minggu; jumlah langkah macet turun.
+  - Event ikut masa simpan catatan aktivitas di Kebijakan Privasi (`behavior:prune`), tanpa versi legal baru.
+
 ## V2.10.3 (2026-12-08)
 - [Keputusan Farhan, opsi B] *Taruh di Skular* gratis untuk 3 berkas pertama akun Gratis; selebihnya Pro. Memakai ulang berkas yang sudah tersimpan selalu gratis.
   - Goal/Value: mentee Gratis merasakan enaknya "setor sekali, beasiswa berikutnya tinggal pakai" sebelum diajak ke Pro (uang + retensi).

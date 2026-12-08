@@ -26,7 +26,7 @@
             <div class="mt-4 space-y-2">
                 <x-actions.link-button class="w-full" icon="arrow-down-tray" :href="route('jalur.paket', $application)" wire:navigate data-test="open-package">{{ __('Ambil Paket Daftar') }}</x-actions.link-button>
                 @if ($scholarship->link)
-                    <x-actions.link-button class="w-full" variant="outline" icon-trailing="arrow-top-right-on-square" :href="$scholarship->link" target="_blank" rel="noopener">{{ __('Situs resmi') }}</x-actions.link-button>
+                    <x-actions.link-button class="w-full" variant="outline" icon-trailing="arrow-top-right-on-square" :href="route('scholarships.official', $scholarship)" target="_blank" rel="noopener">{{ __('Situs resmi') }}</x-actions.link-button>
                 @endif
                 @if (! $confirming)
                     <x-actions.button class="w-full" wire:click="$set('confirming', true)" data-test="submit-start">{{ __('Aku sudah submit') }}</x-actions.button>

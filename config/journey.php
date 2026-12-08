@@ -766,4 +766,14 @@ return [
     // Selection stages shown on the ticket when a scholarship has none set.
     'default_stages' => ['Administrasi', 'Wawancara', 'Pengumuman'],
 
+    // P1 2026-12-08 (objektif 3): Daftar step measurement (StepAnalyticsService, steps:snapshot 23:50 WIB).
+    'analytics' => [
+        // A step that stays "Langkah hari ini" this many days counts as stuck.
+        'stuck_days' => 7,
+        // The same event of the same step is recorded at most once per this many minutes.
+        'dedupe_minutes' => 30,
+        // Steps on fewer paths than this are left out of "langkah terburuk" (too little data).
+        'min_on_path' => 3,
+    ],
+
 ];

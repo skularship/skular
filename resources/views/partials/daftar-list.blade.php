@@ -17,7 +17,8 @@
             this.$nextTick(() => document.getElementById('langkah-' + key)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
         },
     }"
-    x-init="if (location.hash.startsWith('#langkah-')) { show(location.hash.slice(9)) }"
+    x-init="if (location.hash.startsWith('#langkah-')) { show(location.hash.slice(9)) }
+        @if ($primary) $watch('open', (key) => key && $wire.trackStep({{ $primary->id }}, key)) @endif"
     x-on:open-step.window="show($event.detail)"
     x-on:close-step.window="open = null"
     x-on:hashchange.window="if (location.hash.startsWith('#langkah-')) { show(location.hash.slice(9)) }"

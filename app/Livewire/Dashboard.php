@@ -8,6 +8,7 @@ use App\Contracts\PricingServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
+use App\Contracts\StepAnalyticsServiceInterface;
 use App\Contracts\StepFeedbackServiceInterface;
 use App\Contracts\UserPreferenceServiceInterface;
 use App\Data\PriceQuote;
@@ -22,6 +23,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use InvalidArgumentException;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Renderless;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -153,6 +155,19 @@ class Dashboard extends Component
 
         $application_service->setPrimary($this->user(), $application);
         $this->dispatch('sfx', name: 'select');
+    }
+
+    /**
+     * A step sheet/dropdown was opened (P1 2026-12-08, objektif 3): one "open" step event, no re-render. Unknown steps
+     * and other mentees' applications are ignored by the service.
+     *
+     * @param  int  $application_id  One of the mentee's own applications.
+     * @param  string  $step  Path key of the step.
+     */
+    #[Renderless]
+    public function trackStep(int $application_id, string $step, StepAnalyticsServiceInterface $analytics): void
+    {
+        $analytics->record($this->user(), $application_id, $step, 'open');
     }
 
     /**

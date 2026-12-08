@@ -130,7 +130,7 @@
                 @endif
 
                 @if (filled($scholarship->link))
-                    <a href="{{ $scholarship->link }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border-2 border-white/40 px-4 py-2 font-display text-sm font-extrabold text-white transition hover:bg-white/10">
+                    <a href="{{ route('scholarships.official', $scholarship) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border-2 border-white/40 px-4 py-2 font-display text-sm font-extrabold text-white transition hover:bg-white/10">
                         <x-icons.app-icon name="arrow-up-right" class="size-4" />
                         {{ __('Situs resmi') }}
                     </a>
@@ -680,7 +680,7 @@
     <x-ui.disclaimer align="start" :label="__('Catatan sumber')" data-test="scholarship-disclaimer">
         {{ __('Cek syarat terbaru di sumbernya. Skular tidak berafiliasi dengan penyelenggara.') }}
         @if (filled($scholarship->link))
-            <a href="{{ $scholarship->link }}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-brand-teal-deep hover:underline">{{ __('Situs resmi') }}</a>
+            <a href="{{ route('scholarships.official', $scholarship) }}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-brand-teal-deep hover:underline">{{ __('Situs resmi') }}</a>
         @endif
     </x-ui.disclaimer>
 

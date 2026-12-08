@@ -42,7 +42,8 @@
     data-no-reveal
     wire:key="lane-{{ $primary?->id ?? 'none' }}"
     x-data="{ sheet: null }"
-    x-init="if (location.hash.startsWith('#langkah-')) { sheet = location.hash.slice(9) }"
+    x-init="if (location.hash.startsWith('#langkah-')) { sheet = location.hash.slice(9) }
+        @if ($primary) $watch('sheet', (key) => key && $wire.trackStep({{ $primary->id }}, key)) @endif"
     x-on:open-step.window="sheet = $event.detail"
     x-on:close-step.window="sheet = null"
     x-on:hashchange.window="if (location.hash.startsWith('#langkah-')) { sheet = location.hash.slice(9) }"
