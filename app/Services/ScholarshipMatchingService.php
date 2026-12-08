@@ -143,10 +143,44 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
         $available = 0;
         $meets_eligibility = true;
 
-        // Grade point average.
+        // Grade point average, or the report grade for a school / first semester student (keputusan Farhan
+        // 2026-12-08: they have no IPK yet, so an IPK minimum only informs and minimum_report is what counts).
         $minimum_gpa = $scholarship->minimumGpa();
+        $minimum_report = $scholarship->minimum_report;
 
-        if ($minimum_gpa === null) {
+        if ($profile_data->usesReportGrade()) {
+            if ($minimum_report === null) {
+                $reasons[] = new MatchReasonData(
+                    'Nilai',
+                    $minimum_gpa === null
+                        ? 'Tidak ada batasan nilai minimum.'
+                        : sprintf('Syarat IPK minimum %s berlaku setelah kamu punya IPK.', number_format($minimum_gpa, 2)),
+                    true,
+                    informational: true,
+                );
+            } else {
+                $available += self::WEIGHT_GPA;
+                $report = $profile_data->report_average;
+                $report_satisfied = $report !== null && $report >= $minimum_report;
+
+                if ($report_satisfied) {
+                    $earned += self::WEIGHT_GPA;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Nilai',
+                    sprintf(
+                        'Rata-rata rapormu (%s) %s syarat minimum (%d).',
+                        $report === null ? 'belum diisi' : rtrim(rtrim(number_format($report, 2, ',', ''), '0'), ','),
+                        $report_satisfied ? 'memenuhi' : 'belum memenuhi',
+                        $minimum_report,
+                    ),
+                    $report_satisfied,
+                );
+            }
+        } elseif ($minimum_gpa === null) {
             $reasons[] = new MatchReasonData('IPK', 'Tidak ada batasan IPK minimum.', true, informational: true);
         } else {
             $available += self::WEIGHT_GPA;

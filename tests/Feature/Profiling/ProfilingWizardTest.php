@@ -29,6 +29,7 @@ function validProfilingAnswers(int $cluster_id): array
         'cluster' => (string) $cluster_id,
         'study_field' => 'sains',
         'campus_type' => 'negeri',
+        'province' => 'Jawa Barat',
         'phone' => '081234567890',
     ];
 }
@@ -199,8 +200,8 @@ test('the age question enforces the allowed range on the final batch', function 
 
     Livewire::actingAs($user)
         ->test(Wizard::class)
-        ->call('submit', [...validProfilingAnswers($cluster->id), 'age' => '14'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 2)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'age' => '10'])
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 3)
         ->assertHasErrors(['age']);
 
     $user = User::factory()->create();
@@ -220,8 +221,47 @@ test('the gpa question rejects values outside the four point scale', function ()
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'gpa' => '4.5'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 3)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 2)
         ->assertHasErrors(['gpa']);
+});
+
+test('a school or first semester student answers the report average instead of an IPK', function () {
+    $cluster = Cluster::factory()->create();
+    $student = User::factory()->create();
+
+    Livewire::actingAs($student)
+        ->test(Wizard::class)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'level' => 'SMP', 'age' => '14', 'gpa' => null])
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 2)
+        ->assertHasErrors(['report_average']);
+
+    Livewire::actingAs($student)
+        ->test(Wizard::class)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'level' => 'SMA', 'age' => '16', 'gpa' => null, 'report_average' => '86.5'])
+        ->assertReturned(['ok' => true]);
+
+    expect($student->refresh()->report_average)->toBe('86.50')
+        ->and($student->gpa)->toBeNull();
+
+    $freshman = User::factory()->create();
+
+    Livewire::actingAs($freshman)
+        ->test(Wizard::class)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'semester' => '1', 'gpa' => null, 'report_average' => '90'])
+        ->assertReturned(['ok' => true]);
+
+    expect($freshman->refresh()->current_semester)->toBe(1)
+        ->and($freshman->report_average)->toBe('90.00');
+});
+
+test('the province is required for region specific scholarships', function () {
+    $cluster = Cluster::factory()->create();
+
+    Livewire::actingAs(User::factory()->create())
+        ->test(Wizard::class)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'province' => null])
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 8)
+        ->assertHasErrors(['province']);
 });
 
 test('the phone question only accepts digits, plus, dash and spaces', function () {

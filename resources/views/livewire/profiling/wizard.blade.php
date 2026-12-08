@@ -53,6 +53,7 @@
                             __('Jenjang saat ini') => $profile->level?->label(),
                             __('Usia') => $profile->age ? __(':age tahun', ['age' => $profile->age]) : null,
                             __('IPK terakhir') => $profile->gpa !== null ? number_format((float) $profile->gpa, 2) : null,
+                            __('Rata-rata rapor') => $profile->report_average !== null ? rtrim(rtrim(number_format((float) $profile->report_average, 2, ',', ''), '0'), ',') : null,
                             __('Target jenjang') => $profile->desired_level?->label(),
                             __('Tujuan studi') => $profile->desired_location?->label(),
                             __('Bidang studi') => $profile->cluster?->label,
@@ -134,25 +135,45 @@
                 get progressPercent() {
                     return Math.round((this.answeredCount / this.total) * 100);
                 },
+                get isCollege() {
+                    return ['D3', 'D4', 'S1', 'S2', 'S3'].includes(this.answers.level);
+                },
+                {{-- Keputusan Farhan 2026-12-08: school students and first semester students answer their rapor average (mirrors ProfilingRules::usesReportGrade()). --}}
+                get usesReport() {
+                    return ['SMP', 'SMA', 'SMK'].includes(this.answers.level)
+                        || (['D3', 'D4', 'S1'].includes(this.answers.level) && String(this.answers.semester) === '1');
+                },
+                get scoreKey() {
+                    return this.usesReport ? 'report_average' : 'gpa';
+                },
                 get gpaBand() {
-                    if (this.isEmpty(this.answers.gpa)) {
+                    const raw = this.answers[this.scoreKey];
+
+                    if (this.isEmpty(raw)) {
                         return '';
                     }
 
-                    const gpa = Number(this.answers.gpa);
+                    const score = Number(raw);
+                    const top = this.usesReport ? 100 : 4;
 
-                    if (! Number.isFinite(gpa) || gpa < 0 || gpa > 4) {
+                    if (! Number.isFinite(score) || score < 0 || score > top) {
                         return '';
                     }
 
-                    return gpa >= 3.5 ? 'Sangat baik' : (gpa >= 3 ? 'Baik' : 'Cukup');
+                    const ratio = score / top;
+
+                    return ratio >= 0.875 ? 'Sangat baik' : (ratio >= 0.75 ? 'Baik' : 'Cukup');
                 },
                 isEmpty(value) {
                     return value === null || value === undefined || String(value).trim() === '';
                 },
                 isAnswered(key) {
                     if (key === 'study_field') {
-                        return ! this.isEmpty(this.answers.study_field) && ! this.isEmpty(this.answers.campus_type);
+                        return ! this.isEmpty(this.answers.study_field) && ! this.isEmpty(this.answers.campus_type) && ! this.isEmpty(this.answers.province);
+                    }
+
+                    if (key === 'gpa') {
+                        return ! this.isEmpty(this.answers[this.scoreKey]);
                     }
 
                     return ! this.isEmpty(this.answers[key]);
@@ -166,7 +187,7 @@
                     return label ? label + ' belum dijawab nih.' : 'Pertanyaan ini belum kamu jawab.';
                 },
                 validateStep(key) {
-                    const value = this.answers[key];
+                    const value = key === 'gpa' ? this.answers[this.scoreKey] : this.answers[key];
 
                     if (key === 'study_field' && this.isEmpty(this.answers.campus_type)) {
                         return 'Pilih jenis kampusmu dulu ya.';
@@ -176,6 +197,14 @@
                         return 'Rumpun jurusan belum dipilih nih.';
                     }
 
+                    if (key === 'study_field' && this.isEmpty(this.answers.province)) {
+                        return 'Pilih provinsimu dulu ya, ada beasiswa khusus daerah.';
+                    }
+
+                    if (key === 'gpa' && this.isEmpty(value)) {
+                        return this.usesReport ? 'Isi rata-rata nilai rapormu dulu ya.' : 'Isi IPK-mu dulu ya.';
+                    }
+
                     if (this.isEmpty(value)) {
                         return this.requiredMessage(key);
                     }
@@ -183,16 +212,17 @@
                     if (key === 'age') {
                         const age = Number(value);
 
-                        if (! Number.isFinite(age) || age < 15 || age > 60) {
-                            return 'Usia harus di antara 15 sampai 60 tahun ya.';
+                        if (! Number.isFinite(age) || age < 11 || age > 60) {
+                            return 'Usia harus di antara 11 sampai 60 tahun ya.';
                         }
                     }
 
                     if (key === 'gpa') {
-                        const gpa = Number(value);
+                        const score = Number(value);
+                        const top = this.usesReport ? 100 : 4;
 
-                        if (! Number.isFinite(gpa) || gpa < 0 || gpa > 4) {
-                            return 'IPK diisi dalam skala 0 sampai 4 ya.';
+                        if (! Number.isFinite(score) || score < 0 || score > top) {
+                            return this.usesReport ? 'Nilai rapor diisi dalam skala 0 sampai 100 ya.' : 'IPK diisi dalam skala 0 sampai 4 ya.';
                         }
                     }
 
@@ -297,6 +327,11 @@
                         return;
                     }
 
+                    {{-- A college level still asks the semester on the same step. --}}
+                    if (this.currentKey === 'level' && this.isCollege) {
+                        return;
+                    }
+
                     const from = this.step;
 
                     clearTimeout(this.advanceTimer);
@@ -311,7 +346,7 @@
                     const current = Number(this.answers[key]);
                     const value = this.isEmpty(this.answers[key]) || ! Number.isFinite(current)
                         ? 17
-                        : Math.min(60, Math.max(15, Math.round(current) + delta));
+                        : Math.min(60, Math.max(11, Math.round(current) + delta));
 
                     this.answers[key] = String(value);
                     this.bumpDir = '';
@@ -350,7 +385,9 @@
                         data[key] = this.answers[key] ?? null;
                     });
 
-                    data.semester = this.answers.semester || null;
+                    data.semester = this.isCollege ? (this.answers.semester || null) : null;
+                    data.gpa = this.usesReport ? null : (this.answers.gpa ?? null);
+                    data.report_average = this.usesReport ? (this.answers.report_average ?? null) : null;
 
                     ['campus_type', 'campus_name', 'major', 'province'].forEach((part) => {
                         data[part] = this.answers[part] || null;
@@ -608,7 +645,7 @@
                         @include('livewire.profiling.partials.question', ['key' => 'level', 'question' => __('Sekarang kamu lagi di jenjang pendidikan apa?'), 'hint' => __('Ini dipakai buat nyaring beasiswa yang buka buat jenjangmu.')])
                     </legend>
 
-                    <div role="radiogroup" aria-labelledby="step-heading-level" aria-describedby="error-level" class="grid grid-cols-2 gap-2.5" {!! $groupEvents !!}>
+                    <div role="radiogroup" aria-labelledby="step-heading-level" aria-describedby="error-level" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" {!! $groupEvents !!}>
                         @foreach ($this->levelOptions as $value => $label)
                             <x-forms.selection-card
                                 grouped="single"
@@ -621,6 +658,18 @@
                                 data-test="option-level-{{ $value }}"
                             />
                         @endforeach
+                    </div>
+
+                    {{-- Revisi 2026-12-07: current semester, only for a mentee in college (some scholarships limit it). Keputusan
+                         Farhan 2026-12-08: asked right on the level step, semester 1 answers the rapor instead of an IPK. --}}
+                    <div class="mt-5 flex items-center justify-center gap-3" x-show="isCollege" x-cloak>
+                        <label for="input-semester" class="font-display text-sm font-bold text-ink">{{ __('Sekarang semester') }}</label>
+                        <select id="input-semester" x-model="answers.semester" class="sk-field h-11 w-36 px-3" data-test="input-semester">
+                            <option value="">{{ __('Sudah lulus') }}</option>
+                            @foreach (range(1, 14) as $semester)
+                                <option value="{{ $semester }}">{{ $semester }}</option>
+                            @endforeach
+                        </select>
                     </div>
 
                     <p id="error-level" class="{{ $errorClass }}" role="alert" x-show="hasError('level')" x-cloak>
@@ -663,17 +712,6 @@
                     </div>
                     <p class="mt-2 text-center text-sm text-zinc-500">{{ __('tahun') }}</p>
 
-                    {{-- Revisi 2026-12-07: current semester, optional, only for a mentee in college (some scholarships limit it). --}}
-                    <div class="mt-5 flex items-center justify-center gap-3" x-show="['D3', 'D4', 'S1', 'S2', 'S3'].includes(answers.level)" x-cloak>
-                        <label for="input-semester" class="font-display text-sm font-bold text-ink">{{ __('Sekarang semester') }}</label>
-                        <select id="input-semester" x-model="answers.semester" class="sk-field h-11 w-36 px-3" data-test="input-semester">
-                            <option value="">{{ __('Sudah lulus') }}</option>
-                            @foreach (range(1, 14) as $semester)
-                                <option value="{{ $semester }}">{{ $semester }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
                     <p id="error-age" class="{{ $errorClass }} justify-center" role="alert" x-show="hasError('age')" x-cloak>
                         <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
                         <span x-text="fieldErrors.age"></span>
@@ -682,9 +720,56 @@
 
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="gpa" x-show="currentKey === 'gpa'" {!! $stepAttributes !!} @if ($this->activeStep !== 'gpa') x-cloak @endif>
                     <legend class="mb-5 w-full">
-                        @include('livewire.profiling.partials.question', ['key' => 'gpa', 'question' => __('Berapa IPK terakhirmu?'), 'hint' => __('Skala 0-4. Belum ada IPK? Isi perkiraan.'), 'hintId' => 'hint-gpa'])
+                        <div x-show="! usesReport">
+                            @include('livewire.profiling.partials.question', ['key' => 'gpa', 'question' => __('Berapa IPK terakhirmu?'), 'hint' => __('Skala 0-4.'), 'hintId' => 'hint-gpa'])
+                        </div>
+                        <div x-show="usesReport" x-cloak>
+                            @include('livewire.profiling.partials.question', ['key' => 'report_average', 'question' => __('Berapa rata-rata nilai rapormu?'), 'hint' => __('Skala 0-100, rapor semester terakhir.'), 'hintId' => 'hint-report'])
+                        </div>
                     </legend>
 
+                    {{-- Keputusan Farhan 2026-12-08: no IPK yet (SMP/SMA/SMK or semester 1), so the rapor average. --}}
+                    <div x-show="usesReport" x-cloak>
+                        <div class="flex items-center justify-center gap-4">
+                            <div class="w-36">
+                                <x-forms.input
+                                    name="report_average"
+                                    x-model="answers.report_average"
+                                    type="number"
+                                    inputmode="decimal"
+                                    step="0.1"
+                                    min="0"
+                                    max="100"
+                                    aria-labelledby="step-heading-report_average"
+                                    aria-describedby="hint-report error-gpa"
+                                    x-bind:aria-invalid="hasError('gpa') ? 'true' : 'false'"
+                                    x-bind:class="hasError('gpa') ? 'border-red-500! focus:ring-red-500!' : ''"
+                                    class="{{ $bigNumber }}"
+                                    :placeholder="__('85')"
+                                    data-test="input-report-average"
+                                />
+                            </div>
+
+                            <span x-show="gpaBand" x-cloak x-text="gpaBand" class="rounded-full bg-brand-teal-soft px-3 py-1 font-display text-sm font-bold text-brand-teal-deep"></span>
+                        </div>
+
+                        <input
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="0.5"
+                            x-model="answers.report_average"
+                            x-on:change="window.skularSfx?.play('tap')"
+                            class="sk-range mt-6 w-full"
+                            aria-label="{{ __('Geser untuk mengisi nilai rapor') }}"
+                            data-sfx="none"
+                        />
+                        <div class="num mt-1 flex justify-between px-1 font-display text-xs font-bold text-zinc-400" aria-hidden="true">
+                            <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+                        </div>
+                    </div>
+
+                    <div x-show="! usesReport">
                     <div class="flex items-center justify-center gap-4">
                         <div class="w-36">
                             <x-forms.input
@@ -721,6 +806,7 @@
                     />
                     <div class="num mt-1 flex justify-between px-1 font-display text-xs font-bold text-zinc-400" aria-hidden="true">
                         <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                    </div>
                     </div>
 
                     <p id="error-gpa" class="{{ $errorClass }} justify-center" role="alert" x-show="hasError('gpa')" x-cloak>
@@ -849,7 +935,7 @@
                 </fieldset>
 
                 {{-- Data beasiswa 2026-12-08 (masukan mentee): many scholarships limit the study field, PTN/PTS, the campus or
-                     the province. Campus kind + rumpun are required; campus name, major and province are optional. --}}
+                     the province. Campus kind + rumpun + province are required (keputusan Farhan 2026-12-08: beasiswa daerah); campus name and major are optional. --}}
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="study_field" x-show="currentKey === 'study_field'" {!! $stepAttributes !!} @if ($this->activeStep !== 'study_field') x-cloak @endif>
                     <legend class="mb-5 w-full">
                         @include('livewire.profiling.partials.question', ['key' => 'study_field', 'question' => __('Kamu kuliah di mana, jurusan apa?'), 'hint' => __('Belum kuliah? Isi kampus dan jurusan tujuanmu.')])
@@ -888,7 +974,7 @@
                                 <input id="input-major" type="text" maxlength="120" x-model="answers.major" class="sk-field h-12 w-full px-4" placeholder="{{ __('mis. Teknik Sipil') }}" data-test="input-major" />
                             </div>
                             <div>
-                                <label for="input-province" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Provinsi domisili') }} <span class="font-normal text-zinc-500">{{ __('(opsional)') }}</span></label>
+                                <label for="input-province" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Provinsi domisili') }}</label>
                                 <select id="input-province" x-model="answers.province" class="sk-field h-12 w-full px-3" data-test="input-province">
                                     <option value="">{{ __('Pilih provinsi') }}</option>
                                     @foreach ($this->provinceOptions as $province)

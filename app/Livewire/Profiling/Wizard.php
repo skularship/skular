@@ -58,12 +58,12 @@ class Wizard extends Component
     public const STEP_LABELS = [
         'level' => 'Jenjang',
         'age' => 'Usia',
-        'gpa' => 'IPK',
+        'gpa' => 'Nilai',
         'has_sktm' => 'SKTM',
         'desired_level' => 'Target',
         'desired_location' => 'Lokasi',
         'cluster' => 'Bidang',
-        'study_field' => 'Kampus',
+        'study_field' => 'Kampus & daerah',
         'phone' => 'Telepon',
     ];
 
@@ -112,6 +112,8 @@ class Wizard extends Component
 
         $this->answers = $profiling_service->values($this->user());
         $this->answers['semester'] = $this->user()->current_semester;
+        // values() counts a report grade as the "Nilai" answer; the IPK field itself only starts from a real IPK.
+        $this->answers['gpa'] = $this->user()->gpa === null ? null : (float) $this->user()->gpa;
         $this->answers = [...$this->answers, ...$profiling_service->studyFieldParts($this->user())];
 
         // Data beasiswa 2026-12-08: a mentee profiled before the "Kampus & jurusan" step starts from a guess based
@@ -143,11 +145,16 @@ class Wizard extends Component
         $steps = $profiling_service->steps();
         $payload = [];
 
-        foreach ([...$steps, ...self::STUDY_FIELD_PARTS] as $step) {
+        foreach ([...$steps, ...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS] as $step) {
             $payload[$step] = $this->normaliseValue($step, $answers[$step] ?? null);
         }
 
-        $validator = Validator::make($payload, $this->profilingRules(), [], $this->profilingAttributes());
+        $payload['semester'] = $this->normaliseValue('semester', $answers['semester'] ?? null);
+
+        $validator = $this->withScoreCheck(
+            Validator::make($payload, $this->profilingRules(), [], $this->profilingAttributes()),
+            $payload,
+        );
 
         if ($validator->fails()) {
             $errors = $validator->errors();
@@ -160,7 +167,6 @@ class Wizard extends Component
             ];
         }
 
-        $payload['semester'] = $answers['semester'] ?? null;
         $this->answers = $payload;
         $this->resetErrorBag();
 
@@ -319,7 +325,7 @@ class Wizard extends Component
         $semester = $this->answers['semester'] ?? null;
         $answers['semester'] = $semester === null || $semester === '' ? null : (string) $semester;
 
-        foreach (self::STUDY_FIELD_PARTS as $part) {
+        foreach ([...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS] as $part) {
             $value = $this->answers[$part] ?? null;
             $answers[$part] = $value === null || $value === '' ? null : (string) $value;
         }
@@ -415,6 +421,8 @@ class Wizard extends Component
         foreach (array_keys($errors) as $key) {
             $step = explode('.', (string) $key)[0];
             $step = in_array($step, self::STUDY_FIELD_PARTS, true) ? 'study_field' : $step;
+            $step = in_array($step, self::SCORE_PARTS, true) ? 'gpa' : $step;
+            $step = $step === 'semester' ? 'level' : $step;
             $index = array_search($step, $steps, true);
 
             if ($index !== false) {

@@ -183,3 +183,21 @@ test('marking the limits as checked by the team stamps them, clearing the mark m
     $scholarship->update(['eligibility_source' => null]);
     expect($scholarship->refresh()->eligibilityChecked())->toBeFalse();
 });
+
+test('a school student is matched on the report grade and an IPK minimum only informs', function () {
+    $matching = app(ScholarshipMatchingServiceInterface::class);
+    $student = eligibilityProfile(['level' => EducationLevel::SMA, 'desired_level' => EducationLevel::S1, 'gpa' => null, 'report_average' => 82.0, 'current_semester' => null]);
+    $ipk_only = Scholarship::factory()->create(['level' => EducationLevel::S1, 'minimum_value' => 3.0]);
+    $rapor_high = Scholarship::factory()->create(['level' => EducationLevel::S1, 'minimum_value' => null, 'minimum_report' => 85]);
+    $rapor_ok = Scholarship::factory()->create(['level' => EducationLevel::S1, 'minimum_value' => null, 'minimum_report' => 80]);
+
+    $reason = fn (Scholarship $scholarship) => collect($matching->matchOne($student, $scholarship)->reasons)->firstWhere('label', 'Nilai');
+
+    expect($reason($ipk_only)->satisfied)->toBeTrue()
+        ->and($reason($ipk_only)->informational)->toBeTrue()
+        ->and($reason($rapor_high)->satisfied)->toBeFalse()
+        ->and($reason($rapor_ok)->satisfied)->toBeTrue()
+        ->and($student->usesReportGrade())->toBeTrue()
+        ->and(eligibilityProfile(['current_semester' => 1])->usesReportGrade())->toBeTrue()
+        ->and(eligibilityProfile()->usesReportGrade())->toBeFalse();
+});

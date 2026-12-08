@@ -39,6 +39,7 @@ use Illuminate\Support\Facades\Storage;
  * @property LocationScope|null $scope
  * @property bool $sktm_require
  * @property string|null $minimum_value
+ * @property int|null $minimum_report Minimum average report grade 0-100 for school-level scholarships (2026-12-08).
  * @property int|null $maximum_age
  * @property int|null $min_semester Lowest current semester accepted (null = no lower limit).
  * @property int|null $max_semester Highest current semester accepted (null = no upper limit).
@@ -106,6 +107,7 @@ use Illuminate\Support\Facades\Storage;
     'scope',
     'sktm_require',
     'minimum_value',
+    'minimum_report',
     'maximum_age',
     'min_semester',
     'max_semester',
@@ -187,7 +189,7 @@ class Scholarship extends Model
 
             // Data beasiswa 2026-12-08: limits the team marks as checked (or edits while marked) are stamped checked
             // now; clearing the mark means "not checked" again, so matching stops calling it "Sangat Cocok".
-            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'maximum_age', 'sktm_require', 'min_semester', 'max_semester'])) {
+            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'minimum_report', 'maximum_age', 'sktm_require', 'min_semester', 'max_semester'])) {
                 $scholarship->eligibility_checked_at = CarbonImmutable::now();
             } elseif ($scholarship->eligibility_source === null && $scholarship->isDirty('eligibility_source')) {
                 $scholarship->eligibility_checked_at = null;
@@ -291,6 +293,7 @@ class Scholarship extends Model
             'requires_interview' => 'boolean',
             'requires_language_test' => 'boolean',
             'minimum_value' => 'decimal:2',
+            'minimum_report' => 'integer',
             'maximum_age' => 'integer',
             'min_semester' => 'integer',
             'max_semester' => 'integer',

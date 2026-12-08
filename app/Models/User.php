@@ -46,6 +46,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $province Domicile province (config/regions.php).
  * @property int|null $age
  * @property string|null $gpa
+ * @property string|null $report_average Average report grade 0-100 for school / first semester students (2026-12-08).
  * @property bool|null $has_sktm
  * @property EducationLevel|null $desired_level
  * @property LocationScope|null $desired_location
@@ -103,6 +104,7 @@ use Spatie\Permission\Traits\HasRoles;
     'level',
     'age',
     'gpa',
+    'report_average',
     'has_sktm',
     'desired_level',
     'desired_location',
@@ -244,6 +246,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'desired_level' => EducationLevel::class,
             'desired_location' => LocationScope::class,
             'gpa' => 'decimal:2',
+            'report_average' => 'decimal:2',
             'has_sktm' => 'boolean',
             'age' => 'integer',
             'profile_completed_at' => 'datetime',

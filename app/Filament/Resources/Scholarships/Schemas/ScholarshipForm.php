@@ -192,6 +192,14 @@ class ScholarshipForm
                                     ->step(0.01)
                                     ->rule('decimal:0,2')
                                     ->helperText('Skala 0–4. Kosongkan bila tidak ada batas.'),
+                                TextInput::make('minimum_report')
+                                    ->label('Nilai rapor minimum')
+                                    // Keputusan Farhan 2026-12-08: school / first semester mentees answer the
+                                    // report grade, so SMP/SMA scholarships set this instead of an IPK.
+                                    ->integer()
+                                    ->minValue(0)
+                                    ->maxValue(100)
+                                    ->helperText('Skala 0-100, untuk beasiswa SMP/SMA atau mahasiswa baru. Kosongkan bila tidak ada batas.'),
                                 TextInput::make('maximum_age')
                                     ->label('Usia maksimal (tahun)')
                                     ->integer()

@@ -28,6 +28,7 @@ class UserProfileData extends Data
      * @param  string|null  $campus_name  Campus name as typed.
      * @param  StudyField|null  $study_field  Rumpun jurusan, current or planned.
      * @param  string|null  $province  Domicile province.
+     * @param  float|null  $report_average  Average report grade 0-100 (school / first semester students).
      */
     public function __construct(
         public EducationLevel $level,
@@ -43,6 +44,7 @@ class UserProfileData extends Data
         public ?string $campus_name = null,
         public ?StudyField $study_field = null,
         public ?string $province = null,
+        public ?float $report_average = null,
     ) {}
 
     /**
@@ -64,6 +66,7 @@ class UserProfileData extends Data
             campus_name: $user->campus_name,
             study_field: $user->study_field,
             province: $user->province,
+            report_average: $user->report_average === null ? null : (float) $user->report_average,
         );
     }
 
@@ -76,6 +79,15 @@ class UserProfileData extends Data
     public function eligibleLevelValues(): array
     {
         return array_values(array_unique([...$this->level->matchingLevelValues(), $this->desired_level->value]));
+    }
+
+    /**
+     * Whether this mentee is judged on the report grade rather than an IPK (school or first college semester).
+     */
+    public function usesReportGrade(): bool
+    {
+        return $this->level->isSchool()
+            || (in_array($this->level, [EducationLevel::D3, EducationLevel::D4, EducationLevel::S1], true) && $this->current_semester === 1);
     }
 
     /**

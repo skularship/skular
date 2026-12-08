@@ -26,9 +26,10 @@ class ProfilingService implements ProfilingServiceInterface
      * @var array<int, string>
      */
     public const STEPS = [
+        // Keputusan Farhan 2026-12-08: level (+ semester) first, then the score that fits it (IPK or rapor).
         'level',
-        'age',
         'gpa',
+        'age',
         'has_sktm',
         'desired_level',
         'desired_location',
@@ -107,19 +108,26 @@ class ProfilingService implements ProfilingServiceInterface
      */
     public function complete(User $user, array $answers): User
     {
-        $validated = Validator::make($answers, $this->profilingRules(), $this->profilingMessages())
-            ->validate();
+        $validated = $this->withScoreCheck(
+            Validator::make($answers, $this->profilingRules(), $this->profilingMessages()),
+            $answers,
+        )->validate();
 
         $level = EducationLevel::from((string) $validated['level']);
         $semester = filter_var($answers['semester'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 14]]);
+        $semester = $semester !== false && self::isCollegeLevel($level) ? $semester : null;
+        $uses_report = self::usesReportGrade($level, $semester);
 
-        DB::transaction(function () use ($user, $validated, $level, $semester): void {
+        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report): void {
             $user->forceFill([
                 'level' => $level,
                 // Optional (revisi 2026-12-07): only kept for a mentee who is in college now.
-                'current_semester' => $semester !== false && self::isCollegeLevel($level) ? $semester : null,
+                'current_semester' => $semester,
                 'age' => (int) $validated['age'],
-                'gpa' => (float) $validated['gpa'],
+                // Keputusan Farhan 2026-12-08: a school / first semester student answers the report grade; an IPK
+                // stored earlier is kept as is (data mentee adalah aset), it is only not asked now.
+                'gpa' => $uses_report ? $user->gpa : (float) $validated['gpa'],
+                'report_average' => $uses_report ? (float) $validated['report_average'] : ($validated['report_average'] ?? $user->report_average),
                 'has_sktm' => (bool) $validated['has_sktm'],
                 'desired_level' => EducationLevel::from((string) $validated['desired_level']),
                 'desired_location' => LocationScope::from((string) $validated['desired_location']),
@@ -148,11 +156,12 @@ class ProfilingService implements ProfilingServiceInterface
     /**
      * Persisted sub-answers of the "Kampus & jurusan" step.
      *
-     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null}
+     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null}
      */
     public function studyFieldParts(User $user): array
     {
         return [
+            'report_average' => $user->report_average === null ? null : (float) $user->report_average,
             'campus_type' => $user->campus_type?->value,
             'campus_name' => $user->campus_name,
             'major' => $user->major,
@@ -191,7 +200,10 @@ class ProfilingService implements ProfilingServiceInterface
         return match ($step) {
             'level' => $user->level?->value,
             'age' => $user->age,
-            'gpa' => $user->gpa === null ? null : (float) $user->gpa,
+            // The "Nilai" step counts as answered with an IPK or, for school students, a report grade.
+            'gpa' => $user->gpa !== null
+                ? (float) $user->gpa
+                : ($user->report_average === null ? null : (float) $user->report_average),
             'has_sktm' => $user->has_sktm,
             'desired_level' => $user->desired_level?->value,
             'desired_location' => $user->desired_location?->value,
