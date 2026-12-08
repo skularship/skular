@@ -89,3 +89,18 @@ test('digest:daily stores today and the dashboard and the night agent read the s
         ->assertSee('bikin bingung')
         ->assertDontSee('Tombol simpan esai error.');
 });
+
+test('a ticket the AI has not summarised yet is named by where it happened, not by the mentee words', function () {
+    SupportTicket::factory()->create([
+        'description' => 'Nama saya Rahasia, tombolnya error',
+        'status' => SupportTicketStatus::New,
+        'verification' => 'terbukti',
+        'triage_summary' => null,
+        'evidence' => ['step' => 'syarat', 'path' => '/dashboard'],
+    ]);
+
+    $items = app(DailyDigestServiceInterface::class)->build(now('Asia/Jakarta'));
+
+    expect($items[0]['title'])->toBe('Laporan mentee di langkah "'.config('journey.path.syarat.title').'"')
+        ->and(json_encode($items))->not->toContain('Rahasia');
+});

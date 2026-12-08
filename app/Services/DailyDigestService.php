@@ -136,7 +136,7 @@ class DailyDigestService implements DailyDigestServiceInterface
             ->whereNull('duplicate_of_id')
             ->latest('id')
             ->limit(100)
-            ->get(['id', 'triage_kind', 'triage_severity', 'triage_summary', 'verification', 'agent_status', 'created_at']);
+            ->get(['id', 'triage_kind', 'triage_severity', 'triage_summary', 'verification', 'agent_status', 'evidence', 'created_at']);
 
         if ($tickets->isEmpty()) {
             return [];
@@ -148,7 +148,7 @@ class DailyDigestService implements DailyDigestServiceInterface
         return array_values($tickets->map(function (SupportTicket $ticket) use ($repeats): array {
             $repeat = (int) ($repeats[$ticket->id] ?? 0);
             $on_staging = $ticket->agent_status === 'diperbaiki_staging';
-            $summary = Str::limit((string) ($ticket->triage_summary ?: 'Laporan mentee'), 110);
+            $summary = Str::limit((string) ($ticket->triage_summary ?: $this->untriagedTitle($ticket)), 110);
 
             return [
                 'kind' => 'tiket',
@@ -164,6 +164,24 @@ class DailyDigestService implements DailyDigestServiceInterface
                 'target' => 'tickets',
             ];
         })->sortByDesc('score')->take(3)->all());
+    }
+
+    /**
+     * Title of a ticket the AI has not summarised yet: where it happened (step title or page pattern), never the
+     * mentee's own words.
+     */
+    private function untriagedTitle(SupportTicket $ticket): string
+    {
+        $step = $ticket->evidence['step'] ?? null;
+        $title = is_string($step) ? config('journey.path.'.$step.'.title') : null;
+
+        if (is_string($title) && $title !== '') {
+            return "Laporan mentee di langkah \"{$title}\"";
+        }
+
+        $path = $ticket->evidence['path'] ?? null;
+
+        return is_string($path) && $path !== '' ? "Laporan mentee di {$path}" : 'Laporan mentee (belum dipilah AI)';
     }
 
     /**
