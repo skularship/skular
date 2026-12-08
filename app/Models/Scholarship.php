@@ -384,6 +384,108 @@ class Scholarship extends Model
     }
 
     /**
+     * Registration window as a short range (keputusan Farhan 2026-12-08: show when it opens, not only when it
+     * closes): "1 Feb - 31 Mar 2027", "Biasanya buka Feb, tutup 31 Mar 2027", "Biasanya buka Februari", or null.
+     */
+    public function windowLabel(): ?string
+    {
+        $open = $this->opening_date;
+        $close = $this->closing_date;
+        $usual = $this->usual_open_month !== null && $this->usual_open_month >= 1 && $this->usual_open_month <= 12
+            ? CarbonImmutable::create(2000, $this->usual_open_month, 1)?->locale('id')
+            : null;
+
+        if ($open !== null && $close !== null) {
+            $same_year = $open->year === $close->year;
+
+            return $open->locale('id')->translatedFormat($same_year ? 'j M' : 'j M Y').' - '.$close->locale('id')->translatedFormat('j M Y');
+        }
+
+        if ($open !== null) {
+            return __('Buka :date', ['date' => $open->locale('id')->translatedFormat('j M Y')]);
+        }
+
+        if ($close !== null) {
+            return $usual !== null
+                ? __('Biasanya buka :month, tutup :date', ['month' => $usual->translatedFormat('M'), 'date' => $close->locale('id')->translatedFormat('j M Y')])
+                : __('Tutup :date', ['date' => $close->locale('id')->translatedFormat('j M Y')]);
+        }
+
+        return $usual !== null ? __('Biasanya buka :month', ['month' => $usual->translatedFormat('F')]) : null;
+    }
+
+    /**
+     * Where the window stands today: open (registration running), soon (opens in the future, with days), usual
+     * (only the usual month is known), closed, or unknown.
+     *
+     * @return array{state: string, days: int|null}
+     */
+    public function windowState(?CarbonImmutable $today = null): array
+    {
+        $today = ($today ?? CarbonImmutable::today())->startOfDay();
+
+        if ($this->closing_date !== null && $this->closing_date->startOfDay()->lessThan($today)) {
+            return ['state' => 'closed', 'days' => null];
+        }
+
+        if ($this->opening_date !== null && $this->opening_date->startOfDay()->greaterThan($today)) {
+            return ['state' => 'soon', 'days' => (int) $today->diffInDays($this->opening_date->startOfDay())];
+        }
+
+        if ($this->opening_date !== null || $this->closing_date !== null) {
+            return ['state' => 'open', 'days' => null];
+        }
+
+        if ($this->usual_open_month !== null && $this->usual_open_month >= 1 && $this->usual_open_month <= 12) {
+            $next = $today->startOfMonth()->setMonth($this->usual_open_month);
+            $next = $next->lessThan($today->startOfMonth()) ? $next->addYear() : $next;
+
+            return ['state' => 'usual', 'days' => (int) $today->startOfMonth()->diffInDays($next)];
+        }
+
+        return ['state' => 'unknown', 'days' => null];
+    }
+
+    /**
+     * Sort key "buka paling dekat": open now first (closing soonest), then the nearest opening date, then the nearest
+     * usual month, then unknown. Lower is sooner.
+     */
+    public function opensSoonKey(?CarbonImmutable $today = null): int
+    {
+        $today = ($today ?? CarbonImmutable::today())->startOfDay();
+        ['state' => $state, 'days' => $days] = $this->windowState($today);
+
+        return match ($state) {
+            'open' => $this->closing_date !== null ? min(999, (int) $today->diffInDays($this->closing_date->startOfDay())) : 999,
+            'soon' => 1000 + (int) $days,
+            'usual' => 2000 + (int) $days,
+            'closed' => 9000,
+            default => 5000,
+        };
+    }
+
+    /**
+     * Benefit per effort (keputusan Farhan 2026-12-08: recommend the highest benefit-to-berkas-difficulty ratio).
+     * Benefit = benefit_value in millions of rupiah when known, else a funding weight; difficulty = requirement tags +
+     * berkas found by the research (at least 1).
+     */
+    public function valueRatio(): float
+    {
+        $benefit = $this->benefit_value !== null && $this->benefit_value > 0
+            ? max(1.0, $this->benefit_value / 1_000_000)
+            : match ($this->funding_type) {
+                FundingType::Penuh => 60.0,
+                FundingType::Parsial => 25.0,
+                FundingType::Tunjangan => 10.0,
+                default => 15.0,
+            };
+        $documents = is_array($this->research_documents) ? count($this->research_documents) : 0;
+        $difficulty = max(1, (int) $this->requirement_count + $documents);
+
+        return round($benefit / $difficulty, 4);
+    }
+
+    /**
      * Get the sanitised list of benefits the scholarship provides.
      *
      * @return array<int, string>

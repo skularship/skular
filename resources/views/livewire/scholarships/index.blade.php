@@ -136,8 +136,8 @@
                     x-bind:aria-expanded="sorting ? 'true' : 'false'"
                     @class([
                         'flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-3 font-display text-sm font-extrabold transition sm:px-4',
-                        'border-brand-orange bg-brand-peach-soft text-tangerine-ink' => $sort !== 'deadline',
-                        'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort === 'deadline',
+                        'border-brand-orange bg-brand-peach-soft text-tangerine-ink' => $sort !== 'opening',
+                        'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort === 'opening',
                     ])
                     data-sfx="select"
                     data-test="sort-toggle"

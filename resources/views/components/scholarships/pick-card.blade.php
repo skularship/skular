@@ -147,7 +147,7 @@
                                         <p class="mt-1.5 flex gap-1.5 text-xs text-zinc-700"><x-icons.app-icon name="check" class="mt-0.5 size-3.5 text-leaf" />{{ $key_benefit }}</p>
                                     @endforeach
                                     <div class="mt-3 flex items-center justify-between gap-2 border-t border-brand-line pt-3">
-                                        <p class="text-xs text-zinc-500">{{ __('Tutup') }} <span class="font-display font-bold text-brand-ink">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('belum ditentukan') }}</span></p>
+                                        <x-scholarships.window :scholarship="$scholarship" />
                                         <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="inline-flex items-center gap-1 font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat detail') }}<x-icons.app-icon name="arrow-right" class="size-3.5" /></a>
                                     </div>
                                 </div>
@@ -176,10 +176,8 @@
             </div>
 
             <div class="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-brand-line pt-3 text-xs">
-                <p class="whitespace-nowrap text-zinc-500">
-                    {{ __('Tutup') }}
-                    <span class="font-display font-bold text-brand-ink">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('belum ditentukan') }}</span>
-                </p>
+                {{-- Keputusan Farhan 2026-12-08: the window (opens - closes), not only the closing date. --}}
+                <x-scholarships.window :scholarship="$scholarship" />
 
                 {{ $slot }}
             </div>

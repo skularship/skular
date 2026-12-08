@@ -13,12 +13,14 @@ use App\Enums\ActivityName;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
+use App\Enums\MatchTier;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStatus;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\Scholarship;
 use App\Models\User;
 use App\Services\ContentCache;
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -128,8 +130,8 @@ class Index extends Component
     #[Locked]
     public string $recommend_layout = 'grid';
 
-    #[Url(as: 'urut', except: 'deadline')]
-    public string $sort = 'deadline';
+    #[Url(as: 'urut', except: 'opening')]
+    public string $sort = 'opening';
 
     /**
      * Whether the mentee removed the profile filters on purpose (kept in the URL so a refresh keeps "semua").
@@ -143,6 +145,7 @@ class Index extends Component
      * @var array<string, string>
      */
     public const SORTS = [
+        'opening' => 'Buka terdekat',
         'deadline' => 'Tenggat terdekat',
         'benefit' => 'Benefit terbesar',
         'requirements' => 'Syarat paling sedikit',
@@ -386,7 +389,7 @@ class Index extends Component
         $this->semester = '';
         $this->lacking = [];
         $this->include_closed = false;
-        $this->sort = 'deadline';
+        $this->sort = 'opening';
         $this->resetPage();
     }
 
@@ -495,11 +498,14 @@ class Index extends Component
         $pool = $this->matchPool($user, $selected_ids);
         $matches = $this->recommended_ids === []
             ? $pool->take(self::RECOMMENDATIONS)->values()
-            // QA 2026-12-08: the draw is random, but the cards stay best first (the pool is already sorted by match).
+            // QA 2026-12-08: the draw is random; the cards are then ordered by the nearest opening below.
             : $pool->filter(fn (ScholarshipMatchData $match): bool => in_array($match->scholarship->id, $this->recommended_ids, true))
                 ->values();
 
         $models = Scholarship::query()->whereIn('id', $matches->map(fn (ScholarshipMatchData $match): int => $match->scholarship->id)->all())->get()->keyBy('id');
+
+        // Keputusan Farhan 2026-12-08: the chosen cards always show the nearest opening first.
+        $matches = $matches->sortBy(fn (ScholarshipMatchData $match): int => $models->get($match->scholarship->id)?->opensSoonKey() ?? 99999)->values();
 
         $recommendations = [];
 
@@ -532,10 +538,26 @@ class Index extends Component
      */
     private function matchPool(User $user, array $selected_ids): Collection
     {
-        return app(ScholarshipMatchingServiceInterface::class)
+        $matches = app(ScholarshipMatchingServiceInterface::class)
             ->match(UserProfileData::fromUser($user->loadMissing('cluster')))
             ->filter(fn (ScholarshipMatchData $match): bool => $match->scholarship->is_open && ! in_array($match->scholarship->id, $selected_ids, true))
             ->unique(fn (ScholarshipMatchData $match): string => mb_strtolower($match->scholarship->scholarship_name))
+            ->values();
+        // "Kurang Cocok" only fills in when nothing better is left.
+        $fitting = $matches->reject(fn (ScholarshipMatchData $match): bool => $match->tier === MatchTier::Low)->values();
+        $matches = $fitting->isNotEmpty() ? $fitting : $matches;
+
+        // Keputusan Farhan 2026-12-08: among the matches, the highest benefit-to-berkas-difficulty ratio first.
+        $ratios = Scholarship::query()
+            ->whereIn('id', $matches->map(fn (ScholarshipMatchData $match): int => $match->scholarship->id)->all())
+            ->get(['id', 'benefit_value', 'funding_type', 'requirement_count', 'research_documents'])
+            ->mapWithKeys(fn (Scholarship $scholarship): array => [$scholarship->id => $scholarship->valueRatio()]);
+
+        return $matches
+            ->sortBy([
+                fn (ScholarshipMatchData $a, ScholarshipMatchData $b): int => ($ratios[$b->scholarship->id] ?? 0) <=> ($ratios[$a->scholarship->id] ?? 0),
+                fn (ScholarshipMatchData $a, ScholarshipMatchData $b): int => $b->score <=> $a->score,
+            ])
             ->take(self::RECOMMENDATION_POOL)
             ->values();
     }
@@ -700,9 +722,24 @@ class Index extends Component
                 ->orderByRaw("case funding_type when 'penuh' then 3 when 'parsial' then 2 when 'tunjangan' then 1 else 0 end desc"))
             ->when($this->sort === 'requirements', fn (Builder $query) => $query->orderBy('requirement_count'))
             ->when($this->sort === 'name', fn (Builder $query) => $query->orderBy('scholarship_name'))
-            ->when($this->sort === 'deadline' || ! array_key_exists($this->sort, self::SORTS), fn (Builder $query) => $query
+            ->when($this->sort === 'deadline', fn (Builder $query) => $query
                 ->orderByRaw('closing_date is null')
                 ->orderBy('closing_date'))
+            // Keputusan Farhan 2026-12-08 (default): open now first (closing soonest), then the nearest opening date,
+            // then the nearest usual month, then the rest. Same order as Scholarship::opensSoonKey().
+            ->when($this->sort === 'opening' || ! array_key_exists($this->sort, self::SORTS), function (Builder $query): void {
+                $today = CarbonImmutable::today()->toDateString();
+                $month = CarbonImmutable::today()->month;
+
+                $soon = 'opening_date is not null and opening_date > ?';
+                $undated = 'opening_date is null and closing_date is null';
+
+                $query
+                    ->orderByRaw("case when {$soon} then 1 when {$undated} then 2 else 0 end", [$today])
+                    ->orderByRaw("case when not ({$soon}) and closing_date is null then 1 else 0 end", [$today])
+                    ->orderByRaw("case when {$soon} then opening_date else closing_date end", [$today])
+                    ->orderByRaw('case when usual_open_month is null then 99 else (usual_open_month - ? + 12) % 12 end', [$month]);
+            })
             ->orderBy('id');
     }
 
