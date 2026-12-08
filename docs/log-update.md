@@ -27,6 +27,12 @@ dengan goal Skular**.
 
 ---
 
+## V2.15.1 (2026-12-08)
+- [Bug, crawl QA P6] Gambar **twibbon** (bingkai + hasil) kini dilayani lewat route aplikasi `twibbon.media` (satu origin, hasil hanya untuk pemiliknya), bukan `/storage` yang rusak tanpa `storage:link` (403 di crawl).
+- [Bug, crawl QA P6] Tautan *Lengkapi* di Paket Daftar terlalu kecil di HP (14px): kini min 28px dan, di dalam lembar Daftar, membuka langkah Berkas tanpa pindah halaman.
+  - Crawl lokal 135 halaman (HP kecil 360, HP 390, desktop): 0 tumpang tindih, 0 melebar, 0 terpotong, 0 lambat. 404 di `/premium`, `/pembayaran`, `/vault` sesuai desain karena Toko dimatikan di `.env` lokal.
+  - `composer test` penuh hijau: 1.459 test, PHPStan 0 error.
+
 ## V2.15.0 (2026-12-08)
 - [Insting Farhan, objektif 7] **Sinyal komunitas** (agregat anonim, minimal 5 mentee per angka, mentee yang melihat tidak dihitung): di info beasiswa satu lipatan "N mentee Skular lain lagi menyiapkan beasiswa ini" berisi juga yang serumpun jurusan, yang sudah kirim, dan "Tahap X: M dari N yang melapor lolos" dari Catat Hasil; di kartu Daftar satu baris "N mentee lain lagi menyiapkan ini juga".
   - Goal/Value: network effect; makin banyak mentee mencatat hasil, makin berharga info tiap beasiswa (moat data).

@@ -66,7 +66,7 @@
                             ])
                         >
                             <img
-                                src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($template->image_path) }}"
+                                src="{{ route('twibbon.media', ['path' => $template->image_path]) }}"
                                 alt="{{ $template->name }}"
                                 loading="lazy"
                                 class="aspect-square w-full object-cover"
@@ -111,7 +111,7 @@
             @if ($generated_path)
                 <div class="sk-pop overflow-hidden rounded-2xl border border-brand-teal/20 shadow-card">
                     <img
-                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($generated_path) }}"
+                        src="{{ route('twibbon.media', ['path' => $generated_path]) }}"
                         alt="{{ __('Twibbon :name', ['name' => $application->scholarship?->scholarship_name]) }}"
                         class="w-full"
                         data-test="twibbon-preview"
@@ -120,7 +120,7 @@
 
                 <div class="flex flex-wrap gap-3">
                     <a
-                        href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($generated_path) }}"
+                        href="{{ route('twibbon.media', ['path' => $generated_path]) }}"
                         download
                         class="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-gold px-4 text-sm font-bold text-brand-ink shadow-card transition hover:brightness-105"
                         data-test="twibbon-download"

@@ -110,7 +110,7 @@
         <section class="sk-card border border-brand-line bg-white p-4" data-test="package-berkas">
             <div class="flex items-center justify-between">
                 <h2 class="flex items-center gap-1.5 font-display text-base font-black text-brand-ink"><x-icons.app-icon name="document-text" class="size-5 text-brand-teal" />{{ __('Berkas') }}</h2>
-                <a href="{{ route('jalur.berkas', $application) }}" wire:navigate class="font-display text-xs font-extrabold text-brand-teal-deep hover:underline print:hidden">{{ __('Lengkapi') }}</a>
+                <a href="{{ route('jalur.berkas', $application) }}" @if ($inline) x-on:click.prevent="$dispatch('open-step', 'berkas')" @else wire:navigate @endif class="inline-flex min-h-7 items-center font-display text-xs font-extrabold text-brand-teal-deep hover:underline print:hidden">{{ __('Lengkapi') }}</a>
             </div>
             <ul class="mt-3 flex flex-wrap gap-1.5">
                 @forelse ($berkas as $item)

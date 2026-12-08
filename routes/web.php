@@ -15,6 +15,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SubmissionProofController;
 use App\Http\Controllers\TryoutMediaController;
 use App\Http\Controllers\TryoutTheoryPdfController;
+use App\Http\Controllers\TwibbonMediaController;
 use App\Http\Controllers\VaultDownloadController;
 use App\Livewire\Checklist\Show as ChecklistShow;
 use App\Livewire\Cv\Show as CvShow;
@@ -156,6 +157,8 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('scholarships/saya', Tracker::class)->name('scholarships.tracker');
         Route::livewire('scholarships/kalender', Calendar::class)->name('scholarships.calendar');
         Route::livewire('scholarships/{application}/twibbon', Generator::class)->name('twibbon.show');
+        // Twibbon frames and the mentee's own result, same origin (no storage:link dependency, QA 2026-12-08).
+        Route::get('media/twibbon/{path}', TwibbonMediaController::class)->where('path', 'twibbon/(templates|results)/[A-Za-z0-9._-]+')->middleware('throttle:300,1')->name('twibbon.media');
         // Card images and organiser logos, same origin (no storage:link / APP_URL dependency).
         Route::get('media/beasiswa/{path}', ScholarshipMediaController::class)->where('path', 'scholarship(s|-logos)/[A-Za-z0-9._-]+')->middleware('throttle:600,1')->name('scholarships.media');
         // P1 2026-12-08: "Situs resmi" goes through here so the click is counted (step event official_link).

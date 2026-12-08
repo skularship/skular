@@ -255,7 +255,7 @@ Keputusan lama yang masih berlaku ada di `AGENTS.md` (aturan 1-22, tiap aturan b
   - P3 = V2.13.0 (objektif 1): skor tes + Paket Daftar di lembar langkah (`inline`), tombol *Tanya Mentor AI soal langkah ini* (`data-mentor-focus="langkah:{key}"`).
   - P4 = V2.14.0 (objektif 5): `php artisan ai:eval` (`database/data/ai-eval/*.json`, lulus >= 80%), Mentor membedakan data dicek tim vs riset AI.
   - P5 = V2.15.0 (objektif 7): sinyal komunitas agregat anonim (k >= 5) di info beasiswa + kartu Daftar.
-  - P6: suite penuh hijau di laptop (1.457 test, PHPStan 0); crawl lokal (lihat log update V2.15.1).
+  - P6 = V2.15.1: crawl lokal 135 halaman bersih dari tumpang tindih/melebar/terpotong/lambat; twibbon via `twibbon.media`; suite penuh hijau (1.459 test, PHPStan 0).
   - **Butuh Rafi/Farhan:** (a) jalankan `php artisan ai:eval` sekali di staging (laptop tidak punya kunci OpenRouter; ~10 panggilan model) dan tempel hasilnya; (b) pastikan scheduler staging/production jalan (`steps:snapshot` baru); (c) disk laptop Farhan tinggal < 1 GB, crawl dan PHPStan bisa gagal karena itu.
   - **Butuh keputusan Farhan:** kalimat "angka gabungan anonim bisa tampil ke mentee lain" di Kebijakan Privasi berikutnya; menu admin per role belum dipangkas (baru dasbor).
 - **Berikutnya:** (2) antrean QC Aqilah untuk tahapan + flag syarat (kesesuaian langkah >= 80%); (3) snapshot harian completion rate + event per langkah (buka, macet, ekspor, klik situs resmi); (4) crawl penuh staging dengan akun uji -> daftar bug berperingkat; (5) keputusan monetisasi + role (Menunggu Farhan).
