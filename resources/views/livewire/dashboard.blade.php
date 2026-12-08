@@ -56,8 +56,8 @@
                 default => 3,
             };
         @endphp
-        {{-- Minimize by default: open only before the first pick or when the mentee opened it; "Langkah hari ini" leads. --}}
-        <div x-data="{ open: localStorage.getItem('skular.how.folded') !== '1' && (localStorage.getItem('skular.how.open') === '1' || @js($primary === null)) }" class="mb-4" data-test="how-panel">
+        {{-- Minimize by default (keputusan Farhan 2026-12-08): closed until the mentee opens it; "Langkah hari ini" leads. --}}
+        <div x-data="{ open: localStorage.getItem('skular.how.open') === '1' }" class="mb-4" data-test="how-panel">
             <section x-show="open" x-cloak x-transition.opacity class="sk-card relative border-2 border-brand-line bg-white p-5 sm:p-6">
                 <button type="button" x-on:click="open = false; localStorage.setItem('skular.how.folded', '1'); localStorage.removeItem('skular.how.open')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
                     <x-icons.app-icon name="chevron-up" class="size-5" />

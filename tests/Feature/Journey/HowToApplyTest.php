@@ -30,7 +30,9 @@ test('Daftar shows how to apply with Skular and where the mentee is', function (
         ->assertOk()
         ->assertSeeHtml('data-test="how-it-works"')
         ->assertSeeHtml('data-test="how-here"')
-        ->assertSee('Daftar di situs resmi');
+        ->assertSee('Export berkas & daftar')
+        ->assertSeeHtml('data-test="how-link-3"')
+        ->assertSeeHtml(e(route('dashboard', ['jalur' => $this->application->id]).'#langkah-berkas'));
 });
 
 test('reading the requirements finishes the Cek Kecocokan step', function () {
