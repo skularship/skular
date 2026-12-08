@@ -133,7 +133,7 @@ class Show extends Component
         $tracks = app(ScholarshipTrackServiceInterface::class);
         $snapshot = app(JourneyServiceInterface::class)->snapshot($user);
         // "Bukti prestasi" follows the story steps, which never gate the path (Langkah v2), so it is not counted.
-        $berkas = array_values(array_filter($tracks->berkas($application, $snapshot->profile_complete), fn (array $item): bool => $item['id'] !== 'prestasi'));
+        $berkas = array_values(array_filter($tracks->berkas($application, $snapshot->profile_complete), fn (array $item): bool => $item['id'] !== 'prestasi' && $item['type'] !== 'khusus'));
         $ready = count(array_filter($berkas, fn (array $item): bool => $item['status'] === 'siap'));
         $blocks = $tracks->essayBlocks($application);
         $essay_total = count((array) config('journey.essay.blocks', []));
@@ -157,8 +157,8 @@ class Show extends Component
         }
 
         $steps = [
-            ['key' => 'berkas', 'title' => __('Checklist berkas'), 'note' => __('Sebagian terisi otomatis'), 'value' => $berkas === [] ? 0 : (int) round($ready / count($berkas) * 100), 'label' => $ready.'/'.count($berkas), 'tone' => 'brand', 'url' => route('jalur.berkas', $application), 'icon' => null],
-            ['key' => 'esai', 'title' => __('Esai'), 'note' => __('Bahan dari Profil Diri'), 'value' => $essay_total === 0 ? 0 : (int) round($essay_done / $essay_total * 100), 'label' => $essay_done.'/'.$essay_total, 'tone' => 'teal', 'url' => route('jalur.esai', $application), 'icon' => null],
+            ['key' => 'berkas', 'title' => __('Persiapkan berkasnya'), 'note' => __('Sebagian terisi otomatis'), 'value' => $berkas === [] ? 0 : (int) round($ready / count($berkas) * 100), 'label' => $ready.'/'.count($berkas), 'tone' => 'brand', 'url' => route('jalur.berkas', $application), 'icon' => null],
+            ['key' => 'esai', 'title' => __('Esai'), 'note' => __('Bahan dari ceritamu'), 'value' => $essay_total === 0 ? 0 : (int) round($essay_done / $essay_total * 100), 'label' => $essay_done.'/'.$essay_total, 'tone' => 'teal', 'url' => route('jalur.esai', $application), 'icon' => null],
             ['key' => 'tes', 'title' => __('Tes bahasa'), 'note' => __('Jadwal mundur dari tenggat'), 'value' => filled($application->test_score) ? 100 : 15, 'label' => filled($application->test_score) ? 'OK' : '', 'tone' => 'leaf', 'url' => route('jalur.tes', $application), 'icon' => 'clock'],
             // Langkah v2: never locked; only AI help per question keeps its prerequisites (with solution links).
             ['key' => 'wawancara', 'title' => __('Latihan wawancara'), 'note' => __('Pakai cerita jagoanmu'), 'value' => $this->interviewPercent($snapshot), 'label' => $this->interviewPercent($snapshot) > 0 ? $this->interviewPercent($snapshot).'%' : '', 'tone' => 'brand', 'url' => route('journey.step', ['step' => 'l5']), 'icon' => null],

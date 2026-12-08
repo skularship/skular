@@ -46,6 +46,16 @@ class Test extends Component
 
         $this->application_id = $application->id;
         $this->score = (string) $application->test_score;
+
+        // Banyak (Langkah v2): an empty score starts from the mentee's latest score on another pick. It is only a
+        // suggestion in the form; this application keeps nothing until the mentee saves (rule 9).
+        if (trim($this->score) === '') {
+            $this->score = (string) $this->mentee()->scholarshipApplications()
+                ->whereKeyNot($application->id)
+                ->whereNotNull('test_score')->where('test_score', '!=', '')
+                ->latest('updated_at')
+                ->value('test_score');
+        }
     }
 
     /**

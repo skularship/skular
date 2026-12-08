@@ -8,7 +8,7 @@
 @endphp
 
 <div class="space-y-5">
-    <x-ui.page-hero tone="navy" :back="route('dashboard')" :eyebrow="__('Langkah 1 · Profil sekali, dipakai untuk semua beasiswa')" :badge="__(':xp XP', ['xp' => $snapshot->xp])" data-tour="hero">
+    <x-ui.page-hero tone="navy" :back="route('dashboard')" :eyebrow="__('Bahan cerita 1 dari 3 · buat esai & wawancara')" :badge="__(':xp XP', ['xp' => $snapshot->xp])" data-tour="hero">
         <x-slot:decor><span class="absolute -top-20 -right-16 size-60 rounded-full bg-white/5"></span></x-slot:decor>
 
         <h1 class="mt-1 text-[26px] leading-[1.15] font-bold sm:text-[30px]">
@@ -190,7 +190,7 @@
             <a href="{{ $next['url'] }}" wire:navigate data-sfx="next" data-test="step-next" class="flex shrink-0 items-center gap-1.5 rounded-2xl px-2 py-1.5 text-right text-ink transition-colors hover:bg-sand/40">
                 <span class="leading-tight">
                     <span class="block font-display text-[13px] font-bold">{{ __('Lanjut') }}</span>
-                    <span class="hidden max-w-[9rem] truncate text-[11px] text-muted sm:block">{{ __('Langkah 2 · :title', ['title' => $next['title']]) }}</span>
+                    <span class="hidden max-w-[9rem] truncate text-[11px] text-muted sm:block">{{ __('Bahan cerita 2 · :title', ['title' => $next['title']]) }}</span>
                 </span>
                 <x-icons.app-icon name="arrow-right" class="size-4" />
             </a>
