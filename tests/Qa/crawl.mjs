@@ -57,6 +57,8 @@ async function login(context) {
     await page.close();
 }
 
+const CLICKABLE = 'a[href], button, input:not([type=hidden]), select, textarea, [role=button], [wire\\:click]';
+
 /** Runs inside the page: layout problems a person would notice. */
 function inspectLayout(isPhone) {
     const vw = document.documentElement.clientWidth;
@@ -88,32 +90,31 @@ function inspectLayout(isPhone) {
         out.overflow = wide.slice(0, 5).map((el) => `${label(el)} kanan=${Math.round(el.getBoundingClientRect().right)}px`);
     }
 
-    const clickable = [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], [wire\\:click]')].filter(visible);
-    const floating = [...document.querySelectorAll('body *')].filter((el) => {
-        const p = getComputedStyle(el).position;
-        return (p === 'fixed' || p === 'sticky') && visible(el) && el.getBoundingClientRect().height < window.innerHeight * 0.6;
-    });
-    const area = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-    const inViewport = (r) => r.bottom > 0 && r.top < window.innerHeight;
+    const clickable = [...document.querySelectorAll(CLICKABLE)].filter(visible);
+    const floatingOf = (el) => {
+        for (let p = el; p && p !== document.body; p = p.parentElement) {
+            const pos = getComputedStyle(p).position;
+            if (pos === 'fixed' || pos === 'sticky') return p;
+        }
+        return null;
+    };
 
-    for (let i = 0; i < clickable.length; i++) {
-        const a = clickable[i];
+    // Revisi 2026-12-08: a control only counts as covered when a click on its centre really lands on something
+    // else (elementFromPoint), not when two boxes merely intersect. Bars that float over scrolling content are
+    // checked separately at the bottom of the page (inspectBottom), where content cannot scroll out from under them.
+    for (const a of clickable) {
         const ra = a.getBoundingClientRect();
-        if (!inViewport(ra)) continue;
-        for (let j = i + 1; j < clickable.length; j++) {
-            const b = clickable[j];
-            // A control drawn inside its field on purpose (password eye, clear button) shares a parent with it.
-            if (a.contains(b) || b.contains(a) || a.parentElement?.contains(b) || b.parentElement?.contains(a)) continue;
-            const rb = b.getBoundingClientRect();
-            const shared = area(ra, rb);
-            if (shared > 0.3 * Math.min(ra.width * ra.height, rb.width * rb.height)) out.overlaps.push(`${label(a)} menimpa ${label(b)}`);
-        }
-        for (const f of floating) {
-            if (f.contains(a) || a.contains(f)) continue;
-            const shared = area(ra, f.getBoundingClientRect());
-            if (shared > 0.5 * ra.width * ra.height) out.overlaps.push(`melayang ${label(f)} menutupi ${label(a)}`);
-        }
-        if (isPhone && (ra.width < 32 || ra.height < 32) && a.tagName !== 'INPUT' && !a.matches('.sr-only, [class*="sr-only"]')) out.small.push(`${label(a)} ${Math.round(ra.width)}x${Math.round(ra.height)}`);
+        const cx = ra.left + ra.width / 2;
+        const cy = ra.top + ra.height / 2;
+        if (cy < 0 || cy > window.innerHeight || cx < 0 || cx > vw) continue;
+        const top = document.elementFromPoint(cx, cy);
+        if (!top || a.contains(top) || top.contains(a) || floatingOf(top)) continue;
+        const blocker = top.closest(CLICKABLE) || top;
+        out.overlaps.push(`${label(a)} tertutup ${label(blocker)}`);
+    }
+    for (const a of clickable) {
+        const ra = a.getBoundingClientRect();
+        if (isPhone && ra.bottom > 0 && ra.top < window.innerHeight && (ra.width < 32 || ra.height < 32) && a.tagName !== 'INPUT' && !a.matches('.sr-only, [class*="sr-only"]')) out.small.push(`${label(a)} ${Math.round(ra.width)}x${Math.round(ra.height)}`);
     }
 
     for (const el of document.querySelectorAll('h1,h2,h3,h4,p,span,button,a,label,td,th')) {
@@ -128,6 +129,35 @@ function inspectLayout(isPhone) {
     out.overlaps = [...new Set(out.overlaps)].slice(0, 10);
     out.small = [...new Set(out.small)].slice(0, 10);
     out.clipped = [...new Set(out.clipped)].slice(0, 10);
+
+    return out;
+}
+
+/** Runs inside the page scrolled to the bottom: floating bars that cover a control the mentee cannot scroll free. */
+function inspectBottom(selector) {
+    const out = [];
+    const label = (el) => {
+        const text = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('data-test') || el.tagName).trim().replace(/\s+/g, ' ');
+        return `${el.tagName.toLowerCase()}${el.dataset.test ? `[data-test=${el.dataset.test}]` : ''} "${text.slice(0, 40)}"`;
+    };
+    const floatingOf = (el) => {
+        for (let p = el; p && p !== document.body; p = p.parentElement) {
+            const pos = getComputedStyle(p).position;
+            if (pos === 'fixed' || pos === 'sticky') return p;
+        }
+        return null;
+    };
+    for (const a of document.querySelectorAll(selector)) {
+        const r = a.getBoundingClientRect();
+        const s = getComputedStyle(a);
+        if (r.width === 0 || r.height === 0 || s.visibility === 'hidden' || Number(s.opacity) < 0.05 || floatingOf(a)) continue;
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        if (cy < 0 || cy > window.innerHeight) continue;
+        const top = document.elementFromPoint(cx, cy);
+        const bar = top && !a.contains(top) && !top.contains(a) ? floatingOf(top) : null;
+        if (bar) out.push(`melayang ${label(bar)} menutupi ${label(a)}`);
+    }
 
     return out;
 }
@@ -152,6 +182,12 @@ async function check(context, viewportName, url) {
 
     const finalPath = new URL(page.url()).pathname;
     const layout = status && status < 400 ? await page.evaluate(inspectLayout, viewportName === 'hp').catch(() => null) : null;
+    if (layout) {
+        // Bars come back when the page hits the bottom (float-dock.js), so this is what a mentee sees there.
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)).catch(() => {});
+        await page.waitForTimeout(600);
+        layout.overlaps.push(...(await page.evaluate(inspectBottom, CLICKABLE).catch(() => [])));
+    }
     const links = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href'))).catch(() => []);
 
     pages.push({ url, finalPath, viewport: viewportName, status, ms });

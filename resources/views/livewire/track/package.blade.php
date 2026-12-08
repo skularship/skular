@@ -91,8 +91,8 @@
                     <div class="flex items-center justify-between gap-2">
                         <p class="flex items-center gap-1.5 font-display text-sm font-black text-brand-ink"><x-icons.app-icon :name="$piece['icon']" class="size-4 text-brand-teal" />{{ $piece['title'] }}</p>
                         <button type="button" x-on:click="copy(@js($piece['text']), @js($piece['key']))" class="grid size-8 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink print:hidden" aria-label="{{ __('Salin') }}" data-sfx="select">
-                            <x-icons.app-icon x-show="copied !== @js($piece['key'])" name="clipboard-document" class="size-4" />
-                            <x-icons.app-icon x-show="copied === @js($piece['key'])" x-cloak name="check" class="size-4 text-leaf" />
+                            <span x-show="copied !== @js($piece['key'])"><x-icons.app-icon name="clipboard-document" class="size-4" /></span>
+                            <span x-show="copied === @js($piece['key'])" x-cloak><x-icons.app-icon name="check" class="size-4 text-leaf" /></span>
                         </button>
                     </div>
                     <p class="mt-2 text-sm leading-relaxed text-zinc-700">{{ $piece['text'] }}</p>
