@@ -147,6 +147,7 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('jalur/{application}/tes', TrackTest::class)->name('jalur.tes');
         Route::livewire('jalur/{application}/paket', TrackPackage::class)->name('jalur.paket');
         // The old module curriculum (Daftar modul, Latihan) is retired (revisi 2026-12-04): old links land on Daftar.
+        // The module player and akses-gratis are archived too (2026-12-08): they redirect unless content.module_player.
         Route::redirect('roadmap', '/dashboard')->name('roadmap.show');
         Route::livewire('modules/{module}', ModulePlayer::class)->name('modules.show');
         Route::livewire('akses-gratis', FeedbackCommitment::class)->name('feedback.commitment');

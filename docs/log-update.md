@@ -27,6 +27,19 @@ dengan goal Skular**.
 
 ---
 
+## V2.3.2 (2026-12-08)
+
+- [Bug] Lulusan S1 yang ingin lanjut S2 kini melihat beasiswa S2: pencocokan memakai jenjang saat ini **dan** jenjang tujuan. Rekomendasi diurutkan dari yang paling cocok, dan filter profil yang kosong menawarkan "Lihat semua beasiswa".
+  - Goal/Value: "tepat" (fondasi pencocokan) dan North Star (tidak ada jalan buntu di Beasiswa).
+  - Lolos tes ChatGPT? Ya: dicocokkan otomatis terhadap profil tersimpan di semua beasiswa sekaligus.
+  - Ukur dengan: jumlah beasiswa dipilih per mentee baru dan rasio "pilih beasiswa" di funnel.
+- [Bug] Perbaikan alur dari QA otomatis: tanggal tetap berbahasa Indonesia setelah klik, lembar Cek Kecocokan/Berkas tidak lagi berlabel "Tahapan seleksi", alasan kecocokan memakai "kamu", tombol Beli Diamond tidak tertutup bar bayar Pro di HP, judul profiling fokus untuk mentee baru, tombol landing "Lanjut persiapan", dan target ketuk kecil diperbesar.
+  - Goal/Value: mudah dipakai (HP dulu) dan uang (Diamond bisa dibeli di HP).
+  - Ukur dengan: laporan crawler `tests/Qa/crawl.mjs` (0 error, 0 tumpang tindih) dan pembelian Diamond dari HP.
+- [Insting Farhan] Kurikulum modul lama diarsipkan: tautan lama ke modul dan layar akses gratis kini membuka Daftar. Jawaban lama tetap tersimpan (CV tetap memakainya).
+  - Goal/Value: layar inti lebih sepi, satu jalur utama.
+  - Ukur dengan: kunjungan `/modules/*` di Perilaku Pengguna turun ke 0 tanpa tiket Bantuan baru.
+
 ## V2.3.1 (2026-12-08)
 
 - [Insting Farhan] "Isi sekali, kepakai di semua beasiswa" sekarang benar untuk esai dan skor: blok esai yang sudah ditulis di beasiswa lain bisa dipakai lewat *Pakai dari:* lalu disesuaikan, dan skor tes terisi dari beasiswa lain. Saat Toko mati, Esai dan Checklist Berkas terbuka untuk semua.

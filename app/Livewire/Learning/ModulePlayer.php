@@ -155,6 +155,11 @@ class ModulePlayer extends Component
      */
     public function mount(Module $module, ProgressServiceInterface $progress_service): void
     {
+        // The module curriculum is archived (2026-12-08): code and answers stay, old links land on Daftar.
+        if (! config('content.module_player')) {
+            throw new HttpResponseException(redirect()->route('dashboard'));
+        }
+
         // Draft modules are still being written, so mentees must not open them
         // even when they guess the URL.
         abort_unless($module->isPublished(), 404);

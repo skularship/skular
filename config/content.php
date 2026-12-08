@@ -22,6 +22,12 @@
 
 return [
 
+    /*
+    | The old module curriculum (module player + free-access commitment) is archived (Fase B, 2026-12-08): its code
+    | and every mentee answer stay, but mentees no longer reach it and old links land on Daftar. Tests turn it on.
+    */
+    'module_player' => (bool) env('MODULE_PLAYER_ENABLED', false),
+
     'material' => [
 
         'text_colors' => [

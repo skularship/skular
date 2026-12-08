@@ -25,8 +25,8 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 | `/jalur/{application}` (+ `/berkas`, `/esai`, `/tes`) | **Jalur** satu beasiswa pilihan: tiket, berkas, esai per blok, tes, submit, laporan hasil tahap | auth + verified, pemilik (lainnya 404) |
 | `/roadmap` | Dialihkan ke `/dashboard` (kurikulum modul lama tidak dipakai mentee sejak revisi 2026-12-04) | auth + verified |
 | `/pengaturan` | Menu **Pengaturan**: Rumah Data, Profil Diri, ringkasan cerita, CV, Try Out, Tes IQ, Event, Vault + paket (bila Premium aktif), Panduan, Bantuan, akun, efek suara, keluar | auth + verified |
-| `/modules/{module}` | Module player (`?section=opening\|praktik\|quick\|checkpoint`; `?section=pahami` dipetakan ke `praktik`); draf → 404, modul terkunci → 403, checkpoint dialihkan ke praktik bila gate belum terpenuhi | auth + verified |
-| `/akses-gratis` | Komitmen akses gratis ("Oke, aku setuju!" memberi masukan jujur di akhir setiap modul). `?modul={id}` = lanjut ke modul itu setelah setuju; tanpa parameter lanjut ke rekomendasi (profiling tidak lagi mampir ke sini) | auth + verified |
+| `/modules/{module}` | **Diarsipkan 2026-12-08:** mengalihkan ke Daftar kecuali `MODULE_PLAYER_ENABLED`. Module player (`?section=opening\|praktik\|quick\|checkpoint`; `?section=pahami` dipetakan ke `praktik`); draf → 404, modul terkunci → 403, checkpoint dialihkan ke praktik bila gate belum terpenuhi | auth + verified |
+| `/akses-gratis` | **Diarsipkan 2026-12-08** (mengalihkan ke Daftar kecuali `MODULE_PLAYER_ENABLED`). Komitmen akses gratis ("Oke, aku setuju!" memberi masukan jujur di akhir setiap modul). `?modul={id}` = lanjut ke modul itu setelah setuju; tanpa parameter lanjut ke rekomendasi (profiling tidak lagi mampir ke sini) | auth + verified |
 | `/event` | Daftar event (`?tab=rekaman` untuk rekaman) | auth + verified |
 | `/event/{event:slug}` | Detail event, daftar (+ pertanyaan singkat), batal, link acara H-1 untuk peserta, masukan 1-5 setelah acara; draf/batal/di luar audiens → 404 | auth + verified |
 | `/event/{event:slug}/kalender` | Unduh file .ics (tanpa link acara) | auth + verified |

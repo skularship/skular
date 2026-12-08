@@ -33,6 +33,13 @@ class FeedbackCommitment extends Component
      */
     public function mount(): void
     {
+        // Archived with the module player (2026-12-08): old links land on Daftar.
+        if (! config('content.module_player')) {
+            $this->redirectRoute('dashboard', navigate: true);
+
+            return;
+        }
+
         if ($this->user()->hasFeedbackCommitment()) {
             $this->redirect($this->nextUrl(), navigate: true);
         }

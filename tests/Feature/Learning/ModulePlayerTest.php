@@ -448,3 +448,12 @@ test('the praktik step says so when the module has no video', function () {
         ->assertSeeHtml('data-test="module-video-empty"')
         ->assertDontSeeHtml('<iframe');
 });
+
+test('the archived module player and free-access screen send mentees to Daftar', function () {
+    config(['content.module_player' => false]);
+    $mentee = User::factory()->create();
+    $module = Module::factory()->create();
+
+    $this->actingAs($mentee)->get(route('modules.show', $module))->assertRedirect(route('dashboard'));
+    $this->actingAs($mentee)->get(route('feedback.commitment'))->assertRedirect(route('dashboard'));
+});
