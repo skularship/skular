@@ -73,6 +73,8 @@ return [
         'max_steps' => 8,
         'lock_seconds' => 90,
         'retry_after_minutes' => 10,
+        // Keputusan Farhan 2026-12-08: no stages from general knowledge (no source) unless the team turns this on.
+        'fallback_agent' => (bool) env('AI_SCHOLARSHIP_ANALYSIS_FALLBACK', false),
     ],
 
     /*

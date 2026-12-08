@@ -562,6 +562,9 @@
                                     @endif
                                     <p x-cloak x-show="example" x-transition.opacity class="mt-2 rounded-xl bg-honey-soft/60 px-3 py-2 text-sm text-zinc-700">{{ $document['example'] }}</p>
                                     <p x-cloak x-show="source" x-transition.opacity class="mt-2 rounded-xl bg-zinc-50 px-3 py-2 text-xs text-zinc-600">
+                                        @if (($document['verified'] ?? false) || $research_status === 'admin')
+                                            <span class="font-bold text-leaf-ink" data-test="document-verified">{{ __('Dicek tim Skular.') }}</span>
+                                        @endif
                                         @if (filled($document['source_url']))
                                             {{ __('Ketemu di sumber resmi penyelenggara.') }}
                                             @if (filled($document['source_quote'] ?? null))

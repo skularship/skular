@@ -27,6 +27,17 @@ dengan goal Skular**.
 
 ---
 
+## V2.10.0 (2026-12-08)
+- [Feedback Farhan] Info berkas dan tahapan dari AI sekarang **ketat**: hanya yang tertulis di sumber resmi (kutipan dicek server) yang tampil. Kasus pemicu: tahapan BU menyuruh unggah SKTM/KIP dan menulis IPK 3.25 tanpa sumber.
+  - Berkas/tahapan tanpa kutipan sumber dibuang (bukan lagi "lazim diminta"); kalimat di keterangan/kebutuhan tahap yang menyebut berkas atau angka yang tidak ada di sumber dihapus otomatis; SKTM, IPK, usia, jurusan, kampus, provinsi, dan tanggal hanya diisi bila ada kutipannya.
+  - Agent cadangan (tahapan dari pengetahuan umum) dimatikan, bisa dinyalakan lewat `AI_SCHOLARSHIP_ANALYSIS_FALLBACK`.
+  - **Verifikasi bertahap:** admin menandai tiap berkas "Sudah dicek tim" dan tiap tahapan "Sudah dicek tim" (melihat kutipan sumber). Berkas terverifikasi tidak pernah diubah AI; satu tahapan terverifikasi mengunci semua tahapan beasiswa itu dari AI. Mentee melihat tanda "Dicek tim".
+  - Data lama dibersihkan sekali saat deploy (`scholarships:strict-cleanup`, lewat migration) lalu diriset ulang ketat pada riset malam berikutnya.
+  - Goal/Value: data terverifikasi tim = moat; info salah merusak kepercayaan.
+  - Lolos tes ChatGPT? Ya: AI biasa menebak berkas; Skular hanya menampilkan yang ada kutipan sumbernya dan yang dicek tim.
+  - Ukur dengan: jumlah aduan info beasiswa per minggu, % berkas/tahapan "Dicek tim", kartu Kesehatan data.
+  - Catatan biaya: riset ulang malam memakai kuota OpenRouter untuk setiap beasiswa yang dibersihkan.
+
 ## V2.9.0 (2026-12-08)
 - [Insting Farhan] Langkah di Daftar mengikuti **urutan asli seleksi**: berkas, esai, dan skor bahasa disiapkan sebelum kirim; **wawancara, tes seleksi (TPA/psikotes), dan LGD tampil setelah "Kirim Pendaftaranmu"** di bawah pembatas "Setelah kamu kirim", lalu ditutup **Catat Hasil Seleksi**. AI riset menandai tiap tahap sebelum/sesudah kirim (`after_submit`), tim bisa mengoreksi di admin ("Terjadi kapan?").
   - Goal/Value: tepat ("SISTEM KITA HARUS JELI BANGET"): mentee tidak lagi disuruh latihan wawancara sebelum berkasnya terkirim.

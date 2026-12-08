@@ -26,11 +26,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $source_url Where the stage was read (null = common for this kind of scholarship).
  * @property string|null $source_quote The sentence of that source naming the stage.
  * @property string $source ai | team
+ * @property CarbonImmutable|null $verified_at When the team checked this stage against the official source (locks the stages from the AI).
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Scholarship $scholarship
  */
-#[Fillable(['scholarship_id', 'position', 'kind', 'title', 'body', 'example', 'timing', 'after_submit', 'source_url', 'source_quote', 'source'])]
+#[Fillable(['scholarship_id', 'position', 'kind', 'title', 'body', 'example', 'timing', 'after_submit', 'source_url', 'source_quote', 'source', 'verified_at'])]
 class ScholarshipStep extends Model
 {
     public const SOURCE_AI = 'ai';
@@ -57,7 +58,16 @@ class ScholarshipStep extends Model
             'kind' => ScholarshipStepKind::class,
             'position' => 'integer',
             'after_submit' => 'boolean',
+            'verified_at' => 'immutable_datetime',
         ];
+    }
+
+    /**
+     * Whether the team has checked this stage (written by the team, or an AI stage the team verified).
+     */
+    public function isVerified(): bool
+    {
+        return $this->source === self::SOURCE_TEAM || $this->verified_at !== null;
     }
 
     /**

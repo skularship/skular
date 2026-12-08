@@ -44,6 +44,12 @@ function eligibilityResearch(array $overrides = []): array
 {
     return [
         'documents' => [['name' => 'Transkrip nilai', 'detail' => '', 'required' => true, 'example' => '', 'source_id' => 'umum', 'source_quote' => '']],
+        // Only these three are quoted from the page; the other limits have no source (strict, 2026-12-08).
+        'field_sources' => [
+            ['field' => 'study_fields', 'source_id' => 'S1', 'source_quote' => 'Mahasiswa S1 PTN jurusan STEM'],
+            ['field' => 'campus_types', 'source_id' => 'S1', 'source_quote' => 'Mahasiswa S1 PTN jurusan STEM'],
+            ['field' => 'min_gpa', 'source_id' => 'S1', 'source_quote' => 'IPK minimal 3,25'],
+        ],
         'stages' => [],
         'files' => [],
         'requires_essay' => true,
@@ -130,11 +136,12 @@ test('the research fills the eligibility limits and the schedule, cleaned, and n
 
     expect($scholarship->study_fields)->toBe(['sains', 'teknologi', 'teknik'])
         ->and($scholarship->campus_types)->toBe(['negeri'])
-        ->and($scholarship->campuses)->toBe(['Universitas Gadjah Mada (UGM)', 'Institut Teknologi Bandung (ITB)'])
-        ->and($scholarship->provinces)->toBe(['Jawa Timur'])
+        // Campuses, provinces, age and dates are not written in the source: left unchecked instead of guessed.
+        ->and($scholarship->campuses)->toBeNull()
+        ->and($scholarship->provinces)->toBeNull()
         ->and($scholarship->minimumGpa())->toBe(3.25)
-        ->and($scholarship->maximum_age)->toBe(23)
-        ->and($scholarship->closing_date->isFuture())->toBeTrue()
+        ->and($scholarship->maximum_age)->toBeNull()
+        ->and($scholarship->closing_date)->toBeNull()
         ->and($scholarship->usual_open_month)->toBe(3)
         ->and($scholarship->eligibility_source)->toBe('ai')
         ->and($scholarship->eligibilityChecked())->toBeTrue();

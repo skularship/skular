@@ -42,6 +42,11 @@ function fakeAnalysis(): array
     ];
 }
 
+beforeEach(function () {
+    // The fallback agent (stages from general knowledge) is off by default since 2026-12-08; these tests cover it.
+    config(['ai.scholarship_analysis.fallback_agent' => true]);
+});
+
 function pickScholarship(User $mentee, Scholarship $scholarship): void
 {
     app(ScholarshipApplicationServiceInterface::class)->select($mentee, [$scholarship->id], $scholarship->id);
@@ -74,6 +79,20 @@ test('a picked "Hanya informasi" scholarship shows the waiting card, then the AI
         ->and($scholarship->requirement_count)->toBe(2);
 
     ScholarshipAnalysisAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, $scholarship->scholarship_name));
+});
+
+test('without the fallback switch no stage is written from general knowledge', function () {
+    config(['ai.scholarship_analysis.fallback_agent' => false]);
+    ScholarshipAnalysisAgent::fake()->preventStrayPrompts();
+    $scholarship = Scholarship::factory()->infoOnly()->create();
+    $service = app(ScholarshipAnalysisServiceInterface::class);
+
+    expect($service->analyze($scholarship))->toBeFalse()
+        ->and($scholarship->refresh()->analysis_status)->toBe('unsourced')
+        ->and($scholarship->steps()->count())->toBe(0)
+        ->and($service->isPending($scholarship))->toBeFalse();
+
+    ScholarshipAnalysisAgent::assertNeverPrompted();
 });
 
 test('a "Sudah dipelajari" scholarship is never sent to the AI', function () {

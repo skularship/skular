@@ -85,6 +85,14 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
                 return true;
             }
 
+            // Keputusan Farhan 2026-12-08 (misinfo berkas): stages written from general knowledge, without any source,
+            // are not shown. The fallback agent only runs when the team turns it on.
+            if (! (bool) config('ai.scholarship_analysis.fallback_agent', false)) {
+                $scholarship->forceFill(['analysis_status' => 'unsourced', 'analyzed_at' => CarbonImmutable::now()])->saveQuietly();
+
+                return false;
+            }
+
             $scholarship->forceFill(['analysis_status' => 'processing', 'analyzed_at' => CarbonImmutable::now()])->saveQuietly();
 
             $started_at = microtime(true);
@@ -142,7 +150,8 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
 
         $steps = $this->stepsFromResearch($scholarship);
 
-        if ($steps === [] || $scholarship->steps()->where('source', '!=', ScholarshipStep::SOURCE_AI)->exists()) {
+        // Verifikasi bertahap (keputusan Farhan 2026-12-08): once the team wrote or verified a stage, the AI stops.
+        if ($steps === [] || $scholarship->steps()->where(fn ($query) => $query->where('source', '!=', ScholarshipStep::SOURCE_AI)->orWhereNotNull('verified_at'))->exists()) {
             return false;
         }
 

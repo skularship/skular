@@ -281,9 +281,9 @@ class ScholarshipForm
                                 // "Coming soon" and the team writes it here. Once saved here, the AI never replaces it.
                                 Section::make('Checklist berkas (yang dilihat mentee)')
                                     ->description(fn (?Scholarship $record): string => match ($record?->research_status) {
-                                        ScholarshipResearchServiceInterface::STATUS_ADMIN => 'Disusun tim. AI tidak akan menimpa daftar ini. Kosongkan semua baris bila ingin AI meriset ulang.',
+                                        ScholarshipResearchServiceInterface::STATUS_ADMIN => 'Semua berkas sudah dicek tim dan dikunci. AI tidak akan menimpa daftar ini. Kosongkan semua baris bila ingin AI meriset ulang.',
                                         ScholarshipResearchServiceInterface::STATUS_UNVERIFIED => 'AI belum menemukan berkas apa pun (situs tidak terbaca). Mentee melihat "Berkasnya belum ketemu". Susun daftarnya di sini bila perlu.',
-                                        'done' => 'Disusun AI dari sumber resmi (tiap berkas punya kutipan). Edit atau tambah baris bila perlu; setelah disimpan, daftar ini jadi milik tim.',
+                                        'done' => 'Disusun AI hanya dari kutipan sumber yang terbaca. Cocokkan tiap berkas dengan sumbernya, lalu nyalakan "Sudah dicek tim" agar terkunci dari AI. Baris yang salah: hapus. Baris baru dari tim otomatis terkunci.',
                                         default => 'Belum diriset. AI akan menyusunnya saat detail beasiswa pertama kali dibuka, atau isi sendiri di sini.',
                                     })
                                     ->schema([
@@ -292,6 +292,11 @@ class ScholarshipForm
                                             ->schema([
                                                 Hidden::make('key'),
                                                 Hidden::make('source_quote'),
+                                                Toggle::make('verified')
+                                                    ->label('Sudah dicek tim (kunci dari AI)')
+                                                    ->helperText(fn (Get $get): ?string => filled($get('source_quote')) ? 'Kutipan sumber: "'.$get('source_quote').'"' : null)
+                                                    ->inline(false)
+                                                    ->columnSpanFull(),
                                                 TextInput::make('name')->label('Nama berkas')->required()->maxLength(80),
                                                 Toggle::make('required')->label('Wajib')->default(true)->inline(false),
                                                 Textarea::make('detail')->label('Keterangan (format, legalisir, ukuran)')->rows(2)->maxLength(300)->columnSpanFull(),
@@ -301,7 +306,9 @@ class ScholarshipForm
                                             ->columns(2)
                                             ->collapsible()
                                             ->reorderable()
-                                            ->itemLabel(fn (array $state): string => trim((string) ($state['name'] ?? '')) !== '' ? (string) $state['name'] : 'Berkas baru')
+                                            ->itemLabel(fn (array $state): string => trim((string) ($state['name'] ?? '')) !== ''
+                                                ? (string) $state['name'].(filled($state['key'] ?? null) && ! (bool) ($state['verified'] ?? false) ? '  (AI, belum dicek)' : '  (dicek tim)')
+                                                : 'Berkas baru')
                                             ->addActionLabel('Tambah berkas')
                                             ->defaultItems(0),
                                     ])
@@ -336,7 +343,7 @@ class ScholarshipForm
 
                         Tab::make('Tahapan khusus')
                             ->icon('heroicon-o-map')
-                            ->badge(fn (?Scholarship $record): ?string => $record?->steps()->where('source', ScholarshipStep::SOURCE_AI)->exists() ? 'Cek AI' : null)
+                            ->badge(fn (?Scholarship $record): ?string => $record?->steps()->where('source', ScholarshipStep::SOURCE_AI)->whereNull('verified_at')->exists() ? 'Cek AI' : null)
                             ->badgeColor('warning')
                             ->schema([
                                 Repeater::make('steps')
@@ -347,13 +354,23 @@ class ScholarshipForm
                                     ->collapsible()
                                     ->cloneable()
                                     ->itemLabel(fn (array $state): string => trim((string) ($state['title'] ?? '')) !== ''
-                                        ? (string) $state['title'].(($state['source'] ?? '') === ScholarshipStep::SOURCE_AI ? '  (AI, belum dicek)' : '')
+                                        ? (string) $state['title'].(($state['source'] ?? '') === ScholarshipStep::SOURCE_AI && blank($state['verified_at'] ?? null) ? '  (AI, belum dicek)' : '')
                                         : 'Tahap baru')
                                     ->defaultItems(0)
                                     ->addActionLabel('Tambah tahap')
                                     ->mutateRelationshipDataBeforeCreateUsing(fn (array $data): array => [...$data, 'source' => ScholarshipStep::SOURCE_TEAM])
                                     ->schema([
                                         Hidden::make('source'),
+                                        // Verifikasi bertahap (keputusan Farhan 2026-12-08): one verified stage locks the stages from the AI.
+                                        Toggle::make('verified_at')
+                                            ->label('Sudah dicek tim (kunci tahapan dari AI)')
+                                            ->helperText(fn (Get $get): string => filled($get('source_quote')) ? 'Kutipan sumber: "'.$get('source_quote').'"' : 'AI tidak menemukan kutipan sumber untuk tahap ini.')
+                                            ->visible(fn (Get $get): bool => ($get('source') ?? ScholarshipStep::SOURCE_TEAM) === ScholarshipStep::SOURCE_AI)
+                                            ->formatStateUsing(fn (mixed $state): bool => filled($state))
+                                            ->dehydrateStateUsing(fn (mixed $state): ?string => (bool) $state ? now()->toDateTimeString() : null)
+                                            ->inline(false)
+                                            ->columnSpanFull(),
+                                        Hidden::make('source_quote'),
                                         Select::make('kind')
                                             ->label('Jenis')
                                             ->options(ScholarshipStepKind::class)

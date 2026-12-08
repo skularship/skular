@@ -208,13 +208,15 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 return false;
             }
 
-            $documents = $this->documents($payload, $sources);
+            // Keputusan Farhan 2026-12-08 (misinfo berkas, mis. SKTM di BU): only documents quoted from a source read
+            // are kept, and documents the team verified stay exactly as they are (the AI only adds new ones).
+            $documents = $this->withVerifiedDocuments($scholarship, $this->documents($payload, $sources));
+            $field_sources = $this->fieldSources($payload, $sources);
 
-            // Lenient on purpose: every document is kept (sourced ones first); "unverified" only when there is none.
             $updates = [
                 'research_documents' => $documents,
                 'research_stages' => $this->stages($payload, $sources),
-                'research_field_sources' => $this->fieldSources($payload, $sources),
+                'research_field_sources' => $field_sources,
                 'research_files' => $this->files($payload, $links),
                 'research_sources' => $this->sources($scholarship, $page_read, $sources, count($reports)),
                 'research_status' => $documents === [] ? self::STATUS_UNVERIFIED : 'done',
@@ -251,7 +253,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             }
 
             // Data beasiswa 2026-12-08: eligibility limits and schedule, for matching and the Kalender Beasiswa.
-            $updates = [...$updates, ...$this->eligibilityUpdates($scholarship, $payload)];
+            $updates = [...$updates, ...$this->eligibilityUpdates($scholarship, $payload, $field_sources)];
 
             $scholarship->forceFill($updates)->save();
 
@@ -657,13 +659,12 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      *
      * @param  array<string, mixed>  $payload
      * @param  array<int, array{id: string, url: string, text: string}>  $sources
-     * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote: string|null}>
+     * @return array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote: string|null, verified: bool}>
      */
     private function documents(array $payload, array $sources): array
     {
         $haystacks = $this->haystacks($sources);
         $sourced = [];
-        $common = [];
         $max = (int) config('ai.scholarship_research.max_documents', 16);
 
         foreach ((array) ($payload['documents'] ?? []) as $document) {
@@ -679,7 +680,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             $key = substr(md5(mb_strtolower($name)), 0, 10);
 
-            if (isset($sourced[$key]) || isset($common[$key])) {
+            if (isset($sourced[$key])) {
                 continue;
             }
 
@@ -689,24 +690,24 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 [$source_url, $quote] = [null, null];
             }
 
-            $entry = [
+            // Strict (keputusan Farhan 2026-12-08): a document no source names is never shown.
+            if ($source_url === null) {
+                continue;
+            }
+
+            $sourced[$key] = [
                 'key' => $key,
                 'name' => $name,
-                'detail' => $this->text($document['detail'] ?? null, 300),
+                'detail' => $this->onlyFromSources($this->text($document['detail'] ?? null, 300), $haystacks),
                 'required' => ($document['required'] ?? true) !== false,
-                'example' => $this->text($document['example'] ?? null, 300),
+                'example' => $this->onlyFromSources($this->text($document['example'] ?? null, 300), $haystacks),
                 'source_url' => $source_url,
                 'source_quote' => $quote,
+                'verified' => false,
             ];
-
-            if ($source_url !== null) {
-                $sourced[$key] = $entry;
-            } else {
-                $common[$key] = $entry;
-            }
         }
 
-        return array_slice(array_values([...$sourced, ...$common]), 0, $max);
+        return array_slice(array_values($sourced), 0, $max);
     }
 
     /**
@@ -761,11 +762,16 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             [$source_url, $quote] = $this->traceQuote($stage, $haystacks);
 
+            // Strict (keputusan Farhan 2026-12-08): a stage no source names is never shown.
+            if ($source_url === null) {
+                continue;
+            }
+
             $stages[] = [
                 'kind' => (ScholarshipStepKind::tryFrom(is_string($stage['kind'] ?? null) ? $stage['kind'] : '') ?? ScholarshipStepKind::Lainnya)->value,
                 'title' => $title,
-                'body' => $this->text($stage['needs'] ?? null, 600),
-                'example' => $this->text($stage['example'] ?? null, 900),
+                'body' => $this->onlyFromSources($this->text($stage['needs'] ?? null, 600), $haystacks),
+                'example' => $this->onlyFromSources($this->text($stage['example'] ?? null, 900), $haystacks),
                 'timing' => $this->text($stage['timing'] ?? null, 120),
                 'after_submit' => is_bool($stage['after_submit'] ?? null) ? $stage['after_submit'] : null,
                 'source_url' => $source_url,
@@ -951,6 +957,82 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         }
 
         return [null, null];
+    }
+
+    /**
+     * Keep only the sentences of an AI text whose document terms and numbers are written in the sources read
+     * (keputusan Farhan 2026-12-08): "unggah ... SKTM/KIP ..." is dropped when no source says SKTM or KIP, and
+     * "IPK minimal 3.25" when no source says 3.25. Returns null when nothing is left.
+     *
+     * @param  array<string, array{url: string, text: string, words: array<string, true>}>  $haystacks
+     */
+    private function onlyFromSources(?string $text, array $haystacks): ?string
+    {
+        if ($text === null || $haystacks === []) {
+            return $haystacks === [] ? null : $text;
+        }
+
+        $corpus = implode(' ', array_column($haystacks, 'text'));
+        $sentences = preg_split('/(?<=[.!?])\s+/u', $text) ?: [$text];
+        $kept = array_filter($sentences, fn (string $sentence): bool => $this->unsupportedClaims($sentence, $corpus) === []);
+
+        return $this->text(implode(' ', $kept), 900);
+    }
+
+    /**
+     * The document terms and numbers of a sentence that do not appear in the sources' text.
+     *
+     * @return list<string>
+     */
+    private function unsupportedClaims(string $sentence, string $corpus): array
+    {
+        $sentence = $this->normalize($sentence);
+        $missing = [];
+
+        foreach (self::DOCUMENT_KINDS as $terms) {
+            foreach ($terms as $term) {
+                $pattern = '/(?<![\p{L}\p{N}])'.preg_quote($term, '/').'/u';
+
+                if (preg_match($pattern, $sentence) === 1 && preg_match($pattern, $corpus) !== 1) {
+                    $missing[] = $term;
+                }
+            }
+        }
+
+        preg_match_all('/\d+(?:[.,]\d+)?/u', $sentence, $numbers);
+
+        foreach ($numbers[0] as $number) {
+            $variants = array_unique([$number, str_replace(',', '.', $number), str_replace('.', ',', $number)]);
+            $found = array_filter($variants, fn (string $variant): bool => preg_match('/(?<![\d.,])'.preg_quote($variant, '/').'(?![\d])/u', $corpus) === 1);
+
+            if ($found === []) {
+                $missing[] = $number;
+            }
+        }
+
+        return $missing;
+    }
+
+    /**
+     * The new AI documents after the ones the team verified (keputusan Farhan 2026-12-08: verifikasi bertahap). A
+     * verified document is kept exactly as the team left it, and an AI document with the same key or name is dropped.
+     *
+     * @param  array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote: string|null, verified: bool}>  $documents
+     * @return array<int, array<string, mixed>>
+     */
+    private function withVerifiedDocuments(Scholarship $scholarship, array $documents): array
+    {
+        $verified = array_values(array_filter($scholarship->research_documents ?? [], fn (array $document): bool => (bool) ($document['verified'] ?? false)));
+        $taken = [];
+
+        foreach ($verified as $document) {
+            $taken[(string) $document['key']] = true;
+            $taken[mb_strtolower(trim((string) $document['name']))] = true;
+        }
+
+        $new = array_filter($documents, fn (array $document): bool => ! isset($taken[$document['key']]) && ! isset($taken[mb_strtolower(trim($document['name']))]));
+
+        return [...$verified, ...array_values($new)];
     }
 
     /**
@@ -1172,17 +1254,22 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      * the AI-owned lists (study fields, campus kinds, campuses, provinces) follow the latest research. An empty list
      * is stored as [] = "checked, not limited", so matching can tell it from "never checked" (null).
      *
+     * Keputusan Farhan 2026-12-08: a limit is only taken when its source quote was found in a source read; an
+     * AI-owned limit without a source is cleared (null = not checked yet) instead of guessed.
+     *
      * @param  array<string, mixed>  $payload
+     * @param  array<string, array{url: string|null, quote: string|null}>  $field_sources
      * @return array<string, mixed>
      */
-    private function eligibilityUpdates(Scholarship $scholarship, array $payload): array
+    private function eligibilityUpdates(Scholarship $scholarship, array $payload, array $field_sources = []): array
     {
+        $sourced = fn (string $field): bool => filled($field_sources[$field]['url'] ?? null);
         $updates = [];
         $now = CarbonImmutable::now();
 
         // Schedule: empty dates are filled; a closed period is replaced by a newer one the source states.
-        $opening = $this->sourceDate($payload['opening_date'] ?? null);
-        $closing = $this->sourceDate($payload['closing_date'] ?? null);
+        $opening = $sourced('opening_date') ? $this->sourceDate($payload['opening_date'] ?? null) : null;
+        $closing = $sourced('closing_date') ? $this->sourceDate($payload['closing_date'] ?? null) : null;
 
         if ($opening !== null && $closing !== null && $closing->lt($opening)) {
             $opening = null;
@@ -1212,29 +1299,28 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
         $gpa = is_numeric($payload['min_gpa'] ?? null) ? round((float) $payload['min_gpa'], 2) : 0.0;
 
-        if ($scholarship->minimum_value === null && $gpa > 0 && $gpa <= 4) {
+        if ($scholarship->minimum_value === null && $gpa > 0 && $gpa <= 4 && $sourced('min_gpa')) {
             $updates['minimum_value'] = number_format($gpa, 2, '.', '');
         }
 
         $age = filter_var($payload['max_age'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 15, 'max_range' => 70]]);
 
-        if ($scholarship->maximum_age === null && $age !== false) {
+        if ($scholarship->maximum_age === null && $age !== false && $sourced('max_age')) {
             $updates['maximum_age'] = $age;
         }
 
-        if (! $scholarship->sktm_require && ($payload['sktm_required'] ?? false) === true) {
-            $updates['sktm_require'] = true;
-        }
+        // SKTM is a fatal claim (it rules mentees out): only with a source, and an earlier AI guess is undone.
+        $updates['sktm_require'] = ($payload['sktm_required'] ?? false) === true && $sourced('sktm_required');
 
         $fields = StudyField::sanitize(is_array($payload['study_fields'] ?? null) ? $payload['study_fields'] : []);
         $types = CampusType::sanitize(is_array($payload['campus_types'] ?? null) ? $payload['campus_types'] : []);
 
         return [
             ...$updates,
-            'study_fields' => count($fields) === count(StudyField::cases()) ? [] : $fields,
-            'campus_types' => count($types) === count(CampusType::scholarshipOptions()) ? [] : $types,
-            'campuses' => $this->campusNames($payload['campuses'] ?? null),
-            'provinces' => $this->provinceNames($payload['provinces'] ?? null),
+            'study_fields' => count($fields) === count(StudyField::cases()) ? [] : ($fields === [] || $sourced('study_fields') ? $fields : null),
+            'campus_types' => count($types) === count(CampusType::scholarshipOptions()) ? [] : ($types === [] || $sourced('campus_types') ? $types : null),
+            'campuses' => ($campuses = $this->campusNames($payload['campuses'] ?? null)) === [] || $sourced('campuses') ? $campuses : null,
+            'provinces' => ($provinces = $this->provinceNames($payload['provinces'] ?? null)) === [] || $sourced('provinces') ? $provinces : null,
             'eligibility_source' => 'ai',
             'eligibility_checked_at' => $now,
         ];

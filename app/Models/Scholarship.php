@@ -73,10 +73,10 @@ use Illuminate\Support\Facades\Storage;
  * @property array<int, string>|null $requirement_tags ScholarshipRequirement values.
  * @property int $requirement_count Cached number of requirements, for "Syarat paling sedikit".
  * @property ScholarshipKnowledge $knowledge_status Admin-only stage: info | learned.
- * @property string|null $analysis_status AI analysis: processing | done | failed, null = not started.
+ * @property string|null $analysis_status AI analysis: processing | done | failed | unsourced (no stage with a source, general knowledge not used), null = not started.
  * @property CarbonImmutable|null $analyzed_at
  * @property CarbonImmutable|null $learned_at
- * @property array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote?: string|null}>|null $research_documents Berkas checklist (AI or team); source_url null = not found in a source read (common for this kind).
+ * @property array<int, array{key: string, name: string, detail: string|null, required: bool, example: string|null, source_url: string|null, source_quote?: string|null, verified?: bool}>|null $research_documents Berkas checklist (AI or team); AI rows always have a source; verified = checked by the team, never replaced by the AI.
  * @property array<int, array{label: string, url: string|null, note: string}>|null $research_sources What the AI read ("Cek sumber").
  * @property array<int, array{title: string, url: string, kind: string}>|null $research_files Official files (guidebook, juknis).
  * @property array<int, array{kind: string, title: string, body: string|null, example: string|null, timing: string|null, source_url: string|null, after_submit?: bool|null, source_quote?: string|null}>|null $research_stages Selection stages and what each needs, read by the AI (revisi 2026-12-05), with their phase and source quote (2026-12-08).
@@ -200,9 +200,10 @@ class Scholarship extends Model
                 $scholarship->logo_source_url = null;
             }
 
-            // Revisi 2026-12-05: a berkas checklist saved from the admin form (the research service always sets the
-            // status in the same save) belongs to the team: the AI never replaces it. Emptying it lets the AI
-            // research again.
+            // Verifikasi bertahap (keputusan Farhan 2026-12-08, replaces "any admin save owns the whole list"): each
+            // document saved from the admin form is verified (locked from the AI) when the team ticks it, and a row the
+            // team added itself is verified. The list is the team's (status admin) once every row is verified; until
+            // then the AI may still add documents next to the verified ones. Emptying it lets the AI research again.
             if ($scholarship->isDirty('research_documents') && ! $scholarship->isDirty('research_status')) {
                 $documents = [];
 
@@ -221,6 +222,8 @@ class Scholarship extends Model
                     }
 
                     $documents[] = [
+                        // A row without a key was added by the team.
+                        'verified' => blank($document['key'] ?? null) || filter_var($document['verified'] ?? false, FILTER_VALIDATE_BOOLEAN),
                         'key' => filled($document['key'] ?? null) ? (string) $document['key'] : substr(md5(mb_strtolower($name)), 0, 10),
                         'name' => mb_substr($name, 0, 80),
                         'detail' => filled($document['detail'] ?? null) ? (string) $document['detail'] : null,
@@ -231,8 +234,15 @@ class Scholarship extends Model
                     ];
                 }
 
+                $all_verified = $documents !== [] && array_filter($documents, fn (array $document): bool => ! $document['verified']) === [];
+
                 $scholarship->research_documents = $documents;
-                $scholarship->research_status = $documents === [] ? null : ScholarshipResearchServiceInterface::STATUS_ADMIN;
+                $scholarship->research_status = match (true) {
+                    $documents === [] => null,
+                    $all_verified => ScholarshipResearchServiceInterface::STATUS_ADMIN,
+                    $scholarship->getOriginal('research_status') === ScholarshipResearchServiceInterface::STATUS_ADMIN => 'done',
+                    default => $scholarship->getOriginal('research_status') ?? 'done',
+                };
             }
         });
 
