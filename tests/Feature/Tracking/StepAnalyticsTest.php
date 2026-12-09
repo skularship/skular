@@ -2,14 +2,18 @@
 
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\StepAnalyticsServiceInterface;
+use App\Enums\AdminRole;
 use App\Enums\EducationLevel;
+use App\Filament\Widgets\ScholarshipStepCompletion;
 use App\Livewire\Dashboard;
 use App\Models\Scholarship;
+use App\Models\ScholarshipStepSnapshot;
 use App\Models\StepDailySnapshot;
 use App\Models\StepEvent;
 use App\Models\StepFeedback;
 use App\Models\User;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
 
 /**
  * P1 2026-12-08 (objektif 3): step events from Daftar, the official-site click, and the nightly completion snapshot that
@@ -79,4 +83,37 @@ test('the snapshot of the same date is rewritten, never duplicated', function ()
     $this->artisan('steps:snapshot')->assertSuccessful();
 
     expect(StepDailySnapshot::query()->count())->toBe($first);
+});
+
+test('the snapshot also counts every step per scholarship for the admin completion table', function () {
+    $this->artisan('steps:snapshot')->assertSuccessful();
+
+    $completion = app(StepAnalyticsServiceInterface::class)->scholarshipCompletion();
+    $row = collect($completion['rows'])->firstWhere('id', $this->scholarship->id);
+
+    expect($completion['date'])->not->toBeNull()
+        ->and($row)->not->toBeNull()
+        ->and($row['chosen'])->toBe(1)
+        ->and($row['finished'])->toBe(0)
+        ->and(collect($row['steps'])->firstWhere('key', 'syarat'))->toMatchArray(['on_path' => 1, 'done' => 0, 'current' => 1])
+        ->and(ScholarshipStepSnapshot::query()->count())->toBeGreaterThan(1);
+
+    $this->artisan('steps:snapshot')->assertSuccessful();
+    expect(ScholarshipStepSnapshot::query()->where('step_key', '_all')->count())->toBe(1);
+});
+
+test('the per-scholarship completion widget shows the scholarship and only Super Admin or Co-Admin can recount', function () {
+    $admin = User::factory()->create(['email_verified_at' => now()]);
+    $admin->assignRole(Role::findOrCreate(AdminRole::SuperAdmin->value, 'web'));
+    $product = User::factory()->create(['email_verified_at' => now()]);
+    $product->assignRole(Role::findOrCreate(AdminRole::AdminProduct->value, 'web'));
+
+    $this->actingAs($admin);
+    Livewire::test(ScholarshipStepCompletion::class)
+        ->assertSee('Belum ada data')
+        ->call('recount')
+        ->assertSee($this->scholarship->scholarship_name);
+
+    $this->actingAs($product);
+    Livewire::test(ScholarshipStepCompletion::class)->call('recount')->assertForbidden();
 });

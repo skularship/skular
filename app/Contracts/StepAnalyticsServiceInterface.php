@@ -51,4 +51,13 @@ interface StepAnalyticsServiceInterface
      * @return array<string, array<string, int>> Date (Y-m-d) => [step key => done percent].
      */
     public function trend(int $days = 14): array;
+
+    /**
+     * Per-scholarship completion of every Daftar step from the latest snapshot (2026-12-09): how many mentees chose
+     * each scholarship, how many finished every step, and done/on-path per step in path order. Most chosen first.
+     *
+     * @param  int  $limit  Maximum scholarships returned.
+     * @return array{date: string|null, rows: array<int, array{id: int, name: string, level: string, chosen: int, finished: int, finished_percent: int, steps: array<int, array{key: string, title: string, on_path: int, done: int, current: int, done_percent: int}>}>}
+     */
+    public function scholarshipCompletion(int $limit = 30): array;
 }

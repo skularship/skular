@@ -14,9 +14,11 @@ use App\Filament\Widgets\MenteeFunnel;
 use App\Filament\Widgets\ModuleFeedbackSummary;
 use App\Filament\Widgets\MoneyClosing;
 use App\Filament\Widgets\PaymentStats;
+use App\Filament\Widgets\ProfileInsight;
 use App\Filament\Widgets\QcQueue;
 use App\Filament\Widgets\ScholarshipDataHealth;
 use App\Filament\Widgets\ScholarshipInterest;
+use App\Filament\Widgets\ScholarshipStepCompletion;
 use App\Filament\Widgets\StatsOverview;
 use App\Filament\Widgets\StepHealth;
 use App\Filament\Widgets\TechHealth;
@@ -97,8 +99,8 @@ class Dashboard extends BaseDashboard
         return match ($this->currentView()) {
             // Objektif 3 (keputusan Farhan 2026-12-08): "Perlu diperbaiki hari ini" opens every view.
             'teknis' => [FixToday::class, AiHealth::class, TechHealth::class, PaymentStats::class],
-            'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, ScholarshipDataHealth::class],
-            default => [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, ScholarshipInterest::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
+            'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, ScholarshipStepCompletion::class, ScholarshipDataHealth::class],
+            default => [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, ScholarshipStepCompletion::class, ScholarshipInterest::class, ProfileInsight::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
         };
     }
 

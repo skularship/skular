@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Contracts\JourneyServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Contracts\StepAnalyticsServiceInterface;
+use App\Models\ScholarshipStepSnapshot;
 use App\Models\StepDailySnapshot;
 use App\Models\StepEvent;
 use App\Models\StepFeedback;
@@ -74,8 +75,10 @@ class StepAnalyticsService implements StepAnalyticsServiceInterface
 
         /** @var array<string, array{on_path: int, done: int, current: int, stuck: int}> $counts */
         $counts = [];
+        /** @var array<int, array<string, array{on_path: int, done: int, current: int}>> $per_scholarship */
+        $per_scholarship = [];
 
-        User::query()->whereHas('scholarshipApplications')->chunkById(100, function ($users) use (&$counts, $stuck_before): void {
+        User::query()->whereHas('scholarshipApplications')->chunkById(100, function ($users) use (&$counts, &$per_scholarship, $stuck_before): void {
             foreach ($users as $user) {
                 $queue = $this->applications->orderedApplications($user);
 
@@ -100,12 +103,21 @@ class StepAnalyticsService implements StepAnalyticsServiceInterface
                         continue;
                     }
 
+                    $scholarship_id = (int) $application->scholarship_id;
+                    $per_scholarship[$scholarship_id]['_all'] ??= ['on_path' => 0, 'done' => 0, 'current' => 0];
+                    $per_scholarship[$scholarship_id]['_all']['on_path']++;
+                    $per_scholarship[$scholarship_id]['_all']['done'] += (int) $path['done'] >= (int) $path['total'] ? 1 : 0;
+
                     foreach ([...$path['intro'], ...$path['shared'], ...$path['special']] as $leg) {
                         $key = (string) $leg['key'];
                         $state = (string) $leg['state'];
                         $counts[$key] ??= ['on_path' => 0, 'done' => 0, 'current' => 0, 'stuck' => 0];
                         $counts[$key]['on_path']++;
                         $counts[$key]['done'] += $state === 'done' ? 1 : 0;
+                        $per_scholarship[$scholarship_id][$key] ??= ['on_path' => 0, 'done' => 0, 'current' => 0];
+                        $per_scholarship[$scholarship_id][$key]['on_path']++;
+                        $per_scholarship[$scholarship_id][$key]['done'] += $state === 'done' ? 1 : 0;
+                        $per_scholarship[$scholarship_id][$key]['current'] += $state === 'current' ? 1 : 0;
 
                         if ($state !== 'current') {
                             continue;
@@ -130,8 +142,15 @@ class StepAnalyticsService implements StepAnalyticsServiceInterface
             ->selectRaw('step_key, COUNT(*) as total')->groupBy('step_key')->pluck('total', 'step_key');
 
         $day = CarbonImmutable::parse($date->format('Y-m-d'))->toDateString();
-        DB::transaction(function () use ($day, $counts, $opened, $confused): void {
+        DB::transaction(function () use ($day, $counts, $per_scholarship, $opened, $confused): void {
             StepDailySnapshot::query()->whereDate('date', $day)->delete();
+            ScholarshipStepSnapshot::query()->whereDate('date', $day)->delete();
+
+            foreach ($per_scholarship as $scholarship_id => $steps) {
+                foreach ($steps as $key => $row) {
+                    ScholarshipStepSnapshot::query()->create(['date' => $day, 'scholarship_id' => $scholarship_id, 'step_key' => $key, ...$row]);
+                }
+            }
 
             foreach ($counts as $key => $row) {
                 StepDailySnapshot::query()->create([
@@ -201,6 +220,66 @@ class StepAnalyticsService implements StepAnalyticsServiceInterface
         }
 
         return $trend;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function scholarshipCompletion(int $limit = 30): array
+    {
+        $latest = ScholarshipStepSnapshot::query()->max('date');
+
+        if ($latest === null) {
+            return ['date' => null, 'rows' => []];
+        }
+
+        $day = CarbonImmutable::parse((string) $latest)->toDateString();
+        $rows = ScholarshipStepSnapshot::query()
+            ->whereDate('date', $day)
+            ->with('scholarship:id,scholarship_name,level')
+            ->get()
+            ->groupBy('scholarship_id');
+        $order = array_flip(array_keys((array) config('journey.path', [])));
+
+        $result = [];
+
+        foreach ($rows as $scholarship_id => $steps) {
+            $all = $steps->firstWhere('step_key', '_all');
+            $chosen = (int) ($all?->on_path ?? 0);
+
+            if ($chosen === 0) {
+                continue;
+            }
+
+            $legs = $steps
+                ->reject(fn (ScholarshipStepSnapshot $row): bool => $row->step_key === '_all')
+                ->sortBy(fn (ScholarshipStepSnapshot $row): int => $order[$row->step_key] ?? 999)
+                ->map(fn (ScholarshipStepSnapshot $row): array => [
+                    'key' => $row->step_key,
+                    'title' => (string) config("journey.path.{$row->step_key}.title", $row->step_key),
+                    'on_path' => $row->on_path,
+                    'done' => $row->done,
+                    'current' => $row->current,
+                    'done_percent' => (int) round($row->done / max(1, $row->on_path) * 100),
+                ])
+                ->values()
+                ->all();
+            $scholarship = $steps->first()?->scholarship;
+
+            $result[] = [
+                'id' => (int) $scholarship_id,
+                'name' => (string) ($scholarship?->scholarship_name ?? '#'.$scholarship_id),
+                'level' => (string) ($scholarship?->level->value ?? ''),
+                'chosen' => $chosen,
+                'finished' => (int) ($all?->done ?? 0),
+                'finished_percent' => (int) round((int) ($all?->done ?? 0) / max(1, $chosen) * 100),
+                'steps' => $legs,
+            ];
+        }
+
+        usort($result, fn (array $a, array $b): int => $b['chosen'] <=> $a['chosen'] ?: strcmp($a['name'], $b['name']));
+
+        return ['date' => $day, 'rows' => array_slice($result, 0, max(1, $limit))];
     }
 
     /**
