@@ -1,4 +1,6 @@
-{{-- Diamond + EXP badge (App\Livewire\Wallet\Badge, revisi 2026-12-08): always visible at the top of the mentee app.
+{{-- Diamond badge (App\Livewire\Wallet\Badge, revisi 2026-12-08): always visible at the top of the mentee app.
+     Revisi 2026-12-09 (Farhan): EXP is no longer shown (still counted for missions), and the missions and the ways to
+     earn Diamond are one clickable list (<x-wallet.earn-ways :missions>).
      Tapping it opens today's missions (Klaim) and links to the Diamond shop. When the numbers grow, a small "+n"
      bubble floats up from the badge (.sk-wallet-gain). The browser reports small actions with
      window.dispatchEvent(new CustomEvent('skular:mission', { detail: 'browse' | 'game' })); only the visible badge
@@ -27,7 +29,6 @@
         },
     }"
     x-init="
-        $watch('$wire.xp', (now, before) => gain(now - before, 'EXP'));
         $watch('$wire.diamonds', (now, before) => gain(now - before, 'Diamond'));
     "
     x-on:keydown.escape.window="panel = false"
@@ -37,11 +38,9 @@
 >
     <button type="button" x-on:click="panel = ! panel; if (panel) $wire.open()"
         class="relative flex h-10 items-center gap-2.5 rounded-xl border border-brand-line bg-white px-3 font-display max-[400px]:gap-1.5 max-[400px]:px-2 text-sm font-black text-brand-ink transition hover:bg-brand-cream"
-        aria-label="{{ __(':d Diamond, :x EXP. Buka misi harian', ['d' => $summary['diamonds'], 'x' => $summary['xp']]) }}"
+        aria-label="{{ __(':d Diamond. Buka cara dapat Diamond', ['d' => $summary['diamonds']]) }}"
         x-bind:aria-expanded="panel ? 'true' : 'false'" data-sfx="select" data-test="wallet-badge-button">
         <span class="flex items-center gap-1"><x-icons.diamond class="size-5" :glint="false" /><span class="num" data-test="wallet-diamonds">{{ number_format($summary['diamonds'], 0, ',', '.') }}</span></span>
-        <span class="h-4 w-px bg-brand-line max-[359px]:hidden" aria-hidden="true"></span>
-        <span class="flex items-center gap-1 max-[359px]:hidden"><x-icons.app-icon name="bolt" variant="s" class="size-4 text-brand-orange" /><span class="num" data-test="wallet-xp">{{ number_format($summary['xp'], 0, ',', '.') }}</span><span class="hidden text-xs text-zinc-500 sm:inline">EXP</span></span>
         @if ($summary['claimable'] > 0)
             <span class="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-coral font-display text-[0.6875rem] font-black text-white ring-2 ring-white" data-test="wallet-claimable">{{ $summary['claimable'] }}</span>
         @endif
@@ -60,42 +59,17 @@
                 <p class="font-display text-xs font-black text-white/70">{{ __('Diamond kamu') }}</p>
                 <p class="num font-display text-2xl leading-none font-black">{{ number_format($summary['diamonds'], 0, ',', '.') }}</p>
             </div>
-            <div class="text-right">
-                <p class="font-display text-xs font-black text-white/70">{{ $summary['level'] }}</p>
-                <p class="num font-display text-base font-black text-gold">{{ number_format($summary['xp'], 0, ',', '.') }} EXP</p>
-            </div>
         </div>
 
-        <x-wallet.earn-ways :ways="$earn_ways" compact class="mt-4" />
+        <div wire:loading.flex wire:target="open" class="sk-dot-wave mt-4 items-center justify-center gap-1.5 py-6" aria-hidden="true">
+            <span class="size-2 rounded-full bg-brand-teal"></span><span class="size-2 rounded-full bg-brand-orange"></span><span class="size-2 rounded-full bg-brand-gold"></span>
+        </div>
+        <div wire:loading.remove wire:target="open">
+            <x-wallet.earn-ways :ways="$earn_ways" :missions="$missions" compact class="mt-4" />
+        </div>
 
         {{-- Free Diamond events the team placed here (Event Diamond gratis). --}}
         <livewire:wallet.diamond-events place="wallet" :compact="true" />
-
-        <p class="mt-4 mb-2 font-display text-base font-black text-brand-ink">{{ __('Misi hari ini') }}</p>
-        <div wire:loading.flex wire:target="open" class="sk-dot-wave items-center justify-center gap-1.5 py-6" aria-hidden="true">
-            <span class="size-2 rounded-full bg-brand-teal"></span><span class="size-2 rounded-full bg-brand-orange"></span><span class="size-2 rounded-full bg-brand-gold"></span>
-        </div>
-        <ul wire:loading.remove wire:target="open" class="flex flex-col gap-2">
-            @foreach ($missions as $mission)
-                <li wire:key="mission-{{ $mission['key'] }}" @class(['flex items-center gap-3 rounded-2xl border-2 p-2.5', 'border-leaf/30 bg-leaf-soft/50' => $mission['claimed'], 'border-brand-line' => ! $mission['claimed']]) data-test="mission-{{ $mission['key'] }}">
-                    <span @class(['grid size-9 shrink-0 place-items-center rounded-xl', 'bg-leaf text-white' => $mission['done'], 'bg-brand-cream text-zinc-400' => ! $mission['done']])>
-                        <x-icons.app-icon :name="$mission['done'] ? 'check' : 'flag'" variant="s" class="size-4" />
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <p class="font-display text-sm leading-snug font-extrabold text-brand-ink">{{ $mission['title'] }}</p>
-                        <p class="text-xs text-zinc-500">{{ $mission['hint'] }}</p>
-                    </div>
-                    @if ($mission['claimed'])
-                        <span class="font-display text-xs font-black text-leaf-ink">{{ __('Beres') }}</span>
-                    @elseif ($mission['done'])
-                        <button type="button" wire:click="claim('{{ $mission['key'] }}')" wire:loading.attr="disabled" data-sfx="none" class="rounded-xl sk-btn-3d sk-btn--primary px-3 py-1.5 text-xs" data-test="mission-claim-{{ $mission['key'] }}">{{ __('Klaim +:xp', ['xp' => $mission['xp']]) }}</button>
-                    @else
-                        <a href="{{ $mission['url'] }}" wire:navigate class="shrink-0 font-display text-xs font-black text-brand-teal hover:underline">{{ __('Gas') }}</a>
-                    @endif
-                </li>
-            @endforeach
-        </ul>
-        <p class="mt-2 text-xs text-zinc-500">{{ __('Beresin semua misi, pasti dapat Diamond.') }}</p>
 
         <a href="{{ route('diamond.index') }}" wire:navigate class="mt-3 flex items-center justify-between rounded-2xl bg-brand-cream p-3 font-display text-sm font-black text-brand-ink transition hover:bg-brand-cream-deep" data-test="wallet-shop-link">
             <span class="flex items-center gap-2"><x-icons.diamond class="size-5" :glint="false" />{{ __('Tukar Diamond') }}</span>

@@ -1,4 +1,4 @@
-{{-- Diamond page (App\Livewire\Wallet\Index, revisi 2026-12-08): balance + EXP, today's missions, the Diamond shop for
+{{-- Diamond page (App\Livewire\Wallet\Index, revisi 2026-12-08): balance, the ways to earn Diamond with today's missions (one list, EXP hidden since 2026-12-09), the Diamond shop for
      extra services and the top-up link. Diamond prices only, never a rupiah rate. Data: $summary, $missions, $items,
      $history, $can_top_up. --}}
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
@@ -9,11 +9,7 @@
             <div class="min-w-[10rem] flex-1">
                 <p class="font-display text-xs font-black tracking-wide text-gold">{{ __('DIAMOND SKULAR') }}</p>
                 <p class="num font-display text-5xl leading-none font-black" data-test="diamond-balance">{{ number_format($summary['diamonds'], 0, ',', '.') }}</p>
-                <p class="mt-2 text-sm text-white/75">{{ __('Kumpulkan dari misi.') }}</p>
-            </div>
-            <div class="flex w-full items-center justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3 sm:block sm:w-auto sm:text-right">
-                <p class="font-display text-xs font-black text-white/70">{{ $summary['level'] }}</p>
-                <p class="num font-display text-xl font-black text-gold">{{ number_format($summary['xp'], 0, ',', '.') }} EXP</p>
+                <p class="mt-2 text-sm text-white/75">{{ __('Kumpulkan dari usaha dan misi.') }}</p>
             </div>
         </div>
         @if ($can_top_up)
@@ -21,33 +17,14 @@
         @endif
     </section>
 
-    <section class="sk-card p-5" data-test="diamond-missions">
-        <h2 class="font-display text-xl font-black text-brand-ink">{{ __('Misi hari ini') }}</h2>
-        <p class="text-sm text-zinc-500">{{ __('Beresin semua misi, pasti dapat Diamond.') }}</p>
-        <ul class="mt-4 grid gap-2 sm:grid-cols-3">
-            @foreach ($missions as $mission)
-                <li wire:key="page-mission-{{ $mission['key'] }}" @class(['flex flex-col gap-1 rounded-2xl border-2 p-3', 'border-leaf/30 bg-leaf-soft/50' => $mission['claimed'], 'border-brand-line' => ! $mission['claimed']])>
-                    <p class="font-display text-sm font-extrabold text-brand-ink">{{ $mission['title'] }}</p>
-                    <p class="text-xs text-zinc-500">{{ $mission['hint'] }}</p>
-                    <p class="mt-auto pt-2 font-display text-xs font-black text-brand-orange">+{{ $mission['xp'] }} EXP</p>
-                    @if ($mission['claimed'])
-                        <span class="font-display text-xs font-black text-leaf-ink">{{ __('Sudah diklaim') }}</span>
-                    @elseif ($mission['done'])
-                        <span class="font-display text-xs font-black text-brand-teal">{{ __('Klaim dari badge di atas') }}</span>
-                    @else
-                        <a href="{{ $mission['url'] }}" wire:navigate class="inline-flex min-h-7 items-center font-display text-xs font-black text-brand-teal hover:underline">{{ __('Kerjakan') }}</a>
-                    @endif
-                </li>
-            @endforeach
-        </ul>
-    </section>
 
     @if (config('pricing.enabled'))
         <livewire:wallet.coin-shop />
     @endif
 
     <section id="cara-dapat">
-        <x-wallet.earn-ways :ways="$earn_ways" />
+        {{-- Revisi 2026-12-09 (Farhan): missions and the ways to earn Diamond are one clickable list, no EXP. --}}
+        <x-wallet.earn-ways :ways="$earn_ways" :missions="$missions" />
     </section>
 
     <section data-test="diamond-shop">

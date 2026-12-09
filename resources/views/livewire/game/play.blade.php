@@ -60,10 +60,6 @@
                 <x-icons.diamond class="size-4" :glint="false" />
                 <span class="num" x-text="Number(diamonds).toLocaleString('id-ID')">{{ number_format($state['diamonds'], 0, ',', '.') }}</span> {{ __('Diamond') }}
             </span>
-            <span class="inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-display text-xs font-black text-white">
-                <x-icons.app-icon name="bolt" variant="s" class="size-4 text-tangerine" />
-                <span class="num" x-text="Number(xp).toLocaleString('id-ID')">{{ number_format($state['xp'], 0, ',', '.') }}</span> EXP
-            </span>
             @if (config('pricing.enabled'))
                 <a href="{{ route('premium').'#diamond' }}" wire:navigate class="inline-flex h-8 items-center gap-1 rounded-full bg-honey px-3 font-display text-xs font-black text-ink">
                     <x-icons.app-icon name="plus" class="size-3.5" /> {{ __('Isi Diamond') }}

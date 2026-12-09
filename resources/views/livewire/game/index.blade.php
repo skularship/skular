@@ -242,7 +242,7 @@
                 <div class="flex items-center gap-3 p-4">
                     <div class="min-w-0 flex-1">
                         <p class="font-display text-lg font-black text-brand-ink">{{ __('Skular Arena') }}</p>
-                        <p class="text-sm text-zinc-500">{{ __('Battle 5 lawan 5. Menang dapat EXP.') }}</p>
+                        <p class="text-sm text-zinc-500">{{ __('Battle 5 lawan 5.') }}</p>
                     </div>
                     <span class="sk-btn-3d sk-btn--primary inline-flex h-10 shrink-0 items-center rounded-2xl px-5 font-display text-sm font-black">{{ __('Main') }}</span>
                 </div>

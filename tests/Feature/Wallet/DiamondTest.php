@@ -19,14 +19,25 @@ beforeEach(function () {
     $this->missions = app(MissionServiceInterface::class);
 });
 
-test('the wallet badge shows Diamond and EXP on every mentee page', function () {
+test('the wallet badge shows Diamond, never EXP, on every mentee page', function () {
     app(CoinServiceInterface::class)->credit($this->mentee, 37, 'admin');
     app(XpServiceInterface::class)->award($this->mentee, 'answer:x', 20);
 
     $this->actingAs($this->mentee)->get(route('dashboard'))
         ->assertOk()
         ->assertSeeHtml('data-test="wallet-badge"')
-        ->assertSeeHtml('data-test="wallet-diamonds">37<');
+        ->assertSeeHtml('data-test="wallet-diamonds">37<')
+        ->assertDontSeeHtml('data-test="wallet-xp"');
+});
+
+test('missions and the ways to earn Diamond are one clickable list', function () {
+    // Revisi 2026-12-09 (Farhan): one list, every row leads to where the Diamond is earned.
+    Livewire::actingAs($this->mentee)->test(Badge::class)
+        ->call('open')
+        ->assertSeeHtml('data-test="earn-ways"')
+        ->assertSeeHtml('data-test="mission-langkah"')
+        ->assertSeeHtml('href="/profiling"')
+        ->assertDontSee('EXP');
 });
 
 test('a mission is claimable only after the action and pays XP once', function () {

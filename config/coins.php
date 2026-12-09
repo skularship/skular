@@ -120,13 +120,13 @@ return [
         // One-time milestones (key => [title, Diamond]).
         'milestones' => [
             // Keputusan Farhan 2026-12-07: gift for finishing the profiling right after signing up.
-            'profiling' => ['title' => 'Selesaikan profiling beasiswa', 'diamond' => 30],
-            'jagoan' => ['title' => 'Pilih pengalaman jagoanmu', 'diamond' => 10],
-            'step_l3a' => ['title' => 'Selesaikan langkah Arah (mau jadi apa)', 'diamond' => 15],
-            'step_l3b' => ['title' => 'Selesaikan langkah Kontribusi', 'diamond' => 20],
-            'profile' => ['title' => 'Tuntaskan semua langkah Kenali Diri', 'diamond' => 25],
-            'submitted' => ['title' => 'Kirim pendaftaran beasiswa dan catat buktinya', 'diamond' => 10],
-            'stage' => ['title' => 'Catat hasil tiap tahap seleksi', 'diamond' => 5],
+            'profiling' => ['title' => 'Selesaikan profiling beasiswa', 'diamond' => 30, 'url' => '/profiling'],
+            'jagoan' => ['title' => 'Pilih pengalaman jagoanmu', 'diamond' => 10, 'url' => '/kenali-diri#jagoan'],
+            'step_l3a' => ['title' => 'Selesaikan langkah Arah (mau jadi apa)', 'diamond' => 15, 'url' => '/kenali-diri/langkah/l3a'],
+            'step_l3b' => ['title' => 'Selesaikan langkah Kontribusi', 'diamond' => 20, 'url' => '/kenali-diri/langkah/l3b'],
+            'profile' => ['title' => 'Tuntaskan semua langkah Kenali Diri', 'diamond' => 25, 'url' => '/kenali-diri'],
+            'submitted' => ['title' => 'Kirim pendaftaran beasiswa dan catat buktinya', 'diamond' => 10, 'url' => '/dashboard'],
+            'stage' => ['title' => 'Catat hasil tiap tahap seleksi', 'diamond' => 5, 'url' => '/dashboard'],
             // Revisi 2026-12-06 malam (Farhan): useful feedback to the AI mentor, once a day (note or tags required).
             'mentor_feedback' => ['title' => 'Kasih masukan ke Mentor AI (sekali sehari)', 'diamond' => 1],
         ],
