@@ -128,9 +128,10 @@ test('mentee hot pages stay within their query budget', function () {
     // P5 2026-12-08 (objektif 7): +1 grouped count for "N mentee lain lagi menyiapkan ini" (cached 60 minutes).
     // Revisi 2026-12-08 malam: "Cara daftar" links reuse the page's main pick (dashboard and catalog) and the paths
     // reuse the loaded mentee instead of one user query per pick (-2).
+    // Keputusan Farhan 2026-12-09: +1 on the catalog for the "Paling cocok" order (one matching query).
     expect($dashboard['count'])->toBeLessThanOrEqual(31)
         ->and($module['count'])->toBeLessThanOrEqual(25)
-        ->and($catalog['count'])->toBeLessThanOrEqual(10);
+        ->and($catalog['count'])->toBeLessThanOrEqual(11);
 });
 
 test('progress overview reads the curriculum a bounded number of times', function () {

@@ -131,8 +131,12 @@ class Index extends Component
     #[Locked]
     public string $recommend_layout = 'grid';
 
-    #[Url(as: 'urut', except: 'opening')]
-    public string $sort = 'opening';
+    /**
+     * Sort of the list. Keputusan Farhan 2026-12-09: "Paling cocok" by default (for a mentee without a profile it is
+     * the same as "Buka terdekat").
+     */
+    #[Url(as: 'urut', except: 'match')]
+    public string $sort = 'match';
 
     /**
      * Whether the mentee removed the profile filters on purpose (kept in the URL so a refresh keeps "semua").
@@ -146,6 +150,7 @@ class Index extends Component
      * @var array<string, string>
      */
     public const SORTS = [
+        'match' => 'Paling cocok',
         'opening' => 'Buka terdekat',
         'deadline' => 'Tenggat terdekat',
         'benefit' => 'Benefit terbesar',
@@ -162,6 +167,13 @@ class Index extends Component
      * Cards without a logo tried per page view (after the response).
      */
     private const LOGO_TRIES_PER_VIEW = 3;
+
+    /**
+     * Match keys of this request (matchRanks()); never part of the Livewire state.
+     *
+     * @var array{tier: array<int, int>, score: array<int, int>}|array{}|null
+     */
+    private ?array $match_ranks = null;
 
     private const FILTERS = ['search', 'level', 'scope', 'location', 'funding', 'semester', 'lacking', 'include_closed', 'sort'];
 
@@ -390,7 +402,7 @@ class Index extends Component
         $this->semester = '';
         $this->lacking = [];
         $this->include_closed = false;
-        $this->sort = 'opening';
+        $this->sort = 'match';
         $this->resetPage();
     }
 
@@ -515,8 +527,13 @@ class Index extends Component
 
         $models = Scholarship::query()->whereIn('id', $matches->map(fn (ScholarshipMatchData $match): int => $match->scholarship->id)->all())->get()->keyBy('id');
 
-        // Keputusan Farhan 2026-12-08: the chosen cards always show the nearest opening first.
-        $matches = $matches->sortBy(fn (ScholarshipMatchData $match): int => $models->get($match->scholarship->id)?->opensSoonKey() ?? 99999)->values();
+        // Keputusan Farhan 2026-12-09: open now first, then the best match, then the nearest opening.
+        $matches = $matches->sortBy([
+            fn (ScholarshipMatchData $a, ScholarshipMatchData $b): int => $this->isOpenNow($models->get($a->scholarship->id)) <=> $this->isOpenNow($models->get($b->scholarship->id)),
+            fn (ScholarshipMatchData $a, ScholarshipMatchData $b): int => $b->tier->weight() <=> $a->tier->weight(),
+            fn (ScholarshipMatchData $a, ScholarshipMatchData $b): int => $b->score <=> $a->score,
+            fn (ScholarshipMatchData $a, ScholarshipMatchData $b): int => ($models->get($a->scholarship->id)?->opensSoonKey() ?? 99999) <=> ($models->get($b->scholarship->id)?->opensSoonKey() ?? 99999),
+        ])->values();
 
         $recommendations = [];
 
@@ -738,6 +755,20 @@ class Index extends Component
                 ->orderByRaw('benefit_value is null')
                 ->orderByDesc('benefit_value')
                 ->orderByRaw("case funding_type when 'penuh' then 3 when 'parsial' then 2 when 'tunjangan' then 1 else 0 end desc"))
+            // Keputusan Farhan 2026-12-09: best match first (tier, then open now, then score); the rest follow the
+            // "Buka terdekat" order below.
+            ->when($this->sort === 'match' && $this->matchRanks() !== [], function (Builder $query): void {
+                $ranks = $this->matchRanks();
+                $today = CarbonImmutable::today()->toDateString();
+                $by_id = fn (array $values, int $else): array => [
+                    'case id '.implode(' ', array_fill(0, count($values), 'when ? then ?')).' else ? end',
+                    [...array_merge(...array_map(fn (int $id, int $value): array => [$id, $value], array_keys($values), $values)), $else],
+                ];
+
+                $query->orderByRaw(...$by_id($ranks['tier'], 9))
+                    ->orderByRaw('case when (opening_date is null or opening_date <= ?) and (closing_date >= ? or (closing_date is null and opening_date is not null)) then 0 else 1 end', [$today, $today])
+                    ->orderByRaw(...$by_id($ranks['score'], 999));
+            })
             ->when($this->sort === 'requirements', fn (Builder $query) => $query->orderBy('requirement_count'))
             ->when($this->sort === 'name', fn (Builder $query) => $query->orderBy('scholarship_name'))
             ->when($this->sort === 'deadline', fn (Builder $query) => $query
@@ -745,7 +776,7 @@ class Index extends Component
                 ->orderBy('closing_date'))
             // Keputusan Farhan 2026-12-08 (default): open now first (closing soonest), then the nearest opening date,
             // then the nearest usual month, then the rest. Same order as Scholarship::opensSoonKey().
-            ->when($this->sort === 'opening' || ! array_key_exists($this->sort, self::SORTS), function (Builder $query): void {
+            ->when(in_array($this->sort, ['match', 'opening'], true) || ! array_key_exists($this->sort, self::SORTS), function (Builder $query): void {
                 $today = CarbonImmutable::today()->toDateString();
                 $month = CarbonImmutable::today()->month;
 
@@ -763,6 +794,45 @@ class Index extends Component
                     ->orderByDesc('closing_date');
             })
             ->orderBy('id');
+    }
+
+    /**
+     * Match keys of every scholarship matched to the mentee's profile, best first: the tier group (0 = Sangat Cocok)
+     * and 100 minus the score, both keyed by id. Empty when the mentee has no completed profile. Computed once per
+     * request; the list orders by tier, then open now, then score, then the nearest opening.
+     *
+     * @return array{tier: array<int, int>, score: array<int, int>}|array{}
+     */
+    private function matchRanks(): array
+    {
+        if ($this->match_ranks !== null) {
+            return $this->match_ranks;
+        }
+
+        $user = $this->user();
+
+        if (! $user->hasCompletedProfile()) {
+            return $this->match_ranks = [];
+        }
+
+        $matches = app(ScholarshipMatchingServiceInterface::class)->match(UserProfileData::fromUser($user->loadMissing('cluster')));
+
+        if ($matches->isEmpty()) {
+            return $this->match_ranks = [];
+        }
+
+        return $this->match_ranks = [
+            'tier' => $matches->mapWithKeys(fn (ScholarshipMatchData $match): array => [$match->scholarship->id => 3 - $match->tier->weight()])->all(),
+            'score' => $matches->mapWithKeys(fn (ScholarshipMatchData $match): array => [$match->scholarship->id => 100 - $match->score])->all(),
+        ];
+    }
+
+    /**
+     * 0 when registration is running today, 1 otherwise (a sort key).
+     */
+    private function isOpenNow(?Scholarship $scholarship): int
+    {
+        return $scholarship !== null && $scholarship->windowState()['state'] === 'open' ? 0 : 1;
     }
 
     /**

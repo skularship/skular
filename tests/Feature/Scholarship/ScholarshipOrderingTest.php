@@ -34,3 +34,30 @@ test('all scholarships list what is open now first, then what opens soonest', fu
             'Zeta Tanpa Info',
         ]);
 });
+
+test('a profiled mentee sees the best match first, open ones before the rest within the same fit', function () {
+    // Keputusan Farhan 2026-12-09: the Beasiswa page sorts by "Paling cocok" by default.
+    $mentee = User::factory()->profiled()->create([
+        'level' => \App\Enums\EducationLevel::S1,
+        'desired_location' => \App\Enums\LocationScope::DalamNegeri,
+        'gpa' => 3.2,
+    ]);
+    $make = fn (string $name, array $attributes): Scholarship => Scholarship::factory()->forLevel(\App\Enums\EducationLevel::S1)->withoutRequirements()->create([
+        'scholarship_name' => $name,
+        'scope' => \App\Enums\LocationScope::DalamNegeri,
+        'opening_date' => null,
+        'closing_date' => null,
+        'usual_open_month' => null,
+        ...$attributes,
+    ]);
+
+    $make('Alfa Kurang Cocok Buka', ['minimum_value' => 3.9, 'opening_date' => now()->subWeek()->toDateString(), 'closing_date' => now()->addMonth()->toDateString()]);
+    $make('Beta Cocok Belum Buka', ['opening_date' => now()->addMonth()->toDateString(), 'closing_date' => now()->addMonths(2)->toDateString()]);
+    $make('Gamma Cocok Buka', ['opening_date' => now()->subWeek()->toDateString(), 'closing_date' => now()->addMonth()->toDateString()]);
+
+    $component = Livewire::actingAs($mentee)->test(Index::class)->set('show_everything', true);
+
+    expect($component->get('sort'))->toBe('match')
+        ->and(collect($component->viewData('scholarships')->items())->pluck('scholarship_name')->all())
+        ->toBe(['Gamma Cocok Buka', 'Beta Cocok Belum Buka', 'Alfa Kurang Cocok Buka']);
+});
