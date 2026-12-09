@@ -7,12 +7,21 @@ use App\Contracts\StepVideoServiceInterface;
 use App\Models\StepVideo;
 use App\Models\User;
 use App\Support\VideoEmbed;
+use Illuminate\Support\Collection;
 
 /**
- * Reads the learning videos of a Daftar step. A Pro video never sends its link to a non-Pro mentee.
+ * Reads the learning videos of a Daftar step. A Pro video never sends its link to a non-Pro mentee. Every active
+ * video is read once per request (scoped binding), so the steps of Daftar share one query.
  */
 class StepVideoService implements StepVideoServiceInterface
 {
+    /**
+     * Active videos of this request grouped by step key, in display order (null = not read yet).
+     *
+     * @var Collection<string, Collection<int, StepVideo>>|null
+     */
+    private ?Collection $active = null;
+
     public function __construct(private readonly EntitlementServiceInterface $entitlements) {}
 
     /**
@@ -20,12 +29,15 @@ class StepVideoService implements StepVideoServiceInterface
      */
     public function forStep(User $user, string $step_key): array
     {
-        $videos = StepVideo::query()
-            ->where('step_key', $step_key)
+        $this->active ??= StepVideo::query()
             ->where('is_active', true)
             ->orderBy('position')
             ->orderBy('id')
-            ->get();
+            ->get()
+            ->toBase()
+            ->groupBy(fn (StepVideo $video): string => $video->step_key);
+
+        $videos = $this->active->get($step_key, new Collection);
 
         if ($videos->isEmpty()) {
             return [];

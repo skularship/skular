@@ -528,7 +528,8 @@ class AppServiceProvider extends ServiceProvider
         // Singleton: it remembers the values from code that the overrides replaced.
         $this->app->singleton(SiteSettingServiceInterface::class, SiteSettingService::class);
         $this->app->bind(DiamondShopServiceInterface::class, DiamondShopService::class);
-        $this->app->bind(StepVideoServiceInterface::class, StepVideoService::class);
+        // Scoped: one read of every active video per request, shared by all step bodies of Daftar.
+        $this->app->scoped(StepVideoServiceInterface::class, StepVideoService::class);
 
         // Try Out (simulasi IELTS): domain separate from the module flow.
         $this->app->bind(AdaptiveQuestionSelectorInterface::class, AdaptiveQuestionSelector::class);
