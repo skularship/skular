@@ -52,6 +52,7 @@
                         @foreach ([
                             __('Jenjang saat ini') => $profile->level?->label(),
                             __('Usia') => $profile->age ? __(':age tahun', ['age' => $profile->age]) : null,
+                            __('Jenis kelamin') => $profile->gender?->getLabel(),
                             __('IPK terakhir') => $profile->gpa !== null ? number_format((float) $profile->gpa, 2) : null,
                             __('Rata-rata rapor') => $profile->report_average !== null ? rtrim(rtrim(number_format((float) $profile->report_average, 2, ',', ''), '0'), ',') : null,
                             __('Target jenjang') => $profile->desired_level?->label(),
@@ -389,7 +390,7 @@
                     data.gpa = this.usesReport ? null : (this.answers.gpa ?? null);
                     data.report_average = this.usesReport ? (this.answers.report_average ?? null) : null;
 
-                    ['campus_type', 'campus_name', 'major', 'province'].forEach((part) => {
+                    ['campus_type', 'campus_name', 'major', 'province', 'gender'].forEach((part) => {
                         data[part] = this.answers[part] || null;
                     });
 
@@ -711,6 +712,24 @@
                         </button>
                     </div>
                     <p class="mt-2 text-center text-sm text-zinc-500">{{ __('tahun') }}</p>
+
+                    {{-- Revisi 2026-12-09: optional, for scholarships limited to one gender (tap again to clear). --}}
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-2" role="radiogroup" aria-label="{{ __('Jenis kelamin (opsional)') }}" data-test="input-gender">
+                        <span class="font-display text-sm font-bold text-zinc-600">{{ __('Kamu') }}</span>
+                        @foreach (\App\Enums\Gender::cases() as $gender)
+                            <button
+                                type="button"
+                                role="radio"
+                                x-on:click="answers.gender = answers.gender === @js($gender->value) ? null : @js($gender->value)"
+                                x-bind:aria-checked="answers.gender === @js($gender->value) ? 'true' : 'false'"
+                                x-bind:class="answers.gender === @js($gender->value) ? 'border-brand-teal bg-brand-teal-soft text-brand-teal-deep' : 'border-brand-line bg-white text-brand-ink'"
+                                class="rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition"
+                                data-sfx="select"
+                                data-test="option-gender-{{ $gender->value }}"
+                            >{{ $gender->getLabel() }}</button>
+                        @endforeach
+                        <span class="text-xs text-zinc-500">{{ __('opsional') }}</span>
+                    </div>
 
                     <p id="error-age" class="{{ $errorClass }} justify-center" role="alert" x-show="hasError('age')" x-cloak>
                         <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />

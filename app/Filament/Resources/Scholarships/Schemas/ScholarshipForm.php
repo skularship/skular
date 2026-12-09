@@ -8,6 +8,7 @@ use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
@@ -254,6 +255,11 @@ class ScholarshipForm
                                     ->integer()
                                     ->minValue(1)
                                     ->maxValue(100),
+                                Select::make('gender')
+                                    ->label('Khusus jenis kelamin')
+                                    ->options(Gender::class)
+                                    ->placeholder('Semua')
+                                    ->helperText('Isi hanya bila tertulis di sumber resmi (mis. khusus perempuan).'),
                                 TextInput::make('min_semester')
                                     ->label('Semester minimal pendaftar')
                                     ->integer()

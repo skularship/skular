@@ -4,6 +4,7 @@ namespace App\Concerns;
 
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use App\Models\Cluster;
@@ -44,6 +45,8 @@ trait ProfilingRules
             'level' => ['required', Rule::enum(EducationLevel::class)],
             // Keputusan Farhan 2026-12-08: SMP students can be profiled too.
             'age' => ['required', 'integer', 'min:11', 'max:60'],
+            // Revisi 2026-12-09: optional, asked with the age for scholarships limited to one gender.
+            'gender' => ['nullable', Rule::enum(Gender::class)],
             // Which of the two is required depends on the level and semester (withScoreCheck()).
             'gpa' => ['nullable', 'numeric', 'min:0', 'max:4'],
             'report_average' => ['nullable', 'numeric', 'min:0', 'max:100'],
@@ -74,6 +77,10 @@ trait ProfilingRules
 
         if ($step === 'study_field') {
             return array_intersect_key($rules, array_flip(['study_field', ...self::STUDY_FIELD_PARTS]));
+        }
+
+        if ($step === 'age') {
+            return array_intersect_key($rules, array_flip(['age', 'gender']));
         }
 
         if ($step === 'gpa') {
@@ -133,6 +140,7 @@ trait ProfilingRules
         return [
             'level' => 'jenjang pendidikan',
             'age' => 'usia',
+            'gender' => 'jenis kelamin',
             'gpa' => 'IPK',
             'report_average' => 'rata-rata nilai rapor',
             'has_sktm' => 'status SKTM/KHI',

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Contracts\CuratedScholarshipServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\FundingType;
+use App\Enums\Gender;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStepKind;
@@ -29,7 +30,7 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
      * Scholarship columns an entry may set under `fields`.
      */
     private const FIELDS = [
-        'institution', 'min_semester', 'max_semester', 'minimum_value', 'minimum_report', 'maximum_age', 'sktm_require',
+        'institution', 'min_semester', 'max_semester', 'minimum_value', 'minimum_report', 'maximum_age', 'gender', 'sktm_require',
         'requires_essay', 'requires_interview', 'requires_language_test', 'funding_type', 'funding_summary',
         'key_benefits', 'requirement_tags', 'usual_open_month', 'estimated_quota',
     ];
@@ -98,6 +99,7 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
 
             $updates[$column] = match ($column) {
                 'funding_type' => $value === null ? null : FundingType::from((string) $value),
+                'gender' => $value === null ? null : Gender::from((string) $value),
                 'requirement_tags' => ScholarshipRequirement::sanitize(is_array($value) ? $value : []),
                 'funding_summary' => $value === null ? null : mb_substr(trim((string) $value), 0, 120),
                 default => $value,

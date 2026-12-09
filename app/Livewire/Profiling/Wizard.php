@@ -150,6 +150,8 @@ class Wizard extends Component
         }
 
         $payload['semester'] = $this->normaliseValue('semester', $answers['semester'] ?? null);
+        // Revisi 2026-12-09: optional, answered with the age.
+        $payload['gender'] = $this->normaliseValue('gender', $answers['gender'] ?? null);
 
         $validator = $this->withScoreCheck(
             Validator::make($payload, $this->profilingRules(), [], $this->profilingAttributes()),
@@ -422,6 +424,7 @@ class Wizard extends Component
             $step = explode('.', (string) $key)[0];
             $step = in_array($step, self::STUDY_FIELD_PARTS, true) ? 'study_field' : $step;
             $step = in_array($step, self::SCORE_PARTS, true) ? 'gpa' : $step;
+            $step = $step === 'gender' ? 'age' : $step;
             $step = $step === 'semester' ? 'level' : $step;
             $index = array_search($step, $steps, true);
 

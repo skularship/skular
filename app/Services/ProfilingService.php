@@ -6,6 +6,7 @@ use App\Concerns\ProfilingRules;
 use App\Contracts\ProfilingServiceInterface;
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use App\Models\User;
@@ -124,6 +125,8 @@ class ProfilingService implements ProfilingServiceInterface
                 // Optional (revisi 2026-12-07): only kept for a mentee who is in college now.
                 'current_semester' => $semester,
                 'age' => (int) $validated['age'],
+                // Optional (revisi 2026-12-09): an earlier answer is kept when none is given now.
+                'gender' => filled($validated['gender'] ?? null) ? Gender::from((string) $validated['gender']) : $user->gender,
                 // Keputusan Farhan 2026-12-08: a school / first semester student answers the report grade; an IPK
                 // stored earlier is kept as is (data mentee adalah aset), it is only not asked now.
                 'gpa' => $uses_report ? $user->gpa : (float) $validated['gpa'],
@@ -156,11 +159,14 @@ class ProfilingService implements ProfilingServiceInterface
     /**
      * Persisted sub-answers of the "Kampus & jurusan" step.
      *
-     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null}
+     * Also the optional gender answered with the age (revisi 2026-12-09).
+     *
+     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null}
      */
     public function studyFieldParts(User $user): array
     {
         return [
+            'gender' => $user->gender?->value,
             'report_average' => $user->report_average === null ? null : (float) $user->report_average,
             'campus_type' => $user->campus_type?->value,
             'campus_name' => $user->campus_name,

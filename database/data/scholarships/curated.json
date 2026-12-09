@@ -849,6 +849,7 @@
             ],
             "confidence": "sedang",
             "fields": {
+                "gender": "perempuan",
                 "institution": "U-Go bersama Yayasan Inotek",
                 "funding_summary": "Bantuan biaya kuliah di PTN untuk siswi SMA/SMK + mentoring dan life skills. Nominal tidak diumumkan.",
                 "key_benefits": [
@@ -3250,6 +3251,7 @@
             ],
             "confidence": "sedang",
             "fields": {
+                "gender": "perempuan",
                 "institution": "Glow & Lovely + Hoshizora Foundation",
                 "funding_type": "parsial",
                 "funding_summary": "Khusus perempuan: reguler sekitar Rp17,5 juta untuk 4 tahun + laptop; parsial Rp10 juta (data 2025).",

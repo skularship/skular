@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\EmailVerificationServiceInterface;
+use App\Enums\Gender;
 use App\Enums\AdminRole;
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
@@ -45,6 +46,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $major Major as typed (optional).
  * @property string|null $province Domicile province (config/regions.php).
  * @property int|null $age
+ * @property Gender|null $gender Optional answer in profiling (revisi 2026-12-09), null = not answered.
  * @property string|null $gpa
  * @property string|null $report_average Average report grade 0-100 for school / first semester students (2026-12-08).
  * @property bool|null $has_sktm
@@ -103,6 +105,7 @@ use Spatie\Permission\Traits\HasRoles;
     'avatar_url',
     'level',
     'age',
+    'gender',
     'gpa',
     'report_average',
     'has_sktm',
@@ -249,6 +252,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'report_average' => 'decimal:2',
             'has_sktm' => 'boolean',
             'age' => 'integer',
+            'gender' => Gender::class,
             'profile_completed_at' => 'datetime',
             'feedback_commitment_at' => 'datetime',
             'notices_seen_at' => 'datetime',

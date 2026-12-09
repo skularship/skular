@@ -488,3 +488,26 @@ test('a mentee profiled before the campus step starts from a study field guessed
         ->assertSet('answers.study_field', 'teknik')
         ->assertSet('answers.campus_type', null);
 });
+
+test('the gender answer is optional and kept when given', function () {
+    // Revisi 2026-12-09: asked with the age for scholarships limited to one gender.
+    $cluster = Cluster::factory()->create();
+    $user = User::factory()->create();
+
+    Livewire::actingAs($user)->test(Wizard::class)
+        ->assertSeeHtml('data-test="input-gender"')
+        ->call('submit', validProfilingAnswers($cluster->id))
+        ->assertHasNoErrors();
+
+    expect($user->refresh()->gender)->toBeNull();
+
+    Livewire::actingAs($user)->test(Wizard::class)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'gender' => 'perempuan'])
+        ->assertHasNoErrors();
+
+    expect($user->refresh()->gender)->toBe(\App\Enums\Gender::Perempuan);
+
+    Livewire::actingAs($user)->test(Wizard::class)
+        ->call('submit', [...validProfilingAnswers($cluster->id), 'gender' => 'bukan'])
+        ->assertHasErrors('gender');
+});

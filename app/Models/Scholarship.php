@@ -8,6 +8,7 @@ use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
@@ -45,6 +46,7 @@ use Illuminate\Support\Facades\Storage;
  * @property CarbonImmutable|null $booklet_searched_at Last time the booklet was looked for (official site, then internet).
  * @property int|null $minimum_report Minimum average report grade 0-100 for school-level scholarships (2026-12-08).
  * @property int|null $maximum_age
+ * @property Gender|null $gender Gender the scholarship is limited to (revisi 2026-12-09), null = everyone.
  * @property int|null $min_semester Lowest current semester accepted (null = no lower limit).
  * @property int|null $max_semester Highest current semester accepted (null = no upper limit).
  * @property array<int, string>|null $study_fields StudyField values accepted (null/empty = every field).
@@ -121,6 +123,7 @@ use Illuminate\Support\Facades\Storage;
     'duplicate_of_id',
     'not_duplicate',
     'maximum_age',
+    'gender',
     'min_semester',
     'max_semester',
     'study_fields',
@@ -225,7 +228,7 @@ class Scholarship extends Model
 
             // Data beasiswa 2026-12-08: limits the team marks as checked (or edits while marked) are stamped checked
             // now; clearing the mark means "not checked" again, so matching stops calling it "Sangat Cocok".
-            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'minimum_report', 'maximum_age', 'sktm_require', 'min_semester', 'max_semester'])) {
+            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'minimum_report', 'maximum_age', 'gender', 'sktm_require', 'min_semester', 'max_semester'])) {
                 $scholarship->eligibility_checked_at = CarbonImmutable::now();
             } elseif ($scholarship->eligibility_source === null && $scholarship->isDirty('eligibility_source')) {
                 $scholarship->eligibility_checked_at = null;
@@ -334,6 +337,7 @@ class Scholarship extends Model
             'not_duplicate' => 'boolean',
             'booklet_searched_at' => 'immutable_datetime',
             'maximum_age' => 'integer',
+            'gender' => Gender::class,
             'min_semester' => 'integer',
             'max_semester' => 'integer',
             'study_fields' => 'array',

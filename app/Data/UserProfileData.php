@@ -4,6 +4,7 @@ namespace App\Data;
 
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use App\Models\User;
@@ -29,6 +30,7 @@ class UserProfileData extends Data
      * @param  StudyField|null  $study_field  Rumpun jurusan, current or planned.
      * @param  string|null  $province  Domicile province.
      * @param  float|null  $report_average  Average report grade 0-100 (school / first semester students).
+     * @param  Gender|null  $gender  Optional gender answer (revisi 2026-12-09), null = not answered.
      */
     public function __construct(
         public EducationLevel $level,
@@ -45,6 +47,7 @@ class UserProfileData extends Data
         public ?StudyField $study_field = null,
         public ?string $province = null,
         public ?float $report_average = null,
+        public ?Gender $gender = null,
     ) {}
 
     /**
@@ -67,6 +70,7 @@ class UserProfileData extends Data
             study_field: $user->study_field,
             province: $user->province,
             report_average: $user->report_average === null ? null : (float) $user->report_average,
+            gender: $user->gender,
         );
     }
 

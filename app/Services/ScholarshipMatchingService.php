@@ -25,6 +25,11 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
     private const WEIGHT_AGE = 30;
 
+    /**
+     * Weight of a scholarship limited to one gender (revisi 2026-12-09).
+     */
+    private const WEIGHT_GENDER = 30;
+
     private const WEIGHT_SKTM = 30;
 
     /** Weight of the semester requirement (revisi 2026-12-07), only counted when both sides are known. */
@@ -231,6 +236,30 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
             if (! $age_satisfied) {
                 $meets_eligibility = false;
+            }
+        }
+
+        // Gender (revisi 2026-12-09): only a scholarship limited to one gender says anything. A mentee who has not
+        // answered is not ruled out (the answer is optional), but the match stays at most "Cocok" below.
+        $gender_unknown = false;
+
+        if ($scholarship->gender !== null) {
+            $label = mb_strtolower($scholarship->gender->getLabel());
+
+            if ($profile_data->gender === null) {
+                $gender_unknown = true;
+                $reasons[] = new MatchReasonData('Jenis kelamin', sprintf('Khusus %s. Isi jenis kelaminmu di Profil Diri biar pasti.', $label), true, informational: true);
+            } else {
+                $available += self::WEIGHT_GENDER;
+                $gender_satisfied = $profile_data->gender === $scholarship->gender;
+
+                if ($gender_satisfied) {
+                    $earned += self::WEIGHT_GENDER;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData('Jenis kelamin', sprintf('Khusus %s.', $label), $gender_satisfied);
             }
         }
 
@@ -467,7 +496,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
         $tier = match (true) {
             ! $meets_eligibility => MatchTier::Low,
-            $deadline_urgent, $needs_check => MatchTier::Good,
+            $deadline_urgent, $needs_check, $gender_unknown => MatchTier::Good,
             default => MatchTier::VeryGood,
         };
 
