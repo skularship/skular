@@ -83,24 +83,25 @@ test('the path shows the requirements, the stage label and the stages of the cho
 
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
         ->assertSeeInOrder([
-            'Cek Kecocokanmu',
+            'Cek Syarat',
             // The administrative selection (berkas) opens the scholarship's own stages.
             'Tahapan seleksi Beasiswa Jalan Lengkap',
-            'Persiapkan Berkasnya',
-            'Tulis Esai',
-            'Siapkan Skor Bahasamu',
-            'Ambil Paket Daftarmu',
-            'Kirim Pendaftaranmu',
+            // Keputusan Farhan 2026-12-09: the steps carry the common selection-stage names.
+            'Seleksi Berkas',
+            'Esai / Motlet',
+            'Tes Bahasa',
+            'Paket Daftar',
+            'Kirim Pendaftaran',
             // Keputusan Farhan 2026-12-08: the interview comes after submitting, the results last.
-            'Latihan Wawancara',
-            'Catat Hasil Seleksi',
+            'Wawancara',
+            'Pengumuman',
         ])
         ->assertSeeHtml('data-test="daftar-path"')
         ->assertSeeHtml('data-test="stages-label"')
         ->assertDontSeeHtml('data-test="sheet-cerita"');
 });
 
-test('a document-only scholarship skips the story steps and starts at Cek Kecocokanmu', function () {
+test('a document-only scholarship skips the story steps and starts at Cek Syarat', function () {
     $application = ScholarshipApplication::factory()->primary()->create([
         'user_id' => $this->mentee->id,
         'scholarship_id' => Scholarship::factory()->berkasOnly()->create()->id,
@@ -167,7 +168,7 @@ test('the side card sums up every pick and the stacked card opens the step to do
         ->assertSeeHtml('data-test="picks-summary"')
         ->assertSeeHtml('data-test="pick-'.$primary->id.'"')
         ->assertSeeHtml('data-test="pick-'.$other->id.'"')
-        ->assertSee('Berikutnya: Cek Kecocokanmu')
+        ->assertSee('Berikutnya: Cek Syarat')
         ->assertSeeHtml('data-test="today-step"')
         ->assertSee('Langkah hari ini')
         ->call('switchTo', $other->id)

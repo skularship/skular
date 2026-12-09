@@ -45,7 +45,7 @@ class JourneyService implements JourneyServiceInterface
     private const INFO_FIELDS = ['name' => 160, 'role' => 120, 'level' => 40, 'stage' => 40, 'year' => 8, 'status' => 40];
 
     /**
-     * Info-only legs: never "Langkah hari ini" and not counted in the progress ("Siapkan Tahap Lainnya", and "Cek Tahap
+     * Info-only legs: never "Langkah hari ini" and not counted in the progress ("Tes & Tahap Lain", and "Cek Tahap
      * Seleksinya" while no selection stage is written yet).
      *
      * @var list<string>
@@ -615,7 +615,7 @@ class JourneyService implements JourneyServiceInterface
      * or lock anything; they are a helper inside the essay and interview steps ("story" in the result). Stages
      * follow the order of the scholarship's `scholarship_steps` when the team or the AI research wrote them; the
      * `requires_*` flags are the fallback. Every leg is open because deadlines do not wait; only AI help on a
-     * question keeps its prerequisites (with solution links). "Siapkan Tahap Lainnya" (LGD, psikotes, ...) happens
+     * question keeps its prerequisites (with solution links). "Tes & Tahap Lain" (LGD, psikotes, ...) happens
      * after submitting, so it is never the current leg.
      *
      * @param  JourneySnapshot  $snapshot  The mentee's state.
@@ -867,7 +867,7 @@ class JourneyService implements JourneyServiceInterface
                     $current = $leg['key'];
                 }
 
-                // "Siapkan Tahap Lainnya" is info only, so it does not count toward completion.
+                // "Tes & Tahap Lain" is info only, so it does not count toward completion.
                 if (! in_array($leg['key'], self::INFO_LEGS, true)) {
                     $done += $state === 'done' ? 1 : 0;
                     $sum += min(100, $leg['progress']);

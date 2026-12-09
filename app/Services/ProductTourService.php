@@ -127,8 +127,8 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::Pro => [
                 [null, 'Selamat datang di Pro! ✨', 'Ini yang sekarang kebuka buat kamu. Yuk kenalan bentar, cuma sebentar kok.'],
                 [null, 'Pilih sampai 7 beasiswa', 'Di menu Beasiswa kamu bisa mencentang sampai 7 beasiswa sekaligus, masing-masing dengan jalannya sendiri.'],
-                [null, 'Tulis esai bareng contoh', 'Langkah Tulis Esai / Motlet-mu sekarang terbuka penuh, lengkap dengan contoh dan mode Kanvas.'],
-                [null, 'Berkas sampai detail', 'Di Persiapkan Berkasnya, tiap berkas punya contoh dan detail formatnya. Simpan filenya di Setoran Berkas, plus pengingat deadline lewat email.'],
+                [null, 'Tulis esai bareng contoh', 'Langkah Esai / Motlet sekarang terbuka penuh, lengkap dengan contoh dan mode Kanvas.'],
+                [null, 'Berkas sampai detail', 'Di Seleksi Berkas, tiap berkas punya contoh dan detail formatnya. Simpan filenya di Setoran Berkas, plus pengingat deadline lewat email.'],
                 [null, 'Hasil Try Out lengkap', 'Skor estimasi, kunci, pembahasan, mode Pelajari soal, teori, dan mentor Try Out kebuka semua. Tes IQ Latihan juga.'],
                 [null, 'Soal Diamond', 'Pro berbayar beli fitur Diamond dengan harga Pro. Kalau Pro-mu hadiah dari tim (Pro Terbatas), harga Diamond-nya tetap harga biasa.'],
                 ['[data-test="bottom-nav"]', 'Gas mulai!', 'Mulai dari menu Daftar ya. Tur ini bisa kamu ulang kapan saja dari Pengaturan > Panduan.'],

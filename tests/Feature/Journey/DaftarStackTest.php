@@ -45,7 +45,7 @@ test('with every stage open nothing folds into a stub (Langkah v2)', function ()
 });
 
 test('an open step sheet leads with a filled example and no teaser lock', function () {
-    // Cek Kecocokanmu shows the mentee's own match instead of an example (Langkah v2).
+    // Cek Syarat shows the mentee's own match instead of an example (Langkah v2).
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
         ->assertSeeHtml('data-test="sheet-match"')
         ->assertDontSeeHtml('data-test="example-syarat"')

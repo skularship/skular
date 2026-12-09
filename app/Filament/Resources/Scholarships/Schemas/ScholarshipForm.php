@@ -308,7 +308,7 @@ class ScholarshipForm
                                     ->minValue(1)
                                     ->maxValue(4294967295),
                                 Section::make('Tahap seleksi di jalan Daftar')
-                                    ->description('Tanpa esai/motlet dan wawancara, mentee langsung mulai dari "Persiapkan Berkasnya". Selama tahap "Hanya informasi", AI boleh menyesuaikan tiga saklar ini.')
+                                    ->description('Tanpa esai/motlet dan wawancara, mentee langsung mulai dari "Seleksi Berkas". Selama tahap "Hanya informasi", AI boleh menyesuaikan tiga saklar ini.')
                                     ->schema([
                                         Toggle::make('requires_essay')
                                             ->label('Ada esai / motivation letter')
@@ -328,7 +328,7 @@ class ScholarshipForm
                                                     $fail('Gunakan link video YouTube, misalnya https://youtu.be/xxxxxxxxxxx.');
                                                 }
                                             })
-                                            ->helperText('Link YouTube. Tampil di "Persiapkan Berkasnya".')
+                                            ->helperText('Link YouTube. Tampil di "Seleksi Berkas".')
                                             ->columnSpanFull(),
                                     ])
                                     ->columns(3)

@@ -66,7 +66,7 @@ it('counts the most confusing steps for the team', function (): void {
     $steps = $service->confusingSteps();
 
     expect($steps)->toHaveCount(2)
-        ->and($steps[0])->toMatchArray(['step' => 'esai', 'title' => 'Tulis Esai / Motlet-mu', 'confused' => 3, 'clear' => 0])
+        ->and($steps[0])->toMatchArray(['step' => 'esai', 'title' => 'Esai / Motlet', 'confused' => 3, 'clear' => 0])
         ->and($steps[1])->toMatchArray(['step' => 'berkas', 'confused' => 1, 'clear' => 2]);
 });
 

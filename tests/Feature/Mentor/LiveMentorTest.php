@@ -275,7 +275,7 @@ test('on Daftar the mentor sees this mentee path in order, not a generic one (La
 
     expect($context->text)->toContain('Beasiswa Konteks Uji')
         ->toContain('kerjakan sekarang')
-        ->toContain('Cek Kecocokanmu')
+        ->toContain('Cek Syarat')
         ->not->toContain($mentee->email);
 });
 

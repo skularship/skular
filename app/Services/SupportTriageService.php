@@ -42,7 +42,7 @@ class SupportTriageService implements SupportTriageServiceInterface
     private const GUIDE = [
         'Menu Daftar: jalan persiapan untuk tiap beasiswa pilihanmu. Tombol "Langkah hari ini" membuka langkah yang perlu dikerjakan sekarang. Semua langkah sudah terbuka sejak awal, ketuk langkahnya untuk membuka lembarnya.',
         'Menu Beasiswa: Pilihanku di atas, Rekomendasi sesuai Profil Diri, lalu semua beasiswa. Ketuk tombol centang di kartu untuk memasukkan atau melepas beasiswa dari pilihanmu. Jumlah beasiswa pilihan mengikuti paketmu.',
-        'Cek Kecocokanmu: syarat beasiswa dicocokkan dengan Profil Diri-mu. Kalau datamu salah, perbaiki di Pengaturan > Profil Diri lalu cek lagi.',
+        'Cek Syarat: syarat beasiswa dicocokkan dengan Profil Diri-mu. Kalau datamu salah, perbaiki di Pengaturan > Profil Diri lalu cek lagi.',
         'Pengaturan > Rumah Data: data yang kamu isi sekali lalu dipakai ulang di semua beasiswa pilihanmu (profil, CV, berkas, cerita).',
         'Latihan: Try Out, Tes IQ, dan Game.',
         'Skular tidak pernah mendaftar atas namamu. Kamu kirim pendaftaran sendiri di situs resmi beasiswanya, lalu catat hasilnya di langkah terakhir di Daftar.',

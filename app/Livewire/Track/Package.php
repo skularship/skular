@@ -56,7 +56,7 @@ class Package extends Component
     }
 
     /**
-     * Mark the package as exported (first copy, download or print), which finishes the "Ambil Paket Daftarmu" step.
+     * Mark the package as exported (first copy, download or print), which finishes the "Paket Daftar" step.
      */
     public function markExported(): void
     {
@@ -83,7 +83,7 @@ class Package extends Component
 
         if ($zip['files'] === 0 && $documents === []) {
             @unlink($zip['path']);
-            $this->dispatch('toast', variant: 'info', text: __('Belum ada berkas yang kamu unggah. Taruh berkasmu di langkah Persiapkan Berkasnya dulu ya.'));
+            $this->dispatch('toast', variant: 'info', text: __('Belum ada berkas yang kamu unggah. Taruh berkasmu di langkah Seleksi Berkas dulu ya.'));
 
             return null;
         }

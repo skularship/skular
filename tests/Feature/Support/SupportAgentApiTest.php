@@ -63,7 +63,7 @@ test('the queue holds open proven tickets only, worst first, redacted and withou
 
     expect($tickets->pluck('id')->all())->toBe([$proven->id, $pattern->id, $stale->id])
         ->and($tickets->first()['repeats'])->toBe(1)
-        ->and($tickets->first()['step_title'])->toBe('Tulis Esai / Motlet-mu')
+        ->and($tickets->first()['step_title'])->toBe('Esai / Motlet')
         ->and($tickets->first()['device'])->toBe(['Layar' => '390x664', 'Perangkat' => 'iOS, layar sentuh'])
         ->and($tickets->first()['words'])->toBe('Tombol simpan error, hubungi [email]')
         ->and($tickets->first()['errors'])->toBe(['TypeError: blocks is undefined'])

@@ -116,5 +116,5 @@ test('a scholarship without known stages shows the selection step on Daftar unti
 
     $this->actingAs($mentee)->get(route('dashboard', ['jalur' => $application->id]))
         ->assertOk()
-        ->assertSee('Cek Tahap Seleksinya');
+        ->assertSee('Cek Tahap Seleksi');
 });

@@ -121,7 +121,7 @@ test('mentee hot pages stay within their query budget', function () {
     // essay blocks. The old module curriculum is no longer read here.
     // Revisi 2026-12-05: +1 page view insert per page and, once per account, +1 first-touch source (behaviour tracking).
     // Revisi 2026-12-07: +2 for Pro Terbatas gifts (personal notices in the bell, gift welcome check) on every page.
-    // Revisi 2026-12-08 (Langkah v2 Jalur Inti): +6 for the picks summary, Cek Kecocokanmu match, written stages,
+    // Revisi 2026-12-08 (Langkah v2 Jalur Inti): +6 for the picks summary, Cek Syarat match, written stages,
     // Rumah Data card and the per-scholarship unlock check (one query per mentee).
     // Revisi 2026-12-08 (Fase B + Feedback T1): +1 tour relevance check (tour waits for the first pick),
     // +1 "Langkah ini jelas?" answers of the scholarship shown.

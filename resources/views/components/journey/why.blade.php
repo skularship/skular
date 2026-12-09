@@ -3,7 +3,7 @@
      from config('journey.path.{step}') and Admin Product can edit them in place (ui:langkah.{step}.*).
      Props: step (syarat | berkas | esai | tes | wawancara | lainnya | export | kirim | hasil; legacy cerita | nyambung | mimpi),
      withExample (also show the filled example inside the same fold, keputusan Farhan 2026-12-08; off where the step
-     already shows the mentee's own output: Cek Kecocokanmu, berkas checklist, Kirim, Hasil). --}}
+     already shows the mentee's own output: Cek Syarat, berkas checklist, Kirim, Hasil). --}}
 @props([
     'step',
     'open' => false,
