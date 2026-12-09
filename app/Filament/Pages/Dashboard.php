@@ -5,14 +5,14 @@ namespace App\Filament\Pages;
 use App\Filament\Widgets\ActionInbox;
 use App\Filament\Widgets\ContentReadiness;
 use App\Filament\Widgets\CurriculumOverview;
-use App\Filament\Widgets\IssueBoard;
 use App\Filament\Widgets\JourneyProgress;
 use App\Filament\Widgets\MenteeBehavior;
 use App\Filament\Widgets\MenteeFunnel;
+use App\Filament\Widgets\MenteeProfileInsight;
 use App\Filament\Widgets\ModuleFeedbackSummary;
 use App\Filament\Widgets\ScholarshipInterest;
+use App\Filament\Widgets\ScholarshipStepProgress;
 use App\Filament\Widgets\StatsOverview;
-use App\Filament\Widgets\UserTrend;
 use App\Filament\Widgets\WeeklyInsight;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Widgets\WidgetConfiguration;
@@ -20,9 +20,9 @@ use Illuminate\Contracts\Support\Htmlable;
 
 /**
  * "Dasbor", the CEO dashboard (revisi 2026-12-06, malam: CEO and technical views split). Numbers and charts only, in
- * reading order: Ringkasan (WeeklyInsight), Grafik pengguna (UserTrend: pendaftar, DAU, pembelian, kunjungan with a
- * day drill-down), Perilaku & retensi (MenteeBehavior, folded), Keluhan & kebutuhan (IssueBoard, folded), then
- * "Perlu ditindak" (ActionInbox). Shortcuts, operational widgets and technical problems live on Operational
+ * reading order: Ringkasan (WeeklyInsight), Peminat beasiswa (ScholarshipInterest), Langkah per beasiswa
+ * (ScholarshipStepProgress), Profil mentee (MenteeProfileInsight), Perilaku & retensi (MenteeBehavior), then
+ * "Perlu ditindak" (ActionInbox); the folded ones open on click. Shortcuts, operational widgets and technical problems live on Operational
  * ("Operasional & teknis"). Module-era widgets stay off both pages.
  */
 class Dashboard extends BaseDashboard
@@ -60,9 +60,10 @@ class Dashboard extends BaseDashboard
      */
     public function getWidgets(): array
     {
-        // Revisi 2026-12-07 (Farhan): only what the CEO acts on here. Charts, behaviour and complaints live in
-        // dashboard.skularship.com (menu "Insight lengkap"); the widget classes stay for that sync and their tests.
-        return [WeeklyInsight::class, ScholarshipInterest::class, ActionInbox::class];
+        // Revisi 2026-12-07 (Farhan): only what the CEO acts on here; charts and complaints live in
+        // dashboard.skularship.com (menu "Insight lengkap"). Revisi 2026-12-09 (Farhan): steps finished per
+        // scholarship, the mentee profile spread, and behaviour & retention are back on the dashboard (all folded).
+        return [WeeklyInsight::class, ScholarshipInterest::class, ScholarshipStepProgress::class, MenteeProfileInsight::class, MenteeBehavior::class, ActionInbox::class];
     }
 
     /**
