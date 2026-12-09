@@ -34,6 +34,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['scholarship_id', 'position', 'kind', 'title', 'body', 'example', 'timing', 'after_submit', 'source_url', 'source_quote', 'source', 'verified_at'])]
 class ScholarshipStep extends Model
 {
+    /**
+     * Words that mark a test stage as a language score (revisi 2026-12-09); any other test is a selection test.
+     */
+    public const LANGUAGE_TEST_PATTERN = '/\b(ielts|toefl|toeic|duolingo|pte|ukbi|hsk|jlpt|delf|dalf|testdaf|goethe|bahasa|english|language|skor bahasa)\b/i';
+
     public const SOURCE_AI = 'ai';
 
     public const SOURCE_TEAM = 'team';
@@ -94,20 +99,31 @@ class ScholarshipStep extends Model
 
         return match ($this->kind) {
             ScholarshipStepKind::Wawancara, ScholarshipStepKind::Lainnya => true,
-            ScholarshipStepKind::Tes => preg_match('/\b(seleksi|ujian|tpa|tbs|psikotes|online test|tes potensi|tes akademik|tes tertulis)\b/i', $this->title) === 1,
+            // Revisi 2026-12-09: any test that is not a language score (tes online, TPA, psikotes, tes kesehatan)
+            // is a selection stage held after the berkas round.
+            ScholarshipStepKind::Tes => ! $this->isLanguageTest(),
             default => false,
         };
     }
 
     /**
-     * The Daftar step this stage belongs to: its kind, except a selection test held after submitting, which is listed
-     * with the other later stages ("lainnya") instead of the language-score step ("tes").
+     * Whether a "tes" stage is a language score the mentee brings (IELTS, TOEFL, UKBI, ...), read from its title.
+     */
+    public function isLanguageTest(): bool
+    {
+        return preg_match(self::LANGUAGE_TEST_PATTERN, $this->title) === 1;
+    }
+
+    /**
+     * The Daftar step this stage belongs to: its kind, except a test that is not a language score or is held after
+     * submitting, which is listed with the other selection stages ("lainnya", Tes & Tahap Lain) instead of the
+     * language-score step ("tes", Tes Bahasa).
      *
      * @return string berkas | esai | tes | wawancara | lainnya | kirim.
      */
     public function pathKey(): string
     {
-        if ($this->kind === ScholarshipStepKind::Tes && $this->happensAfterSubmit()) {
+        if ($this->kind === ScholarshipStepKind::Tes && (! $this->isLanguageTest() || $this->happensAfterSubmit())) {
             return ScholarshipStepKind::Lainnya->value;
         }
 

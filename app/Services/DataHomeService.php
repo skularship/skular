@@ -41,9 +41,10 @@ class DataHomeService implements DataHomeServiceInterface
         // Langkah v2: a stage the team/AI wrote always counts, even when its fallback flag is off (one query).
         $written = ScholarshipStep::query()
             ->whereIn('scholarship_id', $applications->pluck('scholarship_id')->filter()->unique()->values())
-            ->get(['scholarship_id', 'kind'])
+            ->get(['scholarship_id', 'kind', 'title', 'after_submit'])
             ->groupBy('scholarship_id')
-            ->map(fn ($steps): array => $steps->map(fn (ScholarshipStep $step): string => $step->kind->value)->unique()->values()->all());
+            // Keyed by the Daftar step (a selection test is not a language score, revisi 2026-12-09).
+            ->map(fn ($steps): array => $steps->map(fn (ScholarshipStep $step): string => $step->pathKey())->unique()->values()->all());
         $has = fn (ScholarshipApplication $application, string $kind): bool => in_array($kind, $written->get($application->scholarship_id, []), true);
 
         $needs_story = $applications->filter(fn (ScholarshipApplication $application): bool => $application->scholarship->needsStory()

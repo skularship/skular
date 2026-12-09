@@ -787,7 +787,9 @@ class JourneyService implements JourneyServiceInterface
             // stage yet (no booklet read) on a scholarship the team has not learned, the path still shows the selection as one step. It is info only: it shows
             // what is known, the official site, and lets the mentee upload last year's booklet so the system reads the
             // real stages, which then replace this step.
-            if ($selection === [] && $stages === [] && ! $scholarship->isLearned()) {
+            // Revisi 2026-12-09: an essay or language score asked in the requirements adds its own step, and the stages
+            // are still unknown, so this info step stays next to it.
+            if ($stages === [] && ! $scholarship->isLearned()) {
                 $selection[] = $this->leg('seleksi', 0, $this->daftarAnchor($application, 'seleksi'), true, null, false);
             }
 

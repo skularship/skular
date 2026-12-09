@@ -185,6 +185,18 @@ class Scholarship extends Model
     public const NAME_KEY_SQL = 'lower(trim(scholarship_name))';
 
     /**
+     * Requirement tags that are a language score the mentee brings (revisi 2026-12-09: they add the Tes Bahasa step).
+     *
+     * @var list<string>
+     */
+    public const LANGUAGE_SCORE_TAGS = ['ielts', 'toefl_ibt', 'toefl_itp', 'duolingo', 'toeic'];
+
+    /**
+     * A berkas named like an essay or motivation letter (revisi 2026-12-09: it adds the Esai / Motlet step).
+     */
+    public const ESSAY_DOCUMENT_PATTERN = '/\b(esai|essay|motlet|motivation letter|surat motivasi|letter of motivation|personal statement|statement of purpose|karya tulis)\b/i';
+
+    /**
      * Default attribute values (mirrors the column defaults so a fresh model reads them before a refresh).
      *
      * @var array<string, mixed>
@@ -785,38 +797,63 @@ class Scholarship extends Model
      * truth; the `requires_*` flags (default on) are only the fallback while nothing is written, and only for a
      * scholarship the team marked "Sudah dipelajari".
      *
-     * @param  array<int, string>|null  $written_kinds  Kinds of the written steps when the caller already read them (null = read them now).
+     * Revisi 2026-12-09: the sourced requirements fill the gaps. An essay or motivation letter asked as a berkas
+     * (requirement tag or a berkas in the checklist) adds the Esai / Motlet step, and a language score tag adds
+     * Tes Bahasa, even when no such stage is written; an interview tag adds Wawancara while no stage is written.
+     *
+     * @param  array<int, string>|null  $written_kinds  Kinds (or path keys) of the written steps when the caller already read them (null = read them now).
      * @return array{esai: bool, tes: bool, wawancara: bool, lainnya: bool}
      */
     public function selectionNeeds(?array $written_kinds = null): array
     {
         // Loaded once per model, so the several readers of one page share one query.
         $written_kinds ??= $this->loadMissing('steps')->steps
-            ->map(fn (ScholarshipStep $step): string => $step->kind->value)
+            ->map(fn (ScholarshipStep $step): string => $step->pathKey())
             ->all();
 
         $written = array_values(array_intersect($written_kinds, ['esai', 'tes', 'wawancara', 'lainnya']));
+        $asked = $this->askedSelectionNeeds();
 
         if ($written !== []) {
             return [
-                'esai' => in_array('esai', $written, true),
-                'tes' => in_array('tes', $written, true),
+                'esai' => in_array('esai', $written, true) || $asked['esai'],
+                'tes' => in_array('tes', $written, true) || $asked['tes'],
                 'wawancara' => in_array('wawancara', $written, true),
                 'lainnya' => in_array('lainnya', $written, true),
             ];
         }
 
         // Keputusan Farhan 2026-12-08 (Esai di KIP-K): the flags default to on, so for a scholarship the team has not
-        // learned yet they say nothing. Nothing written = no essay, test or interview step is guessed.
+        // learned yet they say nothing. Nothing written = only what the sourced requirements ask for.
         if ($this->knowledge_status !== ScholarshipKnowledge::Learned) {
-            return ['esai' => false, 'tes' => false, 'wawancara' => false, 'lainnya' => false];
+            return [...$asked, 'lainnya' => false];
         }
 
         return [
-            'esai' => $this->requires_essay !== false,
-            'tes' => $this->requires_language_test !== false,
+            'esai' => $this->requires_essay !== false || $asked['esai'],
+            'tes' => $this->requires_language_test !== false || $asked['tes'],
             'wawancara' => $this->requires_interview !== false,
             'lainnya' => false,
+        ];
+    }
+
+    /**
+     * What the sourced requirements ask for (revisi 2026-12-09): an essay or motivation letter (requirement tag, or a
+     * berkas in the checklist named like one), a language score (requirement tag) and an interview (requirement tag).
+     *
+     * @return array{esai: bool, tes: bool, wawancara: bool}
+     */
+    public function askedSelectionNeeds(): array
+    {
+        $tags = ScholarshipRequirement::sanitize($this->requirement_tags);
+        $documents = is_array($this->research_documents) ? $this->research_documents : [];
+        $essay_document = collect($documents)->contains(fn (mixed $document): bool => is_array($document)
+            && preg_match(self::ESSAY_DOCUMENT_PATTERN, (string) ($document['name'] ?? '')) === 1);
+
+        return [
+            'esai' => in_array(ScholarshipRequirement::Essay->value, $tags, true) || $essay_document,
+            'tes' => array_intersect(self::LANGUAGE_SCORE_TAGS, $tags) !== [],
+            'wawancara' => in_array(ScholarshipRequirement::Interview->value, $tags, true),
         ];
     }
 

@@ -154,3 +154,47 @@ test('the deep research reads the booklet once, keeps the phase and source of ea
         ->assertSeeHtml('data-test="stage-after-submit"')
         ->assertSeeHtml('data-test="stage-source"');
 });
+
+test('only a language score is the Tes Bahasa step; any other test joins Tes & Tahap Lain', function () {
+    // Revisi 2026-12-09: "Tes online" used to land on the language-score step.
+    $scholarship = Scholarship::factory()->create();
+    $step = fn (string $title, ?bool $after = null): ScholarshipStep => new ScholarshipStep(['scholarship_id' => $scholarship->id, 'kind' => 'tes', 'title' => $title, 'after_submit' => $after]);
+
+    expect($step('Tes online')->pathKey())->toBe('lainnya')
+        ->and($step('Tes online')->happensAfterSubmit())->toBeTrue()
+        ->and($step('Tes kesehatan')->pathKey())->toBe('lainnya')
+        ->and($step('Tes online', false)->pathKey())->toBe('lainnya')
+        ->and($step('Tes online', false)->happensAfterSubmit())->toBeFalse()
+        ->and($step('Skor TOEFL ITP')->pathKey())->toBe('tes')
+        ->and($step('Tes Bahasa Inggris')->pathKey())->toBe('tes')
+        ->and($step('UKBI')->happensAfterSubmit())->toBeFalse();
+});
+
+test('an essay or language score asked in the requirements adds its step even without a written stage', function () {
+    $mentee = User::factory()->create();
+    $scholarship = Scholarship::factory()->infoOnly()->create([
+        'requirement_tags' => ['ielts'],
+        'research_documents' => [
+            ['key' => 'motlet', 'name' => 'Motivation letter (maks. 500 kata)', 'detail' => null, 'required' => true, 'example' => null, 'source_url' => null],
+        ],
+    ]);
+    $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $mentee->id, 'scholarship_id' => $scholarship->id])->load('scholarship');
+    $journey = app(\App\Contracts\JourneyServiceInterface::class);
+
+    $keys = array_column($journey->path($journey->snapshot($mentee), $application)['special'], 'key');
+
+    // The stages are still unknown, so Cek Tahap Seleksi stays as the info step next to them.
+    expect($keys)->toContain('esai')
+        ->and($keys)->toContain('tes')
+        ->and($keys)->toContain('seleksi')
+        ->and($keys)->not->toContain('wawancara');
+
+    // Once the stages are written, a written selection test that is not a language score goes after Kirim.
+    $scholarship->steps()->create(['kind' => 'berkas', 'title' => 'Seleksi administrasi', 'position' => 1]);
+    $scholarship->steps()->create(['kind' => 'tes', 'title' => 'Tes online', 'position' => 2]);
+    $path = $journey->path($journey->snapshot($mentee), $application->fresh()->load('scholarship'));
+    $legs = collect($path['special']);
+
+    expect($legs->pluck('key')->all())->toBe(['esai', 'tes', 'export', 'kirim', 'lainnya', 'hasil'])
+        ->and($legs->firstWhere('key', 'lainnya')['phase'])->toBe('after');
+});
