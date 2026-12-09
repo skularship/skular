@@ -90,8 +90,9 @@ interface VoucherServiceInterface
     public function markUsed(Order $order): void;
 
     /**
-     * Pro nudge (revisi 2026-12-07): give a non-Pro mentee a personal discount code with a random percent from
-     * config('voucher.nudge.weights'). "timer" waits config('voucher.nudge.interval_minutes') since the last nudge,
+     * Pro nudge (revisi 2026-12-07): give a non-Pro mentee a personal discount code. Keputusan Farhan 2026-12-09: the
+     * percent follows the mentee's effort (effortScore() through config('voucher.nudge.effort_tiers'), a random pick in
+     * the tier range), the weights in config('voucher.nudge.weights') are only the fallback. "timer" waits config('voucher.nudge.interval_minutes') since the last nudge,
      * "step" waits step_cooldown_minutes; within the wait, or past the daily cap, the best usable nudge code is
      * returned again instead of a new one. Null for Pro accounts or while premium is off.
      *
@@ -100,6 +101,14 @@ interface VoucherServiceInterface
      * @return array{voucher: UserVoucher, fresh: bool}|null The code to show and whether it was just issued.
      */
     public function nudge(User $user, string $trigger): ?array;
+
+    /**
+     * How much real effort the mentee put in: the number of effort Diamond rewards in the ledger.
+     *
+     * @param  User  $user  The mentee.
+     * @return int Effort score.
+     */
+    public function effortScore(User $user): int;
 
     /**
      * Surprise voucher (revisi 2026-12-06): the first time a non-Pro mentee opens the "where do I get a code" info in

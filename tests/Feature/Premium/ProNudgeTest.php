@@ -5,6 +5,7 @@
  * at most one per interval and a few a day; the promo slides only make true claims.
  */
 
+use App\Contracts\CoinServiceInterface;
 use App\Contracts\PromoBannerServiceInterface;
 use App\Contracts\VoucherServiceInterface;
 use App\Livewire\Notifications\ProNudge;
@@ -93,4 +94,28 @@ test('tapping the code info in Toko brings one surprise voucher, once per accoun
         ->assertNotDispatched('voucher-arrived');
 
     expect(UserVoucher::query()->where('user_id', $this->mentee->id)->where('source', 'surprise')->count())->toBe(1);
+});
+
+it('gives a bigger code to a mentee who put in more effort', function (): void {
+    // Keputusan Farhan 2026-12-09: the percent follows effort, not luck.
+    config(['voucher.nudge.effort_tiers' => [[0, 5, 6], [2, 14, 15]]]);
+    $vouchers = app(VoucherServiceInterface::class);
+
+    expect($vouchers->nudge($this->mentee, 'timer')['voucher']->percent)->toBeLessThanOrEqual(6);
+
+    $busy = User::factory()->profiled()->create();
+    app(CoinServiceInterface::class)->credit($busy, 5, 'effort', 'effort:test:1');
+    app(CoinServiceInterface::class)->credit($busy, 5, 'effort', 'effort:test:2');
+
+    expect($vouchers->effortScore($busy))->toBe(2)
+        ->and($vouchers->nudge($busy, 'timer')['voucher']->percent)->toBeGreaterThanOrEqual(14);
+});
+
+it('never gives a zonk on the Lucky Draw, even with a 0% weight left in the settings', function (): void {
+    config(['voucher.spins_per_day' => 5, 'voucher.spin_weights' => [0 => 1000, 7 => 1]]);
+    $vouchers = app(VoucherServiceInterface::class);
+
+    foreach (range(1, 5) as $ignored) {
+        expect($vouchers->spin($this->mentee, 'gacha')['voucher']?->percent)->toBe(7);
+    }
 });

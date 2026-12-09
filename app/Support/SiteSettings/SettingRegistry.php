@@ -292,7 +292,7 @@ final class SettingRegistry
             new D('voucher.max_percent', 'toko', 'Voucher dan Lucky Draw', 'Diskon voucher paling besar (%)', D::TYPE_INTEGER, money: true, min: 0, max: 80, cost: 'Skenario terburuk satu pesanan: voucher maksimal, lalu Lucky Draw dari sisa harga, lalu biaya Midtrans.'),
             new D('voucher.spins_per_day', 'toko', 'Voucher dan Lucky Draw', 'Kesempatan Lucky Draw per hari', D::TYPE_INTEGER, money: true, min: 0, max: 20),
             new D('voucher.spin_valid_hours', 'toko', 'Voucher dan Lucky Draw', 'Hadiah Lucky Draw berlaku (jam)', D::TYPE_INTEGER, money: true, min: 1, max: 168),
-            new D('voucher.spin_weights', 'toko', 'Voucher dan Lucky Draw', 'Peluang hasil Lucky Draw', D::TYPE_WEIGHTS, money: true, help: 'Persen diskon dan bobotnya. 0% = zonk. Peluang dihitung dari bobot dibagi total, dan ditampilkan ke mentee.', min: 0, max: 50, cost: 'Naikkan bobot diskon besar = rata-rata diskon naik.'),
+            new D('voucher.spin_weights', 'toko', 'Voucher dan Lucky Draw', 'Peluang hasil Lucky Draw', D::TYPE_WEIGHTS, money: true, help: 'Persen diskon dan bobotnya. Tidak pernah zonk: 0% diabaikan. Peluang dihitung dari bobot dibagi total, dan ditampilkan ke mentee.', min: 0, max: 50, cost: 'Naikkan bobot diskon besar = rata-rata diskon naik.'),
             new D('voucher.nudge.interval_minutes', 'toko', 'Kode diskon ajakan Pro', 'Jeda antar kode (menit)', D::TYPE_INTEGER, money: true, min: 1, max: 1440),
             new D('voucher.nudge.per_day', 'toko', 'Kode diskon ajakan Pro', 'Kode maksimal per hari', D::TYPE_INTEGER, money: true, min: 0, max: 20),
             new D('voucher.nudge.valid_hours', 'toko', 'Kode diskon ajakan Pro', 'Kode berlaku (jam)', D::TYPE_INTEGER, money: true, min: 1, max: 168),

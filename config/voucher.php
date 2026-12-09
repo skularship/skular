@@ -16,10 +16,10 @@ return [
     'spins_per_day' => 3,
     'spin_valid_hours' => 3,
 
-    // Outcome weights of one spin (percent => weight; 0 = zonk). Most spins give a small discount.
+    // Outcome weights of one spin (percent => weight). Keputusan Farhan 2026-12-09: never a zonk, every spin wins
+    // (a 0% weight is ignored by VoucherService). Most spins give a small discount.
     'spin_weights' => [
-        0 => 35,
-        5 => 30,
+        5 => 65,
         7 => 15,
         10 => 12,
         12 => 5,
@@ -29,10 +29,22 @@ return [
     // Pro nudge (revisi 2026-12-07): non-Pro mentees get a personal discount code every few minutes and after a
     // finished step (the full-screen celebration). Drawn on the server, capped per day; it behaves like a claimed
     // voucher (no stacking with referral, gacha still stacks). Check the plan margins before raising the weights.
+    //
+    // Keputusan Farhan 2026-12-09 ("perbanyak kode voucher, angka tinggi variatif tergantung effort user, bukan gacha"):
+    // more codes a day, and the percent comes from the mentee's effort (VoucherService::effortScore(): Diamond earned
+    // from real effort, effort:* in the ledger) through effort_tiers, a random pick inside the tier range so it still
+    // varies. The weights stay as the fallback when effort_tiers is empty.
     'nudge' => [
         'interval_minutes' => 7,
         'step_cooldown_minutes' => 2,
-        'per_day' => 5,
+        'per_day' => 8,
+        // [min effort score, min percent, max percent], highest matching tier wins; clamped to min/max_percent.
+        'effort_tiers' => [
+            [0, 5, 8],
+            [2, 8, 11],
+            [5, 11, 13],
+            [9, 13, 15],
+        ],
         'valid_hours' => 24,
         'weights' => [
             5 => 30,
@@ -62,8 +74,7 @@ return [
     // Diamond Lucky Draw (keputusan Farhan 2026-12-08: "diamond tetap", Diamond has a variable cost): its own weights
     // and cap, never touched by the Pro promo below.
     'diamond_spin_weights' => [
-        0 => 35,
-        5 => 30,
+        5 => 65,
         7 => 15,
         10 => 12,
         12 => 5,
@@ -83,8 +94,7 @@ return [
         'max_percent' => 60,
         'spins_per_day' => 5,
         'spin_weights' => [
-            0 => 10,
-            10 => 25,
+            10 => 35,
             15 => 20,
             20 => 20,
             25 => 12,
@@ -93,7 +103,13 @@ return [
         ],
         'nudge' => [
             'interval_minutes' => 5,
-            'per_day' => 8,
+            'per_day' => 12,
+            'effort_tiers' => [
+                [0, 35, 45],
+                [2, 45, 52],
+                [5, 52, 57],
+                [9, 57, 60],
+            ],
             'weights' => [
                 50 => 45,
                 55 => 30,

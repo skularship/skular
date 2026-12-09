@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Contracts\EntitlementServiceInterface;
 use App\Contracts\VoucherServiceInterface;
 use App\Exceptions\PaymentException;
+use App\Models\CoinTransaction;
 use App\Models\Order;
 use App\Models\User;
 use App\Models\UserVoucher;
@@ -224,9 +225,7 @@ class VoucherService implements VoucherServiceInterface
                 return $best instanceof UserVoucher ? ['voucher' => $best, 'fresh' => false] : null;
             }
 
-            /** @var array<int, int> $weights */
-            $weights = (array) config('voucher.nudge.weights', [5 => 1]);
-            $percent = max((int) config('voucher.min_percent', 5), $this->drawFrom($weights));
+            $percent = $this->effortPercent($user) ?? max((int) config('voucher.min_percent', 5), $this->drawFrom((array) config('voucher.nudge.weights', [5 => 1])));
             $voucher = $this->issue($user, $percent, 'nudge', CarbonImmutable::now()->addHours((int) config('voucher.nudge.valid_hours', 24)));
 
             return ['voucher' => $voucher, 'fresh' => true];
@@ -386,9 +385,8 @@ class VoucherService implements VoucherServiceInterface
         if ($target === self::TARGET_DIAMOND) {
             /** @var array<int, int> $weights */
             $weights = (array) config('voucher.diamond_spin_weights', config('voucher.spin_weights', [0 => 1]));
-            $percent = $this->drawFrom($weights);
 
-            return $percent === 0 ? 0 : min($percent, (int) config('voucher.diamond_max_percent', 15));
+            return min($this->drawFrom($weights), (int) config('voucher.diamond_max_percent', 15));
         }
 
         /** @var array<int, int> $weights */
@@ -398,13 +396,59 @@ class VoucherService implements VoucherServiceInterface
     }
 
     /**
-     * Weighted draw over percent => weight (0 = nothing), clamped to the voucher range.
+     * How much real effort the mentee put in: Diamond rewards earned from effort (complete experience stories,
+     * profiling, steps, submissions, stage results; reason "effort" in the ledger).
+     *
+     * @return int Number of effort rewards.
+     */
+    public function effortScore(User $user): int
+    {
+        return CoinTransaction::query()->where('user_id', $user->id)->where('reason', EffortRewardService::REASON)->count();
+    }
+
+    /**
+     * Percent of a Pro nudge from the mentee's effort (config('voucher.nudge.effort_tiers')): the highest tier the
+     * effort score reaches, a random pick inside its range (keputusan Farhan 2026-12-09: higher for more effort,
+     * varied, never a zonk). Null when no tiers are configured.
+     */
+    private function effortPercent(User $user): ?int
+    {
+        $tiers = array_values(array_filter((array) config('voucher.nudge.effort_tiers', []), fn ($tier): bool => is_array($tier) && count($tier) >= 3));
+
+        if ($tiers === []) {
+            return null;
+        }
+
+        $score = $this->effortScore($user);
+        $range = $tiers[0];
+
+        foreach ($tiers as $tier) {
+            if ($score >= (int) $tier[0]) {
+                $range = $tier;
+            }
+        }
+
+        $low = (int) min($range[1], $range[2]);
+        $high = (int) max($range[1], $range[2]);
+
+        return $this->clamp(random_int($low, $high));
+    }
+
+    /**
+     * Weighted draw over percent => weight, clamped to the voucher range. Keputusan Farhan 2026-12-09: never a zonk,
+     * so a 0% outcome (or a zero weight) is ignored; with nothing left the smallest discount is given.
      *
      * @param  array<int, int>  $weights  Percent => weight.
-     * @return int The percent, or 0.
+     * @return int The percent (always above 0).
      */
     private function drawFrom(array $weights): int
     {
+        $weights = array_filter($weights, fn ($weight, $percent): bool => (int) $percent > 0 && (int) $weight > 0, ARRAY_FILTER_USE_BOTH);
+
+        if ($weights === []) {
+            return $this->clamp((int) config('voucher.min_percent', 5));
+        }
+
         $total = array_sum($weights);
         $roll = random_int(1, max(1, $total));
 
@@ -412,11 +456,11 @@ class VoucherService implements VoucherServiceInterface
             $roll -= $weight;
 
             if ($roll <= 0) {
-                return $percent === 0 ? 0 : $this->clamp((int) $percent);
+                return $this->clamp((int) $percent);
             }
         }
 
-        return 0;
+        return $this->clamp((int) array_key_last($weights));
     }
 
     /**
