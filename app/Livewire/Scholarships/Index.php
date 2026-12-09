@@ -745,7 +745,7 @@ class Index extends Component
                 $query
                     ->orderByRaw("case when {$open} then 0 when {$soon} then 1 when {$usual} then 2 when {$closed} then 4 else 3 end", [$today, $today, $today, $today])
                     ->orderByRaw("case when {$open} then (case when closing_date is null then '9999-12-31' else closing_date end) when {$soon} then opening_date else '9999-12-31' end", [$today, $today, $today])
-                    ->orderByRaw('case when usual_open_month is null then 99 else (usual_open_month - ? + 12) % 12 end', [$month])
+                    ->orderByRaw('case when usual_open_month is null then 99 else (usual_open_month + 12 - ?) % 12 end', [$month])
                     ->orderByDesc('closing_date');
             })
             ->orderBy('id');
