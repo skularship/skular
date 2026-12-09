@@ -324,7 +324,7 @@
         @else
             <ul class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-test="mine-grid">
                 @foreach ($mine as $application)
-                    <x-scholarships.pick-card :scholarship="$application->scholarship" :selected="true" :primary="$application->is_primary" :just-moved="$just_moved === $application->scholarship_id">
+                    <x-scholarships.pick-card :scholarship="$application->scholarship" :selected="true" :primary="$application->is_primary" :just-moved="$just_moved === $application->scholarship_id" :variants="$variants->get(\App\Models\Scholarship::nameKey($application->scholarship?->scholarship_name), [])" :selected-ids="$selected_ids">
                         {{-- Revisi 2026-12-05: a plain "Detail" link, so the details are one tap away without the preview. --}}
                         <span class="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
                         <a href="{{ route('scholarships.show', $application->scholarship) }}" wire:navigate class="inline-flex min-h-8 items-center font-display font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="mine-detail">{{ __('Detail') }}</a>
@@ -405,7 +405,7 @@
                 'flex snap-x gap-4 overflow-x-auto pb-3 [&>*]:w-[85%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] lg:[&>*]:w-[31%]' => $recommend_layout === 'carousel',
             ]) data-test="recommendation-grid" data-layout="{{ $recommend_layout }}" wire:key="rec-{{ implode('-', $recommended_ids) }}">
                 @foreach ($recommended as $match)
-                    <x-scholarships.pick-card :scholarship="$match['scholarship']" :recommended="$match['tier']" :tier-variant="$match['tier_variant']" :disabled="$at_limit" :just-moved="$just_moved === $match['scholarship']->id" :variants="$variants->get($match['scholarship']->scholarship_name, [])" :selected-ids="$selected_ids">
+                    <x-scholarships.pick-card :scholarship="$match['scholarship']" :recommended="$match['tier']" :tier-variant="$match['tier_variant']" :disabled="$at_limit" :just-moved="$just_moved === $match['scholarship']->id" :variants="$variants->get(\App\Models\Scholarship::nameKey($match['scholarship']->scholarship_name), [])" :selected-ids="$selected_ids">
                         <a href="{{ route('scholarships.show', $match['scholarship']) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Detail') }}</a>
                     </x-scholarships.pick-card>
                 @endforeach
@@ -470,7 +470,7 @@
                 data-test="scholarship-grid"
             >
                 @foreach ($scholarships as $scholarship)
-                    <x-scholarships.pick-card :scholarship="$scholarship" :disabled="$at_limit || ! $scholarship->isOpen()" :just-moved="$just_moved === $scholarship->id" :variants="$variants->get($scholarship->scholarship_name, [])" :selected-ids="$selected_ids">
+                    <x-scholarships.pick-card :scholarship="$scholarship" :disabled="$at_limit || ! $scholarship->isOpen()" :just-moved="$just_moved === $scholarship->id" :variants="$variants->get(\App\Models\Scholarship::nameKey($scholarship->scholarship_name), [])" :selected-ids="$selected_ids">
                         <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Detail') }}</a>
                     </x-scholarships.pick-card>
                 @endforeach

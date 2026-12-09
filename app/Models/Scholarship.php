@@ -179,6 +179,12 @@ class Scholarship extends Model
     use HasFactory;
 
     /**
+     * SQL expression of the grouping key of a scholarship name: one card per name whatever its letter case or
+     * surrounding spaces (bug "BSI muncul 2 kali", masukan mentee 2026-12-09). Must stay in step with nameKey().
+     */
+    public const NAME_KEY_SQL = 'lower(trim(scholarship_name))';
+
+    /**
      * Default attribute values (mirrors the column defaults so a fresh model reads them before a refresh).
      *
      * @var array<string, mixed>
@@ -1081,5 +1087,16 @@ class Scholarship extends Model
         }
 
         return array_values(array_unique(array_filter($variants, fn (string $variant): bool => mb_strlen($variant) >= 2)));
+    }
+
+    /**
+     * Grouping key of a scholarship name, the PHP twin of NAME_KEY_SQL.
+     *
+     * @param  string|null  $name  Scholarship name.
+     * @return string Lower-cased, trimmed name.
+     */
+    public static function nameKey(?string $name): string
+    {
+        return mb_strtolower(trim((string) $name));
     }
 }

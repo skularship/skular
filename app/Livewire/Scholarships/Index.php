@@ -25,6 +25,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
@@ -439,20 +440,27 @@ class Index extends Component
         $can_match = ! $filtering && $user->hasCompletedProfile();
         $recommended = $can_match && $this->show_recommendations ? $this->recommendations($user, $selected_ids) : collect();
         $hidden_ids = $filtering ? $selected_ids : [...$selected_ids, ...$recommended->pluck('scholarship.id')->all()];
+        $hidden = $filtering ? $mine->pluck('scholarship') : $mine->pluck('scholarship')->merge($recommended->pluck('scholarship'));
+        // Masukan mentee 2026-12-09 ("BSI muncul 2 kali"): a name already shown in Pilihanku or Rekomendasi is
+        // hidden from the list as a whole, not only its own row, so another jenjang of it never shows twice.
+        $hidden_keys = $hidden->filter()->map(fn (Scholarship $scholarship): string => Scholarship::nameKey($scholarship->scholarship_name))->unique()->values()->all();
         $max = $applications->maxSelections($user);
 
         // One card per scholarship name (revisi 2026-12-06): the lowest id of each name in the filtered list
-        // stands for the group, the other jenjang become badges on it.
-        $representatives = (clone $this->query())->whereNotIn('id', $hidden_ids)->reorder()
-            ->selectRaw('min(id)')->groupBy('scholarship_name');
+        // stands for the group, the other jenjang become badges on it. Names are compared case- and
+        // space-insensitively (Scholarship::NAME_KEY_SQL).
+        $representatives = (clone $this->query())->whereNotIn('id', $hidden_ids)
+            ->when($hidden_keys !== [], fn (Builder $query) => $query->whereNotIn(DB::raw(Scholarship::NAME_KEY_SQL), $hidden_keys))
+            ->reorder()->selectRaw('min(id)')->groupByRaw(Scholarship::NAME_KEY_SQL);
         $scholarships = $this->query()->whereIn('id', $representatives)->paginate(9);
-        $variants = $scholarships->isEmpty() && $mine->isEmpty() && $recommended->isEmpty() ? collect() : Scholarship::query()
-            ->whereIn('scholarship_name', collect($scholarships->items())->pluck('scholarship_name')
-                ->merge($recommended->pluck('scholarship.scholarship_name'))->unique()->values()->all())
+        $variant_keys = collect($scholarships->items())->merge($recommended->pluck('scholarship'))->merge($mine->pluck('scholarship'))->filter()
+            ->map(fn (Scholarship $scholarship): string => Scholarship::nameKey($scholarship->scholarship_name))->unique()->values()->all();
+        $variants = $variant_keys === [] ? collect() : Scholarship::query()
+            ->whereIn(DB::raw(Scholarship::NAME_KEY_SQL), $variant_keys)
             ->whereIn('status', $this->include_closed ? [ScholarshipStatus::Active, ScholarshipStatus::Closed] : [ScholarshipStatus::Active])
             ->whereNull('duplicate_of_id')
             ->get(['id', 'scholarship_name', 'level', 'status'])
-            ->groupBy('scholarship_name');
+            ->groupBy(fn (Scholarship $scholarship): string => Scholarship::nameKey($scholarship->scholarship_name));
 
         $this->findMissingLogos(collect($scholarships->items())->merge($recommended->pluck('scholarship')));
 
@@ -541,10 +549,16 @@ class Index extends Component
      */
     private function matchPool(User $user, array $selected_ids): Collection
     {
+        // Another jenjang of a chosen scholarship is not recommended either (it would show twice).
+        $chosen_keys = $selected_ids === [] ? [] : Scholarship::query()->whereIn('id', $selected_ids)->pluck('scholarship_name')
+            ->map(fn (string $name): string => Scholarship::nameKey($name))->unique()->values()->all();
+
         $matches = app(ScholarshipMatchingServiceInterface::class)
             ->match(UserProfileData::fromUser($user->loadMissing('cluster')))
-            ->filter(fn (ScholarshipMatchData $match): bool => $match->scholarship->is_open && ! in_array($match->scholarship->id, $selected_ids, true))
-            ->unique(fn (ScholarshipMatchData $match): string => mb_strtolower($match->scholarship->scholarship_name))
+            ->filter(fn (ScholarshipMatchData $match): bool => $match->scholarship->is_open
+                && ! in_array($match->scholarship->id, $selected_ids, true)
+                && ! in_array(Scholarship::nameKey($match->scholarship->scholarship_name), $chosen_keys, true))
+            ->unique(fn (ScholarshipMatchData $match): string => Scholarship::nameKey($match->scholarship->scholarship_name))
             ->values();
         // "Kurang Cocok" only fills in when nothing better is left.
         $fitting = $matches->reject(fn (ScholarshipMatchData $match): bool => $match->tier === MatchTier::Low)->values();
