@@ -8,4 +8,5 @@ return [
     'shop_stocks' => '2026-12-31',
     'gift_blast' => '2026-12-31',
     'events_simple' => '2026-12-31',
+    'step_videos' => '2026-12-31',
 ];

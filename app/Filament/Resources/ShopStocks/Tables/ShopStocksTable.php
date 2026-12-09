@@ -27,6 +27,8 @@ class ShopStocksTable
         return $table
             ->columns([
                 TextColumn::make('item')->label('Layanan')->formatStateUsing(fn (ShopStock $record): string => $record->itemTitle())->weight('bold'),
+                TextColumn::make('price')->label('Harga (Diamond Pro)')
+                    ->state(fn (ShopStock $record): int => (int) config('coins.shop.'.$record->item.'.cost', 0))->numeric(),
                 ToggleColumn::make('is_open')->label('Buka')
                     ->afterStateUpdated(fn (ShopStock $record) => $record->forceFill(['updated_by' => Auth::id()])->save()),
                 TextColumn::make('stock')->label('Sisa kursi')->placeholder('Tanpa batas')->numeric()
