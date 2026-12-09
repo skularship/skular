@@ -4,10 +4,10 @@ namespace App\Services;
 
 use App\Contracts\BehaviorAnalyticsServiceInterface;
 use App\Enums\OrderStatus;
-use App\Models\ActivityLog;
 use App\Models\Order;
 use App\Models\PageView;
 use App\Models\User;
+use App\Support\MenteeActivity;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
@@ -449,20 +449,8 @@ class BehaviorAnalyticsService implements BehaviorAnalyticsServiceInterface
      */
     private function activeDays(array $ids, ?CarbonImmutable $since): array
     {
-        $days = [];
-
-        foreach (array_chunk($ids, 500) as $chunk) {
-            $views = PageView::query()->whereIn('user_id', $chunk)
-                ->when($since !== null, fn (Builder $query) => $query->where('viewed_at', '>=', $since))
-                ->selectRaw('user_id, DATE(viewed_at) as day')->distinct()->get();
-            $logs = ActivityLog::query()->whereIn('user_id', $chunk)
-                ->when($since !== null, fn (Builder $query) => $query->where('created_at', '>=', $since))
-                ->selectRaw('user_id, DATE(created_at) as day')->distinct()->get();
-
-            foreach ($views->concat($logs) as $row) {
-                $days[(int) $row->getAttribute('user_id')][(string) $row->getAttribute('day')] = true;
-            }
-        }
+        // Revisi 2026-12-09: every activity source, not only page views and the activity log.
+        $days = MenteeActivity::days($ids, $since ?? CarbonImmutable::parse('2000-01-01', 'UTC'));
 
         return array_map(fn (array $set): array => array_keys($set), $days);
     }

@@ -19,6 +19,7 @@ use App\Models\ScholarshipApplication;
 use App\Models\ScholarshipInfoReport;
 use App\Models\SupportTicket;
 use App\Models\User;
+use App\Support\MenteeActivity;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -112,16 +113,7 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
         $start = $now->startOfWeek()->subWeeks($weeks - 1);
         $users = $this->mentees()->where('created_at', '>=', $start->utc())->get(['id', 'created_at']);
 
-        /** @var array<int, array<string, true>> $active_days */
-        $active_days = [];
-
-        foreach ($users->pluck('id')->chunk(1000) as $ids) {
-            PageView::query()->whereIn('user_id', $ids->all())->where('viewed_at', '>=', $start->utc())
-                ->select(['user_id', 'viewed_at'])->toBase()->orderBy('id')
-                ->each(function (object $row) use (&$active_days): void {
-                    $active_days[(int) $row->user_id][CarbonImmutable::parse((string) $row->viewed_at, 'UTC')->setTimezone(self::TIMEZONE)->format('Y-m-d')] = true;
-                }, 5000);
-        }
+        $active_days = MenteeActivity::days($users->pluck('id')->map(fn (mixed $id): int => (int) $id)->all(), $start);
 
         /** @var array<string, array{size: int, active: array<int, array<int, true>>}> $cohorts */
         $cohorts = [];

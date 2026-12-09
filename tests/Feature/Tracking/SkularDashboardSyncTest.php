@@ -1,6 +1,8 @@
 <?php
 
+use App\Contracts\SkularDashboardReportsInterface;
 use App\Enums\AdminRole;
+use App\Models\JourneyExperience;
 use App\Models\MatchFeedback;
 use App\Models\Order;
 use App\Models\PageView;
@@ -176,4 +178,15 @@ test('without a url and key nothing is sent', function () {
     $this->artisan('dashboard:sync')->assertSuccessful();
 
     Http::assertNothingSent();
+});
+
+test('retention counts work in the app as a return, not only page views', function () {
+    $this->travelTo(now()->setTimezone('Asia/Jakarta')->startOfWeek()->addDays(2)->setTime(12, 0)->utc());
+    $mentee = User::factory()->create(['created_at' => now()->subDays(9)]);
+    // No page views at all (tracking had not started yet), but the mentee wrote a story last week and this week.
+    JourneyExperience::factory()->for($mentee)->create(['created_at' => now()->subDays(9), 'updated_at' => now()->subDay()]);
+
+    $cohort = collect(app(SkularDashboardReportsInterface::class)->retention(4)['cohorts'])->firstWhere('size', 1);
+
+    expect($cohort['weeks'][0])->toBe(100)->and($cohort['weeks'][1])->toBe(100);
 });
