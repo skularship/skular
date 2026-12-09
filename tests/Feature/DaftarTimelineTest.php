@@ -179,7 +179,7 @@ test('an essay or language score asked in the requirements adds its step even wi
         ],
     ]);
     $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $mentee->id, 'scholarship_id' => $scholarship->id])->load('scholarship');
-    $journey = app(\App\Contracts\JourneyServiceInterface::class);
+    $journey = app(JourneyServiceInterface::class);
 
     $keys = array_column($journey->path($journey->snapshot($mentee), $application)['special'], 'key');
 

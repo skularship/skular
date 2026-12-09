@@ -6,6 +6,7 @@ use App\Data\UserProfileData;
 use App\Enums\AdminRole;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
+use App\Enums\ScholarshipStatus;
 use App\Filament\Resources\Scholarships\Pages\EditScholarship;
 use App\Livewire\Scholarships\Index;
 use App\Livewire\Scholarships\Show;
@@ -105,7 +106,7 @@ test('the recommendation card shows the match label but never the numeric score'
 
 test('a scholarship closed by the team cannot be selected or made primary', function () {
     $closed = cardScholarship(['scholarship_name' => 'Beasiswa Tutup']);
-    $closed->forceFill(['status' => \App\Enums\ScholarshipStatus::Closed])->saveQuietly();
+    $closed->forceFill(['status' => ScholarshipStatus::Closed])->saveQuietly();
     $mentee = cardMentee();
 
     Livewire::actingAs($mentee)

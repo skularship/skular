@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use App\Contracts\EmailVerificationServiceInterface;
-use App\Enums\Gender;
 use App\Enums\AdminRole;
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use Database\Factories\UserFactory;

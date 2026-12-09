@@ -98,7 +98,7 @@ test('a report with browser errors is proven, sorted by AI from redacted words, 
         ->and($ticket->reply_source)->toBe('ai')
         ->and($mentee->refresh()->support_reply_unread_at)->not->toBeNull();
 
-    SupportTriageAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Tulis Esai')
+    SupportTriageAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Esai / Motlet')
         && str_contains($prompt->prompt, 'TypeError')
         && ! str_contains($prompt->prompt, 'nama.rahasia@contoh.id')
         && ! str_contains($prompt->prompt, '3456')

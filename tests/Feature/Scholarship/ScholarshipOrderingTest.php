@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\EducationLevel;
+use App\Enums\LocationScope;
 use App\Enums\ScholarshipStatus;
 use App\Livewire\Scholarships\Index;
 use App\Models\Scholarship;
@@ -38,13 +40,13 @@ test('all scholarships list what is open now first, then what opens soonest', fu
 test('a profiled mentee sees the best match first, open ones before the rest within the same fit', function () {
     // Keputusan Farhan 2026-12-09: the Beasiswa page sorts by "Paling cocok" by default.
     $mentee = User::factory()->profiled()->create([
-        'level' => \App\Enums\EducationLevel::S1,
-        'desired_location' => \App\Enums\LocationScope::DalamNegeri,
+        'level' => EducationLevel::S1,
+        'desired_location' => LocationScope::DalamNegeri,
         'gpa' => 3.2,
     ]);
-    $make = fn (string $name, array $attributes): Scholarship => Scholarship::factory()->forLevel(\App\Enums\EducationLevel::S1)->withoutRequirements()->create([
+    $make = fn (string $name, array $attributes): Scholarship => Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
         'scholarship_name' => $name,
-        'scope' => \App\Enums\LocationScope::DalamNegeri,
+        'scope' => LocationScope::DalamNegeri,
         'opening_date' => null,
         'closing_date' => null,
         'usual_open_month' => null,

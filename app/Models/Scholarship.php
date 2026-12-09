@@ -507,7 +507,7 @@ class Scholarship extends Model
         $open = $this->opening_date;
         $close = $this->closing_date;
         $usual = $this->usual_open_month !== null && $this->usual_open_month >= 1 && $this->usual_open_month <= 12
-            ? CarbonImmutable::create(2000, $this->usual_open_month, 1)?->locale('id')
+            ? CarbonImmutable::create(2000, $this->usual_open_month, 1)
             : null;
 
         // Keputusan Farhan 2026-12-09: a cycle that already closed waits for the next one, so the old range is not shown.
@@ -515,27 +515,37 @@ class Scholarship extends Model
             $next = $this->nextOpenMonth();
 
             return $next !== null
-                ? __('Biasanya buka :month', ['month' => CarbonImmutable::create(2000, $next, 1)?->locale('id')->translatedFormat('F')])
-                : __('Terakhir tutup :date', ['date' => $close?->locale('id')->translatedFormat('j M Y')]);
+                ? __('Biasanya buka :month', ['month' => self::indonesianDate(CarbonImmutable::create(2000, $next, 1), 'F')])
+                : __('Terakhir tutup :date', ['date' => self::indonesianDate($close, 'j M Y')]);
         }
 
         if ($open !== null && $close !== null) {
             $same_year = $open->year === $close->year;
 
-            return $open->locale('id')->translatedFormat($same_year ? 'j M' : 'j M Y').' - '.$close->locale('id')->translatedFormat('j M Y');
+            return self::indonesianDate($open, $same_year ? 'j M' : 'j M Y').' - '.self::indonesianDate($close, 'j M Y');
         }
 
         if ($open !== null) {
-            return __('Buka :date', ['date' => $open->locale('id')->translatedFormat('j M Y')]);
+            return __('Buka :date', ['date' => self::indonesianDate($open, 'j M Y')]);
         }
 
         if ($close !== null) {
             return $usual !== null
-                ? __('Biasanya buka :month, tutup :date', ['month' => $usual->translatedFormat('M'), 'date' => $close->locale('id')->translatedFormat('j M Y')])
-                : __('Tutup :date', ['date' => $close->locale('id')->translatedFormat('j M Y')]);
+                ? __('Biasanya buka :month, tutup :date', ['month' => self::indonesianDate($usual, 'M'), 'date' => self::indonesianDate($close, 'j M Y')])
+                : __('Tutup :date', ['date' => self::indonesianDate($close, 'j M Y')]);
         }
 
-        return $usual !== null ? __('Biasanya buka :month', ['month' => $usual->translatedFormat('F')]) : null;
+        return $usual !== null ? __('Biasanya buka :month', ['month' => self::indonesianDate($usual, 'F')]) : null;
+    }
+
+    /**
+     * A date written in Indonesian ("Februari", "31 Mar 2027"), or an empty string without a date.
+     */
+    private static function indonesianDate(?CarbonImmutable $date, string $format): string
+    {
+        $localized = $date?->locale('id');
+
+        return $localized instanceof CarbonImmutable ? $localized->translatedFormat($format) : '';
     }
 
     /**
@@ -851,8 +861,7 @@ class Scholarship extends Model
     {
         $tags = ScholarshipRequirement::sanitize($this->requirement_tags);
         $documents = is_array($this->research_documents) ? $this->research_documents : [];
-        $essay_document = collect($documents)->contains(fn (mixed $document): bool => is_array($document)
-            && preg_match(self::ESSAY_DOCUMENT_PATTERN, (string) ($document['name'] ?? '')) === 1);
+        $essay_document = collect($documents)->contains(fn (array $document): bool => preg_match(self::ESSAY_DOCUMENT_PATTERN, $document['name']) === 1);
 
         return [
             'esai' => in_array(ScholarshipRequirement::Essay->value, $tags, true) || $essay_document,

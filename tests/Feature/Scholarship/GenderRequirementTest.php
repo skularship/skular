@@ -2,6 +2,7 @@
 
 use App\Contracts\CuratedScholarshipServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
+use App\Data\ScholarshipMatchData;
 use App\Data\UserProfileData;
 use App\Enums\EducationLevel;
 use App\Enums\Gender;
@@ -14,7 +15,7 @@ use App\Models\User;
  * Scholarships limited to one gender (revisi 2026-12-09): a mismatch is "Kurang Cocok", an unanswered gender is not
  * ruled out but stays at most "Cocok", and the hand-checked women-only scholarships carry the limit.
  */
-function genderMatch(?Gender $gender, ?Gender $limit): \App\Data\ScholarshipMatchData
+function genderMatch(?Gender $gender, ?Gender $limit): ScholarshipMatchData
 {
     $scholarship = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
         'scope' => LocationScope::DalamNegeri,

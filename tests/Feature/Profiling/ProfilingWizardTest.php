@@ -4,6 +4,7 @@ use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Data\UserProfileData;
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use App\Livewire\Profiling\Wizard;
@@ -506,7 +507,7 @@ test('the gender answer is optional and kept when given', function () {
         ->call('submit', [...validProfilingAnswers($cluster->id), 'gender' => 'perempuan'])
         ->assertHasNoErrors();
 
-    expect($user->refresh()->gender)->toBe(\App\Enums\Gender::Perempuan);
+    expect($user->refresh()->gender)->toBe(Gender::Perempuan);
 
     Livewire::actingAs($user)->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'gender' => 'bukan'])

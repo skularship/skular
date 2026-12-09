@@ -757,8 +757,13 @@ class Index extends Component
                 ->orderByRaw("case funding_type when 'penuh' then 3 when 'parsial' then 2 when 'tunjangan' then 1 else 0 end desc"))
             // Keputusan Farhan 2026-12-09: best match first (tier, then open now, then score); the rest follow the
             // "Buka terdekat" order below.
-            ->when($this->sort === 'match' && $this->matchRanks() !== [], function (Builder $query): void {
+            ->when($this->sort === 'match', function (Builder $query): void {
                 $ranks = $this->matchRanks();
+
+                if ($ranks === []) {
+                    return;
+                }
+
                 $today = CarbonImmutable::today()->toDateString();
                 $by_id = fn (array $values, int $else): array => [
                     'case id '.implode(' ', array_fill(0, count($values), 'when ? then ?')).' else ? end',
