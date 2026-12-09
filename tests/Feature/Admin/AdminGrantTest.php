@@ -85,3 +85,22 @@ test('only Super Admin and Co-Admin may grant, a reason is required and amounts 
         ->and($mentee->fresh()->coin_balance)->toBe(0)
         ->and(AdminGrant::query()->count())->toBe(0);
 });
+
+test('an admin sends Diamond to many accounts by pasting emails, unknown emails are reported', function () {
+    $admin = grantAdmin();
+    $first = User::factory()->create(['email' => 'andi@example.com']);
+    $second = User::factory()->create(['email' => 'siti@example.com']);
+
+    \Livewire\Livewire::actingAs($admin)
+        ->test(\App\Filament\Resources\Users\Pages\ListUsers::class)
+        ->callAction('sendDiamondByEmail', [
+            'emails' => "ANDI@example.com, siti@example.com\nandi@example.com\nnobody@example.com",
+            'amount' => 25,
+            'reason' => 'Hadiah lomba esai',
+        ])
+        ->assertHasNoActionErrors();
+
+    expect($first->fresh()->coin_balance)->toBe(25)
+        ->and($second->fresh()->coin_balance)->toBe(25)
+        ->and(\App\Filament\Resources\Users\Tables\UsersTable::usersFromEmails('x nobody@example.com')['missing'])->toBe(['x', 'nobody@example.com']);
+});
