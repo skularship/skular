@@ -27,6 +27,15 @@ dengan goal Skular**.
 
 ---
 
+## V2.18.0 (2026-12-09)
+- [Feedback Farhan, Bug HP] **Kartu beasiswa di Daftar tidak berganti sendiri**: geser vertikal di kartu dihapus (ikut terbaca saat scroll di HP); ganti beasiswa hanya lewat tombol panah dan kartu yang mengintip. Setelah ganti kartu, lembar langkah tidak lagi terbuka sendiri.
+  - Goal/Value: objektif 1-2, mulus dan tanpa kejutan di HP.
+  - Ukur dengan: keluhan "keganti sendiri" berhenti; `page_views` Daftar tanpa lonjakan ganti kartu.
+- [Insting Farhan, objektif 6] **Penyelesaian langkah per beasiswa** di dasbor admin (CEO + Konten): tiap beasiswa menampilkan jumlah pemilih, yang menyelesaikan semua langkah, dan selesai/total per langkah (klik baris). Data dari `steps:snapshot` 23:50 WIB, tombol *Hitung sekarang* untuk Super Admin/Co-Admin.
+  - Ukur dengan: beasiswa dengan "Selesai semua" 0% padahal banyak pemilih = kandidat perbaikan langkah.
+- [Insting Farhan, objektif 7] **Sebaran profil mentee** di dasbor CEO: bentuk mentee paling sering (jenjang + rumpun + jenis kampus) dan sebaran tiap jawaban profiling (jenjang, semester, rumpun, kampus, provinsi, usia, IPK, rapor, SKTM, jenjang tujuan, tujuan studi). Agregat saja, cache 10 menit.
+  - Ukur dengan: dipakai memilih beasiswa yang di-QC duluan dan arah konten/iklan.
+
 ## V2.17.2 (2026-12-08)
 - [QC Farhan "review staging terhadap objektif"] **Copy publik mengikuti keputusan terbaru**: tabel Toko Gratis vs Pro menulis Setoran Berkas Gratis 3 berkas (bukan "Terkunci"), "roadmap belajar" dihapus dari Toko dan footer publik, baris checklist tidak lagi bertentangan, landing tidak menyebut jumlah pertanyaan profiling, subjudul landing memakai janji "lebih cepat, lebih tepat", Profiling Kilat menulis SMP/SMA/SMK.
   - Goal/Value: Toko jujur soal apa yang gratis (aturan pemicu penjualan harus benar), pesan landing sama dengan janji Skular.
