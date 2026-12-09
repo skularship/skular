@@ -11,13 +11,15 @@
         <x-auth.google-button />
 
         {{-- Revisi 2026-12-07 (Farhan): Google dulu; email disembunyikan di balik satu tautan kecil (akun lama tetap bisa
-             masuk). Terbuka otomatis bila Google belum dipasang atau ada error/isian lama. --}}
-        <div x-data="{ email: @js(! $google_ready || $errors->any() || filled(old('email'))) }" class="flex flex-col gap-6">
+             masuk). Terbuka otomatis bila Google belum dipasang atau ada error/isian lama dari form email (error Google punya key
+             sendiri `google`, revisi 2026-12-09, jadi gagal Google tidak lagi membuka form email). --}}
+        <div x-data="{ email: @js(! $google_ready || collect($errors->keys())->diff(['google'])->isNotEmpty() || filled(old('email'))) }" class="flex flex-col gap-6">
             <button type="button" x-show="! email" x-on:click="email = true" class="mx-auto text-sm font-medium text-zinc-500 underline underline-offset-4 hover:text-zinc-800" data-test="email-login-toggle">
                 {{ __('Daftar pakai email') }}
             </button>
 
             <div x-show="email" x-cloak>
+                <p class="mb-4 rounded-xl bg-honey-soft px-3 py-2 text-xs text-honey-ink" data-test="email-signup-disclaimer">{{ __('Daftar pakai email butuh kode verifikasi yang kadang datangnya lama. Pakai Google lebih cepat, langsung masuk.') }}</p>
                 <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
                     @csrf
                     <!-- Name -->
