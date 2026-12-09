@@ -1,6 +1,6 @@
 {{-- "Daftar" (App\Livewire\Dashboard), Duolingo style (revisi 2026-12-05).
      1. "Lagi kamu kejar": ONE stacked card of the main scholarship (benefit, deadline, progress) with the other picks
-        peeking behind it; up/down (or a vertical swipe) goes to the previous/next scholarship.
+        peeking behind it; only the up/down buttons switch scholarship (revisi 2026-12-09: no swipe, too easy to trigger while scrolling).
      2. The path of that scholarship (JourneyService::path()): the shared story steps (only when the scholarship asks
         for an essay/motlet or interview), a cloud divider, then only the selection steps it needs. Only the first
         locked step of each zone is drawn; the rest fold into one "+N langkah" stub. A "Hanya informasi" scholarship
@@ -109,8 +109,9 @@
             @include('partials.daftar-stats', ['journey' => $journey])
         </div>
 
-        {{-- "Cara daftar pakai Skular" (revisi 2026-12-06 malam): open until the mentee folds it (per browser), then a
-             small pill brings it back. "Kamu di sini" follows the primary scholarship. --}}
+        {{-- "Cara daftar pakai Skular" (revisi 2026-12-06 malam): a small pill brings it back after folding (per browser).
+             "Kamu di sini" follows the primary scholarship. Revisi 2026-12-09 (Farhan: the overview kept popping up
+             after switching cards): open by default only before the first pick; with picks it starts folded. --}}
         @php
             $how_step = match (true) {
                 $primary === null => 1,
@@ -120,14 +121,14 @@
                 default => 3,
             };
         @endphp
-        <div x-data="{ open: localStorage.getItem('skular.how.folded') !== '1' }" class="mb-4" data-test="how-panel">
+        <div x-data="{ open: (localStorage.getItem('skular.how.folded') ?? @js($queue->isEmpty() ? '0' : '1')) !== '1' }" class="mb-4" data-test="how-panel">
             <section x-show="open" x-cloak x-transition.opacity class="sk-card relative border-2 border-brand-line bg-white p-5 sm:p-6">
                 <button type="button" x-on:click="open = false; localStorage.setItem('skular.how.folded', '1')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
                     <x-icons.app-icon name="chevron-up" class="size-5" />
                 </button>
                 <x-guide.how-it-works :current="$how_step" />
             </section>
-            <button type="button" x-show="! open" x-cloak x-on:click="open = true; localStorage.removeItem('skular.how.folded')" class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-brand-teal-deep hover:border-brand-teal/50" data-sfx="select" data-test="how-open">
+            <button type="button" x-show="! open" x-cloak x-on:click="open = true; localStorage.setItem('skular.how.folded', '0')" class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-brand-teal-deep hover:border-brand-teal/50" data-sfx="select" data-test="how-open">
                 <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar pakai Skular') }}
             </button>
         </div>
@@ -178,7 +179,6 @@
                 data-tour="dashboard-hero"
                 data-test="scholarship-switcher"
                 x-data="{
-                    start: null,
                     leaving: '',
                     flip(delta) {
                         if ({{ $stack_count }} < 2 || this.leaving !== '') { return; }
@@ -187,29 +187,24 @@
                         setTimeout(() => $wire.switchStep(delta).then(() => { this.leaving = '' }), 220);
                     },
                 }"
-                x-on:touchstart.passive="start = $event.touches[0].clientY"
-                x-on:touchend="if (start !== null && Math.abs($event.changedTouches[0].clientY - start) > 48) { flip($event.changedTouches[0].clientY < start ? 1 : -1) } start = null"
             >
                 @foreach ($peeks->reverse() as $peek)
                     @php $depth = $peeks->count() - $loop->index; @endphp
-                    <button
-                        type="button"
-                        x-on:click="flip(1)"
+                    <div
                         wire:key="peek-{{ $peek->id }}-{{ $depth }}"
                         @class([
-                            'sk-deck-peek sk-text-lift absolute flex items-end justify-center overflow-hidden rounded-[26px] pb-1.5 text-center font-display text-[0.6875rem] font-extrabold text-white',
+                            'sk-deck-peek sk-text-lift pointer-events-none absolute flex items-end justify-center overflow-hidden rounded-[26px] pb-1.5 text-center font-display text-[0.6875rem] font-extrabold text-white',
                             'inset-x-4 bottom-1 h-16 bg-brand-teal-deep/70' => $depth === 1,
                             'inset-x-9 -bottom-2 h-16 bg-brand-teal-deep/40' => $depth === 2,
                         ])
                         style="--deck-depth: {{ $depth }}"
                         x-bind:class="leaving === 'down' ? 'is-rising' : ''"
-                        aria-label="{{ __('Lihat beasiswa berikutnya') }}"
-                        data-sfx="none"
+                        aria-hidden="true"
                         data-test="stack-peek"
                     >
                         {{-- QC 2026-12-05: only the first peek is tall enough for a name; the deepest one stays a plain edge. --}}
                         <span @class(['block max-w-[85%] truncate', 'sr-only' => $depth === 2])>{{ $peek->scholarship?->scholarship_name }}</span>
-                    </button>
+                    </div>
                 @endforeach
 
                 <div
