@@ -3,7 +3,10 @@
 namespace App\Filament\Resources\Users\Tables;
 
 use App\Contracts\AdminGrantServiceInterface;
+use App\Enums\EventRegistrationStatus;
 use App\Filament\Actions\ResendVerificationEmailAction;
+use App\Models\Event;
+use App\Models\EventRegistration;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -13,6 +16,7 @@ use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -303,40 +307,92 @@ class UsersTable
     }
 
     /**
-     * Header action: paste a list of emails (comma, space or new line) and send the same Diamond to each account found.
-     * Unknown emails are skipped and named in the notice, so a gift round never fails on one typo.
+     * Header action "Hadiah massal" (keputusan Farhan 2026-12-09, dulu hanya Kirim Diamond ke banyak akun): the same
+     * Diamond and/or Pro days to many accounts at once, picked by pasted emails or by the registrants of one event
+     * (e.g. a gift for joining a webinar). Emails without an account can be queued (pending_grants) and receive the
+     * gift once they sign up. Unknown emails are named in the notice, so a gift round never fails on one typo.
      */
     public static function sendDiamondByEmailAction(): Action
     {
         return Action::make('sendDiamondByEmail')
-            ->label('Kirim Diamond ke banyak akun')
+            ->label('Hadiah massal (Pro / Diamond)')
             ->icon(Heroicon::OutlinedGift)
+            ->badge('Baru')
+            ->badgeColor('danger')
             ->visible(fn (): bool => self::canGrant())
-            ->modalHeading('Kirim Diamond ke banyak akun')
-            ->modalDescription('Tempel email penerima. Tiap akun dapat jumlah yang sama, sekali per kiriman.')
+            ->modalHeading('Hadiah massal')
+            ->modalDescription('Kirim Diamond, Pro, atau keduanya ke banyak akun sekaligus. Sekali per kiriman.')
             ->schema([
+                Radio::make('source')
+                    ->label('Penerima')
+                    ->options(['emails' => 'Tempel daftar email', 'event' => 'Pendaftar sebuah event'])
+                    ->default('emails')
+                    ->inline()
+                    ->live(),
                 Textarea::make('emails')
                     ->label('Email penerima')
                     ->placeholder("andi@gmail.com\nsiti@gmail.com")
                     ->helperText('Pisahkan dengan baris baru, koma, atau spasi.')
                     ->rows(6)
-                    ->required(),
-                TextInput::make('amount')->label('Diamond per akun')->integer()->minValue(1)->maxValue((int) config('coins.admin_gift.max_per_user', 10000))->required(),
+                    ->visible(fn (Get $get): bool => $get('source') !== 'event')
+                    ->required(fn (Get $get): bool => $get('source') !== 'event'),
+                Select::make('event_id')
+                    ->label('Event')
+                    ->options(fn (): array => Event::query()->latest('starts_at')->limit(50)->get()
+                        ->mapWithKeys(fn (Event $event): array => [$event->id => $event->title.' ('.$event->starts_at->timezone('Asia/Jakarta')->format('d M Y').')'])->all())
+                    ->searchable()
+                    ->visible(fn (Get $get): bool => $get('source') === 'event')
+                    ->required(fn (Get $get): bool => $get('source') === 'event'),
+                Toggle::make('attended_only')
+                    ->label('Hanya yang ditandai hadir')
+                    ->visible(fn (Get $get): bool => $get('source') === 'event'),
+                TextInput::make('amount')->label('Diamond per akun')->integer()->minValue(0)->maxValue((int) config('coins.admin_gift.max_per_user', 10000))->default(0),
+                TextInput::make('pro_days')->label('Hari Pro per akun')->helperText('0 = tanpa Pro. Menyambung dari tanggal Pro berakhir.')->integer()->minValue(0)->maxValue(3650)->default(0),
+                self::limitedField(),
+                Toggle::make('queue_missing')
+                    ->label('Simpan untuk email yang belum punya akun (masuk otomatis saat mereka daftar)')
+                    ->default(true)
+                    ->visible(fn (Get $get): bool => $get('source') !== 'event'),
                 self::reasonField(),
             ])
             ->action(function (array $data): void {
-                ['found' => $users, 'missing' => $missing] = self::usersFromEmails((string) $data['emails']);
+                $missing = [];
 
-                if ($users->isEmpty()) {
-                    Notification::make()->title('Tidak ada akun yang cocok dengan email itu.')->warning()->send();
+                if (($data['source'] ?? 'emails') === 'event') {
+                    $users = User::query()->whereIn('id', EventRegistration::query()
+                        ->where('event_id', (int) $data['event_id'])
+                        ->whereIn('status', ($data['attended_only'] ?? false)
+                            ? [EventRegistrationStatus::Attended]
+                            : [EventRegistrationStatus::Registered, EventRegistrationStatus::Attended])
+                        ->select('user_id'))->get();
+                } else {
+                    ['found' => $users, 'missing' => $missing] = self::usersFromEmails((string) $data['emails']);
+                }
+
+                if ($users->isEmpty() && ($missing === [] || ! ($data['queue_missing'] ?? true))) {
+                    Notification::make()->title('Tidak ada akun yang cocok.')->warning()->send();
 
                     return;
                 }
 
                 try {
-                    $sent = app(AdminGrantServiceInterface::class)->sendDiamond(self::admin(), $users, (int) $data['amount'], (string) $data['reason']);
-                    $notice = Notification::make()->title(number_format((int) $data['amount'], 0, ',', '.')." Diamond terkirim ke {$sent} akun.")->success();
-                    if ($missing !== []) {
+                    $result = app(AdminGrantServiceInterface::class)->blast(
+                        self::admin(),
+                        $users,
+                        $missing,
+                        (int) ($data['amount'] ?? 0),
+                        (int) ($data['pro_days'] ?? 0),
+                        (bool) ($data['limited'] ?? false),
+                        (string) $data['reason'],
+                        (bool) ($data['queue_missing'] ?? true),
+                    );
+                    $parts = array_filter([
+                        $result['diamond'] > 0 ? number_format((int) $data['amount'], 0, ',', '.')." Diamond terkirim ke {$result['diamond']} akun" : null,
+                        $result['pro'] > 0 ? "Pro {$data['pro_days']} hari ke {$result['pro']} akun" : null,
+                        $result['queued'] > 0 ? "{$result['queued']} email disimpan sampai mendaftar" : null,
+                    ]);
+                    $notice = Notification::make()->title(implode('. ', $parts).'.')->success();
+                    if ($missing !== [] && ! ($data['queue_missing'] ?? true)) {
                         $notice->body('Tidak ditemukan: '.implode(', ', $missing))->persistent();
                     }
                     $notice->send();

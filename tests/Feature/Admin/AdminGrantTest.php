@@ -1,13 +1,21 @@
 <?php
 
 use App\Contracts\AdminGrantServiceInterface;
+use App\Contracts\EntitlementServiceInterface;
 use App\Enums\AdminRole;
+use App\Enums\EventRegistrationStatus;
+use App\Filament\Resources\Users\Pages\ListUsers;
+use App\Filament\Resources\Users\Tables\UsersTable;
 use App\Models\AdminGrant;
 use App\Models\CoinTransaction;
+use App\Models\Event;
+use App\Models\EventRegistration;
+use App\Models\PendingGrant;
 use App\Models\Subscription;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
 
 beforeEach(function () {
     $this->seed(RoleSeeder::class);
@@ -91,8 +99,8 @@ test('an admin sends Diamond to many accounts by pasting emails, unknown emails 
     $first = User::factory()->create(['email' => 'andi@example.com']);
     $second = User::factory()->create(['email' => 'siti@example.com']);
 
-    \Livewire\Livewire::actingAs($admin)
-        ->test(\App\Filament\Resources\Users\Pages\ListUsers::class)
+    Livewire::actingAs($admin)
+        ->test(ListUsers::class)
         ->callAction('sendDiamondByEmail', [
             'emails' => "ANDI@example.com, siti@example.com\nandi@example.com\nnobody@example.com",
             'amount' => 25,
@@ -102,5 +110,42 @@ test('an admin sends Diamond to many accounts by pasting emails, unknown emails 
 
     expect($first->fresh()->coin_balance)->toBe(25)
         ->and($second->fresh()->coin_balance)->toBe(25)
-        ->and(\App\Filament\Resources\Users\Tables\UsersTable::usersFromEmails('x nobody@example.com')['missing'])->toBe(['x', 'nobody@example.com']);
+        ->and(UsersTable::usersFromEmails('x nobody@example.com')['missing'])->toBe(['x', 'nobody@example.com']);
+});
+
+test('a gift blast gives Pro and Diamond to the registrants of an event', function () {
+    // Keputusan Farhan 2026-12-09: hadiah karena ikut webinar/aktif event.
+    $admin = grantAdmin();
+    $event = Event::factory()->create();
+    $came = User::factory()->create();
+    $registered = User::factory()->create();
+    $outsider = User::factory()->create();
+    EventRegistration::query()->create(['event_id' => $event->id, 'user_id' => $came->id, 'status' => EventRegistrationStatus::Attended]);
+    EventRegistration::query()->create(['event_id' => $event->id, 'user_id' => $registered->id, 'status' => EventRegistrationStatus::Registered]);
+
+    Livewire::actingAs($admin)
+        ->test(ListUsers::class)
+        ->callAction('sendDiamondByEmail', [
+            'source' => 'event',
+            'event_id' => $event->id,
+            'attended_only' => true,
+            'amount' => 10,
+            'pro_days' => 7,
+            'reason' => 'Hadiah hadir webinar',
+        ])
+        ->assertHasNoActionErrors();
+
+    expect($came->fresh()->coin_balance)->toBe(10)
+        ->and(app(EntitlementServiceInterface::class)->isPro($came->fresh()))->toBeTrue()
+        ->and($registered->fresh()->coin_balance)->toBe(0)
+        ->and($outsider->fresh()->coin_balance)->toBe(0);
+});
+
+test('a gift blast queues emails without an account until they sign up', function () {
+    $admin = grantAdmin();
+
+    $result = app(AdminGrantServiceInterface::class)->blast($admin, [], ['baru@example.com', 'bukan-email'], 15, 0, false, 'Hadiah webinar');
+
+    expect($result['queued'])->toBe(1)
+        ->and(PendingGrant::query()->where('email', 'baru@example.com')->value('diamond'))->toBe(15);
 });

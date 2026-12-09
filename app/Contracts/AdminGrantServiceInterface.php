@@ -69,4 +69,23 @@ interface AdminGrantServiceInterface
      * @throws ValidationException When the admin may not grant, or the input is invalid.
      */
     public function sendDiamond(User $admin, iterable $users, int $amount, string $reason): int;
+
+    /**
+     * Gift blast (keputusan Farhan 2026-12-09: "hadiah karena ikut webinar/aktif event"): the same Diamond and/or Pro
+     * days to every account found, and, when $queue_missing, a pending grant for each email without an account yet
+     * (applied once that email signs up and is verified). Every grant is logged like a single one.
+     *
+     * @param  User  $admin  Admin doing it.
+     * @param  iterable<User>  $users  Accounts receiving the gift.
+     * @param  list<string>  $missing_emails  Emails without an account (lowercase).
+     * @param  int  $diamond  Diamond per account (0 = none).
+     * @param  int  $pro_days  Pro days per account (0 = none).
+     * @param  bool  $limited  Pro Terbatas instead of full Pro.
+     * @param  string  $reason  Why (kept in the audit log).
+     * @param  bool  $queue_missing  Queue the missing emails in pending_grants.
+     * @return array{diamond: int, pro: int, queued: int} Accounts that got Diamond, got Pro, and emails queued.
+     *
+     * @throws ValidationException When the admin may not grant, or nothing would be given.
+     */
+    public function blast(User $admin, iterable $users, array $missing_emails, int $diamond, int $pro_days, bool $limited, string $reason, bool $queue_missing = true): array;
 }
