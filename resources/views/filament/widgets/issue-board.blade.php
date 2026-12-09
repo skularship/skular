@@ -1,4 +1,4 @@
-{{-- CEO dashboard "Keluhan & kebutuhan" (App\Filament\Widgets\IssueBoard): two tabs with counts, rows by priority with a count badge, click a row for its detail and admin link. Folded until opened; the heading carries the counts. --}}
+{{-- CEO dashboard "Keluhan & kebutuhan" (App\Filament\Widgets\IssueBoard): two tabs with counts, rows by priority with a count badge, click a row for its detail, admin link and the suggested fix (App\Support\IssuePlaybook, revisi 2026-12-09). Folded until opened; the heading carries the counts. --}}
 @php
     $high = count(array_filter($issues['keluhan'], fn (array $item): bool => ($item['severity'] ?? '') === 'tinggi'));
     $heading = 'Keluhan & kebutuhan · '.count($issues['keluhan']).' keluhan'.($high > 0 ? ' ('.$high.' prioritas tinggi)' : '').' · '.count($issues['kebutuhan']).' kebutuhan';
@@ -18,6 +18,7 @@
         .ski2-detail { padding: 0 .9rem .75rem 2.3rem; font-size: .8rem; color: #3f3f46; }
         .ski2-detail a { color: #2f6fde; font-weight: 600; }
         .ski2-note { font-size: .75rem; color: #71717a; }
+        .ski2-fix { margin-top: .5rem; padding: .55rem .7rem; border-radius: .6rem; background: #ecfdf5; color: #065f46; }
     </style>
 
     <x-filament::section :heading="$heading" collapsible collapsed data-test="issue-board">
@@ -45,6 +46,13 @@
                                 @if (! empty($item['link']))
                                     · <a href="{{ $item['link'] }}">Buka</a>
                                 @endif
+                                @php $fix = \App\Support\IssuePlaybook::for($item); @endphp
+                                <div class="ski2-fix" data-test="issue-fix">
+                                    <b>Saran solusi:</b> {{ $fix['action'] }}
+                                    @if ($fix['link'] !== null)
+                                        <a href="{{ $fix['link'] }}">{{ $fix['label'] }} →</a>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     @empty

@@ -13,7 +13,8 @@ use Illuminate\Support\Facades\Auth;
  * scholarship info, Live Mentor feedback, low match ratings) and what they need (Live Mentor topics, unpaid
  * checkouts, Diamond requests, most picked scholarships), highest priority and count first, each opening its detail
  * and admin link. Technical items (AI failures) are on the Teknis page. Carries the reminder of the planned AI
- * auto-fix. Super Admin only. Data from CeoDashboardServiceInterface.
+ * auto-fix. Super Admin only. Data from CeoDashboardServiceInterface. Revisi 2026-12-09: shown on Operasional & teknis
+ * (/admin/operasional), each detail with the concrete fix from App\Support\IssuePlaybook.
  */
 class IssueBoard extends Widget
 {

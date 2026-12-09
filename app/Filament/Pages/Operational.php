@@ -12,6 +12,7 @@ use App\Filament\Resources\Notices\NoticeResource;
 use App\Filament\Resources\Scholarships\ScholarshipResource;
 use App\Filament\Resources\Testimonials\TestimonialResource;
 use App\Filament\Resources\TryoutQuestions\TryoutQuestionResource;
+use App\Filament\Widgets\IssueBoard;
 use App\Filament\Widgets\LiveMentorInsights;
 use App\Filament\Widgets\PaymentStats;
 use App\Filament\Widgets\TechHealth;
@@ -96,7 +97,7 @@ class Operational extends BaseDashboard
      */
     public function getWidgets(): array
     {
-        return [TechHealth::class, LiveMentorInsights::class, PaymentStats::class, TryoutPoolHealth::class, UpcomingDeadlines::class];
+        return [TechHealth::class, IssueBoard::class, LiveMentorInsights::class, PaymentStats::class, TryoutPoolHealth::class, UpcomingDeadlines::class];
     }
 
     /**
