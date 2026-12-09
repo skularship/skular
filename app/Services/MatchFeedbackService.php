@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\MatchFeedbackServiceInterface;
 use App\Models\MatchFeedback;
 use App\Models\User;
@@ -21,10 +22,16 @@ class MatchFeedbackService implements MatchFeedbackServiceInterface
             throw new InvalidArgumentException('Unknown match feedback.');
         }
 
+        $scholarship_id = $context === 'beasiswa' ? $scholarship_id : null;
+
         MatchFeedback::query()->updateOrCreate(
-            ['user_id' => $user->id, 'context' => $context, 'scholarship_id' => $context === 'beasiswa' ? $scholarship_id : null],
+            ['user_id' => $user->id, 'context' => $context, 'scholarship_id' => $scholarship_id],
             ['rating' => $rating],
         );
+
+        // Keputusan Farhan 2026-12-09: every feedback about our AI earns 1 Diamond, once per rated place (changing the
+        // rating later does not pay again; the ledger reference is unique).
+        app(EffortRewardServiceInterface::class)->rewardMilestone($user, 'match_feedback', $context.':'.($scholarship_id ?? 0));
     }
 
     /**

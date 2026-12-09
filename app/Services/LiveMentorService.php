@@ -299,10 +299,9 @@ class LiveMentorService implements LiveMentorServiceInterface
             ],
         );
 
-        // A real suggestion (a note of a few words or picked tags) earns a small Diamond once a day.
-        if (mb_strlen($note) >= 15 || array_intersect($tags, $known) !== []) {
-            app(EffortRewardServiceInterface::class)->rewardMilestone($user, 'mentor_feedback', now()->toDateString());
-        }
+        // Keputusan Farhan 2026-12-09: every feedback sent earns 1 Diamond, once per mentor session (the feedback row is
+        // one per session, and the ledger reference is unique, so resending never pays twice).
+        app(EffortRewardServiceInterface::class)->rewardMilestone($user, 'mentor_feedback', Str::limit($session_uuid, 60, ''));
     }
 
     /**

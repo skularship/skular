@@ -403,7 +403,11 @@ class VoucherService implements VoucherServiceInterface
      */
     public function effortScore(User $user): int
     {
-        return CoinTransaction::query()->where('user_id', $user->id)->where('reason', EffortRewardService::REASON)->count();
+        return CoinTransaction::query()->where('user_id', $user->id)->where('reason', EffortRewardService::REASON)
+            // Feedback rewards are thanks, not preparation effort.
+            ->where('reference', 'not like', 'effort:mentor_feedback:%')
+            ->where('reference', 'not like', 'effort:match_feedback:%')
+            ->count();
     }
 
     /**

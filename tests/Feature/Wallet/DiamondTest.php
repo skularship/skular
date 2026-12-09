@@ -3,8 +3,10 @@
 use App\Contracts\CoinServiceInterface;
 use App\Contracts\DiamondShopServiceInterface;
 use App\Contracts\JourneyAiServiceInterface;
+use App\Contracts\MatchFeedbackServiceInterface;
 use App\Contracts\MissionServiceInterface;
 use App\Contracts\PricingServiceInterface;
+use App\Contracts\VoucherServiceInterface;
 use App\Contracts\XpServiceInterface;
 use App\Livewire\Wallet\Badge;
 use App\Livewire\Wallet\Index;
@@ -159,4 +161,16 @@ test('private event and coaching are locked and cannot be bought', function () {
     expect(fn () => app(DiamondShopServiceInterface::class)->redeem($user, 'coaching'))->toThrow(ValidationException::class, 'Segera hadir')
         ->and(fn () => app(DiamondShopServiceInterface::class)->redeem($user, 'private_event'))->toThrow(ValidationException::class);
     expect($user->fresh()->coin_balance)->toBe(5000);
+});
+
+test('rating the AI recommendation earns 1 Diamond once per rated place', function () {
+    // Keputusan Farhan 2026-12-09: every feedback about our AI earns 1 Diamond.
+    $ratings = app(MatchFeedbackServiceInterface::class);
+    $before = (int) $this->mentee->fresh()->coin_balance;
+
+    $ratings->rate($this->mentee, 'rekomendasi', 4);
+    $ratings->rate($this->mentee, 'rekomendasi', 2);
+
+    expect((int) $this->mentee->fresh()->coin_balance)->toBe($before + 1)
+        ->and(app(VoucherServiceInterface::class)->effortScore($this->mentee))->toBe(0);
 });

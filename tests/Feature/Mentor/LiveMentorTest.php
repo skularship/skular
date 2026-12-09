@@ -132,8 +132,8 @@ test('feedback needs an answered session and own tags become hints', function ()
     expect(LiveMentorFeedback::query()->count())->toBe(2)
         ->and(LiveMentorFeedback::query()->first()->tags)->toBe(['terlalu_panjang'])
         ->and($this->mentor->learnedHints($this->user)['own'])->toBe(['Jawab lebih ringkas dari biasanya.'])
-        // Useful feedback earns 1 Diamond once a day (two sessions, one reward).
-        ->and(CoinTransaction::query()->where('user_id', $this->user->id)->where('reference', 'like', 'effort:mentor_feedback:%')->count())->toBe(1);
+        // Keputusan Farhan 2026-12-09: every feedback earns 1 Diamond (two sessions, two rewards).
+        ->and(CoinTransaction::query()->where('user_id', $this->user->id)->where('reference', 'like', 'effort:mentor_feedback:%')->count())->toBe(2);
 });
 
 test('the Pembahasan context holds the key of the question in view only for Pro', function () {

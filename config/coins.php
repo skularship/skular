@@ -127,8 +127,10 @@ return [
             'profile' => ['title' => 'Tuntaskan semua langkah Kenali Diri', 'diamond' => 25, 'url' => '/kenali-diri'],
             'submitted' => ['title' => 'Kirim pendaftaran beasiswa dan catat buktinya', 'diamond' => 10, 'url' => '/dashboard'],
             'stage' => ['title' => 'Catat hasil tiap tahap seleksi', 'diamond' => 5, 'url' => '/dashboard'],
-            // Revisi 2026-12-06 malam (Farhan): useful feedback to the AI mentor, once a day (note or tags required).
-            'mentor_feedback' => ['title' => 'Kasih masukan ke Mentor AI (sekali sehari)', 'diamond' => 1],
+            // Keputusan Farhan 2026-12-09: 1 Diamond for every feedback about our AI (once per mentor session, once per
+            // rated recommendation). Not counted as effort for the voucher tiers (VoucherService::effortScore()).
+            'mentor_feedback' => ['title' => 'Kasih masukan ke Mentor AI', 'diamond' => 1],
+            'match_feedback' => ['title' => 'Nilai rekomendasi beasiswa dari AI', 'diamond' => 1, 'url' => '/scholarships?cocokkan=1#rekomendasi'],
         ],
     ],
 
