@@ -27,6 +27,18 @@ dengan goal Skular**.
 
 ---
 
+## V2.19.0 (2026-12-09)
+- [Insting Farhan "jangan cuma cari dari 1 laman, akurat dan akuntabel"] **50 beasiswa teratas dicek manual**: 42 beasiswa diisi dari situs resmi, booklet/pedoman, lalu dicocokkan dengan pengumuman kampus, pemerintah, dan media (angka dan tanggal dipakai bila resmi atau minimal 2 sumber sepakat). Syarat, berkas, tahapan seleksi, besaran dana, dan sumbernya ditandai *Dicek tim*. 3 baris dilewati karena tidak bisa dipastikan (Tiebymin Academy, Beasiswa Bantuan Belajar Mahasiswa, Beasiswa Bestari).
+  - Goal/Value: objektif 1 (lebih tepat) dan moat data: info beasiswa yang bisa dipertanggungjawabkan, bukan tebakan AI.
+  - Lolos tes ChatGPT? Ya: ChatGPT menjawab dari ingatan tanpa sumber per angka; Skular menunjukkan sumber dan berapa sumber yang sepakat.
+  - Ukur dengan: aduan "Info salah" per beasiswa turun; klik *Situs resmi* dan *Baca booklet* di detail.
+- [Insting Farhan] **Besaran dana di detail beasiswa**: angka pasti, kisaran, atau perkiraan (±), rincian per komponen (per bulan/semester/tahun) dengan sumber dan "N sumber sepakat", chip tahun bila data tahun lalu; tanpa angka = jenis pendanaan saja. Tim bisa mengubah dan mengunci di admin (tab Benefit).
+  - Ukur dengan: beasiswa dengan dana terisi (widget kesehatan data) dan minat pilih beasiswa setelah melihat dana.
+- [Insting Farhan] **Booklet dibaca langsung di halaman**: tombol *Baca booklet* membuka PDF resmi di lembar baca (zoom, unduh) tanpa pindah halaman, dari salinan Skular.
+  - Ukur dengan: `page_views` detail beasiswa vs klik keluar ke situs resmi.
+- [Teknis] **Riset AI multi-sumber**: riset mendalam ikut membaca halaman pembanding dari internet hanya untuk cek silang besaran dana (angka dari pembanding butuh 2 situs sepakat); berkas, tahapan, dan syarat tetap hanya dari sumber resmi. Biaya tambah sekitar USD 0,02 per beasiswa sekali (`AI_RESEARCH_CROSS_CHECK`). Eval AI punya kasus baru "dana persis".
+- [Bug] Lembar baca PDF (Try Out teori dan booklet) tidak lagi error saat ditutup (pdf.js 6).
+
 ## V2.18.0 (2026-12-09)
 - [Feedback Farhan, Bug HP] **Kartu beasiswa di Daftar tidak berganti sendiri**: geser vertikal di kartu dihapus (ikut terbaca saat scroll di HP); ganti beasiswa hanya lewat tombol panah dan kartu yang mengintip. Setelah ganti kartu, lembar langkah tidak lagi terbuka sendiri.
   - Goal/Value: objektif 1-2, mulus dan tanpa kejutan di HP.

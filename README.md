@@ -252,7 +252,7 @@ php artisan shield:generate --all --panel=admin
 php artisan db:seed --class=RoleSeeder
 ```
 
-Scheduler dibutuhkan (`php artisan schedule:run` tiap menit) untuk task di `routes/console.php`, termasuk `tryout:close-expired` (tiap menit) dan `iq:close-expired` (tiap 5 menit). Impor bank soal Try Out dari CLI: `php artisan tryout:import bank.json --dry-run`; bank soal Tes IQ: `php artisan iq:import database/data/iq/bank-soal-v0.1.json --dry-run` (soal Visuospasial tersimpan nonaktif sampai gambar + teks alternatif diunggah di admin). Bila PHPStan kehabisan memori di mesin lokal, jalankan `vendor/bin/phpstan analyse --memory-limit=2G`.
+Scheduler dibutuhkan (`php artisan schedule:run` tiap menit) untuk task di `routes/console.php`, termasuk `tryout:close-expired` (tiap menit) dan `iq:close-expired` (tiap 5 menit). Impor bank soal Try Out dari CLI: `php artisan tryout:import bank.json --dry-run`; bank soal Tes IQ: `php artisan iq:import database/data/iq/bank-soal-v0.1.json --dry-run` (soal Visuospasial tersimpan nonaktif sampai gambar + teks alternatif diunggah di admin). Bila PHPStan kehabisan memori di mesin lokal, jalankan `vendor/bin/phpstan analyse --memory-limit=2G`. Data beasiswa yang dicek manual tim (besaran dana, berkas, tahapan, sumber) ada di `database/data/scholarships/curated.json` dan dipasang otomatis oleh migration; pasang ulang dengan `php artisan scholarships:apply-curated --apply` (tanpa `--apply` = pratinjau, `--only=slug` untuk satu beasiswa, `--force` untuk mengganti checklist buatan tim). Riset AI mendalam (`scholarships:research`) juga mencari halaman pembanding di internet untuk cek silang besaran dana (`AI_RESEARCH_CROSS_CHECK`, default aktif).
 
 ---
 
