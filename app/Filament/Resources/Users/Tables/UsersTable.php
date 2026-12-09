@@ -13,6 +13,7 @@ use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
@@ -25,6 +26,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -298,6 +300,72 @@ class UsersTable
                     Notification::make()->title((string) collect($exception->errors())->flatten()->first())->warning()->send();
                 }
             });
+    }
+
+    /**
+     * Header action: paste a list of emails (comma, space or new line) and send the same Diamond to each account found.
+     * Unknown emails are skipped and named in the notice, so a gift round never fails on one typo.
+     */
+    public static function sendDiamondByEmailAction(): Action
+    {
+        return Action::make('sendDiamondByEmail')
+            ->label('Kirim Diamond ke banyak akun')
+            ->icon(Heroicon::OutlinedGift)
+            ->visible(fn (): bool => self::canGrant())
+            ->modalHeading('Kirim Diamond ke banyak akun')
+            ->modalDescription('Tempel email penerima. Tiap akun dapat jumlah yang sama, sekali per kiriman.')
+            ->schema([
+                Textarea::make('emails')
+                    ->label('Email penerima')
+                    ->placeholder("andi@gmail.com\nsiti@gmail.com")
+                    ->helperText('Pisahkan dengan baris baru, koma, atau spasi.')
+                    ->rows(6)
+                    ->required(),
+                TextInput::make('amount')->label('Diamond per akun')->integer()->minValue(1)->maxValue((int) config('coins.admin_gift.max_per_user', 10000))->required(),
+                self::reasonField(),
+            ])
+            ->action(function (array $data): void {
+                ['found' => $users, 'missing' => $missing] = self::usersFromEmails((string) $data['emails']);
+
+                if ($users->isEmpty()) {
+                    Notification::make()->title('Tidak ada akun yang cocok dengan email itu.')->warning()->send();
+
+                    return;
+                }
+
+                try {
+                    $sent = app(AdminGrantServiceInterface::class)->sendDiamond(self::admin(), $users, (int) $data['amount'], (string) $data['reason']);
+                    $notice = Notification::make()->title(number_format((int) $data['amount'], 0, ',', '.')." Diamond terkirim ke {$sent} akun.")->success();
+                    if ($missing !== []) {
+                        $notice->body('Tidak ditemukan: '.implode(', ', $missing))->persistent();
+                    }
+                    $notice->send();
+                } catch (ValidationException $exception) {
+                    Notification::make()->title((string) collect($exception->errors())->flatten()->first())->warning()->send();
+                }
+            });
+    }
+
+    /**
+     * Split pasted text into unique emails and look up their accounts (case-insensitive).
+     *
+     * @return array{found: Collection<int, User>, missing: list<string>}
+     */
+    public static function usersFromEmails(string $text): array
+    {
+        $emails = collect(preg_split('/[\s,;]+/', mb_strtolower($text)) ?: [])
+            ->map(fn (string $email): string => trim($email, " \t\n\r\0\x0B<>\"'"))
+            ->filter()
+            ->unique()
+            ->values();
+
+        $found = User::query()->whereIn(DB::raw('LOWER(email)'), $emails->all())->get();
+        $known = $found->map(fn (User $user): string => mb_strtolower($user->email))->all();
+
+        return [
+            'found' => $found,
+            'missing' => $emails->reject(fn (string $email): bool => in_array($email, $known, true))->values()->all(),
+        ];
     }
 
     /**
