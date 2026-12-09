@@ -46,4 +46,20 @@ interface ScholarshipBookletServiceInterface
      * are still unknown.
      */
     public function needsHelp(Scholarship $scholarship): bool;
+
+    /**
+     * Booklets and official files a mentee can read on the detail page without leaving it (permintaan Farhan
+     * 2026-12-09): the PDFs in the research files plus the stored booklets the official site or the internet search
+     * gave (never a mentee upload). Each has a stable key for viewable().
+     *
+     * @return list<array{key: string, title: string, kind: string, year: int|null, url: string|null}>
+     */
+    public function viewable(Scholarship $scholarship): array;
+
+    /**
+     * Local path of the PDF behind a viewable() key, downloading and keeping a copy of an official file the first time
+     * (public addresses only, PDF only, at most the booklet size limit). Null when the key is unknown or the file
+     * cannot be fetched.
+     */
+    public function viewablePath(Scholarship $scholarship, string $key): ?string;
 }

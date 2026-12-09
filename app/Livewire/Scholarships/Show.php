@@ -358,6 +358,10 @@ class Show extends Component
             'can_refresh' => $research->canRefresh($this->scholarship, $user),
             // Keputusan Farhan 2026-12-08 malam: no booklet found, so mentees can upload last year's.
             'needs_booklet' => app(ScholarshipBookletServiceInterface::class)->needsHelp($this->scholarship),
+            // Permintaan Farhan 2026-12-09: booklets and official PDFs open in the page's own viewer.
+            'viewable_files' => app(ScholarshipBookletServiceInterface::class)->viewable($this->scholarship),
+            'funding' => $this->scholarship->fundingHeadline(),
+            'funding_items' => $this->scholarship->fundingItems(),
             'next_refresh' => $next_refresh === null ? null : CarbonImmutable::instance($next_refresh),
             'steps_pending' => $application?->documents_confirmed_at !== null && $analysis->isPending($this->scholarship),
             'can_match' => $user->hasCompletedProfile(),

@@ -136,7 +136,8 @@ const tryoutPdfViewer = (config) => {
     destroy() {
         window.removeEventListener('keydown', this.blockShortcuts, true);
         observer?.disconnect();
-        pdf?.destroy();
+        // pdf.js 6 frees a document through its loading task (the document itself has no destroy()).
+        pdf?.loadingTask?.destroy();
     },
 
     /**

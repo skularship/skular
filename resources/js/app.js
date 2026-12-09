@@ -18,6 +18,8 @@ import './behavior';
 
 // Read-only Try Out theory PDF viewer (Alpine "tryoutPdfViewer"); pdf.js itself is loaded lazily.
 import './pdf-viewer';
+// In-page booklet viewer on the scholarship detail page (Alpine "bookletViewer"); pdf.js loads on first open.
+import './booklet-viewer';
 
 // Try Out Speaking recorder: live transcription in the browser (Alpine "tryoutSpeechRecorder").
 import './speech-recorder';

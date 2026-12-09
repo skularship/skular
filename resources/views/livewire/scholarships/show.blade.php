@@ -17,7 +17,7 @@
     $total_days = ($scholarship->opening_date && $scholarship->closing_date) ? max(1, (int) $scholarship->opening_date->diffInDays($scholarship->closing_date)) : null;
     $time_left = ($total_days !== null && $days !== null) ? (int) round(min(1, $days / $total_days) * 100) : null;
     $tiles = array_filter([
-        ['icon' => 'banknotes', 'label' => __('Pendanaan'), 'value' => $scholarship->funding_type?->label(), 'tone' => 'leaf'],
+        ['icon' => 'banknotes', 'label' => __('Pendanaan'), 'value' => $funding['amount'] ?? $scholarship->funding_type?->label(), 'tone' => 'leaf'],
         ['icon' => 'academic-cap', 'label' => __('Jenjang'), 'value' => $scholarship->level->label(), 'tone' => 'ocean'],
         ['icon' => 'globe-alt', 'label' => __('Cakupan'), 'value' => $scholarship->scope?->isStudyDestination() ? $scholarship->scope->label() : null, 'tone' => 'mist'],
         ['icon' => 'map-pin', 'label' => __('Lokasi'), 'value' => $scholarship->location, 'tone' => 'dawn'],
@@ -127,6 +127,14 @@
                         {{ __('Masukkan ke Pilihanku') }}
                     </x-actions.button>
                     <span class="text-xs text-white/80">{{ __('Sisa :count slot pilihan.', ['count' => $remaining_slots]) }}</span>
+                @endif
+
+                @if ($viewable_files !== [])
+                    {{-- Permintaan Farhan 2026-12-09: the booklet opens on this page (viewer sheet below). --}}
+                    <button type="button" x-data x-on:click="$dispatch('booklet-open', @js(['url' => route('scholarships.file', [$scholarship, $viewable_files[0]['key']]), 'title' => $viewable_files[0]['title'], 'source' => $viewable_files[0]['url']]))" data-sfx="select" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 font-display text-sm font-extrabold text-brand-ink transition hover:bg-white/90" data-test="read-booklet">
+                        <x-icons.app-icon name="book-open" class="size-4" />
+                        {{ __('Baca booklet') }}
+                    </button>
                 @endif
 
                 @if (filled($scholarship->link))
@@ -246,6 +254,76 @@
         </section>
     @endif
 
+
+    {{-- Besaran dana (permintaan Farhan 2026-12-09): the exact total, a range or an estimate when known, else only the
+         funding type; each item with its source and how many independent sites state the amount. --}}
+    @if ($funding !== null || $funding_items !== [])
+        @php
+            $funding_kind = [
+                'exact' => __('Angka pasti'),
+                'range' => __('Kisaran'),
+                'around' => __('Perkiraan'),
+                'item' => __('Komponen utama'),
+            ][$funding['kind'] ?? ''] ?? null;
+            $funding_old = ($funding['year'] ?? null) !== null && $funding['year'] < now()->year;
+        @endphp
+        <x-ui.card id="besaran-dana" class="flex scroll-mt-24 flex-col gap-4" data-test="funding-card">
+            <div class="flex flex-wrap items-center gap-3">
+                <x-ui.icon-badge icon="banknotes" tone="leaf" />
+                <h2 class="text-lg font-black text-brand-ink">{{ __('Besaran dana') }}</h2>
+                @if (($funding['year'] ?? null) !== null)
+                    <span @class(['rounded-full px-2.5 py-0.5 font-display text-xs font-extrabold', 'bg-honey-soft text-honey-ink' => $funding_old, 'bg-leaf-soft text-leaf-ink' => ! $funding_old]) data-test="funding-year">
+                        {{ $funding_old ? __('Data :year', ['year' => $funding['year']]) : $funding['year'] }}
+                    </span>
+                @endif
+            </div>
+
+            <div class="flex flex-col gap-1">
+                @if (filled($funding['amount'] ?? null))
+                    <p class="num font-display text-3xl font-black text-brand-ink sm:text-4xl" data-test="funding-amount">{{ $funding['amount'] }}</p>
+                    <p class="text-sm text-zinc-600">
+                        @if ($funding_kind)
+                            <span class="font-display font-extrabold text-leaf-ink">{{ $funding_kind }}</span>
+                        @endif
+                        @if (filled($funding['basis']))
+                            · {{ $funding['basis'] }}
+                        @endif
+                    </p>
+                @elseif (filled($funding['label'] ?? null))
+                    <p class="font-display text-2xl font-black text-brand-ink" data-test="funding-amount">{{ $funding['label'] }}</p>
+                    <p class="text-sm text-zinc-500">{{ __('Nominal belum diumumkan penyelenggara.') }}</p>
+                @endif
+            </div>
+
+            @if ($funding_items !== [])
+                <ul class="divide-y divide-brand-line rounded-[18px] border-2 border-brand-line bg-white" data-test="funding-items">
+                    @foreach ($funding_items as $funding_item)
+                        <li class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-4 py-3">
+                            <div class="min-w-0 flex-1">
+                                <p class="font-display text-sm font-extrabold text-brand-ink">{{ $funding_item['label'] }}</p>
+                                @if (filled($funding_item['note']))
+                                    <p class="text-xs text-zinc-500">{{ $funding_item['note'] }}</p>
+                                @endif
+                            </div>
+                            <div class="flex shrink-0 flex-col items-end gap-1">
+                                @if (filled($funding_item['value']))
+                                    <p class="num font-display text-sm font-black text-leaf-ink">{{ $funding_item['value'] }}</p>
+                                @endif
+                                @if (filled($funding_item['source_url']))
+                                    <a href="{{ $funding_item['source_url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-teal-deep underline" data-test="funding-source">
+                                        {{ $funding_item['confirmations'] >= 2 ? __(':count sumber sepakat', ['count' => $funding_item['confirmations']]) : __('Sumber') }}
+                                        <x-icons.app-icon name="arrow-up-right" class="size-3" />
+                                    </a>
+                                @endif
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
+            <p class="text-xs text-zinc-500">{{ __('Cek ulang angka di situs resmi sebelum daftar.') }}</p>
+        </x-ui.card>
+    @endif
 
     {{-- Tahapan seleksi: special steps; a scholarship still being studied says when they appear. --}}
     @if ($scholarship->steps->isNotEmpty())
@@ -581,17 +659,42 @@
             {{-- Official files: the AI only keeps links that were really on the official page. --}}
             <div class="flex flex-col gap-2" data-test="official-files">
                 <p class="sk-label">{{ __('File resmi') }}</p>
-                @if ($research_files !== [])
+                @php
+                    $viewable_urls = collect($viewable_files)->pluck('key', 'url')->filter(fn ($key, $url): bool => filled($url))->all();
+                    $stored_booklets = collect($viewable_files)->filter(fn (array $file): bool => str_starts_with($file['key'], 'b') && ! collect($research_files)->pluck('url')->contains($file['url']))->values();
+                @endphp
+                @if ($research_files !== [] || $stored_booklets->isNotEmpty())
                     <div class="grid gap-2 sm:grid-cols-2">
-                        @foreach ($research_files as $file)
-                            <a href="{{ $file['url'] }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 rounded-[18px] border-2 border-brand-line bg-white p-3 transition hover:-translate-y-0.5 hover:border-brand-teal/40" data-test="official-file">
-                                <span class="sk-grad-coral grid size-11 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="document-text" class="size-6" /></span>
+                        @foreach ($stored_booklets as $booklet_file)
+                            <button type="button" x-data x-on:click="$dispatch('booklet-open', @js(['url' => route('scholarships.file', [$scholarship, $booklet_file['key']]), 'title' => $booklet_file['title'], 'source' => $booklet_file['url']]))" data-sfx="select" class="group flex items-center gap-3 rounded-[18px] border-2 border-brand-line bg-white p-3 text-start transition hover:-translate-y-0.5 hover:border-brand-teal/40" data-test="official-file">
+                                <span class="sk-grad-coral grid size-11 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="book-open" class="size-6" /></span>
                                 <span class="min-w-0 flex-1">
-                                    <span class="block truncate font-display text-sm font-extrabold text-brand-ink">{{ $file['title'] }}</span>
-                                    <span class="text-xs text-zinc-500">{{ ucfirst($file['kind']) }} · {{ __('dari situs resmi') }}</span>
+                                    <span class="block truncate font-display text-sm font-extrabold text-brand-ink">{{ $booklet_file['title'] }}</span>
+                                    <span class="text-xs text-zinc-500">{{ __('Booklet') }}@if ($booklet_file['year']) · {{ $booklet_file['year'] }}@endif · {{ __('baca di sini') }}</span>
                                 </span>
-                                <x-icons.app-icon name="arrow-up-right" class="size-4 text-zinc-400 group-hover:text-brand-teal-deep" />
-                            </a>
+                                <x-icons.app-icon name="eye" class="size-4 text-zinc-400 group-hover:text-brand-teal-deep" />
+                            </button>
+                        @endforeach
+                        @foreach ($research_files as $file)
+                            @if (isset($viewable_urls[$file['url']]))
+                                <button type="button" x-data x-on:click="$dispatch('booklet-open', @js(['url' => route('scholarships.file', [$scholarship, $viewable_urls[$file['url']]]), 'title' => $file['title'], 'source' => $file['url']]))" data-sfx="select" class="group flex items-center gap-3 rounded-[18px] border-2 border-brand-line bg-white p-3 text-start transition hover:-translate-y-0.5 hover:border-brand-teal/40" data-test="official-file">
+                                    <span class="sk-grad-coral grid size-11 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="book-open" class="size-6" /></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate font-display text-sm font-extrabold text-brand-ink">{{ $file['title'] }}</span>
+                                        <span class="text-xs text-zinc-500">{{ ucfirst($file['kind']) }} · {{ __('baca di sini') }}</span>
+                                    </span>
+                                    <x-icons.app-icon name="eye" class="size-4 text-zinc-400 group-hover:text-brand-teal-deep" />
+                                </button>
+                            @else
+                                <a href="{{ $file['url'] }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 rounded-[18px] border-2 border-brand-line bg-white p-3 transition hover:-translate-y-0.5 hover:border-brand-teal/40" data-test="official-file">
+                                    <span class="sk-grad-coral grid size-11 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="document-text" class="size-6" /></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate font-display text-sm font-extrabold text-brand-ink">{{ $file['title'] }}</span>
+                                        <span class="text-xs text-zinc-500">{{ ucfirst($file['kind']) }} · {{ __('dari situs resmi') }}</span>
+                                    </span>
+                                    <x-icons.app-icon name="arrow-up-right" class="size-4 text-zinc-400 group-hover:text-brand-teal-deep" />
+                                </a>
+                            @endif
                         @endforeach
                     </div>
                 @else
@@ -752,4 +855,40 @@
             </div>
         </form>
     </x-overlay.modal>
+
+    {{-- Booklet viewer sheet (permintaan Farhan 2026-12-09, resources/js/booklet-viewer.js): opens on this page from any
+         "Baca booklet" / file button; wire:ignore keeps the drawn pages when Livewire re-renders the page. --}}
+    <div wire:ignore x-data="bookletViewer" x-on:booklet-open.window="open($event.detail.url, $event.detail.title, $event.detail.source)" data-test="booklet-viewer">
+        <template x-teleport="body">
+            <div x-cloak x-show="shown" x-transition.opacity class="fixed inset-0 z-[90] flex items-stretch justify-center bg-brand-ink/70 sm:p-4" x-on:click.self="close()" role="dialog" aria-modal="true" :aria-label="title">
+                <div class="flex h-full w-full max-w-4xl flex-col overflow-hidden bg-white sm:rounded-[22px]">
+                    <div class="flex items-center gap-2 border-b border-brand-line px-3 py-2.5 sm:px-4">
+                        <x-icons.app-icon name="book-open" class="size-5 shrink-0 text-brand-teal-deep" />
+                        <p class="min-w-0 flex-1 truncate font-display text-sm font-extrabold text-brand-ink" x-text="title"></p>
+                        <span x-show="status === 'ready'" class="num hidden shrink-0 font-display text-xs font-bold text-zinc-500 sm:inline" x-text="current + ' / ' + pages"></span>
+                        <button type="button" x-show="status === 'ready'" x-on:click="setZoom(-0.2)" class="grid size-8 place-items-center rounded-lg text-brand-ink hover:bg-zinc-100" aria-label="{{ __('Perkecil') }}"><x-icons.app-icon name="minus" class="size-4" /></button>
+                        <button type="button" x-show="status === 'ready'" x-on:click="setZoom(0.2)" class="grid size-8 place-items-center rounded-lg text-brand-ink hover:bg-zinc-100" aria-label="{{ __('Perbesar') }}"><x-icons.app-icon name="plus" class="size-4" /></button>
+                        <a x-show="status === 'ready'" :href="download" download class="grid size-8 place-items-center rounded-lg text-brand-ink hover:bg-zinc-100" aria-label="{{ __('Unduh') }}"><x-icons.app-icon name="arrow-down-tray" class="size-4" /></a>
+                        <button type="button" x-on:click="close()" data-sfx="back" class="grid size-8 place-items-center rounded-lg text-brand-ink hover:bg-zinc-100" aria-label="{{ __('Tutup') }}" data-test="booklet-close"><x-icons.app-icon name="x-mark" class="size-5" /></button>
+                    </div>
+                    <div x-ref="scroller" class="flex-1 overflow-y-auto bg-zinc-100 p-2 sm:p-4">
+                        <div x-show="status === 'loading'" class="grid h-full place-items-center">
+                            <p class="font-display text-sm font-bold text-zinc-500">{{ __('Membuka booklet...') }}</p>
+                        </div>
+                        <div x-show="status === 'error'" class="grid h-full place-items-center p-6 text-center">
+                            <div class="flex flex-col items-center gap-3">
+                                <p class="font-display text-sm font-bold text-zinc-600">{{ __('Booklet belum bisa dibuka di sini.') }}</p>
+                                <a x-show="source" :href="source" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-display text-sm font-extrabold text-brand-teal-deep underline">{{ __('Buka di situs resmi') }}<x-icons.app-icon name="arrow-up-right" class="size-4" /></a>
+                            </div>
+                        </div>
+                        <div x-show="status === 'ready'" class="flex flex-col gap-3">
+                            <template x-for="number in pages" :key="number">
+                                <div :data-page="number" class="min-h-[70vh] w-full"></div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
 </div>

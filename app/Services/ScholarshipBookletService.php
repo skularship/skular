@@ -209,6 +209,104 @@ class ScholarshipBookletService implements ScholarshipBookletServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function viewable(Scholarship $scholarship): array
+    {
+        $files = [];
+        $seen = [];
+
+        foreach ($scholarship->research_files ?? [] as $file) {
+            $url = is_array($file) && is_string($file['url'] ?? null) ? $file['url'] : '';
+
+            if (! $this->looksLikePdf($url) || isset($seen[$url])) {
+                continue;
+            }
+
+            $seen[$url] = true;
+            $files[] = [
+                'key' => 'f'.substr(md5($url), 0, 12),
+                'title' => (string) ($file['title'] ?? 'File resmi'),
+                'kind' => (string) ($file['kind'] ?? 'booklet'),
+                'year' => $this->year((string) ($file['title'] ?? '').' '.$url),
+                'url' => $url,
+            ];
+        }
+
+        // Mentee uploads stay out: only what the official site or the checked internet search gave is shown to others.
+        $booklets = ScholarshipBooklet::query()
+            ->where('scholarship_id', $scholarship->id)
+            ->where('status', ScholarshipBooklet::STATUS_READY)
+            ->whereIn('source', [ScholarshipBooklet::SOURCE_OFFICIAL, ScholarshipBooklet::SOURCE_WEB])
+            ->orderByDesc('year')
+            ->orderByDesc('id')
+            ->get();
+
+        foreach ($booklets as $booklet) {
+            if ($booklet->url !== null && isset($seen[$booklet->url])) {
+                continue;
+            }
+
+            $files[] = [
+                'key' => 'b'.$booklet->id,
+                'title' => $booklet->original_name !== null && $booklet->original_name !== '' ? $booklet->original_name : 'Booklet '.($booklet->year ?? ''),
+                'kind' => 'booklet',
+                'year' => $booklet->year,
+                'url' => $booklet->url,
+            ];
+        }
+
+        return $files;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function viewablePath(Scholarship $scholarship, string $key): ?string
+    {
+        $disk = Storage::disk('local');
+
+        if (preg_match('/^b(\d+)$/', $key, $match) === 1) {
+            $booklet = ScholarshipBooklet::query()
+                ->whereKey((int) $match[1])
+                ->where('scholarship_id', $scholarship->id)
+                ->where('status', ScholarshipBooklet::STATUS_READY)
+                ->whereIn('source', [ScholarshipBooklet::SOURCE_OFFICIAL, ScholarshipBooklet::SOURCE_WEB])
+                ->first();
+
+            return $booklet !== null && $booklet->path !== null && $disk->exists($booklet->path) ? $disk->path($booklet->path) : null;
+        }
+
+        $file = collect($this->viewable($scholarship))->firstWhere('key', $key);
+
+        if ($file === null || $file['url'] === null || ! str_starts_with($key, 'f')) {
+            return null;
+        }
+
+        $copy = 'booklets/'.$scholarship->id.'/files/'.$key.'.pdf';
+
+        if (! $disk->exists($copy)) {
+            $bytes = $this->download($file['url']);
+
+            if ($bytes === null) {
+                return null;
+            }
+
+            $disk->put($copy, $bytes);
+        }
+
+        return $disk->path($copy);
+    }
+
+    /**
+     * Whether an address points at a PDF (by its path), so it can be shown in the viewer.
+     */
+    private function looksLikePdf(string $url): bool
+    {
+        return preg_match('#^https?://#i', $url) === 1 && str_ends_with(mb_strtolower((string) parse_url($url, PHP_URL_PATH)), '.pdf');
+    }
+
+    /**
      * Store a PDF and its text, deciding ready / rejected from whether the text names the scholarship.
      *
      * @param  array<string, mixed>  $attributes

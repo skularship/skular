@@ -10,6 +10,7 @@ use App\Http\Controllers\EventCalendarController;
 use App\Http\Controllers\HealthCheckController;
 use App\Http\Controllers\IqMaterialPdfController;
 use App\Http\Controllers\OfficialLinkController;
+use App\Http\Controllers\ScholarshipFileController;
 use App\Http\Controllers\ScholarshipMediaController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SubmissionProofController;
@@ -163,6 +164,8 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::get('media/beasiswa/{path}', ScholarshipMediaController::class)->where('path', 'scholarship(s|-logos)/[A-Za-z0-9._-]+')->middleware('throttle:600,1')->name('scholarships.media');
         // P1 2026-12-08: "Situs resmi" goes through here so the click is counted (step event official_link).
         Route::get('scholarships/{scholarship}/situs-resmi', OfficialLinkController::class)->middleware('throttle:60,1')->name('scholarships.official');
+        // Permintaan Farhan 2026-12-09: booklets and official PDFs open in the page's own viewer (Skular's copy).
+        Route::get('scholarships/{scholarship}/file/{key}', ScholarshipFileController::class)->where('key', '[fb][a-z0-9]{1,12}')->middleware('throttle:60,1')->name('scholarships.file');
         Route::livewire('scholarships/{scholarship}', ScholarshipShow::class)->name('scholarships.show');
         Route::livewire('cv', CvShow::class)->name('cv.show');
         Route::livewire('bantuan', Help::class)->name('support.index');

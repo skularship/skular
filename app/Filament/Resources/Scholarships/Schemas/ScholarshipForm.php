@@ -149,11 +149,60 @@ class ScholarshipForm
                                     ->placeholder('Contoh: Kuliah gratis + Rp3 jt/bulan')
                                     ->helperText('Tampil di bawah nama beasiswa. Angka atau teks singkat.'),
                                 TextInput::make('benefit_value')
-                                    ->label('Perkiraan total nilai benefit (Rp)')
+                                    ->label('Total nilai benefit (Rp)')
                                     ->integer()
                                     ->minValue(0)
                                     ->maxValue(1000000000000)
-                                    ->helperText('Hanya untuk urutan "Benefit terbesar". Tidak tampil ke mentee. Kosong = diurutkan dari jenis pendanaan.'),
+                                    ->helperText('Dipakai untuk urutan "Benefit terbesar". Tampil ke mentee hanya bila "Ketepatan angka" diisi.'),
+                                // Besaran dana (permintaan Farhan 2026-12-09): the figure mentees see on the detail page.
+                                Section::make('Besaran dana di halaman beasiswa')
+                                    ->description('Angka pasti, rentang, atau perkiraan. Kosong = mentee hanya melihat jenis pendanaan. Riset AI hanya mengisi angka yang kutipannya ketemu di sumber.')
+                                    ->schema([
+                                        TextInput::make('benefit_value_max')
+                                            ->label('Batas atas total (Rp, bila rentang)')
+                                            ->integer()
+                                            ->minValue(0)
+                                            ->maxValue(1000000000000),
+                                        Select::make('funding_precision')
+                                            ->label('Ketepatan angka total')
+                                            ->options(['exact' => 'Angka pasti', 'around' => 'Perkiraan (tampil dengan ±)'])
+                                            ->placeholder('Total tidak ditampilkan'),
+                                        TextInput::make('funding_basis')
+                                            ->label('Dasar total')
+                                            ->maxLength(80)
+                                            ->placeholder('Contoh: per tahun, selama studi'),
+                                        TextInput::make('funding_year')
+                                            ->label('Tahun data')
+                                            ->integer()
+                                            ->minValue(2015)
+                                            ->maxValue(2100),
+                                        Repeater::make('funding_breakdown')
+                                            ->label('Rincian dana')
+                                            ->defaultItems(0)
+                                            ->schema([
+                                                TextInput::make('label')->label('Komponen')->required()->maxLength(80)->placeholder('Biaya hidup'),
+                                                TextInput::make('amount')->label('Jumlah')->integer()->minValue(1)->required(),
+                                                TextInput::make('amount_max')->label('Batas atas (bila rentang)')->integer()->minValue(1),
+                                                Select::make('unit')->label('Per')->options(['bulan' => 'per bulan', 'semester' => 'per semester', 'tahun' => 'per tahun', 'sekali' => 'sekali', 'total' => 'total']),
+                                                TextInput::make('currency')->label('Mata uang')->default('IDR')->maxLength(3)->placeholder('IDR'),
+                                                TextInput::make('source_url')->label('Sumber')->url()->maxLength(500),
+                                                TextInput::make('note')->label('Catatan')->maxLength(120)->columnSpanFull(),
+                                                TextInput::make('confirmations')->label('Jumlah sumber sepakat')->integer()->minValue(1)->default(1),
+                                                Hidden::make('origin')->default('admin'),
+                                            ])
+                                            ->columns(3)
+                                            ->collapsible()
+                                            ->itemLabel(fn (array $state): ?string => $state['label'] ?? null)
+                                            ->addActionLabel('Tambah komponen dana')
+                                            ->columnSpanFull(),
+                                        Select::make('funding_source')
+                                            ->label('Status besaran dana')
+                                            ->options(['ai' => 'Diisi AI (boleh diperbarui riset)', 'admin' => 'Sudah dicek tim (dikunci)'])
+                                            ->placeholder('Belum diisi'),
+                                    ])
+                                    ->columns(2)
+                                    ->collapsed()
+                                    ->columnSpanFull(),
                                 ListRepeater::make(
                                     name: 'key_benefits',
                                     addItemLabel: 'Tambah benefit',

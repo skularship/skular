@@ -15,6 +15,7 @@ use App\Enums\ScholarshipStatus;
 use App\Enums\StudyField;
 use App\Http\Controllers\ScholarshipMediaController;
 use App\Services\ContentCache;
+use App\Support\FundingAmount;
 use Carbon\CarbonImmutable;
 use Database\Factories\ScholarshipFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -73,7 +74,13 @@ use Illuminate\Support\Facades\Storage;
  * @property string|null $video_url Optional material video (YouTube link) shown on "Persiapkan Berkasnya".
  * @property FundingType|null $funding_type Pendanaan (penuh/parsial/tunjangan), apart from the destination in scope.
  * @property string|null $funding_summary Short benefit line on the card, e.g. "Kuliah + Rp3 jt/bulan".
- * @property int|null $benefit_value Rough rupiah value of the whole benefit, only for "Benefit terbesar".
+ * @property int|null $benefit_value Rupiah value of the whole benefit (the lower bound of a range), for the funding headline and "Benefit terbesar".
+ * @property int|null $benefit_value_max Upper bound of the total when only a range is known (permintaan Farhan 2026-12-09).
+ * @property string|null $funding_precision exact | around, null = no trusted total (the headline shows the funding type).
+ * @property string|null $funding_basis What the total covers, e.g. "selama 1 tahun", "per tahun".
+ * @property int|null $funding_year The year the funding figures were published for.
+ * @property array<int, array{label: string, amount: int|null, amount_max?: int|null, unit?: string|null, currency?: string|null, note?: string|null, source_url?: string|null, confirmations?: int|null, origin?: string|null}>|null $funding_breakdown Itemised funding, each with its source and the number of independent sites that state the amount.
+ * @property string|null $funding_source Who wrote the funding detail: ai | admin (admin is never replaced by the AI).
  * @property array<int, string>|null $requirement_tags ScholarshipRequirement values.
  * @property int $requirement_count Cached number of requirements, for "Syarat paling sedikit".
  * @property ScholarshipKnowledge $knowledge_status Admin-only stage: info | learned.
@@ -144,6 +151,12 @@ use Illuminate\Support\Facades\Storage;
     'funding_type',
     'funding_summary',
     'benefit_value',
+    'benefit_value_max',
+    'funding_precision',
+    'funding_basis',
+    'funding_year',
+    'funding_breakdown',
+    'funding_source',
     'requirement_tags',
     'knowledge_status',
     'analysis_status',
@@ -319,6 +332,9 @@ class Scholarship extends Model
             'values_sought' => 'array',
             'funding_type' => FundingType::class,
             'benefit_value' => 'integer',
+            'benefit_value_max' => 'integer',
+            'funding_year' => 'integer',
+            'funding_breakdown' => 'array',
             'requirement_tags' => 'array',
             'requirement_count' => 'integer',
             'knowledge_status' => ScholarshipKnowledge::class,
@@ -823,6 +839,72 @@ class Scholarship extends Model
         }
 
         return $this->funding_type?->label() ?? ($this->keyBenefits()[0] ?? null);
+    }
+
+    /**
+     * The funding headline of the detail page (permintaan Farhan 2026-12-09): the exact total ("Rp6,1 juta"), a range
+     * ("Rp12-18 juta"), an estimate ("±Rp110 juta"), else the first rupiah item with its unit ("Rp1-1,5 juta per
+     * bulan"), else only the funding type ("Pendanaan penuh"). Null when nothing is known.
+     *
+     * @return array{amount: string|null, kind: string, label: string|null, basis: string|null, year: int|null}|null
+     */
+    public function fundingHeadline(): ?array
+    {
+        $year = $this->funding_year;
+        $type = $this->funding_type?->label();
+
+        if ($this->benefit_value !== null && $this->benefit_value > 0 && $this->funding_precision !== null) {
+            $range = $this->benefit_value_max !== null && $this->benefit_value_max > $this->benefit_value;
+            $kind = $range ? 'range' : ($this->funding_precision === 'around' ? 'around' : 'exact');
+            $amount = FundingAmount::format($this->benefit_value, $range ? $this->benefit_value_max : null);
+
+            return ['amount' => ($this->funding_precision === 'around' ? '±' : '').$amount, 'kind' => $kind, 'label' => $type, 'basis' => $this->funding_basis, 'year' => $year];
+        }
+
+        foreach ($this->fundingItems() as $item) {
+            if ($item['currency'] === 'IDR' && $item['amount'] !== null) {
+                return ['amount' => $item['value'], 'kind' => 'item', 'label' => $type, 'basis' => $this->funding_basis ?? $item['label'], 'year' => $year];
+            }
+        }
+
+        return $type !== null ? ['amount' => null, 'kind' => 'type', 'label' => $type, 'basis' => null, 'year' => $year] : null;
+    }
+
+    /**
+     * The funding breakdown ready to show: label, formatted value with its unit, note, source and how many
+     * independent sites state the amount. Rows without a label are skipped.
+     *
+     * @return list<array{label: string, amount: int|null, currency: string, value: string|null, note: string|null, source_url: string|null, confirmations: int, origin: string}>
+     */
+    public function fundingItems(): array
+    {
+        $items = [];
+
+        foreach (is_array($this->funding_breakdown) ? $this->funding_breakdown : [] as $item) {
+            if (! is_array($item) || ! is_string($item['label'] ?? null) || trim($item['label']) === '') {
+                continue;
+            }
+
+            $amount = is_numeric($item['amount'] ?? null) && (int) $item['amount'] > 0 ? (int) $item['amount'] : null;
+            $max = is_numeric($item['amount_max'] ?? null) ? (int) $item['amount_max'] : null;
+            $currency = strtoupper(is_string($item['currency'] ?? null) && $item['currency'] !== '' ? $item['currency'] : 'IDR');
+            $unit = FundingAmount::unitLabel(is_string($item['unit'] ?? null) ? $item['unit'] : null);
+            $value = $amount !== null ? trim(FundingAmount::format($amount, $max, $currency).' '.($unit ?? '')) : null;
+            $url = is_string($item['source_url'] ?? null) && preg_match('#^https?://#i', $item['source_url']) === 1 ? $item['source_url'] : null;
+
+            $items[] = [
+                'label' => trim($item['label']),
+                'amount' => $amount,
+                'currency' => $currency,
+                'value' => $value,
+                'note' => is_string($item['note'] ?? null) && trim($item['note']) !== '' ? trim($item['note']) : null,
+                'source_url' => $url,
+                'confirmations' => max(0, (int) ($item['confirmations'] ?? 0)),
+                'origin' => ($item['origin'] ?? 'admin') === 'ai' ? 'ai' : 'admin',
+            ];
+        }
+
+        return $items;
     }
 
     /**
