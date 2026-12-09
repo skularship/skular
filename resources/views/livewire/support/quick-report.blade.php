@@ -3,7 +3,8 @@
      the window event quick-report-open {kind, note}). A small round button that tucks
      away while the mentee scrolls down and comes back when they stop or scroll up; it shows its label on hover. Tapping
      opens a clean sheet: pick what is wrong, optionally add a sentence, send. The browser adds the page, title, screen
-     size and the last JS errors (window.skularErrors, resources/js/app.js); nothing else is collected.
+     size and the last JS errors (window.skularErrors, resources/js/app.js); nothing else is collected. Perbaikan 2026-12-09:
+     the sheet opens at once; the page snapshot runs later (planCapture) so opening never freezes.
      Revisi 2026-12-05: every minute (counted across pages in sessionStorage) a small bubble "Ada masalah? Laporkan!"
      points at the button for 10 seconds, then shrinks smoothly into it. Off when $hint is false (Try Out runner).
      Feedback T2 2026-12-08: "Laporanmu" lists the mentee's reports with their status and the answer of the team or
@@ -23,6 +24,7 @@
         shot: null,
         shotBusy: false,
         canCapture: true,
+        captureTimer: null,
         last: window.scrollY,
         idle: null,
         hint: false,
@@ -47,6 +49,7 @@
         destroy() {
             clearTimeout(this.hintTimer);
             clearTimeout(this.hintHide);
+            this.cancelCapture();
             this.dockHint(false);
             delete document.documentElement.dataset.reportOpen;
         },
@@ -84,14 +87,37 @@
             ['key' => 'scholarship', 'label' => __('Info beasiswa salah'), 'icon' => 'academic-cap'],
             ['key' => 'other', 'label' => __('Saran / lainnya'), 'icon' => 'chat-bubble-left-ellipsis'],
         ]),
-        // Revisi 2026-12-07: the page is snapshotted from the DOM as soon as the sheet opens (no permission prompt,
-        // the dock is skipped); the mentee can remove it, retake it, or pick a file. Uploaded only when sent.
+        // Revisi 2026-12-07: the page is snapshotted from the DOM (no permission prompt, the dock is skipped); the
+        // mentee can remove it, retake it, or pick a file. Uploaded only when sent.
+        // Perbaikan 2026-12-09: the snapshot blocks the main thread for a moment, so it never runs while the sheet
+        // opens. It waits until a kind is picked, the sheet has finished animating and the browser is idle.
+        planCapture() {
+            this.cancelCapture();
+            if (! this.open || ! this.kind || this.shot || this.sent || this.showInbox) { return; }
+            this.captureTimer = setTimeout(() => {
+                const run = () => { this.captureTimer = null; this.capture(); };
+                if (window.requestIdleCallback) {
+                    this.captureTimer = requestIdleCallback(run, { timeout: 1500 });
+                    this.captureIdle = true;
+                } else {
+                    run();
+                }
+            }, 450);
+        },
+        cancelCapture() {
+            if (this.captureIdle && window.cancelIdleCallback) { cancelIdleCallback(this.captureTimer); }
+            clearTimeout(this.captureTimer);
+            this.captureTimer = null;
+            this.captureIdle = false;
+        },
+        captureIdle: false,
         async capture() {
             if (this.shotBusy || ! window.skularCaptureScreen) { return; }
             this.shotBusy = true;
             try {
                 const file = await window.skularCaptureScreen();
-                if (file && ! this.shot) { this.setShot(file); }
+                // A late picture never lands in a closed or already sent sheet.
+                if (file && ! this.shot && this.open && ! this.sent) { this.setShot(file); }
             } finally {
                 this.shotBusy = false;
             }
@@ -116,6 +142,7 @@
             $wire.loadInbox();
         },
         close() {
+            this.cancelCapture();
             this.open = false;
             setTimeout(() => { this.showInbox = false }, 200);
             if (this.sent) { setTimeout(() => { this.sent = false; this.kind = '' }, 200); }
@@ -161,7 +188,7 @@
     x-on:keydown.escape.window="close()"
     x-on:quick-report-open.window="openWith($event.detail)"
     x-effect="open ? (document.documentElement.dataset.reportOpen = '1') : delete document.documentElement.dataset.reportOpen"
-    x-init="$watch('open', (value) => { if (value && ! shot && ! sent && ! showInbox) { capture(); } })"
+    x-init="$watch('open', () => planCapture()); $watch('kind', () => planCapture())"
     data-float-dock="report"
     class="pointer-events-none fixed end-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] z-40 flex flex-col items-end gap-3 lg:end-6 lg:bottom-6"
     data-no-reveal
@@ -186,7 +213,7 @@
         <div x-show="showInbox" x-cloak data-test="quick-report-inbox">
             <div class="flex items-center justify-between gap-2">
                 <p class="font-display text-[15px] font-extrabold text-brand-ink">{{ __('Laporanmu') }}</p>
-                <button type="button" x-on:click="showInbox = false; if (! shot && ! sent) { capture(); }" class="font-display text-xs font-extrabold text-brand-teal-deep" data-test="quick-report-new">{{ __('+ Lapor baru') }}</button>
+                <button type="button" x-on:click="showInbox = false; planCapture()" class="font-display text-xs font-extrabold text-brand-teal-deep" data-test="quick-report-new">{{ __('+ Lapor baru') }}</button>
             </div>
             <div class="mt-2 max-h-80 space-y-2 overflow-y-auto">
                 <p wire:loading wire:target="loadInbox" class="text-xs text-zinc-500">{{ __('Memuat…') }}</p>

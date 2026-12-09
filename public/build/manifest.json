@@ -184,7 +184,7 @@
     "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-opsz-normal.woff2"
   },
   "node_modules/pdfjs-dist/build/pdf.mjs": {
-    "file": "assets/pdf-B2V-lmXZ.js",
+    "file": "assets/pdf-Nf7dSg9O.js",
     "name": "pdf",
     "src": "node_modules/pdfjs-dist/build/pdf.mjs",
     "isDynamicEntry": true,
@@ -202,7 +202,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-CXp_H5Bo.css",
+    "file": "assets/app-D4ydX7C2.css",
     "name": "app",
     "names": [
       "app.css"
@@ -229,7 +229,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-RS3Xo-q1.js",
+    "file": "assets/app-CI7KPnmM.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
