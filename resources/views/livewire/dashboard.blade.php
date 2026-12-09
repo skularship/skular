@@ -96,8 +96,10 @@
                 </div>
             </section>
         @else
-            {{-- "Lagi kamu kejar": one stacked card; the other picks peek behind it. Up/down or a vertical swipe
-                 goes to the previous/next scholarship (wraps around). --}}
+            {{-- "Lagi kamu kejar": one stacked card; the other picks peek behind it. Only the up/down buttons and the
+                 peek cards switch the scholarship (wraps around). Revisi 2026-12-09 (Farhan): the vertical swipe was
+                 removed because scrolling the page over the card switched it by accident on phones, and a switch
+                 clears the #langkah- hash so no step sheet opens by itself on the new card. --}}
             @php
                 $stack_count = $queue->count();
                 $benefit = $scholarship?->benefitLine();
@@ -115,17 +117,15 @@
                 data-tour="dashboard-hero"
                 data-test="scholarship-switcher"
                 x-data="{
-                    start: null,
                     leaving: '',
                     flip(delta) {
                         if ({{ $stack_count }} < 2 || this.leaving !== '') { return; }
                         this.leaving = delta < 0 ? 'up' : 'down';
                         $sfx(delta < 0 ? 'back' : 'next');
+                        location.hash.startsWith('#langkah-') && history.replaceState(null, '', location.pathname + location.search);
                         setTimeout(() => $wire.switchStep(delta).then(() => { this.leaving = '' }), 220);
                     },
                 }"
-                x-on:touchstart.passive="start = $event.touches[0].clientY"
-                x-on:touchend="if (start !== null && Math.abs($event.changedTouches[0].clientY - start) > 48) { flip($event.changedTouches[0].clientY < start ? 1 : -1) } start = null"
             >
                 @foreach ($peeks->reverse() as $peek)
                     @php $depth = $peeks->count() - $loop->index; @endphp
@@ -288,7 +288,7 @@
                         <li wire:key="pick-{{ $pick->id }}">
                             <button
                                 type="button"
-                                @if (! $is_shown) wire:click="switchTo({{ $pick->id }})" @endif
+                                @if (! $is_shown) x-on:click="location.hash.startsWith('#langkah-') && history.replaceState(null, '', location.pathname + location.search)" wire:click="switchTo({{ $pick->id }})" @endif
                                 @class([
                                     'w-full rounded-2xl border-2 px-3 py-2.5 text-left transition',
                                     'border-brand-teal/50 bg-brand-teal-soft/40' => $is_shown,

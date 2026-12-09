@@ -11,7 +11,7 @@
     data-no-reveal
     wire:key="path-{{ $primary?->id ?? 'none' }}"
     x-data="{
-        open: @js($today_leg['key'] ?? null),
+        open: null,
         show(key) {
             this.open = key;
             this.$nextTick(() => document.getElementById('langkah-' + key)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
