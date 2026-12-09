@@ -119,6 +119,8 @@
         </a>
     @endif
 
+    @include('partials.step-videos', ['step_key' => $leg['key']])
+
     <x-journey.why :step="$leg['key']" :with-example="! in_array($leg['key'], ['syarat', 'berkas', 'kirim', 'hasil'], true)" class="mt-4" />
 
     @if ($leg['key'] === 'syarat' && $primary !== null && $leg['state'] !== 'done' && $match && $match->tier === \App\Enums\MatchTier::Low)

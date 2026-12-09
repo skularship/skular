@@ -91,6 +91,7 @@ use App\Contracts\SkularDashboardReportsInterface;
 use App\Contracts\SpeakingAssessmentServiceInterface;
 use App\Contracts\StepAnalyticsServiceInterface;
 use App\Contracts\StepFeedbackServiceInterface;
+use App\Contracts\StepVideoServiceInterface;
 use App\Contracts\SubscriptionServiceInterface;
 use App\Contracts\SupportAgentServiceInterface;
 use App\Contracts\SupportTicketServiceInterface;
@@ -204,6 +205,7 @@ use App\Services\SkularDashboardReports;
 use App\Services\SpeakingAssessmentService;
 use App\Services\StepAnalyticsService;
 use App\Services\StepFeedbackService;
+use App\Services\StepVideoService;
 use App\Services\SubscriptionService;
 use App\Services\SupportAgentService;
 use App\Services\SupportTicketService;
@@ -526,6 +528,7 @@ class AppServiceProvider extends ServiceProvider
         // Singleton: it remembers the values from code that the overrides replaced.
         $this->app->singleton(SiteSettingServiceInterface::class, SiteSettingService::class);
         $this->app->bind(DiamondShopServiceInterface::class, DiamondShopService::class);
+        $this->app->bind(StepVideoServiceInterface::class, StepVideoService::class);
 
         // Try Out (simulasi IELTS): domain separate from the module flow.
         $this->app->bind(AdaptiveQuestionSelectorInterface::class, AdaptiveQuestionSelector::class);

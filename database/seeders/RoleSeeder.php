@@ -75,6 +75,7 @@ class RoleSeeder extends Seeder
             'DiamondEvent' => self::WRITE,
             // Keputusan Farhan 2026-12-09: open/close and seats of paid event and private coaching (price stays in Pengaturan Situs).
             'ShopStock' => self::WRITE,
+            'StepVideo' => self::WRITE,
             'DiamondRedemption' => self::REVIEW,
             'Order' => self::READ,
             'Subscription' => self::WRITE,
@@ -166,6 +167,7 @@ class RoleSeeder extends Seeder
             'DiamondEvent' => self::WRITE,
             // Keputusan Farhan 2026-12-09: open/close and seats of paid event and private coaching (price stays in Pengaturan Situs).
             'ShopStock' => self::WRITE,
+            'StepVideo' => self::WRITE,
             'DiamondRedemption' => self::REVIEW,
             // Pengaturan Situs: change settings, propose money changes, read the history; never approve.
             'SiteSetting' => ['View', 'Update'],
