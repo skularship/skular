@@ -25,6 +25,18 @@
                 "flags": {"requires_interview": true, "requires_language_test": true},
                 "quotes_in_source": true
             }
+        },
+        {
+            "id": "riset-dana-persis",
+            "facts": {"Nama": "Beasiswa Contoh Samudra", "Jenjang": "S1"},
+            "sources": [{"id": "S1", "url": "https://samudra.example.org", "text": "Fasilitas penerima: pembebasan biaya kuliah (UKT) maksimal Rp12.000.000 per semester dan biaya hidup Rp1.500.000 per bulan. Persyaratan: scan KTP dan transkrip nilai. Tahapan seleksi: seleksi administrasi lalu pengumuman."}],
+            "checks": {
+                "funding_include": [1500000, 12000000],
+                "funding_exclude": [18000000, 13500000],
+                "funding_total": 0,
+                "documents_exclude": ["SKTM"],
+                "quotes_in_source": true
+            }
         }
     ]
 }

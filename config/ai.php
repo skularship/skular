@@ -140,6 +140,20 @@ return [
             'agent_timeout_seconds' => 120,
             'max_attempts' => 2,
         ],
+        // Riset multi-sumber (permintaan Farhan 2026-12-09, "jangan cuma cari dari 1 laman ... akurat dan
+        // akuntabel"): in the one-time deep research only, an internet search (OpenRouter web plugin, about USD 0.02
+        // per search) finds up to `pages` independent pages (campus, government, news) that are read as comparison
+        // sources W1..Wn. They never add berkas, stages or eligibility (official sources only); they only cross-check
+        // the funding amount: an amount is kept when an official source states it, or when at least
+        // `min_confirmations` different sites state the same number.
+        'cross_check' => [
+            'enabled' => (bool) env('AI_RESEARCH_CROSS_CHECK', true),
+            'web_results' => 6,
+            'pages' => 3,
+            'page_chars' => 20000,
+            'prompt_chars' => 2500,
+            'min_confirmations' => 2,
+        ],
         // Booklet (keputusan Farhan 2026-12-08 malam, Beasiswa Garuda): the newest booklet or last year's from the
         // official site; else an internet search for "booklet beasiswa {nama} {tahun lalu}" through OpenRouter's web
         // search plugin (about USD 0.02 per search at 5 results, once per scholarship per `search_every_days`; check

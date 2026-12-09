@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Ai\Agents\ScholarshipResearchAgent;
+use App\Ai\Agents\ScholarshipSourceSearchAgent;
 use App\Ai\AiConfiguration;
 use App\Concerns\ExtractsStructuredResponse;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
@@ -18,6 +19,7 @@ use App\Enums\StudyField;
 use App\Models\Scholarship;
 use App\Models\ScholarshipInfoReport;
 use App\Models\User;
+use App\Support\FundingAmount;
 use App\Support\PublicUrl;
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
@@ -45,6 +47,12 @@ use Throwable;
  * stages and what each needs (`research_stages`), which ScholarshipAnalysisService turns into the special steps
  * without a second AI call. To keep the prompt small and focused, each source is cut to its relevant lines
  * (requirements, documents, stages, schedule) before it is sent; the full text is kept for the quote check.
+ *
+ * Riset multi-sumber (permintaan Farhan 2026-12-09, "jangan cuma cari dari 1 laman ... akurat dan akuntabel"): the
+ * one-time deep research also reads a few independent pages found on the internet (campus, government, news; W1..Wn,
+ * ScholarshipSourceSearchAgent). They never add berkas, stages, eligibility or tags (official sources only); they only
+ * cross-check the funding amount: an amount is kept when its quote (which must contain the number) is in an official
+ * source, or when at least `cross_check.min_confirmations` different sites write the same number.
  */
 class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 {
@@ -66,9 +74,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     private const DEEP_SUBPAGE_HINTS = ['persyaratan', 'syarat', 'requirement', 'eligib', 'berkas', 'dokumen', 'document', 'kebijakan-umum', 'ketentuan'];
 
     /**
-     * Words that mark a line of a source as relevant for berkas and stages (the prompt keeps these lines first).
+     * Words that mark a line of a source as relevant for berkas, stages, schedule and funding (the prompt keeps these lines first).
      */
-    private const FOCUS_PATTERN = '/(syarat|persyaratan|berkas|dokumen|document|requirement|eligib|unggah|upload|lampir|legalisir|scan|ijazah|transkrip|ipk|gpa|sertifikat|certificate|ielts|toefl|toeic|duolingo|rekomendasi|recommendation|esai|essay|motivation|motivasi|cv|curriculum|portofolio|portfolio|proposal|ktp|kartu keluarga|paspor|passport|surat|letter|tahap|seleksi|selection|stage|alur|timeline|jadwal|schedule|deadline|batas|pendaftaran|registration|wawancara|interview|tes |test|ujian|exam|psikotes|substansi|administrasi|pengumuman|announcement|sktm|kesehatan|health|jurusan|program studi|prodi|fakultas|major|field of study|perguruan tinggi|\bptn\b|\bpts\b|swasta|domisili|provinsi|kabupaten|penduduk|resident|usia|umur|years old|age limit|maximum age|\bstem\b|sains|dibuka|ditutup|opens|closes|bulan|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/u';
+    private const FOCUS_PATTERN = '/(syarat|persyaratan|berkas|dokumen|document|requirement|eligib|unggah|upload|lampir|legalisir|scan|ijazah|transkrip|ipk|gpa|sertifikat|certificate|ielts|toefl|toeic|duolingo|rekomendasi|recommendation|esai|essay|motivation|motivasi|cv|curriculum|portofolio|portfolio|proposal|ktp|kartu keluarga|paspor|passport|surat|letter|tahap|seleksi|selection|stage|alur|timeline|jadwal|schedule|deadline|batas|pendaftaran|registration|wawancara|interview|tes |test|ujian|exam|psikotes|substansi|administrasi|pengumuman|announcement|sktm|kesehatan|health|jurusan|program studi|prodi|fakultas|major|field of study|perguruan tinggi|\bptn\b|\bpts\b|swasta|domisili|provinsi|kabupaten|penduduk|resident|usia|umur|years old|age limit|maximum age|\bstem\b|sains|dibuka|ditutup|opens|closes|bulan|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|dana|biaya|tunjangan|uang|insentif|stipend|allowance|tuition|benefit|manfaat|fasilitas|juta|ribu|\brp\b|rp\s?\d|\bidr\b)/u';
 
     /**
      * Eligibility and schedule fields whose source is kept (research_field_sources).
@@ -184,6 +192,14 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 $sources[] = ['id' => 'B1', 'url' => $booklet->url ?? (string) $scholarship->link, 'text' => $booklet_text];
             }
 
+            // Riset multi-sumber (permintaan Farhan 2026-12-09): the deep run also reads independent pages (W1..Wn),
+            // used only to cross-check the funding amount; everything else comes from the official sources.
+            if ($deep) {
+                $sources = [...$sources, ...$this->comparisonSources($scholarship)];
+            }
+
+            $official = array_values(array_filter($sources, fn (array $source): bool => ! $this->isComparison($source['id'])));
+
             // The agent reads only the relevant lines of each source (smaller, faster prompt); quotes are checked
             // against the full text.
             $prompt_sources = array_map(fn (array $source): array => [
@@ -192,6 +208,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 'text' => $this->focusedText($source['text'], match (true) {
                     $source['id'] === 'S1' => $this->budget('prompt_chars', 6000),
                     str_starts_with($source['id'], 'B') => $this->budget('booklet_prompt_chars', 8000),
+                    $this->isComparison($source['id']) => (int) config('ai.scholarship_research.cross_check.prompt_chars', 2500),
                     default => $this->budget('extra_prompt_chars', 3000),
                 }),
             ], $sources);
@@ -224,12 +241,12 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             // Keputusan Farhan 2026-12-08 (misinfo berkas, mis. SKTM di BU): only documents quoted from a source read
             // are kept, and documents the team verified stay exactly as they are (the AI only adds new ones).
-            $documents = $this->withVerifiedDocuments($scholarship, $this->documents($payload, $sources));
-            $field_sources = $this->fieldSources($payload, $sources);
+            $documents = $this->withVerifiedDocuments($scholarship, $this->documents($payload, $official));
+            $field_sources = $this->fieldSources($payload, $official);
 
             $updates = [
                 'research_documents' => $documents,
-                'research_stages' => $this->stages($payload, $sources),
+                'research_stages' => $this->stages($payload, $official),
                 'research_field_sources' => $field_sources,
                 'research_files' => $this->files($payload, $links),
                 'research_sources' => $this->sources($scholarship, $page_read, $sources, count($reports)),
@@ -242,7 +259,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             if ($scholarship->knowledge_status === ScholarshipKnowledge::Info) {
                 // Keputusan Farhan 2026-12-08 (Esai di KIP-K): the requires_* flags are not taken from the AI any more;
                 // the written, sourced stages decide. A requirement tag is kept only when its term is in the sources.
-                $corpus = $this->normalize(implode(' ', array_column($sources, 'text')));
+                $corpus = $this->normalize(implode(' ', array_column($official, 'text')));
                 $tags = array_values(array_filter(
                     ScholarshipRequirement::sanitize(is_array($payload['requirement_tags'] ?? null) ? $payload['requirement_tags'] : []),
                     fn (string $tag): bool => $this->tagIsInSources($tag, $corpus),
@@ -268,6 +285,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
 
             // Data beasiswa 2026-12-08: eligibility limits and schedule, for matching and the Kalender Beasiswa.
             $updates = [...$updates, ...$this->eligibilityUpdates($scholarship, $payload, $field_sources)];
+
+            // Besaran dana (permintaan Farhan 2026-12-09): exact figures with their quote, never over the team's.
+            $updates = [...$updates, ...$this->fundingUpdates($scholarship, $payload, $sources, $deep)];
 
             $scholarship->forceFill($updates)->save();
 
@@ -561,6 +581,257 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
     }
 
     /**
+     * Whether a source id is a comparison page from the internet (W1..Wn), not an official source.
+     */
+    private function isComparison(string $id): bool
+    {
+        return str_starts_with($id, 'W');
+    }
+
+    /**
+     * Independent pages about the scholarship (campus, government, news), found by an internet search and read here
+     * (public addresses, no redirects, HTML only), one per site and never the official site. A page that does not
+     * name the scholarship is skipped. Empty when the cross-check is off or the search fails.
+     *
+     * @return list<array{id: string, url: string, text: string}>
+     */
+    private function comparisonSources(Scholarship $scholarship): array
+    {
+        if (! (bool) config('ai.scholarship_research.cross_check.enabled', true)) {
+            return [];
+        }
+
+        $official_host = $this->siteHost((string) $scholarship->link);
+
+        try {
+            AiConfiguration::ensureTextModelConfigured();
+            $agent = new ScholarshipSourceSearchAgent(
+                $scholarship->scholarship_name,
+                $scholarship->institution,
+                $scholarship->level->label(),
+                CarbonImmutable::now()->year,
+                $official_host,
+            );
+            $payload = $this->structuredPayload($agent->prompt($agent->buildPrompt(), model: AiConfiguration::analysisModel()));
+        } catch (Throwable $exception) {
+            Log::warning('Scholarship source search failed', [
+                'scholarship_id' => $scholarship->id,
+                'reason' => AiFailureReason::fromThrowable($exception)->value,
+                'exception' => $exception::class,
+            ]);
+
+            return [];
+        }
+
+        $limit = max(1, (int) config('ai.scholarship_research.cross_check.pages', 3));
+        $hosts = $official_host === '' ? [] : [$official_host => true];
+        $urls = [];
+
+        foreach ((array) ($payload['results'] ?? []) as $result) {
+            $url = is_array($result) ? trim((string) ($result['url'] ?? '')) : '';
+            $host = $this->siteHost($url);
+
+            if (preg_match('#^https?://#i', $url) !== 1 || $host === '' || isset($hosts[$host]) || ! $this->isPublicUrl($url)) {
+                continue;
+            }
+
+            $hosts[$host] = true;
+            $urls[] = $url;
+
+            if (count($urls) >= $limit) {
+                break;
+            }
+        }
+
+        $name = $this->nameCore($scholarship->scholarship_name);
+        $chars = max(1000, (int) config('ai.scholarship_research.cross_check.page_chars', 20000));
+        $sources = [];
+
+        foreach ($this->fetchPages($urls) as $url => $page) {
+            if ($name !== '' && ! str_contains($this->bare($this->normalize($page['text'])), $name)) {
+                continue;
+            }
+
+            $sources[] = ['id' => 'W'.(count($sources) + 1), 'url' => $url, 'text' => mb_substr($page['text'], 0, $chars)];
+        }
+
+        return $sources;
+    }
+
+    /**
+     * The distinctive words of a scholarship name (without "beasiswa", "program", ...), at most two, bare: what a page
+     * about it must write.
+     */
+    private function nameCore(string $name): string
+    {
+        $words = array_values(array_filter(
+            explode(' ', $this->bare($this->normalize($name))),
+            fn (string $word): bool => $word !== '' && ! in_array($word, ['beasiswa', 'scholarship', 'scholarships', 'program', 'bantuan', 'the', 'of'], true),
+        ));
+
+        return implode(' ', array_slice($words, 0, 2));
+    }
+
+    /**
+     * Funding amount and breakdown from the research (permintaan Farhan 2026-12-09). Never when the team checked the
+     * funding (`funding_source` admin). An item or total is kept only when its quote is found in a source read AND
+     * contains the number itself; a figure quoted from a comparison page (W) also needs at least
+     * `cross_check.min_confirmations` different sites writing it. A normal run only fills what is still empty, so
+     * it never shrinks what the one-time deep research found; the total never replaces a value the team entered.
+     *
+     * @param  array<string, mixed>  $payload
+     * @param  array<int, array{id: string, url: string, text: string}>  $sources
+     * @return array<string, mixed>
+     */
+    private function fundingUpdates(Scholarship $scholarship, array $payload, array $sources, bool $deep): array
+    {
+        $funding = $payload['funding'] ?? null;
+
+        if ($scholarship->funding_source === 'admin' || ! is_array($funding) || $sources === []) {
+            return [];
+        }
+
+        $haystacks = $this->haystacks($sources);
+        $hosts = [];
+
+        foreach ($sources as $source) {
+            $hosts[$source['id']] = $this->siteHost($source['url']) ?: $source['id'];
+        }
+
+        $items = [];
+
+        foreach (array_slice(is_array($funding['items'] ?? null) ? $funding['items'] : [], 0, 8) as $item) {
+            if (! is_array($item)) {
+                continue;
+            }
+
+            $label = $this->text($item['label'] ?? null, 80);
+            $amount = $this->amount($item['amount'] ?? null);
+
+            if ($label === null || $amount === null) {
+                continue;
+            }
+
+            $max = $this->amount($item['amount_max'] ?? null);
+            $max = $max !== null && $max > $amount ? $max : null;
+            $checked = $this->checkedAmount($item, $amount, $max, $haystacks, $hosts);
+
+            if ($checked === null) {
+                continue;
+            }
+
+            $currency = strtoupper(trim((string) ($item['currency'] ?? '')));
+            $unit = is_string($item['unit'] ?? null) && isset(FundingAmount::UNITS[$item['unit']]) ? $item['unit'] : null;
+            $items[] = [
+                'label' => $label,
+                'amount' => $amount,
+                'amount_max' => $max,
+                'unit' => $unit,
+                'currency' => preg_match('/^[A-Z]{3}$/', $currency) === 1 ? $currency : 'IDR',
+                'note' => null,
+                'source_url' => $checked['url'],
+                'confirmations' => $checked['confirmations'],
+                'origin' => 'ai',
+            ];
+        }
+
+        $total = null;
+        $total_min = $this->amount($funding['total_min'] ?? null);
+
+        if ($total_min !== null) {
+            $total_max = $this->amount($funding['total_max'] ?? null);
+            $total_max = $total_max !== null && $total_max > $total_min ? $total_max : null;
+            $checked = $this->checkedAmount(['source_id' => $funding['total_source_id'] ?? null, 'source_quote' => $funding['total_quote'] ?? null], $total_min, $total_max, $haystacks, $hosts);
+
+            if ($checked !== null) {
+                $approximate = ($funding['total_precision'] ?? null) === 'around'
+                    || preg_match('/(sekitar|kurang lebih|hingga|sampai|maksimal|maks\.?|up to|approximately|around|±|~)/u', $this->normalize($checked['quote'])) === 1;
+                $total = [
+                    'benefit_value' => $total_min,
+                    'benefit_value_max' => $total_max,
+                    'funding_precision' => $approximate ? 'around' : 'exact',
+                    'funding_basis' => $this->text($funding['total_basis'] ?? null, 80),
+                ];
+            }
+        }
+
+        if ($items === [] && $total === null) {
+            return [];
+        }
+
+        $year = filter_var($funding['year'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => CarbonImmutable::now()->year - 3, 'max_range' => CarbonImmutable::now()->year + 1]]);
+        $updates = [];
+
+        if ($items !== [] && ($deep || ($scholarship->funding_breakdown ?? []) === [])) {
+            $updates['funding_breakdown'] = $items;
+        }
+
+        $owns_total = $scholarship->funding_source === 'ai' || (int) $scholarship->benefit_value <= 0;
+
+        if ($total !== null && $owns_total && ($deep || $scholarship->funding_precision === null)) {
+            $updates = [...$updates, ...$total];
+        }
+
+        if ($updates !== []) {
+            $updates['funding_year'] = $year === false ? null : $year;
+            $updates['funding_source'] = 'ai';
+        }
+
+        return $updates;
+    }
+
+    /**
+     * Where a figure was read, when it checks out: the quote is in a source and writes the number (and the upper
+     * bound of a range); a quote from a comparison page also needs enough different sites writing the number as
+     * money. Returns the source address, the quote and how many sites write it.
+     *
+     * @param  array<mixed>  $item
+     * @param  array<string, array{url: string, text: string, words: array<string, true>}>  $haystacks
+     * @param  array<string, string>  $hosts
+     * @return array{url: string, quote: string, confirmations: int}|null
+     */
+    private function checkedAmount(array $item, int $amount, ?int $max, array $haystacks, array $hosts): ?array
+    {
+        [$id, $quote] = $this->quoteSource($item, $haystacks);
+
+        if ($id === null || $quote === null) {
+            return null;
+        }
+
+        $needle = $this->normalize($quote);
+
+        if (! FundingAmount::appearsIn($amount, $needle) || ($max !== null && ! FundingAmount::appearsIn($max, $needle))) {
+            return null;
+        }
+
+        $sites = [];
+
+        foreach ($haystacks as $source_id => $haystack) {
+            if (FundingAmount::appearsAsMoneyIn($amount, $haystack['text'])) {
+                $sites[$hosts[$source_id] ?? $source_id] = true;
+            }
+        }
+
+        $confirmations = max(1, count($sites));
+
+        if ($this->isComparison($id) && $confirmations < max(1, (int) config('ai.scholarship_research.cross_check.min_confirmations', 2))) {
+            return null;
+        }
+
+        return ['url' => $haystacks[$id]['url'], 'quote' => $quote, 'confirmations' => $confirmations];
+    }
+
+    /**
+     * A positive whole amount from the model (at most 10^12), or null.
+     */
+    private function amount(mixed $value): ?int
+    {
+        $amount = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 1_000_000_000_000]]);
+
+        return $amount === false ? null : $amount;
+    }
+
+    /**
      * The page without scripts, styles, comments and drop-down option lists (a country picker is not content), also
      * an unclosed script/style at the end, at most 600 KB.
      */
@@ -662,6 +933,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
             'Jenis kampus' => implode(', ', array_map(fn (CampusType $type): string => $type->label(), $scholarship->acceptedCampusTypes())),
             'Kampus tertentu' => implode(', ', $scholarship->campusList()),
             'Provinsi' => implode(', ', $scholarship->provinceList()),
+            'Pendanaan' => (string) $scholarship->funding_type?->label(),
             'Situs resmi' => (string) $scholarship->link,
             'Catatan tim' => (string) $scholarship->note,
         ];
@@ -868,6 +1140,21 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      */
     private function traceQuote(array $item, array $haystacks): array
     {
+        [$id, $quote] = $this->quoteSource($item, $haystacks);
+
+        return $id === null ? [null, null] : [$haystacks[$id]['url'], $quote];
+    }
+
+    /**
+     * The id of the source that really contains an item's quote (the claimed source first), and the quote; or
+     * [null, null].
+     *
+     * @param  array<mixed>  $item
+     * @param  array<string, array{url: string, text: string, words: array<string, true>}>  $haystacks
+     * @return array{0: string|null, 1: string|null}
+     */
+    private function quoteSource(array $item, array $haystacks): array
+    {
         $quote = $this->text($item['source_quote'] ?? null, 300);
 
         if ($quote === null || $haystacks === [] || str_word_count($quote) < 2) {
@@ -878,9 +1165,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         $claimed = is_string($item['source_id'] ?? null) ? strtoupper(trim($item['source_id'])) : '';
         $order = isset($haystacks[$claimed]) ? [$claimed => $haystacks[$claimed], ...$haystacks] : $haystacks;
 
-        foreach ($order as $haystack) {
+        foreach ($order as $id => $haystack) {
             if (str_contains($haystack['text'], $needle)) {
-                return [$haystack['url'], $quote];
+                return [(string) $id, $quote];
             }
         }
 
@@ -888,9 +1175,9 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         // made-up quotes through, so only the quote itself counts, compared without punctuation.
         $bare = $this->bare($needle);
 
-        foreach ($order as $haystack) {
+        foreach ($order as $id => $haystack) {
             if ($bare !== '' && str_contains($this->bare($haystack['text']), $bare)) {
-                return [$haystack['url'], $quote];
+                return [(string) $id, $quote];
             }
         }
 
@@ -1190,6 +1477,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
         foreach ($read as $source) {
             if (str_starts_with($source['id'], 'B')) {
                 $sources[] = ['label' => $this->booklet_label ?? 'Booklet / panduan resmi', 'url' => $source['url'], 'note' => 'Dibaca AI untuk tahapan seleksi, syarat, dan jadwal.'];
+            } elseif ($this->isComparison($source['id'])) {
+                $sources[] = ['label' => 'Sumber pembanding (bukan resmi)', 'url' => $source['url'], 'note' => 'Dipakai hanya untuk cek silang besaran dana.'];
             } elseif (! $this->sameUrl($source['url'], (string) $scholarship->link)) {
                 $sources[] = ['label' => 'Halaman resmi terkait', 'url' => $source['url'], 'note' => 'Dibaca AI untuk cek ulang syarat dan berkas.'];
             }

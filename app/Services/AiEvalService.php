@@ -27,6 +27,7 @@ class AiEvalService implements AiEvalServiceInterface
     private const CHECKS = [
         'contains_any', 'contains_all', 'not_contains', 'not_matches', 'max_words', 'no_new_numbers',
         'documents_include', 'documents_exclude', 'stages_include_kind', 'stages_exclude_kind', 'flags', 'quotes_in_source',
+        'funding_include', 'funding_exclude', 'funding_total',
     ];
 
     /**
@@ -244,6 +245,26 @@ class AiEvalService implements AiEvalServiceInterface
             if (array_key_exists($flag, $payload) && (bool) $payload[$flag] !== (bool) $expected) {
                 $failures[] = "{$flag} seharusnya ".($expected ? 'true' : 'false');
             }
+        }
+
+        // Besaran dana (permintaan Farhan 2026-12-09): amounts copied exactly from the source, none made up or summed.
+        $funding = is_array($payload['funding'] ?? null) ? $payload['funding'] : [];
+        $amounts = collect((array) ($funding['items'] ?? []))->filter(fn ($row): bool => is_array($row))->map(fn (array $row): int => (int) ($row['amount'] ?? 0));
+
+        foreach ((array) ($checks['funding_include'] ?? []) as $amount) {
+            if (! $amounts->contains((int) $amount)) {
+                $failures[] = "Dana {$amount} tidak ada";
+            }
+        }
+
+        foreach ((array) ($checks['funding_exclude'] ?? []) as $amount) {
+            if ($amounts->contains((int) $amount)) {
+                $failures[] = "Dana karangan {$amount} muncul";
+            }
+        }
+
+        if (array_key_exists('funding_total', $checks) && (int) ($funding['total_min'] ?? 0) !== (int) $checks['funding_total']) {
+            $failures[] = 'Total dana seharusnya '.(int) $checks['funding_total'];
         }
 
         if (($checks['quotes_in_source'] ?? false) === true) {

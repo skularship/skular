@@ -32,6 +32,7 @@
         <env name="MODULE_PLAYER_ENABLED" value="true"/>
         <env name="VOUCHER_BOOST_UNTIL" value=""/>
         <env name="AI_BOOKLET_WEB_SEARCH" value="false"/>
+        <env name="AI_RESEARCH_CROSS_CHECK" value="false"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
