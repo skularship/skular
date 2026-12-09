@@ -183,6 +183,48 @@ test('the floating mentor shows on the Daftar page and runs a session with feedb
     expect(LiveMentorFeedback::query()->count())->toBe(1);
 });
 
+test('closing the panel keeps the conversation and the next question carries it as history', function () {
+    LiveMentorAgent::fake(['Jawaban pertama.', 'Jawaban kedua.'])->preventStrayPrompts();
+
+    $chat = Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->call('skipSetup')
+        ->set('question', 'Apa itu esai beasiswa?')
+        ->call('send', null, 'Daftar')
+        ->assertSee('Jawaban pertama.');
+
+    // Masukan mentee 2026-12-09: close (feedback skipped), reopen on another page, the transcript is still there.
+    $chat->call('requestClose')->assertReturned(false)->call('skipFeedback');
+    $chat->call('requestClose')->assertReturned(true);
+
+    Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->assertSee('Apa itu esai beasiswa?')
+        ->assertSee('Jawaban pertama.')
+        ->set('question', 'Contohnya gimana?')
+        ->call('send', null, 'Daftar')
+        ->assertSee('Jawaban kedua.');
+
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Contohnya gimana?')
+        && collect($prompt->messages ?? [])->contains(fn ($message): bool => str_contains((string) $message->content, 'Jawaban pertama.')));
+});
+
+test('"Obrolan baru" clears the conversation after its feedback', function () {
+    LiveMentorAgent::fake(['Jawaban pertama.']);
+
+    $chat = Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->call('skipSetup')
+        ->set('question', 'Apa itu esai beasiswa?')
+        ->call('send', null, 'Daftar')
+        ->call('newSession')
+        ->assertSet('screen', 'feedback')
+        ->set('rating', 'bagus')
+        ->call('submitFeedback');
+
+    $chat->assertDontSee('Jawaban pertama.');
+});
+
 test('the galak tone switches the style to slang without insults beyond the lesson', function () {
     LiveMentorAgent::fake(['Hadeh. Sini gue ajarin.']);
     $this->mentor->savePreferences($this->user, ['length' => 'singkat', 'tone' => 'galak', 'format' => 'poin', 'examples' => 'ya']);

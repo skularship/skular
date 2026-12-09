@@ -235,7 +235,7 @@
                                 <span class="num inline-flex items-center gap-0.5"><x-icons.diamond class="size-3.5" :glint="false" />{{ number_format($balance, 0, ',', '.') }}</span>
                                 <button type="button" wire:click="editPreferences" class="font-bold text-brand-teal-deep hover:underline" data-test="live-mentor-edit-prefs">{{ __('Atur gaya') }}</button>
                                 @if ($messages !== [])
-                                    <button type="button" wire:click="newSession" class="font-bold text-brand-teal-deep hover:underline" data-test="live-mentor-new">{{ __('Sesi baru') }}</button>
+                                    <button type="button" wire:click="newSession" class="font-bold text-brand-teal-deep hover:underline" data-test="live-mentor-new">{{ __('Obrolan baru') }}</button>
                                 @endif
                             </span>
                         </div>
