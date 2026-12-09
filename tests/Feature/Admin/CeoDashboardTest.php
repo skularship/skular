@@ -163,3 +163,15 @@ test('scholarship interest counts detail visits and ticks per scholarship, witho
 
     expect($row)->toMatchArray(['views' => 3, 'visitors' => 2, 'checked' => 1, 'checked_new' => 1, 'conversion_pct' => 50]);
 });
+
+test('scholarship interest lists a scholarship that was only visited, never ticked', function () {
+    $scholarship = Scholarship::factory()->create();
+    PageView::query()->create([
+        'token' => (string) str()->uuid(), 'user_id' => null, 'visit_key' => 'v', 'path' => '/scholarships/'.$scholarship->id,
+        'source' => 'direct', 'device' => 'mobile', 'viewed_at' => now()->subHour(),
+    ]);
+
+    $row = collect(app(CeoDashboardServiceInterface::class)->scholarshipInterest(30))->firstWhere('id', $scholarship->id);
+
+    expect($row)->toMatchArray(['views' => 1, 'visitors' => 1, 'checked' => 0, 'checked_new' => 0, 'conversion_pct' => 0]);
+});
