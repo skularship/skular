@@ -470,7 +470,7 @@
                 data-test="scholarship-grid"
             >
                 @foreach ($scholarships as $scholarship)
-                    <x-scholarships.pick-card :scholarship="$scholarship" :disabled="$at_limit || ! $scholarship->isOpen()" :just-moved="$just_moved === $scholarship->id" :variants="$variants->get(\App\Models\Scholarship::nameKey($scholarship->scholarship_name), [])" :selected-ids="$selected_ids">
+                    <x-scholarships.pick-card :scholarship="$scholarship" :disabled="$at_limit || ! $scholarship->isSelectable()" :just-moved="$just_moved === $scholarship->id" :variants="$variants->get(\App\Models\Scholarship::nameKey($scholarship->scholarship_name), [])" :selected-ids="$selected_ids">
                         <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Detail') }}</a>
                     </x-scholarships.pick-card>
                 @endforeach

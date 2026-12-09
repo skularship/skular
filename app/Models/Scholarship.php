@@ -71,7 +71,7 @@ use Illuminate\Support\Facades\Storage;
  * @property bool $requires_essay Whether the selection asks for an essay or motivation letter.
  * @property bool $requires_interview Whether the selection has an interview.
  * @property bool $requires_language_test Whether the selection asks for a language test score.
- * @property string|null $video_url Optional material video (YouTube link) shown on "Persiapkan Berkasnya".
+ * @property string|null $video_url Optional material video (YouTube link) shown on "Seleksi Berkas".
  * @property FundingType|null $funding_type Pendanaan (penuh/parsial/tunjangan), apart from the destination in scope.
  * @property string|null $funding_summary Short benefit line on the card, e.g. "Kuliah + Rp3 jt/bulan".
  * @property int|null $benefit_value Rupiah value of the whole benefit (the lower bound of a range), for the funding headline and "Benefit terbesar".
@@ -431,11 +431,55 @@ class Scholarship extends Model
     }
 
     /**
+     * Scope the query to scholarships a mentee may add to Pilihanku (keputusan Farhan 2026-12-09, "masuk belum
+     * dibuka"): every active, non-duplicate scholarship, including one whose window already closed, because it is
+     * prepared for its next cycle.
+     *
+     * @param  Builder<$this>  $query
+     */
+    #[Scope]
+    protected function selectable(Builder $query): void
+    {
+        $query->where('status', ScholarshipStatus::Active)->whereNull('duplicate_of_id');
+    }
+
+    /**
      * Determine whether the scholarship is currently accepting registrations.
      */
     public function isOpen(): bool
     {
         return $this->status->isOpen($this->closing_date);
+    }
+
+    /**
+     * Determine whether a mentee may add this scholarship to Pilihanku (same rule as the selectable() scope).
+     */
+    public function isSelectable(): bool
+    {
+        return $this->status === ScholarshipStatus::Active && $this->duplicate_of_id === null;
+    }
+
+    /**
+     * Determine whether this cycle's registration already closed (closing date before today), so the scholarship
+     * waits for its next cycle ("Belum dibuka").
+     */
+    public function hasClosedThisCycle(?CarbonImmutable $today = null): bool
+    {
+        $today = ($today ?? CarbonImmutable::today())->startOfDay();
+
+        return $this->closing_date !== null && $this->closing_date->startOfDay()->lessThan($today);
+    }
+
+    /**
+     * Month the next cycle usually opens (1-12): the usual month, else the month of the last opening date, else null.
+     */
+    public function nextOpenMonth(): ?int
+    {
+        if ($this->usual_open_month !== null && $this->usual_open_month >= 1 && $this->usual_open_month <= 12) {
+            return $this->usual_open_month;
+        }
+
+        return $this->opening_date?->month;
     }
 
     /**
@@ -449,6 +493,15 @@ class Scholarship extends Model
         $usual = $this->usual_open_month !== null && $this->usual_open_month >= 1 && $this->usual_open_month <= 12
             ? CarbonImmutable::create(2000, $this->usual_open_month, 1)?->locale('id')
             : null;
+
+        // Keputusan Farhan 2026-12-09: a cycle that already closed waits for the next one, so the old range is not shown.
+        if ($this->hasClosedThisCycle()) {
+            $next = $this->nextOpenMonth();
+
+            return $next !== null
+                ? __('Biasanya buka :month', ['month' => CarbonImmutable::create(2000, $next, 1)?->locale('id')->translatedFormat('F')])
+                : __('Terakhir tutup :date', ['date' => $close?->locale('id')->translatedFormat('j M Y')]);
+        }
 
         if ($open !== null && $close !== null) {
             $same_year = $open->year === $close->year;
@@ -492,13 +545,38 @@ class Scholarship extends Model
         }
 
         if ($this->usual_open_month !== null && $this->usual_open_month >= 1 && $this->usual_open_month <= 12) {
-            $next = $today->startOfMonth()->setMonth($this->usual_open_month);
-            $next = $next->lessThan($today->startOfMonth()) ? $next->addYear() : $next;
-
-            return ['state' => 'usual', 'days' => (int) $today->startOfMonth()->diffInDays($next)];
+            return ['state' => 'usual', 'days' => $this->daysToMonth($today, $this->usual_open_month)];
         }
 
         return ['state' => 'unknown', 'days' => null];
+    }
+
+    /**
+     * The one openness label a mentee sees (keputusan Farhan 2026-12-09): "Sedang buka", "Belum dibuka" (opens later,
+     * only the usual month is known, or this cycle already closed) or "Belum ada kabar". Admin-closed stays "Ditutup".
+     */
+    public function opennessLabel(?CarbonImmutable $today = null): string
+    {
+        if ($this->status === ScholarshipStatus::Closed) {
+            return __('Ditutup');
+        }
+
+        return match ($this->windowState($today)['state']) {
+            'open' => __('Sedang buka'),
+            'soon', 'usual', 'closed' => __('Belum dibuka'),
+            default => __('Belum ada kabar'),
+        };
+    }
+
+    /**
+     * Days from the start of this month to the start of the next given month (0 when it is this month).
+     */
+    private function daysToMonth(CarbonImmutable $today, int $month): int
+    {
+        $next = $today->startOfMonth()->setMonth($month);
+        $next = $next->lessThan($today->startOfMonth()) ? $next->addYear() : $next;
+
+        return (int) $today->startOfMonth()->diffInDays($next);
     }
 
     /**
@@ -514,7 +592,7 @@ class Scholarship extends Model
             'open' => $this->closing_date !== null ? min(999, (int) $today->diffInDays($this->closing_date->startOfDay())) : 999,
             'soon' => 1000 + (int) $days,
             'usual' => 2000 + (int) $days,
-            'closed' => 9000,
+            'closed' => $this->nextOpenMonth() !== null ? 2000 + $this->daysToMonth($today, (int) $this->nextOpenMonth()) : 5000,
             default => 5000,
         };
     }

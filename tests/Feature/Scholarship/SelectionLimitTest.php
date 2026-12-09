@@ -125,14 +125,25 @@ test('the active application is the closest unfinished scholarship', function ()
         ->and($this->service->nextApplication($this->mentee)?->scholarship_id)->toBe($second->id);
 });
 
-test('an expired scholarship cannot be selected', function () {
+test('a scholarship whose cycle closed can be selected to prepare for the next one', function () {
+    // Keputusan Farhan 2026-12-09: "masuk belum dibuka".
     $expired = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
         'scope' => LocationScope::DalamNegeri,
         'closing_date' => now()->subDay()->toDateString(),
     ]);
 
-    expect($this->service->unavailableIds([$expired->id]))->toBe([$expired->id])
-        ->and($this->service->select($this->mentee, [$expired->id]))->toBe(0);
+    expect($this->service->unavailableIds([$expired->id]))->toBe([])
+        ->and($this->service->select($this->mentee, [$expired->id]))->toBe(1);
+});
+
+test('a duplicate or team-closed scholarship cannot be selected', function () {
+    $original = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create(['scope' => LocationScope::DalamNegeri]);
+    $duplicate = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create(['scope' => LocationScope::DalamNegeri]);
+    $duplicate->forceFill(['duplicate_of_id' => $original->id])->saveQuietly();
+    $closed = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->closed()->create(['scope' => LocationScope::DalamNegeri]);
+
+    expect($this->service->unavailableIds([$duplicate->id, $closed->id]))->toEqualCanonicalizing([$duplicate->id, $closed->id])
+        ->and($this->service->select($this->mentee, [$duplicate->id, $closed->id]))->toBe(0);
 });
 
 test('a draft scholarship cannot be selected', function () {

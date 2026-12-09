@@ -56,12 +56,11 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
             return 0;
         }
 
-        // Only scholarships that are still open for registration may be chosen,
-        // so a lapsed closing date can never be selected even while the record
-        // still carries the "active" status.
+        // Only active, non-duplicate scholarships may be chosen. Keputusan Farhan 2026-12-09 ("masuk belum dibuka"):
+        // one whose window already closed is still chosen, to be prepared for its next cycle.
         $scholarships = Scholarship::query()
             ->whereIn('id', $ids)
-            ->open()
+            ->selectable()
             ->orderBy('closing_date')
             ->get();
 
@@ -186,7 +185,7 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
         /** @var array<int, int> $available */
         $available = Scholarship::query()
             ->whereIn('id', $ids)
-            ->open()
+            ->selectable()
             ->pluck('id')
             ->all();
 

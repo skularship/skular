@@ -440,9 +440,10 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
         if ($scholarship->closing_date !== null) {
             if (! $scholarship->isOpen()) {
+                // Keputusan Farhan 2026-12-09: "cocok" means the requirements are met, so a closed cycle only lowers
+                // the order (open ones first) and never the tier; the mentee can prepare for the next cycle.
                 $penalty += self::PENALTY_DEADLINE_PASSED;
-                $deadline_urgent = true;
-                $reasons[] = new MatchReasonData('Deadline', 'Pendaftaran sudah ditutup.', false);
+                $reasons[] = new MatchReasonData('Jadwal', 'Belum dibuka lagi. Siapkan dari sekarang untuk pendaftaran berikutnya.', true, informational: true);
             } elseif ($days_remaining !== null && $days_remaining <= self::URGENT_DEADLINE_DAYS) {
                 $penalty += self::PENALTY_DEADLINE_SOON;
                 $deadline_urgent = true;

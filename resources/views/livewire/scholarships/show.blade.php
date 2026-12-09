@@ -12,6 +12,10 @@
 @php
     $days = $scholarship->daysRemaining();
     $is_open = $scholarship->isOpen();
+    // Keputusan Farhan 2026-12-09: a closed cycle is "Belum dibuka" (greyed) and can still be chosen to prepare early.
+    $is_lit = $scholarship->windowState()['state'] === 'open';
+    $waits_next_cycle = $scholarship->hasClosedThisCycle();
+    $can_pick = $scholarship->isSelectable();
     $urgent = $is_open && $days !== null && $days <= 14;
     $benefit = $scholarship->benefitLine();
     $total_days = ($scholarship->opening_date && $scholarship->closing_date) ? max(1, (int) $scholarship->opening_date->diffInDays($scholarship->closing_date)) : null;
@@ -41,12 +45,12 @@
     <section class="sk-grad-ocean sk-text-lift relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail" @if (blank($scholarship->logo_path) && filled($scholarship->link)) wire:init="loadLogo" @endif>
         {{-- Revisi 2026-12-06: the banner shows the scholarship logo (rule 10: identification only) when there is one. --}}
         <div class="relative h-36 overflow-hidden sm:h-44">
-            <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_open" />
+            <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_lit" />
             @if (blank($scholarship->logo_url))
                 <span class="absolute inset-0 bg-brand-teal-deep/30" aria-hidden="true"></span>
             @endif
             <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
-                <span @class(['rounded-full px-3 py-1 font-display text-xs font-extrabold', 'bg-brand-gold text-brand-ink' => $is_open, 'bg-white/85 text-brand-ink' => ! $is_open])>{{ $scholarship->status->label() }}</span>
+                <span @class(['rounded-full px-3 py-1 font-display text-xs font-extrabold', 'bg-brand-gold text-brand-ink' => $is_lit, 'bg-white/85 text-brand-ink' => ! $is_lit]) data-test="openness">{{ $scholarship->opennessLabel() }}</span>
                 @if ($urgent)
                     <span class="inline-flex items-center gap-1 rounded-full bg-coral px-3 py-1 font-display text-xs font-extrabold text-white"><x-icons.app-icon name="fire" class="size-3.5" />{{ __(':count hari lagi', ['count' => $days]) }}</span>
                 @endif
@@ -76,13 +80,19 @@
             </div>
 
             <div class="flex shrink-0 items-center gap-3 rounded-[22px] bg-white/12 px-4 py-3" data-test="deadline-ring">
-                <x-ui.ring-progress :value="$time_left ?? ($is_open ? 100 : 0)" :size="64" :stroke="7" tone="gold" :label="__('Sisa waktu pendaftaran')">
-                    <span class="num text-sm font-black text-white">{{ $days ?? '-' }}</span>
+                <x-ui.ring-progress :value="$waits_next_cycle ? 0 : ($time_left ?? ($is_open ? 100 : 0))" :size="64" :stroke="7" tone="gold" :label="__('Sisa waktu pendaftaran')">
+                    <span class="num text-sm font-black text-white">{{ $waits_next_cycle ? '-' : ($days ?? '-') }}</span>
                 </x-ui.ring-progress>
                 <div>
-                    <p class="font-display text-xs font-bold text-white/75">{{ __('Ditutup') }}</p>
-                    <p class="font-display text-sm font-extrabold">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
-                    <p class="text-xs text-white/75">{{ $days === null ? __('tanpa tenggat') : __(':days hari lagi', ['days' => $days]) }}</p>
+                    @if ($waits_next_cycle)
+                        <p class="font-display text-xs font-bold text-white/75">{{ __('Belum dibuka') }}</p>
+                        <p class="font-display text-sm font-extrabold" data-test="next-cycle">{{ $scholarship->windowLabel() }}</p>
+                        <p class="text-xs text-white/75">{{ __('Siapkan dari sekarang') }}</p>
+                    @else
+                        <p class="font-display text-xs font-bold text-white/75">{{ __('Ditutup') }}</p>
+                        <p class="font-display text-sm font-extrabold">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
+                        <p class="text-xs text-white/75">{{ $days === null ? __('tanpa tenggat') : __(':days hari lagi', ['days' => $days]) }}</p>
+                    @endif
                 </div>
             </div>
         </div>
@@ -106,7 +116,7 @@
                     <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
                         {{ __('Buka langkahnya') }}
                     </x-actions.button>
-                @elseif (! $is_open)
+                @elseif (! $can_pick)
                     <x-actions.button type="button" disabled icon="lock-closed">
                         {{ __('Pendaftaran ditutup') }}
                     </x-actions.button>
@@ -220,7 +230,7 @@
         @if ($scholarship->verification_date)
             <p class="text-xs text-zinc-500">{{ __('Tanggal verifikasi: :date', ['date' => $scholarship->verification_date->translatedFormat('d M Y')]) }}</p>
         @endif
-        {{-- The "Cek Kecocokanmu" step of the path (Langkah v2), done with one tap here or by checking the match. --}}
+        {{-- The "Cek Syarat" step of the path (Langkah v2), done with one tap here or by checking the match. --}}
         @if ($application)
             <div class="flex flex-wrap items-center gap-3 border-t border-brand-line pt-4" data-test="requirements-read">
                 @if ($application->requirements_read_at)
@@ -638,7 +648,7 @@
                     <p class="font-display text-sm font-extrabold text-brand-ink">{{ __('Centang berkasmu di langkah persiapan.') }}</p>
                     @if ($application)
                         <x-actions.link-button :href="route('dashboard', ['jalur' => $application->id]).'#langkah-berkas'" wire:navigate iconTrailing="arrow-right" data-test="go-checklist">{{ __('Centang berkasku') }}</x-actions.link-button>
-                    @elseif ($is_open && ! $at_limit)
+                    @elseif ($can_pick && ! $at_limit)
                         <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-from-berkas">{{ __('Mulai persiapan') }}</x-actions.button>
                     @endif
                 </div>

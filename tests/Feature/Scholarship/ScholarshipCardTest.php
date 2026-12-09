@@ -103,10 +103,9 @@ test('the recommendation card shows the match label but never the numeric score'
         ->assertDontSeeText((string) $match->score);
 });
 
-test('a closed scholarship card cannot be selected or made primary', function () {
-    cardScholarship(['scholarship_name' => 'Beasiswa Tutup', 'closing_date' => now()->subDay()]);
-
-    $closed = Scholarship::query()->where('scholarship_name', 'Beasiswa Tutup')->firstOrFail();
+test('a scholarship closed by the team cannot be selected or made primary', function () {
+    $closed = cardScholarship(['scholarship_name' => 'Beasiswa Tutup']);
+    $closed->forceFill(['status' => \App\Enums\ScholarshipStatus::Closed])->saveQuietly();
     $mentee = cardMentee();
 
     Livewire::actingAs($mentee)
@@ -118,6 +117,43 @@ test('a closed scholarship card cannot be selected or made primary', function ()
         ->call('toggle', $closed->id);
 
     expect($mentee->scholarshipApplications()->count())->toBe(0);
+});
+
+test('a scholarship whose cycle closed reads Belum dibuka and can still be chosen to prepare early', function () {
+    // Keputusan Farhan 2026-12-09: "masuk belum dibuka".
+    $closed = cardScholarship([
+        'scholarship_name' => 'Beasiswa Siklus Lalu',
+        'opening_date' => now()->subMonths(3)->toDateString(),
+        'closing_date' => now()->subDay()->toDateString(),
+        'usual_open_month' => null,
+    ]);
+    $mentee = cardMentee();
+
+    Livewire::actingAs($mentee)
+        ->test(Index::class)
+        ->assertSeeText('Belum dibuka')
+        ->assertSeeText('Biasanya buka '.now()->subMonths(3)->locale('id')->translatedFormat('F'))
+        ->assertDontSeeText('Sudah tutup')
+        ->call('toggle', $closed->id);
+
+    expect($mentee->scholarshipApplications()->pluck('scholarship_id')->all())->toBe([$closed->id]);
+
+    $this->actingAs($mentee)->get(route('scholarships.show', $closed))
+        ->assertOk()
+        ->assertSeeHtml('data-test="next-cycle"')
+        ->assertSee('Belum dibuka');
+});
+
+test('the window chip has three plain labels', function () {
+    $open = cardScholarship(['opening_date' => now()->subWeek()->toDateString(), 'closing_date' => now()->addMonth()->toDateString()]);
+    $later = cardScholarship(['opening_date' => now()->addMonth()->toDateString(), 'closing_date' => now()->addMonths(2)->toDateString()]);
+    $usual = cardScholarship(['opening_date' => null, 'closing_date' => null, 'usual_open_month' => 3]);
+    $unknown = cardScholarship(['opening_date' => null, 'closing_date' => null, 'usual_open_month' => null]);
+
+    expect($open->opennessLabel())->toBe('Sedang buka')
+        ->and($later->opennessLabel())->toBe('Belum dibuka')
+        ->and($usual->opennessLabel())->toBe('Belum dibuka')
+        ->and($unknown->opennessLabel())->toBe('Belum ada kabar');
 });
 
 test('only a chosen scholarship can be made primary', function () {

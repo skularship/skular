@@ -3,7 +3,7 @@
      1. "Lagi kamu kejar": ONE stacked card of the shown scholarship (benefit, deadline, progress) with the other picks
         peeking behind it; up/down (or a vertical swipe) goes to the previous/next scholarship. "Langkah hari ini" opens
         the current step; "Info beasiswa" goes to page 1.
-     2. The steps of that scholarship in their real timeline (JourneyService::path()): Cek Kecocokanmu with the real
+     2. The steps of that scholarship in their real timeline (JourneyService::path()): Cek Syarat with the real
         match, berkas checklist inline (Track\Berkas), what is sent with the application (esai, tes), Paket Daftar,
         Kirim inline (Track\Show), then the stages after submitting (wawancara, Tahap Lainnya) and Catat Hasil inline.
         Two views with a toggle (keputusan Farhan 2026-12-08): "Jalan" (partials.daftar-lane, Duolingo nodes + sheets,
@@ -15,7 +15,9 @@
 @php
     $first_name = \Illuminate\Support\Str::before($user->name, ' ');
     $scholarship = $primary?->scholarship;
-    $days_left = $scholarship?->daysRemaining();
+    // Keputusan Farhan 2026-12-09: a closed cycle reads "belum dibuka lagi" (prepared for the next one), not a countdown.
+    $waits_next_cycle = $scholarship?->hasClosedThisCycle() ?? false;
+    $days_left = $waits_next_cycle ? null : $scholarship?->daysRemaining();
 
     // 2 halaman (keputusan Farhan 2026-12-08): every step of this scholarship, in its real timeline. While the AI
     // studies a "Hanya informasi" scholarship, its own stages become the waiting card.
@@ -215,7 +217,7 @@
 
                     <div class="relative mt-3 flex flex-wrap items-center justify-between gap-3 px-5 pb-5 sm:px-6">
                         <p class="num text-sm text-white/85">
-                            {{ __(':done/:total langkah', ['done' => $path['done'], 'total' => $path['total']]) }}@if ($days_left !== null) · {{ $days_left > 0 ? __('tutup :count hari lagi', ['count' => $days_left]) : __('sudah tutup') }}@endif
+                            {{ __(':done/:total langkah', ['done' => $path['done'], 'total' => $path['total']]) }}@if ($waits_next_cycle) · {{ __('belum dibuka lagi') }}@elseif ($days_left !== null) · {{ $days_left > 0 ? __('tutup :count hari lagi', ['count' => $days_left]) : __('tutup hari ini') }}@endif
                         </p>
                         <div class="flex items-center gap-2">
                             @if ($selected_count < $max_selections)
@@ -282,7 +284,7 @@
                             $pick_path = $paths[$pick->id] ?? null;
                             $pick_legs = $pick_path === null ? collect() : collect([...$pick_path['intro'], ...$pick_path['shared'], ...$pick_path['special']]);
                             $pick_next = $pick_legs->firstWhere('state', 'current');
-                            $pick_days = $pick->scholarship?->daysRemaining();
+                            $pick_days = ($pick->scholarship?->hasClosedThisCycle() ?? false) ? null : $pick->scholarship?->daysRemaining();
                             $is_shown = $pick->id === $primary?->id;
                         @endphp
                         <li wire:key="pick-{{ $pick->id }}">
@@ -302,7 +304,7 @@
                                     <span class="min-w-0 truncate font-display text-sm font-extrabold text-brand-ink">{{ $pick->scholarship?->scholarship_name }}</span>
                                     @if ($pick_days !== null)
                                         <span @class(['num shrink-0 rounded-full px-2 py-0.5 font-display text-[0.6875rem] font-black', 'bg-coral-soft text-coral-ink' => $pick_days <= 7, 'bg-brand-cream text-zinc-600' => $pick_days > 7])>
-                                            {{ $pick_days > 0 ? __(':count hari', ['count' => $pick_days]) : __('tutup') }}
+                                            {{ $pick_days > 0 ? __(':count hari', ['count' => $pick_days]) : __('hari ini') }}
                                         </span>
                                     @endif
                                 </span>

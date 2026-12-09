@@ -7,7 +7,7 @@
      Revisi 2026-12-06: the preview is the card itself growing into a bigger card with more info (fx.js skPeek,
      teleported to <body> so nothing clips it) when the pointer rests on the name OR the logo, and shrinking back
      when it leaves. Scholarships with the same name show as one card with a badge per jenjang (variants).
-     Props: scholarship (Scholarship model), selected, disabled (cap reached or closed), recommended (tier label or
+     Props: scholarship (Scholarship model), selected, disabled (cap reached or not selectable), recommended (tier label or
      null), tier-variant, primary (bool, only in Pilihanku), just-moved, variants (same-name scholarships, other
      jenjang, each with its own detail link and check). Slot: extra actions in the footer. --}}
 @props([
@@ -24,6 +24,8 @@
 
 @php
     $is_open = $scholarship->isOpen();
+    // Keputusan Farhan 2026-12-09: only "Sedang buka" is bright; "Belum dibuka" and "Belum ada kabar" are greyed.
+    $is_lit = $scholarship->windowState()['state'] === 'open';
     $days = $scholarship->daysRemaining();
     $urgent = $is_open && $days !== null && $days <= 14;
     $benefit = $scholarship->benefitLine();
@@ -53,7 +55,7 @@
                     x-on:touchmove.passive="cancelPress()"
                     data-test="card-logo"
                 >
-                    <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_open" />
+                    <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_lit" />
                 </div>
 
                 <div class="min-w-0 flex-1">
@@ -64,7 +66,7 @@
                         @if ($primary)
                             <span class="inline-flex items-center gap-1.5 font-display text-xs font-bold text-brand-orange"><span class="sk-mark" aria-hidden="true"></span>{{ __('Utama') }}</span>
                         @endif
-                        @if (! $is_open)
+                        @if ($scholarship->status === \App\Enums\ScholarshipStatus::Closed)
                             <x-ui.pill variant="warning">{{ __('Ditutup') }}</x-ui.pill>
                         @elseif ($urgent)
                             <x-ui.pill variant="danger" icon="fire">{{ $days > 0 ? __(':days hari lagi', ['days' => $days]) : __('Tutup hari ini') }}</x-ui.pill>
@@ -115,7 +117,7 @@
                                 data-test="card-preview"
                             >
                                 <div class="relative h-32 overflow-hidden">
-                                    <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_open" />
+                                    <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_lit" />
                                     <span class="absolute inset-0 bg-brand-ink/35" aria-hidden="true"></span>
                                     <p class="absolute inset-x-4 bottom-2.5 font-display text-lg leading-snug font-black text-white">{{ $scholarship->scholarship_name }}</p>
                                 </div>

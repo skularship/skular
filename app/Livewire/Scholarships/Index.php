@@ -336,7 +336,7 @@ class Index extends Component
         }
 
         if ($applications->unavailableIds([$scholarship_id]) !== []) {
-            $this->dispatch('toast', variant: 'warning', text: __('Beasiswa ini sudah tidak dibuka untuk pendaftaran.'));
+            $this->dispatch('toast', variant: 'warning', text: __('Beasiswa ini belum bisa dipilih.'));
 
             return;
         }

@@ -290,8 +290,8 @@ class Show extends Component
      */
     private function select(User $user, ScholarshipApplicationServiceInterface $application_service): bool
     {
-        if (! $this->scholarship->isOpen()) {
-            $this->addError('selection', __('Pendaftaran beasiswa ini sudah ditutup.'));
+        if (! $this->scholarship->isSelectable()) {
+            $this->addError('selection', __('Beasiswa ini belum bisa dipilih.'));
 
             return false;
         }

@@ -141,16 +141,17 @@ test('a mentee can change which chosen scholarship is primary', function () {
         ->and($this->mentee->scholarshipApplications()->where('is_primary', true)->count())->toBe(1);
 });
 
-test('closed and draft scholarships cannot be checked', function () {
+test('draft scholarships cannot be checked but a closed cycle can be prepared for', function () {
     $expired = fittingScholarship(['closing_date' => now()->subDay()]);
     $draft = Scholarship::factory()->forLevel(EducationLevel::S1)->draft()->create(['scope' => LocationScope::DalamNegeri]);
 
     Livewire::actingAs($this->mentee)->test(Index::class)
-        ->call('toggle', $expired->id)
+        ->call('toggle', $draft->id)
         ->assertDispatched('toast', variant: 'warning')
-        ->call('toggle', $draft->id);
+        ->call('toggle', $expired->id);
 
-    expect($this->mentee->scholarshipApplications()->count())->toBe(0);
+    // Keputusan Farhan 2026-12-09: a closed cycle is "Belum dibuka" and is chosen to prepare for the next one.
+    expect($this->mentee->scholarshipApplications()->pluck('scholarship_id')->all())->toBe([$expired->id]);
 });
 
 test('recommendations show at most six cards and the rest stay in the catalog', function () {
