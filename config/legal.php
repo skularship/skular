@@ -64,8 +64,8 @@ return [
             'effective_at' => '2026-12-08',
         ],
         'cookies' => [
-            'version' => '1.0',
-            'effective_at' => '2026-11-16',
+            'version' => '1.1',
+            'effective_at' => '2026-12-09',
         ],
         'refund' => [
             // 1.1 (2026-12-08): only Setoran Berkas uploads beyond the Gratis free slots count as using Pro.

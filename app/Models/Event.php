@@ -33,6 +33,7 @@ use LogicException;
  * @property CarbonImmutable $starts_at Stored in UTC, shown in WIB.
  * @property CarbonImmutable $ends_at
  * @property string|null $location_url Zoom/Meet link; only for registered mentees from H-1.
+ * @property string|null $stream_url YouTube/Drive live link played inside the event page.
  * @property int|null $capacity Null = unlimited.
  * @property EventAudience $audience
  * @property string|null $invite_tag users.tags value required when audience is Undangan.
@@ -55,6 +56,7 @@ use LogicException;
     'starts_at',
     'ends_at',
     'location_url',
+    'stream_url',
     'capacity',
     'audience',
     'invite_tag',

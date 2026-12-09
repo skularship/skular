@@ -9,6 +9,7 @@ use App\Filament\Resources\Events\RelationManagers\RegistrationsRelationManager;
 use App\Filament\Resources\Events\Schemas\EventForm;
 use App\Filament\Resources\Events\Tables\EventsTable;
 use App\Models\Event;
+use App\Support\AdminNewFeature;
 use BackedEnum;
 use Filament\Resources\Pages\PageRegistration;
 use Filament\Resources\Resource;
@@ -84,5 +85,21 @@ class EventResource extends Resource
             'create' => CreateEvent::route('/create'),
             'edit' => EditEvent::route('/{record}/edit'),
         ];
+    }
+
+    /**
+     * Red "Baru" marker while the new feature on this menu is fresh.
+     */
+    public static function getNavigationBadge(): ?string
+    {
+        return AdminNewFeature::badge('events_simple');
+    }
+
+    /**
+     * Color of the navigation badge.
+     */
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
     }
 }

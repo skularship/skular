@@ -5,6 +5,7 @@ namespace App\Livewire\Events;
 use App\Contracts\EventServiceInterface;
 use App\Models\Event;
 use App\Models\User;
+use App\Support\VideoEmbed;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Locked;
@@ -137,6 +138,8 @@ class Show extends Component
             'is_registered' => $registration?->isActive() ?? false,
             'is_full' => $events->isFull($this->event),
             'can_see_link' => $events->canSeeLink($this->user(), $this->event),
+            'stream_embed' => $events->streamEmbedFor($this->user(), $this->event),
+            'recording_embed' => VideoEmbed::url($this->event->recording_url),
             'questions' => $this->event->questions(),
             'is_free_preview' => ! $events->canSee($this->user(), $this->event),
         ]);

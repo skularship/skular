@@ -11,6 +11,7 @@ use App\Enums\EventStatus;
 use App\Models\Event;
 use App\Models\EventRegistration;
 use App\Models\User;
+use App\Support\VideoEmbed;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -27,6 +28,11 @@ class EventService implements EventServiceInterface
      * Hours before the start from which the Zoom/Meet link is shown (H-1).
      */
     public const LINK_VISIBLE_HOURS_BEFORE = 24;
+
+    /**
+     * Minutes before the start from which the embedded live stream shows.
+     */
+    public const STREAM_VISIBLE_MINUTES_BEFORE = 30;
 
     /**
      * Maximum length of a registration answer.
@@ -239,6 +245,25 @@ class EventService implements EventServiceInterface
             ->where('user_id', $user->id)
             ->where('status', EventRegistrationStatus::Registered)
             ->update(['status' => EventRegistrationStatus::Cancelled]);
+    }
+
+    /**
+     * Player URL of the YouTube/Drive live stream for a registered mentee,
+     * from STREAM_VISIBLE_MINUTES_BEFORE before the start until the end.
+     */
+    public function streamEmbedFor(User $user, Event $event): ?string
+    {
+        $embed = VideoEmbed::url($event->stream_url);
+
+        if ($embed === null || $event->status !== EventStatus::Published || $event->hasEnded()) {
+            return null;
+        }
+
+        if (now()->lt($event->starts_at->subMinutes(self::STREAM_VISIBLE_MINUTES_BEFORE))) {
+            return null;
+        }
+
+        return ($this->registrationFor($user, $event)?->isActive() ?? false) ? $embed : null;
     }
 
     /**

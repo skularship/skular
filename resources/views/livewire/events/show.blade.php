@@ -1,4 +1,4 @@
-{{-- Event detail (App\Livewire\Events\Show): poster, WIB time, Markdown description, one main action ("Daftar sekarang" → short questions → done), the meeting link from H-1 for registered mentees only, "Tambah ke kalender" (.ics), and the 1-5 feedback card after the event.
+{{-- Event detail (App\Livewire\Events\Show): poster, WIB time, Markdown description, one main action ("Daftar sekarang" → short questions → done), the meeting link from H-1 for registered mentees only, the YouTube/Drive live stream and recording played in place (click to play, App\Support\VideoEmbed), "Tambah ke kalender" (.ics), and the 1-5 feedback card after the event.
      A Gratis mentee opening the Pro free-preview recording ($is_free_preview) sees a short note with a link to Pro. --}}
 @php
     $has_ended = $event->hasEnded();
@@ -36,9 +36,13 @@
             <div class="rounded-3xl bg-brand-teal/6 p-5" data-test="event-action">
                 @if ($has_ended)
                     @if ($event->recording_url)
-                        <x-actions.link-button :href="$event->recording_url" target="_blank" rel="noopener" size="lg" icon="play" class="w-full sm:w-auto">
-                            {{ __('Tonton rekaman') }}
-                        </x-actions.link-button>
+                        @if ($recording_embed)
+                            @include('livewire.events.partials.video-player', ['src' => $recording_embed, 'label' => __('Putar rekaman'), 'test' => 'event-recording-player'])
+                        @else
+                            <x-actions.link-button :href="$event->recording_url" target="_blank" rel="noopener" size="lg" icon="play" class="w-full sm:w-auto">
+                                {{ __('Tonton rekaman') }}
+                            </x-actions.link-button>
+                        @endif
 
                         @if ($is_free_preview)
                             <p class="mt-4 text-base text-zinc-700" data-test="free-preview-note">
@@ -51,6 +55,12 @@
                     @endif
                 @elseif ($is_registered)
                     <p class="text-lg font-bold text-emerald-700">{{ __('Kamu terdaftar.') }}</p>
+
+                    @if ($stream_embed)
+                        <div class="mt-4">
+                            @include('livewire.events.partials.video-player', ['src' => $stream_embed, 'label' => __('Tonton live di sini'), 'test' => 'event-stream-player'])
+                        </div>
+                    @endif
 
                     @if ($can_see_link)
                         <x-actions.link-button :href="$event->location_url" target="_blank" rel="noopener" size="lg" icon="video-camera" class="mt-4 w-full sm:w-auto" data-test="event-link">
