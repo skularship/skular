@@ -8,6 +8,7 @@ use App\Filament\Actions\ResendVerificationEmailAction;
 use App\Models\Event;
 use App\Models\EventRegistration;
 use App\Models\User;
+use App\Support\AdminNewFeature;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
@@ -317,7 +318,7 @@ class UsersTable
         return Action::make('sendDiamondByEmail')
             ->label('Hadiah massal (Pro / Diamond)')
             ->icon(Heroicon::OutlinedGift)
-            ->badge('Baru')
+            ->badge(AdminNewFeature::badge('gift_blast'))
             ->badgeColor('danger')
             ->visible(fn (): bool => self::canGrant())
             ->modalHeading('Hadiah massal')

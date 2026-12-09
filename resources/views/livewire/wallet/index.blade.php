@@ -36,7 +36,26 @@
                     <span class="grid size-11 place-items-center rounded-2xl sk-grad-ocean text-white"><x-icons.app-icon :name="$item['icon']" variant="s" class="size-5" /></span>
                     <h3 class="font-display text-base font-black text-brand-ink">{{ $item['title'] }}</h3>
                     <p class="text-sm text-zinc-600">{{ $item['description'] }}</p>
-                    @if ($item['locked'] ?? false)
+                    {{-- Keputusan Farhan 2026-12-09: limited seats (shop_stocks) show the batch and the real seats left. --}}
+                    @if (($item['label'] ?? null) || ($item['event_url'] ?? null))
+                        <p class="text-xs font-semibold text-sky-ink">
+                            @if ($item['event_url'] ?? null)
+                                <a href="{{ $item['event_url'] }}" wire:navigate class="underline underline-offset-2">{{ $item['label'] ?: __('Lihat event') }}</a>
+                            @else
+                                {{ $item['label'] }}
+                            @endif
+                        </p>
+                    @endif
+                    @if (($item['stock'] ?? null) !== null && ! ($item['sold_out'] ?? false))
+                        <span class="inline-flex w-fit items-center gap-1 rounded-full bg-coral-soft px-2.5 py-0.5 font-display text-xs font-black text-coral-ink" data-test="shop-stock-{{ $item['key'] }}">
+                            <x-icons.app-icon name="fire" variant="s" class="size-3.5" />{{ __('Sisa :n kursi', ['n' => $item['stock']]) }}
+                        </span>
+                    @endif
+                    @if ($item['sold_out'] ?? false)
+                        <span class="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-cream px-4 py-2.5 font-display text-sm font-extrabold text-zinc-500" data-test="shop-sold-out-{{ $item['key'] }}">
+                            {{ __('Habis, tunggu batch berikutnya') }}
+                        </span>
+                    @elseif ($item['locked'] ?? false)
                         {{-- Revisi 2026-12-06 malam (Farhan): locked items show a padlock and cannot be bought. --}}
                         <span class="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-cream px-4 py-2.5 font-display text-sm font-extrabold text-zinc-500" data-test="shop-locked-{{ $item['key'] }}">
                             <x-icons.app-icon name="lock-closed" variant="s" class="size-4" />{{ __('Segera hadir') }}

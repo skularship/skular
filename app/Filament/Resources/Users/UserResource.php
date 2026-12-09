@@ -9,6 +9,7 @@ use App\Filament\Resources\Users\RelationManagers\ConsentsRelationManager;
 use App\Filament\Resources\Users\Schemas\UserForm;
 use App\Filament\Resources\Users\Tables\UsersTable;
 use App\Models\User;
+use App\Support\AdminNewFeature;
 use BackedEnum;
 use Filament\Resources\Pages\PageRegistration;
 use Filament\Resources\Resource;
@@ -87,5 +88,21 @@ class UserResource extends Resource
             'create' => CreateUser::route('/create'),
             'edit' => EditUser::route('/{record}/edit'),
         ];
+    }
+
+    /**
+     * Red "Baru" marker while the new feature on this menu is fresh.
+     */
+    public static function getNavigationBadge(): ?string
+    {
+        return AdminNewFeature::badge('gift_blast');
+    }
+
+    /**
+     * Color of the navigation badge.
+     */
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
     }
 }

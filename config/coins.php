@@ -188,12 +188,13 @@ return [
             'icon' => 'sparkles',
         ],
         'private_event' => [
-            'title' => 'Kursi event privat',
-            'description' => 'Satu kursi di sesi kecil bareng mentor. Tim Skular menghubungimu untuk jadwalnya.',
+            'title' => 'Kursi event berbayar',
+            'description' => 'Satu kursi di kelas kecil bareng mentor. Kursinya terbatas, tim Skular menghubungimu untuk jadwalnya.',
             'cost' => 350,
             'type' => 'request',
             'icon' => 'calendar-days',
-            // Revisi 2026-12-06 malam (Farhan): locked for now, shown but cannot be bought.
+            // Revisi 2026-12-06 malam (Farhan): locked unless the team opens it with seats in "Event berbayar & Coaching"
+            // (shop_stocks, keputusan Farhan 2026-12-09); this flag is only the fallback without a stock row.
             'locked' => true,
         ],
         'coaching' => [

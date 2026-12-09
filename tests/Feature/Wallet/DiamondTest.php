@@ -12,6 +12,9 @@ use App\Livewire\Wallet\Badge;
 use App\Livewire\Wallet\Index;
 use App\Models\CoinTransaction;
 use App\Models\DiamondRedemption;
+use App\Models\Event;
+use App\Models\EventRegistration;
+use App\Models\ShopStock;
 use App\Models\User;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -117,7 +120,7 @@ test('the Diamond shop spends Diamond, adds AI help for today, and refuses witho
 });
 
 test('a coaching request stays pending for the team', function () {
-    config(['coins.shop.coaching.locked' => false]);
+    ShopStock::query()->where('item', 'coaching')->update(['is_open' => true, 'stock' => null]);
     // Pro-price assertions; the non-Pro 2x is covered in TryoutPagesTest.
     config(['coins.non_pro_multiplier' => 1]);
     app(CoinServiceInterface::class)->credit($this->mentee, 5000, 'admin');
@@ -173,4 +176,31 @@ test('rating the AI recommendation earns 1 Diamond once per rated place', functi
 
     expect((int) $this->mentee->fresh()->coin_balance)->toBe($before + 1)
         ->and(app(VoucherServiceInterface::class)->effortScore($this->mentee))->toBe(0);
+});
+
+test('an open paid-event stock takes one seat per redemption and registers the mentee', function () {
+    // Keputusan Farhan 2026-12-09: event berbayar & coaching are sold with a limited stock set in the admin.
+    config(['coins.non_pro_multiplier' => 1]);
+    $event = Event::factory()->create();
+    ShopStock::query()->where('item', 'private_event')->update(['is_open' => true, 'stock' => 1, 'event_id' => $event->id]);
+    $first = User::factory()->create(['coin_balance' => 5000]);
+    $second = User::factory()->create(['coin_balance' => 5000]);
+    $shop = app(DiamondShopServiceInterface::class);
+
+    $shop->redeem($first, 'private_event');
+
+    expect(ShopStock::query()->where('item', 'private_event')->value('stock'))->toBe(0)
+        ->and(EventRegistration::query()->where('event_id', $event->id)->where('user_id', $first->id)->exists())->toBeTrue()
+        ->and(collect($shop->items())->firstWhere('key', 'private_event')['sold_out'])->toBeTrue()
+        ->and(fn () => $shop->redeem($second, 'private_event'))->toThrow(ValidationException::class, 'habis');
+
+    expect($second->fresh()->coin_balance)->toBe(5000);
+});
+
+test('the Diamond shop shows the seats left', function () {
+    ShopStock::query()->where('item', 'coaching')->update(['is_open' => true, 'stock' => 3]);
+
+    Livewire::actingAs($this->mentee)->test(Index::class)
+        ->assertSeeHtml('data-test="shop-stock-coaching"')
+        ->assertSee('3');
 });
