@@ -27,6 +27,23 @@ dengan goal Skular**.
 
 ---
 
+## V2.20.0 (2026-12-09)
+- [Insting Farhan "simpel but sure, langsung tau dia menuju ke mana"] **Profiling dibuka dengan tujuan**: pertanyaan pertama "Kamu cari beasiswa untuk jenjang apa?", baru jenjang sekarang, nilai, usia, dan seterusnya.
+  - Goal/Value: objektif 1 (lebih tepat): beasiswa yang muncul sejak awal sesuai jenjang yang dituju.
+  - Ukur dengan: profiling selesai / dimulai, dan rating "Seberapa cocok sama dirimu?" setelah Rekomendasi.
+- [Insting Farhan "cocok = filter syarat terpenuhi"] **Halaman Beasiswa urut Paling cocok** (tingkat cocok, lalu yang sedang buka, lalu skor), **Rekomendasi**: yang sedang buka dulu, lalu yang paling cocok. Siklus yang sudah tutup tidak lagi menurunkan label cocok.
+  - Lolos tes ChatGPT? Ya: urutan dihitung dari syarat asli tiap beasiswa vs profilmu, bukan daftar umum.
+  - Ukur dengan: pilih beasiswa dari 6 kartu teratas vs dari bawah.
+- [Insting Farhan "masuk belum dibuka"] **Label buka hanya tiga**: *Sedang buka* (menyala), *Belum dibuka* dan *Belum ada kabar* (abu-abu). Beasiswa yang siklusnya sudah tutup jadi *Belum dibuka* + "Biasanya buka {bulan}" dan **tetap bisa dipilih** untuk disiapkan dari sekarang; Daftar menulis "belum dibuka lagi".
+  - Goal/Value: retensi: mentee bisa mulai menyiapkan beasiswa besar jauh sebelum dibuka.
+  - Ukur dengan: pilihan beasiswa *Belum dibuka* dan progres langkahnya sebelum tanggal buka.
+- [Perilaku user, audit data] **Syarat jenis kelamin**: beasiswa khusus perempuan (u-Go, Glow & Lovely) tidak lagi "Sangat Cocok" untuk laki-laki. Jenis kelamin opsional di layar usia profiling; yang belum mengisi tetap melihat beasiswanya dengan ajakan mengisi.
+  - Ukur dengan: aduan "Info beasiswa salah" soal syarat.
+- [Insting Farhan "bahasa to the point Tahap Seleksi aja"] **Nama langkah Daftar**: Cek Syarat, Seleksi Berkas, Esai / Motlet, Tes Bahasa, Tes & Tahap Lain, Wawancara, Paket Daftar, Kirim Pendaftaran, Pengumuman.
+  - Ukur dengan: jawaban *Bingung* per langkah (Langkah ini jelas?).
+- [Insting Farhan "esai/motlet arahkan ke langkah cerita"] **Langkah ikut syarat bersumber**: esai/motivation letter di syarat atau checklist berkas memunculkan Esai / Motlet (dengan bahan cerita), skor IELTS/TOEFL di syarat memunculkan Tes Bahasa, walau tahapannya belum tertulis. Tes yang bukan skor bahasa (tes online, TPA, psikotes) tidak lagi salah masuk Tes Bahasa, tetapi ke *Tes & Tahap Lain* setelah Kirim.
+  - Ukur dengan: kesesuaian langkah (Antrean QC) dan *Bingung* di Tes Bahasa.
+
 ## V2.19.0 (2026-12-09)
 - [Insting Farhan "jangan cuma cari dari 1 laman, akurat dan akuntabel"] **50 beasiswa teratas dicek manual**: 42 beasiswa diisi dari situs resmi, booklet/pedoman, lalu dicocokkan dengan pengumuman kampus, pemerintah, dan media (angka dan tanggal dipakai bila resmi atau minimal 2 sumber sepakat). Syarat, berkas, tahapan seleksi, besaran dana, dan sumbernya ditandai *Dicek tim*. 3 baris dilewati karena tidak bisa dipastikan (Tiebymin Academy, Beasiswa Bantuan Belajar Mahasiswa, Beasiswa Bestari).
   - Goal/Value: objektif 1 (lebih tepat) dan moat data: info beasiswa yang bisa dipertanggungjawabkan, bukan tebakan AI.

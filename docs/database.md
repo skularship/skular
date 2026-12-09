@@ -547,6 +547,7 @@ Index: `(status, created_at)`; `(user_id, created_at)`
 | `sktm_require` | tinyint |  | '0' |
 | `minimum_value` | numeric | ya |  |
 | `maximum_age` | integer | ya |  |
+| `gender` | varchar(20) | ya |  |
 | `opening_date` | date | ya |  |
 | `closing_date` | date | ya |  |
 | `estimated_quota` | integer | ya |  |
@@ -657,6 +658,7 @@ Index: `(user_id, document, version)`
 | `avatar_url` | varchar | ya |  |
 | `level` | varchar | ya |  |
 | `age` | integer | ya |  |
+| `gender` | varchar(20) | ya |  |
 | `gpa` | numeric | ya |  |
 | `has_sktm` | tinyint | ya |  |
 | `desired_level` | varchar | ya |  |
