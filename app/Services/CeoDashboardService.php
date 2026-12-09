@@ -193,8 +193,9 @@ class CeoDashboardService implements CeoDashboardServiceInterface
 
             foreach (Scholarship::query()->whereIn('id', $ids)->get(['id', 'scholarship_name', 'level']) as $scholarship) {
                 $visitors = count($seen[$scholarship->id]['visits'] ?? []);
-                $total = (int) ($checked[$scholarship->id]->getAttribute('total') ?? 0);
-                $fresh = (int) ($checked[$scholarship->id]->getAttribute('fresh') ?? 0);
+                $application = $checked->get($scholarship->id);
+                $total = (int) ($application?->getAttribute('total') ?? 0);
+                $fresh = (int) ($application?->getAttribute('fresh') ?? 0);
                 $rows[] = [
                     'id' => $scholarship->id,
                     'name' => (string) $scholarship->scholarship_name,
