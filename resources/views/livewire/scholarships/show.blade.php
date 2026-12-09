@@ -537,6 +537,9 @@
                                                 <span class="mt-1 block italic text-zinc-700" data-test="source-quote">"{{ $document['source_quote'] }}"</span>
                                             @endif
                                             <a href="{{ $document['source_url'] }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-teal-deep underline">{{ __('Buka sumbernya') }}</a>
+                                        @elseif ($research_status === \App\Contracts\ScholarshipResearchServiceInterface::STATUS_ADMIN)
+                                            {{-- Revisi 2026-12-09: hand-checked lists name their sources under "Cek semua sumber". --}}
+                                            {{ __('Dicek tim Skular. Format bisa beda tiap kampus, cocokkan dengan pengumuman kampusmu.') }}
                                         @else
                                             {{ __('Lazim diminta. Cek situs resminya.') }}
                                         @endif
