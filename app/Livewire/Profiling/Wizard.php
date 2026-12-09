@@ -420,6 +420,9 @@ class Wizard extends Component
      */
     private function firstInvalidStep(array $errors, array $steps): int
     {
+        $first = null;
+
+        // The earliest step in the wizard order wins, whatever order the rules report their errors in.
         foreach (array_keys($errors) as $key) {
             $step = explode('.', (string) $key)[0];
             $step = in_array($step, self::STUDY_FIELD_PARTS, true) ? 'study_field' : $step;
@@ -429,11 +432,11 @@ class Wizard extends Component
             $index = array_search($step, $steps, true);
 
             if ($index !== false) {
-                return $index + 1;
+                $first = $first === null ? $index : min($first, $index);
             }
         }
 
-        return 1;
+        return $first === null ? 1 : $first + 1;
     }
 
     /**

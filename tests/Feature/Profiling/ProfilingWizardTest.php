@@ -52,7 +52,7 @@ test('the wizard starts on the first question', function () {
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->assertSet('step', 1)
-        ->assertSee('Jenjang');
+        ->assertSee('Kamu cari beasiswa untuk jenjang apa?');
 });
 
 test('the wizard navigates and answers on the client without step endpoints', function () {
@@ -188,8 +188,9 @@ test('an incomplete batch is rejected and points at the first missing question',
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [])
+        // Keputusan Farhan 2026-12-09: the goal (target jenjang) is the first question.
         ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 1)
-        ->assertHasErrors(['level']);
+        ->assertHasErrors(['desired_level', 'level']);
 
     expect($user->refresh()->profile_completed_at)->toBeNull();
 });
@@ -201,7 +202,7 @@ test('the age question enforces the allowed range on the final batch', function 
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'age' => '10'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 3)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 4)
         ->assertHasErrors(['age']);
 
     $user = User::factory()->create();
@@ -221,7 +222,7 @@ test('the gpa question rejects values outside the four point scale', function ()
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'gpa' => '4.5'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 2)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 3)
         ->assertHasErrors(['gpa']);
 });
 
@@ -232,7 +233,7 @@ test('a school or first semester student answers the report average instead of a
     Livewire::actingAs($student)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'level' => 'SMP', 'age' => '14', 'gpa' => null])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 2)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 3)
         ->assertHasErrors(['report_average']);
 
     Livewire::actingAs($student)
@@ -282,7 +283,7 @@ test('an option that is not offered by the backend is rejected', function () {
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'level' => 'sarjana'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 1)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 2)
         ->assertHasErrors(['level']);
 
     expect($user->refresh()->profile_completed_at)->toBeNull();

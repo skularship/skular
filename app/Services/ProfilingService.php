@@ -27,12 +27,13 @@ class ProfilingService implements ProfilingServiceInterface
      * @var array<int, string>
      */
     public const STEPS = [
-        // Keputusan Farhan 2026-12-08: level (+ semester) first, then the score that fits it (IPK or rapor).
+        // Keputusan Farhan 2026-12-09 ("kita mau langsung tau dia menuju ke mana"): the goal first, the scholarship
+        // jenjang the mentee aims for; then the current level (+ semester) and the score that fits it (IPK or rapor).
+        'desired_level',
         'level',
         'gpa',
         'age',
         'has_sktm',
-        'desired_level',
         'desired_location',
         'cluster',
         'study_field',

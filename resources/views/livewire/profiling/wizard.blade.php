@@ -873,7 +873,7 @@
 
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="desired_level" x-show="currentKey === 'desired_level'" {!! $stepAttributes !!} @if ($this->activeStep !== 'desired_level') x-cloak @endif>
                     <legend class="mb-5 w-full">
-                        @include('livewire.profiling.partials.question', ['key' => 'desired_level', 'question' => __('Jenjang apa yang pengen kamu kejar?'), 'hint' => __('Pilih satu target jenjang studi tujuanmu.')])
+                        @include('livewire.profiling.partials.question', ['key' => 'desired_level', 'question' => __('Kamu cari beasiswa untuk jenjang apa?'), 'hint' => __('Biar yang muncul cuma beasiswa yang kamu tuju.')])
                     </legend>
 
                     <div role="radiogroup" aria-labelledby="step-heading-desired_level" aria-describedby="error-desired_level" class="grid grid-cols-2 gap-2.5" {!! $groupEvents !!}>
