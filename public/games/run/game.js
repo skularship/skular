@@ -1056,6 +1056,8 @@
 
     document.getElementById('btn-play').onclick = () => startGame();
     document.getElementById('btn-again').onclick = () => startGame();
+    // Beranda game (revisi 2026-12-10): selesai satu sesi, kembali ke layar awal dulu, bukan langsung main lagi.
+    document.getElementById('btn-go-home').onclick = () => { mode = 'menu'; elGo.classList.add('hidden'); elScoreBanner.style.display = 'none'; elBoardBtn.style.display = 'none'; elMenu.classList.remove('hidden'); };
 
     // Resume (revisi 2026-12-05): keep the run while it is playable; offer it back after a sudden exit.
     arcade.trackRun(() => ((mode === 'play' || mode === 'paused') && score > 0 ? {

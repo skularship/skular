@@ -54,7 +54,10 @@ return [
             // 1.11 (2026-12-08): anonymous community numbers (sinyal komunitas) may show to other mentees.
             // 1.12 (2026-12-10): optional gender, school grade and graduation year in profiling; the language score
             // written in Tes Bahasa is also used for matching.
-            'version' => '1.12',
+            // 1.13 (2026-12-10): Live Mentor keeps each question's topic and masked text (knowledge, cleared later);
+            // the conversation lasts while the mentee stays on one page; Skular Arena progress (game_saves) is
+            // stored per account.
+            'version' => '1.13',
             'effective_at' => '2026-12-10',
         ],
         'terms' => [

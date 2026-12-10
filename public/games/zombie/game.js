@@ -1163,7 +1163,7 @@
         startStage();
     };
     document.getElementById('btn-vic-menu').onclick = () => { elVictory.classList.add('hidden'); elTop.style.display = 'none'; elProgress.style.display = 'none'; elMenu.classList.remove('hidden'); };
-    document.getElementById('btn-go-menu').onclick = () => { elGo.classList.add('hidden'); elMenu.classList.remove('hidden'); };
+    document.getElementById('btn-go-menu').onclick = () => { elGo.classList.add('hidden'); elTop.style.display = 'none'; elProgress.style.display = 'none'; elMenu.classList.remove('hidden'); };
     elNuke.onclick = triggerNuke;
     document.getElementById('btn-shop').onclick = document.getElementById('btn-menu-shop').onclick = () => arcade.openShop();
     document.getElementById('btn-lb').onclick = document.getElementById('btn-menu-lb').onclick = () => arcade.openLeaderboard();

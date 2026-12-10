@@ -7,6 +7,16 @@
  *   "Sedang" or "Tinggi" from the HUD button; stored per device (localStorage skular.arcade.gfx).
  */
 window.SkularArcade = (function () {
+    // Inside Skular (iframe): tell the parent page about the first tap so it can ask for full screen
+    // (browsers only allow that after a user gesture), and that the game has loaded.
+    if (window.self !== window.top) {
+        const post = (type) => { try { window.parent.postMessage({ type }, window.location.origin); } catch {} };
+        const gesture = () => post('skular:game-gesture');
+        window.addEventListener('pointerdown', gesture, { once: true, capture: true });
+        window.addEventListener('keydown', gesture, { once: true, capture: true });
+        if (document.readyState === 'complete') { post('skular:game-ready'); } else { window.addEventListener('load', () => post('skular:game-ready'), { once: true }); }
+    }
+
     const GFX_LEVELS = ['ringan', 'sedang', 'tinggi'];
     const GFX_LABELS = { ringan: 'Ringan', sedang: 'Sedang', tinggi: 'Tinggi' };
     const GFX_DPR = { ringan: 1, sedang: 1.5, tinggi: 2 };
