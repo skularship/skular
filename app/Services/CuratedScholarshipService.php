@@ -3,15 +3,20 @@
 namespace App\Services;
 
 use App\Contracts\CuratedScholarshipServiceInterface;
+use App\Contracts\ScholarshipDuplicateServiceInterface;
 use App\Contracts\ScholarshipQualityServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
+use App\Enums\CampusType;
+use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
+use App\Enums\ScholarshipStatus;
 use App\Enums\ScholarshipStepKind;
 use App\Enums\SpecialGroup;
+use App\Enums\StudyField;
 use App\Models\Scholarship;
 use App\Models\ScholarshipStep;
 use App\Support\FundingAmount;
@@ -41,17 +46,44 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
         'school_grades', 'max_graduate_years', 'language_minimums', 'special_groups',
         // Revisi 2026-12-10: study destination, only when the programme has one.
         'scope',
+        // Gelombang 2 (2026-12-10): field, campus kind, partner campuses, provinces and the official page.
+        'study_fields', 'campus_types', 'campuses', 'provinces', 'link',
     ];
 
     /**
      * Fields that make the eligibility "checked by the team" when an entry sets them.
      */
-    private const ELIGIBILITY_FIELDS = ['min_semester', 'max_semester', 'minimum_value', 'minimum_report', 'maximum_age', 'sktm_require'];
+    private const ELIGIBILITY_FIELDS = [
+        'min_semester', 'max_semester', 'minimum_value', 'minimum_report', 'maximum_age', 'sktm_require',
+        'study_fields', 'campus_types', 'campuses', 'provinces',
+    ];
+
+    /**
+     * Level, degree and small linking words: never tell programmes apart, so they are dropped (on top of the duplicate
+     * filler words) whenever names are compared. "Beasiswa LPDP S2" and "Beasiswa LPDP" name one programme.
+     */
+    private const LEVEL_WORDS = [
+        's1', 's2', 's3', 'd3', 'd4', 'sarjana', 'magister', 'master', 'masters', 'doktor', 'doctoral', 'doctorate',
+        'phd', 'degree', 'graduate', 'undergraduate', 'postgraduate', 'for', 'of', 'in', 'untuk', 'di', 'ke',
+    ];
+
+    /**
+     * Words that usually do not tell programmes apart but sometimes do ("KIP" for school pupils and "KIP Kuliah",
+     * "LPDP" and "LPDP Luar Negeri"). Dropped only when looking for similar rows, so a row that differs from the entry
+     * by one of these is reported for a person to check, never written to on its own.
+     */
+    private const TYPE_WORDS = [
+        'indonesia', 'award', 'awards', 'luar', 'dalam', 'negeri', 'negri', 'kuliah', 'pemerintah', 'government',
+        'reguler', 'regular',
+    ];
 
     /**
      * @param  string  $path  The curated data file (empty = the default file).
      */
-    public function __construct(private readonly string $path = '') {}
+    public function __construct(
+        private readonly ScholarshipDuplicateServiceInterface $duplicates,
+        private readonly string $path = '',
+    ) {}
 
     /**
      * {@inheritDoc}
@@ -76,7 +108,7 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
      */
     public function candidates(array $entry): Collection
     {
-        $names = array_values(array_filter(array_map(fn (mixed $name): string => $this->plain((string) $name), (array) ($entry['names'] ?? []))));
+        $names = $this->plainNames($entry);
         $levels = array_values(array_filter((array) ($entry['levels'] ?? []), 'is_string'));
 
         if ($names === [] || $levels === []) {
@@ -89,6 +121,103 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
             ->get()
             ->filter(fn (Scholarship $scholarship): bool => in_array($this->plain($scholarship->scholarship_name), $names, true))
             ->values();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function plan(array $entry): array
+    {
+        $names = array_values(array_filter((array) ($entry['names'] ?? []), 'is_string'));
+        $word_sets = array_values(array_filter(array_map(fn (string $name): array => $this->words($name), $names)));
+        $loose_sets = array_values(array_filter(array_map(fn (string $name): array => $this->words($name, loose: true), $names)));
+        $link_key = $this->duplicates->linkKey($this->url($entry['fields']['link'] ?? null) ?? $this->url($entry['create']['link'] ?? null));
+        $distinct = $this->phrases($entry['distinct'] ?? []);
+        $related = $this->phrases($entry['related'] ?? []);
+        $exact = $this->candidates($entry);
+        $elsewhere = $this->elsewhere($entry, $word_sets, $link_key);
+        $plan = [];
+
+        foreach ((array) ($entry['levels'] ?? []) as $value) {
+            $level = is_string($value) ? EducationLevel::tryFrom($value) : null;
+
+            if ($level === null) {
+                continue;
+            }
+
+            $rows = Scholarship::query()->whereIn('level', $this->siblingLevels($level))->orderBy('id')->get();
+            $update = $exact->filter(fn (Scholarship $row): bool => $row->level === $level)->keyBy('id');
+            $equivalent = [];
+
+            foreach ($rows as $row) {
+                if ($update->has($row->id)) {
+                    continue;
+                }
+
+                if ($this->holdsPhrase($row->scholarship_name, $distinct)) {
+                    continue;
+                }
+
+                $row_words = $this->words($row->scholarship_name);
+                // A sub-programme often links the same page (LPDP Afirmasi on the LPDP policy page): `distinct` wins.
+                $same_page = $link_key !== null && $this->duplicates->linkKey($row->link) === $link_key;
+
+                if ($same_page || ($row_words !== [] && in_array($row_words, $word_sets, true))) {
+                    $update->put($row->id, $row);
+                    $equivalent[] = $row->id;
+                }
+            }
+
+            if ($update->isNotEmpty()) {
+                $plan[] = ['level' => $level, 'action' => 'update', 'rows' => $update->values(), 'equivalent' => $equivalent];
+
+                continue;
+            }
+
+            $similar = $rows->filter(fn (Scholarship $row): bool => ! $this->holdsPhrase($row->scholarship_name, $distinct)
+                && ($this->sharesProgrammeWords($this->words($row->scholarship_name, loose: true), $loose_sets)
+                    || $this->holdsPhrase($row->scholarship_name, $related)))->values();
+            // The programme already sits on a level it does not exist on ("KIP Kuliah" filed under S1): a new row
+            // would double it, so a person decides (fix that row's level, or --target).
+            $similar = $similar->isEmpty() ? $elsewhere : $similar;
+
+            $plan[] = ['level' => $level, 'action' => $similar->isEmpty() ? 'create' : 'similar', 'rows' => $similar, 'equivalent' => []];
+        }
+
+        return $plan;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function create(array $entry, EducationLevel $level): Scholarship
+    {
+        $create = (array) ($entry['create'] ?? []);
+        $fields = (array) ($entry['fields'] ?? []);
+        $name = $this->text($create['name'] ?? null) ?? $this->text(((array) ($entry['names'] ?? []))[0] ?? null);
+
+        if ($name === null) {
+            throw new RuntimeException('Entri data kurasi tanpa nama: '.($entry['slug'] ?? '?'));
+        }
+
+        $scholarship = new Scholarship;
+        $scholarship->forceFill([
+            'scholarship_name' => mb_substr($name, 0, 255),
+            'level' => $level,
+            'institution' => $this->text($fields['institution'] ?? null),
+            'location' => $this->text($create['location'] ?? null),
+            'link' => $this->url($fields['link'] ?? null) ?? $this->url($create['link'] ?? null),
+            'note' => $this->text($create['note'] ?? null),
+            'status' => ScholarshipStatus::Active,
+            'knowledge_status' => ScholarshipKnowledge::Info,
+            'sktm_require' => false,
+            // The columns default to on; a new row only asks for what the entry says.
+            'requires_essay' => ($fields['requires_essay'] ?? false) === true,
+            'requires_interview' => ($fields['requires_interview'] ?? false) === true,
+            'requires_language_test' => ($fields['requires_language_test'] ?? false) === true,
+        ])->save();
+
+        return $scholarship;
     }
 
     /**
@@ -120,6 +249,11 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
                 'language_minimums' => LanguageScore::sanitize($value) ?: null,
                 'special_groups' => array_map(fn (SpecialGroup $group): string => $group->value, SpecialGroup::sanitize(is_array($value) ? $value : [])) ?: null,
                 'funding_summary' => $value === null ? null : mb_substr(trim((string) $value), 0, 120),
+                'study_fields' => StudyField::sanitize(is_array($value) ? $value : []) ?: null,
+                'campus_types' => CampusType::sanitize(is_array($value) ? $value : []) ?: null,
+                'campuses' => array_values(array_filter(array_map(fn (mixed $name): string => is_string($name) ? trim($name) : '', is_array($value) ? $value : []))) ?: null,
+                'provinces' => array_values(array_intersect(is_array($value) ? $value : [], (array) config('regions.provinces', []))) ?: null,
+                'link' => $this->url($value),
                 default => $value,
             };
         }
@@ -392,6 +526,168 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
         }
 
         return $result;
+    }
+
+    /**
+     * The levels whose rows a mentee of this level also sees side by side (SMA/SMK, D3/D4), compared for duplicates.
+     *
+     * @return list<string>
+     */
+    private function siblingLevels(EducationLevel $level): array
+    {
+        return match ($level) {
+            EducationLevel::SMA, EducationLevel::SMK => [EducationLevel::SMA->value, EducationLevel::SMK->value],
+            EducationLevel::D3, EducationLevel::D4 => [EducationLevel::D3->value, EducationLevel::D4->value],
+            default => [$level->value],
+        };
+    }
+
+    /**
+     * For a programme that exists only on its curated levels (`only_levels`, e.g. KIP Kuliah is for SMA pupils, never
+     * for students): rows of it (exact name, same words, or same official page) filed on any other level. Levels of
+     * other entries naming the same programme count as curated, so LPDP S3 never stops the S2 creation. Programmes
+     * that really span levels (GKS Undergraduate and Graduate share a name) leave the flag off.
+     *
+     * @param  array<string, mixed>  $entry
+     * @param  list<list<string>>  $word_sets
+     * @return Collection<int, Scholarship>
+     */
+    private function elsewhere(array $entry, array $word_sets, ?string $link_key): Collection
+    {
+        if (($entry['only_levels'] ?? false) !== true) {
+            return new Collection;
+        }
+
+        $keys = array_map(fn (array $words): string => implode(' ', $words), $word_sets);
+        $names = $this->plainNames($entry);
+        $levels = array_values(array_filter((array) ($entry['levels'] ?? []), 'is_string'));
+
+        foreach ($this->entries() as $other) {
+            $other_keys = array_map(
+                fn (mixed $name): string => implode(' ', $this->words((string) $name)),
+                array_filter((array) ($other['names'] ?? []), 'is_string'),
+            );
+
+            if (array_intersect($keys, $other_keys) !== []) {
+                $levels = [...$levels, ...array_filter((array) ($other['levels'] ?? []), 'is_string')];
+            }
+        }
+
+        $covered = [];
+
+        foreach ($levels as $value) {
+            $level = EducationLevel::tryFrom($value);
+            $covered = $level === null ? $covered : [...$covered, ...$this->siblingLevels($level)];
+        }
+
+        return Scholarship::query()
+            ->whereNotIn('level', array_values(array_unique($covered)))
+            ->orderBy('id')
+            ->get()
+            ->filter(function (Scholarship $row) use ($names, $keys, $link_key): bool {
+                $row_key = implode(' ', $this->words($row->scholarship_name));
+
+                return in_array($this->plain($row->scholarship_name), $names, true)
+                    || ($row_key !== '' && in_array($row_key, $keys, true))
+                    || ($link_key !== null && $this->duplicates->linkKey($row->link) === $link_key);
+            })
+            ->values();
+    }
+
+    /**
+     * The words that name the programme: the duplicate name key without level and one-letter words, sorted. Loose
+     * also drops the type words, for finding similar rows.
+     *
+     * @return list<string>
+     */
+    private function words(string $name, bool $loose = false): array
+    {
+        $dropped = $loose ? [...self::LEVEL_WORDS, ...self::TYPE_WORDS] : self::LEVEL_WORDS;
+        $words = array_values(array_unique(array_filter(
+            explode(' ', $this->duplicates->nameKey($name)),
+            fn (string $word): bool => mb_strlen($word) > 1 && ! in_array($word, $dropped, true),
+        )));
+        sort($words);
+
+        return $words;
+    }
+
+    /**
+     * Whether a row's programme words contain an entry name's words or are contained in them.
+     *
+     * @param  list<string>  $row_words
+     * @param  list<list<string>>  $word_sets
+     */
+    private function sharesProgrammeWords(array $row_words, array $word_sets): bool
+    {
+        if ($row_words === []) {
+            return false;
+        }
+
+        foreach ($word_sets as $words) {
+            if (array_diff($words, $row_words) === [] || array_diff($row_words, $words) === []) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * The entry's names compared exactly (case and spacing ignored): `names` plus `exact_names`, the aliases that are
+     * too short to compare by meaning ("KIP-K" would read as "KIP", another programme).
+     *
+     * @param  array<string, mixed>  $entry
+     * @return list<string>
+     */
+    private function plainNames(array $entry): array
+    {
+        return array_values(array_filter(array_map(
+            fn (mixed $name): string => is_string($name) ? $this->plain($name) : '',
+            [...(array) ($entry['names'] ?? []), ...(array) ($entry['exact_names'] ?? [])],
+        )));
+    }
+
+    /**
+     * Name keys of an entry's phrase list (`distinct`, `related`).
+     *
+     * @return list<string>
+     */
+    private function phrases(mixed $phrases): array
+    {
+        return array_values(array_filter(array_map(
+            fn (mixed $phrase): string => is_string($phrase) ? $this->duplicates->nameKey($phrase) : '',
+            is_array($phrases) ? $phrases : [],
+        )));
+    }
+
+    /**
+     * Whether the name holds one of the phrases (name keys), e.g. of programmes known to be different (`distinct`)
+     * or known to overlap (`related`).
+     *
+     * @param  list<string>  $distinct
+     */
+    private function holdsPhrase(string $name, array $distinct): bool
+    {
+        $key = ' '.$this->duplicates->nameKey($name).' ';
+
+        foreach ($distinct as $phrase) {
+            if (str_contains($key, ' '.$phrase.' ')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * An http(s) address, or null.
+     */
+    private function url(mixed $value): ?string
+    {
+        $url = $this->text($value);
+
+        return $url !== null && preg_match('#^https?://#i', $url) === 1 ? mb_substr($url, 0, 255) : null;
     }
 
     /**

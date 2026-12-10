@@ -464,7 +464,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ScholarshipResearchServiceInterface::class, ScholarshipResearchService::class);
         $this->app->bind(ScholarshipDuplicateServiceInterface::class, ScholarshipDuplicateService::class);
         $this->app->bind(ScholarshipBookletServiceInterface::class, ScholarshipBookletService::class);
-        $this->app->bind(CuratedScholarshipServiceInterface::class, fn (): CuratedScholarshipService => new CuratedScholarshipService);
         $this->app->bind(ScholarshipDataHealthServiceInterface::class, ScholarshipDataHealthService::class);
         $this->app->bind(ScholarshipQualityServiceInterface::class, ScholarshipQualityService::class);
         $this->app->bind(ScholarshipLogoServiceInterface::class, ScholarshipLogoService::class);
