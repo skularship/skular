@@ -14,6 +14,10 @@
         .ski-totals { margin-top: .6rem; font-size: .85rem; color: #52525b; }
         .ski-totals strong { color: #18181b; font-variant-numeric: tabular-nums; }
         .ski-title { margin-top: .35rem; font-size: 1.35rem; line-height: 1.4; font-weight: 700; color: #18181b; }
+        .ski-sentence { display: block; }
+        .ski-sentence + .ski-sentence { margin-top: .3rem; font-size: 1.05rem; font-weight: 600; color: #3f3f46; }
+        .ski-flag { position: relative; background: #fef2f2; border-radius: .3rem; padding: 0 .15rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        .ski-flag::after { content: ''; position: absolute; top: -.1rem; right: -.45rem; width: .42rem; height: .42rem; border-radius: 9999px; background: #ef4444; box-shadow: 0 0 0 2px #fff; }
         .ski-kpis { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
         .ski-kpi { text-align: left; border-radius: .9rem; padding: .9rem 1rem; background: #fff; border: 1px solid #e4e4e7; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
         .ski-kpi:hover { border-color: #f6d969; }
@@ -192,7 +196,12 @@
                     </div>
                 </div>
             </div>
-            <div class="ski-title" data-test="weekly-insight-headline">{{ $headline }}</div>
+            {{-- Revisi 2026-12-10 (Farhan): two full sentences, insight then kesimpulan; notable findings get a small red dot. --}}
+            <div class="ski-title" data-test="weekly-insight-headline">
+                @foreach ($summary as $sentence)
+                    <span class="ski-sentence">@foreach ($sentence as $part)@if ($part['flag'])<span class="ski-flag" title="Temuan menarik">{{ $part['text'] }}</span>@else{{ $part['text'] }}@endif@endforeach</span>
+                @endforeach
+            </div>
             <p class="ski-totals" data-test="totals">
                 Total {{ $as_of }}:
                 <strong data-test="total-users">{{ $num($totals['users']) }}</strong> pengguna

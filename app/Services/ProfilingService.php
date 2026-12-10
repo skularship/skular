@@ -10,6 +10,7 @@ use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use App\Models\User;
+use App\Support\LanguageScore;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -120,8 +121,9 @@ class ProfilingService implements ProfilingServiceInterface
         $semester = $semester !== false && self::isCollegeLevel($level) ? $semester : null;
         $uses_report = self::usesReportGrade($level, $semester);
         [$school_grade, $graduation_year] = self::gradeAndGraduation($level, $semester, $answers);
+        $language_score = self::languageScore($answers['language_score'] ?? null);
 
-        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report, $school_grade, $graduation_year): void {
+        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report, $school_grade, $graduation_year, $language_score): void {
             $user->forceFill([
                 'level' => $level,
                 // Optional (revisi 2026-12-07): only kept for a mentee who is in college now.
@@ -146,7 +148,10 @@ class ProfilingService implements ProfilingServiceInterface
                 'major' => self::cleanText($validated['major'] ?? null),
                 'province' => filled($validated['province'] ?? null) ? (string) $validated['province'] : null,
                 'phone' => (string) $validated['phone'],
+                // Revisi 2026-12-10: optional language score (read by the matching); an earlier one is kept when empty.
+                'language_score' => $language_score ?? $user->language_score,
                 'profile_completed_at' => now(),
+                'profiling_version' => (int) config('profiling.version'),
             ])->save();
         });
 
@@ -175,6 +180,21 @@ class ProfilingService implements ProfilingServiceInterface
             : false;
 
         return [$grade === false ? null : $grade, $year === false ? null : $year];
+    }
+
+    /**
+     * The optional language score answer (revisi 2026-12-10): plain text that names at least one known test with a
+     * score (App\Support\LanguageScore), e.g. "IELTS 6.5"; anything else is ignored.
+     */
+    public static function languageScore(mixed $answer): ?string
+    {
+        if (! is_string($answer)) {
+            return null;
+        }
+
+        $text = mb_substr(trim((string) preg_replace('/\s+/u', ' ', strip_tags($answer))), 0, 120);
+
+        return $text !== '' && LanguageScore::parse($text) !== [] ? $text : null;
     }
 
     /**

@@ -74,7 +74,7 @@ function resizeCanvas() {
         return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.skularLite ? 1 : 2);
     const width = window.innerWidth;
     const height = window.innerHeight;
 
@@ -220,7 +220,8 @@ export function burst(options = {}) {
 
     const x = options.x ?? window.innerWidth * 0.5;
     const y = options.y ?? window.innerHeight * 0.48;
-    const count = Math.min(options.count ?? 64, 120);
+    // Mode ringan (revisi 2026-12-10): half the pieces on weak devices, the burst still reads as a burst.
+    const count = Math.round(Math.min(options.count ?? 64, 120) * (window.skularLite ? 0.5 : 1));
     const baseSpeed = options.speed ?? 540;
     const colors = resolveColors(options.colors ?? DEFAULT_TOKENS);
     const shapes = options.shapes ?? ['rect', 'rect', 'diamond', 'circle'];

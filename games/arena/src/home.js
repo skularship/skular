@@ -282,17 +282,21 @@ export function showResult(onHome, onAgain) {
   const row = h => `<tr class="${h.isP ? 'me' : ''}"><td><img src="${PORT[h.hid + h.variant]}"><span class="nm">${h.name}${h === best ? ' <span class="mvp">MVP</span>' : ''}<small>Lv ${h.lv} · ${Math.round(h.dmgDealt / 1000)}k dmg · ${rates.get(h).toFixed(1)}</small></span></td><td class="kda">${h.k}/${h.d}/${h.a}</td><td class="gd">🪙 ${Math.round(h.goldTotal)}</td></tr>`;
   const lines = aw.lines.map(([l, v]) => `<div class="ln"><span>${l}</span><b data-n="${v}">0</b></div>`).join('');
   const blines = aw.berLines.map(([l, v]) => `<div class="ln ber"><span>${l}</span><b>+${v} ${IC.ber}</b></div>`).join('');
+  // Revisi 2026-12-10 (Farhan): mulai dari tingkat paling mudah; pilihan kesulitan baru ditawarkan setelah menang.
+  const tierTop = PR.tier || 7, canPick = win && ['klasik', 'komando'].includes(mode);
+  const diffPick = canPick ? `<div class="rs-diff"><b>Menang! Mau lebih seru?</b><div>${[G.diff, G.diff + 1, G.diff + 2].filter(i => i >= 1 && i <= Math.min(tierTop, DIFF.length - 1)).map(i => `<button class="sm2 ${S.diff === i ? 'on' : ''}" data-rd="${i}">${i === G.diff ? 'Tetap ' : ''}${DIFF[i].n}</button>`).join('')}</div></div>` : '';
   $('#result').innerHTML = `<div class="rs-hd"><div class="big ${win || G.chDone ? 'win' : 'lose'}">${win ? 'MENANG' : G.chDone ? 'TANTANGAN BERHASIL' : 'KALAH'}</div>${aw.unlock ? `<div class="sub" style="color:#ffd34a">🔓 Tingkat baru terbuka: ${DIFF[aw.unlock].n}</div>` : ''}<div class="sub">${fmtT(G.overT || G.t)} · Skor ${G.score[0]} - ${G.score[1]} · ${MODES.find(m => m.id === mode).n} · ${DIFF[G.diff].n}</div></div>
   <div class="rs-tabs"><button class="on" data-rt="h">Hadiah</button><button data-rt="s">Papan skor</button></div>
   <div class="rs-body" id="rsH"><div class="rs-me"><img src="${PORT[P.hid + P.variant]}" alt=""><b>${PR.name}</b><small>${HEROES[P.hid].n} · ${P.k}/${P.d}/${P.a}</small><div class="rate">${rate.toFixed(1)}</div><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(5 - stars)}</i></div>${mvp ? '<span class="mvp big">MVP</span>' : mvpLose ? '<span class="mvp big lose">MVP TIM</span>' : ''}</div>
     <div class="rs-gain">${lines}<div class="ln tot"><span>Total Emas</span><b>+<i id="rsK">0</i> ${IC.koin}</b></div>${blines}<div class="ln exp"><span>EXP akun +${aw.exp}${aw.up ? ` · NAIK LEVEL ${PR.lv}!` : ''}</span><u><i style="width:${Math.min(100, PR.exp / expNeed(PR.lv) * 100)}%"></i></u></div>
     ${loop}<div class="ln dim"><span>Saldo</span><b>${IC.koin}${fmtN(aw.total.koin)} ${IC.ber}${fmtN(aw.total.berlian)}</b></div></div></div>
   <div class="rs-body hide" id="rsS"><div class="sbw"><table class="sb blue"><tr><th colspan=3>TIM BIRU · ${G.score[0]}</th></tr>${heroes.filter(h => h.team === 0).map(row).join('')}</table><table class="sb red"><tr><th colspan=3>TIM MERAH · ${G.score[1]}</th></tr>${heroes.filter(h => h.team === 1).map(row).join('')}</table></div></div>
-  <div class="rs-btn"><button class="hm-btn2" id="rsHome">HOME</button><button class="play" id="againBtn">MAIN LAGI<small>${am.chestLeft === 1 ? 'Peti Battle di match berikutnya!' : mode === 'ranked' ? 'Kejar bintang berikutnya' : 'Lanjutkan streak'}</small></button></div>`;
+  ${diffPick}<div class="rs-btn"><button class="hm-btn2" id="rsHome">HOME</button><button class="play" id="againBtn">MAIN LAGI<small>${am.chestLeft === 1 ? 'Peti Battle di match berikutnya!' : mode === 'ranked' ? 'Kejar bintang berikutnya' : 'Lanjutkan streak'}</small></button></div>`;
   show('result');
   document.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-rt]').forEach(x => x.classList.toggle('on', x === b)); $('#rsH').classList.toggle('hide', b.dataset.rt !== 'h'); $('#rsS').classList.toggle('hide', b.dataset.rt !== 's'); });
   $('#rsHome').onclick = () => { refreshHome(); onHome(); };
   $('#againBtn').onclick = () => onAgain(P.hid);
+  document.querySelectorAll('[data-rd]').forEach(b => b.onclick = () => { setSetting('diff', +b.dataset.rd); SFX('click'); document.querySelectorAll('[data-rd]').forEach(x => x.classList.toggle('on', x === b)); });
   // angka berjalan baris demi baris
   const els = [...document.querySelectorAll('.rs-gain .ln b[data-n]')]; let i = 0;
   const step = () => {

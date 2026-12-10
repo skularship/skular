@@ -1,5 +1,5 @@
 {
-    "_comment": "Data beasiswa yang dicek manual tim Skular (revisi 2026-12-09). Dipasang oleh `php artisan scholarships:apply-curated --apply` dan migration 2026_12_23_100100. `names` = nama baris persis (huruf besar/kecil diabaikan), `levels` = jenjang. Berkas dan tahapan ditulis sebagai data tim terverifikasi; dana dan syarat bersumber `admin`, jadi riset AI tidak pernah menimpanya. `qc` dan `confidence` catatan internal tim, tidak tampil ke mentee. Revisi 2026-12-10: `school_grades`, `max_graduate_years`, `language_minimums`, `special_groups` hanya diisi bila tertulis di sumber dan berlaku untuk semua pendaftar (jalur afirmasi/prestasi saja tidak dihitung).",
+    "_comment": "Data beasiswa yang dicek manual tim Skular (revisi 2026-12-09). Dipasang oleh `php artisan scholarships:apply-curated --apply` dan migration 2026_12_23_100100. `names` = nama baris persis (huruf besar/kecil diabaikan), `levels` = jenjang. Berkas dan tahapan ditulis sebagai data tim terverifikasi; dana dan syarat bersumber `admin`, jadi riset AI tidak pernah menimpanya. `qc` dan `confidence` catatan internal tim, tidak tampil ke mentee. Revisi 2026-12-10: `school_grades`, `max_graduate_years`, `language_minimums`, `special_groups` hanya diisi bila tertulis di sumber dan berlaku untuk semua pendaftar (jalur afirmasi/prestasi saja tidak dihitung). Revisi 2026-12-10: fields.scope = tujuan kuliah (dalam_negeri/luar_negeri), diisi hanya bila programnya jelas satu tujuan; yang bisa dua-duanya (Talenta, Indonesia Maju, Indonesia Bangkit, CIMB ASEAN) dibiarkan kosong.",
     "checked_at": "2026-12-09",
     "method": "Situs resmi dan booklet/panduan PDF dulu, lalu pengumuman kampus dan media. Angka dan tanggal dipakai bila sumber resmi menyebutnya atau minimal dua sumber berbeda sepakat; yang hanya dari satu sumber ditandai di qc. Data tahun lalu ditandai tahunnya.",
     "skipped": [
@@ -35,7 +35,8 @@
                 "requirement_tags": [
                     "cv"
                 ],
-                "usual_open_month": 2
+                "usual_open_month": 2,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "total_min": 6120000,
@@ -185,7 +186,8 @@
                     "esai",
                     "wawancara"
                 ],
-                "usual_open_month": 3
+                "usual_open_month": 3,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "maksimal 4 semester",
@@ -362,7 +364,8 @@
                     "wawancara",
                     "prestasi"
                 ],
-                "usual_open_month": 4
+                "usual_open_month": 4,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "UKT semester 1-8 ditanggung + uang saku",
@@ -547,7 +550,8 @@
                     "wawancara",
                     "prestasi"
                 ],
-                "usual_open_month": null
+                "usual_open_month": null,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "items": [
@@ -704,7 +708,8 @@
                     "esai",
                     "wawancara"
                 ],
-                "usual_open_month": 8
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "total_min": 18000000,
@@ -857,7 +862,8 @@
                     "Mentoring, life skills, dan kewirausahaan",
                     "Khusus perempuan, gap year maksimal 2 tahun"
                 ],
-                "usual_open_month": 5
+                "usual_open_month": 5,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2026,
@@ -931,7 +937,8 @@
                     "Pendidikan SMP-SMA gratis 6 tahun",
                     "Asrama dan makan ditanggung",
                     "Pembinaan karakter dan keagamaan"
-                ]
+                ],
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "6 tahun, SMP sampai SMA",
@@ -1033,7 +1040,8 @@
                     "esai",
                     "wawancara"
                 ],
-                "usual_open_month": 8
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "sampai 8 semester",
@@ -1145,7 +1153,8 @@
                 "usual_open_month": 7,
                 "school_grades": [
                     12
-                ]
+                ],
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2026,
@@ -1254,7 +1263,8 @@
                     "Pembinaan kepemimpinan 2 tahun",
                     "Asrama (jalur asrama)",
                     "Uang saku bulanan"
-                ]
+                ],
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "selama 2 tahun pembinaan",
@@ -1341,7 +1351,8 @@
                 "language_minimums": {
                     "ielts": 6.5,
                     "toefl_ibt": 80
-                }
+                },
+                "scope": "luar_negeri"
             },
             "funding": {
                 "basis": "selama studi S1",
@@ -1509,7 +1520,8 @@
                     "Laptop",
                     "Peluang magang"
                 ],
-                "usual_open_month": 6
+                "usual_open_month": 6,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2026,
@@ -1610,7 +1622,8 @@
                     "Uang saku / tunjangan",
                     "Pelatihan kepemimpinan dan kenal industri"
                 ],
-                "usual_open_month": 7
+                "usual_open_month": 7,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "total_min": 8000000,
@@ -1788,7 +1801,8 @@
                     "Coaching dan magang",
                     "Peluang ikatan dinas (S&K)"
                 ],
-                "usual_open_month": 6
+                "usual_open_month": 6,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2026,
@@ -1837,7 +1851,8 @@
                     "Mentor dari juri",
                     "Bisa jadi skripsi"
                 ],
-                "usual_open_month": 1
+                "usual_open_month": 1,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "dana riset maksimal per proyek",
@@ -1920,7 +1935,8 @@
                     "Biaya praktikum, buku, dan wisuda",
                     "Tiket pulang-pergi"
                 ],
-                "usual_open_month": 6
+                "usual_open_month": 6,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "selama studi",
@@ -2035,7 +2051,8 @@
                 "key_benefits": [
                     "Bantuan dana pendidikan",
                     "Leadership Camp dan kegiatan Desamind"
-                ]
+                ],
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "items": [
@@ -2091,7 +2108,8 @@
                 ],
                 "requirement_tags": [
                     "esai"
-                ]
+                ],
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2026,
@@ -2310,7 +2328,8 @@
                     "wawancara",
                     "prestasi"
                 ],
-                "usual_open_month": 4
+                "usual_open_month": 4,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "maksimal 8 semester (S1/D4)",
@@ -2422,7 +2441,8 @@
                     "Maksimal 4 semester",
                     "Skema RPL (pengalaman mengajar diakui)"
                 ],
-                "usual_open_month": 8
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "total_min": 12000000,
@@ -2503,7 +2523,8 @@
                 "key_benefits": [
                     "Rp3,5 juta per semester (tunai)"
                 ],
-                "usual_open_month": 5
+                "usual_open_month": 5,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "per semester",
@@ -2590,7 +2611,8 @@
                     "Tanpa uang pangkal",
                     "Di kampus swasta mitra"
                 ],
-                "usual_open_month": 4
+                "usual_open_month": 4,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "sampai lulus S1",
@@ -2669,7 +2691,8 @@
                     "Bantuan biaya pendidikan bulanan",
                     "Forum pengembangan kapasitas"
                 ],
-                "usual_open_month": 7
+                "usual_open_month": 7,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2026,
@@ -2729,7 +2752,8 @@
                     "Asrama atau HUF 40.000/bulan untuk akomodasi",
                     "Asuransi kesehatan"
                 ],
-                "usual_open_month": 11
+                "usual_open_month": 11,
+                "scope": "luar_negeri"
             },
             "funding": {
                 "basis": "per bulan selama studi",
@@ -2898,7 +2922,8 @@
                 "requirement_tags": [
                     "sktm"
                 ],
-                "usual_open_month": 11
+                "usual_open_month": 11,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2027,
@@ -3004,7 +3029,8 @@
                 "requirement_tags": [
                     "portofolio"
                 ],
-                "usual_open_month": 11
+                "usual_open_month": 11,
+                "scope": "luar_negeri"
             },
             "funding": {
                 "year": 2026,
@@ -3103,7 +3129,8 @@
                     "Rp800 ribu per bulan",
                     "Disalurkan lewat kampus mitra"
                 ],
-                "usual_open_month": 4
+                "usual_open_month": 4,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "total_min": 9600000,
@@ -3170,7 +3197,8 @@
                     "Biaya hidup S$5.800 per tahun",
                     "Akomodasi S$3.000 per tahun",
                     "Laptop S$1.750 sekali"
-                ]
+                ],
+                "scope": "luar_negeri"
             },
             "funding": {
                 "total_min": 110000000,
@@ -3274,7 +3302,8 @@
                     "Parsial: Rp10 juta untuk 1 tahun",
                     "Khusus perempuan"
                 ],
-                "usual_open_month": 5
+                "usual_open_month": 5,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "total_min": 17500000,
@@ -3358,7 +3387,8 @@
                 "requirement_tags": [
                     "wawancara"
                 ],
-                "usual_open_month": 1
+                "usual_open_month": 1,
+                "scope": "luar_negeri"
             },
             "funding": {
                 "basis": "selama studi",
@@ -3466,7 +3496,8 @@
                 ],
                 "special_groups": [
                     "santri"
-                ]
+                ],
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2026,
@@ -3532,7 +3563,8 @@
                 "requirement_tags": [
                     "prestasi"
                 ],
-                "usual_open_month": 7
+                "usual_open_month": 7,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "4 semester + skripsi",
@@ -3637,7 +3669,8 @@
                     "Pengembangan diri dan kepemimpinan",
                     "Jaringan alumni"
                 ],
-                "usual_open_month": 8
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "per semester sampai lulus",
@@ -3708,7 +3741,8 @@
                 ],
                 "requirement_tags": [
                     "esai"
-                ]
+                ],
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "total_min": 500000,
@@ -3917,7 +3951,8 @@
                 "key_benefits": [
                     "Bebas tuition penuh atau sebagian",
                     "Tunjangan hidup (sebagian kampus)"
-                ]
+                ],
+                "scope": "luar_negeri"
             },
             "funding": {
                 "items": [
@@ -3985,7 +4020,8 @@
                     "UKT Rp2,5 juta per semester",
                     "Uang saku Rp300-350 ribu per bulan (maks 5x per semester)"
                 ],
-                "usual_open_month": 4
+                "usual_open_month": 4,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "basis": "per semester",
@@ -4077,7 +4113,8 @@
                     "Asrama",
                     "Asuransi kesehatan",
                     "Stipend RMB 2.500 per bulan (S1)"
-                ]
+                ],
+                "scope": "luar_negeri"
             },
             "funding": {
                 "basis": "per bulan selama studi",
@@ -4174,7 +4211,8 @@
                     "Calon guru: maksimal 8 semester",
                     "Guru RPL: maksimal 4 semester"
                 ],
-                "usual_open_month": 8
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
             },
             "funding": {
                 "year": 2026,

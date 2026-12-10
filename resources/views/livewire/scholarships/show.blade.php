@@ -470,7 +470,7 @@
         <div class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="match-out-of-scope">
             <p class="flex items-center gap-3 text-sm text-zinc-600">
                 <x-icons.app-icon name="information-circle" class="size-5 shrink-0 text-zinc-400" />
-                {{ __('Di luar jenjangmu.') }}
+                {{ $out_of_scope_reason ?? __('Di luar jenjangmu.') }}
             </p>
             <x-actions.link-button :href="route('scholarships.index', ['cocokkan' => 1]).'#rekomendasi'" wire:navigate variant="teal" icon="sparkles" class="max-sm:w-full" data-test="find-better-match">
                 {{ __('Carikan beasiswa yang cocok untukku') }}

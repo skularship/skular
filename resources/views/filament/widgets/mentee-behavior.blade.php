@@ -36,6 +36,10 @@
         .skb-bar .l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #27272a; }
         .skb-ret td { text-align: center; font-size: .75rem; padding: .3rem; border-radius: .25rem; }
         .skb-muted { font-size: .75rem; color: #a1a1aa; }
+        .skb-range-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+        .skb-range-pick input { font-size: .75rem; padding: .2rem .45rem; border: 1px solid #e4e4e7; border-radius: .5rem; background: #fff; color: #27272a; }
+        .skb-chip { font-size: .75rem; padding: .25rem .65rem; border: 1px solid #e4e4e7; border-radius: 9999px; background: #fff; color: #52525b; cursor: pointer; }
+        .skb-chip[aria-pressed="true"] { background: #18181b; border-color: #18181b; color: #fff; font-weight: 700; }
         .skb-stick { display: grid; gap: .2rem; text-align: left; cursor: pointer; border-color: #a7f3d0; background: #f0fdf9; }
         .skb-stick > b { font-size: 1.05rem; font-weight: 800; color: #18181b; }
         .skb-stick-n { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .78rem; color: #52525b; }
@@ -44,8 +48,8 @@
 
     {{-- skBehavior() lives in filament/partials/dashboard-scripts (bug 2026-12-09: a <script> inside this lazy widget never ran, so hours, pages and retention colours stayed empty). --}}
 
-    <x-filament::section :heading="$heading" collapsible collapsed data-test="mentee-behavior">
-        <div class="skb" wire:key="behavior-{{ $data['days'] }}" x-data="skBehavior(@js($data))">
+    <x-filament::section :heading="$heading" collapsible data-test="mentee-behavior">
+        <div class="skb" wire:key="behavior-{{ $data['days'] }}-{{ $data['hours_from'] ?? 'all' }}-{{ $data['hours_to'] }}" x-data="skBehavior(@js($data))">
             <div class="skb-seg" role="group" aria-label="Rentang" style="justify-self:start">
                 @foreach ([7 => '7 hari', 30 => '30 hari', 90 => '90 hari'] as $value => $label)
                     <button type="button" wire:click="setDays({{ $value }})" aria-pressed="{{ $data['days'] === $value ? 'true' : 'false' }}">{{ $label }}</button>
@@ -71,7 +75,14 @@
 
             <div class="skb-box" data-test="active-hours">
                 <div class="skb-box-head">
-                    <h4>Jam aktif (WIB) <span class="skb-muted" x-show="peak() !== null" x-text="`· puncak ${String(peak()).padStart(2, '0')}.00`"></span></h4>
+                    <h4>Jam aktif (WIB) <span class="skb-muted" x-show="peak() !== null" x-text="`· puncak ${String(peak()).padStart(2, '0')}.00`"></span>
+                        <span class="skb-muted" data-test="active-hours-range">· {{ $data['hours_from'] === null ? 'semua waktu' : \Illuminate\Support\Carbon::parse($data['hours_from'])->locale('id')->translatedFormat('j M Y').' – '.\Illuminate\Support\Carbon::parse($data['hours_to'])->locale('id')->translatedFormat('j M Y') }} · {{ $n($data['hours_visits']) }} kunjungan</span></h4>
+                    <div class="skb-range-pick">
+                        <button type="button" class="skb-chip" wire:click="allTimeHours" aria-pressed="{{ $data['hours_from'] === null ? 'true' : 'false' }}" data-test="active-hours-all">Semua waktu</button>
+                        <input type="date" wire:model.live="hours_from" max="{{ now('Asia/Jakarta')->toDateString() }}" aria-label="Dari tanggal" data-test="active-hours-from">
+                        <span class="skb-muted">–</span>
+                        <input type="date" wire:model.live="hours_to" max="{{ now('Asia/Jakarta')->toDateString() }}" aria-label="Sampai tanggal" data-test="active-hours-to">
+                    </div>
                     <div class="skb-seg">
                         <button type="button" x-on:click="hourView = 'hour'" x-bind:aria-pressed="hourView === 'hour'">Per jam</button>
                         <button type="button" x-on:click="hourView = 'week'" x-bind:aria-pressed="hourView === 'week'">Jam × hari</button>
@@ -85,7 +96,7 @@
                     </div>
                     <div class="skb-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
                     <div x-show="hour !== null" x-cloak style="margin-top:.5rem">
-                        <div class="skb-muted" x-text="hour === null ? '' : `${String(hour).padStart(2, '0')}.00–${String(hour).padStart(2, '0')}.59: ${num(d.hours[hour])} kunjungan · ${Math.round(d.hours[hour] / Math.max(1, d.visits) * 100)}%`"></div>
+                        <div class="skb-muted" x-text="hour === null ? '' : `${String(hour).padStart(2, '0')}.00–${String(hour).padStart(2, '0')}.59: ${num(d.hours[hour])} kunjungan · ${Math.round(d.hours[hour] / Math.max(1, d.hours_visits) * 100)}%`"></div>
                         <template x-for="(row, i) in d.weekdays" :key="i">
                             <div class="skb-bar"><span class="l" x-text="DAYS[i]"></span><span class="t"><i :style="`width:${hour === null ? 0 : row[hour] / Math.max(1, ...d.weekdays.map((r) => r[hour])) * 100}%;background:#6d4fd8`"></i></span><span class="n" x-text="hour === null ? '' : num(row[hour])"></span></div>
                         </template>

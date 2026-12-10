@@ -116,6 +116,7 @@ class Wizard extends Component
         $this->answers['school_grade'] = $this->user()->school_grade
             ?? ($this->user()->level?->isSchool() && $this->user()->graduation_year !== null ? 'lulus' : null);
         $this->answers['graduation_year'] = $this->user()->graduation_year;
+        $this->answers['language_score'] = $this->user()->language_score;
         // values() counts a report grade as the "Nilai" answer; the IPK field itself only starts from a real IPK.
         $this->answers['gpa'] = $this->user()->gpa === null ? null : (float) $this->user()->gpa;
         $this->answers = [...$this->answers, ...$profiling_service->studyFieldParts($this->user())];
@@ -159,6 +160,8 @@ class Wizard extends Component
         $payload['graduation_year'] = $this->normaliseValue('graduation_year', $answers['graduation_year'] ?? null);
         // Revisi 2026-12-09: optional, answered with the age.
         $payload['gender'] = $this->normaliseValue('gender', $answers['gender'] ?? null);
+        // Revisi 2026-12-10: optional language score (kept by the service only when it names a known test).
+        $payload['language_score'] = $this->normaliseValue('language_score', $answers['language_score'] ?? null);
 
         $validator = $this->withScoreCheck(
             Validator::make($payload, $this->profilingRules(), [], $this->profilingAttributes()),
@@ -180,6 +183,8 @@ class Wizard extends Component
         $this->resetErrorBag();
 
         $was_profiled = $this->user()->hasCompletedProfile();
+        // Profiling ulang (revisi 2026-12-10): a mentee sent here by EnsureCurrentProfiling goes back to the page they opened.
+        $intended = $this->user()->needsReprofiling() ? session()->pull('url.intended') : null;
 
         $profiling_service->complete($this->user(), $payload);
 
@@ -201,6 +206,13 @@ class Wizard extends Component
 
         // The mentee just told us who they are, so the matches are shown without asking to match again.
         session(['scholarships.matched' => true]);
+
+        if ($was_profiled && is_string($intended) && $intended !== '') {
+            $this->smallWin(__('Profilmu sudah diperbarui!'));
+            $this->redirect($intended, navigate: true);
+
+            return ['ok' => true];
+        }
 
         // QC 2026-12-05: straight to the recommendations. The free-access commitment is about module feedback and is
         // asked by ModulePlayer only when a module is opened (modules are no longer part of the mentee flow).
@@ -331,7 +343,7 @@ class Wizard extends Component
             };
         }
 
-        foreach (['semester', 'school_grade', 'graduation_year'] as $part) {
+        foreach (['semester', 'school_grade', 'graduation_year', 'language_score'] as $part) {
             $value = $this->answers[$part] ?? null;
             $answers[$part] = $value === null || $value === '' ? null : (string) $value;
         }

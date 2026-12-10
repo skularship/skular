@@ -5,6 +5,8 @@ namespace App\Filament\Resources\Users\Tables;
 use App\Contracts\AdminGrantServiceInterface;
 use App\Enums\EventRegistrationStatus;
 use App\Filament\Actions\ResendVerificationEmailAction;
+use App\Filament\Resources\Users\Pages\TrackUser;
+use App\Filament\Resources\Users\UserResource;
 use App\Models\Event;
 use App\Models\EventRegistration;
 use App\Models\User;
@@ -145,6 +147,10 @@ class UsersTable
                     self::sendDiamondAction(),
                 ])->label('Pro & Diamond')->icon(Heroicon::OutlinedGift)->button()->visible(fn (): bool => self::canGrant()),
                 ResendVerificationEmailAction::make(),
+                // Permintaan Farhan 2026-12-10: one mentee seen whole (profile, scholarships, behaviour, money).
+                Action::make('track')->label('Jejak')->icon(Heroicon::OutlinedFingerPrint)->color('gray')
+                    ->visible(fn (): bool => TrackUser::canTrack())
+                    ->url(fn (User $record): string => UserResource::getUrl('track', ['record' => $record])),
                 EditAction::make(),
             ])
             ->toolbarActions([
@@ -410,9 +416,12 @@ class UsersTable
      */
     public static function usersFromEmails(string $text): array
     {
-        $emails = collect(preg_split('/[\s,;]+/', mb_strtolower($text)) ?: [])
-            ->map(fn (string $email): string => trim($email, " \t\n\r\0\x0B<>\"'"))
-            ->filter(fn (string $email): bool => $email !== '')
+        // Revisi 2026-12-10 (Farhan: tempel langsung dari Google Form): only real addresses are picked out, so a pasted
+        // column header, name or timestamp never turns into a "missing email" or a pending gift.
+        preg_match_all('/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/', mb_strtolower($text), $matches);
+
+        $emails = collect($matches[0])
+            ->map(fn (string $email): string => rtrim($email, '.'))
             ->unique()
             ->values();
 

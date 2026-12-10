@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\BlockAbusiveBots;
+use App\Http\Middleware\EnsureCurrentProfiling;
 use App\Http\Middleware\EnsureLegalConsent;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ShowUnderConstruction;
@@ -38,6 +39,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'legal.consent' => EnsureLegalConsent::class,
+            'profiling.current' => EnsureCurrentProfiling::class,
             'under.construction' => ShowUnderConstruction::class,
         ]);
 

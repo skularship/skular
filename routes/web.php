@@ -119,7 +119,7 @@ Route::middleware($under_construction_middleware)->group(function () {
     // (first Google sign-in, accounts from before the consent log, new versions).
     Route::livewire('persetujuan', LegalConsent::class)->middleware('auth')->name('legal.consent');
 
-    Route::middleware(['auth', 'verified', 'legal.consent'])->group(function () {
+    Route::middleware(['auth', 'verified', 'legal.consent', 'profiling.current'])->group(function () {
         Route::livewire('profiling', Wizard::class)->name('profiling');
         // Recommendations live on the Beasiswa page now (revisi 2026-12-04 malam); old links land on its section.
         Route::redirect('profiling/recommendation', '/scholarships#rekomendasi')->name('profiling.recommendation');

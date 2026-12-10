@@ -271,7 +271,7 @@
                  other. The section starts behind the bar (-mt-20) so the dawn gradient fills the top of the page. --}}
             <section
                 id="beranda"
-                class="sk-grad-dawn relative isolate -mt-20 overflow-hidden pt-24 pb-14 sm:pt-28 lg:flex lg:min-h-[44rem] lg:items-center lg:pb-20"
+                class="sk-grad-dawn relative isolate -mt-20 flex min-h-[calc(100svh-var(--sk-ticker-h,0px))] items-center overflow-hidden pt-24 pb-14 sm:pt-28 lg:pb-20"
                 aria-labelledby="hero-heading"
             >
                 <div class="mx-auto grid grid-cols-1 w-full max-w-6xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-12">

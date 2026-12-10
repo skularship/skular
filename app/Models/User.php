@@ -58,6 +58,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $phone
  * @property string|null $subscription
  * @property Carbon|null $profile_completed_at
+ * @property int|null $profiling_version Profiling version last answered (config('profiling.version'), revisi 2026-12-10).
+ * @property string|null $language_score Optional language score from profiling, e.g. "IELTS 6.5" (revisi 2026-12-10).
  * @property array<int, string>|null $tags Admin labels such as "alumni_akademi_unggulan" (invitation-only events, feedback segments).
  * @property Carbon|null $notices_seen_at When the mentee last opened the notification bell.
  * @property string $ui_density Text size of the app (App\Enums\UiDensity value: compact, normal, large).
@@ -115,6 +117,8 @@ use Spatie\Permission\Traits\HasRoles;
     'desired_location',
     'cluster_id',
     'phone',
+    'profiling_version',
+    'language_score',
     'subscription',
     'profile_completed_at',
     'tags',
@@ -290,6 +294,15 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
     public function hasCompletedProfile(): bool
     {
         return $this->profile_completed_at !== null;
+    }
+
+    /**
+     * Whether the mentee finished profiling before the current version and should walk it once more (revisi
+     * 2026-12-10, config('profiling.version')).
+     */
+    public function needsReprofiling(): bool
+    {
+        return $this->hasCompletedProfile() && (int) $this->profiling_version < (int) config('profiling.version', 1);
     }
 
     /**

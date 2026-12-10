@@ -111,7 +111,7 @@
     arcade.load();
 
     const DIFFS = {
-        easy: { label: 'Santai', gravity: 690, flap: -315, baseSpeed: 118, maxSpeed: 176, speedRamp: 0.75, gapBonus: 50, minGap: 184, moveAt: 24, mult: 1.0, spacing: 335 },
+        easy: { label: 'Santai', gravity: 640, flap: -300, baseSpeed: 108, maxSpeed: 160, speedRamp: 0.6, gapBonus: 64, minGap: 196, moveAt: 30, mult: 1.0, spacing: 335 },
         normal: { label: 'Normal', gravity: 900, flap: -368, baseSpeed: 154, maxSpeed: 235, speedRamp: 1.15, gapBonus: 18, minGap: 152, moveAt: 12, mult: 1.25, spacing: 300 },
         pro: { label: 'Pro', gravity: 1100, flap: -415, baseSpeed: 188, maxSpeed: 282, speedRamp: 1.55, gapBonus: -4, minGap: 132, moveAt: 6, mult: 1.6, spacing: 272 },
     };
@@ -175,6 +175,7 @@
         score += gained;
         scorePop = 1;
         elScoreNum.textContent = String(score);
+        arcade.progress(score);
         if (label) addPopup(bird.x + 22, bird.y - 26, label, color);
     }
 
@@ -756,4 +757,6 @@
     document.getElementById('btn-shop').onclick = document.getElementById('btn-menu-shop').onclick = document.getElementById('btn-go-shop').onclick = () => arcade.openShop();
     document.getElementById('btn-lb').onclick = document.getElementById('btn-menu-lb').onclick = document.getElementById('btn-go-lb').onclick = () => arcade.openLeaderboard();
     elMute.onclick = () => { sfx.toggleMute(); renderHUD(arcade.getState()); };
+    // Revisi 2026-12-10: menang = lewati 5 pilar; pilihan kesulitan terbuka setelah menang pertama.
+    arcade.goal(5, 'lewati 5 pilar');
 })();

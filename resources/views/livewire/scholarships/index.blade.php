@@ -52,7 +52,11 @@
     <header class="flex flex-col gap-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-                <h1 class="text-[1.75rem] leading-tight font-black text-brand-ink sm:text-[2rem]"><x-edit.text key="ui:beasiswa.title" :default="__('Beasiswa')" :label="__('Beasiswa: judul halaman')" /></h1>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <h1 class="text-[1.75rem] leading-tight font-black text-brand-ink sm:text-[2rem]"><x-edit.text key="ui:beasiswa.title" :default="__('Beasiswa')" :label="__('Beasiswa: judul halaman')" /></h1>
+                    {{-- Revisi 2026-12-10: Daftar / Kalender switch next to the title, carrying the active filters. --}}
+                    <x-scholarship.view-switch current="list" :calendar-url="route('scholarships.calendar', array_filter(['q' => $search, 'jenjang' => $level, 'cakupan' => $scope, 'lokasi' => $location, 'dana' => $funding, 'semester' => $semester, 'tanpa' => $lacking], fn ($value) => $value !== '' && $value !== []))" />
+                </div>
                 <p class="mt-1 text-[0.9375rem] text-zinc-600"><x-edit.text key="ui:beasiswa.subtitle" :default="__('Centang beasiswa targetmu.')" :label="__('Beasiswa: subjudul halaman')" /></p>
             </div>
 
@@ -62,7 +66,7 @@
                 </x-ui.pill>
                 @if ($premium_enabled && ! $is_pro)
                     <a href="{{ route('premium') }}" wire:navigate class="inline-flex items-center gap-1 rounded-full sk-grad-sunrise px-3 py-1 font-display text-[0.8125rem] font-black text-brand-ink" data-test="more-slots">
-                        <x-icons.app-icon name="star" variant="s" class="size-3.5" />{{ __('Mau sampai :n? Pro', ['n' => (int) config('plans.pro.max_scholarships', 7)]) }}
+                        <x-icons.app-icon name="star" variant="s" class="size-3.5" />{{ __('Pilih :n Beasiswa? PRO', ['n' => (int) config('plans.pro.max_scholarships', 7)]) }}
                     </a>
                 @endif
                 @if ($has_profile)
@@ -124,10 +128,6 @@
                 </template>
             </div>
 
-            {{-- Kalender Beasiswa (masukan mentee 2026-12-06). --}}
-            <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-4 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="next" data-test="open-calendar">
-                <x-icons.app-icon name="calendar-days" class="size-4" /><span>{{ __('Kalender') }}</span>
-            </a>
 
             {{-- "Urutkan" on its own (revisi 2026-12-06): one tap, no panel to scroll through. --}}
             <div class="relative" x-on:click.outside="sorting = false" x-on:keydown.escape.window="sorting = false">
@@ -146,11 +146,14 @@
                     <x-icons.app-icon name="arrows-up-down" class="size-5" />
                     <span class="hidden sm:inline">{{ __($sorts[$sort] ?? 'Urutkan') }}</span>
                 </button>
+                {{-- Revisi 2026-12-10 (Farhan: "urutkan terpotong di mobile"): on phones the options open as a bottom sheet
+                     above the bottom nav instead of a drop-down that ran off the left edge. --}}
+                <div x-show="sorting" x-cloak class="fixed inset-0 z-[55] bg-brand-ink/40 sm:hidden" x-transition.opacity x-on:click="sorting = false"></div>
                 <ul
                     x-show="sorting"
                     x-cloak
                     x-transition.origin.top.right
-                    class="absolute top-[calc(100%+8px)] right-0 z-40 w-56 overflow-hidden rounded-[20px] border-2 border-brand-line bg-white p-1.5 shadow-[0_6px_0_var(--color-brand-line),0_24px_50px_-20px_rgb(9_9_11/0.35)]"
+                    class="z-[56] overflow-hidden rounded-[20px] border-2 border-brand-line bg-white p-1.5 shadow-[0_6px_0_var(--color-brand-line),0_24px_50px_-20px_rgb(9_9_11/0.35)] max-sm:fixed max-sm:inset-x-3 max-sm:bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] sm:absolute sm:top-[calc(100%+8px)] sm:right-0 sm:z-40 sm:w-56"
                     role="menu"
                     data-test="sort-panel"
                 >
@@ -193,73 +196,7 @@
                     </button>
                 </div>
 
-                <fieldset class="mt-4">
-                    <legend class="sk-label">{{ __('Jenjang') }}</legend>
-                    <div class="mt-2 flex flex-wrap gap-2">
-                        @foreach ($levels as $option)
-                            <button type="button" wire:click="$set('level', '{{ $level === $option->value ? '' : $option->value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-brand-teal bg-brand-teal text-white' => $level === $option->value, 'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $level !== $option->value]) data-sfx="select">{{ $option->label() }}</button>
-                        @endforeach
-                    </div>
-                </fieldset>
-
-                <fieldset class="mt-4">
-                    <legend class="sk-label">{{ __('Cakupan') }}</legend>
-                    <div class="mt-2 flex flex-wrap gap-2">
-                        @foreach ($scopes as $option)
-                            <button type="button" wire:click="$set('scope', '{{ $scope === $option->value ? '' : $option->value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-brand-teal bg-brand-teal text-white' => $scope === $option->value, 'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $scope !== $option->value]) data-sfx="select">{{ $option->label() }}</button>
-                        @endforeach
-                    </div>
-                </fieldset>
-
-                <fieldset class="mt-4">
-                    <legend class="sk-label">{{ __('Pendanaan') }}</legend>
-                    <div class="mt-2 flex flex-wrap gap-2">
-                        @foreach ($fundings as $option)
-                            <button type="button" wire:click="$set('funding', '{{ $funding === $option->value ? '' : $option->value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-leaf bg-leaf text-white' => $funding === $option->value, 'border-brand-line bg-white text-brand-ink hover:border-leaf/50' => $funding !== $option->value]) data-sfx="select" data-test="funding-{{ $option->value }}">{{ $option->label() }}</button>
-                        @endforeach
-                    </div>
-                </fieldset>
-
-                <div class="mt-4 flex items-center gap-3">
-                    <label for="filter-semester" class="sk-label">{{ __('Semestermu') }}</label>
-                    <select id="filter-semester" wire:model.live="semester" class="sk-field h-10 w-32 px-3" data-test="semester-filter">
-                        <option value="">{{ __('Semua') }}</option>
-                        @foreach (range(1, 14) as $option)
-                            <option value="{{ $option }}">{{ $option }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <fieldset class="mt-4" data-test="requirement-filter">
-                    <div class="flex items-center justify-between gap-2">
-                        <legend class="sk-label">{{ __('Syarat yang kamu punya') }}</legend>
-                        @if ($lacking !== [])
-                            <button type="button" wire:click="checkAllRequirements" class="font-display text-xs font-extrabold text-brand-teal-deep hover:underline" data-test="check-all-requirements">{{ __('Centang semua') }}</button>
-                        @endif
-                    </div>
-                    <p class="text-xs text-zinc-500">{{ __('Hapus centang syarat yang belum kamu punya.') }}</p>
-                    @foreach ($requirement_groups as $group => $tags)
-                        <p class="mt-2.5 font-display text-xs font-bold text-zinc-500">{{ $group }}</p>
-                        <div class="mt-1 flex flex-wrap gap-1.5">
-                            @foreach ($tags as $tag)
-                                @php $have = ! in_array($tag->value, $lacking, true); @endphp
-                                <button type="button" role="checkbox" aria-checked="{{ $have ? 'true' : 'false' }}" wire:click="toggleRequirement('{{ $tag->value }}')" @class(['inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 font-display text-[0.8125rem] font-bold transition', 'border-sky bg-sky text-white' => $have, 'border-brand-line bg-white text-zinc-400 line-through hover:border-sky/50' => ! $have]) data-sfx="select" data-test="req-{{ $tag->value }}">
-                                    <x-icons.app-icon :name="$have ? 'check' : 'x-mark'" class="size-3.5" />{{ $tag->label() }}
-                                </button>
-                            @endforeach
-                        </div>
-                    @endforeach
-                </fieldset>
-
-                <label class="mt-4 block">
-                    <span class="sk-label">{{ __('Lokasi') }}</span>
-                    <select wire:model.live="location" class="sk-field mt-2 block h-11 w-full font-sans font-normal">
-                        <option value="">{{ __('Semua lokasi') }}</option>
-                        @foreach ($locations as $option)
-                            <option value="{{ $option }}">{{ $option }}</option>
-                        @endforeach
-                    </select>
-                </label>
+                @include('livewire.scholarships.partials.filter-fields')
 
                 <label class="mt-4 flex min-h-11 cursor-pointer items-center gap-3">
                     <input type="checkbox" wire:model.live="include_closed" class="size-5 rounded border-zinc-300 text-brand-teal focus:ring-brand-teal">
@@ -395,7 +332,7 @@
                 </h2>
                 <a href="{{ route('profiling') }}" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Ubah Profil Diri') }}</a>
             </div>
-            <p class="mt-1 text-sm text-zinc-600"><x-edit.text key="ui:beasiswa.recommended.note" :default="__('Dicocokkan dari jenjang, IPK, usia, dan target studimu.')" :label="__('Beasiswa: catatan Rekomendasi')" /></p>
+            <p class="mt-1 text-sm text-zinc-600"><x-edit.text key="ui:beasiswa.recommended.note" :default="__('Dicocokkan dari syarat yang kamu penuhi, yang sedang buka duluan.')" :label="__('Beasiswa: catatan Rekomendasi')" /></p>
 
             {{-- Revisi 2026-12-06 malam (Farhan): a fresh random pick and layout on every visit, popping in each time. --}}
             <ul @class([
@@ -462,6 +399,11 @@
                     <x-actions.button type="button" variant="outline" icon="academic-cap" wire:click="showEverything" data-test="empty-show-everything">{{ __('Lihat semua beasiswa') }}</x-actions.button>
                 @endif
             </x-ui.empty-state>
+            @if (filled($search))
+                <div class="mt-3">
+                    <livewire:scholarships.missing-request :search="$search" place="empty" :key="'missing-empty-'.md5($search)" />
+                </div>
+            @endif
         @else
             <ul
                 class="mt-3 grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3"
@@ -479,6 +421,13 @@
             <div class="mt-4">
                 {{ $scholarships->links() }}
             </div>
+
+            {{-- Revisi 2026-12-10 (Farhan): searching and not finding it? Ask the team to add it. --}}
+            @if (filled($search))
+                <div class="mt-4">
+                    <livewire:scholarships.missing-request :search="$search" :key="'missing-list-'.md5($search)" />
+                </div>
+            @endif
         @endif
 
         {{-- Revisi 2026-12-05: cards may show the organiser logo, so the page always says what it means. --}}

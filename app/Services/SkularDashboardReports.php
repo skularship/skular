@@ -66,7 +66,7 @@ class SkularDashboardReports implements SkularDashboardReportsInterface
      *
      * @var array<string, string>
      */
-    private const MENTOR_TOPICS = [
+    public const MENTOR_TOPICS = [
         'umum' => 'Umum', 'langkah' => 'Langkah persiapan & esai', 'soal' => 'Soal latihan', 'tryout' => 'Try Out',
         'beasiswa' => 'Beasiswa', 'modul' => 'Modul', 'iq' => 'Tes IQ', 'game' => 'Game',
     ];

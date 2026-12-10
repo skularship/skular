@@ -38,10 +38,11 @@ interface CuratedScholarshipServiceInterface
      * Write the entry onto the scholarship: documents verified, stages as verified team steps (AI steps are replaced,
      * steps the team wrote in the admin are kept), funding and eligibility marked as checked by the team, research
      * status `admin`, "Sudah dipelajari". A checklist the team wrote in the admin is only replaced with $force.
-     * Mentee checklists and applications are never touched.
+     * Mentee checklists and applications are never touched. A scholarship an admin rated (rating kualitas data) is
+     * skipped entirely: a high rating locks it, a low rating hands it to the AI research.
      *
      * @param  array<string, mixed>  $entry
-     * @return array{steps: bool, documents: bool} Whether the special steps and the berkas were written.
+     * @return array{steps: bool, documents: bool, locked: bool} Whether the special steps and the berkas were written, and whether an admin rating kept the row as it is.
      */
     public function apply(Scholarship $scholarship, array $entry, bool $force = false): array;
 }

@@ -794,4 +794,25 @@ return [
         'min_on_path' => 3,
     ],
 
+    // Revisi 2026-12-10 (Farhan: "video pembelajaran placeholder di hampir setiap langkah, biar lebih serius"): a step
+    // without an active video (Filament "Video langkah & Kelas") shows one "segera tayang" class frame with this title.
+    // Empty title = no frame for that step. Changed in Pengaturan Situs > Daftar > Video langkah.
+    'videos' => [
+        'placeholders_enabled' => true,
+        'placeholders' => [
+            'cerita' => 'Kelas cerita: ubah pengalaman jadi bukti dengan STAR+L',
+            'nyambung' => 'Kelas benang merah: satu cerita yang nyambung',
+            'mimpi' => 'Kelas arah: menjawab "Kamu, mau jadi apa?"',
+            'syarat' => 'Cara membaca syarat beasiswa dalam 5 menit',
+            'berkas' => 'Kelas berkas: rapi, lengkap, sesuai format',
+            'esai' => 'Kelas esai: dari cerita jadi esai yang kuat',
+            'tes' => 'Kelas tes bahasa: strategi skor aman',
+            'lainnya' => 'Kelas tes seleksi: TPA, psikotes, dan LGD',
+            'wawancara' => 'Kelas wawancara: jawab tenang dan meyakinkan',
+            'export' => 'Cara cek Paket Daftar sebelum dikirim',
+            'kirim' => 'Kelas kirim: cek ulang sebelum klik submit',
+            'hasil' => 'Setelah pengumuman: lolos atau belum, lalu apa?',
+        ],
+    ],
+
 ];

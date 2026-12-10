@@ -24,6 +24,11 @@
         {{ $leg['unlock'] ?? __('Langkah ini terbuka setelah langkah sebelumnya selesai.') }}
     </p>
 @else
+    {{-- Revisi 2026-12-10 (Farhan): Tes Bahasa and Tes & Tahap Lain lead with practice in Skular + official tests. --}}
+    @if (in_array($leg['key'], ['tes', 'lainnya'], true))
+        @include('partials.step-practice', ['step_key' => $leg['key']])
+    @endif
+
     {{-- 2 halaman (2026-12-08): the work of these steps happens right here, first thing in the dropdown. --}}
     @if ($leg['key'] === 'berkas' && $primary !== null)
         <div class="mt-4"><livewire:track.berkas :application="$primary" lazy :key="'berkas-'.$primary->id" /></div>
@@ -77,7 +82,7 @@
                     </div>
                 @endif
             @elseif ($can_match)
-                <p class="text-sm text-zinc-700">{{ __('Beasiswa ini di luar jenjangmu.') }}</p>
+                <p class="text-sm text-zinc-700">{{ $out_of_scope_reason ?? __('Beasiswa ini di luar jenjangmu.') }}</p>
                 <a href="{{ route('scholarships.index', ['cocokkan' => 1]) }}#rekomendasi" wire:navigate class="mt-2 inline-block font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-find-better">{{ __('Carikan yang lebih cocok') }}</a>
             @else
                 <p class="text-sm text-zinc-700">{{ __('Lengkapi Profil Diri dulu biar kecocokanmu bisa dicek.') }}</p>

@@ -3,9 +3,11 @@
 namespace App\Services;
 
 use App\Contracts\CuratedScholarshipServiceInterface;
+use App\Contracts\ScholarshipQualityServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\FundingType;
 use App\Enums\Gender;
+use App\Enums\LocationScope;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStepKind;
@@ -37,6 +39,8 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
         'key_benefits', 'requirement_tags', 'usual_open_month', 'estimated_quota',
         // Revisi 2026-12-10.
         'school_grades', 'max_graduate_years', 'language_minimums', 'special_groups',
+        // Revisi 2026-12-10: study destination, only when the programme has one.
+        'scope',
     ];
 
     /**
@@ -92,6 +96,12 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
      */
     public function apply(Scholarship $scholarship, array $entry, bool $force = false): array
     {
+        // Rating kualitas data (keputusan Farhan 2026-12-10): data an admin rated is the admin's from then on. A high
+        // rating locks it; a low rating hands it to the AI research, so the file does not write it back either.
+        if ($scholarship->quality_source === ScholarshipQualityServiceInterface::SOURCE_ADMIN) {
+            return ['steps' => false, 'documents' => false, 'locked' => true];
+        }
+
         $now = CarbonImmutable::now();
         $fields = (array) ($entry['fields'] ?? []);
         $updates = [];
@@ -104,6 +114,7 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
             $updates[$column] = match ($column) {
                 'funding_type' => $value === null ? null : FundingType::from((string) $value),
                 'gender' => $value === null ? null : Gender::from((string) $value),
+                'scope' => $value === null ? null : LocationScope::from((string) $value),
                 'requirement_tags' => ScholarshipRequirement::sanitize(is_array($value) ? $value : []),
                 'school_grades' => is_array($value) && $value !== [] ? array_values(array_map('intval', $value)) : null,
                 'language_minimums' => LanguageScore::sanitize($value) ?: null,
@@ -193,7 +204,7 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
             $steps_written = true;
         });
 
-        return ['steps' => $steps_written, 'documents' => $write_documents];
+        return ['steps' => $steps_written, 'documents' => $write_documents, 'locked' => false];
     }
 
     /**

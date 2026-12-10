@@ -29,15 +29,7 @@ class StepVideoService implements StepVideoServiceInterface
      */
     public function forStep(User $user, string $step_key): array
     {
-        $this->active ??= StepVideo::query()
-            ->where('is_active', true)
-            ->orderBy('position')
-            ->orderBy('id')
-            ->get()
-            ->toBase()
-            ->groupBy(fn (StepVideo $video): string => $video->step_key);
-
-        $videos = $this->active->get($step_key, new Collection);
+        $videos = $this->active()->get($step_key, new Collection);
 
         if ($videos->isEmpty()) {
             return [];
@@ -64,5 +56,35 @@ class StepVideoService implements StepVideoServiceInterface
             ])
             ->values()
             ->all();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function placeholderFor(string $step_key): ?string
+    {
+        if (! config('journey.videos.placeholders_enabled', true) || $this->active()->get($step_key, new Collection)->isNotEmpty()) {
+            return null;
+        }
+
+        $title = trim((string) config('journey.videos.placeholders.'.$step_key, ''));
+
+        return $title === '' || $title === '-' ? null : $title;
+    }
+
+    /**
+     * Active videos grouped by step key, loaded once per request.
+     *
+     * @return Collection<string, Collection<int, StepVideo>>
+     */
+    private function active(): Collection
+    {
+        return $this->active ??= StepVideo::query()
+            ->where('is_active', true)
+            ->orderBy('position')
+            ->orderBy('id')
+            ->get()
+            ->toBase()
+            ->groupBy(fn (StepVideo $video): string => $video->step_key);
     }
 }

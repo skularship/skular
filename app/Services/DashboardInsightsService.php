@@ -251,6 +251,85 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function summary(array $kpis, array $path, string $period = 'minggu ini'): array
+    {
+        $by_key = [];
+
+        foreach ($kpis as $kpi) {
+            $by_key[$kpi['key']] = $kpi;
+        }
+
+        $before = $period === 'minggu ini' ? 'minggu lalu' : 'periode sebelumnya';
+        $signups = $by_key['signups'] ?? null;
+        $active = $by_key['active'] ?? null;
+        $buyers = $by_key['buyers'] ?? null;
+
+        if ($signups === null || ($signups['value'] === 0 && ($active['value'] ?? 0) === 0)) {
+            return [[['text' => 'Belum ada pendaftar atau mentee aktif '.$period.'.', 'flag' => false]], [['text' => 'Kesimpulannya, belum ada yang bisa dibaca dari rentang ini.', 'flag' => false]]];
+        }
+
+        // Sentence 1: what happened, with the unusual change flagged.
+        $first = [['text' => ucfirst($period).' ada '.number_format($signups['value'], 0, ',', '.').' pendaftar baru', 'flag' => false]];
+        $change = $signups['change'];
+
+        if ($change !== null && $change !== 0) {
+            $first[] = [
+                'text' => $change > 0
+                    ? ($change >= 100 ? ', '.$this->times($signups['value'], $signups['previous']).' '.$before : ', naik '.$change.'% dari '.$before)
+                    : ', turun '.abs($change).'% dari '.$before,
+                'flag' => $change >= 50 || $change <= -30,
+            ];
+        }
+
+        if ($active !== null) {
+            $first[] = ['text' => ', '.number_format($active['value'], 0, ',', '.').' mentee aktif', 'flag' => false];
+        }
+
+        if ($buyers !== null) {
+            $rate = $signups['value'] > 0 ? $buyers['value'] / $signups['value'] * 100 : null;
+            $first[] = ['text' => ', dan '.($buyers['value'] === 0 ? 'belum ada yang membayar' : number_format($buyers['value'], 0, ',', '.').' yang membayar'), 'flag' => $buyers['value'] === 0 || ($rate !== null && $rate < 1)];
+        }
+
+        $first[] = ['text' => '.', 'flag' => false];
+
+        // Sentence 2: the conclusion, i.e. where to act first.
+        $second = [];
+        $index = $path['bottleneck'] !== null ? array_search($path['bottleneck'], array_column($path['steps'], 'key'), true) : false;
+
+        if (is_int($index) && $index > 0) {
+            $from = $path['steps'][$index - 1];
+            $to = $path['steps'][$index];
+            $kept = (int) ($to['of_previous'] ?? 0);
+            $second[] = ['text' => 'Kesimpulannya, yang paling perlu dibenahi dulu adalah ', 'flag' => false];
+            $second[] = ['text' => 'langkah "'.$from['label'].'" ke "'.$to['label'].'", karena hanya '.$kept.'% yang lanjut', 'flag' => $kept < 20];
+            $second[] = ['text' => '.', 'flag' => false];
+        } elseif ($buyers !== null && $buyers['value'] === 0) {
+            $second[] = ['text' => 'Kesimpulannya, mentee sudah datang tapi belum ada yang membayar, jadi ajakan Pro yang perlu dicek dulu.', 'flag' => false];
+        } else {
+            $second[] = ['text' => 'Kesimpulannya, belum ada titik macet yang menonjol, jadi jaga yang sudah jalan.', 'flag' => false];
+        }
+
+        return [$first, $second];
+    }
+
+    /**
+     * "5x lipat" style wording for a big rise.
+     */
+    private function times(int $value, int $previous): string
+    {
+        if ($previous <= 0) {
+            return 'naik tajam dari';
+        }
+
+        $ratio = round($value / $previous, $value / $previous >= 10 ? 0 : 1);
+
+        // "5x", not "5,0x".
+        return number_format($ratio, fmod($ratio, 1.0) === 0.0 ? 0 : 1, ',', '.').'x lipat';
+    }
+
+    /**
      * " (naik 20% dari minggu lalu)" or an empty string when there is nothing to compare.
      *
      * @param  array{change: int|null, previous: int, value: int}  $kpi

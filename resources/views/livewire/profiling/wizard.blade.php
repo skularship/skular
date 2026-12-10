@@ -4,6 +4,8 @@
 @php
     $profile = $this->profile;
     $has_profile = $profile->hasCompletedProfile();
+    // Revisi 2026-12-10: "Profiling ulang" (forced once per profiling version, or opened from Profil Diri).
+    $redo_forced = $profile->needsReprofiling();
 @endphp
 
 <div class="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-6 print:gap-4">
@@ -25,6 +27,43 @@
         ])
     @else
         @if ($has_profile)
+            {{-- Profiling ulang (revisi 2026-12-10, Farhan): editing Profil Diri feels like profiling again, with a pick of
+                 the step to jump to. Forced once for every mentee profiled before config('profiling.version'). --}}
+            <section class="sk-redo relative overflow-hidden rounded-[26px] sk-grad-ocean p-[2.5px] shadow-[0_5px_0_var(--color-brand-teal-edge)]" data-test="profiling-redo">
+                <div class="rounded-[24px] bg-white p-5 sm:p-6">
+                    <div class="flex items-start gap-4">
+                        <span class="sk-redo-spin grid size-12 shrink-0 place-items-center rounded-2xl sk-grad-ocean text-white" aria-hidden="true">
+                            <x-icons.app-icon name="arrow-path" variant="s" class="size-6" />
+                        </span>
+                        <div class="min-w-0">
+                            <h2 class="text-xl font-black text-brand-ink">{{ __('Profiling ulang') }}</h2>
+                            <p class="mt-1 text-[0.9375rem] text-zinc-600">
+                                {{ $redo_forced
+                                    ? __('Skular baru upgrade cara nyocokin beasiswa. Cek lagi jawabanmu ya, jawaban lamamu sudah terisi.')
+                                    : __('Mau ubah bagian mana? Pilih langkahnya, jawaban lain tetap aman.') }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2" data-test="profiling-redo-steps">
+                        @foreach ($this->steps as $index => $key)
+                            <button
+                                type="button"
+                                x-on:click="$dispatch('profiling-jump', @js($key))"
+                                class="sk-opt-in inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-zinc-700 transition hover:border-brand-teal/60 hover:text-brand-teal-deep"
+                                style="--i: {{ $index }}"
+                                data-sfx="next"
+                                data-test="redo-step-{{ $key }}"
+                            >
+                                <span class="num grid size-5 place-items-center rounded-full bg-brand-teal-soft text-[0.6875rem] text-brand-teal-deep">{{ $index + 1 }}</span>
+                                {{ __(\App\Livewire\Profiling\Wizard::STEP_LABELS[$key] ?? $key) }}
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        @if ($has_profile && ! $redo_forced)
             <section class="sk-card relative overflow-hidden p-5 sm:p-6" data-test="profile-summary-card">
                 <div class="flex flex-col gap-5">
                     <div class="flex flex-wrap items-center justify-between gap-4">
@@ -48,36 +87,47 @@
                         </div>
                     </div>
 
-                    <dl class="grid gap-3 border-t border-brand-line pt-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {{-- Revisi 2026-12-10 (Farhan: "ubah profil itu seperti profiling ulang"): every tile jumps straight to its
+                         profiling step below. --}}
+                    <div class="grid gap-3 border-t border-brand-line pt-4 sm:grid-cols-2 lg:grid-cols-4">
                         @foreach ([
-                            __('Jenjang saat ini') => $profile->level?->label(),
-                            __('Usia') => $profile->age ? __(':age tahun', ['age' => $profile->age]) : null,
-                            __('Jenis kelamin') => $profile->gender?->getLabel(),
-                            __('Kelas') => $profile->school_grade !== null ? __('Kelas :grade', ['grade' => $profile->school_grade]) : null,
-                            __('Tahun lulus') => $profile->graduation_year,
-                            __('IPK terakhir') => $profile->gpa !== null ? number_format((float) $profile->gpa, 2) : null,
-                            __('Rata-rata rapor') => $profile->report_average !== null ? rtrim(rtrim(number_format((float) $profile->report_average, 2, ',', ''), '0'), ',') : null,
-                            __('Target jenjang') => $profile->desired_level?->label(),
-                            __('Tujuan studi') => $profile->desired_location?->label(),
-                            __('Bidang studi') => $profile->cluster?->label,
-                            __('SKTM / KIS') => $profile->has_sktm === null ? null : ($profile->has_sktm ? __('Punya') : __('Belum ada')),
-                            __('Nomor telepon') => $profile->phone,
-                        ] as $label => $value)
+                            [__('Jenjang saat ini'), $profile->level?->label(), 'level'],
+                            [__('Usia'), $profile->age ? __(':age tahun', ['age' => $profile->age]) : null, 'age'],
+                            [__('Jenis kelamin'), $profile->gender?->getLabel(), 'age'],
+                            [__('Kelas'), $profile->school_grade !== null ? __('Kelas :grade', ['grade' => $profile->school_grade]) : null, 'level'],
+                            [__('Tahun lulus'), $profile->graduation_year, 'level'],
+                            [__('IPK terakhir'), $profile->gpa !== null ? number_format((float) $profile->gpa, 2) : null, 'gpa'],
+                            [__('Rata-rata rapor'), $profile->report_average !== null ? rtrim(rtrim(number_format((float) $profile->report_average, 2, ',', ''), '0'), ',') : null, 'gpa'],
+                            [__('Skor tes bahasa'), $profile->language_score, 'gpa'],
+                            [__('Target jenjang'), $profile->desired_level?->label(), 'desired_level'],
+                            [__('Tujuan studi'), $profile->desired_location?->label(), 'desired_location'],
+                            [__('Bidang studi'), $profile->cluster?->label, 'cluster'],
+                            [__('Kampus & jurusan'), collect([$profile->campus_name, $profile->major])->filter()->implode(' · ') ?: $profile->study_field?->getLabel(), 'study_field'],
+                            [__('SKTM / KIS'), $profile->has_sktm === null ? null : ($profile->has_sktm ? __('Punya') : __('Belum ada')), 'has_sktm'],
+                            [__('Nomor telepon'), $profile->phone, 'phone'],
+                        ] as [$label, $value, $step_key])
                             @if (filled($value))
-                                <div class="rounded-2xl bg-brand-cream px-3.5 py-2.5">
-                                    <dt class="sk-label">{{ $label }}</dt>
-                                    <dd class="mt-0.5 font-display text-sm font-bold text-zinc-900">{{ $value }}</dd>
-                                </div>
+                                <button
+                                    type="button"
+                                    x-on:click="$dispatch('profiling-jump', @js($step_key))"
+                                    class="group rounded-2xl bg-brand-cream px-3.5 py-2.5 text-start transition hover:bg-brand-teal-soft/60 hover:ring-2 hover:ring-brand-teal/30"
+                                    data-sfx="next"
+                                    data-test="profile-tile-{{ $step_key }}"
+                                >
+                                    <span class="sk-label flex items-center justify-between gap-2">{{ $label }}<x-icons.app-icon name="pencil-square" class="size-3.5 shrink-0 text-zinc-400 group-hover:text-brand-teal" /></span>
+                                    <span class="mt-0.5 block font-display text-sm font-bold break-words text-zinc-900">{{ $value }}</span>
+                                </button>
                             @endif
                         @endforeach
-                    </dl>
+                    </div>
                 </div>
             </section>
         @endif
 
         <div
-            class="relative mx-auto flex w-full max-w-[540px] min-w-0 flex-col gap-5"
+            class="relative mx-auto flex w-full max-w-[540px] min-w-0 scroll-mt-24 flex-col gap-5"
             data-test="profiling-wizard"
+            x-on:profiling-jump.window="goTo(steps.indexOf($event.detail) + 1); $nextTick(() => $el.scrollIntoView({ behavior: 'smooth', block: 'start' }))"
             {{--
                 Temporary frontend state + batch submission.
 
@@ -343,6 +393,14 @@
 
                     {{-- A college level still asks the semester on the same step. --}}
                     if (this.currentKey === 'level' && (this.isCollege || this.isSchool)) {
+                        {{-- Revisi 2026-12-10: on a phone the follow-up select sits below the options, so bring it into view. --}}
+                        this.$nextTick(() => {
+                            const follow = document.getElementById(this.isSchool ? 'input-school-grade' : 'input-semester');
+                            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                            follow?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+                        });
+
                         return;
                     }
 
@@ -593,7 +651,7 @@
 
                 <div class="flex items-center justify-between gap-3 px-1">
                     <p class="font-display text-sm font-bold text-zinc-700">
-                        {{ $has_profile ? __('Perbarui profil') : __('Kenalan dulu') }}
+                        {{ $has_profile ? __('Profiling ulang') : __('Kenalan dulu') }}
                         <span class="text-zinc-400" aria-hidden="true">·</span>
                         <span class="text-brand-teal" x-text="currentLabel">{{ $this->currentLabel }}</span>
                     </p>
@@ -870,6 +928,16 @@
                         <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
                         <span x-text="fieldErrors.gpa"></span>
                     </p>
+
+                    {{-- Revisi 2026-12-10: optional language score, read by the matching (scholarships.language_minimums). --}}
+                    <label class="mt-6 flex flex-col gap-1.5 rounded-2xl border-2 border-dashed border-brand-line bg-white/70 px-4 py-3" data-test="profiling-language-score">
+                        <span class="flex items-center gap-1.5 font-display text-sm font-extrabold text-brand-ink">
+                            <x-icons.app-icon name="language" class="size-4 text-brand-teal" />
+                            {{ __('Skor tes bahasa (opsional)') }}
+                        </span>
+                        <input type="text" x-model="answers.language_score" maxlength="120" class="sk-field h-11 w-full rounded-2xl px-4" placeholder="{{ __('Mis. IELTS 6.5 atau TOEFL ITP 550') }}" autocomplete="off" />
+                        <span class="text-xs text-zinc-500">{{ __('Biar cocok dengan syarat bahasa beasiswa. Kosongkan kalau belum punya.') }}</span>
+                    </label>
                 </fieldset>
 
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="has_sktm" x-show="currentKey === 'has_sktm'" {!! $stepAttributes !!} @if ($this->activeStep !== 'has_sktm') x-cloak @endif>

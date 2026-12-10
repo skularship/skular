@@ -31,4 +31,14 @@ interface ScholarshipMatchingServiceInterface
      * @return ScholarshipMatchData|null Tier and reasons, or null when the scholarship is not a candidate.
      */
     public function matchOne(UserProfileData $profile_data, Scholarship $scholarship): ?ScholarshipMatchData;
+
+    /**
+     * Short reason why matchOne() returned null for this scholarship (revisi 2026-12-10), e.g. the level
+     * or the study destination differs, so the page never blames the level for a location mismatch.
+     *
+     * @param  UserProfileData  $profile_data  The mentee profile.
+     * @param  Scholarship  $scholarship  The scholarship being viewed.
+     * @return string One sentence for the mentee.
+     */
+    public function outOfScopeReason(UserProfileData $profile_data, Scholarship $scholarship): string;
 }

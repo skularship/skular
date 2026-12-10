@@ -129,6 +129,32 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function outOfScopeReason(UserProfileData $profile_data, Scholarship $scholarship): string
+    {
+        if ($scholarship->status !== ScholarshipStatus::Active) {
+            return __('Beasiswa ini sedang tidak aktif di Skular.');
+        }
+
+        if (! in_array($scholarship->level->value, $profile_data->eligibleLevelValues(), true)) {
+            return __('Beasiswa ini untuk jenjang :level, kamu cari :desired.', [
+                'level' => $scholarship->level->getLabel(),
+                'desired' => $profile_data->desired_level->getLabel(),
+            ]);
+        }
+
+        if ($scholarship->scope !== null && $scholarship->scope->isStudyDestination() && $scholarship->scope !== $profile_data->desired_location) {
+            return __('Beasiswa ini untuk kuliah di :scope, kamu pilih :desired.', [
+                'scope' => mb_strtolower($scholarship->scope->getLabel()),
+                'desired' => mb_strtolower($profile_data->desired_location->getLabel()),
+            ]);
+        }
+
+        return __('Beasiswa ini belum bisa dicocokkan dengan profilmu.');
+    }
+
+    /**
      * Apply the hard filters of match() to an already loaded scholarship.
      */
     private function isCandidate(UserProfileData $profile_data, Scholarship $scholarship): bool
@@ -303,6 +329,25 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
         if ($semester_label === null) {
             $reasons[] = new MatchReasonData('Semester', 'Tidak ada batasan semester.', true, informational: true);
+        } elseif ($profile_data->level->isSchool() && ! $scholarship->level->isSchool()) {
+            // Revisi 2026-12-10: a school student (or fresh graduate) starts college at semester 1,
+            // so a scholarship for later semesters cannot be met yet.
+            $available += self::WEIGHT_SEMESTER;
+            $semester_satisfied = $scholarship->acceptsSemester(1);
+
+            if ($semester_satisfied) {
+                $earned += self::WEIGHT_SEMESTER;
+            } else {
+                $meets_eligibility = false;
+            }
+
+            $reasons[] = new MatchReasonData(
+                'Semester',
+                $semester_satisfied
+                    ? sprintf('Beasiswa ini untuk %s, bisa kamu ikuti begitu mulai kuliah.', $semester_label)
+                    : sprintf('Kamu belum kuliah, beasiswa ini untuk mahasiswa %s.', $semester_label),
+                $semester_satisfied,
+            );
         } elseif ($profile_data->current_semester === null) {
             $reasons[] = new MatchReasonData('Semester', sprintf('Beasiswa ini untuk %s. Isi semestermu di Profil Diri biar bisa dicek.', $semester_label), true, informational: true);
         } else {

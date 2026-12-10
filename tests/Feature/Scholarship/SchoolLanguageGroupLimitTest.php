@@ -113,7 +113,36 @@ test('the hand-checked limits are applied from the curated data', function () {
     $scholarship->refresh();
 
     expect($scholarship->schoolGrades())->toBe([12])
-        ->and($scholarship->specialGroups())->toBe([SpecialGroup::Santri]);
+        ->and($scholarship->specialGroups())->toBe([SpecialGroup::Santri])
+        ->and($scholarship->scope)->toBe(LocationScope::DalamNegeri);
+});
+
+test('a school student starts college at semester 1, so later-semester scholarships do not fit yet', function () {
+    $student = ['level' => EducationLevel::SMA, 'school_grade' => 12];
+    $later = limitMatch($student, ['min_semester' => 3, 'max_semester' => 6]);
+    $first = limitMatch($student, ['min_semester' => 1, 'max_semester' => 6]);
+
+    expect($later->tier)->toBe(MatchTier::Low)
+        ->and(limitReason($later, 'Semester')->satisfied)->toBeFalse()
+        ->and(limitReason($later, 'Semester')->detail)->toContain('belum kuliah')
+        ->and(limitReason($first, 'Semester')->satisfied)->toBeTrue()
+        ->and(limitReason($first, 'Semester')->informational)->toBeFalse();
+});
+
+test('an out-of-scope scholarship names the real reason, not always the level', function () {
+    $user = User::factory()->profiled()->create([
+        'level' => EducationLevel::SMA,
+        'desired_level' => EducationLevel::S1,
+        'desired_location' => LocationScope::DalamNegeri,
+    ]);
+    $profile = UserProfileData::fromUser($user);
+    $service = app(ScholarshipMatchingServiceInterface::class);
+    $abroad = Scholarship::factory()->forLevel(EducationLevel::S1)->create(['scope' => LocationScope::LuarNegeri]);
+    $masters = Scholarship::factory()->forLevel(EducationLevel::S2)->create(['scope' => LocationScope::DalamNegeri]);
+
+    expect($service->matchOne($profile, $abroad))->toBeNull()
+        ->and($service->outOfScopeReason($profile, $abroad))->toContain('luar negeri')
+        ->and($service->outOfScopeReason($profile, $masters))->toContain('S2');
 });
 
 test('the Tes Bahasa step shows the target and whether the saved score reaches it', function () {

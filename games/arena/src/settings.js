@@ -39,7 +39,7 @@ PRESETS.dota = { n: 'C. Dota 2', d: 'Mode Dota 2: klik kanan gerak/serang, A + k
   keys: { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', atk: 'KeyA', s1: 'KeyQ', s2: 'KeyW', s3: 'KeyE', s4: 'KeyR', lv1: 'Digit1', lv2: 'Digit2', lv3: 'Digit3', lv4: 'Digit4', flicker: 'KeyD', regen: 'KeyF', recall: 'KeyT', shop: 'KeyB', buy: 'KeyY', quiz: 'KeyG', settings: 'F10', cam: 'Space', cam1: 'F1', cam2: 'F2', cam3: 'F3', stop: 'KeyS', hold: 'KeyH' } };
 export const DEFAULTS = {
   // Dasar
-  quality: 'seimbang', fpsCap: 60, showFps: false,
+  quality: 'ringan', fpsCap: 60, showFps: false,
   // Kontrol laptop
   preset: 'wasd', keys: { ...PRESETS.wasd.keys }, mouseMove: false,
   ctrlMode: 'ml', castMode: ['quick', 'quick', 'quick', 'quick'], kbAim: 'auto',
@@ -54,7 +54,7 @@ export const DEFAULTS = {
   saveQuiz: true, autoSkill: true, autoBuy: true, autoGap: 7, tankBuddy: true, spell: 'kilat', smartFlicker: true, rangeLines: true, moveAtk: true,
   // Kamera
   camDist: 1, edgePan: false, camReturn: true,
-  diff: 3, slowQuiz: true, quickQuiz: true,
+  diff: 1, slowQuiz: true, quickQuiz: true,
   // Suara
   sfxVol: 0.9, annVol: 0.3, ambVol: 1, vibrate: true,
 };
@@ -68,6 +68,15 @@ function load() {
   if (!out.gfxPhoneV2) {
     out.gfxPhoneV2 = true;
     if (matchMedia('(hover: none) and (pointer: coarse)').matches) out.quality = 'ringan';
+  }
+  // Revisi 2026-12-10 (Farhan: "Skular Arena setting pada ukuran paling ringan"): semua perangkat mulai di
+  // "Sangat ringan", dan HP dibatasi 30 FPS (hemat panas dan baterai). Sekali saja; pemain tetap bisa menaikkannya.
+  if (!out.gfxLiteV3) {
+    out.gfxLiteV3 = true;
+    out.quality = 'ringan';
+    if (matchMedia('(hover: none) and (pointer: coarse)').matches) out.fpsCap = 30;
+    // Mulai dari tingkat paling mudah; pilihan kesulitan muncul di layar hasil setelah menang.
+    out.diff = 1;
   }
   while (out.castMode.length < 4) out.castMode.push(out.castMode[out.castMode.length - 1] || 'quick');
   return out;

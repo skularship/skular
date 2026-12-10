@@ -3,10 +3,12 @@
 namespace App\Services;
 
 use App\Contracts\ScholarshipCalendarServiceInterface;
+use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStatus;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * Kalender Beasiswa (masukan mentee 2026-12-06). A scholarship lands in a month as "open" (opening_date in that
@@ -83,14 +85,14 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
     /**
      * {@inheritDoc}
      */
-    public function month(int $year, int $month, ?int $user_id = null): array
+    public function month(int $year, int $month, ?int $user_id = null, array $filters = []): array
     {
         $first = (CarbonImmutable::create($year, max(1, min(12, $month)), 1) ?? CarbonImmutable::today()->startOfMonth())->settings(['locale' => 'id']);
         $last = $first->endOfMonth()->startOfDay();
         $today = CarbonImmutable::today();
         $mine = $user_id === null ? [] : ScholarshipApplication::query()->where('user_id', $user_id)->pluck('scholarship_id')->all();
 
-        $scholarships = Scholarship::query()
+        $scholarships = $this->filtered(Scholarship::query(), $filters, $mine)
             ->whereIn('status', [ScholarshipStatus::Active, ScholarshipStatus::Closed])
             ->whereNull('duplicate_of_id')
             ->orderBy('scholarship_name')
@@ -177,5 +179,47 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
             'agenda' => $agenda,
             'open_now' => $open_now,
         ];
+    }
+
+    /**
+     * Revisi 2026-12-10 (Farhan: "kalender bisa ada filter juga, persis seperti informasi beasiswa umum"): the
+     * search, jenjang, destination, funding, semester, location and requirement filters of the Beasiswa list, plus
+     * "Pilihanku only". Same rules as Scholarships\Index::query().
+     *
+     * @param  Builder<Scholarship>  $query
+     * @param  array{search?: string, level?: string, scope?: string, funding?: string, location?: string, semester?: int|null, lacking?: list<string>, mine?: bool}  $filters
+     * @param  array<int, mixed>  $mine  Ids of the mentee's own scholarships.
+     * @return Builder<Scholarship>
+     */
+    private function filtered(Builder $query, array $filters, array $mine): Builder
+    {
+        $search = trim((string) ($filters['search'] ?? ''));
+        $semester = $filters['semester'] ?? null;
+        $lacking = ScholarshipRequirement::sanitize($filters['lacking'] ?? []);
+        $level = (string) ($filters['level'] ?? '');
+        $scope = (string) ($filters['scope'] ?? '');
+        $funding = (string) ($filters['funding'] ?? '');
+        $location = (string) ($filters['location'] ?? '');
+
+        return $query
+            ->when($search !== '', function (Builder $query) use ($search): void {
+                $term = '%'.$search.'%';
+                $query->where(fn (Builder $inner) => $inner->where('scholarship_name', 'like', $term)->orWhere('institution', 'like', $term));
+            })
+            ->when($level !== '', fn (Builder $query) => $query->where('level', $level))
+            ->when($scope !== '', fn (Builder $query) => $query->where('scope', $scope))
+            ->when($funding !== '', fn (Builder $query) => $query->where('funding_type', $funding))
+            ->when($location !== '', fn (Builder $query) => $query->where('location', $location))
+            ->when($semester !== null, fn (Builder $query) => $query
+                ->where(fn (Builder $inner) => $inner->whereNull('min_semester')->orWhere('min_semester', '<=', $semester))
+                ->where(fn (Builder $inner) => $inner->whereNull('max_semester')->orWhere('max_semester', '>=', $semester)))
+            ->when($lacking !== [], function (Builder $query) use ($lacking): void {
+                foreach ($lacking as $tag) {
+                    $query->where(fn (Builder $inner) => $inner
+                        ->whereNull('requirement_tags')
+                        ->orWhereRaw('cast(requirement_tags as char) not like ?', ['%"'.$tag.'"%']));
+                }
+            })
+            ->when((bool) ($filters['mine'] ?? false), fn (Builder $query) => $query->whereIn('id', $mine === [] ? [0] : $mine));
     }
 }

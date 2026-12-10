@@ -16,4 +16,12 @@ interface StepVideoServiceInterface
      * @return array<int, array{series: string|null, videos: array<int, array{id: int, title: string, description: string|null, embed: string|null, url: string, locked: bool}>}>
      */
     public function forStep(User $user, string $step_key): array;
+
+    /**
+     * Title of the "segera tayang" class frame for a step without an active video (revisi 2026-12-10), or null when
+     * the step has videos, placeholders are off, or its title is empty / "-".
+     *
+     * @param  string  $step_key  Key of config('journey.path').
+     */
+    public function placeholderFor(string $step_key): ?string;
 }

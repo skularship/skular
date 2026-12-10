@@ -96,7 +96,7 @@
     </div>
 
     <aside class="lg:pt-10">
-        <div class="sticky top-6 flex flex-col gap-4 rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-lift" x-data="{ headset: false, mic: false, network: false, speech: !! (window.SpeechRecognition || window.webkitSpeechRecognition) }">
+        <div id="mulai" class="sticky top-6 flex scroll-mt-24 flex-col gap-4 rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-lift" x-data="{ headset: false, mic: false, network: false, speech: !! (window.SpeechRecognition || window.webkitSpeechRecognition) }">
             @if ($active_attempt)
                 <h2 class="text-lg font-extrabold text-zinc-900">{{ __('Lanjutkan Try Out') }}</h2>
                 <p class="text-sm text-zinc-600">{{ __('Try Out-mu belum selesai. Waktu tetap jalan.') }}</p>
@@ -205,4 +205,6 @@
             <x-tryout.disclaimer align="start" />
         </div>
     </aside>
+
+    <x-ui.jump-to-start target="mulai" :label="$active_attempt ? __('Ke tombol Lanjutkan') : __('Ke tombol Mulai')" />
 </div>

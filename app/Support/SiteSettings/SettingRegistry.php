@@ -3,6 +3,7 @@
 namespace App\Support\SiteSettings;
 
 use App\Models\Product;
+use App\Support\PracticeLinks;
 use App\Support\SiteSettings\SettingDefinition as D;
 use Illuminate\Support\Str;
 
@@ -91,7 +92,16 @@ final class SettingRegistry
      */
     private static function daftar(): array
     {
+        $videos = [new D('journey.videos.placeholders_enabled', 'daftar', 'Video langkah', 'Tampilkan bingkai "video segera tayang"', D::TYPE_BOOLEAN, help: 'Muncul di langkah yang belum punya video aktif (Filament: Video langkah & Kelas).')];
+
+        // Revisi 2026-12-10: one placeholder class title per step, changed without code.
+        foreach (array_keys((array) config('journey.videos.placeholders', [])) as $key) {
+            $step = (string) config('journey.path.'.$key.'.title', $key);
+            $videos[] = new D("journey.videos.placeholders.{$key}", 'daftar', 'Video langkah', "Judul video: {$step}", D::TYPE_TEXT, help: 'Isi - (strip) untuk menyembunyikan bingkai di langkah ini.', max_length: 120);
+        }
+
         $out = [
+            ...$videos,
             new D('journey.min_experiences', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Minimal pengalaman sebelum lanjut', D::TYPE_INTEGER, min: 1, max: 20),
             new D('journey.jagoan_min', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Minimal pengalaman jagoan', D::TYPE_INTEGER, help: 'Tidak boleh lebih besar dari maksimal jagoan.', min: 1, max: 10),
             new D('journey.jagoan_max', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Maksimal pengalaman jagoan', D::TYPE_INTEGER, min: 1, max: 12),
@@ -138,7 +148,15 @@ final class SettingRegistry
      */
     private static function latihan(): array
     {
+        $official = [];
+
+        // Revisi 2026-12-10: official test links in Daftar (Tes Bahasa) and /latihan, changed by the team without code.
+        foreach (PracticeLinks::LABELS as $key => $label) {
+            $official[] = new D("practice.official_urls|{$key}", 'latihan', 'Tautan tes resmi', "Situs resmi {$label}", D::TYPE_TEXT, help: 'Alamat lengkap diawali https://. Isi - (strip) untuk menyembunyikan tautan.', max_length: 300);
+        }
+
         return [
+            ...$official,
             new D('plans.free.tryout_free_attempts', 'latihan', 'Akun Gratis', 'Jatah Try Out akun Gratis', D::TYPE_INTEGER, money: true, min: 0, max: 20, cost: 'Writing/Speaking dinilai AI. Tiap attempt tambahan = biaya AI.'),
             new D('tryout.mentor.limit', 'latihan', 'Mentor AI', 'Pertanyaan mentor Try Out per mentee', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Tiap pertanyaan = 1 panggilan AI.'),
             new D('iq.mentor.daily_limit', 'latihan', 'Mentor AI', 'Pertanyaan mentor Tes IQ per hari', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Tiap pertanyaan = 1 panggilan AI.'),

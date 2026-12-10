@@ -110,7 +110,10 @@ test('an admin sends Diamond to many accounts by pasting emails, unknown emails 
 
     expect($first->fresh()->coin_balance)->toBe(25)
         ->and($second->fresh()->coin_balance)->toBe(25)
-        ->and(UsersTable::usersFromEmails('x nobody@example.com')['missing'])->toBe(['x', 'nobody@example.com']);
+        ->and(UsersTable::usersFromEmails('x nobody@example.com')['missing'])->toBe(['nobody@example.com'])
+        // A Google Form column pasted as is: header, timestamp and names are not emails.
+        ->and(UsersTable::usersFromEmails("Email Address\tNama\n10/12/2026 09:00\tANDI@example.com\tAndi\nsiti@example.com. budi@example.com")['missing'])
+        ->toBe(['budi@example.com']);
 });
 
 test('a gift blast gives Pro and Diamond to the registrants of an event', function () {
