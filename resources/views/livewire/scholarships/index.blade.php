@@ -329,7 +329,7 @@
                 </h2>
                 <a href="{{ route('profiling') }}" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Ubah Profil Diri') }}</a>
             </div>
-            <p class="mt-1 text-sm text-zinc-600"><x-edit.text key="ui:beasiswa.recommended.note" :default="__('Dicocokkan dari jenjang, IPK, usia, dan target studimu.')" :label="__('Beasiswa: catatan Rekomendasi')" /></p>
+            <p class="mt-1 text-sm text-zinc-600"><x-edit.text key="ui:beasiswa.recommended.note" :default="__('Dicocokkan dari syarat yang kamu penuhi, yang sedang buka duluan.')" :label="__('Beasiswa: catatan Rekomendasi')" /></p>
 
             {{-- Revisi 2026-12-06 malam (Farhan): a fresh random pick and layout on every visit, popping in each time. --}}
             <ul @class([

@@ -393,6 +393,14 @@
 
                     {{-- A college level still asks the semester on the same step. --}}
                     if (this.currentKey === 'level' && (this.isCollege || this.isSchool)) {
+                        {{-- Revisi 2026-12-10: on a phone the follow-up select sits below the options, so bring it into view. --}}
+                        this.$nextTick(() => {
+                            const follow = document.getElementById(this.isSchool ? 'input-school-grade' : 'input-semester');
+                            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                            follow?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+                        });
+
                         return;
                     }
 
