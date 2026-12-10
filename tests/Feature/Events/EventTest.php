@@ -270,8 +270,10 @@ test('a Gratis mentee watches only the Pro recording marked as free preview and 
         ->assertSee('Buka dengan Pro')
         ->assertDontSee('https://www.youtube.com/watch?v=terkunci');
 
+    // Rekaman YouTube diputar langsung di halaman event (VideoEmbed), bukan lagi tautan keluar.
     $this->actingAs($this->mentee)->get(route('events.show', $preview))->assertOk()
-        ->assertSee('https://www.youtube.com/watch?v=pratinjau')
+        ->assertSeeHtml('data-test="event-recording-player"')
+        ->assertSee('https://www.youtube-nocookie.com/embed/pratinjau?rel=0')
         ->assertSeeHtml('data-test="free-preview-note"')
         ->assertDontSeeHtml('data-test="register-event"');
 

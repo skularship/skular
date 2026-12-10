@@ -115,6 +115,8 @@ test('an admin sends Diamond to many accounts by pasting emails, unknown emails 
 
 test('a gift blast gives Pro and Diamond to the registrants of an event', function () {
     // Keputusan Farhan 2026-12-09: hadiah karena ikut webinar/aktif event.
+    // isPro() hanya true selama Premium aktif, sama seperti ProTerbatasGiftTest.
+    config(['pricing.enabled' => true]);
     $admin = grantAdmin();
     $event = Event::factory()->create();
     $came = User::factory()->create();
