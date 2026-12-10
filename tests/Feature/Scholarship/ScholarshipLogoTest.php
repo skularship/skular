@@ -156,3 +156,16 @@ test('a logo that fails to load falls back to the Skular placeholder', function 
         ->set('include_closed', true)
         ->assertSeeHtml('data-test="scholarship-image-fallback"');
 });
+
+test('the scholarship editor shows the live mentee preview next to the form', function () {
+    (new RoleSeeder)->run();
+    $admin = User::factory()->create(['email_verified_at' => now()]);
+    $admin->assignRole(AdminRole::AdminProduct->value);
+    $scholarship = Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Pratinjau']);
+
+    Livewire::actingAs($admin)
+        ->test(EditScholarship::class, ['record' => $scholarship->getRouteKey()])
+        ->assertSeeHtml('data-test="scholarship-mentee-preview"')
+        ->assertSee('Pratinjau mentee')
+        ->assertSee('Buka halaman asli');
+});

@@ -183,8 +183,14 @@
     "file": "assets/inter-vietnamese-opsz-normal-Ci9T9ieq.woff2",
     "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-opsz-normal.woff2"
   },
+  "node_modules/modern-screenshot/dist/index.mjs": {
+    "file": "assets/dist-BoHMOFax.js",
+    "name": "dist",
+    "src": "node_modules/modern-screenshot/dist/index.mjs",
+    "isDynamicEntry": true
+  },
   "node_modules/pdfjs-dist/build/pdf.mjs": {
-    "file": "assets/pdf-D0Cel9l-.js",
+    "file": "assets/pdf-D7BNmoaJ.js",
     "name": "pdf",
     "src": "node_modules/pdfjs-dist/build/pdf.mjs",
     "isDynamicEntry": true,
@@ -202,7 +208,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-Cstwlk69.css",
+    "file": "assets/app-CYCsN7Wo.css",
     "name": "app",
     "names": [
       "app.css"
@@ -229,13 +235,14 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CcREVQj_.js",
+    "file": "assets/app-DmdxD9qe.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
       "node_modules/pdfjs-dist/build/pdf.mjs",
-      "node_modules/pdfjs-dist/build/pdf.worker.min.mjs?worker"
+      "node_modules/pdfjs-dist/build/pdf.worker.min.mjs?worker",
+      "node_modules/modern-screenshot/dist/index.mjs"
     ]
   },
   "resources/js/passkeys.js": {

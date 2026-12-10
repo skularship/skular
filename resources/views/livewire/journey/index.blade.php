@@ -43,6 +43,7 @@
     </x-ui.page-hero>
 
     <x-journey.why step="cerita" />
+    @include('partials.step-videos', ['step_key' => 'cerita'])
 
     @if ($can_pick)
         <section id="jagoan" class="sk-rise scroll-mt-24 rounded-[24px] bg-honey-soft p-4 sm:p-5" data-tour="jagoan" data-test="jagoan-panel">

@@ -105,6 +105,11 @@ use Illuminate\Support\Facades\Storage;
  * @property array<string, array{url: string|null, quote: string|null}>|null $research_field_sources Where each eligibility/schedule value the AI filled was read (url null = general knowledge).
  * @property CarbonImmutable|null $deep_researched_at When the one-time deep research (pages + booklet) finished; the nightly job skips it afterwards.
  * @property int $deep_research_attempts Deep research runs tried (a failing site is tried at most ai.scholarship_research.deep.max_attempts times).
+ * @property int|null $quality_rating Data quality 1-5 (rating kualitas data, revisi 2026-12-10); null = not rated yet (needs Tugas 2).
+ * @property string|null $quality_source curated (automatic, from the curation confidence) | admin (an admin checked the data).
+ * @property CarbonImmutable|null $quality_rated_at When the current rating was given; mentee reports after it question the rating.
+ * @property int|null $quality_rated_by Admin who gave the current rating.
+ * @property string|null $quality_note Why the admin gave the current rating.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read string|null $image_url Public URL of the card image, or null for the placeholder.
@@ -115,6 +120,8 @@ use Illuminate\Support\Facades\Storage;
  * @property-read Collection<int, User> $applicants
  * @property-read Collection<int, ScholarshipInfoReport> $infoReports
  * @property-read Collection<int, ScholarshipStep> $steps
+ * @property-read Collection<int, ScholarshipQualityRating> $qualityRatings
+ * @property-read User|null $qualityRater
  */
 #[Fillable([
     'scholarship_name',
@@ -196,6 +203,11 @@ class Scholarship extends Model
      * surrounding spaces (bug "BSI muncul 2 kali", masukan mentee 2026-12-09). Must stay in step with nameKey().
      */
     public const NAME_KEY_SQL = 'lower(trim(scholarship_name))';
+
+    /**
+     * Lowest admin data quality rating that locks the scholarship's data from the AI (rating kualitas data).
+     */
+    public const QUALITY_LOCK_MIN = 3;
 
     /**
      * Requirement tags that are a language score the mentee brings (revisi 2026-12-09: they add the Tes Bahasa step).
@@ -386,6 +398,8 @@ class Scholarship extends Model
             'deep_researched_at' => 'immutable_datetime',
             'deep_research_attempts' => 'integer',
             'logo_fetched_at' => 'immutable_datetime',
+            'quality_rating' => 'integer',
+            'quality_rated_at' => 'immutable_datetime',
         ];
     }
 
@@ -783,6 +797,43 @@ class Scholarship extends Model
     public function infoReports(): HasMany
     {
         return $this->hasMany(ScholarshipInfoReport::class);
+    }
+
+    /**
+     * Get every data quality rating given to this scholarship, newest first (append-only history).
+     *
+     * @return HasMany<ScholarshipQualityRating, $this>
+     */
+    public function qualityRatings(): HasMany
+    {
+        return $this->hasMany(ScholarshipQualityRating::class)->latest('id');
+    }
+
+    /**
+     * Get the admin who gave the current data quality rating.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function qualityRater(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'quality_rated_by');
+    }
+
+    /**
+     * Whether an admin checked this scholarship's data and rated it 3 or more (rating kualitas data, keputusan Farhan
+     * 2026-12-10): the AI research, the AI analysis and the curated installer never change it again.
+     */
+    public function qualityLocked(): bool
+    {
+        return $this->quality_source === 'admin' && (int) $this->quality_rating >= self::QUALITY_LOCK_MIN;
+    }
+
+    /**
+     * Whether an admin rated the data low (1-2), which invites the AI to research it again.
+     */
+    public function qualityReopened(): bool
+    {
+        return $this->quality_source === 'admin' && $this->quality_rating !== null && $this->quality_rating < self::QUALITY_LOCK_MIN;
     }
 
     /**

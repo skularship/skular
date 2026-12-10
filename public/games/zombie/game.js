@@ -23,7 +23,7 @@
 
     // Authentic 7-Stage Plants vs Zombies Story Campaign (Day 1-1..1-5, Night 1-6, Pool 2-1!)
     const STAGES = [
-        { id: '1-1', name: '1 Jalur', theme: 'day', rows: 5, activeRows: [2], poolRows: [], totalZ: 6, flags: [6], plants: ['pea'], unlock: 'sunflower', pool: false, types: ['walker'] },
+        { id: '1-1', name: '1 Jalur', theme: 'day', rows: 5, activeRows: [2], poolRows: [], totalZ: 4, flags: [4], plants: ['pea'], unlock: 'sunflower', pool: false, types: ['walker'] },
         { id: '1-2', name: '3 Jalur', theme: 'day', rows: 5, activeRows: [1, 2, 3], poolRows: [], totalZ: 10, flags: [10], plants: ['sunflower', 'pea'], unlock: 'cherry', pool: false, types: ['walker'] },
         { id: '1-3', name: '5 Jalur', theme: 'day', rows: 5, activeRows: [0, 1, 2, 3, 4], poolRows: [], totalZ: 14, flags: [14], plants: ['sunflower', 'pea', 'cherry'], unlock: 'wall', pool: false, types: ['walker', 'cone'] },
         { id: '1-4', name: 'Ranjau', theme: 'day', rows: 5, activeRows: [0, 1, 2, 3, 4], poolRows: [], totalZ: 16, flags: [8, 16], plants: ['sunflower', 'pea', 'wall', 'cherry'], unlock: 'potato', pool: false, types: ['walker', 'cone'] },
@@ -76,7 +76,7 @@
     resize();
 
     const DIFFS = {
-        easy: { label: 'Santai', startSun: 200, firstDelay: 8.5, hpMult: 0.72, spdMult: 0.52, spawnGap: 7.2, mult: 1.0 },
+        easy: { label: 'Santai', startSun: 250, firstDelay: 8.5, hpMult: 0.6, spdMult: 0.48, spawnGap: 8.2, mult: 1.0 },
         normal: { label: 'Normal', startSun: 150, firstDelay: 6.5, hpMult: 0.95, spdMult: 0.72, spawnGap: 5.5, mult: 1.3 },
         pro: { label: 'Pro', startSun: 100, firstDelay: 4.8, hpMult: 1.2, spdMult: 0.95, spawnGap: 4.2, mult: 1.6 },
     };
@@ -306,6 +306,7 @@
         const unlockKey = rewardDrop.unlock;
         rewardDrop = null;
         mode = 'victory';
+        arcade.win('LEVEL MENANG! 🎉');
         arcade.clearRun();
         Music.stop();
         sfx.play('quiz_ok');
@@ -1184,4 +1185,6 @@
         arcade.askResume({ text: `Level ${STAGES[pending.stage_idx].id} (${(DIFFS[pending.difficulty] || DIFFS.easy).label}) dengan ${(pending.plants || []).length} tanaman dan skor ${Number(pending.score) || 0} masih tersimpan. Lanjut dari situ atau mulai dari awal?` })
             .then((keep) => { if (keep) startStage(pending); });
     }
+    // Revisi 2026-12-10: menang = selesaikan satu level; pilihan kesulitan terbuka setelah menang pertama.
+    arcade.goal(0, 'selesaikan 1 level');
 })();

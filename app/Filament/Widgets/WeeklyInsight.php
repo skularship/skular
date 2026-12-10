@@ -114,6 +114,7 @@ class WeeklyInsight extends Widget
                 default => 'Selamat malam',
             }.', '.(Auth::user()->name ?? 'Admin'),
             'headline' => $insights->headline($kpis, $path, $is_last_week ? 'minggu ini' : 'di rentang ini'),
+            'summary' => $insights->summary($kpis, $path, $is_last_week ? 'minggu ini' : 'di rentang ini'),
             'totals' => $insights->totals($this->withMoney(), $to),
             'kpis' => $kpis,
             'focused' => $focused,

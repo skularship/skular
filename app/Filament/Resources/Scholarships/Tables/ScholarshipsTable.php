@@ -3,12 +3,14 @@
 namespace App\Filament\Resources\Scholarships\Tables;
 
 use App\Contracts\ScholarshipDataHealthServiceInterface;
+use App\Contracts\ScholarshipQualityServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipStatus;
 use App\Filament\Actions\MarkScholarshipLearnedAction;
+use App\Filament\Actions\RateScholarshipQualityAction;
 use App\Models\Scholarship;
 use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
@@ -39,8 +41,9 @@ class ScholarshipsTable
     public static function configure(Table $table): Table
     {
         return $table
-            // Kelengkapan data reads the number of written stages per row without one query each.
-            ->modifyQueryUsing(fn (Builder $query): Builder => $query->withCount('steps'))
+            // Kelengkapan data reads the number of written stages per row without one query each; Rating data reads the
+            // mentee reports since the rating the same way.
+            ->modifyQueryUsing(fn (Builder $query): Builder => app(ScholarshipQualityServiceInterface::class)->withReportCounts($query->withCount('steps')))
             ->columns([
                 TextColumn::make('scholarship_name')
                     ->searchable()
@@ -48,6 +51,23 @@ class ScholarshipsTable
                     ->description(fn (Scholarship $record): ?string => $record->duplicate_of_id !== null
                         ? 'Duplikat dari #'.$record->duplicate_of_id.', disembunyikan dari mentee'
                         : null),
+                // Rating kualitas data (keputusan Farhan 2026-12-10): stars, who rated, and "!" for mentee reports since.
+                TextColumn::make('quality_rating')
+                    ->label('Rating data')
+                    ->state(fn (Scholarship $record): string => $record->quality_rating === null
+                        ? 'Belum dirating'
+                        : str_repeat('★', $record->quality_rating).str_repeat('☆', ScholarshipQualityServiceInterface::TOP_RATING - $record->quality_rating))
+                    ->badge()
+                    ->color(fn (Scholarship $record): string => match (true) {
+                        self::reportCount($record) > 0 => 'warning',
+                        $record->quality_rating === null => 'gray',
+                        $record->quality_rating >= Scholarship::QUALITY_LOCK_MIN => 'success',
+                        default => 'danger',
+                    })
+                    ->icon(fn (Scholarship $record): ?string => self::reportCount($record) > 0 ? 'heroicon-s-exclamation-triangle' : null)
+                    ->description(fn (Scholarship $record): string => self::qualityLine($record))
+                    ->tooltip(fn (Scholarship $record): ?string => $record->quality_note)
+                    ->sortable(),
                 TextColumn::make('knowledge_status')
                     ->label('Tahap')
                     ->badge()
@@ -197,9 +217,30 @@ class ScholarshipsTable
                 Filter::make('duplicates')
                     ->label('Duplikat (disembunyikan)')
                     ->query(fn (Builder $query): Builder => $query->whereNotNull('duplicate_of_id')),
+                SelectFilter::make('quality')
+                    ->label('Rating data')
+                    ->options([
+                        'unrated' => 'Belum dirating (perlu disusun dari sumber resmi)',
+                        'top' => '5, lulus QC Admin Product',
+                        'locked' => '3-5 dari admin (dikunci dari AI)',
+                        'reopened' => '1-2 dari admin (AI riset ulang)',
+                        'curated' => 'Otomatis dari kurasi',
+                    ])
+                    ->query(fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
+                        'unrated' => $query->whereNull('quality_rating'),
+                        'top' => $query->where('quality_rating', ScholarshipQualityServiceInterface::TOP_RATING),
+                        'locked' => $query->where('quality_source', ScholarshipQualityServiceInterface::SOURCE_ADMIN)->where('quality_rating', '>=', Scholarship::QUALITY_LOCK_MIN),
+                        'reopened' => $query->where('quality_source', ScholarshipQualityServiceInterface::SOURCE_ADMIN)->where('quality_rating', '<', Scholarship::QUALITY_LOCK_MIN),
+                        'curated' => $query->where('quality_source', ScholarshipQualityServiceInterface::SOURCE_CURATED),
+                        default => $query,
+                    }),
+                Filter::make('quality_questioned')
+                    ->label('Rating dipertanyakan (ada laporan mentee)')
+                    ->query(fn (Builder $query): Builder => app(ScholarshipQualityServiceInterface::class)->whereQuestioned($query)),
             ])
             ->recordActions([
                 EditAction::make(),
+                RateScholarshipQualityAction::make(),
                 MarkScholarshipLearnedAction::make(),
                 // The nightly `scholarships:dedupe` never marks this row again.
                 Action::make('not_duplicate')
@@ -220,7 +261,7 @@ class ScholarshipsTable
                         ->label('Riset ulang dengan AI (maks 3)')
                         ->icon('heroicon-o-sparkles')
                         ->requiresConfirmation()
-                        ->modalDescription('AI membaca ulang situs resmi lalu mengisi berkas, tahapan, syarat kelayakan, dan jadwal. Syarat yang sudah dicek tim tidak diubah. Maks 3 beasiswa sekali jalan, sisanya diriset otomatis tiap malam.')
+                        ->modalDescription('AI membaca ulang situs resmi lalu mengisi berkas, tahapan, syarat kelayakan, dan jadwal. Syarat yang sudah dicek tim dan beasiswa berrating admin 3 ke atas tidak diubah. Maks 3 beasiswa sekali jalan, sisanya diriset otomatis tiap malam.')
                         ->action(function (Collection $records): void {
                             $research = app(ScholarshipResearchServiceInterface::class);
                             $done = 0;
@@ -247,5 +288,35 @@ class ScholarshipsTable
             ->emptyStateActions([
                 CreateAction::make()->label('Tambah beasiswa'),
             ]);
+    }
+
+    /**
+     * Mentee reports about the row's information or steps since its rating (counted by the table query).
+     */
+    private static function reportCount(Scholarship $record): int
+    {
+        return (int) $record->getAttribute('quality_info_reports') + (int) $record->getAttribute('quality_ticket_reports');
+    }
+
+    /**
+     * Second line of the Rating data column: who rated, and the reports that question it.
+     */
+    private static function qualityLine(Scholarship $record): string
+    {
+        $reports = self::reportCount($record);
+        $who = match (true) {
+            $record->quality_rating === null => 'Perlu disusun dari sumber resmi',
+            $record->qualityLocked() => 'Admin, dikunci dari AI',
+            $record->qualityReopened() => $record->researched_at !== null && $record->quality_rated_at !== null && $record->researched_at->gt($record->quality_rated_at)
+                ? 'Sudah diriset ulang AI, cek lagi'
+                : 'Admin, AI riset ulang malam ini',
+            default => 'Otomatis dari kurasi',
+        };
+
+        if ($reports === 0) {
+            return $who;
+        }
+
+        return '! '.$reports.' laporan '.($record->quality_rating === null ? 'mentee' : 'sejak rating, dipertanyakan').' · '.$who;
     }
 }

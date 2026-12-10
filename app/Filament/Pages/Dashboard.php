@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Resources\Scholarships\ScholarshipResource;
 use App\Filament\Widgets\ActionInbox;
 use App\Filament\Widgets\AiHealth;
 use App\Filament\Widgets\ContentReadiness;
@@ -66,6 +67,13 @@ class Dashboard extends BaseDashboard
     public string $tampilan = '';
 
     /**
+     * Revisi 2026-12-10 (Farhan: "dashboard admin lebih simpel tapi informatif"): the CEO view shows the essentials
+     * first; the deeper analysis widgets open with "Analisis lengkap" (?lengkap=1).
+     */
+    #[Url(as: 'lengkap')]
+    public bool $full = false;
+
+    /**
      * Widgets kept off the dashboards: the old module curriculum, or replaced by WeeklyInsight.
      *
      * @var list<class-string>
@@ -103,7 +111,9 @@ class Dashboard extends BaseDashboard
             'teknis' => [FixToday::class, AiHealth::class, TechHealth::class, PaymentStats::class],
             // Keputusan Farhan 2026-12-10: "Suara mentee" sums up the short feedback and what mentees ask the mentor.
             'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, MenteeVoice::class, ScholarshipStepCompletion::class, ScholarshipDataHealth::class],
-            default => [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, MenteeVoice::class, ScholarshipStepCompletion::class, ScholarshipInterest::class, ProfileInsight::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
+            default => $this->full
+                ? [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, MenteeVoice::class, ScholarshipStepCompletion::class, ScholarshipInterest::class, ProfileInsight::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class]
+                : [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, MenteeVoice::class, ScholarshipInterest::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
         };
     }
 
@@ -127,20 +137,40 @@ class Dashboard extends BaseDashboard
     protected function getHeaderActions(): array
     {
         $allowed = $this->allowedViews();
-
-        if (count($allowed) < 2) {
-            return [];
-        }
-
         $current = $this->currentView();
 
-        return array_map(fn (string $view): Action => Action::make("view_{$view}")
+        $views = count($allowed) < 2 ? [] : array_map(fn (string $view): Action => Action::make("view_{$view}")
             ->label(self::VIEWS[$view]['label'])
             ->color($view === $current ? 'primary' : 'gray')
             ->outlined($view !== $current)
             ->extraAttributes(['data-test' => "dashboard-view-{$view}"])
             // A full visit so the left menu follows the view too (AdminFocus remembers it in the session).
             ->url(static::getUrl(['tampilan' => $view])), $allowed);
+
+        $extra = [];
+
+        if ($current === 'ceo') {
+            $extra[] = Action::make('toggle_full')
+                ->label($this->full ? 'Ringkas' : 'Analisis lengkap')
+                ->icon($this->full ? 'heroicon-o-arrows-pointing-in' : 'heroicon-o-arrows-pointing-out')
+                ->color('gray')
+                ->link()
+                ->extraAttributes(['data-test' => 'dashboard-toggle-full'])
+                ->url(static::getUrl(array_filter(['tampilan' => $this->tampilan !== '' ? $this->tampilan : null, 'lengkap' => $this->full ? null : 1])));
+        }
+
+        // Revisi 2026-12-10: the scholarship database (info + steps) one click away.
+        if (ScholarshipResource::canViewAny()) {
+            $extra[] = Action::make('open_scholarships')
+                ->label('Beasiswa')
+                ->icon('heroicon-o-academic-cap')
+                ->color('gray')
+                ->link()
+                ->extraAttributes(['data-test' => 'dashboard-open-scholarships'])
+                ->url(ScholarshipResource::getUrl('index'));
+        }
+
+        return [...$extra, ...$views];
     }
 
     /**

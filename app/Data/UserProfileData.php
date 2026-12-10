@@ -85,7 +85,8 @@ class UserProfileData extends Data
     }
 
     /**
-     * Best score per language test the mentee wrote in the Tes Bahasa step of any scholarship (revisi 2026-12-10).
+     * Best score per language test the mentee wrote in profiling or in the Tes Bahasa step of any scholarship (revisi
+     * 2026-12-10).
      *
      * @return array<string, float>
      */
@@ -100,15 +101,17 @@ class UserProfileData extends Data
     }
 
     /**
-     * Read the language scores from the mentee's applications.
+     * Read the language scores from the mentee's applications and from profiling (users.language_score, revisi
+     * 2026-12-10).
      *
      * @return array<string, float>
      */
     private static function readLanguageScores(User $user): array
     {
         $scores = [];
+        $texts = $user->scholarshipApplications()->whereNotNull('test_score')->pluck('test_score')->push($user->language_score);
 
-        foreach ($user->scholarshipApplications()->whereNotNull('test_score')->pluck('test_score') as $text) {
+        foreach ($texts as $text) {
             foreach (LanguageScore::parse(is_string($text) ? $text : null) as $key => $score) {
                 $scores[$key] = max($scores[$key] ?? 0.0, $score);
             }

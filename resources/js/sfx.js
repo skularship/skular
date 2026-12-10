@@ -332,6 +332,11 @@ const SOUNDS = {
         tone({ freq: jitter(300), type: 'sine', dur: 0.16, vol: 0.32, slide: 2.6 });
         tone({ freq: jitter(1320), type: 'sine', at: 0.15, dur: 0.12, vol: 0.18 });
     },
+    /** One file flying out (matching animation): a short whoosh, then a soft landing blip. */
+    send: () => {
+        noise({ dur: 0.22, from: 700, to: 3400, vol: 0.08, q: 0.8 });
+        tone({ freq: jitter(pick([988, 1175, 1318])), type: 'sine', at: 0.2, dur: 0.08, vol: 0.16 });
+    },
     /** Mode switch. */
     toggle: () => tone({ freq: pick([440, 523, 587]), type: 'square', dur: 0.04, vol: 0.08 }),
     /** AI starts thinking: two bubbles. */

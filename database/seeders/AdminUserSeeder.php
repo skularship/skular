@@ -32,6 +32,7 @@ class AdminUserSeeder extends Seeder
                     'password' => 'password',
                     'email_verified_at' => now(),
                     'profile_completed_at' => now(),
+                    'profiling_version' => (int) config('profiling.version'),
                 ],
             );
 

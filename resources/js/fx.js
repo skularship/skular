@@ -6,12 +6,20 @@
  *   `data-fx="none"`.
  * - Page in and out: the page root slides out on `livewire:navigate` (motion.js plays the entrance).
  * - `skPeek`: the scholarship card zooms out in place, following the pointer's distance to its name or
- *   logo, and shrinks back when it leaves (teleported to <body>, so nothing clips it).
+ *   logo, and shrinks back when it leaves (teleported to <body>, so nothing clips it). Touch: press and hold.
+ * - `skHoldPreview`: press and hold a scholarship name (calendar) to see a small preview sheet; a tap still opens it.
  * - `skUnlock`: the padlock on a Pro feature that just opened; a tap breaks it and shows "Congrats" once per feature.
  * - `skThinking`: rotating slang lines for long waits.
+ * - `skSendFiles`: the "Mengirim berkas" counter and one send SFX per flying file in the matching animation.
  * - `skBillboard`: the in-app notice board that slides through the notices on its own.
  */
 import { prefersReducedMotion } from './motion';
+
+/** Touch press-and-hold before a preview opens (ms). @type {number} */
+const HOLD_MS = 520;
+
+/** Finger movement (px) that turns a hold into a scroll and cancels it. @type {number} */
+const HOLD_SLOP = 10;
 
 /** Elements that follow the pointer. @type {string} */
 const FOLLOW_SELECTOR = 'button, a.sk-btn-3d, .sk-btn-3d, [role="button"], [data-fx="follow"]';
@@ -185,6 +193,8 @@ document.addEventListener('alpine:init', () => {
         held: false,
         style: '',
         uid: `peek-${Math.random().toString(36).slice(2, 9)}`,
+        startX: 0,
+        startY: 0,
         anchor: null,
         timer: null,
         intent: null,
@@ -217,20 +227,30 @@ document.addEventListener('alpine:init', () => {
         },
 
         press(event) {
-            // QC mobile 2026-12-06: no press-and-hold preview on touch screens; a resting finger while scrolling
-            // kept popping cards open. A tap on the name simply opens the detail page.
-            if (!finePointer()) {
-                return;
-            }
-
+            // Revisi 2026-12-10 (Farhan: "di mobile preview tidak bekerja"): press-and-hold works on touch again.
+            // QC 2026-12-06 saw a resting finger while scrolling pop cards open, so the hold is longer on touch and
+            // any finger movement past HOLD_SLOP (a scroll) cancels it.
             const target = event.currentTarget;
+            const point = event.touches?.[0] ?? event;
+            this.startX = point.clientX ?? 0;
+            this.startY = point.clientY ?? 0;
             this.held = false;
             window.clearTimeout(this.timer);
             this.timer = window.setTimeout(() => {
                 this.held = true;
                 this.anchor = target;
+                navigator.vibrate?.(12);
+                window.skularSfx?.play?.('select');
                 this.show();
-            }, 450);
+            }, finePointer() ? 450 : HOLD_MS);
+        },
+
+        movePress(event) {
+            const point = event.touches?.[0] ?? event;
+
+            if (Math.hypot((point.clientX ?? 0) - this.startX, (point.clientY ?? 0) - this.startY) > HOLD_SLOP) {
+                window.clearTimeout(this.timer);
+            }
         },
 
         cancelPress() {
@@ -336,6 +356,82 @@ document.addEventListener('alpine:init', () => {
     }));
 
     /**
+     * Press-and-hold preview for scholarship names (revisi 2026-12-10, kalender beasiswa). Put it on a wrapper; each
+     * name carries data-hold-id. A hold (touch or mouse) loads the preview from Livewire ($wire.preview(id)) and
+     * shows a sheet; moving the finger cancels the hold, and the click that ends a hold does not navigate.
+     */
+    Alpine.data('skHoldPreview', (extra = {}) => ({
+        ...extra,
+        open: false,
+        loading: false,
+        item: null,
+        timer: null,
+        startX: 0,
+        startY: 0,
+        held: false,
+        openedAt: 0,
+
+        start(event) {
+            const target = event.target instanceof Element ? event.target.closest('[data-hold-id]') : null;
+
+            if (target === null || (event.pointerType === 'mouse' && event.button !== 0)) {
+                return;
+            }
+
+            this.held = false;
+            this.startX = event.clientX;
+            this.startY = event.clientY;
+            window.clearTimeout(this.timer);
+            this.timer = window.setTimeout(() => this.fire(Number(target.dataset.holdId)), event.pointerType === 'mouse' ? 450 : HOLD_MS);
+        },
+
+        move(event) {
+            if (Math.hypot(event.clientX - this.startX, event.clientY - this.startY) > HOLD_SLOP) {
+                window.clearTimeout(this.timer);
+            }
+        },
+
+        end() {
+            window.clearTimeout(this.timer);
+        },
+
+        click(event) {
+            if (this.held) {
+                event.preventDefault();
+                event.stopPropagation();
+                this.held = false;
+            }
+        },
+
+        async fire(id) {
+            this.held = true;
+            navigator.vibrate?.(12);
+            window.skularSfx?.play?.('select');
+            this.item = null;
+            this.loading = true;
+            this.open = true;
+            this.openedAt = Date.now();
+
+            try {
+                this.item = await this.$wire.preview(id);
+            } finally {
+                this.loading = false;
+            }
+        },
+
+        close() {
+            this.open = false;
+        },
+
+        /** Backdrop tap: ignore the click that the lifted finger fires right after the sheet opened. */
+        dismiss() {
+            if (Date.now() - this.openedAt > 450) {
+                this.close();
+            }
+        },
+    }));
+
+    /**
      * Padlock of a Pro feature that is open for this account. The first tap breaks it, then "Congrats".
      *
      * @param {string} key Feature key (one celebration per feature and browser).
@@ -377,6 +473,63 @@ document.addEventListener('alpine:init', () => {
      * @param {string[]} lines
      * @param {number} every Milliseconds per line.
      */
+    /**
+     * Matching animation: while it is on screen, every flying chip is a file being sent, with its own SFX
+     * (revisi 2026-12-10, Farhan: "kayak beneran sending beberapa berkas"). Timing mirrors the CSS
+     * (`.sk-match-chip` 2.2s loop, 0.42s apart).
+     *
+     * @param {number} files Number of flying chips.
+     */
+    Alpine.data('skSendFiles', (files = 0) => ({
+        files,
+        sent: 0,
+        timers: [],
+        observer: null,
+
+        init() {
+            this.observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => (entry.isIntersecting ? this.begin() : this.stop()));
+            });
+            this.observer.observe(this.$el);
+        },
+
+        begin() {
+            this.stop();
+            this.sent = 0;
+
+            if (this.files < 1) {
+                return;
+            }
+
+            for (let index = 0; index < this.files; index++) {
+                this.timers.push(window.setTimeout(() => this.ship(), index * 420 + 120));
+            }
+
+            // After the first round the chips keep looping: keep one whoosh per chip, without recounting.
+            this.timers.push(window.setTimeout(() => {
+                this.timers.push(window.setInterval(() => window.skularSfx?.play?.('send'), Math.max(300, 2200 / this.files)));
+            }, 2200 + 120));
+        },
+
+        ship() {
+            this.sent = Math.min(this.files, this.sent + 1);
+            window.skularSfx?.play?.('send');
+        },
+
+        stop() {
+            this.timers.forEach((timer) => {
+                window.clearTimeout(timer);
+                window.clearInterval(timer);
+            });
+            this.timers = [];
+        },
+
+        destroy() {
+            this.stop();
+            this.observer?.disconnect();
+        },
+    }));
+
     Alpine.data('skThinking', (lines = [], every = 2300) => ({
         line: '',
         order: [],

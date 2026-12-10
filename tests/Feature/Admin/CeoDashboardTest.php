@@ -62,7 +62,8 @@ test('the daily chart counts sign-ups, daily active mentees, purchases and visit
     $today = collect($rows)->firstWhere('date', now('Asia/Jakarta')->toDateString());
 
     expect($rows)->toHaveCount(30)
-        ->and($today)->toBe(['date' => now('Asia/Jakarta')->toDateString(), 'signups' => 1, 'dau' => 1, 'purchases' => 1, 'visits' => 2])
+        // Pengguna aktif (unik) leaves out whoever signed up that same day (revisi 2026-12-10, Farhan).
+        ->and($today)->toBe(['date' => now('Asia/Jakarta')->toDateString(), 'signups' => 1, 'dau' => 0, 'purchases' => 1, 'visits' => 2])
         ->and(app(CeoDashboardServiceInterface::class)->daily(false)[29]['purchases'])->toBeNull();
 });
 

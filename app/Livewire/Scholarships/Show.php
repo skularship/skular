@@ -337,9 +337,8 @@ class Show extends Component
 
         // The match label and reasons only make sense once the mentee finished profiling. Revisi 2026-12-05: computed with
         // the page (rule-based, no AI) and revealed in the browser after the short animation; show_match only remembers it.
-        $match = $user->hasCompletedProfile()
-            ? $matching_service->matchOne(UserProfileData::fromUser($user->loadMissing('cluster')), $this->scholarship)
-            : null;
+        $profile = $user->hasCompletedProfile() ? UserProfileData::fromUser($user->loadMissing('cluster')) : null;
+        $match = $profile !== null ? $matching_service->matchOne($profile, $this->scholarship) : null;
 
         $application = $this->application($user);
         // One shared example picture per kind of document (KTP, KK, rapor, ...), matched by the checklist name.
@@ -367,6 +366,8 @@ class Show extends Component
             'can_match' => $user->hasCompletedProfile(),
             'match_chips' => $this->matchChips($user),
             'match' => $match,
+            // Revisi 2026-12-10: the real reason (level, destination) instead of a blanket "Di luar jenjangmu".
+            'out_of_scope_reason' => $profile !== null && $match === null ? $matching_service->outOfScopeReason($profile, $this->scholarship) : null,
             'report_fields' => ReportedField::options(),
             'application' => $application,
             'at_limit' => $application_service->hasReachedLimit($user),

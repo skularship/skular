@@ -482,7 +482,8 @@ export const BOT_NAMES = ['Rizky', 'Nadia', 'Bima', 'Salsa', 'Dimas', 'Aulia', '
 // kristal musuh tidak bisa dihancurkan, target = bertahan sekian detik + menghancurkan sekian tower. 8-10 terbuka bertahap.
 // Kolom pemain (lowRegen, pResp, price, slotQ, qcd, saveCd, q) membuat hal di dalam game ikut makin sulit.
 export const DIFFS = [null,
-  { n: 'Prajurit', react: 0.9, gap: 1.6, err: 2.6, predict: 0, eco: 0.7, ally: 1.1, respawn: 1.3, startLv: 1, retreat: 0.42, brave: 0.85, edmg: 0.9, ehp: 0.9, ecdr: 0, estr: 1, dodge: 0.1, lowRegen: 1.6, pResp: 0.9, price: 0.95, slotQ: 2, qcd: 0.8, saveCd: 90, q: 1, koin: 0.6 },
+  // Revisi 2026-12-10 (Farhan: "game sangat mudah, cepat dimenangkan, small win"): tingkat pertama jauh lebih lunak.
+  { n: 'Prajurit', react: 1.2, gap: 2, err: 3.4, predict: 0, eco: 0.55, ally: 1.25, respawn: 1.8, startLv: 1, retreat: 0.5, brave: 0.95, edmg: 0.65, ehp: 0.6, ecdr: 0, estr: 0.6, dodge: 0, lowRegen: 2, pResp: 0.7, price: 0.9, slotQ: 2, qcd: 0.8, saveCd: 90, q: 1, koin: 0.6 },
   { n: 'Elit', react: 0.6, gap: 1.0, err: 1.6, predict: 0, eco: 0.85, ally: 1, respawn: 1.1, startLv: 1, retreat: 0.34, brave: 0.75, edmg: 0.95, ehp: 0.95, ecdr: 0, estr: 1, dodge: 0.2, lowRegen: 1.3, pResp: 1, price: 1, slotQ: 2, qcd: 1, saveCd: 120, q: 1, koin: 0.8 },
   { n: 'Master', react: 0.38, gap: 0.6, err: 0.8, predict: 0.2, eco: 1, ally: 1, respawn: 1, startLv: 1, retreat: 0.29, brave: 0.68, edmg: 1, ehp: 1, ecdr: 0, estr: 1, dodge: 0.35, lowRegen: 1, pResp: 1, price: 1, slotQ: 2, qcd: 1, saveCd: 120, q: 2, koin: 1 },
   { n: 'Grandmaster', react: 0.28, gap: 0.45, err: 0.5, predict: 0.6, eco: 1.12, ally: 1, respawn: 0.95, startLv: 1, retreat: 0.26, brave: 0.6, edmg: 1.06, ehp: 1.06, ecdr: 0.03, estr: 1.05, dodge: 0.5, lowRegen: 0.85, pResp: 1.05, price: 1.03, slotQ: 3, qcd: 1.2, saveCd: 150, q: 3, koin: 1.15 },

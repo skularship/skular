@@ -29,3 +29,21 @@ test('a Pro step video never sends its link to a non-Pro mentee', function () {
         ->and($video['embed'])->toBeNull()
         ->and($video['url'])->toBe('');
 });
+
+test('a step without a video shows its placeholder class until a real video is added', function () {
+    $videos = app(StepVideoServiceInterface::class);
+
+    expect($videos->placeholderFor('esai'))->toBe(config('journey.videos.placeholders.esai'));
+
+    config(['journey.videos.placeholders.esai' => '-']);
+    expect($videos->placeholderFor('esai'))->toBeNull();
+
+    config(['journey.videos.placeholders.esai' => 'Kelas esai']);
+    StepVideo::query()->create(['step_key' => 'esai', 'title' => 'Bagian 1', 'video_url' => 'https://youtu.be/aaaaaaaaaaa']);
+    app()->forgetInstance(StepVideoServiceInterface::class);
+
+    expect(app(StepVideoServiceInterface::class)->placeholderFor('esai'))->toBeNull();
+
+    config(['journey.videos.placeholders_enabled' => false]);
+    expect(app(StepVideoServiceInterface::class)->placeholderFor('berkas'))->toBeNull();
+});

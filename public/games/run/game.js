@@ -30,7 +30,7 @@
 
     // Difficulty Presets (Santai / Normal / Pro — genuinely comfortable & progressive!)
     const DIFFS = {
-        easy: { label: 'Santai', baseSpeed: 7.8, maxSpeed: 13.5, ramp: 0.0045, gapMin: 19, gapBase: 25, stumbles: 2, mult: 1.0 },
+        easy: { label: 'Santai', baseSpeed: 7, maxSpeed: 12, ramp: 0.0035, gapMin: 21, gapBase: 27, stumbles: 3, mult: 1.0 },
         normal: { label: 'Normal', baseSpeed: 10.8, maxSpeed: 18.5, ramp: 0.007, gapMin: 16, gapBase: 21, stumbles: 1, mult: 1.3 },
         pro: { label: 'Pro', baseSpeed: 14.2, maxSpeed: 24.5, ramp: 0.01, gapMin: 14, gapBase: 18, stumbles: 0, mult: 1.75 },
     };
@@ -638,6 +638,7 @@
 
             const curSpeed = Math.min(d.maxSpeed, d.baseSpeed + distance * d.ramp) * (jetpackTimer > 0 ? 1.55 : 1);
             distance += curSpeed * dt * 0.72;
+            arcade.progress(Math.floor(distance));
             score += curSpeed * dt * 1.6 * baseMultiplier();
 
             player.x += (player.lane - player.x) * Math.min(1, dt * 13);
@@ -1081,4 +1082,6 @@
     document.getElementById('btn-shop').onclick = document.getElementById('btn-menu-shop').onclick = document.getElementById('btn-go-shop').onclick = () => arcade.openShop();
     document.getElementById('btn-lb').onclick = document.getElementById('btn-menu-lb').onclick = document.getElementById('btn-go-lb').onclick = () => arcade.openLeaderboard();
     elMute.onclick = () => { sfx.toggleMute(); renderHUD(arcade.getState()); };
+    // Revisi 2026-12-10: menang = lari 250 m; pilihan kesulitan terbuka setelah menang pertama.
+    arcade.goal(250, 'lari 250 m');
 })();

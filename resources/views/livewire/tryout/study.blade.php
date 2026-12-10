@@ -11,16 +11,11 @@
     <x-ui.section-heading :eyebrow="__('Pelajari soal')" eyebrow-icon="book-open" level="1" :title="$tryout->title" :description="__('Jawab di kepala, lalu buka pembahasannya.')" />
 
     @if ($locked)
-        <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center" data-test="study-locked">
-            <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card">
-                <x-icons.app-icon name="lock-closed" class="size-7" />
-            </span>
-            <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Mode Pelajari soal tersedia untuk paket Pro') }}</h2>
-            <p class="max-w-lg text-sm text-zinc-600">{{ __('Pelajari semua soal dan pembahasan dengan Pro.') }}</p>
-            @if (config('pricing.enabled'))
-                <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="star">{{ __('Lihat paket Pro') }}</x-actions.link-button>
-            @endif
-        </x-ui.card>
+        <div data-test="study-locked">
+            <x-premium.cloud-lock :title="__('Mode Pelajari soal tersedia untuk paket Pro')" :text="__('Pelajari semua soal dan pembahasan dengan Pro.')" :cta="__('Lihat paket Pro')">
+                @include('livewire.tryout.partials.sample-review')
+            </x-premium.cloud-lock>
+        </div>
     @else
         <x-premium.unlocked key="tryout-study" :title="__('Pelajari soal Try Out')" class="-mt-3" />
 

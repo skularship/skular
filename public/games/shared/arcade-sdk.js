@@ -24,7 +24,9 @@ window.SkularArcade = (function () {
     try {
         const saved = localStorage.getItem('skular.arcade.gfx');
         const phone = window.matchMedia('(pointer: coarse)').matches;
-        gfxLevel = GFX_LEVELS.includes(saved) ? saved : (phone ? 'ringan' : 'tinggi');
+        // Revisi 2026-12-10 (Farhan: "game sangat ringan"): weak devices start on Ringan too, desktops on Sedang.
+        const weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4 || navigator.connection?.saveData === true;
+        gfxLevel = GFX_LEVELS.includes(saved) ? saved : (phone || weak ? 'ringan' : 'sedang');
     } catch {}
 
     // Ringan: canvas glow (shadowBlur) is the most expensive 2D effect on phones, so it is ignored.
@@ -446,6 +448,61 @@ window.SkularArcade = (function () {
             return data;
         }
 
+        // Revisi 2026-12-10 (Farhan: "game sangat mudah, cepat dimenangkan agar dapat small win, lalu ketika menang
+        // baru berikan pilihan kesulitan"): until the first win the menu hides #menu-diff and plays the easiest
+        // level; reaching the game's goal (or a stage victory) counts as a win, celebrates in the Skular page, and
+        // opens the difficulty choice for good (localStorage per game).
+        const WIN_KEY = `skular.arcade.won.${gameSlug}`;
+        let goalTarget = 0;
+        let goalLabel = '';
+        let goalDone = false;
+        let lastProgress = 0;
+
+        function hasWon() {
+            try { return window.localStorage.getItem(WIN_KEY) === '1'; } catch { return false; }
+        }
+
+        function lockDifficulty() {
+            const row = document.getElementById('menu-diff');
+            if (!row || hasWon()) return;
+            row.querySelector('[data-diff]')?.click();
+            row.hidden = true;
+            if (!document.getElementById('arc-goal-hint')) {
+                const hint = document.createElement('p');
+                hint.id = 'arc-goal-hint';
+                hint.className = 'arc-goal-hint';
+                hint.textContent = `🏆 Target menang: ${goalLabel || goalTarget.toLocaleString('id-ID')}. Menang sekali, pilihan kesulitan terbuka.`;
+                row.after(hint);
+            }
+        }
+
+        function win(text = 'MENANG! 🎉') {
+            const first = !hasWon();
+            try { window.localStorage.setItem(WIN_KEY, '1'); } catch {}
+            const row = document.getElementById('menu-diff');
+            if (row) row.hidden = false;
+            document.getElementById('arc-goal-hint')?.remove();
+            sfx.play('levelup');
+            toast(first ? `${text} Pilihan kesulitan terbuka di menu.` : text);
+            try { window.parent?.skularSmallWin?.(first ? 'Menang! Kesulitan baru terbuka' : 'Menang lagi!'); } catch {}
+        }
+
+        function goal(target, label = '') {
+            goalTarget = Number(target) || 0;
+            goalLabel = label;
+            lockDifficulty();
+        }
+
+        function progress(value) {
+            const v = Number(value) || 0;
+            if (v < lastProgress) goalDone = false;
+            lastProgress = v;
+            if (goalTarget <= 0 || goalDone || v < goalTarget) return false;
+            goalDone = true;
+            win(`${(goalLabel || goalTarget.toLocaleString('id-ID')).toUpperCase()} BERHASIL! 🎉`);
+            return true;
+        }
+
         function toast(msg) {
             let el = document.getElementById('arc-toast');
             if (!el) {
@@ -813,6 +870,10 @@ window.SkularArcade = (function () {
         }
 
         return {
+            goal,
+            progress,
+            win,
+            hasWon,
             trackRun,
             saveRun,
             clearRun,

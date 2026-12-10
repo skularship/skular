@@ -4,8 +4,8 @@
  * The image stays in the browser until the mentee sends the report, and can be removed before sending.
  * Perbaikan 2026-12-09 (form Tanya / lapor terasa freeze): the render stops at the bottom of the screen, uses at
  * most 1.25x pixels, and images fully outside the screen are not downloaded or inlined.
+ * Revisi 2026-12-10 (perf): the renderer (modern-screenshot) is only downloaded when a report is opened.
  */
-import { domToCanvas } from 'modern-screenshot';
 
 const MAX_WIDTH = 1600;
 const MAX_SCALE = 1.25;
@@ -53,6 +53,7 @@ window.skularCaptureScreen = async function captureScreen() {
         const height = window.innerHeight;
         const scale = Math.min(window.devicePixelRatio || 1, MAX_SCALE, MAX_WIDTH / width);
         const offscreen = offscreenImages(height);
+        const { domToCanvas } = await import('modern-screenshot');
         const render = domToCanvas(document.documentElement, {
             scale,
             // Nothing below the screen is drawn: the page layout stays the same, only the canvas is shorter.

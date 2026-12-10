@@ -45,6 +45,22 @@
         @endforeach
     </ul>
 
+    {{-- Revisi 2026-12-10 (Farhan): after practising, the official places to take the real certificate. --}}
+    @php $official_tests = collect(\App\Support\PracticeLinks::LABELS)->map(fn ($label, $key) => ['label' => $label, 'url' => \App\Support\PracticeLinks::officialUrl($key)])->filter(fn ($test) => $test['url'] !== null); @endphp
+    @if ($official_tests->isNotEmpty())
+        <section class="sk-card border-2 border-brand-line bg-white p-5" data-test="practice-official">
+            <h2 class="flex items-center gap-1.5 text-lg font-black text-brand-ink"><x-icons.app-icon name="check-badge" class="size-5 text-brand-teal" />{{ __('Siap? Ambil sertifikat resminya') }}</h2>
+            <div class="mt-3 flex flex-wrap gap-2">
+                @foreach ($official_tests as $test)
+                    <a href="{{ $test['url'] }}" target="_blank" rel="noopener nofollow" class="inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-4 font-display text-sm font-extrabold text-brand-ink hover:border-brand-teal" data-test="practice-official-link">
+                        {{ $test['label'] }}<x-icons.app-icon name="arrow-top-right-on-square" class="size-4 text-zinc-400" />
+                    </a>
+                @endforeach
+            </div>
+            <p class="mt-2 text-xs text-zinc-500">{{ __('Tautan ke situs resmi penyelenggara tes. Skular tidak berafiliasi.') }}</p>
+        </section>
+    @endif
+
     @unless ($has_review)
         <p class="text-center text-sm text-zinc-500">{{ __('Pembahasan lengkap dan mentor AI tiap latihan terbuka di paket Pro.') }}</p>
     @endunless

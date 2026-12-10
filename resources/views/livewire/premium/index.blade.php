@@ -126,6 +126,17 @@
                     {{ __('Daftar banyak beasiswa,') }} <span class="rounded-xl bg-brand-teal-soft px-2 whitespace-nowrap">{{ __('sekali isi.') }}</span>
                 </h1>
 
+                @if ($pitch)
+                    {{-- Revisi 2026-12-10: one strong message matched to what this mentee did last. --}}
+                    <p class="mt-4 flex items-start gap-3 rounded-2xl border-2 border-brand-teal/25 bg-white/80 p-3.5" data-test="premium-pitch">
+                        <span class="grid size-10 shrink-0 place-items-center rounded-xl sk-grad-ocean text-white"><x-icons.app-icon :name="$pitch['icon']" class="size-5" /></span>
+                        <span class="flex flex-col">
+                            <span class="font-display text-base font-black text-brand-ink sm:text-lg">{{ $pitch['title'] }}</span>
+                            <span class="text-sm text-zinc-600">{{ $pitch['text'] }}</span>
+                        </span>
+                    </p>
+                @endif
+
                 @auth
                     {{-- Distinct plan badge: Gratis vs Pro (Pro gets the breakable padlock). --}}
                     <div class="mt-4 flex flex-wrap items-center gap-2" data-test="plan-badge">
@@ -386,22 +397,6 @@
 
                     @auth
                         @include('livewire.premium.partials.vouchers')
-
-                        @if ($current?->code === 'pro_12bln')
-                            <div class="mt-4 rounded-2xl border border-zinc-200 bg-warm-cream/60 p-3.5" data-test="premium-promo">
-                                <p class="flex items-center gap-1">
-                                    <label for="promo" class="text-sm font-semibold text-zinc-700">{{ __('Punya kode referral?') }}</label>
-                                    {{-- Revisi 2026-12-06: minimized; the first tap also brings a surprise voucher (once per account). --}}
-                                    <x-ui.hint x-on:click="if (open) { $wire.surpriseVoucher() }" data-test="referral-info">{{ __('Kode referral itu kode milik temanmu yang sudah pakai Skular. Mintain ke dia, kodenya ada di menu Paket dan Tagihan miliknya.') }}</x-ui.hint>
-                                </p>
-                                <input id="promo" type="text" wire:model.live.debounce.500ms="promo" maxlength="20" autocomplete="off" placeholder="{{ __('Contoh: K7M2QPX') }}" class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 focus:border-brand-teal focus:ring-brand-teal" />
-                                @if ($promo_error)
-                                    <p class="mt-1.5 text-sm text-red-600" data-test="promo-error">{{ $promo_error }}</p>
-                                @elseif ($promo_discount > 0)
-                                    <p class="mt-1.5 text-sm font-semibold text-brand-teal" data-test="promo-ok">{{ __('Diskon referral :amount. Bisa digabung dengan voucher dan Lucky Draw.', ['amount' => Rupiah::format($promo_discount)]) }}</p>
-                                @endif
-                            </div>
-                        @endif
                     @endauth
 
                     @auth

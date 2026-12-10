@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Scholarships\Pages;
 use App\Filament\Actions\AnalyzeScholarshipAction;
 use App\Filament\Actions\FetchScholarshipLogoAction;
 use App\Filament\Actions\MarkScholarshipLearnedAction;
+use App\Filament\Actions\RateScholarshipQualityAction;
 use App\Filament\Resources\Scholarships\ScholarshipResource;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -25,6 +26,7 @@ class EditScholarship extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            RateScholarshipQualityAction::make(),
             MarkScholarshipLearnedAction::make(),
             AnalyzeScholarshipAction::make(),
             FetchScholarshipLogoAction::make(),

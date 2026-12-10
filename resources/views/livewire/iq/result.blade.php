@@ -17,25 +17,11 @@
                 {{ __('Kamu sudah mengerjakan :n dari :total soal.', ['n' => $result->answered_count, 'total' => $result->total_questions]) }}
             </p>
 
-            <div class="relative w-full max-w-md overflow-hidden rounded-3xl bg-zinc-100/80">
-                <div class="pointer-events-none flex flex-col gap-3 p-6 blur-[3px]" aria-hidden="true">
-                    @foreach ([80, 60, 90, 70, 50] as $width)
-                        <span class="h-3 rounded-full bg-zinc-300" style="width: {{ $width }}%"></span>
-                    @endforeach
-                </div>
-                <div class="absolute inset-0 flex items-center justify-center gap-2 bg-white/50 text-sm font-bold text-zinc-700">
-                    <x-icons.app-icon name="lock-closed" class="size-5 text-brand-orange" />
-                    {{ __('Lihat skor dan pembahasan dengan membuka akses') }}
-                </div>
-            </div>
-
-            <p class="max-w-md text-sm text-zinc-600">{{ __('Buka akses untuk lihat skor dan pembahasan.') }}</p>
-
-            @if ($premium_enabled)
-                <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="lock-open" data-test="iq-unlock">
-                    {{ __('Buka akses') }}
-                </x-actions.link-button>
-            @else
+            {{-- Revisi 2026-12-10: SAMPLE result layout (fixed rows, no score of this attempt, never an IQ number). --}}
+            <x-premium.cloud-lock class="w-full max-w-xl" compact :title="__('Lihat skor dan pembahasan dengan membuka akses')" :cta="__('Buka akses')">
+                @include('livewire.iq.partials.sample-material', ['result_sample' => true])
+            </x-premium.cloud-lock>
+            @if (! $premium_enabled)
                 <p class="text-sm font-semibold text-zinc-500">{{ __('Akses berbayar belum dibuka. Cek lagi nanti ya.') }}</p>
             @endif
         </section>

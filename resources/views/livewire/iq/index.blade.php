@@ -47,7 +47,7 @@
     @else
         <x-practice.sample-quiz :questions="(array) config('iq.samples', [])" :sub="__('Pemanasan, nggak dihitung.')" />
 
-        <x-ui.card padding="md" class="flex flex-col gap-4">
+        <x-ui.card padding="md" class="flex scroll-mt-24 flex-col gap-4" id="mulai">
             <h2 class="text-lg font-extrabold text-zinc-900">{{ __('Sebelum mulai') }}</h2>
             <ul class="flex flex-col gap-2 text-sm text-zinc-700">
                 <li class="flex gap-2"><x-icons.app-icon name="clock" class="size-5 text-brand-teal" />{{ __('Waktu jalan terus sejak Mulai.') }}</li>
@@ -66,6 +66,8 @@
                 </x-actions.button>
             @endif
         </x-ui.card>
+
+        <x-ui.jump-to-start target="mulai" :label="$active ? __('Ke tombol Lanjutkan') : __('Ke tombol Mulai')" />
     @endif
 
     @if ($history->isNotEmpty())

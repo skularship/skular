@@ -26,10 +26,10 @@
     @endunless
 
     {{-- Hero: the package as a ticket + the three ways to take it. --}}
-    <section class="sk-grad-leaf relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_6px_0_var(--color-leaf-ink)] sm:p-7" data-test="package-hero">
+    <section class="sk-grad-leaf relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_6px_0_var(--color-leaf-ink)] @xl:p-7" data-test="package-hero">
         <span class="absolute -end-10 -top-12 size-44 rounded-full bg-white/10" aria-hidden="true"></span>
         <p class="relative font-display text-[0.8125rem] font-bold text-white/85">{{ __('Paket Daftar') }}</p>
-        <h1 class="relative mt-1 text-2xl leading-tight font-black sm:text-3xl">{{ $scholarship->scholarship_name }}</h1>
+        <h1 class="relative mt-1 text-2xl leading-tight font-black @xl:text-3xl">{{ $scholarship->scholarship_name }}</h1>
         <p class="relative mt-1 text-sm text-white/85">{{ __('Semua hasilmu, siap tempel ke formulir pendaftarannya.') }}</p>
 
         <div @class(['relative mt-5 grid gap-2 print:hidden', 'grid-cols-[1fr_auto]' => ! $inline])>
@@ -41,7 +41,7 @@
             {{-- Printing from the Daftar sheet would print the whole page: PDF stays on the full-screen package. --}}
             @unless ($inline)
             <button type="button" x-on:click="$wire.markExported(); window.print()" class="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white/15 px-3 py-3 font-display text-xs font-black hover:bg-white/25" data-sfx="select" data-test="package-print">
-                <x-icons.app-icon name="printer" class="size-5" /><span class="hidden sm:inline">{{ __('Simpan PDF') }}</span><span class="sm:hidden">{{ __('PDF') }}</span>
+                <x-icons.app-icon name="printer" class="size-5" /><span class="hidden @xl:inline">{{ __('Simpan PDF') }}</span><span class="@xl:hidden">{{ __('PDF') }}</span>
             </button>
             @endunless
         </div>
@@ -49,7 +49,7 @@
     </section>
 
     {{-- Readiness at a glance. --}}
-    <section class="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="{{ __('Kesiapan paket') }}" data-test="package-tiles">
+    <section class="grid grid-cols-2 gap-3 @xl:grid-cols-4" aria-label="{{ __('Kesiapan paket') }}" data-test="package-tiles">
         @foreach ($tiles as $tile)
             <div class="sk-card flex items-center gap-3 border border-brand-line bg-white p-3.5">
                 <span @class(['grid size-11 shrink-0 place-items-center rounded-2xl', 'sk-grad-leaf text-white' => $tile['ok'], 'bg-brand-cream text-zinc-400' => ! $tile['ok']])>
@@ -74,7 +74,7 @@
                 @endif
             </div>
             @if (! $essay_open)
-                <x-premium.cloud-lock class="mt-3" :title="__('Esaimu tersimpan aman')" :text="__('Buka Pro untuk menulis dan mengambil esaimu.')">
+                <x-premium.cloud-lock class="mt-3" compact :title="__('Esaimu tersimpan aman')" :text="__('Buka Pro untuk menulis dan mengambil esaimu.')">
                     <p class="text-sm leading-relaxed text-zinc-700">{{ __('Tiap musim hujan, jalan ke sekolahku berubah jadi sungai cokelat setinggi lutut. Di situ aku belajar kalau infrastruktur kecil bisa menentukan masa depan satu desa...') }}</p>
                 </x-premium.cloud-lock>
             @elseif ($essay === '')
@@ -89,7 +89,7 @@
     @endif
 
     @if ($benang_merah !== '' || $arah !== '')
-        <section class="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0" data-test="package-story">
+        <section class="grid gap-3 @xl:grid-cols-2 [&>*]:min-w-0" data-test="package-story">
             @foreach ([['key' => 'bm', 'icon' => 'light-bulb', 'title' => __('Benang merah'), 'text' => $benang_merah], ['key' => 'arah', 'icon' => 'flag', 'title' => __('Arahmu'), 'text' => $arah]] as $piece)
                 @continue($piece['text'] === '')
                 <div class="sk-card border border-brand-line bg-white p-4">
@@ -106,7 +106,7 @@
         </section>
     @endif
 
-    <div class="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
+    <div class="grid gap-3 @xl:grid-cols-2 [&>*]:min-w-0">
         <section class="sk-card border border-brand-line bg-white p-4" data-test="package-berkas">
             <div class="flex items-center justify-between">
                 <h2 class="flex items-center gap-1.5 font-display text-base font-black text-brand-ink"><x-icons.app-icon name="document-text" class="size-5 text-brand-teal" />{{ __('Berkas') }}</h2>
@@ -143,7 +143,7 @@
 
     {{-- The last two moves, as a mini flow. --}}
     <section class="sk-card border-2 border-brand-line bg-white p-5 print:hidden" data-test="package-next">
-        <div class="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+        <div class="grid grid-cols-1 items-center gap-3 @xl:grid-cols-[1fr_auto_1fr]">
             @if ($scholarship->link)
                 <a href="{{ route('scholarships.official', $scholarship) }}" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-2xl bg-honey-soft p-4 hover:-translate-y-0.5 transition" data-sfx="next" data-test="package-official">
                     <span class="sk-grad-dawn grid size-11 shrink-0 place-items-center rounded-2xl text-brand-ink"><x-icons.app-icon name="paper-airplane" class="size-5" /></span>
@@ -155,7 +155,7 @@
                     <span class="font-display text-sm font-black text-brand-ink">{{ __('Daftar di situs resmi') }}</span>
                 </div>
             @endif
-            <x-icons.app-icon name="arrow-right" class="mx-auto size-6 rotate-90 text-zinc-300 sm:rotate-0" />
+            <x-icons.app-icon name="arrow-right" class="mx-auto size-6 rotate-90 text-zinc-300 @xl:rotate-0" />
             <a href="{{ route('jalur.show', $application) }}" @if ($inline) x-on:click.prevent="$dispatch('open-step', 'kirim')" @else wire:navigate @endif class="flex items-center gap-3 rounded-2xl bg-leaf-soft p-4 hover:-translate-y-0.5 transition" data-sfx="next" data-test="package-mark-sent">
                 <span class="sk-grad-leaf grid size-11 shrink-0 place-items-center rounded-2xl text-white"><x-icons.app-icon name="check-badge" class="size-5" /></span>
                 <span><span class="block font-display text-sm font-black text-brand-ink">{{ __('Tandai sudah kirim') }}</span><span class="block text-xs text-zinc-600">{{ __('Lalu catat hasil tiap tahap') }}</span></span>

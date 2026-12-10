@@ -51,8 +51,8 @@
                     class="size-16 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl"
                     x-on:pointerenter="enter($event)"
                     x-on:touchstart.passive="press($event)"
-                    x-on:touchend="cancelPress()"
-                    x-on:touchmove.passive="cancelPress()"
+                    x-on:touchend="cancelPress()" x-on:touchcancel="cancelPress()" x-on:contextmenu="if (held || ! matchMedia('(pointer: fine)').matches) $event.preventDefault()"
+                    x-on:touchmove.passive="movePress($event)"
                     data-test="card-logo"
                 >
                     <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_lit" />
@@ -81,10 +81,10 @@
                                 class="select-none hover:underline [-webkit-touch-callout:none]"
                                 x-on:pointerenter="enter($event)"
                                 x-on:touchstart.passive="press($event)"
-                                x-on:touchend="cancelPress()"
-                                x-on:touchmove.passive="cancelPress()"
+                                x-on:touchend="cancelPress()" x-on:touchcancel="cancelPress()"
+                                x-on:touchmove.passive="movePress($event)"
                                 x-on:click="if (held) { $event.preventDefault(); held = false }"
-                                x-on:contextmenu="if (held) $event.preventDefault()"
+                                x-on:contextmenu="if (held || ! matchMedia('(pointer: fine)').matches) $event.preventDefault()"
                             >{{ $scholarship->scholarship_name }}</a>
                         </h3>
                         <p class="flex items-center gap-1 truncate text-[0.8125rem] font-semibold text-leaf-ink" data-test="card-benefit">

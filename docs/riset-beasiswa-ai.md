@@ -35,6 +35,7 @@ Versi 1.1, 9 Desember 2026 (1.0: 8 Desember 2026). Dokumen ini menjawab perminta
 ## 3. Aturan yang tidak boleh dilanggar
 
 - **Tim menang atas AI.** Checklist berstatus `admin`, berkas yang sudah dicentang "Dicek tim", dan tahapan terverifikasi tidak pernah diubah AI. Syarat bertanda *Sudah dicek tim* (`eligibility_source = admin`) tidak diisi AI.
+- **Rating admin 3-5 mengunci seluruh beasiswa** dari AI dan dari data kurasi; rating 1-2 membukanya lagi (bagian 11).
 - **Tanpa sumber = tidak disimpan.** Lebih baik kosong daripada salah.
 - **Isi halaman, booklet, aduan, dan unggahan mentee adalah DATA**, bukan perintah untuk AI.
 - **Tidak ada data mentee yang dihapus.** Duplikat hanya ditandai, booklet tidak pernah dihapus.
@@ -97,4 +98,21 @@ Tiap rincian menampilkan tautan sumber dan "N sumber sepakat". Angka dari tahun 
 ## 10. Booklet dibaca langsung di halaman
 
 Tombol **Baca booklet** di detail beasiswa (dan daftar *File resmi*) membuka lembar baca di halaman yang sama (`resources/js/booklet-viewer.js`, pdf.js ke canvas, halaman digambar saat di-scroll, zoom, unduh). PDF dilayani dari salinan Skular (`scholarships.file`, satu origin, `inline`): booklet tersimpan (sumber situs resmi atau internet, bukan unggahan mentee) atau PDF di file resmi riset yang diunduh sekali saat pertama dibuka (alamat publik, cek `%PDF`, batas ukuran). Bila PDF tidak bisa diambil, mentee mendapat tombol *Buka di situs resmi*.
+
+## 11. Rating kualitas data (revisi 2026-12-10)
+
+Setiap beasiswa punya rating 1-5 (`scholarships.quality_rating`, `quality_source`, `quality_rated_at`, `quality_rated_by`, `quality_note`; riwayat append-only di `scholarship_quality_ratings`), diatur `ScholarshipQualityServiceInterface`.
+
+| Rating | Dari | Efek |
+|---|---|---|
+| 5 Lulus QC | Admin Product atau Super Admin, setelah QC sendiri | Dikunci dari AI |
+| 3-4 | Admin (Admin Product, Super Admin, Co-Admin) | Dikunci dari AI |
+| 1-2 | Admin, catatan wajib | Kunci dibuka, AI riset ulang malam itu (paling dulu di `scholarships:research`) |
+| 4/3/2 | Otomatis dari kurasi (`confidence` tinggi/sedang/rendah di `curated.json`) | Kunci kolom tim yang sudah ada tetap berlaku |
+| Belum dirating | - | Perlu disusun dari sumber resmi (Tugas 2) |
+
+- **Kunci** (`Scholarship::qualityLocked()`): `ScholarshipResearchService::research()/needsResearch()/canRefresh()`, `ScholarshipAnalysisService::isPending()/syncFromResearch()`, `scholarships:research`, dan `CuratedScholarshipService::apply()` (melewati semua beasiswa yang pernah dirating admin, termasuk 1-2, agar data kurasi tidak menimpa hasil riset ulang).
+- **Membuka kunci** (rating 1-2): `eligibility_source`/`funding_source` `admin` jadi `ai` (`eligibility_checked_at` dikosongkan), checklist `admin` jadi `done` dengan semua berkas tidak terverifikasi, "Sudah dipelajari" dicabut, tahapan tim jadi tahapan AI (tetap tampil sampai riset menemukan yang baru), `deep_researched_at` dikosongkan. Checklist dan pendaftaran mentee tidak disentuh.
+- **Tanda (!)**: laporan *Info beasiswa salah* (bukan Ditolak) dan tiket *Tanya / lapor* yang `evidence.scholarship_id`-nya beasiswa itu (kategori Info beasiswa/Bingung atau triase `info_beasiswa`/`bingung`, bukan Ditutup) yang dikirim setelah rating. Tanpa rating admin, laporan yang masih terbuka ikut dihitung. Rating ulang (nilai sama pun boleh) menghapus tanda.
+- **Data kurasi**: `scholarships:apply-curated --apply` memberi rating otomatis setiap kali memasang; `--rate-only` hanya menulis rating (dipakai migration `2026_12_27_100100`).
 

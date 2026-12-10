@@ -59,4 +59,16 @@ interface DashboardInsightsServiceInterface
      * @return string The headline.
      */
     public function headline(array $kpis, array $path, string $period = 'minggu ini'): string;
+
+    /**
+     * Two full sentences that sum up the range (revisi 2026-12-10, Farhan: "insight + kesimpulan"): what happened,
+     * then where to act first. Each sentence is a list of segments; flagged segments are the notable findings the
+     * dashboard marks with a small red dot.
+     *
+     * @param  list<array{key: string, label: string, hint: string, money: bool, value: int, previous: int, change: int|null, trend: list<array{label: string, value: int}>}>  $kpis
+     * @param  array{steps: list<array{key: string, label: string, hint: string, count: int, of_previous: int|null, of_first: int|null}>, bottleneck: string|null}  $path
+     * @param  string  $period  How the range is named ("minggu ini", "di rentang ini").
+     * @return list<list<array{text: string, flag: bool}>>
+     */
+    public function summary(array $kpis, array $path, string $period = 'minggu ini'): array;
 }

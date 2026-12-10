@@ -122,7 +122,7 @@
                             wire:navigate
                             @if ($is_active) aria-current="page" @endif
                             @class([
-                                'flex h-full flex-col items-center justify-center gap-0.5 rounded-[18px] border-2 font-display text-[0.6875rem] transition-colors',
+                                'relative flex h-full flex-col items-center justify-center gap-0.5 rounded-[18px] border-2 font-display text-[0.6875rem] transition-colors',
                                 'border-brand-teal/30 bg-brand-teal-soft/70 font-black text-brand-teal-deep' => $is_active,
                                 'border-transparent font-extrabold text-zinc-500 hover:text-zinc-800' => ! $is_active,
                             ])
@@ -130,12 +130,19 @@
                             <span @class(['grid size-7 place-items-center rounded-lg text-white', $link['grad'], 'opacity-60' => ! $is_active])>
                                 <x-icons.app-icon :name="$link['icon']" variant="s" class="size-4" />
                             </span>
+                            <x-ui.feature-dot :nav="$link['key']" class="absolute! top-1.5 right-2" />
                             <span class="max-w-full truncate px-0.5">{{ $link['label'] }}</span>
                         </a>
                     </li>
                 @endforeach
             </ul>
         </nav>
+
+        {{-- Revisi 2026-12-10: opening the menu of the last feature change marks its red dot as seen in this browser. --}}
+        @php $feature_seen = \App\Support\FeatureUpdate::seenHere(); @endphp
+        @if ($feature_seen !== null)
+            <span hidden x-data x-init="(() => { try { window.localStorage.setItem('skular.feature.seen', @js($feature_seen['key'])) } catch (e) {} })(); $dispatch('skular-feature-seen')"></span>
+        @endif
 
         {{-- Admin Product: in-place copy editor (pencils + side panel). Only for accounts that may edit. --}}
         @if (app(\App\Contracts\ContentOverrideServiceInterface::class)->canEdit(auth()->user()))

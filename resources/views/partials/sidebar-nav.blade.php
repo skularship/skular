@@ -52,6 +52,7 @@
                             </span>
 
                             <span class="min-w-0 flex-1 truncate">{{ $link['label'] }}</span>
+                            <x-ui.feature-dot :nav="$link['key']" class="me-1" />
                         </a>
                     </li>
                 @endforeach
