@@ -42,6 +42,8 @@ class UserFactory extends Factory
             // agreed to the module feedback commitment. Use
             // withoutFeedbackCommitment() to test the commitment screen.
             'feedback_commitment_at' => now(),
+            // Revisi 2026-12-10: factory mentees answered the current profiling (no "Profiling ulang" redirect).
+            'profiling_version' => (int) config('profiling.version'),
         ];
     }
 

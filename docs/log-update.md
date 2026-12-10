@@ -27,6 +27,18 @@ dengan goal Skular**.
 
 ---
 
+## V2.23.0 (2026-12-10)
+- [Insting Farhan] **Profiling ulang untuk semua mentee**: karena struktur data beasiswa berubah, setiap mentee yang profilnya dibuat sebelum versi profiling 2 diarahkan sekali ke *Profiling ulang* (jawaban lama sudah terisi, tinggal cek) lalu kembali ke halaman yang tadi dibuka. Profil Diri sekarang terasa seperti profiling ulang: panel *Profiling ulang* dengan chip langkah (Target, Jenjang, Nilai, ... Telepon) dan setiap kotak ringkasan langsung membuka langkahnya. Langkah Nilai punya kolom opsional *Skor tes bahasa* (mis. IELTS 6.5) yang langsung dipakai pencocokan syarat bahasa.
+  - Goal/Value: objektif 2 (lebih tepat): data profil sesuai filter dan syarat beasiswa terbaru, rekomendasi tidak bentrok dengan data lama.
+  - Ukur dengan: persen mentee aktif dengan `profiling_version` terbaru dalam 7 hari.
+- [Insting Farhan] **Beasiswa yang kamu cari tidak ada?**: saat mencari di daftar atau kalender, mentee bisa minta tim menambahkan beasiswa (nama, jenjang, tautan, catatan). Admin: Beasiswa > *Permintaan beasiswa* dengan jumlah peminat per nama dan tinjau sekaligus.
+  - Goal/Value: moat data: katalog tumbuh dari yang benar-benar dicari mentee.
+  - Ukur dengan: permintaan per minggu dan berapa yang jadi beasiswa.
+- [Insting Farhan] **Kalender: tahan nama untuk intip**: tekan-tahan nama beasiswa di kalender (HP atau mouse) membuka pratinjau (jenjang, status, tanggal tutup, IPK/usia, Lihat detail). Pratinjau kartu beasiswa kini juga jalan di HP (tahan setengah detik, batal kalau jari bergeser).
+- [Insting Farhan] **Rekomendasi "Mengirim berkas"**: animasi pencocokan menampilkan data profil sebagai berkas yang dikirim, tiap berkas berbunyi, dengan hitungan *Mengirim berkas n/5*.
+- [Insting Farhan] **Titik merah fitur baru**: menu yang baru berubah diberi titik merah sampai dibuka; hanya perubahan terakhir, tidak menumpuk (`config/feature_update.php`).
+- [QC Farhan] **Lebih responsif**: lembar langkah Daftar lebih lebar di desktop dan Paket Daftar memakai container query, jadi kotak berkas dan *Daftar di situs resmi* tidak terjepit.
+
 ## V2.22.0 (2026-12-10)
 - [Insting Farhan, 15 poin revisi] **Latihan di setiap tahap seleksi**: langkah Tes Bahasa dan Tes & Tahap Lain di Daftar punya kartu *Latihan bareng Skular* dengan tombol utama ke Try Out yang cocok (IELTS/TOEFL/Duolingo/TOEIC/SAT sesuai syarat beasiswa) atau Tes IQ + TBS, plus tautan ke situs tes resmi (bisa diubah di Pengaturan Situs > Latihan). `/latihan` juga punya bagian *Ambil sertifikat resminya*.
   - Goal/Value: objektif 1 (lebih cepat): dari "aku perlu IELTS" langsung latihan di Skular, lalu ke situs resminya.

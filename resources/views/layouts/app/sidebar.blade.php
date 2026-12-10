@@ -141,7 +141,7 @@
         {{-- Revisi 2026-12-10: opening the menu of the last feature change marks its red dot as seen in this browser. --}}
         @php $feature_seen = \App\Support\FeatureUpdate::seenHere(); @endphp
         @if ($feature_seen !== null)
-            <span hidden x-data x-init="try { window.localStorage.setItem('skular.feature.seen', @js($feature_seen['key'])) } catch (e) {} $dispatch('skular-feature-seen')"></span>
+            <span hidden x-data x-init="(() => { try { window.localStorage.setItem('skular.feature.seen', @js($feature_seen['key'])) } catch (e) {} })(); $dispatch('skular-feature-seen')"></span>
         @endif
 
         {{-- Admin Product: in-place copy editor (pencils + side panel). Only for accounts that may edit. --}}

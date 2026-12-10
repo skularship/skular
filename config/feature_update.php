@@ -8,8 +8,8 @@
  * opens that menu, or until `until` (WIB) has passed.
  */
 return [
-    'key' => env('FEATURE_UPDATE_KEY', '2026-12-10-cari-beasiswa'),
-    'nav' => 'beasiswa',
-    'title' => 'Baru: tahan nama di kalender buat intip, dan minta beasiswa yang belum ada',
+    'key' => env('FEATURE_UPDATE_KEY', '2026-12-10-profiling-ulang'),
+    'nav' => 'pengaturan',
+    'title' => 'Baru: Profiling ulang, bisa langsung ke langkah yang mau diubah',
     'until' => '2026-12-31',
 ];

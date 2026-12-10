@@ -810,6 +810,20 @@
     animation-delay: calc(var(--i, 0) * 50ms);
 }
 
+/* Profiling ulang (revisi 2026-12-10): the arrows turn twice when the panel appears, like a fresh start. */
+.sk-redo-spin svg {
+    animation: sk-redo-spin 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s 1 both;
+}
+
+@keyframes sk-redo-spin {
+    from { transform: rotate(-360deg) scale(0.6); opacity: 0; }
+    to { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-redo-spin svg { animation: none; }
+}
+
 /* Check mark that "pops" in. */
 @keyframes skular-tick {
     0% {

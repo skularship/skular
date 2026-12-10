@@ -51,6 +51,7 @@ class DemoMenteeSeeder extends Seeder
                 'cluster_id' => $technology?->id,
                 'phone' => '081234567891',
                 'profile_completed_at' => now(),
+                'profiling_version' => (int) config('profiling.version'),
             ],
         );
 
@@ -76,6 +77,7 @@ class DemoMenteeSeeder extends Seeder
                 'cluster_id' => $business?->id,
                 'phone' => '081234567892',
                 'profile_completed_at' => now(),
+                'profiling_version' => (int) config('profiling.version'),
             ],
         );
 

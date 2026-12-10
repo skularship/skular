@@ -118,6 +118,7 @@ class DemoShowcaseSeeder extends Seeder
                 'cluster_id' => Cluster::query()->where('name', 'pendidikan')->value('id') ?? Cluster::query()->value('id'),
                 'phone' => '081200000001',
                 'profile_completed_at' => now()->subDays(60),
+                'profiling_version' => (int) config('profiling.version'),
             ], fn (mixed $value): bool => $value !== null),
         );
 

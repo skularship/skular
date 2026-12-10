@@ -22,7 +22,7 @@ class ScholarshipRequestFactory extends Factory
      */
     public function definition(): array
     {
-        $name = 'Beasiswa '.fake()->unique()->words(2, true);
+        $name = 'Beasiswa '.fake()->unique()->lexify('??????').' '.fake()->lexify('????');
 
         return [
             'user_id' => User::factory(),
