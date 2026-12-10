@@ -29,14 +29,26 @@
                     if ($wire.question.trim() === '') { return; }
                     this.refreshFocus();
                     $wire.send(this.focus, document.title);
+                    this.showLoader();
+                },
+                {{-- Revisi 2026-12-10 (Farhan): no jump to the very bottom. The newest question sits at the top of the
+                     chat so its answer starts right below it and reads from the start without scrolling back up. --}}
+                pinQuestion(el) {
+                    const box = this.$refs.scroller;
+                    if (box && el) { box.scrollTop = Math.max(0, el.offsetTop - 12); }
+                },
+                showLoader() {
+                    setTimeout(() => { const box = this.$refs.scroller; if (box) { box.scrollTop = box.scrollHeight; } }, 80);
                 },
                 pickMode(key) {
                     this.refreshFocus();
                     $wire.setMode(key, this.focus, document.title);
+                    this.showLoader();
                 },
                 template(key) {
                     this.refreshFocus();
                     $wire.askTemplate(key, this.focus, document.title);
+                    this.showLoader();
                 },
             }"
             x-on:live-mentor-open.window="openPanel()"
@@ -136,7 +148,7 @@
                         <x-actions.button type="button" variant="ghost" wire:click="skipFeedback" data-test="live-mentor-skip-feedback">{{ __('Lewati') }}</x-actions.button>
                     </div>
                 @else
-                    <div class="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4" x-ref="scroller" x-init="$nextTick(() => $el.scrollTop = $el.scrollHeight)" x-effect="$wire.question; $nextTick(() => $el.scrollTop = $el.scrollHeight)" data-test="live-mentor-messages">
+                    <div class="relative flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-4" x-ref="scroller" data-test="live-mentor-messages">
                         @if ($messages === [])
                             <div class="rounded-2xl bg-brand-cream/70 p-3 text-sm text-zinc-700">
                                 <p class="font-display font-extrabold text-brand-ink">{{ __('Tanya apa aja soal halaman ini.') }}</p>
@@ -145,7 +157,7 @@
 
                         @foreach ($messages as $index => $message)
                             @if ($message['role'] === 'user')
-                                <div class="ms-8 self-end rounded-2xl rounded-br-md bg-brand-teal px-3 py-2 text-sm text-white" wire:key="lm-{{ $index }}">
+                                <div class="ms-8 self-end rounded-2xl rounded-br-md bg-brand-teal px-3 py-2 text-sm text-white" wire:key="lm-{{ $index }}" x-init="$nextTick(() => pinQuestion($el))" data-lm-ask>
                                     @if (filled($message['label'] ?? null))
                                         <p class="mb-0.5 text-[11px] font-bold text-white/70">{{ $message['label'] }}</p>
                                     @endif
