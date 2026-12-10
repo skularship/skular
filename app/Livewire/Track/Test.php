@@ -7,6 +7,7 @@ use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Track\Concerns\LoadsOwnApplication;
 use App\Models\ScholarshipApplication;
+use App\Support\LanguageScore;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
@@ -91,10 +92,16 @@ class Test extends Component
     {
         $application = $this->application();
 
+        // Revisi 2026-12-10: the minimum score this scholarship asks for, and whether the saved score reaches it.
+        $minimums = $application->scholarship->languageMinimums();
+        $known = array_intersect_key(LanguageScore::parse($application->test_score), $minimums);
+
         return view('livewire.track.test', [
             'application' => $application,
             'plan' => app(JourneyContentServiceInterface::class)->testPlan(),
             'saved' => filled($application->test_score),
+            'target' => $minimums === [] ? null : LanguageScore::line($minimums),
+            'target_met' => $known === [] ? null : collect($known)->contains(fn (float $score, string $key): bool => $score >= $minimums[$key]),
         ]);
     }
 }

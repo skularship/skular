@@ -112,6 +112,10 @@ class Wizard extends Component
 
         $this->answers = $profiling_service->values($this->user());
         $this->answers['semester'] = $this->user()->current_semester;
+        // Revisi 2026-12-10: a school-level mentee with a graduation year answered "Sudah lulus".
+        $this->answers['school_grade'] = $this->user()->school_grade
+            ?? ($this->user()->level?->isSchool() && $this->user()->graduation_year !== null ? 'lulus' : null);
+        $this->answers['graduation_year'] = $this->user()->graduation_year;
         // values() counts a report grade as the "Nilai" answer; the IPK field itself only starts from a real IPK.
         $this->answers['gpa'] = $this->user()->gpa === null ? null : (float) $this->user()->gpa;
         $this->answers = [...$this->answers, ...$profiling_service->studyFieldParts($this->user())];
@@ -150,6 +154,9 @@ class Wizard extends Component
         }
 
         $payload['semester'] = $this->normaliseValue('semester', $answers['semester'] ?? null);
+        // Revisi 2026-12-10: optional, asked on the level step; the service keeps only values that fit the level.
+        $payload['school_grade'] = $this->normaliseValue('school_grade', $answers['school_grade'] ?? null);
+        $payload['graduation_year'] = $this->normaliseValue('graduation_year', $answers['graduation_year'] ?? null);
         // Revisi 2026-12-09: optional, answered with the age.
         $payload['gender'] = $this->normaliseValue('gender', $answers['gender'] ?? null);
 
@@ -324,8 +331,10 @@ class Wizard extends Component
             };
         }
 
-        $semester = $this->answers['semester'] ?? null;
-        $answers['semester'] = $semester === null || $semester === '' ? null : (string) $semester;
+        foreach (['semester', 'school_grade', 'graduation_year'] as $part) {
+            $value = $this->answers[$part] ?? null;
+            $answers[$part] = $value === null || $value === '' ? null : (string) $value;
+        }
 
         foreach ([...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS] as $part) {
             $value = $this->answers[$part] ?? null;

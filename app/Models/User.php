@@ -40,6 +40,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $avatar_url
  * @property EducationLevel|null $level
  * @property int|null $current_semester Current college semester from profiling (null = not in college / not answered).
+ * @property int|null $school_grade School grade 7-12 from profiling (revisi 2026-12-10, null = not at school / not answered).
+ * @property int|null $graduation_year Year the mentee finished their current level (null = still studying / not answered).
  * @property CampusType|null $campus_type Campus kind now, or aimed for when not in college yet (profiling, 2026-12-08).
  * @property string|null $campus_name Campus name as typed (optional).
  * @property StudyField|null $study_field Rumpun jurusan, current or planned.
@@ -244,6 +246,8 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'password' => 'hashed',
             'level' => EducationLevel::class,
             'current_semester' => 'integer',
+            'school_grade' => 'integer',
+            'graduation_year' => 'integer',
             'campus_type' => CampusType::class,
             'study_field' => StudyField::class,
             'desired_level' => EducationLevel::class,

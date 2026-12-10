@@ -9,9 +9,11 @@ use App\Enums\Gender;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStepKind;
+use App\Enums\SpecialGroup;
 use App\Models\Scholarship;
 use App\Models\ScholarshipStep;
 use App\Support\FundingAmount;
+use App\Support\LanguageScore;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +35,8 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
         'institution', 'min_semester', 'max_semester', 'minimum_value', 'minimum_report', 'maximum_age', 'gender', 'sktm_require',
         'requires_essay', 'requires_interview', 'requires_language_test', 'funding_type', 'funding_summary',
         'key_benefits', 'requirement_tags', 'usual_open_month', 'estimated_quota',
+        // Revisi 2026-12-10.
+        'school_grades', 'max_graduate_years', 'language_minimums', 'special_groups',
     ];
 
     /**
@@ -101,6 +105,9 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
                 'funding_type' => $value === null ? null : FundingType::from((string) $value),
                 'gender' => $value === null ? null : Gender::from((string) $value),
                 'requirement_tags' => ScholarshipRequirement::sanitize(is_array($value) ? $value : []),
+                'school_grades' => is_array($value) && $value !== [] ? array_values(array_map('intval', $value)) : null,
+                'language_minimums' => LanguageScore::sanitize($value) ?: null,
+                'special_groups' => array_map(fn (SpecialGroup $group): string => $group->value, SpecialGroup::sanitize(is_array($value) ? $value : [])) ?: null,
                 'funding_summary' => $value === null ? null : mb_substr(trim((string) $value), 0, 120),
                 default => $value,
             };

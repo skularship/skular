@@ -11,8 +11,10 @@ use App\Enums\CampusType;
 use App\Enums\LocationScope;
 use App\Enums\MatchTier;
 use App\Enums\ScholarshipStatus;
+use App\Enums\SpecialGroup;
 use App\Enums\StudyField;
 use App\Models\Scholarship;
+use App\Support\LanguageScore;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
@@ -34,6 +36,13 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
     /** Weight of the semester requirement (revisi 2026-12-07), only counted when both sides are known. */
     private const WEIGHT_SEMESTER = 30;
+
+    /**
+     * Weight of the school grade / graduate limit and of a minimum language score (revisi 2026-12-10).
+     */
+    private const WEIGHT_GRADE = 30;
+
+    private const WEIGHT_LANGUAGE = 20;
 
     /**
      * Weight of the study field, campus kind and province limits (data beasiswa 2026-12-08).
@@ -137,6 +146,32 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
         return $scholarship->scope === null
             || ! $scholarship->scope->isStudyDestination()
             || $scholarship->scope === $profile_data->desired_location;
+    }
+
+    /**
+     * Whether the mentee fits the school grade / graduate limit (revisi 2026-12-10); null when it cannot be told yet.
+     */
+    private function gradeFit(UserProfileData $profile_data, Scholarship $scholarship): ?bool
+    {
+        $grades = $scholarship->schoolGrades();
+        $years = $scholarship->max_graduate_years;
+
+        if ($profile_data->level->isSchool() && $profile_data->school_grade !== null) {
+            return $grades === [] || in_array($profile_data->school_grade, $grades, true);
+        }
+
+        if ($profile_data->isGraduated()) {
+            return $years === null
+                ? $grades === []
+                : (int) now()->year - (int) $profile_data->graduation_year <= $years;
+        }
+
+        // In college and still studying: past school, but when they finished school is not known.
+        if (ProfilingService::isCollegeLevel($profile_data->level)) {
+            return $years === null ? false : null;
+        }
+
+        return null;
     }
 
     /**
@@ -284,6 +319,77 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
                 'Semester',
                 sprintf('Kamu semester %d, beasiswa ini untuk %s.', $profile_data->current_semester, $semester_label),
                 $semester_satisfied,
+            );
+        }
+
+        // School grade or graduates (revisi 2026-12-10), e.g. "kelas 12 atau lulusan maksimal 2 tahun terakhir".
+        $grade_label = $scholarship->schoolGradeLabel();
+
+        if ($grade_label !== null) {
+            $grade_fit = $this->gradeFit($profile_data, $scholarship);
+            $you = match (true) {
+                $profile_data->level->isSchool() && $profile_data->school_grade !== null => sprintf('kamu kelas %d', $profile_data->school_grade),
+                $profile_data->graduation_year !== null => sprintf('kamu lulus %d', $profile_data->graduation_year),
+                default => sprintf('kamu sudah %s', $profile_data->level->label()),
+            };
+
+            if ($grade_fit === null) {
+                $reasons[] = new MatchReasonData('Kelas', sprintf('Beasiswa ini untuk %s. Isi kelas atau tahun lulusmu di Profil Diri biar bisa dicek.', $grade_label), true, informational: true);
+            } else {
+                $available += self::WEIGHT_GRADE;
+
+                if ($grade_fit) {
+                    $earned += self::WEIGHT_GRADE;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData('Kelas', sprintf('Beasiswa ini untuk %s, %s.', $grade_label, $you), $grade_fit);
+            }
+        }
+
+        // Minimum language score (revisi 2026-12-10): read from what the mentee wrote in Tes Bahasa. A score below the
+        // minimum keeps the match at most "Cocok" (a test can be taken again), it never rules the scholarship out.
+        $language_short = false;
+        $minimums = $scholarship->languageMinimums();
+
+        if ($minimums !== []) {
+            $line = LanguageScore::line($minimums);
+            $known = array_intersect_key($profile_data->language_scores, $minimums);
+
+            if ($known === []) {
+                $reasons[] = new MatchReasonData('Skor bahasa', sprintf('Butuh %s. Tulis skormu di langkah Tes Bahasa biar bisa dicek.', $line), true, informational: true);
+            } else {
+                $available += self::WEIGHT_LANGUAGE;
+                $language_met = collect($known)->contains(fn (float $score, string $key): bool => $score >= $minimums[$key]);
+                $yours = LanguageScore::line($known);
+
+                if ($language_met) {
+                    $earned += self::WEIGHT_LANGUAGE;
+                } else {
+                    $language_short = true;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Skor bahasa',
+                    $language_met
+                        ? sprintf('Skormu (%s) memenuhi syarat %s.', $yours, $line)
+                        : sprintf('Skormu (%s) belum sampai %s. Masih bisa tes ulang.', $yours, $line),
+                    $language_met,
+                );
+            }
+        }
+
+        // Groups the scholarship is only for (revisi 2026-12-10). Skular does not ask about them (several are
+        // sensitive data), so the limit is explained and the match is never called "Sangat Cocok".
+        $groups = $scholarship->specialGroups();
+
+        if ($groups !== []) {
+            $reasons[] = new MatchReasonData(
+                'Khusus',
+                sprintf('Khusus %s. Pastikan kamu termasuk ya.', implode(' atau ', array_map(fn (SpecialGroup $group): string => $group->label(), $groups))),
+                true,
+                informational: true,
             );
         }
 
@@ -496,7 +602,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
         $tier = match (true) {
             ! $meets_eligibility => MatchTier::Low,
-            $deadline_urgent, $needs_check, $gender_unknown => MatchTier::Good,
+            $deadline_urgent, $needs_check, $gender_unknown, $language_short, $groups !== [] => MatchTier::Good,
             default => MatchTier::VeryGood,
         };
 

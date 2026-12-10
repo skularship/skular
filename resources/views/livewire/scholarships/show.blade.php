@@ -185,6 +185,19 @@
         @if ($scholarship->semesterLabel() !== null)
             <p class="text-sm text-zinc-600" data-test="semester-requirement">{{ __('Untuk mahasiswa :range', ['range' => $scholarship->semesterLabel()]) }}</p>
         @endif
+        {{-- Revisi 2026-12-10: the other limits matching uses, one short line each. --}}
+        @if ($scholarship->schoolGradeLabel() !== null)
+            <p class="text-sm text-zinc-600" data-test="grade-requirement">{{ __('Untuk :grade', ['grade' => $scholarship->schoolGradeLabel()]) }}</p>
+        @endif
+        @if ($scholarship->gender !== null)
+            <p class="text-sm text-zinc-600" data-test="gender-requirement">{{ __('Khusus :gender', ['gender' => mb_strtolower($scholarship->gender->getLabel())]) }}</p>
+        @endif
+        @if ($scholarship->languageMinimums() !== [])
+            <p class="text-sm text-zinc-600" data-test="language-requirement">{{ __('Skor bahasa minimal :scores', ['scores' => \App\Support\LanguageScore::line($scholarship->languageMinimums())]) }}</p>
+        @endif
+        @if ($scholarship->specialGroups() !== [])
+            <p class="text-sm text-zinc-600" data-test="group-requirement">{{ __('Khusus :groups', ['groups' => implode(' atau ', array_map(fn ($group) => $group->label(), $scholarship->specialGroups()))]) }}</p>
+        @endif
 
         @foreach ($requirement_groups as $group => $tags)
             <div>

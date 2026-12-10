@@ -14,11 +14,13 @@ use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStatus;
 use App\Enums\ScholarshipStepKind;
+use App\Enums\SpecialGroup;
 use App\Enums\StudyField;
 use App\Filament\Schemas\ListRepeater;
 use App\Models\Module;
 use App\Models\Scholarship;
 use App\Models\ScholarshipStep;
+use App\Support\LanguageScore;
 use Carbon\CarbonInterface;
 use Closure;
 use Filament\Forms\Components\CheckboxList;
@@ -299,6 +301,38 @@ class ScholarshipForm
                                             ->options(array_combine((array) config('regions.provinces'), (array) config('regions.provinces')))
                                             ->searchable()
                                             ->helperText('Untuk beasiswa pemda. Kosongkan bila terbuka untuk semua provinsi.'),
+                                        // Revisi 2026-12-10: school grade / graduates, language minimums, exclusive groups.
+                                        CheckboxList::make('school_grades')
+                                            ->label('Hanya untuk kelas (belum lulus)')
+                                            ->options(array_combine(range(7, 12), array_map(fn (int $grade): string => 'Kelas '.$grade, range(7, 12))))
+                                            ->columns(6)
+                                            ->helperText('Mis. khusus kelas 12. Kosongkan bila tidak dibatasi.')
+                                            ->columnSpanFull(),
+                                        TextInput::make('max_graduate_years')
+                                            ->label('Lulusan maksimal (tahun)')
+                                            ->integer()
+                                            ->minValue(0)
+                                            ->maxValue(10)
+                                            ->helperText('Mis. "lulusan 2 tahun terakhir" = 2, lulusan tahun ini = 0. Kosong + kelas diisi = lulusan tidak boleh.'),
+                                        CheckboxList::make('special_groups')
+                                            ->label('Khusus kelompok')
+                                            ->options(SpecialGroup::options())
+                                            ->columns(3)
+                                            ->helperText('Hanya bila beasiswa ini KHUSUS kelompok itu (bukan jalur afirmasi di samping jalur umum).')
+                                            ->columnSpanFull(),
+                                        Section::make('Skor bahasa minimal')
+                                            ->description('Isi yang tertulis di sumber resmi. Salah satu cukup. Kosongkan bila tidak diminta.')
+                                            ->schema(array_map(
+                                                fn (string $key, array $test): TextInput => TextInput::make('language_minimums.'.$key)
+                                                    ->label($test['label'])
+                                                    ->numeric()
+                                                    ->minValue($test['min'])
+                                                    ->maxValue($test['max']),
+                                                array_keys(LanguageScore::TESTS),
+                                                LanguageScore::TESTS,
+                                            ))
+                                            ->columns(5)
+                                            ->columnSpanFull(),
                                         Select::make('eligibility_source')
                                             ->label('Status syarat kelayakan')
                                             ->options(['ai' => 'Diisi AI (boleh diperbarui riset)', 'admin' => 'Sudah dicek tim (dikunci)'])

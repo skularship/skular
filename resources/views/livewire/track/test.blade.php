@@ -31,15 +31,26 @@
     </ol>
 
     <section class="sk-rise rounded-[26px] bg-navy p-5 text-white">
+        {{-- Revisi 2026-12-10: the minimum score of this scholarship (scholarships.language_minimums). --}}
+        @if ($target)
+            <p class="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-display text-[13px] font-bold" data-test="test-target">
+                <x-icons.app-icon name="flag" class="size-4 text-gold" />{{ __('Target: :target', ['target' => $target]) }}
+            </p>
+        @endif
         <p class="font-display text-base font-bold">{{ __('Sudah punya skor?') }}</p>
         <div class="mt-3 flex flex-wrap gap-2">
             <label class="sr-only" for="test-score">{{ __('Skor tes') }}</label>
-            <input id="test-score" wire:model="score" maxlength="40" class="num h-12 w-40 rounded-2xl border-2 border-white/15 bg-white/10 px-4 text-base text-white outline-none placeholder:text-white/40 focus:border-gold" placeholder="523" data-test="test-score" />
+            <input id="test-score" wire:model="score" maxlength="40" class="num h-12 w-40 rounded-2xl border-2 border-white/15 bg-white/10 px-4 text-base text-white outline-none placeholder:text-white/40 focus:border-gold" placeholder="IELTS 6.5" data-test="test-score" />
             <x-actions.button wire:click="save" loading="save">{{ __('Simpan') }}</x-actions.button>
         </div>
         @error('score') <p class="mt-2 text-[13px] font-semibold text-gold" role="alert">{{ $message }}</p> @enderror
         @if ($saved)
             <p class="sk-pop mt-3 inline-flex items-center gap-1.5 font-display text-[13px] font-bold text-gold"><x-icons.app-icon name="check-circle" class="size-4" /> {{ __('Masuk ke checklist berkas') }}</p>
+        @endif
+        @if ($target_met === false)
+            <p class="mt-2 text-[13px] font-semibold text-white/80" data-test="test-target-short">{{ __('Belum sampai target. Masih ada waktu buat tes ulang.') }}</p>
+        @elseif ($target_met === true)
+            <p class="mt-2 text-[13px] font-semibold text-white/80" data-test="test-target-met">{{ __('Sudah sampai target.') }}</p>
         @endif
     </section>
 

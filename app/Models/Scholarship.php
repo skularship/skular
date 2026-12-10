@@ -13,10 +13,12 @@ use App\Enums\LocationScope;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipRequirement;
 use App\Enums\ScholarshipStatus;
+use App\Enums\SpecialGroup;
 use App\Enums\StudyField;
 use App\Http\Controllers\ScholarshipMediaController;
 use App\Services\ContentCache;
 use App\Support\FundingAmount;
+use App\Support\LanguageScore;
 use Carbon\CarbonImmutable;
 use Database\Factories\ScholarshipFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -49,6 +51,10 @@ use Illuminate\Support\Facades\Storage;
  * @property Gender|null $gender Gender the scholarship is limited to (revisi 2026-12-09), null = everyone.
  * @property int|null $min_semester Lowest current semester accepted (null = no lower limit).
  * @property int|null $max_semester Highest current semester accepted (null = no upper limit).
+ * @property array<int, int|string>|null $school_grades School grades (7-12) accepted while still at school (revisi 2026-12-10, null/empty = no limit).
+ * @property int|null $max_graduate_years Graduates accepted up to this many years after graduating (null = no limit, or no graduates when school_grades is set).
+ * @property array<string, float>|null $language_minimums Minimum language score per test key of App\Support\LanguageScore (any one is enough).
+ * @property array<int, string>|null $special_groups SpecialGroup values the scholarship is only for (null/empty = everyone).
  * @property array<int, string>|null $study_fields StudyField values accepted (null/empty = every field).
  * @property array<int, string>|null $campus_types CampusType values accepted (null/empty = every kind).
  * @property array<int, string>|null $campuses Only these campuses (names, null/empty = any campus).
@@ -126,6 +132,10 @@ use Illuminate\Support\Facades\Storage;
     'gender',
     'min_semester',
     'max_semester',
+    'school_grades',
+    'max_graduate_years',
+    'language_minimums',
+    'special_groups',
     'study_fields',
     'campus_types',
     'campuses',
@@ -228,7 +238,7 @@ class Scholarship extends Model
 
             // Data beasiswa 2026-12-08: limits the team marks as checked (or edits while marked) are stamped checked
             // now; clearing the mark means "not checked" again, so matching stops calling it "Sangat Cocok".
-            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'minimum_report', 'maximum_age', 'gender', 'sktm_require', 'min_semester', 'max_semester'])) {
+            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'minimum_report', 'maximum_age', 'gender', 'sktm_require', 'min_semester', 'max_semester', 'school_grades', 'max_graduate_years', 'language_minimums', 'special_groups'])) {
                 $scholarship->eligibility_checked_at = CarbonImmutable::now();
             } elseif ($scholarship->eligibility_source === null && $scholarship->isDirty('eligibility_source')) {
                 $scholarship->eligibility_checked_at = null;
@@ -340,6 +350,10 @@ class Scholarship extends Model
             'gender' => Gender::class,
             'min_semester' => 'integer',
             'max_semester' => 'integer',
+            'school_grades' => 'array',
+            'max_graduate_years' => 'integer',
+            'language_minimums' => 'array',
+            'special_groups' => 'array',
             'study_fields' => 'array',
             'campus_types' => 'array',
             'campuses' => 'array',
@@ -535,7 +549,7 @@ class Scholarship extends Model
                 : __('Tutup :date', ['date' => self::indonesianDate($close, 'j M Y')]);
         }
 
-        return $usual !== null ? __('Biasanya buka :month', ['month' => self::indonesianDate($usual, 'F')]) : null;
+        return $usual !== null ? (string) __('Biasanya buka :month', ['month' => self::indonesianDate($usual, 'F')]) : null;
     }
 
     /**
@@ -865,7 +879,7 @@ class Scholarship extends Model
 
         return [
             'esai' => in_array(ScholarshipRequirement::Essay->value, $tags, true) || $essay_document,
-            'tes' => array_intersect(self::LANGUAGE_SCORE_TAGS, $tags) !== [],
+            'tes' => array_intersect(self::LANGUAGE_SCORE_TAGS, $tags) !== [] || $this->languageMinimums() !== [],
             'wawancara' => in_array(ScholarshipRequirement::Interview->value, $tags, true),
         ];
     }
@@ -1068,8 +1082,12 @@ class Scholarship extends Model
         $min = $this->min_semester;
         $max = $this->max_semester;
 
+        // Revisi 2026-12-10: a scholarship from the last year on (tugas akhir) reads as "semester akhir".
+        $final_from = $this->level === EducationLevel::D3 ? 5 : 7;
+
         return match (true) {
             $min === null && $max === null => null,
+            $min !== null && $max === null && $min >= $final_from => sprintf('semester akhir (%d ke atas)', $min),
             $min !== null && $max !== null && $min === $max => sprintf('semester %d', $min),
             $min !== null && $max !== null => sprintf('semester %d-%d', $min, $max),
             $min !== null => sprintf('semester %d ke atas', $min),
@@ -1088,6 +1106,68 @@ class Scholarship extends Model
 
         return ($this->min_semester === null || $semester >= $this->min_semester)
             && ($this->max_semester === null || $semester <= $this->max_semester);
+    }
+
+    /**
+     * School grades (7-12) accepted while still at school (revisi 2026-12-10), empty = no limit.
+     *
+     * @return list<int>
+     */
+    public function schoolGrades(): array
+    {
+        $grades = [];
+
+        foreach (is_array($this->school_grades) ? $this->school_grades : [] as $grade) {
+            if (is_numeric($grade) && (int) $grade >= 7 && (int) $grade <= 12 && ! in_array((int) $grade, $grades, true)) {
+                $grades[] = (int) $grade;
+            }
+        }
+
+        sort($grades);
+
+        return $grades;
+    }
+
+    /**
+     * Short label of the school grade / graduate limit, e.g. "kelas 12 atau lulusan maksimal 2 tahun", null = none.
+     */
+    public function schoolGradeLabel(): ?string
+    {
+        $grades = $this->schoolGrades();
+        $years = $this->max_graduate_years;
+        $grade_part = match (true) {
+            $grades === [] => null,
+            count($grades) === 1 => sprintf('kelas %d', $grades[0]),
+            $grades === range($grades[0], $grades[count($grades) - 1]) => sprintf('kelas %d-%d', $grades[0], $grades[count($grades) - 1]),
+            default => 'kelas '.implode(', ', $grades),
+        };
+        $graduate_part = $years === null ? null : ($years === 0 ? 'lulusan tahun ini' : sprintf('lulusan maksimal %d tahun terakhir', $years));
+
+        return match (true) {
+            $grade_part !== null && $graduate_part !== null => $grade_part.' atau '.$graduate_part,
+            $grade_part !== null => $grade_part.' (belum lulus)',
+            default => $graduate_part,
+        };
+    }
+
+    /**
+     * Minimum language score per test (revisi 2026-12-10); any one of them is enough. Empty = none asked.
+     *
+     * @return array<string, float>
+     */
+    public function languageMinimums(): array
+    {
+        return LanguageScore::sanitize($this->language_minimums);
+    }
+
+    /**
+     * Groups this scholarship is only for (revisi 2026-12-10), empty = everyone.
+     *
+     * @return list<SpecialGroup>
+     */
+    public function specialGroups(): array
+    {
+        return SpecialGroup::sanitize($this->special_groups);
     }
 
     /**

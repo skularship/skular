@@ -53,6 +53,8 @@
                             __('Jenjang saat ini') => $profile->level?->label(),
                             __('Usia') => $profile->age ? __(':age tahun', ['age' => $profile->age]) : null,
                             __('Jenis kelamin') => $profile->gender?->getLabel(),
+                            __('Kelas') => $profile->school_grade !== null ? __('Kelas :grade', ['grade' => $profile->school_grade]) : null,
+                            __('Tahun lulus') => $profile->graduation_year,
                             __('IPK terakhir') => $profile->gpa !== null ? number_format((float) $profile->gpa, 2) : null,
                             __('Rata-rata rapor') => $profile->report_average !== null ? rtrim(rtrim(number_format((float) $profile->report_average, 2, ',', ''), '0'), ',') : null,
                             __('Target jenjang') => $profile->desired_level?->label(),
@@ -138,6 +140,17 @@
                 },
                 get isCollege() {
                     return ['D3', 'D4', 'S1', 'S2', 'S3'].includes(this.answers.level);
+                },
+                {{-- Revisi 2026-12-10: a school student says their grade (kelas), a graduate their graduation year. --}}
+                get isSchool() {
+                    return ['SMP', 'SMA', 'SMK'].includes(this.answers.level);
+                },
+                get gradeOptions() {
+                    return this.answers.level === 'SMP' ? ['7', '8', '9'] : ['10', '11', '12'];
+                },
+                get isGraduated() {
+                    return (this.isSchool && this.answers.school_grade === 'lulus')
+                        || (this.isCollege && ! this.answers.semester);
                 },
                 {{-- Keputusan Farhan 2026-12-08: school students and first semester students answer their rapor average (mirrors ProfilingRules::usesReportGrade()). --}}
                 get usesReport() {
@@ -329,7 +342,7 @@
                     }
 
                     {{-- A college level still asks the semester on the same step. --}}
-                    if (this.currentKey === 'level' && this.isCollege) {
+                    if (this.currentKey === 'level' && (this.isCollege || this.isSchool)) {
                         return;
                     }
 
@@ -387,6 +400,8 @@
                     });
 
                     data.semester = this.isCollege ? (this.answers.semester || null) : null;
+                    data.school_grade = this.isSchool ? (this.answers.school_grade || null) : null;
+                    data.graduation_year = this.isGraduated ? (this.answers.graduation_year || null) : null;
                     data.gpa = this.usesReport ? null : (this.answers.gpa ?? null);
                     data.report_average = this.usesReport ? (this.answers.report_average ?? null) : null;
 
@@ -669,6 +684,29 @@
                             <option value="">{{ __('Sudah lulus') }}</option>
                             @foreach (range(1, 14) as $semester)
                                 <option value="{{ $semester }}">{{ $semester }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- Revisi 2026-12-10: school grade (some scholarships are only for kelas 12), optional. --}}
+                    <div class="mt-5 flex items-center justify-center gap-3" x-show="isSchool" x-cloak>
+                        <label for="input-school-grade" class="font-display text-sm font-bold text-ink">{{ __('Sekarang kelas') }}</label>
+                        <select id="input-school-grade" x-model="answers.school_grade" class="sk-field h-11 w-36 px-3" data-test="input-school-grade">
+                            <option value="">{{ __('Pilih') }}</option>
+                            <template x-for="grade in gradeOptions" :key="grade">
+                                <option :value="grade" x-text="grade" :selected="answers.school_grade === grade"></option>
+                            </template>
+                            <option value="lulus">{{ __('Sudah lulus') }}</option>
+                        </select>
+                    </div>
+
+                    {{-- Revisi 2026-12-10: graduates, for "lulusan maksimal N tahun terakhir", optional. --}}
+                    <div class="mt-3 flex items-center justify-center gap-3" x-show="isGraduated" x-cloak>
+                        <label for="input-graduation-year" class="font-display text-sm font-bold text-ink">{{ __('Lulus tahun') }}</label>
+                        <select id="input-graduation-year" x-model="answers.graduation_year" class="sk-field h-11 w-36 px-3" data-test="input-graduation-year">
+                            <option value="">{{ __('Pilih') }}</option>
+                            @foreach (range((int) now()->year, (int) now()->year - 10) as $year)
+                                <option value="{{ $year }}">{{ $year }}</option>
                             @endforeach
                         </select>
                     </div>

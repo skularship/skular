@@ -119,12 +119,16 @@ class ProfilingService implements ProfilingServiceInterface
         $semester = filter_var($answers['semester'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 14]]);
         $semester = $semester !== false && self::isCollegeLevel($level) ? $semester : null;
         $uses_report = self::usesReportGrade($level, $semester);
+        [$school_grade, $graduation_year] = self::gradeAndGraduation($level, $semester, $answers);
 
-        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report): void {
+        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report, $school_grade, $graduation_year): void {
             $user->forceFill([
                 'level' => $level,
                 // Optional (revisi 2026-12-07): only kept for a mentee who is in college now.
                 'current_semester' => $semester,
+                // Optional (revisi 2026-12-10): school grade while at school, graduation year once graduated.
+                'school_grade' => $school_grade,
+                'graduation_year' => $graduation_year,
                 'age' => (int) $validated['age'],
                 // Optional (revisi 2026-12-09): an earlier answer is kept when none is given now.
                 'gender' => filled($validated['gender'] ?? null) ? Gender::from((string) $validated['gender']) : $user->gender,
@@ -147,6 +151,30 @@ class ProfilingService implements ProfilingServiceInterface
         });
 
         return $user;
+    }
+
+    /**
+     * The school grade and graduation year that fit the level (revisi 2026-12-10, both optional).
+     *
+     * A school student answers a grade of their level (SMP 7-9, SMA/SMK 10-12) or "lulus"; a graduate (school "lulus",
+     * or college without a semester) may give the year they graduated, up to now and ten years back.
+     *
+     * @param  array<string, mixed>  $answers
+     * @return array{0: int|null, 1: int|null}
+     */
+    public static function gradeAndGraduation(EducationLevel $level, ?int $semester, array $answers): array
+    {
+        $grade_answer = $answers['school_grade'] ?? null;
+        $grades = $level === EducationLevel::SMP ? [7, 9] : [10, 12];
+        $grade = $level->isSchool()
+            ? filter_var($grade_answer, FILTER_VALIDATE_INT, ['options' => ['min_range' => $grades[0], 'max_range' => $grades[1]]])
+            : false;
+        $graduated = ($level->isSchool() && $grade_answer === 'lulus') || (self::isCollegeLevel($level) && $semester === null);
+        $year = $graduated
+            ? filter_var($answers['graduation_year'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => (int) now()->year - 10, 'max_range' => (int) now()->year]])
+            : false;
+
+        return [$grade === false ? null : $grade, $year === false ? null : $year];
     }
 
     /**

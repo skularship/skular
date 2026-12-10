@@ -513,3 +513,31 @@ test('the gender answer is optional and kept when given', function () {
         ->call('submit', [...validProfilingAnswers($cluster->id), 'gender' => 'bukan'])
         ->assertHasErrors('gender');
 });
+
+test('a school student can say their grade and a graduate their graduation year', function () {
+    // Revisi 2026-12-10: both optional, asked on the level step; values that do not fit the level are dropped.
+    $cluster = Cluster::factory()->create();
+    $user = User::factory()->create();
+    $school = [...validProfilingAnswers($cluster->id), 'level' => 'SMA', 'gpa' => null, 'report_average' => '88'];
+
+    Livewire::actingAs($user)->test(Wizard::class)
+        ->assertSeeHtml('data-test="input-school-grade"')
+        ->call('submit', [...$school, 'school_grade' => '12', 'graduation_year' => '2020'])
+        ->assertHasNoErrors();
+
+    expect($user->refresh()->school_grade)->toBe(12)->and($user->graduation_year)->toBeNull();
+
+    Livewire::actingAs($user)->test(Wizard::class)
+        ->assertSet('answers.school_grade', 12)
+        ->call('submit', [...$school, 'school_grade' => 'lulus', 'graduation_year' => (string) now()->year])
+        ->assertHasNoErrors();
+
+    expect($user->refresh()->school_grade)->toBeNull()->and($user->graduation_year)->toBe((int) now()->year);
+
+    Livewire::actingAs($user)->test(Wizard::class)
+        ->assertSet('answers.school_grade', 'lulus')
+        ->call('submit', [...$school, 'school_grade' => '8'])
+        ->assertHasNoErrors();
+
+    expect($user->refresh()->school_grade)->toBeNull()->and($user->graduation_year)->toBeNull();
+});

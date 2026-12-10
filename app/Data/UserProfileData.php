@@ -8,6 +8,7 @@ use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use App\Models\User;
+use App\Support\LanguageScore;
 use Spatie\LaravelData\Data;
 
 /**
@@ -31,6 +32,9 @@ class UserProfileData extends Data
      * @param  string|null  $province  Domicile province.
      * @param  float|null  $report_average  Average report grade 0-100 (school / first semester students).
      * @param  Gender|null  $gender  Optional gender answer (revisi 2026-12-09), null = not answered.
+     * @param  int|null  $school_grade  School grade 7-12 (revisi 2026-12-10), null = not at school or not answered.
+     * @param  int|null  $graduation_year  Year the current level was finished, null = still studying or not answered.
+     * @param  array<string, float>  $language_scores  Best language score per test the mentee wrote in Tes Bahasa.
      */
     public function __construct(
         public EducationLevel $level,
@@ -48,6 +52,9 @@ class UserProfileData extends Data
         public ?string $province = null,
         public ?float $report_average = null,
         public ?Gender $gender = null,
+        public ?int $school_grade = null,
+        public ?int $graduation_year = null,
+        public array $language_scores = [],
     ) {}
 
     /**
@@ -71,7 +78,43 @@ class UserProfileData extends Data
             province: $user->province,
             report_average: $user->report_average === null ? null : (float) $user->report_average,
             gender: $user->gender,
+            school_grade: $user->school_grade,
+            graduation_year: $user->graduation_year,
+            language_scores: self::languageScoresOf($user),
         );
+    }
+
+    /**
+     * Best score per language test the mentee wrote in the Tes Bahasa step of any scholarship (revisi 2026-12-10).
+     *
+     * @return array<string, float>
+     */
+    private static function languageScoresOf(User $user): array
+    {
+        if (! $user->exists) {
+            return [];
+        }
+
+        // One read per mentee per request: a page builds this snapshot several times (catalog, recommendations).
+        return once(fn (): array => self::readLanguageScores($user));
+    }
+
+    /**
+     * Read the language scores from the mentee's applications.
+     *
+     * @return array<string, float>
+     */
+    private static function readLanguageScores(User $user): array
+    {
+        $scores = [];
+
+        foreach ($user->scholarshipApplications()->whereNotNull('test_score')->pluck('test_score') as $text) {
+            foreach (LanguageScore::parse(is_string($text) ? $text : null) as $key => $score) {
+                $scores[$key] = max($scores[$key] ?? 0.0, $score);
+            }
+        }
+
+        return $scores;
     }
 
     /**
@@ -92,6 +135,14 @@ class UserProfileData extends Data
     {
         return $this->level->isSchool()
             || (in_array($this->level, [EducationLevel::D3, EducationLevel::D4, EducationLevel::S1], true) && $this->current_semester === 1);
+    }
+
+    /**
+     * Whether the mentee said they finished their current level (a graduation year is known).
+     */
+    public function isGraduated(): bool
+    {
+        return $this->graduation_year !== null;
     }
 
     /**
