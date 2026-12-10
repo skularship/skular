@@ -17,6 +17,11 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // New rows would fill every test database; the installer itself is covered by CuratedScholarshipCreateTest.
+        if (app()->runningUnitTests()) {
+            return;
+        }
+
         Artisan::call('scholarships:apply-curated', [
             '--apply' => true,
             '--create' => true,
