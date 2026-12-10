@@ -10,6 +10,7 @@
  * - `skHoldPreview`: press and hold a scholarship name (calendar) to see a small preview sheet; a tap still opens it.
  * - `skUnlock`: the padlock on a Pro feature that just opened; a tap breaks it and shows "Congrats" once per feature.
  * - `skThinking`: rotating slang lines for long waits.
+ * - `skSendFiles`: the "Mengirim berkas" counter and one send SFX per flying file in the matching animation.
  * - `skBillboard`: the in-app notice board that slides through the notices on its own.
  */
 import { prefersReducedMotion } from './motion';
@@ -472,6 +473,63 @@ document.addEventListener('alpine:init', () => {
      * @param {string[]} lines
      * @param {number} every Milliseconds per line.
      */
+    /**
+     * Matching animation: while it is on screen, every flying chip is a file being sent, with its own SFX
+     * (revisi 2026-12-10, Farhan: "kayak beneran sending beberapa berkas"). Timing mirrors the CSS
+     * (`.sk-match-chip` 2.2s loop, 0.42s apart).
+     *
+     * @param {number} files Number of flying chips.
+     */
+    Alpine.data('skSendFiles', (files = 0) => ({
+        files,
+        sent: 0,
+        timers: [],
+        observer: null,
+
+        init() {
+            this.observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => (entry.isIntersecting ? this.begin() : this.stop()));
+            });
+            this.observer.observe(this.$el);
+        },
+
+        begin() {
+            this.stop();
+            this.sent = 0;
+
+            if (this.files < 1) {
+                return;
+            }
+
+            for (let index = 0; index < this.files; index++) {
+                this.timers.push(window.setTimeout(() => this.ship(), index * 420 + 120));
+            }
+
+            // After the first round the chips keep looping: keep one whoosh per chip, without recounting.
+            this.timers.push(window.setTimeout(() => {
+                this.timers.push(window.setInterval(() => window.skularSfx?.play?.('send'), Math.max(300, 2200 / this.files)));
+            }, 2200 + 120));
+        },
+
+        ship() {
+            this.sent = Math.min(this.files, this.sent + 1);
+            window.skularSfx?.play?.('send');
+        },
+
+        stop() {
+            this.timers.forEach((timer) => {
+                window.clearTimeout(timer);
+                window.clearInterval(timer);
+            });
+            this.timers = [];
+        },
+
+        destroy() {
+            this.stop();
+            this.observer?.disconnect();
+        },
+    }));
+
     Alpine.data('skThinking', (lines = [], every = 2300) => ({
         line: '',
         order: [],
