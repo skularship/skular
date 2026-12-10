@@ -56,6 +56,9 @@
 
     {{-- Revisi 2026-12-06: the primary button guides. No score yet → practise in Latihan; score saved → next step.
          Inside the Daftar sheet (P3) only the practice link stays: the next step is right below on the same page. --}}
+    {{-- Revisi 2026-12-10 (keputusan Farhan): practise this test with Skular, then book the real certificate. --}}
+    <x-journey.prep-practice :scholarship="$application->scholarship" focus="bahasa" />
+
     @if ($inline)
         @unless ($saved)
             <a href="{{ route('practice.index') }}" wire:navigate class="inline-flex min-h-8 items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="test-practice">

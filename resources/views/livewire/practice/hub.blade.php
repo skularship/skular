@@ -45,6 +45,24 @@
         @endforeach
     </ul>
 
+    {{-- Revisi 2026-12-10 (keputusan Farhan): after practising, the real certificate is booked on the test owner's site. --}}
+    <x-ui.fold :title="__('Siap tes beneran? Ambil sertifikat aslinya')" icon="check-badge" tone="leaf" data-test="practice-certificates">
+        <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            @foreach (\App\Support\PrepPractice::certificates() as $certificate)
+                <li>
+                    <a href="{{ $certificate['url'] }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-2xl border border-brand-line bg-white px-3 py-2 hover:border-brand-teal" data-test="certificate-{{ $certificate['key'] }}">
+                        <span class="min-w-0">
+                            <span class="font-display text-sm font-extrabold text-brand-ink">{{ $certificate['label'] }}</span>
+                            <span class="block text-xs text-zinc-500">{{ __('Situs resmi: :host', ['host' => $certificate['host']]) }}</span>
+                        </span>
+                        <x-icons.app-icon name="arrow-top-right-on-square" class="size-4 shrink-0 text-brand-teal-deep" />
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+        <p class="mt-2 text-xs text-zinc-500">{{ __('Daftar dan bayar tesnya langsung di situs penyelenggara. Skular tidak menjual tes ini.') }}</p>
+    </x-ui.fold>
+
     @unless ($has_review)
         <p class="text-center text-sm text-zinc-500">{{ __('Pembahasan lengkap dan mentor AI tiap latihan terbuka di paket Pro.') }}</p>
     @endunless

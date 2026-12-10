@@ -205,8 +205,12 @@
                 <div class="mt-1.5 flex flex-wrap gap-1.5">
                     @foreach ($tags as $tag)
                         @if ($tag->isTest())
-                            {{-- Revisi 2026-12-06: a test requirement leads straight to Latihan. --}}
-                            <a href="{{ route('practice.index') }}" wire:navigate class="inline-flex items-center gap-1 rounded-full bg-honey-soft px-3 py-1 font-display text-[0.8125rem] font-bold text-honey-ink transition hover:-translate-y-0.5" data-test="test-to-practice">
+                            {{-- Revisi 2026-12-06: a test requirement leads straight to Latihan (2026-12-10: to its own Try Out when Skular has one). --}}
+                            @php
+                                $tag_exam = \App\Enums\TryoutExamType::tryFrom((string) config('certificates.tests.'.$tag->value.'.tryout'));
+                                $tag_url = $tag_exam?->isEnabled() ? route('tryout.index', ['ujian' => $tag_exam->value]) : route('practice.index');
+                            @endphp
+                            <a href="{{ $tag_url }}" wire:navigate class="inline-flex items-center gap-1 rounded-full bg-honey-soft px-3 py-1 font-display text-[0.8125rem] font-bold text-honey-ink transition hover:-translate-y-0.5" data-test="test-to-practice">
                                 <x-icons.app-icon name="pencil-square" class="size-3.5" />{{ $tag->label() }} · {{ __('Latihan') }}
                                 <x-icons.app-icon name="arrow-right" class="size-3" />
                             </a>
@@ -386,6 +390,10 @@
             <p class="text-sm text-zinc-600">{{ __('Tahapan seleksinya nongol begitu checklist berkasmu tersimpan.') }}</p>
         </div>
     @endif
+
+    {{-- Revisi 2026-12-10 (keputusan Farhan): every scholarship shows that its selection can be practised with Skular
+         (Try Out for the language test it asks, Tes IQ, Tes Bakat Skolastik) and where the real certificates are booked. --}}
+    <x-journey.prep-practice :scholarship="$scholarship" focus="semua" id="latihan-seleksi" class="scroll-mt-24" />
 
     {{-- Match: a button first, then a short matching animation, then the label and reasons (label only, never a score).
          Revisi 2026-12-05: the result is computed with the page and only revealed in the browser after the animation,

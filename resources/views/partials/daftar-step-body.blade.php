@@ -59,6 +59,12 @@
 
     {{-- Langkah v2 "Cek Kecocokan" (2026-12-07): the real match of this scholarship right in the
          sheet (rule-based, label only), its benefit in one line, and a solution for every gap. --}}
+    {{-- Revisi 2026-12-10 (keputusan Farhan): other selection tests (psikotes, TPA, tes bakat) and a scholarship whose
+         stages are not known yet both show the Skular practice that fits, with a button straight to it. --}}
+    @if (in_array($leg['key'], ['lainnya', 'seleksi'], true) && $primary !== null)
+        <x-journey.prep-practice :scholarship="$scholarship" :focus="$leg['key'] === 'lainnya' ? 'potensi' : 'semua'" class="mt-4" />
+    @endif
+
     @if ($leg['key'] === 'syarat' && $primary !== null)
         <div class="mt-4 rounded-[22px] border-2 border-brand-line p-4" data-test="sheet-match">
             @if ($match)

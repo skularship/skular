@@ -27,6 +27,12 @@ dengan goal Skular**.
 
 ---
 
+## V2.22.0 (2026-12-10)
+- [Insting Farhan] Setiap seleksi menampilkan "Latihan bareng Skular": tombol langsung ke Try Out tes bahasa yang diminta beasiswa itu (IELTS, TOEFL iBT/ITP, SAT), Tes IQ, dan Try Out Tes Bakat Skolastik, plus lipatan "Ambil sertifikat aslinya" berisi situs resmi IELTS, TOEFL, Duolingo English Test, TOEIC, PTE, dan SAT. Tampil di detail beasiswa, langkah Tes Bahasa, Tes & Tahap Lain, Cek Tahap Seleksi, dan halaman Latihan; chip syarat tes di detail beasiswa langsung ke Try Out ujiannya.
+  - Goal/Value: jalur utama (dari syarat beasiswa langsung ke latihannya) dan uang (Try Out/Tes IQ lebih sering dibuka)
+  - Lolos tes ChatGPT? Tombolnya membaca syarat tes beasiswa yang dipilih mentee dan membuka latihan bertimer di Skular, bukan sekadar daftar tips
+  - Ukur dengan: kunjungan `/tryout?ujian=` dan `/tes-iq` dengan halaman sebelumnya detail beasiswa atau Daftar
+
 ## V2.21.0 (2026-12-10)
 - [Insting Farhan "improve pencocokan sampai pembuatan langkah", lanjutan celah V2.20.0] **Kelas sekolah dan tahun lulus**: di langkah jenjang profiling, siswa SMP/SMA/SMK memilih kelasnya (atau *Sudah lulus*), lulusan memilih tahun lulus. Keduanya opsional. Beasiswa khusus kelas 12 (BSI pelajar, Santri BAZNAS, Garuda S1 luar negeri) atau "lulusan maksimal N tahun" (Indonesia Bangkit 2 tahun) jadi *Kurang Cocok* bila tidak sesuai, belum diisi = ajakan mengisi.
   - Goal/Value: objektif 1 (lebih tepat): siswa kelas 10-11 tidak lagi melihat beasiswa kelas 12 sebagai "Sangat Cocok".
