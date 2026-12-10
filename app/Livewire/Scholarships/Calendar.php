@@ -7,10 +7,12 @@ use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\LocationScope;
 use App\Enums\ScholarshipRequirement;
+use App\Enums\ScholarshipStatus;
 use App\Models\Scholarship;
 use App\Services\ContentCache;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Renderless;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -143,6 +145,42 @@ class Calendar extends Component
     {
         $this->year += $step < 0 ? -1 : 1;
         $this->clamp();
+    }
+
+    /**
+     * Press-and-hold preview of one scholarship (revisi 2026-12-10, Farhan: "tap & hold nama untuk lihat preview").
+     * Only scholarships the calendar can show (active or closed, not drafts); no mentee data.
+     *
+     * @param  int  $id  Scholarship id.
+     * @return array{id: int, name: string, institution: string|null, level: string, logo: string|null, benefit: string|null, openness: string, closes: string|null, gpa: string|null, age: int|null, url: string}|null
+     */
+    #[Renderless]
+    public function preview(int $id): ?array
+    {
+        $scholarship = Scholarship::query()
+            ->whereKey($id)
+            ->whereIn('status', [ScholarshipStatus::Active, ScholarshipStatus::Closed])
+            ->first();
+
+        if (! $scholarship instanceof Scholarship) {
+            return null;
+        }
+
+        $gpa = $scholarship->minimumGpa();
+
+        return [
+            'id' => $scholarship->id,
+            'name' => (string) $scholarship->scholarship_name,
+            'institution' => filled($scholarship->institution) ? (string) $scholarship->institution : null,
+            'level' => $scholarship->level->label(),
+            'logo' => $scholarship->logo_url,
+            'benefit' => $scholarship->benefitLine(),
+            'openness' => $scholarship->opennessLabel(),
+            'closes' => $scholarship->closing_date?->locale('id')->translatedFormat('j F Y'),
+            'gpa' => $gpa === null ? null : number_format($gpa, 2),
+            'age' => $scholarship->maximum_age,
+            'url' => route('scholarships.show', $scholarship),
+        ];
     }
 
     /**

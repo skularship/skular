@@ -1,6 +1,8 @@
 <?php
 
 use App\Contracts\ScholarshipCalendarServiceInterface;
+use App\Enums\ScholarshipStatus;
+use App\Livewire\Scholarships\Calendar;
 use App\Models\Scholarship;
 use App\Models\User;
 
@@ -50,4 +52,20 @@ test('the calendar page shows the view switch and filter panel', function () {
         ->assertSeeHtml('data-test="scholarship-view-switch"')
         ->assertSeeHtml('data-test="calendar-filter-panel"')
         ->assertSee('jenjang=S2', false);
+});
+
+/**
+ * Revisi 2026-12-10 (Farhan): press and hold a name in the calendar to preview it; drafts never preview.
+ */
+test('the calendar preview returns a public scholarship and hides drafts', function () {
+    $active = Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Gamma']);
+    $draft = Scholarship::factory()->create(['status' => ScholarshipStatus::Draft]);
+
+    $component = Livewire\Livewire::actingAs(User::factory()->profiled()->create())
+        ->test(Calendar::class);
+
+    expect($component->instance()->preview($active->id))->toMatchArray(['id' => $active->id, 'name' => 'Beasiswa Gamma'])
+        ->and($component->instance()->preview($draft->id))->toBeNull();
+
+    $component->assertSeeHtml('data-test="calendar-preview"');
 });

@@ -177,7 +177,7 @@
                     x-transition:leave="transition duration-200 ease-in"
                     x-transition:leave-start="translate-y-0 opacity-100"
                     x-transition:leave-end="translate-y-8 opacity-0"
-                    class="relative max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-[26px] bg-white p-6 pb-8 shadow-xl sm:rounded-[26px]"
+                    class="@container relative max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-[26px] bg-white p-5 pb-8 shadow-xl sm:max-w-xl sm:rounded-[26px] sm:p-6 lg:max-w-2xl"
                 >
                     <button type="button" x-on:click="sheet = null" class="absolute top-4 right-4 grid size-9 place-items-center rounded-xl text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Tutup') }}" data-sfx="back">
                         <x-icons.app-icon name="x-mark" class="size-5" />
