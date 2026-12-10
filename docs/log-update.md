@@ -27,6 +27,18 @@ dengan goal Skular**.
 
 ---
 
+## V2.21.0 (2026-12-10)
+- [Insting Farhan "improve pencocokan sampai pembuatan langkah", lanjutan celah V2.20.0] **Kelas sekolah dan tahun lulus**: di langkah jenjang profiling, siswa SMP/SMA/SMK memilih kelasnya (atau *Sudah lulus*), lulusan memilih tahun lulus. Keduanya opsional. Beasiswa khusus kelas 12 (BSI pelajar, Santri BAZNAS, Garuda S1 luar negeri) atau "lulusan maksimal N tahun" (Indonesia Bangkit 2 tahun) jadi *Kurang Cocok* bila tidak sesuai, belum diisi = ajakan mengisi.
+  - Goal/Value: objektif 1 (lebih tepat): siswa kelas 10-11 tidak lagi melihat beasiswa kelas 12 sebagai "Sangat Cocok".
+  - Ukur dengan: rating "Seberapa cocok sama dirimu?" mentee SMA sebelum/sesudah.
+- [Audit data] **Skor bahasa minimal per beasiswa** (`scholarships.language_minimums`, mis. Garuda: IELTS 6,5 atau TOEFL iBT 80). Skor yang ditulis mentee di langkah Tes Bahasa dibaca untuk pencocokan; belum sampai = maksimal *Cocok* (masih bisa tes ulang), tidak pernah *Kurang Cocok*. Langkah Tes Bahasa menampilkan *Target* dan "Belum sampai target / Sudah sampai target". Beasiswa dengan skor minimal selalu punya langkah Tes Bahasa.
+  - Lolos tes ChatGPT? Ya: target diambil dari syarat beasiswa yang dicek tim dan dibandingkan dengan skormu sendiri.
+  - Ukur dengan: langkah Tes Bahasa yang diisi skor pada beasiswa bertarget.
+- [Audit data] **Beasiswa khusus kelompok** (`scholarships.special_groups`: santri, putra-putri Papua, daerah 3T, disabilitas, yatim, penghafal Al-Qur'an, anak guru, anak TNI/Polri, atlet). Skular tidak menanyakan ini ke mentee (sebagian data pribadi spesifik), jadi beasiswanya dijelaskan "Khusus ... Pastikan kamu termasuk ya" dan maksimal *Cocok*. Hanya untuk beasiswa yang KHUSUS kelompok itu, bukan jalur afirmasi di samping jalur umum.
+- [Audit data] **Semester akhir**: beasiswa mulai semester 7 (D3: 5) tanpa batas atas tertulis "semester akhir (7 ke atas)".
+- [Legal] Kebijakan Privasi 1.12: menyebut jenis kelamin (opsional), kelas, tahun lulus, dan skor tes bahasa sebagai data pencocokan. Mentee menyetujui ulang sekali.
+- **Butuh Rafi:** `php artisan migrate --force` di staging (kolom baru + data kurasi 4 beasiswa).
+
 ## V2.20.0 (2026-12-09)
 - [Insting Farhan "simpel but sure, langsung tau dia menuju ke mana"] **Profiling dibuka dengan tujuan**: pertanyaan pertama "Kamu cari beasiswa untuk jenjang apa?", baru jenjang sekarang, nilai, usia, dan seterusnya.
   - Goal/Value: objektif 1 (lebih tepat): beasiswa yang muncul sejak awal sesuai jenjang yang dituju.
