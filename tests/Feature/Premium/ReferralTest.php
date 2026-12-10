@@ -2,12 +2,23 @@
 
 use App\Contracts\CheckoutServiceInterface;
 use App\Contracts\ReferralServiceInterface;
+use App\Enums\AdminRole;
 use App\Enums\OrderStatus;
 use App\Exceptions\PaymentException;
+use App\Livewire\Premium\Referral;
+use App\Mail\ReferralPayoutRequestedMail;
 use App\Models\Order;
+use App\Models\Product;
+use App\Models\ReferralCommission;
+use App\Models\ReferralPayout;
+use App\Models\Subscription;
 use App\Models\User;
 use App\Models\UserVoucher;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
     config([
@@ -19,13 +30,15 @@ beforeEach(function () {
     Http::fake(['app.sandbox.midtrans.com/*' => Http::response(['token' => 'snap-token'], 201)]);
 });
 
-test('every mentee gets one stable code', function () {
-    $user = User::factory()->create();
+test('every mentee gets one stable, cute code from their first name', function () {
+    $user = User::factory()->create(['name' => 'Sinta Dewi']);
 
     $first = app(ReferralServiceInterface::class)->codeFor($user);
     $second = app(ReferralServiceInterface::class)->codeFor($user);
 
-    expect($first->code)->toHaveLength(7)->and($second->id)->toBe($first->id);
+    expect($first->code)->toStartWith('SINTA')
+        ->and($first->code)->toMatch('/^[A-Z0-9]{6,16}$/')
+        ->and($second->id)->toBe($first->id);
 });
 
 test('a friend gets 10 percent off the current price and the order remembers the owner', function () {
@@ -116,4 +129,117 @@ test('the billing page shows the mentee own code', function () {
 
     $this->actingAs($user)->get(route('payment.index'))->assertOk()
         ->assertSee(app(ReferralServiceInterface::class)->codeFor($user)->code);
+});
+
+/**
+ * A paid order of the buyer made with the owner's code.
+ */
+function referredPaidOrder(User $owner, User $buyer, int $amount = 135000): Order
+{
+    return Order::factory()->create([
+        'user_id' => $buyer->id,
+        'product_id' => Product::query()->where('code', 'pro_12bln')->value('id'),
+        'amount' => $amount,
+        'referrer_user_id' => $owner->id,
+        'status' => OrderStatus::Paid,
+        'paid_at' => now(),
+    ]);
+}
+
+test('a code can be renamed three times while nobody paid with it, then it is fixed', function () {
+    $owner = User::factory()->create();
+    $referrals = app(ReferralServiceInterface::class);
+    $referrals->codeFor($owner);
+
+    expect($referrals->changeCode($owner, 'farhan ganteng')->code)->toBe('FARHANGANTENG')
+        ->and($referrals->changesLeft($owner))->toBe(2);
+
+    expect(fn () => $referrals->changeCode($owner, 'SKULARHEMAT'))->toThrow(ValidationException::class)
+        ->and(fn () => $referrals->changeCode($owner, 'a!'))->toThrow(ValidationException::class);
+
+    $other = User::factory()->create();
+    expect(fn () => $referrals->changeCode($other, 'FARHANGANTENG'))->toThrow(ValidationException::class);
+
+    referredPaidOrder($owner, User::factory()->create());
+
+    expect($referrals->changesLeft($owner))->toBe(0)
+        ->and(fn () => $referrals->changeCode($owner, 'FARHANKEREN'))->toThrow(ValidationException::class);
+});
+
+test('only a Pro owner earns 5 percent of the paid amount, once per order', function () {
+    $owner = User::factory()->create();
+    $referrals = app(ReferralServiceInterface::class);
+
+    expect($referrals->recordCommission(referredPaidOrder($owner, User::factory()->create())))->toBeNull();
+
+    Subscription::query()->create(['user_id' => $owner->id, 'plan' => 'pro_12bln', 'active_until' => now()->addMonth()]);
+    $order = referredPaidOrder($owner, User::factory()->create(), 135000);
+
+    $commission = $referrals->recordCommission($order);
+    $referrals->recordCommission($order);
+
+    expect($commission->amount)->toBe(6750)
+        ->and(ReferralCommission::query()->count())->toBe(1)
+        ->and($referrals->earnings($owner))->toMatchArray(['earned' => 6750, 'available' => 6750, 'closings' => 1]);
+});
+
+test('the payment webhook credits the commission of a Pro referrer', function () {
+    config(['services.midtrans.server_key' => 'SB-Mid-server-test']);
+    $owner = User::factory()->create();
+    Subscription::query()->create(['user_id' => $owner->id, 'plan' => 'pro_12bln', 'active_until' => now()->addMonth()]);
+    $order = referredPaidOrder($owner, User::factory()->create());
+    $order->forceFill(['status' => OrderStatus::Pending, 'paid_at' => null])->save();
+
+    $payload = [
+        'order_id' => $order->order_id,
+        'status_code' => '200',
+        'gross_amount' => number_format($order->amount, 2, '.', ''),
+        'transaction_status' => 'settlement',
+        'payment_type' => 'qris',
+    ];
+    $payload['signature_key'] = hash('sha512', $payload['order_id'].'200'.$payload['gross_amount'].'SB-Mid-server-test');
+
+    $this->postJson(route('payments.midtrans.notification'), $payload)->assertOk();
+
+    expect(ReferralCommission::query()->where('referrer_user_id', $owner->id)->value('amount'))->toBe(6750);
+});
+
+test('a payout needs the minimum, takes the whole balance, tells the team, and a rejection gives it back', function () {
+    Mail::fake();
+    config(['referral.payout_min' => 10000]);
+    $owner = User::factory()->create();
+    Subscription::query()->create(['user_id' => $owner->id, 'plan' => 'pro_12bln', 'active_until' => now()->addMonth()]);
+    $referrals = app(ReferralServiceInterface::class);
+    $referrals->recordCommission(referredPaidOrder($owner, User::factory()->create()));
+
+    expect(fn () => $referrals->requestPayout($owner, 'GoPay', 'Sinta Dewi', '081234567890'))->toThrow(ValidationException::class);
+
+    $referrals->recordCommission(referredPaidOrder($owner, User::factory()->create()));
+    $admin = User::factory()->create();
+    $admin->assignRole(Role::findOrCreate(AdminRole::SuperAdmin->value, 'web'));
+    $payout = $referrals->requestPayout($owner, 'GoPay', 'Sinta Dewi', '0812-3456-7890');
+
+    expect($payout->amount)->toBe(13500)
+        ->and($payout->account_number)->toBe('081234567890')
+        ->and($referrals->earnings($owner)['available'])->toBe(0)
+        ->and(fn () => $referrals->requestPayout($owner, 'GoPay', 'Sinta Dewi', '081234567890'))->toThrow(ValidationException::class);
+    Mail::assertQueued(ReferralPayoutRequestedMail::class, fn (ReferralPayoutRequestedMail $mail): bool => $mail->hasTo($admin->email));
+
+    $referrals->resolvePayout($payout, ReferralPayout::STATUS_REJECTED, $admin, 'Nomor salah');
+
+    expect($referrals->earnings($owner)['available'])->toBe(13500)
+        ->and(fn () => $referrals->resolvePayout($payout, ReferralPayout::STATUS_PAID, $admin))->toThrow(ValidationException::class);
+});
+
+test('Paket dan Tagihan shows the code, the Pro pitch, and lets a mentee rename it', function () {
+    $user = User::factory()->create(['name' => 'Bima Sakti']);
+
+    $this->actingAs($user)->get(route('payment.index'))->assertOk()->assertSee('data-test="billing-referral"', false);
+
+    Livewire::actingAs($user)->test(Referral::class)
+        ->assertSee('data-test="referral-pro-pitch"', false)
+        ->set('new_code', 'bimajagoan')
+        ->call('changeCode')
+        ->assertHasNoErrors()
+        ->assertSee('BIMAJAGOAN');
 });

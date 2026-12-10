@@ -11,4 +11,5 @@ return [
     'step_videos' => '2026-12-31',
     'scholarship_requests' => '2026-12-31',
     'scholarship_quality' => '2026-12-31',
+    'referral_payouts' => '2027-01-31',
 ];

@@ -122,7 +122,10 @@
                 <li>{{ __('Setiap pengguna mendapat kode referral sendiri.') }}</li>
                 <li>{{ __('Kode referral memberi potongan :percent% dari harga yang berlaku, hanya untuk paket Pro 12 bulan. Potongan ini bisa digabung dengan voucher dan diskon Lucky Draw; urutannya referral, lalu voucher, lalu Lucky Draw, masing-masing dihitung dari sisa harga oleh sistem saat kamu membayar.', ['percent' => $referralPercent]) }}</li>
                 <li>{{ __('Kamu tidak bisa memakai kodemu sendiri, dan setiap akun hanya bisa memakai kode referral satu kali.') }}</li>
-                <li>{{ __('Saat ini pemilik kode tidak mendapat imbalan. Bila nanti ada, aturannya akan ditulis di sini lebih dulu.') }}</li>
+                <li>{{ __('Kamu boleh mengganti kodemu maksimal :n kali selama belum ada pembayaran yang memakai kode itu. Kode tidak boleh meniru nama atau penawaran tim Skular.', ['n' => (int) config('referral.max_code_changes', 3)]) }}</li>
+                <li>{{ __('Komisi: bila kamu sedang Pro saat pembayaran temanmu berhasil, kamu mendapat :p% dari jumlah yang benar-benar dibayar temanmu, dicatat sekali per pesanan. Pembayaran yang dibatalkan, gagal, atau dari akun milikmu sendiri tidak menghasilkan komisi.', ['p' => (int) config('referral.commission_percent', 5)]) }}</li>
+                <li>{{ __('Komisi bisa dicairkan setelah mencapai batas minimal yang tertulis di halaman Paket dan Tagihan. Tim Skular mentransfer secara manual ke rekening atau dompet digital yang kamu tulis, biasanya dalam beberapa hari kerja. Pastikan datanya benar: transfer ke data yang salah ketik menjadi tanggung jawab pemilik kode.') }}</li>
+                <li>{{ __('Kami boleh menolak atau menahan pencairan bila ada tanda penyalahgunaan, misalnya akun palsu atau membeli dengan kode sendiri lewat akun lain. Komisi bukan gaji atau hubungan kerja.') }}</li>
             </ul>
         </x-legal.section>
 

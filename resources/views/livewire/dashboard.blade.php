@@ -358,6 +358,12 @@
                         </p>
                     @endif
                     <x-actions.link-button :href="route('premium')" wire:navigate variant="outline" size="sm" class="mt-3 w-full justify-center">{{ __('Perpanjang') }}</x-actions.link-button>
+                    {{-- Revisi 2026-12-10: Pro earns a commission when a friend pays with their code. --}}
+                    <a href="{{ route('payment.index') }}#kode-referral" wire:navigate class="mt-3 flex items-center gap-2 rounded-2xl bg-leaf-soft px-3 py-2 text-xs text-leaf-ink hover:bg-leaf-soft/70" data-test="dashboard-referral-nudge">
+                        <x-icons.app-icon name="gift" variant="s" class="size-4" />
+                        <span class="flex-1">{{ __('Ajak teman: dia hemat 10%, kamu dapat :p%.', ['p' => (int) config('referral.commission_percent', 5)]) }}</span>
+                        <x-icons.app-icon name="chevron-right" class="size-3.5" />
+                    </a>
                 @else
                     <p class="font-display text-base font-extrabold text-brand-ink">{{ __('Paket Gratis') }}</p>
                     <p class="mt-1 text-sm text-zinc-600">
