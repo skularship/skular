@@ -396,6 +396,11 @@
                     <x-actions.button type="button" variant="outline" icon="academic-cap" wire:click="showEverything" data-test="empty-show-everything">{{ __('Lihat semua beasiswa') }}</x-actions.button>
                 @endif
             </x-ui.empty-state>
+            @if (filled($search))
+                <div class="mt-3">
+                    <livewire:scholarships.missing-request :search="$search" place="empty" :key="'missing-empty-'.md5($search)" />
+                </div>
+            @endif
         @else
             <ul
                 class="mt-3 grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3"
@@ -413,6 +418,13 @@
             <div class="mt-4">
                 {{ $scholarships->links() }}
             </div>
+
+            {{-- Revisi 2026-12-10 (Farhan): searching and not finding it? Ask the team to add it. --}}
+            @if (filled($search))
+                <div class="mt-4">
+                    <livewire:scholarships.missing-request :search="$search" :key="'missing-list-'.md5($search)" />
+                </div>
+            @endif
         @endif
 
         {{-- Revisi 2026-12-05: cards may show the organiser logo, so the page always says what it means. --}}

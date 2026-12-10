@@ -176,7 +176,7 @@ class Calendar extends Component
             'logo' => $scholarship->logo_url,
             'benefit' => $scholarship->benefitLine(),
             'openness' => $scholarship->opennessLabel(),
-            'closes' => $scholarship->closing_date?->locale('id')->translatedFormat('j F Y'),
+            'closes' => $scholarship->closing_date?->translatedFormat('j F Y'),
             'gpa' => $gpa === null ? null : number_format($gpa, 2),
             'age' => $scholarship->maximum_age,
             'url' => route('scholarships.show', $scholarship),

@@ -179,6 +179,11 @@
         @endforelse
     </section>
 
+    {{-- Revisi 2026-12-10 (Farhan): searching and not finding it? Ask the team to add it. --}}
+    @if (filled($search))
+        <livewire:scholarships.missing-request :search="$search" place="calendar" :key="'missing-calendar-'.md5($search)" />
+    @endif
+
     <p class="text-xs text-zinc-500">{{ __('Skular tidak berafiliasi dengan penyelenggara beasiswa. Cek tanggal pasti di situs resmi tiap beasiswa.') }}</p>
 
     {{-- Press-and-hold preview (revisi 2026-12-10). --}}
