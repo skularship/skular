@@ -71,6 +71,12 @@ class Index extends Component
     public ?int $voucher_id = null;
 
     /**
+     * Revisi 2026-12-10 (Farhan: "jangan tampilkan terlalu banyak voucher"): the best voucher is picked by itself
+     * until the mentee lets go of it.
+     */
+    public bool $voucher_auto = true;
+
+    /**
      * Last spin result for the animation: null = not spun, 0 = zonk, otherwise the won percent.
      */
     public ?int $spin_result = null;
@@ -288,6 +294,7 @@ class Index extends Component
     public function useVoucher(?int $voucher_id = null): void
     {
         $this->voucher_id = $voucher_id;
+        $this->voucher_auto = $voucher_id !== null;
     }
 
     /**
@@ -324,6 +331,14 @@ class Index extends Component
 
         if ($this->voucher_id !== null && $picked === null) {
             $this->voucher_id = null;
+        }
+
+        // The wallet is sorted best first, so the auto pick is the biggest discount.
+        $best = $wallet->first();
+
+        if ($picked === null && $this->voucher_auto && $best instanceof UserVoucher) {
+            $picked = $best;
+            $this->voucher_id = $best->id;
         }
 
         $promo_discount = 0;
@@ -392,6 +407,7 @@ class Index extends Component
             'final_total' => $after_first - $boost_discount,
             'spins_left' => $user instanceof User ? $vouchers->spinsLeft($user) : 0,
             'effort' => $user instanceof User ? $this->effort($user) : null,
+            'pitch' => $user instanceof User && ! $user->hasPro() ? $this->pitch($user) : null,
             'limits' => [
                 'free' => (int) config('plans.free.max_scholarships', 2),
                 'pro' => (int) config('plans.pro.max_scholarships', 7),
@@ -438,6 +454,51 @@ class Index extends Component
             'open' => $berkas_open + max(0, $essay_needed - $essay_done),
             'nearest' => $this->nearestScholarship($user),
             'days' => max(1, (int) $user->created_at?->diffInDays(now())),
+        ];
+    }
+
+    /**
+     * One strong message for this mentee (revisi 2026-12-10, Farhan: "satu pesan kuat yang paling sesuai perilaku dan
+     * kebutuhan user"): the Pro benefit that matches what they did last, always from features that exist.
+     *
+     * @return array{icon: string, title: string, text: string}
+     */
+    private function pitch(User $user): array
+    {
+        $free_max = (int) config('plans.free.max_scholarships', 2);
+        $pro_max = (int) config('plans.pro.max_scholarships', 7);
+        $selected = $user->scholarshipApplications()->count();
+
+        if ($selected >= $free_max) {
+            return [
+                'icon' => 'academic-cap',
+                'title' => __('Kamu sudah pilih :n beasiswa. Kejar sampai :pro sekaligus.', ['n' => $selected, 'pro' => $pro_max]),
+                'text' => __('Data, esai, dan berkasmu dipakai ulang di semua beasiswa pilihan.'),
+            ];
+        }
+
+        $nearest = $this->nearestScholarship($user);
+
+        if ($nearest !== null) {
+            return [
+                'icon' => 'pencil-square',
+                'title' => __(':name tinggal :n langkah lagi.', ['name' => $nearest['name'], 'n' => $nearest['left']]),
+                'text' => __('Pro membuka contoh esai, format berkas, dan Paket Daftar biar cepat beres.'),
+            ];
+        }
+
+        if ($user->tryoutAttempts()->exists()) {
+            return [
+                'icon' => 'chart-bar',
+                'title' => __('Hasil Try Out-mu sudah menunggu.'),
+                'text' => __('Pro membuka skor, pembahasan tiap soal, dan mode Pelajari soal.'),
+            ];
+        }
+
+        return [
+            'icon' => 'rocket-launch',
+            'title' => __('Daftar :pro beasiswa sekaligus, sekali isi.', ['pro' => $pro_max]),
+            'text' => __('Esai, berkas, dan Paket Daftar rapi untuk tiap beasiswa.'),
         ];
     }
 

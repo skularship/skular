@@ -4694,3 +4694,73 @@ html[data-lite] :is(.sk-cta-shine, .sk-diamond[data-gleam])::before,
 html[data-lite] :is(.sk-cta-shine, .sk-diamond[data-gleam])::after {
     animation-play-state: paused !important;
 }
+
+/* Pro preview (x-premium.cloud-lock, revisi 2026-12-10, Farhan: "tampilkan keseluruhan tampilannya dengan animasi
+   gembok & awan sederhana elegan"). The preview stays readable at the top; the body keeps room at the bottom for the
+   cloud band, so the padlock and the button never sit on top of preview text. */
+.sk-prolock__body {
+    padding-bottom: 15.5rem;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 15rem), rgb(0 0 0 / 0.35) calc(100% - 9rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 15rem), rgb(0 0 0 / 0.35) calc(100% - 9rem), transparent 100%);
+}
+
+.sk-prolock .sk-veil {
+    height: 15.5rem;
+}
+
+.sk-prolock--compact .sk-prolock__body {
+    padding-bottom: 12rem;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 11.5rem), rgb(0 0 0 / 0.35) calc(100% - 7rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 11.5rem), rgb(0 0 0 / 0.35) calc(100% - 7rem), transparent 100%);
+}
+
+.sk-prolock--compact .sk-veil {
+    height: 12rem;
+}
+
+.sk-prolock__lock {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    padding: 0.55rem;
+    border-radius: 9999px;
+    color: var(--color-brand-ink);
+    background: white;
+    box-shadow:
+        0 0 0 6px color-mix(in oklab, var(--color-brand-amber) 22%, transparent),
+        0 10px 24px -10px color-mix(in oklab, var(--color-brand-teal-deep) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-prolock__lock {
+        animation: sk-prolock-float 3.6s ease-in-out infinite;
+    }
+
+    .sk-prolock__shackle {
+        transform-box: fill-box;
+        transform-origin: 85% 100%;
+        animation: sk-prolock-shackle 3.6s ease-in-out infinite;
+    }
+
+    .sk-prolock__glint {
+        animation: sk-prolock-glint 3.6s ease-in-out infinite;
+    }
+}
+
+@keyframes sk-prolock-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* The shackle lifts a little as if about to open, then settles. */
+@keyframes sk-prolock-shackle {
+    0%, 55%, 100% { transform: translateY(0) rotate(0deg); }
+    65% { transform: translateY(-2.5px) rotate(-8deg); }
+    75% { transform: translateY(-1px) rotate(-3deg); }
+}
+
+@keyframes sk-prolock-glint {
+    0%, 60%, 100% { opacity: 0.3; }
+    70% { opacity: 1; }
+}

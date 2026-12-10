@@ -66,14 +66,11 @@
             <p class="hidden p-6 text-sm text-zinc-600 print:block">{{ __('Materi ini hanya bisa dibaca di website Skular.') }}</p>
         </section>
     @else
-        <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center" data-test="iq-material-locked">
-            <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card"><x-icons.app-icon name="lock-closed" class="size-7" /></span>
-            <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Materi terbuka setelah kamu membuka akses') }}</h2>
-            <p class="max-w-lg text-sm text-zinc-600">{{ __('Satu akses membuka skor, pembahasan, materi, dan mentor AI Tes IQ untuk akunmu.') }}</p>
-            @if ($premium_enabled)
-                <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="lock-open">{{ __('Buka akses') }}</x-actions.link-button>
-            @endif
-        </x-ui.card>
+        <div data-test="iq-material-locked">
+            <x-premium.cloud-lock :title="__('Materi terbuka setelah kamu membuka akses')" :text="__('Satu akses membuka skor, pembahasan, materi, dan mentor AI Tes IQ.')" :cta="__('Buka akses')">
+                @include('livewire.iq.partials.sample-material')
+            </x-premium.cloud-lock>
+        </div>
     @endif
 
     <x-ui.disclaimer :text="config('iq.disclaimer')" />

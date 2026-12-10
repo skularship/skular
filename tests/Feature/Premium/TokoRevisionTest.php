@@ -1,11 +1,15 @@
 <?php
 
 use App\Enums\OrderStatus;
+use App\Livewire\Premium\Index as PremiumIndex;
 use App\Models\Order;
+use App\Models\ScholarshipApplication;
 use App\Models\Testimonial;
 use App\Models\User;
+use App\Models\UserVoucher;
 use Database\Seeders\TestimonialKnowledgeSeeder;
 use Illuminate\Support\Facades\Cache;
+use Livewire\Livewire;
 
 beforeEach(function () {
     config(['pricing.enabled' => true, 'pricing.launching_until' => null]);
@@ -127,4 +131,34 @@ test('the BU 2026 testimonials are live with censored names, awardees labelled, 
         ->assertSee('premium-testimonials', false)
         ->assertSeeText('Te*** S.')
         ->assertSeeText('Awardee BU 2026 · Politeknik Negeri Batam, D4');
+});
+
+test('the toko picks the best voucher by itself and keeps the rest folded', function () {
+    config(['pricing.enabled' => true]);
+    $user = User::factory()->create();
+    $small = UserVoucher::query()->create(['user_id' => $user->id, 'code' => 'KECIL05', 'percent' => 5, 'source' => 'claim', 'expires_at' => now()->addDay()]);
+    $best = UserVoucher::query()->create(['user_id' => $user->id, 'code' => 'BESAR15', 'percent' => 15, 'source' => 'claim', 'expires_at' => now()->addDay()]);
+
+    $page = Livewire::actingAs($user)->test(PremiumIndex::class)
+        ->assertSet('voucher_id', $best->id)
+        ->assertSee('Voucher terbaikmu sudah terpasang')
+        ->assertSeeHtml('data-test="voucher-more"');
+
+    // Letting go keeps it off until the mentee picks one again.
+    $page->call('useVoucher')->assertSet('voucher_id', null)->assertSeeHtml('data-test="voucher-use-best"');
+    $page->call('useVoucher', $small->id)->assertSet('voucher_id', $small->id);
+});
+
+test('the toko shows one message that matches what the mentee did', function () {
+    config(['pricing.enabled' => true, 'plans.free.max_scholarships' => 2, 'plans.pro.max_scholarships' => 7]);
+    $user = User::factory()->create();
+
+    Livewire::actingAs($user)->test(PremiumIndex::class)
+        ->assertSeeHtml('data-test="premium-pitch"')
+        ->assertSee('Daftar 7 beasiswa sekaligus, sekali isi.');
+
+    ScholarshipApplication::factory()->count(2)->create(['user_id' => $user->id]);
+
+    Livewire::actingAs($user->fresh())->test(PremiumIndex::class)
+        ->assertSee('Kamu sudah pilih 2 beasiswa. Kejar sampai 7 sekaligus.');
 });

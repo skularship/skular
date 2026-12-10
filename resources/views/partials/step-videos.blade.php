@@ -17,9 +17,14 @@
                     @endif
 
                     @if ($video['locked'])
-                        <a href="{{ route('premium') }}" wire:navigate class="flex items-center gap-2 rounded-2xl bg-brand-cream px-4 py-3 font-display text-sm font-bold text-brand-ink" data-test="step-video-locked">
-                            <x-icons.app-icon name="lock-closed" class="size-4 text-zinc-400" />
-                            {{ __('Khusus Pro. Buka di Toko') }}
+                        {{-- Revisi 2026-12-10: a video-shaped frame under the Pro cloud; no link to the video reaches the page. --}}
+                        <a href="{{ route('premium') }}" wire:navigate class="group relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-brand-teal-deep text-white" data-sfx="unlock" data-test="step-video-locked">
+                            <span class="absolute inset-0 sk-grad-ocean opacity-80" aria-hidden="true"></span>
+                            <x-ui.cloud-veil class="opacity-90" />
+                            <span class="relative z-10 flex flex-col items-center gap-2">
+                                <span class="sk-prolock__lock"><x-icons.app-icon name="lock-closed" class="size-6" /></span>
+                                <span class="rounded-full bg-white px-3 py-1 font-display text-xs font-black text-brand-ink shadow-card">{{ __('Kelas Pro · buka di Toko') }}</span>
+                            </span>
                         </a>
                     @elseif ($video['embed'])
                         @include('livewire.events.partials.video-player', ['src' => $video['embed'], 'label' => __('Putar video'), 'test' => 'step-video-player'])

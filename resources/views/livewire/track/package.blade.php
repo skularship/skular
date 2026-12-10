@@ -74,7 +74,7 @@
                 @endif
             </div>
             @if (! $essay_open)
-                <x-premium.cloud-lock class="mt-3" :title="__('Esaimu tersimpan aman')" :text="__('Buka Pro untuk menulis dan mengambil esaimu.')">
+                <x-premium.cloud-lock class="mt-3" compact :title="__('Esaimu tersimpan aman')" :text="__('Buka Pro untuk menulis dan mengambil esaimu.')">
                     <p class="text-sm leading-relaxed text-zinc-700">{{ __('Tiap musim hujan, jalan ke sekolahku berubah jadi sungai cokelat setinggi lutut. Di situ aku belajar kalau infrastruktur kecil bisa menentukan masa depan satu desa...') }}</p>
                 </x-premium.cloud-lock>
             @elseif ($essay === '')

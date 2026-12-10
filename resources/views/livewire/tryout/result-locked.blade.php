@@ -18,24 +18,38 @@
         </div>
     </section>
 
-    <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center">
-        <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card">
-            <x-icons.app-icon name="lock-closed" class="size-7" />
-        </span>
-        <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Hasil dan pembahasan khusus Pro') }}</h2>
-        <p class="max-w-lg text-sm text-zinc-600">{{ __('Jawabanmu aman. Buka dengan Pro, atau buka hasil ini saja pakai Diamond.') }}</p>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-            @if (config('pricing.enabled'))
-                <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="star">{{ __('Lihat paket Pro') }}</x-actions.link-button>
-            @endif
+    {{-- Revisi 2026-12-10: the whole result page is shown as a SAMPLE (fixed example rows, never this attempt's score,
+         band or key) under the Pro cloud; the system that scores and explains is what Pro opens. --}}
+    <x-premium.cloud-lock :title="__('Hasil dan pembahasan khusus Pro')" :text="__('Jawabanmu aman. Buka dengan Pro, atau buka hasil ini saja pakai Diamond.')" :cta="__('Lihat paket Pro')">
+        <div class="flex flex-col gap-4 text-start">
+            <div class="flex items-center justify-between gap-2">
+                <p class="font-display text-sm font-black text-brand-ink">{{ __('Hasil per subtes') }}</p>
+                <x-ui.pill variant="muted">{{ __('Contoh tampilan') }}</x-ui.pill>
+            </div>
+            @foreach (array_slice(array_values($sections), 0, 4) ?: [__('Listening'), __('Reading')] as $i => $label)
+                <div class="flex items-center gap-3">
+                    <span class="w-28 shrink-0 truncate text-sm font-semibold text-zinc-700">{{ $label }}</span>
+                    <span class="h-2.5 flex-1 overflow-hidden rounded-full bg-zinc-100"><span class="block h-full rounded-full bg-brand-teal/70" style="width: {{ [72, 58, 80, 64][$i % 4] }}%"></span></span>
+                </div>
+            @endforeach
+            <div class="grid gap-2 sm:grid-cols-2">
+                @foreach ([[__('Soal 1'), __('Benar'), 'text-brand-leaf'], [__('Soal 2'), __('Perlu dicek'), 'text-brand-orange']] as [$no, $state, $tone])
+                    <div class="rounded-2xl border border-brand-line p-3">
+                        <p class="text-xs font-bold {{ $tone }}">{{ $no }} · {{ $state }}</p>
+                        <p class="mt-1 text-sm text-zinc-600">{{ __('Pembahasan: kenapa jawaban ini tepat, kata kunci di teks, dan jebakan yang sering muncul.') }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+        <x-slot:actions>
             @if ($unlock_cost > 0)
                 {{-- Revisi 2026-12-06: open only this attempt with Diamond; a low balance opens the top-up sheet. --}}
-                <x-actions.button variant="teal" size="lg" wire:click="unlockResult" wire:loading.attr="disabled" data-sfx="unlock" data-test="tryout-unlock">
+                <x-actions.button variant="teal" size="sm" wire:click="unlockResult" wire:loading.attr="disabled" data-sfx="unlock" data-test="tryout-unlock">
                     <span class="inline-flex items-center gap-1.5">{{ __('Buka hasil ini') }} <x-icons.diamond class="size-4" :glint="false" /><span class="num">{{ $unlock_cost }}</span></span>
                 </x-actions.button>
             @endif
-        </div>
-    </x-ui.card>
+        </x-slot:actions>
+    </x-premium.cloud-lock>
 
     <x-tryout.disclaimer />
 </div>

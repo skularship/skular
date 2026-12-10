@@ -74,19 +74,10 @@
                 </div>
                 <p class="hidden p-6 text-sm text-zinc-600 print:block">{{ __('Teori ini hanya bisa dibaca di website Skular.') }}</p>
             @else
-                <div class="relative h-80 overflow-hidden bg-zinc-100/80" data-test="theory-pdf-locked">
-                    <div class="pointer-events-none absolute inset-x-6 top-6 flex flex-col gap-3 blur-[3px]" aria-hidden="true">
-                        @foreach ([90, 75, 85, 60, 80, 70, 88, 55] as $width)
-                            <span class="h-3 rounded-full bg-zinc-300" style="width: {{ $width }}%"></span>
-                        @endforeach
-                    </div>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white/60 p-6 text-center backdrop-blur-[2px]">
-                        <span class="flex size-12 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card"><x-icons.app-icon name="lock-closed" class="size-6" /></span>
-                        <p class="font-extrabold text-zinc-900">{{ __('PDF teori bisa dibaca dengan paket Pro') }}</p>
-                        @if ($premium_enabled)
-                            <x-actions.link-button :href="route('premium')" variant="primary" icon="star">{{ __('Lihat paket Pro') }}</x-actions.link-button>
-                        @endif
-                    </div>
+                <div class="p-4" data-test="theory-pdf-locked">
+                    <x-premium.cloud-lock compact :title="__('PDF teori bisa dibaca dengan paket Pro')" :cta="__('Lihat paket Pro')">
+                        @include('livewire.tryout.partials.sample-theory')
+                    </x-premium.cloud-lock>
                 </div>
             @endif
         </section>
@@ -102,14 +93,11 @@
     </div>
 
     @if (! $can_theory)
-        <x-ui.card variant="peach" padding="lg" class="flex flex-col items-center gap-4 text-center" data-test="theory-locked">
-            <span class="flex size-14 items-center justify-center rounded-2xl bg-white text-brand-orange shadow-card"><x-icons.app-icon name="lock-closed" class="size-7" /></span>
-            <h2 class="text-xl font-extrabold text-zinc-900">{{ __('Teori IELTS tersedia untuk paket Pro') }}</h2>
-            <p class="max-w-lg text-sm text-zinc-600">{{ __('Teori per tipe soal + mentor AI.') }}</p>
-            @if ($premium_enabled)
-                <x-actions.link-button :href="route('premium')" variant="primary" size="lg" icon="star">{{ __('Lihat paket Pro') }}</x-actions.link-button>
-            @endif
-        </x-ui.card>
+        <div data-test="theory-locked">
+            <x-premium.cloud-lock compact :title="__('Teori IELTS tersedia untuk paket Pro')" :text="__('Teori per tipe soal + mentor AI.')" :cta="__('Lihat paket Pro')">
+                @include('livewire.tryout.partials.sample-review')
+            </x-premium.cloud-lock>
+        </div>
     @elseif ($module)
         <article class="rounded-[28px] border border-brand-teal/10 bg-white p-6 shadow-card sm:p-10" data-test="theory-module">
             <h2 class="text-2xl font-extrabold text-zinc-900">{{ $module->title }}</h2>
