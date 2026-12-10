@@ -75,7 +75,7 @@
                 <p class="hidden p-6 text-sm text-zinc-600 print:block">{{ __('Teori ini hanya bisa dibaca di website Skular.') }}</p>
             @else
                 <div class="p-4" data-test="theory-pdf-locked">
-                    <x-premium.cloud-lock compact :title="__('PDF teori bisa dibaca dengan paket Pro')" :cta="__('Lihat paket Pro')">
+                    <x-premium.cloud-lock type="info" compact :title="__('PDF teori bisa dibaca dengan paket Pro')" :cta="__('Lihat paket Pro')">
                         @include('livewire.tryout.partials.sample-theory')
                     </x-premium.cloud-lock>
                 </div>
@@ -94,7 +94,7 @@
 
     @if (! $can_theory)
         <div data-test="theory-locked">
-            <x-premium.cloud-lock compact :title="__('Teori IELTS tersedia untuk paket Pro')" :text="__('Teori per tipe soal + mentor AI.')" :cta="__('Lihat paket Pro')">
+            <x-premium.cloud-lock type="info" compact :title="__('Teori IELTS tersedia untuk paket Pro')" :text="__('Teori per tipe soal + mentor AI.')" :cta="__('Lihat paket Pro')">
                 @include('livewire.tryout.partials.sample-review')
             </x-premium.cloud-lock>
         </div>

@@ -67,7 +67,7 @@
         </section>
     @else
         <div data-test="iq-material-locked">
-            <x-premium.cloud-lock :title="__('Materi terbuka setelah kamu membuka akses')" :text="__('Satu akses membuka skor, pembahasan, materi, dan mentor AI Tes IQ.')" :cta="__('Buka akses')">
+            <x-premium.cloud-lock type="info" :title="__('Materi terbuka setelah kamu membuka akses')" :text="__('Satu akses membuka skor, pembahasan, materi, dan mentor AI Tes IQ.')" :cta="__('Buka akses')">
                 @include('livewire.iq.partials.sample-material')
             </x-premium.cloud-lock>
         </div>

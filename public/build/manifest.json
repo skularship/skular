@@ -190,7 +190,7 @@
     "isDynamicEntry": true
   },
   "node_modules/pdfjs-dist/build/pdf.mjs": {
-    "file": "assets/pdf--ZeBa4hL.js",
+    "file": "assets/pdf-ySj8k42M.js",
     "name": "pdf",
     "src": "node_modules/pdfjs-dist/build/pdf.mjs",
     "isDynamicEntry": true,
@@ -208,7 +208,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-DASC_ZE7.css",
+    "file": "assets/app-CufeNC7m.css",
     "name": "app",
     "names": [
       "app.css"
@@ -235,7 +235,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-C-CPYc99.js",
+    "file": "assets/app-CufO75XD.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
