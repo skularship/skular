@@ -12076,6 +12076,1041 @@
             ],
             "dates": null,
             "qc": "Sumber resmi knight-hennessy.stanford.edu. Kohort 2027 sudah tutup (6 Okt 2026); kohort 2028 dibuka musim panas/Juni 2027, tanggal belum ada. Batas 7 tahun sejak S1 tidak punya kolom pencocokan, ditulis di langkah. Isi tiap dokumen (resume, esai, rekomendasi) hanya dari menu situs, rinciannya tidak dibaca, jadi checklist dokumen dikosongkan. QC 5 fakta (tenggat 6 Okt 2026; program maks 1 Des 2026; S1 2020+; dana sampai 3 tahun; tiket tahunan) cocok."
+        },
+        {
+            "slug": "daad-epos",
+            "names": [
+                "DAAD EPOS",
+                "Beasiswa DAAD EPOS",
+                "EPOS DAAD",
+                "DAAD EPOS Scholarship",
+                "Development-Related Postgraduate Courses (EPOS)",
+                "DAAD Development-Related Postgraduate Courses",
+                "Development-Related Postgraduate Courses"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "DAAD EPOS (Development-Related Postgraduate Courses)",
+                "location": "Jerman",
+                "link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777"
+            },
+            "distinct": [
+                "Research Grants",
+                "Doctoral Programmes",
+                "One-Year",
+                "Short-Term",
+                "Helmut-Schmidt",
+                "Hilde Domin",
+                "In-Country",
+                "In-Region",
+                "STEM"
+            ],
+            "fields": {
+                "institution": "DAAD (Deutscher Akademischer Austauschdienst)",
+                "link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": true,
+                "funding_type": "tunjangan",
+                "funding_summary": "Tunjangan EUR 992/bulan, asuransi, dan tunjangan perjalanan selama 12-42 bulan.",
+                "key_benefits": [
+                    "Tunjangan bulanan EUR 992 untuk jenjang master",
+                    "Asuransi kesehatan, kecelakaan, dan tanggung gugat",
+                    "Tunjangan perjalanan; bisa ada subsidi sewa dan tunjangan keluarga"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "cv",
+                    "ielts",
+                    "toefl_ibt"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "12-42 bulan, sesuai lama program studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan bulanan (master)",
+                        "amount": 992,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": "Kandidat doktor EUR 1.400/bulan.",
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan, kecelakaan, dan tanggung gugat",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": null,
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan perjalanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": "Kecuali sudah ditanggung pihak lain.",
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Subsidi sewa dan tunjangan keluarga",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": "Hanya dalam kondisi tertentu.",
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pilih maksimal 3 program EPOS dan cek tenggat tiap program",
+                    "needs": "Hanya program di daftar EPOS 2027/2028. Syarat: S1 (biasanya 4 tahun) dengan nilai sepertiga teratas, minimal 2 tahun kerja relevan setelah S1, ijazah biasanya maks 6 tahun. Program berbahasa Jerman butuh minimal B1 saat daftar.",
+                    "example": null,
+                    "timing": "Tenggat berbeda per program",
+                    "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_epos_deadlines.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis satu motivation letter untuk semua pilihan",
+                    "needs": "Alasan akademik, profesional, dan pribadi, plus kaitan dengan pembangunan. Bila memilih lebih dari 1 program, jelaskan pilihan dan urutan prioritasnya. Kirim surat yang sama ke semua program.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi lengkap langsung ke program studi",
+                    "needs": "Lamaran dikirim ke program studi, bukan ke DAAD. Susun berkas sesuai urutan checklist EPOS, dalam bahasa Inggris atau Jerman. Berkas tidak lengkap tidak diproses.",
+                    "example": null,
+                    "timing": "Sesuai tenggat program pilihanmu",
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Panitia seleksi program mengusulkan kandidat",
+                    "needs": "Panitia seleksi memilih calon penerima beasiswa DAAD.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "after": true
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Unggah berkas ke DAAD Portal bila diusulkan",
+                    "needs": "Kandidat yang diusulkan dihubungi DAAD untuk mengunggah aplikasi lengkap (PDF) ke DAAD Portal.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan beasiswa DAAD",
+                    "needs": "DAAD memberi tahu hasil akhir seleksi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Checklist EPOS yang diisi dan ditandatangani",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "Completed and signed"
+                },
+                {
+                    "name": "Formulir aplikasi EPOS",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "EPOS application form (please type your answers or make sure they are easy to read)."
+                },
+                {
+                    "name": "CV format Europass",
+                    "detail": "Urut terbaru, tanpa jeda yang tidak dijelaskan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "A curriculum vitae in reverse chronological order without any unexplained gaps"
+                },
+                {
+                    "name": "Motivation letter",
+                    "detail": "Satu surat yang sama untuk semua program pilihan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "One Letter of Motivation with detailed reference to academic, professional and personal reasons for applying for the programme."
+                },
+                {
+                    "name": "Surat rekomendasi dari atasan saat ini",
+                    "detail": "Kop resmi, tanda tangan, cap, dan bertanggal terbaru.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "Letter of recommendation from your current employer"
+                },
+                {
+                    "name": "Surat keterangan kerja minimal 2 tahun setelah S1",
+                    "detail": "Bila bisa, sertakan jaminan diterima kerja lagi setelah pulang.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "Certificate(s) of Employment from the employer(s) showing at least two years of relevant work experience after the Bachelor's degree"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa (IELTS atau TOEFL)",
+                    "detail": "TOEFL institusional (ITP) tidak diterima. Program berbahasa Jerman butuh sertifikat Jerman.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "English – IELTS or TOEFL (Note: The institutional TOEFL is not accepted)"
+                },
+                {
+                    "name": "Ijazah perguruan tinggi",
+                    "detail": "Terjemahan tersumpah bila bukan bahasa Jerman/Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "Copies of your higher education degree certificates."
+                },
+                {
+                    "name": "Transkrip nilai lengkap",
+                    "detail": "Sertakan penjelasan sistem nilai bila tidak ada di transkrip.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "source_quote": "Copy of your full set of transcript of records."
+                }
+            ],
+            "files": [
+                {
+                    "label": "Daftar program EPOS dan tenggat 2027/2028",
+                    "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_epos_deadlines.pdf"
+                },
+                {
+                    "label": "Checklist EPOS",
+                    "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos_checkliste.pdf"
+                },
+                {
+                    "label": "FAQ EPOS",
+                    "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos_faq_en.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "DAAD Scholarship Database: Development-Related Postgraduate Courses (EPOS)",
+                    "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=3&origin=5&detail=50076777",
+                    "note": "Indonesia ada di pilihan negara; syarat, dana, berkas, dan 4 langkah seleksi."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi basis data beasiswa DAAD (www2.daad.de), dibuka dengan status lulusan dan negara Indonesia. Tenggat ada di PDF daftar program (static.daad.de tidak terjangkau dari riset), jadi tanggal dikosongkan. Biaya kuliah tidak disebut di halaman, jadi jenis dana ditulis tunjangan. QC 5 fakta (EUR 992/bulan; 2 tahun kerja; maks 3 program; kirim ke program studi; TOEFL institusional ditolak) cocok."
+        },
+        {
+            "slug": "daad-research-grants-doktor",
+            "names": [
+                "DAAD Research Grants - Doctoral Programmes in Germany",
+                "DAAD Research Grants Doctoral Programmes in Germany",
+                "DAAD Doctoral Programmes in Germany",
+                "Research Grants - Doctoral Programmes in Germany",
+                "Beasiswa DAAD Doktor",
+                "DAAD Doctoral Research Grants",
+                "Beasiswa DAAD S3"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "DAAD Research Grants - Doctoral Programmes in Germany",
+                "location": "Jerman",
+                "link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739"
+            },
+            "distinct": [
+                "One-Year",
+                "Short-Term",
+                "Bi-nationally",
+                "EPOS",
+                "Development-Related",
+                "Postdoc",
+                "Hilde Domin",
+                "In-Country"
+            ],
+            "fields": {
+                "institution": "DAAD (Deutscher Akademischer Austauschdienst)",
+                "link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "tunjangan",
+                "funding_summary": "Tunjangan EUR 1.400/bulan, asuransi, dana riset tahunan, dan kursus bahasa, maks 4 tahun.",
+                "key_benefits": [
+                    "Tunjangan bulanan EUR 1.400 sampai 4 tahun",
+                    "Asuransi, dana riset EUR 460/tahun, dan tunjangan perjalanan",
+                    "Kursus bahasa Jerman sebelum dan selama studi"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "proposal",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "usual_open_month": 6,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "doktor di Jerman, awalnya maks 3 tahun, bisa diperpanjang ke 4",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": 1400,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": null,
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana riset tahunan",
+                        "amount": 460,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "EUR",
+                        "note": null,
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan, kecelakaan, dan tanggung gugat",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": null,
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan perjalanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": "Hanya bila diajukan.",
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Kursus bahasa Jerman dan biaya tes TestDaF/DSH",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": null,
+                        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Cari pembimbing atau program doktoral terstruktur di Jerman",
+                    "needs": "Proyek individu butuh surat kesediaan membimbing; program terstruktur butuh bukti kontak dengan koordinatornya. Gelar terakhir biasanya maks 6 tahun sebelum tenggat; bila sudah mulai doktor, maks 3 tahun.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis proposal riset dan motivation letter",
+                    "needs": "Proposal buatanmu sendiri yang sudah didiskusikan dengan pembimbing, plus riset sebelumnya (maks 10 halaman). Motivation letter 1-2 halaman: apa yang ingin kamu dapat dari proyek di Jerman.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Minta rekomendasi dosen lewat formulir DAAD Portal",
+                    "needs": "Formulir rekomendasi dibuat di DAAD Portal selama masa pendaftaran, diisi dosen, lalu kamu unggah.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi di DAAD Portal",
+                    "needs": "Isi formulir online dan unggah semua berkas (PDF). Portal tutup pukul 24.00 CET/CEST di hari terakhir.",
+                    "example": null,
+                    "timing": "Dibuka 1 Juni sampai tenggat Indonesia; tenggat diperbarui tiap kuartal kedua",
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian oleh komite seleksi",
+                    "needs": "Komite ilmuwan independen menilai kualifikasi, kualitas proyek, dan potensimu.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil seleksi DAAD",
+                    "needs": "Pendanaan harus dimulai pada 2027 untuk putaran ini.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "CV format tabel",
+                    "detail": "Maks 3 halaman.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "Full curriculum vitae in tabular form (max. 3 pages)"
+                },
+                {
+                    "name": "Daftar publikasi",
+                    "detail": "Maks 10 halaman, bila ada.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "List of publications (max. 10 pages), if applicable"
+                },
+                {
+                    "name": "Motivation letter",
+                    "detail": "1-2 halaman.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "letter of motivation: 1-2 pages"
+                },
+                {
+                    "name": "Proposal riset",
+                    "detail": "Termasuk riset sebelumnya, maks 10 halaman.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "A proposal, prepared and formulated by yourself, as well as a description of previous research work (max. 10 pages in total)."
+                },
+                {
+                    "name": "Jadwal riset",
+                    "detail": "Disepakati dengan pembimbing (proyek individu) atau rencana modul (program terstruktur).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "Schedule for planned research work (must be agreed with academic supervisor)"
+                },
+                {
+                    "name": "Surat kesediaan pembimbing",
+                    "detail": "Atau bukti kontak dengan koordinator program terstruktur.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "Letter confirming supervision by the doctoral supervisor."
+                },
+                {
+                    "name": "Pernyataan aspek keselamatan dan etika riset dari pembimbing",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "Declaration from the scientific supervisor in Germany on safety-relevant and ethical aspects of the research project."
+                },
+                {
+                    "name": "Ijazah S1 dan S2",
+                    "detail": "Ijazah terakhir boleh menyusul sebelum beasiswa mulai.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "all university degree certificates you have already obtained (e.g. Bachelor's, Master's), stating your final grade(s)."
+                },
+                {
+                    "name": "Transkrip nilai S1 dan S2",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "Transcripts of Records (undergraduate and postgraduate programmes) showing individual grades."
+                },
+                {
+                    "name": "Surat rekomendasi dosen",
+                    "detail": "Lewat formulir DAAD Portal.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "source_quote": "One recent, supporting letter of recommendation from a university teacher"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "DAAD Scholarship Database: Research Grants - Doctoral Programmes in Germany",
+                    "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=4&origin=5&detail=57135739",
+                    "note": "Dibuka dengan status kandidat doktor dan negara Indonesia; dana, syarat, berkas, cara daftar."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi basis data beasiswa DAAD (www2.daad.de), negara Indonesia, kantor DAAD Jakarta tercantum. Tenggat Indonesia ada di tautan terpisah yang tidak terbaca, jadi tanggal dikosongkan; portal dibuka 1 Juni. Tes bahasa tidak diwajibkan dengan skor tertentu (dinilai komite). QC 5 fakta (EUR 1.400/bulan; dana riset EUR 460; maks 4 tahun; gelar maks 6 tahun; buka 1 Juni) cocok."
+        },
+        {
+            "slug": "manaaki-master",
+            "names": [
+                "Manaaki New Zealand Scholarship",
+                "Manaaki New Zealand Scholarships",
+                "Beasiswa Manaaki",
+                "Beasiswa Manaaki New Zealand",
+                "Manaaki Scholarship",
+                "New Zealand Scholarship",
+                "New Zealand Scholarships",
+                "Beasiswa New Zealand",
+                "Beasiswa Selandia Baru",
+                "New Zealand ASEAN Scholarship",
+                "NZ ASEAN Scholarship"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Manaaki New Zealand Scholarship",
+                "location": "Selandia Baru",
+                "link": "https://www.nzscholarships.govt.nz/international-tertiary-students/"
+            },
+            "distinct": [
+                "Short Term Training",
+                "Short-Term",
+                "English Language Training",
+                "ELTO",
+                "Samoa",
+                "Pacific",
+                "Vocational",
+                "Thematic"
+            ],
+            "fields": {
+                "institution": "Pemerintah Selandia Baru (Manaaki New Zealand Scholarships, Education New Zealand)",
+                "link": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah penuh, tunjangan hidup, tunjangan awal, asuransi, dan tiket pulang-pergi.",
+                "key_benefits": [
+                    "Biaya kuliah penuh dan tunjangan hidup",
+                    "Tunjangan awal, asuransi kesehatan, dan tiket pulang-pergi",
+                    "Tes IELTS untuk kandidat terpilih dari Indonesia dibayar Manaaki"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "ielts",
+                    "toefl_ibt"
+                ],
+                "language_minimums": {
+                    "ielts": 6.5,
+                    "toefl_ibt": 90
+                },
+                "usual_open_month": 3,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "penuh selama studi master (1-2 tahun) di Selandia Baru",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "NZD",
+                        "note": null,
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "NZD",
+                        "note": null,
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan awal (establishment allowance)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "NZD",
+                        "note": "Untuk biaya awal di Selandia Baru.",
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan dan perjalanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "NZD",
+                        "note": null,
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket berangkat dan pulang",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "NZD",
+                        "note": "Studi lebih dari 1,6 tahun dapat jatah pulang menjenguk keluarga.",
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan kembali ke tanah air",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "NZD",
+                        "note": null,
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Cek kelayakan dan pilih program di kampus Selandia Baru",
+                    "needs": "Minimal 1 tahun kerja penuh waktu atau 2 tahun paruh waktu yang relevan, tinggal di Indonesia 2 tahun terakhir, dan program yang naik dari gelar tertinggimu. Pilih kampus dari 8 universitas dan 2 politeknik yang disetujui, utamakan bidang prioritas Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis jawaban formulir aplikasi",
+                    "needs": "Jawab pertanyaan relationship, problem-solving, dan goal-setting, plus rencana kontribusimu untuk Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi online di portal Manaaki",
+                    "needs": "Unggah transkrip beserta skala nilai. Portal bisa tutup lebih awal untuk negara dengan banyak pelamar.",
+                    "example": null,
+                    "timing": "Putaran 2027: 1-31 Maret 2027",
+                    "source_url": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes psikometri online",
+                    "needs": "Tes abstract reasoning dan kepribadian, dikerjakan maks 10 hari setelah email masuk.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes IELTS untuk kandidat terpilih",
+                    "needs": "Untuk Indonesia, tes IELTS diatur dan dibayar Manaaki. Siapkan paspor yang berlaku.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara online",
+                    "needs": "Dua pewawancara, sekitar 40 menit, 6 pertanyaan: program pilihan, kontribusi untuk Indonesia, skenario tantangan, dan ketangguhan (siapkan contoh dengan metode C-A-R).",
+                    "example": null,
+                    "timing": "Biasanya Mei-Juli",
+                    "source_url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman preferred candidate",
+                    "needs": "Kandidat terpilih lalu mendaftar ke program pilihan dan mengurus visa pelajar.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Transkrip nilai dengan skala nilai",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/how-to-apply-for-a-scholarship/",
+                    "source_quote": "Applicants for a Manaaki Scholarship are required to upload a copy of the academic transcript for your qualification, including the Grading Scale."
+                },
+                {
+                    "name": "Terjemahan transkrip dan ijazah yang terverifikasi",
+                    "detail": "Diminta bila kamu masuk shortlist.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/how-to-apply-for-a-scholarship/",
+                    "source_quote": "If you are shortlisted, you will be asked to provide verified English-translated copies of the academic transcripts and completion certificates."
+                },
+                {
+                    "name": "Paspor yang berlaku",
+                    "detail": "Untuk tes IELTS bila masuk shortlist.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "source_quote": "All IELTS applications must include a digital colour copy of your passport."
+                },
+                {
+                    "name": "Skor tes bahasa Inggris",
+                    "detail": "Hanya untuk kandidat shortlist; skor 12 bulan terakhir bisa dipakai.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "source_quote": "Only shortlisted applicants need English language test scores"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Manaaki: Scholarships for international tertiary students",
+                    "url": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+                    "note": "Portal putaran 2027 buka 1 Mar 2027, tutup 31 Mar 2027."
+                },
+                {
+                    "label": "Manaaki: Check eligible countries",
+                    "url": "https://www.nzscholarships.govt.nz/check-eligible-countries/",
+                    "note": "Indonesia: Postgraduate Certificate/Diploma, Master, PhD."
+                },
+                {
+                    "label": "Manaaki: Check eligibility criteria",
+                    "url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "note": "Usia, pengalaman kerja, domisili, bahasa Inggris."
+                },
+                {
+                    "label": "Manaaki: How we select scholars",
+                    "url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/",
+                    "note": "Psikometri, penilaian, IELTS, wawancara Mei-Juli."
+                },
+                {
+                    "label": "Manaaki: Get ready to start your scholarship",
+                    "url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                    "note": "Cakupan dana beasiswa penuh."
+                },
+                {
+                    "label": "Manaaki: Research available courses",
+                    "url": "https://www.nzscholarships.govt.nz/research-available-courses/",
+                    "note": "8 universitas dan 2 politeknik yang disetujui."
+                }
+            ],
+            "dates": {
+                "opening_date": "2027-03-01",
+                "closing_date": "2027-03-31"
+            },
+            "qc": "Sumber resmi nzscholarships.govt.nz. Untuk Indonesia hanya pascasarjana (S1 hanya Timor-Leste). Usia minimal 18, tanpa batas atas (diutamakan di bawah 40), jadi usia maksimal dikosongkan. Skor bahasa adalah panduan umum pascasarjana (IELTS 6,5, TOEFL iBT 90), syarat pasti ikut kampus. QC 5 fakta (portal 1-31 Mar 2027; 1 tahun kerja; psikometri 10 hari; wawancara 40 menit; IELTS dibayar untuk Indonesia) cocok."
+        },
+        {
+            "slug": "manaaki-doktor",
+            "names": [
+                "Manaaki New Zealand Scholarship",
+                "Manaaki New Zealand Scholarships",
+                "Beasiswa Manaaki",
+                "Beasiswa Manaaki New Zealand",
+                "Manaaki Scholarship",
+                "New Zealand Scholarship",
+                "New Zealand Scholarships",
+                "Beasiswa New Zealand",
+                "Beasiswa Selandia Baru",
+                "New Zealand ASEAN Scholarship",
+                "NZ ASEAN Scholarship"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Manaaki New Zealand Scholarship",
+                "location": "Selandia Baru",
+                "link": "https://www.nzscholarships.govt.nz/international-tertiary-students/"
+            },
+            "distinct": [
+                "Short Term Training",
+                "Short-Term",
+                "English Language Training",
+                "ELTO",
+                "Samoa",
+                "Pacific",
+                "Vocational",
+                "Thematic"
+            ],
+            "fields": {
+                "institution": "Pemerintah Selandia Baru (Manaaki New Zealand Scholarships, Education New Zealand)",
+                "link": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah penuh, tunjangan hidup, tunjangan awal, asuransi, dan tiket pulang-pergi.",
+                "key_benefits": [
+                    "Biaya kuliah penuh dan tunjangan hidup",
+                    "Tunjangan awal, asuransi kesehatan, dan tiket pulang-pergi",
+                    "Tes IELTS untuk kandidat terpilih dari Indonesia dibayar Manaaki"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "ielts",
+                    "toefl_ibt",
+                    "proposal"
+                ],
+                "language_minimums": {
+                    "ielts": 6.5,
+                    "toefl_ibt": 90
+                },
+                "usual_open_month": 3,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "penuh selama studi doktor (3,5 tahun) di Selandia Baru",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "NZD",
+                        "note": null,
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "NZD",
+                        "note": null,
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan awal (establishment allowance)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "NZD",
+                        "note": "Untuk biaya awal di Selandia Baru.",
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan dan perjalanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "NZD",
+                        "note": null,
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket berangkat dan pulang",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "NZD",
+                        "note": "Studi lebih dari 1,6 tahun dapat jatah pulang menjenguk keluarga.",
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan kembali ke tanah air",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "NZD",
+                        "note": null,
+                        "source_url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Cek kelayakan dan pilih program di kampus Selandia Baru",
+                    "needs": "Minimal 1 tahun kerja penuh waktu atau 2 tahun paruh waktu yang relevan, tinggal di Indonesia 2 tahun terakhir, dan program yang naik dari gelar tertinggimu. Pilih kampus dari 8 universitas dan 2 politeknik yang disetujui, utamakan bidang prioritas Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis jawaban formulir aplikasi dan proposal riset",
+                    "needs": "Jawab pertanyaan relationship, problem-solving, dan goal-setting, plus rencana kontribusimu untuk Indonesia; tulis proposal riset yang kuat.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi online di portal Manaaki",
+                    "needs": "Unggah transkrip beserta skala nilai. Portal bisa tutup lebih awal untuk negara dengan banyak pelamar.",
+                    "example": null,
+                    "timing": "Putaran 2027: 1-31 Maret 2027",
+                    "source_url": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes psikometri online",
+                    "needs": "Tes abstract reasoning dan kepribadian, dikerjakan maks 10 hari setelah email masuk.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes IELTS untuk kandidat terpilih",
+                    "needs": "Untuk Indonesia, tes IELTS diatur dan dibayar Manaaki. Siapkan paspor yang berlaku.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara online",
+                    "needs": "Dua pewawancara, sekitar 40 menit, 6 pertanyaan: program pilihan, kontribusi untuk Indonesia, skenario tantangan, dan ketangguhan (siapkan contoh dengan metode C-A-R). Bawa bukti sudah atau hampir mendapat pembimbing S3.",
+                    "example": null,
+                    "timing": "Biasanya Mei-Juli",
+                    "source_url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman preferred candidate",
+                    "needs": "Kandidat terpilih lalu mendaftar ke program pilihan dan mengurus visa pelajar.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Transkrip nilai dengan skala nilai",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/how-to-apply-for-a-scholarship/",
+                    "source_quote": "Applicants for a Manaaki Scholarship are required to upload a copy of the academic transcript for your qualification, including the Grading Scale."
+                },
+                {
+                    "name": "Terjemahan transkrip dan ijazah yang terverifikasi",
+                    "detail": "Diminta bila kamu masuk shortlist.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/how-to-apply-for-a-scholarship/",
+                    "source_quote": "If you are shortlisted, you will be asked to provide verified English-translated copies of the academic transcripts and completion certificates."
+                },
+                {
+                    "name": "Paspor yang berlaku",
+                    "detail": "Untuk tes IELTS bila masuk shortlist.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "source_quote": "All IELTS applications must include a digital colour copy of your passport."
+                },
+                {
+                    "name": "Skor tes bahasa Inggris",
+                    "detail": "Hanya untuk kandidat shortlist; skor 12 bulan terakhir bisa dipakai.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "source_quote": "Only shortlisted applicants need English language test scores"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Manaaki: Scholarships for international tertiary students",
+                    "url": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+                    "note": "Portal putaran 2027 buka 1 Mar 2027, tutup 31 Mar 2027."
+                },
+                {
+                    "label": "Manaaki: Check eligible countries",
+                    "url": "https://www.nzscholarships.govt.nz/check-eligible-countries/",
+                    "note": "Indonesia: Postgraduate Certificate/Diploma, Master, PhD."
+                },
+                {
+                    "label": "Manaaki: Check eligibility criteria",
+                    "url": "https://www.nzscholarships.govt.nz/check-eligibility-criteria/",
+                    "note": "Usia, pengalaman kerja, domisili, bahasa Inggris."
+                },
+                {
+                    "label": "Manaaki: How we select scholars",
+                    "url": "https://www.nzscholarships.govt.nz/6-how-we-select-scholars/",
+                    "note": "Psikometri, penilaian, IELTS, wawancara Mei-Juli."
+                },
+                {
+                    "label": "Manaaki: Get ready to start your scholarship",
+                    "url": "https://www.nzscholarships.govt.nz/scholars-get-ready-to-start-your-scholarship/",
+                    "note": "Cakupan dana beasiswa penuh."
+                },
+                {
+                    "label": "Manaaki: Research available courses",
+                    "url": "https://www.nzscholarships.govt.nz/research-available-courses/",
+                    "note": "8 universitas dan 2 politeknik yang disetujui."
+                }
+            ],
+            "dates": {
+                "opening_date": "2027-03-01",
+                "closing_date": "2027-03-31"
+            },
+            "qc": "Sumber resmi nzscholarships.govt.nz. Untuk Indonesia hanya pascasarjana (S1 hanya Timor-Leste). Usia minimal 18, tanpa batas atas (diutamakan di bawah 40), jadi usia maksimal dikosongkan. Skor bahasa adalah panduan umum pascasarjana (IELTS 6,5, TOEFL iBT 90), syarat pasti ikut kampus. QC 5 fakta (portal 1-31 Mar 2027; 1 tahun kerja; psikometri 10 hari; wawancara 40 menit; IELTS dibayar untuk Indonesia) cocok."
         }
     ]
 }

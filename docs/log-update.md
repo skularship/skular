@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.27.4 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 5: 4 program baru dari sumber resmi (DAAD EPOS S2, DAAD Research Grants doktor di Jerman, Manaaki New Zealand Scholarship S2/S3), lengkap dengan syarat, tahapan, berkas berkutipan, dan dana
+  - Goal/Value: moat data; pilihan Jerman dan Selandia Baru langsung punya langkah Daftar yang benar
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
 ## V2.27.3 (2026-12-10)
 - [Insting Farhan] Gelombang 2 batch 4: 4 program baru dari sumber resmi (TaiwanICDF Higher Education Scholarship S2/S3, Knight-Hennessy Scholars S2/S3), lengkap dengan syarat, tahapan, berkas berkutipan, dana, dan jadwal siklus ini
   - Goal/Value: moat data; makin banyak program luar negeri yang langkah Daftarnya benar
