@@ -82,7 +82,7 @@
                     </div>
                 @endif
             @elseif ($can_match)
-                <p class="text-sm text-zinc-700">{{ __('Beasiswa ini di luar jenjangmu.') }}</p>
+                <p class="text-sm text-zinc-700">{{ $out_of_scope_reason ?? __('Beasiswa ini di luar jenjangmu.') }}</p>
                 <a href="{{ route('scholarships.index', ['cocokkan' => 1]) }}#rekomendasi" wire:navigate class="mt-2 inline-block font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-test="sheet-find-better">{{ __('Carikan yang lebih cocok') }}</a>
             @else
                 <p class="text-sm text-zinc-700">{{ __('Lengkapi Profil Diri dulu biar kecocokanmu bisa dicek.') }}</p>

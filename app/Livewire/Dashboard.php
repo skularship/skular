@@ -103,6 +103,9 @@ class Dashboard extends Component
         $scholarship = $primary?->scholarship;
         $index = $primary === null ? 0 : (int) $queue->search(fn ($application): bool => $application->id === $primary->id);
 
+        $profile = $scholarship !== null && $user->hasCompletedProfile() ? UserProfileData::fromUser($user->loadMissing('cluster')) : null;
+        $match = $profile !== null ? $matching->matchOne($profile, $scholarship) : null;
+
         return view('livewire.dashboard', [
             'user' => $user,
             'journey' => $snapshot,
@@ -118,9 +121,8 @@ class Dashboard extends Component
             'analysis_pending' => $scholarship !== null && app(ScholarshipAnalysisServiceInterface::class)->isPending($scholarship),
             // Langkah v2 "Cek Kecocokan": rule-based match of the shown scholarship (no AI), shown in its step sheet.
             'can_match' => $user->hasCompletedProfile(),
-            'match' => $scholarship !== null && $user->hasCompletedProfile()
-                ? $matching->matchOne(UserProfileData::fromUser($user->loadMissing('cluster')), $scholarship)
-                : null,
+            'match' => $match,
+            'out_of_scope_reason' => $profile !== null && $match === null ? $matching->outOfScopeReason($profile, $scholarship) : null,
             // Feedback T1 (2026-12-08): the mentee's "Jelas / Bingung" per step of the shown scholarship.
             'step_verdicts' => $primary === null ? [] : app(StepFeedbackServiceInterface::class)->verdictsFor($user, $primary->id),
             // Each written stage under the Daftar step it belongs to (a selection test after submitting joins "lainnya").
