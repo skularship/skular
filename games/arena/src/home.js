@@ -2,13 +2,14 @@
 // profil kiri atas, Emas + Diamond kanan atas, menu kiri, hero 3D di tengah, riwayat battle kanan,
 // bar bawah (Persiapan, Hero, Koleksi, Inventori) + Mode + MAIN. Juga layar hasil dengan rincian hadiah.
 import { G } from './game.js';
-import { HEROES, EMBLEMS, HERO_IDS, SPELLS, SPELL_OF, EMBLEM_OF, ITEMS, itemDesc } from './config.js';
+import { W } from './world.js';
+import { HEROES, EMBLEMS, HERO_IDS, SPELLS, SPELL_OF, EMBLEM_OF, ITEMS, itemDesc, ARENA_EVENT } from './config.js';
 import { icon } from './icons.js';
 import { pickQuiz } from './quiz.js';
 import { PORT, H, show, openSettings } from './hud.js';
 import { S, setSetting } from './settings.js';
 import { renderShop, renderEvent, renderKoleksi, setShopTab } from './shopui.js';
-import { effectOn, emblemLv, loginState, passXpFromMatch, ownsHero, equippedSkin, equipSkin, SKINS, ownsSkin, skinBadge } from './economy.js';
+import { effectOn, emblemLv, loginState, passXpFromMatch, ownsHero, equippedSkin, equippedSkinId, equipSkin, SKINS, ownsSkin, skinBadge, eventOn, eventDaysLeft } from './economy.js';
 import { MODES, matchSetup, rankInfo, applyRanked, quests, questReady, claimQuest, afterMatch, arcadeToday, customCfg, CUSTOM_OPTS, MASTERY_T, MASTERY, masteryLv } from './modes.js';
 import { PR, saveProfile, DIFF, expNeed, learnStreak, noteCorrect, rating, awardMatch, STREAK_DAYS, DAILY_KOIN_CAP } from './profile.js';
 import { setShowHero, dragShow, setShowFrame } from './showcase.js';
@@ -111,11 +112,11 @@ let prepTab = 'hero', prevH = null;
 function openPrep() { prevH = PR.hero; prepTab = 'hero'; setShowFrame('prep'); $('#prepRoom').classList.add('on'); $('#lobby').classList.add('prep-on'); renderPrep(); }
 function closePrep() { prevH = null; setShowFrame('home'); $('#prepRoom').classList.remove('on'); $('#lobby').classList.remove('prep-on'); refreshHome(); }
 function renderPrep() {
-  const R = $('#prepRoom'), h = prevH || PR.hero, X = HEROES[h], own = PR.owned.includes(h), ms = matchSetup(PR.mode || 'klasik', S.diff), md = MODES.find(m => m.id === (PR.mode || 'klasik'));
+  const R = $('#prepRoom'), h = prevH || PR.hero, X = HEROES[h], own = ownsHero(h), ms = matchSetup(PR.mode || 'klasik', S.diff), md = MODES.find(m => m.id === (PR.mode || 'klasik'));
   const emA = PR.emblem || EMBLEM_OF[X.role] || 'pejuang', spA = PR.spell || SPELL_OF(X.role, X.lane), sv = own ? equippedSkin(h).v : 0;
   setShowHero(h, sv);
   const skTier = ['biasa', 'elit', 'spesial', 'premium'];
-  const grid = HIDS.map(k => { const o = PR.owned.includes(k), v = o ? equippedSkin(k).v : 0; return `<button class="pr-h ${k === h ? 'on' : ''} ${o ? '' : 'lock'}" data-h="${k}" style="--hc:${HEROES[k].col || '#3a5a9a'}"><img src="${PORT[k + v]}" alt="">${v ? skinBadge(skTier[v]) : ''}<span><b>${HEROES[k].n}</b><small>${ROLE[HEROES[k].role] || HEROES[k].role}</small></span></button>`; }).join('');
+  const grid = HIDS.map(k => { const o = ownsHero(k), v = o ? equippedSkin(k).v : 0; return `<button class="pr-h ${k === h ? 'on' : ''} ${o ? '' : 'lock'}" data-h="${k}" style="--hc:${HEROES[k].col || '#3a5a9a'}"><img src="${PORT[k + v]}" alt="">${v ? skinBadge(skTier[v]) : ''}<span><b>${HEROES[k].n}</b><small>${ROLE[HEROES[k].role] || HEROES[k].role}</small></span></button>`; }).join('');
   const tabs = [['hero', 'Hero'], ['em', 'Emblem'], ['sp', 'Spell'], ['it', 'Item']].map(([k, n]) => `<button class="pr-t ${prepTab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
   let body = '';
   if (prepTab === 'hero') body = `<div class="pr-grid">${grid}</div>`;
@@ -130,7 +131,7 @@ function renderPrep() {
         <div class="pr-sk">${X.sk.map((k, i) => `<span title="${k.n}: ${(k.d || '').replace(/"/g, "'")}"><img src="${icon(k.ic || 'orb', 48)}"><em>${k.ult ? 'U' : i + 1}</em></span>`).join('')}<span class="pr-sum" title="Emblem"><img src="${icon(EMBLEMS[emA].ic, 48)}"></span><span class="pr-sum" title="Spell"><img src="${icon(SPELLS[spA].ic, 48)}"></span></div></div></div>
     <div class="pr-side"><div class="pr-tabs">${tabs}</div><div class="pr-pane">${body}</div>
       ${own ? `<button class="pr-go" id="prGo"><i class="shine"></i><b>MULAI BATTLE</b><small>${ms.rules && ms.rules.randomHero ? 'Hero acak di mode ini' : X.n + ' · ' + (md ? md.n : 'Klasik')}</small></button>` : `<button class="pr-go buy" id="prBuy"><b>BELI ${X.n.toUpperCase()}</b><small>Buka di Toko</small></button>`}</div></div>`;
-  R.querySelectorAll('.pr-h').forEach(b => b.onclick = () => { SFX('click'); const k = b.dataset.h; prevH = k; if (PR.owned.includes(k)) { PR.hero = k; saveProfile(); } renderPrep(); });
+  R.querySelectorAll('.pr-h').forEach(b => b.onclick = () => { SFX('click'); const k = b.dataset.h; prevH = k; if (ownsHero(k)) { PR.hero = k; saveProfile(); } renderPrep(); });
   R.querySelectorAll('.pr-skin').forEach(b => b.onclick = () => { SFX('click'); equipSkin(h, b.dataset.skin || null); renderPrep(); });
   R.querySelectorAll('.pr-t').forEach(b => b.onclick = () => { SFX('click'); prepTab = b.dataset.t; renderPrep(); });
   R.querySelectorAll('[data-em]').forEach(b => b.onclick = () => { SFX('click'); PR.emblem = b.dataset.em || null; saveProfile(); renderPrep(); });
@@ -141,9 +142,13 @@ function renderPrep() {
   if ($('#prGo')) $('#prGo').onclick = () => { closePrep(); onPlay(PR.hero); };
   const on = R.querySelector('.pr-h.on'); if (on && prepTab === 'hero') on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
-function pickHero(h) { if (!PR.owned.includes(h)) { hToast(`${HEROES[h].n} belum dimiliki. Buka Toko untuk membeli.`); setShopTab('hero'); openPanel('toko'); return; } PR.hero = h; saveProfile(); refreshHome(); }
+function pickHero(h) { if (!ownsHero(h)) { hToast(`${HEROES[h].n} belum dimiliki. Buka Toko untuk membeli.`); setShopTab('hero'); openPanel('toko'); return; } PR.hero = h; saveProfile(); refreshHome(); }
 export function refreshHome() {
   if (!HIDS.includes(PR.hero)) PR.hero = 'sentra';
+  if (eventOn() && PR.evSeen !== ARENA_EVENT.id) {
+    PR.evSeen = ARENA_EVENT.id; PR.mode = ARENA_EVENT.mode; saveProfile();
+    hToast(`Event ${ARENA_EVENT.n}: semua hero, skin, dan emblem terbuka sampai ${eventDaysLeft()} hari lagi. Coba mode Fun!`);
+  }
   const Hh = HEROES[PR.hero];
   { const F = effectOn('frame'); $('#hmAv').style.borderColor = F ? F.col : ''; $('#hmAv').style.boxShadow = F ? `0 0 10px ${F.col}` : ''; }
   document.querySelector('[data-p=event]').classList.toggle('dot', loginState().ready);
@@ -164,7 +169,8 @@ export function refreshHome() {
   $('#hmRank').innerHTML = `<i class="rb t${Math.min(RK.t, 8)}">${RK.t}</i><span>${RK.n}</span><em>★${RK.st}${RK.t >= 10 ? '' : '/' + RK.need}</em>`;
   { const mp = (PR.mast || {})[PR.hero] || 0, ml = masteryLv(mp); $('#hmMast').textContent = `Mastery ${ml} · ${MASTERY_T[ml - 1]}`; }
   { const Q = quests(), all = [...Q.daily], done = all.filter(x => x.p >= x.g).length, ready = [...Q.daily, ...Q.weekly].filter(x => x.p >= x.g && !x.got).length, L = loginState(), chest = 3 - (PR.bchest || 0), A = arcadeToday();
-    $('#hmToday').innerHTML = `<h3>Hari Ini</h3>
+    $('#hmToday').innerHTML = `<h3>Hari Ini</h3>${eventOn() ? `
+      <button class="td hot ev" data-go="mode"><i class="ti e">★</i><span><b>${ARENA_EVENT.n}</b><small>Semua gratis · ${eventDaysLeft()} hari</small></span><em>Fun</em></button>` : ''}
       <button class="td ${ready ? 'hot' : ''}" data-go="misi"><i class="ti q">✔</i><span><b>Misi harian ${done}/${all.length}</b><u><i style="width:${done / all.length * 100}%"></i></u></span>${ready ? `<em>${ready}</em>` : ''}</button>
       <button class="td ${L.ready ? 'hot' : ''}" data-go="event"><i class="ti g">🎁</i><span><b>${L.ready ? 'Hadiah harian siap' : 'Hadiah harian diambil'}</b><small>Hari ${Math.min(L.day + (L.ready ? 1 : 0), 7)} dari 7</small></span>${L.ready ? '<em>!</em>' : ''}</button>
       <button class="td" data-go="mode"><i class="ti c">◆</i><span><b>Peti Battle</b><small>${chest} match lagi</small></span></button>
@@ -177,7 +183,7 @@ function openPanel(p) { panel = p; $('#hmPanel').classList.add('on'); renderPane
 function closePanel() { panel = null; $('#hmPanel').classList.remove('on'); quizState = null; refreshHome(); }
 let shopTab = 'hero', quizState = null;
 const TITLES = { toko: 'TOKO', misi: 'MISI', event: 'EVENT · HADIAH · PASS', stat: 'STATISTIK', persiapan: 'PERSIAPAN', hero: 'HERO', koleksi: 'KOLEKSI', inventori: 'INVENTORI', mode: 'PILIH MODE', nama: 'PROFIL' };
-const price = it => it.have || PR.owned.includes(it.id) || PR.skins.includes(it.id) ? '<span class="own">Dimiliki</span>'
+const price = it => it.have || ownsHero(it.id) || ownsSkin(it.id) ? '<span class="own">Dimiliki</span>'
   : `${it.koin ? `<span>${IC.koin}${fmtN(it.koin)}</span>` : ''}<span>${IC.ber}${fmtN(it.ber)}</span>`;
 function card(it, img) {
   return `<div class="tk ${it.soon ? 'soon' : ''}" data-id="${it.id}">${img ? `<img src="${img}" alt="">` : `<div class="tk-sil">?</div>`}${it.soon ? '<em>Segera hadir</em>' : ''}${it.bonus ? `<i class="bn">${it.bonus}</i>` : ''}<b>${it.n}</b><small>${it.role || ''}</small><div class="pr">${price(it)}</div></div>`;
@@ -220,7 +226,7 @@ function renderPanel() {
       <p class="hm-note">Emas didapat tiap battle (menang 120, kalah 60, plus performa dan soal benar, dikali kesulitan; batas ${fmtN(DAILY_KOIN_CAP)} per hari). Diamond jarang: menang pertama hari ini +2, MVP di Sulit/Mustahil +3, streak belajar 7 hari +10.</p>`;
   } else if (panel === 'mode') {
     const top = PR.tier || 7, cur = PR.mode || 'klasik', RK = rankInfo(), A = arcadeToday(), C = customCfg();
-    const cards = `<div class="mc-row">${MODES.map(m => `<button class="mc ${cur === m.id ? 'on' : ''}" data-m="${m.id}" style="--mc:${m.c}">${modeArt(m.id)}<b>${m.n}</b><small>${m.id === 'arcade' ? A.n : m.id === 'ranked' ? RK.n : ''}</small></button>`).join('')}</div><p class="hm-note">${MODES.find(m => m.id === cur).d}</p>`;
+    const cards = `<div class="mc-row">${MODES.map(m => `<button class="mc ${cur === m.id ? 'on' : ''}" data-m="${m.id}" style="--mc:${m.c}">${modeArt(m.id)}<b>${m.n}</b><small>${m.id === 'arcade' ? A.n : m.id === 'ranked' ? RK.n : ''}</small>${eventOn() && m.id === ARENA_EVENT.mode ? '<em class="mc-tag">Disarankan</em>' : ''}</button>`).join('')}</div><p class="hm-note">${MODES.find(m => m.id === cur).d}</p>`;
     let body = '';
     if (cur === 'ranked') {
       const pips = RK.t >= 10 ? `<b class="rk-st">★ ${RK.st}</b>` : `<span class="rk-pips">${Array.from({ length: RK.need }, (_, i) => `<i class="${i < RK.st ? 'f' : ''}">★</i>`).join('')}</span>`;
@@ -264,6 +270,18 @@ function renderMiniQuiz(el) {
 }
 
 // ---------- layar hasil ----------
+// Saran setelah battle (v0.14): naikkan tingkat bot kalau makin jago, dan grafik lebih HD kalau HP-nya kuat
+// (match berjalan stabil 60fps tanpa penurunan otomatis). Kelancaran tetap nomor satu, jadi saran grafik hanya satu
+// tingkat di atas yang sekarang, dan penurunan otomatis tetap menjaga game kalau ternyata berat.
+const QUAL = ['ringan', 'hemat', 'seimbang', 'tinggi'], QUAL_N = { ringan: 'Sangat ringan', hemat: 'Hemat', seimbang: 'Seimbang', tinggi: 'Tinggi' };
+function resultTips(win, mode, streak) {
+  const out = [], top = PR.tier || 7, nd = S.diff + 1;
+  if (win && (mode === 'klasik' || mode === 'komando') && nd <= top && DIFF[nd] && (streak >= 2 || (G.player && G.player.k >= 8))) out.push({ k: 'diff', v: nd, t: `Kamu makin jago! Naikkan bot ke ${DIFF[nd].n}?` });
+  const P = W.perf, qi = QUAL.indexOf(S.quality);
+  if (qi >= 0 && qi < QUAL.length - 1 && P.all >= 60 && P.good / P.all >= 0.97 && !P.drops) out.push({ k: 'quality', v: QUAL[qi + 1], t: `Game-mu lancar 60fps. Coba grafik ${QUAL_N[QUAL[qi + 1]]} biar lebih HD?` });
+  return out;
+}
+
 export function showResult(onHome, onAgain) {
   const P = G.player, win = G.winner === 0, heroes = G.heroes;
   const rates = new Map(heroes.map(h => [h, rating(h, heroes, h.team === G.winner)]));
@@ -288,11 +306,13 @@ export function showResult(onHome, onAgain) {
     <div class="rs-gain">${lines}<div class="ln tot"><span>Total Emas</span><b>+<i id="rsK">0</i> ${IC.koin}</b></div>${blines}<div class="ln exp"><span>EXP akun +${aw.exp}${aw.up ? ` · NAIK LEVEL ${PR.lv}!` : ''}</span><u><i style="width:${Math.min(100, PR.exp / expNeed(PR.lv) * 100)}%"></i></u></div>
     ${loop}<div class="ln dim"><span>Saldo</span><b>${IC.koin}${fmtN(aw.total.koin)} ${IC.ber}${fmtN(aw.total.berlian)}</b></div></div></div>
   <div class="rs-body hide" id="rsS"><div class="sbw"><table class="sb blue"><tr><th colspan=3>TIM BIRU · ${G.score[0]}</th></tr>${heroes.filter(h => h.team === 0).map(row).join('')}</table><table class="sb red"><tr><th colspan=3>TIM MERAH · ${G.score[1]}</th></tr>${heroes.filter(h => h.team === 1).map(row).join('')}</table></div></div>
-  <div class="rs-btn"><button class="hm-btn2" id="rsHome">HOME</button><button class="play" id="againBtn">MAIN LAGI<small>${am.chestLeft === 1 ? 'Peti Battle di match berikutnya!' : mode === 'ranked' ? 'Kejar bintang berikutnya' : 'Lanjutkan streak'}</small></button></div>`;
+  ${(() => { const T = resultTips(win, mode, am.streak); return T.length ? `<div class="rs-tips">${T.map(t => `<button class="rs-tip" data-tip="${t.k}" data-v="${t.v}"><span>${t.t}</span><b>Ya</b></button>`).join('')}</div>` : ''; })()}
+  <div class="rs-btn"><button class="hm-btn2" id="rsHome">BERANDA</button><button class="play" id="againBtn">MAIN LAGI<small>${am.chestLeft === 1 ? 'Peti Battle di match berikutnya!' : mode === 'ranked' ? 'Kejar bintang berikutnya' : 'Lanjutkan streak'}</small></button></div>`;
   show('result');
   document.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-rt]').forEach(x => x.classList.toggle('on', x === b)); $('#rsH').classList.toggle('hide', b.dataset.rt !== 'h'); $('#rsS').classList.toggle('hide', b.dataset.rt !== 's'); });
   $('#rsHome').onclick = () => { refreshHome(); onHome(); };
   $('#againBtn').onclick = () => onAgain(P.hid);
+  document.querySelectorAll('.rs-tip').forEach(b => b.onclick = () => { SFX('click'); setSetting(b.dataset.tip, b.dataset.tip === 'diff' ? +b.dataset.v : b.dataset.v); b.disabled = true; b.classList.add('done'); b.querySelector('b').textContent = 'Siap ✓'; });
   // angka berjalan baris demi baris
   const els = [...document.querySelectorAll('.rs-gain .ln b[data-n]')]; let i = 0;
   const step = () => {

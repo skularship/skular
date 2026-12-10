@@ -1,5 +1,5 @@
-// Profil pemain: Emas, Diamond, level akun, riwayat battle, misi belajar. Disimpan di perangkat (localStorage).
-// Nanti dipindah ke server saat online. Rumus hadiah mengikuti RANCANGAN-v06.md bagian 5.
+// Profil pemain: Emas, Diamond, level akun, riwayat battle, misi belajar. Disimpan di perangkat (localStorage)
+// dan, di dalam Skular, di server per akun (cloud.js). Rumus hadiah mengikuti RANCANGAN-v06.md bagian 5.
 const STORE = 'skular.profile';
 import { reportMatch } from './wallet.js';
 import { DIFFS, TIER_OPEN, TIER_MAX } from './config.js';
@@ -35,12 +35,23 @@ function fresh() {
   return { name: 'Pejuang Skular', lv: 1, exp: 0, koin: 0, berlian: 0, owned: [...FREE_HEROES], skins: [], emblem: null, tier: TIER_OPEN, chClear: {}, hero: 'sentra',
     history: [], stats: { matches: 0, wins: 0, mvp: 0 }, daily: { date: today(), koin: 0, firstWin: false }, learn: { last: null, streak: 0, claimed: 0, correct: 0 } };
 }
+function normalize(s) { const f = fresh(); s.owned = [...new Set([...(s.owned || []), ...FREE_HEROES])]; return { ...f, ...s, stats: { ...f.stats, ...s.stats }, daily: { ...f.daily, ...s.daily }, learn: { ...f.learn, ...s.learn } }; }
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) { const f = fresh(); s.owned = [...new Set([...(s.owned || []), ...FREE_HEROES])]; return { ...f, ...s, stats: { ...f.stats, ...s.stats }, daily: { ...f.daily, ...s.daily }, learn: { ...f.learn, ...s.learn } }; } } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) return normalize(s); } catch (e) {}
   return fresh();
 }
 export const PR = load();
-export function saveProfile() { try { localStorage.setItem(STORE, JSON.stringify(PR)); } catch (e) {} }
+// Save game per akun (v0.14): cloud.js memasang hook ini supaya tiap simpan juga dikirim ke server Skular.
+let saveHook = null;
+export const setSaveHook = fn => { saveHook = fn; };
+export function saveProfile() { PR.savedAt = Date.now(); try { localStorage.setItem(STORE, JSON.stringify(PR)); } catch (e) {} if (saveHook) saveHook(); }
+// Ganti isi profil dengan simpanan server (tanpa menyentuh Diamond, yang selalu dari dompet server).
+export function adoptProfile(s) {
+  const n = normalize({ ...s }); delete n.berlian;
+  for (const k of Object.keys(PR)) if (k !== 'berlian' && !(k in n)) delete PR[k];
+  Object.assign(PR, n);
+  try { localStorage.setItem(STORE, JSON.stringify(PR)); } catch (e) {}
+}
 export const expNeed = lv => 200 + lv * 60;
 function rollDay() { if (PR.daily.date !== today()) PR.daily = { date: today(), koin: 0, firstWin: false }; }
 
