@@ -2,16 +2,59 @@
      Desktop: Monday-Sunday grid, each day lists the scholarships that open (green) or close (red) that day.
      Phones: the same grid with dots only (light), tap a day to jump to it in the agenda below.
      Under the grid: "Biasanya buka bulan ini" (estimate) and the agenda. --}}
-<div class="mx-auto flex w-full max-w-5xl flex-col gap-5">
-    <a href="{{ route('scholarships.index') }}" wire:navigate class="inline-flex min-h-7 w-fit items-center gap-1.5 font-display text-sm font-extrabold text-brand-teal-deep hover:underline" data-sfx="back">
-        <x-icons.app-icon name="arrow-left" class="size-4" />{{ __('Kembali ke Beasiswa') }}
-    </a>
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-5" x-data="{ filters: false }">
+    {{-- Revisi 2026-12-10 (Farhan): the same Daftar / Kalender switch and the same filters as the Beasiswa list. --}}
+    <header class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h1 class="text-[1.75rem] leading-tight font-black text-brand-ink sm:text-[2rem]">{{ __('Beasiswa') }}</h1>
+            <x-scholarship.view-switch current="calendar" :list-url="$list_url" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" data-test="calendar-filters">
+            <label class="relative min-w-0 flex-1 max-sm:basis-full">
+                <span class="sr-only">{{ __('Cari beasiswa') }}</span>
+                <x-icons.app-icon name="magnifying-glass" class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-zinc-400" />
+                <input type="search" wire:model.live.debounce.300ms="search" placeholder="{{ __('Cari beasiswa') }}" class="sk-field block h-12 w-full rounded-full ps-11 pe-4" data-test="calendar-search">
+            </label>
+            <button
+                type="button"
+                x-on:click="filters = ! filters"
+                x-bind:aria-expanded="filters ? 'true' : 'false'"
+                @class([
+                    'relative flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-4 font-display text-sm font-extrabold transition',
+                    'border-brand-teal bg-brand-teal-soft text-brand-teal-deep' => $filter_count > 0,
+                    'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $filter_count === 0,
+                ])
+                data-sfx="select"
+                data-test="calendar-filter-toggle"
+            >
+                <x-icons.app-icon name="adjustments-horizontal" class="size-5" />{{ __('Filter') }}
+                @if ($filter_count > 0)
+                    <span class="num grid size-5 place-items-center rounded-full bg-brand-teal text-[0.6875rem] text-white">{{ $filter_count }}</span>
+                @endif
+            </button>
+            <label class="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-brand-line bg-white px-4 font-display text-sm font-extrabold text-brand-ink has-[:checked]:border-brand-teal has-[:checked]:bg-brand-teal-soft">
+                <input type="checkbox" wire:model.live="only_mine" class="size-4 rounded border-zinc-300 text-brand-teal focus:ring-brand-teal" data-test="calendar-only-mine">
+                {{ __('Pilihanku saja') }}
+            </label>
+        </div>
+
+        <div x-show="filters" x-cloak x-transition.opacity class="sk-card border-2 border-brand-line bg-white p-4 sm:p-5" data-test="calendar-filter-panel">
+            @include('livewire.scholarships.partials.filter-fields')
+            <div class="mt-5 flex gap-2">
+                @if ($filter_count > 0 || filled($search))
+                    <x-actions.button type="button" variant="outline" icon="x-mark" wire:click="resetFilters" class="flex-1 justify-center sm:flex-none" data-test="calendar-clear-filters">{{ __('Hapus filter') }}</x-actions.button>
+                @endif
+                <x-actions.button type="button" x-on:click="filters = false" class="flex-1 justify-center sm:flex-none">{{ __('Lihat kalender') }}</x-actions.button>
+            </div>
+        </div>
+    </header>
 
     <section class="sk-card border-2 border-brand-line bg-white p-3 sm:p-5" data-test="calendar-months">
         {{-- Header like a wall calendar: month name, arrows, "Hari ini". --}}
         <div class="flex items-center justify-between gap-2" data-test="calendar-year">
             <div class="min-w-0">
-                <h1 class="truncate font-display text-xl font-black text-brand-ink sm:text-2xl" data-test="calendar-title">{{ $calendar['label'] }}</h1>
+                <h2 class="truncate font-display text-xl font-black text-brand-ink sm:text-2xl" data-test="calendar-title">{{ $calendar['label'] }}</h2>
                 <p class="text-xs text-zinc-500">{{ __('Kalender Beasiswa') }} · <span class="num">{{ __(':n beasiswa buka di bulan ini', ['n' => $calendar['open_now']]) }}</span></p>
             </div>
             <div class="flex shrink-0 items-center gap-1.5">
