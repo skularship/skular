@@ -88,6 +88,9 @@ function frame(now) {
   lastDraw = now;
   let dt = Math.min(0.1, (now - last) / 1000); last = now;
   frames.push(dt); if (frames.length > 120) frames.shift();
+  // Anti gepeng (revisi 2026-12-10): beberapa HP mengirim resize sebelum layar penuh/putar selesai, jadi ukuran
+  // dicek tiap frame dan kanvas disesuaikan begitu berubah.
+  if (innerWidth !== seenW || innerHeight !== seenH) { seenW = innerWidth; seenH = innerHeight; resize(); resizeOverlay(); }
   if (!running) { if (lobbyEl.classList.contains('on')) renderShowcase(dt); else renderFrame(); return; }
   pollInput();
   // soal terbuka: game tetap jalan sangat lambat (15%), atau berhenti kalau opsi dimatikan
@@ -108,7 +111,8 @@ function frame(now) {
 }
 W.onFxLow = () => setFxScale(0.6); // langkah hemat: kurangi partikel sebelum mematikan bayangan
 requestAnimationFrame(frame);
-addEventListener('resize', () => { resize(); resizeOverlay(); });
+let seenW = innerWidth, seenH = innerHeight;
+addEventListener('resize', () => { seenW = innerWidth; seenH = innerHeight; resize(); resizeOverlay(); });
 
 // Hook QC
 window.__t = {

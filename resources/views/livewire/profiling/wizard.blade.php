@@ -14,7 +14,7 @@
              Profil Diri settings chrome (title, Pengaturan Akun, tabs) that pushed the first question below the fold. --}}
         <header class="print:hidden" data-test="profiling-onboarding-header">
             <h1 class="text-2xl font-extrabold text-zinc-900 sm:text-3xl">{{ __('Cari beasiswa yang cocok buatmu') }}</h1>
-            <p class="mt-1 text-sm text-zinc-500">{{ __('Jawab 9 pertanyaan singkat dulu, ya.') }}</p>
+            <p class="mt-1 text-sm text-zinc-500">{{ __('Jawab 8 pertanyaan singkat dulu, ya.') }}</p>
         </header>
     @else
         @include('livewire.profiling.partials.header-tabs', ['activeTab' => $tab])
@@ -101,7 +101,6 @@
                             [__('Skor tes bahasa'), $profile->language_score, 'gpa'],
                             [__('Target jenjang'), $profile->desired_level?->label(), 'desired_level'],
                             [__('Tujuan studi'), $profile->desired_location?->label(), 'desired_location'],
-                            [__('Bidang studi'), $profile->cluster?->label, 'cluster'],
                             [__('Kampus & jurusan'), collect([$profile->campus_name, $profile->major])->filter()->implode(' · ') ?: $profile->study_field?->getLabel(), 'study_field'],
                             [__('SKTM / KIS'), $profile->has_sktm === null ? null : ($profile->has_sktm ? __('Punya') : __('Belum ada')), 'has_sktm'],
                             [__('Nomor telepon'), $profile->phone, 'phone'],
@@ -413,6 +412,27 @@
                             this.next();
                         }
                     }, 420);
+                },
+                {{-- Revisi 2026-12-10 (Farhan "auto next setelah menjawab"): a settled wheel on the level step moves on
+                     once nothing else is missing (a graduate still picks the year); another touch cancels it. --}}
+                wheelSettled() {
+                    if (this.currentKey !== 'level' || this.isLast) {
+                        return;
+                    }
+
+                    if ((this.isSchool && ! this.answers.school_grade) || (this.isGraduated && ! this.answers.graduation_year)) {
+                        return;
+                    }
+
+                    const from = this.step;
+
+                    clearTimeout(this.advanceTimer);
+                    this.advanceTimer = setTimeout(() => {
+                        if (this.step === from && ! this.submitting && ! this.composing && ! this.validateStep('level')) {
+                            window.skularSfx?.play('next');
+                            this.next();
+                        }
+                    }, 1100);
                 },
                 bump(key, delta) {
                     const current = Number(this.answers[key]);
@@ -734,39 +754,37 @@
                         @endforeach
                     </div>
 
-                    {{-- Revisi 2026-12-07: current semester, only for a mentee in college (some scholarships limit it). Keputusan
-                         Farhan 2026-12-08: asked right on the level step, semester 1 answers the rapor instead of an IPK. --}}
-                    <div class="mt-5 flex items-center justify-center gap-3" x-show="isCollege" x-cloak>
-                        <label for="input-semester" class="font-display text-sm font-bold text-ink">{{ __('Sekarang semester') }}</label>
-                        <select id="input-semester" x-model="answers.semester" class="sk-field h-11 w-36 px-3" data-test="input-semester">
-                            <option value="">{{ __('Sudah lulus') }}</option>
-                            @foreach (range(1, 14) as $semester)
-                                <option value="{{ $semester }}">{{ $semester }}</option>
-                            @endforeach
-                        </select>
-                    </div>
+                    {{-- Follow-ups of the level, as swipeable wheels (revisi 2026-12-10, Farhan "box swipe yang lucu"):
+                         the semester for college (revisi 2026-12-07; semester 1 answers the rapor, keputusan 2026-12-08),
+                         the kelas for school and the graduation year once graduated (revisi 2026-12-10, optional). A
+                         settled wheel moves on by itself (wheelSettled()). --}}
+                    <div class="mt-5 flex flex-wrap items-start justify-center gap-4" x-show="isCollege || isSchool" x-cloak x-on:wheel-settled="wheelSettled()" x-on:pointerdown="clearTimeout(advanceTimer)">
+                        <div class="grid w-40 justify-items-center gap-1.5" x-show="isCollege">
+                            <span class="font-display text-sm font-bold text-ink">{{ __('Sekarang semester') }}</span>
+                            <x-forms.wheel-picker model="answers.semester" id="input-semester" test="input-semester" :label="__('Sekarang semester')"
+                                :options="['' => __('Sudah lulus')] + collect(range(1, 14))->mapWithKeys(fn (int $n): array => [$n => __('Semester :n', ['n' => $n])])->all()" class="w-full" />
+                        </div>
 
-                    {{-- Revisi 2026-12-10: school grade (some scholarships are only for kelas 12), optional. --}}
-                    <div class="mt-5 flex items-center justify-center gap-3" x-show="isSchool" x-cloak>
-                        <label for="input-school-grade" class="font-display text-sm font-bold text-ink">{{ __('Sekarang kelas') }}</label>
-                        <select id="input-school-grade" x-model="answers.school_grade" class="sk-field h-11 w-36 px-3" data-test="input-school-grade">
-                            <option value="">{{ __('Pilih') }}</option>
-                            <template x-for="grade in gradeOptions" :key="grade">
-                                <option :value="grade" x-text="grade" :selected="answers.school_grade === grade"></option>
-                            </template>
-                            <option value="lulus">{{ __('Sudah lulus') }}</option>
-                        </select>
-                    </div>
+                        {{-- The kelas follows the level (SMP 7-9, SMA/SMK 10-12). --}}
+                        <template x-if="isSchool">
+                            <div class="grid w-40 justify-items-center gap-1.5">
+                                <span class="font-display text-sm font-bold text-ink">{{ __('Sekarang kelas') }}</span>
+                                <template x-if="answers.level === 'SMP'">
+                                    <x-forms.wheel-picker model="answers.school_grade" id="input-school-grade" test="input-school-grade" :label="__('Sekarang kelas')"
+                                        :options="['' => __('Pilih'), '7' => __('Kelas 7'), '8' => __('Kelas 8'), '9' => __('Kelas 9'), 'lulus' => __('Sudah lulus')]" class="w-full" />
+                                </template>
+                                <template x-if="answers.level !== 'SMP'">
+                                    <x-forms.wheel-picker model="answers.school_grade" id="input-school-grade" test="input-school-grade" :label="__('Sekarang kelas')"
+                                        :options="['' => __('Pilih'), '10' => __('Kelas 10'), '11' => __('Kelas 11'), '12' => __('Kelas 12'), 'lulus' => __('Sudah lulus')]" class="w-full" />
+                                </template>
+                            </div>
+                        </template>
 
-                    {{-- Revisi 2026-12-10: graduates, for "lulusan maksimal N tahun terakhir", optional. --}}
-                    <div class="mt-3 flex items-center justify-center gap-3" x-show="isGraduated" x-cloak>
-                        <label for="input-graduation-year" class="font-display text-sm font-bold text-ink">{{ __('Lulus tahun') }}</label>
-                        <select id="input-graduation-year" x-model="answers.graduation_year" class="sk-field h-11 w-36 px-3" data-test="input-graduation-year">
-                            <option value="">{{ __('Pilih') }}</option>
-                            @foreach (range((int) now()->year, (int) now()->year - 10) as $year)
-                                <option value="{{ $year }}">{{ $year }}</option>
-                            @endforeach
-                        </select>
+                        <div class="grid w-40 justify-items-center gap-1.5" x-show="isGraduated" x-cloak>
+                            <span class="font-display text-sm font-bold text-ink">{{ __('Lulus tahun') }}</span>
+                            <x-forms.wheel-picker model="answers.graduation_year" id="input-graduation-year" test="input-graduation-year" :label="__('Lulus tahun')"
+                                :options="['' => __('Pilih')] + collect(range((int) now()->year, (int) now()->year - 10))->mapWithKeys(fn (int $year): array => [$year => (string) $year])->all()" class="w-full" />
+                        </div>
                     </div>
 
                     <p id="error-level" class="{{ $errorClass }}" role="alert" x-show="hasError('level')" x-cloak>
@@ -836,10 +854,10 @@
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="gpa" x-show="currentKey === 'gpa'" {!! $stepAttributes !!} @if ($this->activeStep !== 'gpa') x-cloak @endif>
                     <legend class="mb-5 w-full">
                         <div x-show="! usesReport">
-                            @include('livewire.profiling.partials.question', ['key' => 'gpa', 'question' => __('Berapa IPK terakhirmu?'), 'hint' => __('Skala 0-4.'), 'hintId' => 'hint-gpa'])
+                            @include('livewire.profiling.partials.question', ['key' => 'gpa', 'question' => __('Berapa IPK terakhirmu?'), 'hint' => __('Skala 0-4.'), 'hintId' => 'hint-gpa', 'hintOpen' => true])
                         </div>
                         <div x-show="usesReport" x-cloak>
-                            @include('livewire.profiling.partials.question', ['key' => 'report_average', 'question' => __('Berapa rata-rata nilai rapormu?'), 'hint' => __('Skala 0-100, rapor semester terakhir.'), 'hintId' => 'hint-report'])
+                            @include('livewire.profiling.partials.question', ['key' => 'report_average', 'question' => __('Berapa rata-rata nilai rapormu?'), 'hint' => __('Skala 0-100, rapor semester terakhir.'), 'hintId' => 'hint-report', 'hintOpen' => true])
                         </div>
                     </legend>
 
@@ -1032,38 +1050,11 @@
                     </p>
                 </fieldset>
 
-                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="cluster" x-show="currentKey === 'cluster'" {!! $stepAttributes !!} @if ($this->activeStep !== 'cluster') x-cloak @endif>
-                    <legend class="mb-5 w-full">
-                        @include('livewire.profiling.partials.question', ['key' => 'cluster', 'question' => __('Bidang studi apa yang paling bikin kamu tertarik?'), 'hint' => __('Pilih satu rumpun bidang yang paling mendekati jurusan impianmu.')])
-                    </legend>
-
-                    <div role="radiogroup" aria-labelledby="step-heading-cluster" aria-describedby="error-cluster" class="grid gap-3" {!! $groupEvents !!}>
-                        @foreach ($this->clusters as $clusterOption)
-                            <x-forms.selection-card
-                                grouped="single"
-                                model="answers.cluster"
-                                :value="(string) $clusterOption->id"
-                                :title="$clusterOption->label"
-                                :description="$clusterOption->description"
-                                icon="academic-cap"
-                                class="sk-opt-in"
-                                style="--i: {{ $loop->index }}"
-                                data-test="option-cluster-{{ $clusterOption->id }}"
-                            />
-                        @endforeach
-                    </div>
-
-                    <p id="error-cluster" class="{{ $errorClass }}" role="alert" x-show="hasError('cluster')" x-cloak>
-                        <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
-                        <span x-text="fieldErrors.cluster"></span>
-                    </p>
-                </fieldset>
-
                 {{-- Data beasiswa 2026-12-08 (masukan mentee): many scholarships limit the study field, PTN/PTS, the campus or
                      the province. Campus kind + rumpun + province are required (keputusan Farhan 2026-12-08: beasiswa daerah); campus name and major are optional. --}}
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="study_field" x-show="currentKey === 'study_field'" {!! $stepAttributes !!} @if ($this->activeStep !== 'study_field') x-cloak @endif>
                     <legend class="mb-5 w-full">
-                        @include('livewire.profiling.partials.question', ['key' => 'study_field', 'question' => __('Kamu kuliah di mana, jurusan apa?'), 'hint' => __('Belum kuliah? Isi kampus dan jurusan tujuanmu.')])
+                        @include('livewire.profiling.partials.question', ['key' => 'study_field', 'question' => __('Kamu kuliah di mana, jurusan apa?'), 'hint' => __('Belum kuliah? Isi kampus dan jurusan tujuanmu.'), 'hintOpen' => true])
                     </legend>
 
                     <div class="grid gap-4">
@@ -1099,13 +1090,10 @@
                                 <input id="input-major" type="text" maxlength="120" x-model="answers.major" class="sk-field h-12 w-full px-4" placeholder="{{ __('mis. Teknik Sipil') }}" data-test="input-major" />
                             </div>
                             <div>
-                                <label for="input-province" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Provinsi domisili') }}</label>
-                                <select id="input-province" x-model="answers.province" class="sk-field h-12 w-full px-3" data-test="input-province">
-                                    <option value="">{{ __('Pilih provinsi') }}</option>
-                                    @foreach ($this->provinceOptions as $province)
-                                        <option value="{{ $province }}">{{ $province }}</option>
-                                    @endforeach
-                                </select>
+                                <p class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Provinsi domisili') }}</p>
+                                {{-- Revisi 2026-12-10: a swipeable wheel instead of a long dropdown. --}}
+                                <x-forms.wheel-picker model="answers.province" id="input-province" test="input-province" :label="__('Provinsi domisili')"
+                                    :options="['' => __('Pilih provinsi')] + collect($this->provinceOptions)->mapWithKeys(fn (string $province): array => [$province => $province])->all()" />
                             </div>
                         </div>
                     </div>

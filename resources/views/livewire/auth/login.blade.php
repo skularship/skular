@@ -60,7 +60,7 @@
                         <input
                             type="checkbox"
                             name="remember"
-                            @checked(old('remember'))
+                            @checked(old('remember', true))
                             class="size-4 rounded border-zinc-300 accent-zinc-800"
                         />
                         <span class="font-medium text-zinc-700">{{ __('Ingat aku') }}</span>

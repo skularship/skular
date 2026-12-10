@@ -9,6 +9,7 @@ use App\Http\Controllers\BehaviorDurationController;
 use App\Http\Controllers\EventCalendarController;
 use App\Http\Controllers\GameSaveController;
 use App\Http\Controllers\HealthCheckController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IqMaterialPdfController;
 use App\Http\Controllers\OfficialLinkController;
 use App\Http\Controllers\ScholarshipFileController;
@@ -104,7 +105,8 @@ Route::post('email/verify/ganti-email', ChangeUnverifiedEmailController::class)
 
 // Public and mentee pages: show the under construction page while the switch is on.
 Route::middleware($under_construction_middleware)->group(function () {
-    Route::view('/', 'welcome')->name('home');
+    // Revisi 2026-12-10 (Farhan): signed-in visitors go straight to Daftar.
+    Route::get('/', HomeController::class)->name('home');
 
     // Only pages reachable without authenticating are listed. Scholarship and
     // module pages sit behind auth + verified, so crawlers would only see a login

@@ -80,6 +80,20 @@ class Badge extends Component
     }
 
     /**
+     * Claim a reached one-time milestone (revisi 2026-12-10: profiling done before the gift existed).
+     */
+    public function claimWay(string $key): void
+    {
+        $added = app(EffortRewardServiceInterface::class)->claimMilestone($this->user(), $key);
+
+        if ($added > 0) {
+            $this->dispatch('sfx', name: 'unlock');
+            $this->dispatch('wallet-updated');
+            $this->smallWin(__('+:n Diamond, mantap!', ['n' => $added]));
+        }
+    }
+
+    /**
      * A small action reported by the browser (browse | game).
      */
     public function report(string $kind, MissionServiceInterface $missions): void

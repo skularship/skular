@@ -810,6 +810,137 @@
     animation-delay: calc(var(--i, 0) * 50ms);
 }
 
+/* Wheel picker (revisi 2026-12-10, Farhan): a swipeable box for ordered choices; neighbours fan out above and below,
+   smaller and blurrier further away (resources/js/wheel-picker.js, <x-forms.wheel-picker>). */
+.sk-wheel {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+}
+
+.sk-wheel__box {
+    position: relative;
+    width: min(16rem, 100%);
+    height: 12.5rem;
+    overflow: hidden;
+    border-radius: 1.375rem;
+    background: white;
+    box-shadow:
+        0 3px 0 var(--color-brand-line),
+        inset 0 0 0 1px var(--color-brand-line);
+    perspective: 520px;
+    touch-action: none;
+    cursor: grab;
+    outline: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+}
+
+.sk-wheel__box:focus-visible {
+    box-shadow:
+        0 3px 0 var(--color-brand-line),
+        inset 0 0 0 2px var(--color-brand-teal);
+}
+
+.sk-wheel__box.is-dragging {
+    cursor: grabbing;
+}
+
+.sk-wheel__lens {
+    position: absolute;
+    inset: calc(50% - 1.375rem) 0.625rem auto;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+    background: var(--color-brand-teal-soft);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-brand-teal) 45%, transparent);
+}
+
+.sk-wheel__item {
+    position: absolute;
+    inset: calc(50% - 1.375rem) 0 auto;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    color: var(--color-zinc-500);
+    white-space: nowrap;
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+    transition:
+        transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.32s,
+        filter 0.32s,
+        color 0.2s;
+    will-change: transform;
+}
+
+.sk-wheel__item.is-on {
+    color: var(--color-brand-teal-deep);
+}
+
+.sk-wheel__box.is-dragging .sk-wheel__item {
+    transition: none;
+}
+
+.sk-wheel__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--color-zinc-500);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-wheel__hint svg {
+        animation: sk-wheel-hint 1.6s ease-in-out infinite;
+    }
+}
+
+@keyframes sk-wheel-hint {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-wheel__item {
+        transition: none;
+    }
+}
+
+/* Profiling (revisi 2026-12-10, Farhan "fun, cute, ringan di setiap slide"): the Skular avatar hops and tilts each
+   time a question shows (the animation restarts whenever the step becomes visible). */
+@keyframes sk-avatar-hop {
+    0% {
+        transform: translate3d(0, 6px, 0) scale(0.7) rotate(-12deg);
+        opacity: 0;
+    }
+    45% {
+        transform: translate3d(0, -7px, 0) scale(1.08) rotate(6deg);
+        opacity: 1;
+    }
+    70% {
+        transform: translate3d(0, 1px, 0) scale(0.97) rotate(-3deg);
+    }
+    100% {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-avatar-hop {
+        animation: sk-avatar-hop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    }
+}
+
 /* Profiling ulang (revisi 2026-12-10): the arrows turn twice when the panel appears, like a fresh start. */
 .sk-redo-spin svg {
     animation: sk-redo-spin 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s 1 both;
@@ -1499,12 +1630,49 @@
 }
 
 @keyframes sk-cloud-drift {
-    from {
-        transform: translateX(-5%);
+    0% {
+        transform: translate3d(-7%, 0, 0);
     }
-    to {
-        transform: translateX(5%);
+    50% {
+        transform: translate3d(0, -3px, 0);
     }
+    100% {
+        transform: translate3d(7%, 0, 0);
+    }
+}
+
+/* Revisi 2026-12-10 (Farhan "animasi awan bergerak elegan"): besides the layer drift, every cloud breathes on its
+   own (a slow rise and swell, staggered), so the band feels alive. Transform only; off with reduced motion and on
+   weak devices (html[data-lite]). */
+@keyframes sk-cloud-breathe {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -4px, 0) scale(1.035);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-clouds__layer > svg {
+        animation: sk-cloud-breathe 9s ease-in-out infinite;
+        transform-origin: 50% 80%;
+    }
+
+    .sk-clouds__layer > svg:nth-child(2n) {
+        animation-duration: 11s;
+        animation-delay: -3s;
+    }
+
+    .sk-clouds__layer > svg:nth-child(3n) {
+        animation-duration: 13s;
+        animation-delay: -6s;
+    }
+}
+
+html[data-lite] .sk-clouds__layer > svg {
+    animation: none;
 }
 
 @keyframes sk-node-in {
@@ -4556,9 +4724,13 @@ html[data-force-landscape] [data-game-root] {
     inset: auto;
     top: 0;
     left: 0;
+    /* vh/vw first: older phone browsers without dvh/dvw would otherwise drop the size and squash the game. */
+    width: 100vh;
     width: 100dvh;
+    height: 100vw;
     height: 100dvw;
     transform-origin: top left;
+    transform: translateX(100vw) rotate(90deg);
     transform: translateX(100dvw) rotate(90deg);
 }
 html[data-force-landscape] [data-game-root] > iframe {

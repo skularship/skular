@@ -9,7 +9,8 @@
  * langkah pages (a page marks itself with `[data-ambient-zone]`, see layouts/app/sidebar) and stops everywhere else.
  * It never starts on page load (browsers need a first tap or key), keeps playing across wire:navigate between langkah
  * pages, pauses while the SFX are suspended (Speaking recording, Listening audio) and resumes after.
- * Settings live in localStorage `skular.ambient.v2` ({ on, volume, track }). API: window.skularAmbient.
+ * Revisi 2026-12-10 (Farhan): mode "langkah" (default), "semua" (whole site) or "mati".
+ * Settings live in localStorage `skular.ambient.v2` ({ on, mode, volume, track }). API: window.skularAmbient.
  */
 
 /** localStorage key of the settings. @type {string} */
@@ -42,11 +43,23 @@ const BELLS = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66];
 
 const PAD_SECONDS = 9;
 
-/** @type {{on: boolean, volume: number, track: string}} */
-let settings = { on: true, volume: 0.2, track: 'tenang' };
+/**
+ * Where the music plays (revisi 2026-12-10, Farhan): "langkah" (default, only the langkah pages), "semua" (the whole
+ * site, except test runners and games) or "mati". `on` stays for older saved settings and mirrors mode !== "mati".
+ *
+ * @type {{on: boolean, volume: number, track: string, mode: string}}
+ */
+let settings = { on: true, volume: 0.2, track: 'tenang', mode: 'langkah' };
 
 try {
-    settings = { ...settings, ...JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}') };
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}');
+    settings = { ...settings, ...saved };
+
+    if (!['langkah', 'semua', 'mati'].includes(saved.mode)) {
+        settings.mode = saved.on === false ? 'mati' : 'langkah';
+    }
+
+    settings.on = settings.mode !== 'mati';
 } catch {
     // Defaults.
 }
@@ -411,6 +424,11 @@ async function loadOwn() {
  * @returns {boolean}
  */
 function inZone() {
+    if (settings.mode === 'semua') {
+        // Test runners stay quiet (data-sfx-scope="quiet"); games suspend the music themselves.
+        return document.querySelector('[data-sfx-scope="quiet"]') === null;
+    }
+
     return document.querySelector('[data-ambient-zone]') !== null;
 }
 
@@ -468,8 +486,25 @@ function stop() {
  * @returns {void}
  */
 export function setOn(on) {
-    settings.on = Boolean(on);
+    setMode(on ? (settings.mode === 'mati' ? 'langkah' : settings.mode) : 'mati');
+}
+
+/**
+ * Choose where the music plays: "langkah", "semua" or "mati".
+ *
+ * @param {string} mode
+ * @returns {void}
+ */
+export function setMode(mode) {
+    settings.mode = ['langkah', 'semua', 'mati'].includes(mode) ? mode : 'langkah';
+    settings.on = settings.mode !== 'mati';
     save();
+
+    if (playing && !inZone()) {
+        stop();
+
+        return;
+    }
 
     if (settings.on) {
         start();
@@ -514,7 +549,7 @@ export function setTrack(track) {
 /**
  * Current settings.
  *
- * @returns {{on: boolean, volume: number, track: string}}
+ * @returns {{on: boolean, volume: number, track: string, mode: string}}
  */
 export const current = () => ({ ...settings });
 
@@ -530,7 +565,7 @@ export function onChange(listener) {
     return () => listeners.delete(listener);
 }
 
-window.skularAmbient = { setOn, setMusicVolume, setTrack, current, ownTracks, addTracks, removeTrack, onChange };
+window.skularAmbient = { setOn, setMode, setMusicVolume, setTrack, current, ownTracks, addTracks, removeTrack, onChange };
 
 // Never on page load: wait for the first tap or key after it was switched on.
 const firstGesture = () => {
@@ -578,6 +613,12 @@ document.addEventListener('alpine:init', () => {
      */
     window.Alpine.data('skAmbientSettings', () => ({
         on: settings.on,
+        mode: settings.mode,
+        modes: [
+            { id: 'langkah', name: 'Langkah persiapan' },
+            { id: 'semua', name: 'Seluruh website' },
+            { id: 'mati', name: 'Mati' },
+        ],
         volume: Math.round(settings.volume * 100),
         sfxVolume: Math.round((window.skularSfx?.getVolume?.() ?? 1) * 100),
         track: settings.track,
@@ -587,7 +628,7 @@ document.addEventListener('alpine:init', () => {
 
         async init() {
             this.unsubscribe = onChange(async () => {
-                Object.assign(this, { on: settings.on, track: settings.track });
+                Object.assign(this, { on: settings.on, mode: settings.mode, track: settings.track });
                 this.own = await ownTracks();
             });
             this.own = await ownTracks();
@@ -599,6 +640,10 @@ document.addEventListener('alpine:init', () => {
 
         toggle() {
             setOn(!this.on);
+        },
+
+        chooseMode(mode) {
+            setMode(mode);
         },
 
         changeVolume() {

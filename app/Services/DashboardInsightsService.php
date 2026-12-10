@@ -154,7 +154,7 @@ class DashboardInsightsService implements DashboardInsightsServiceInterface
 
             return [
                 'signup' => ['label' => 'Daftar akun', 'hint' => 'Mentee baru di rentang ini', 'count' => count($ids)],
-                'profiling' => ['label' => 'Profiling selesai', 'hint' => '9 langkah Profil Diri', 'count' => User::query()->whereIn('id', $ids)->whereNotNull('profile_completed_at')->count()],
+                'profiling' => ['label' => 'Profiling selesai', 'hint' => '8 langkah Profil Diri', 'count' => User::query()->whereIn('id', $ids)->whereNotNull('profile_completed_at')->count()],
                 'scholarship' => ['label' => 'Pilih beasiswa', 'hint' => 'Centang minimal 1 di menu Beasiswa', 'count' => (int) $applications()->distinct()->count('user_id')],
                 // Langkah v2 (North Star = completion of the application steps): the steps every scholarship path has.
                 'match' => ['label' => 'Cek kecocokan', 'hint' => 'Langkah pertama di Daftar selesai', 'count' => (int) $applications()->whereNotNull('requirements_read_at')->distinct()->count('user_id')],

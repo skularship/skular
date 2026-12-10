@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+
 test('the landing page still answers on the home route', function () {
     $this->get(route('home'))
         ->assertOk()
@@ -116,4 +118,11 @@ test('the landing page makes no guarantee about winning a scholarship', function
     foreach (['dijamin', 'pasti lolos', 'jaminan lolos', 'tingkat kelulusan', 'testimoni'] as $claim) {
         expect($content)->not->toContain($claim);
     }
+});
+
+test('a signed-in mentee opening the landing page goes straight to Daftar', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->get('/')->assertRedirect(route('dashboard'));
+    $this->actingAs($user)->get('/?lihat=1')->assertOk();
 });
