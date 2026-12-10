@@ -39,6 +39,7 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
     {
         if (! (bool) config('ai.scholarship_analysis.enabled', true)
             || $scholarship->knowledge_status !== ScholarshipKnowledge::Info
+            || $scholarship->qualityLocked()
             || $scholarship->steps()->exists()) {
             return false;
         }
@@ -144,7 +145,7 @@ class ScholarshipAnalysisService implements ScholarshipAnalysisServiceInterface
      */
     public function syncFromResearch(Scholarship $scholarship): bool
     {
-        if (! (bool) config('ai.scholarship_analysis.enabled', true) || $scholarship->knowledge_status !== ScholarshipKnowledge::Info) {
+        if (! (bool) config('ai.scholarship_analysis.enabled', true) || $scholarship->knowledge_status !== ScholarshipKnowledge::Info || $scholarship->qualityLocked()) {
             return false;
         }
 

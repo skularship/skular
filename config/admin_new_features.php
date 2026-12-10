@@ -10,4 +10,5 @@ return [
     'events_simple' => '2026-12-31',
     'step_videos' => '2026-12-31',
     'scholarship_requests' => '2026-12-31',
+    'scholarship_quality' => '2026-12-31',
 ];

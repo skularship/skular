@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\CuratedScholarshipServiceInterface;
+use App\Contracts\ScholarshipQualityServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\FundingType;
 use App\Enums\Gender;
@@ -95,6 +96,12 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
      */
     public function apply(Scholarship $scholarship, array $entry, bool $force = false): array
     {
+        // Rating kualitas data (keputusan Farhan 2026-12-10): data an admin rated is the admin's from then on. A high
+        // rating locks it; a low rating hands it to the AI research, so the file does not write it back either.
+        if ($scholarship->quality_source === ScholarshipQualityServiceInterface::SOURCE_ADMIN) {
+            return ['steps' => false, 'documents' => false, 'locked' => true];
+        }
+
         $now = CarbonImmutable::now();
         $fields = (array) ($entry['fields'] ?? []);
         $updates = [];
@@ -197,7 +204,7 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
             $steps_written = true;
         });
 
-        return ['steps' => $steps_written, 'documents' => $write_documents];
+        return ['steps' => $steps_written, 'documents' => $write_documents, 'locked' => false];
     }
 
     /**

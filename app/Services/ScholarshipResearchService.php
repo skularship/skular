@@ -113,7 +113,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      */
     public function needsResearch(Scholarship $scholarship): bool
     {
-        if (! $this->enabled()) {
+        // Rating kualitas data (revisi 2026-12-10): data an admin checked and rated 3+ is never changed by the AI.
+        if (! $this->enabled() || $scholarship->qualityLocked()) {
             return false;
         }
 
@@ -159,8 +160,8 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
                 return $scholarship->research_documents !== null && $scholarship->research_documents !== [];
             }
 
-            // A checklist written by the team is never replaced by the AI.
-            if ($scholarship->research_status === self::STATUS_ADMIN) {
+            // A checklist written by the team is never replaced by the AI, nor data an admin checked and rated 3+.
+            if ($scholarship->research_status === self::STATUS_ADMIN || $scholarship->qualityLocked()) {
                 return $scholarship->research_documents !== null && $scholarship->research_documents !== [];
             }
 
@@ -320,7 +321,7 @@ class ScholarshipResearchService implements ScholarshipResearchServiceInterface
      */
     public function canRefresh(Scholarship $scholarship, User $user): bool
     {
-        if (! $this->enabled() || $this->isRunning($scholarship) || $scholarship->research_status === self::STATUS_ADMIN) {
+        if (! $this->enabled() || $this->isRunning($scholarship) || $scholarship->research_status === self::STATUS_ADMIN || $scholarship->qualityLocked()) {
             return false;
         }
 
