@@ -27,6 +27,15 @@ dengan goal Skular**.
 
 ---
 
+## V2.25.0 (2026-12-10)
+- [Insting Farhan] **Rating data beasiswa di admin** (tabel Beasiswa, kolom *Rating data*, tombol *Beri rating data* di tiap baris dan di halaman edit): bintang 1-5 per beasiswa. 42 beasiswa terkurasi langsung dapat rating otomatis dari tingkat keyakinan kurasi (tinggi 4, sedang 3, rendah 2); **rating 5 hanya diberikan Admin Product** setelah QC sendiri. Beasiswa lama yang belum dirating tampil *Belum dirating, perlu disusun dari sumber resmi* (antrean Tugas 2 Rancangan Proyek Database Beasiswa Gelombang 2).
+  - Goal/Value: moat data: tim tahu beasiswa mana yang sudah bisa dipercaya dan mana yang harus dicek dulu.
+  - Lolos tes ChatGPT? Ya: AI biasa tidak tahu data mana yang sudah dicek manusia; rating ini yang membedakan.
+  - Ukur dengan: jumlah beasiswa rating 4-5 dan berapa yang masih *Belum dirating*.
+- [Insting Farhan] **Tanda (!) rating dipertanyakan**: laporan mentee setelah rating (*Info beasiswa salah* yang tidak ditolak, *Tanya / lapor* dari langkah beasiswa itu) membuat rating berwarna kuning dengan "! N laporan sejak rating"; daftar laporannya tampil di form rating. Filter *Rating dipertanyakan* menyaring semuanya. Tanda hilang saat admin memberi rating lagi.
+- [Insting Farhan] **Yang sudah diperiksa admin tidak diubah lagi**: rating admin 3-5 mengunci data dari riset AI, analisa tahapan AI, dan pemasang data kurasi. **Rating 1-2 (catatan wajib) membuka kunci**: berkas, tahapan, syarat, dan dana boleh diganti AI, dan beasiswa itu diriset ulang paling dulu malam itu. Checklist mentee tidak berubah.
+  - Ukur dengan: berapa rating 1-2 yang naik jadi 3+ setelah riset ulang.
+
 ## V2.24.0 (2026-12-10)
 - [Insting Farhan] Dasbor `/admin` bisa diklik makin dalam: titik grafik (pendaftar, pengguna aktif, pembelian) membuka pop-up hari itu dengan grafik per jam + siapa saja user-nya, tarik dari satu titik ke titik lain untuk membaca rentang, kotak angka ikut hilang saat metriknya tidak dicentang.
   - Goal/Value: moat data + keputusan cepat; CEO tidak perlu buka tabel untuk tahu "siapa" di balik angka.
