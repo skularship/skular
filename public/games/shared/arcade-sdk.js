@@ -17,6 +17,19 @@ window.SkularArcade = (function () {
         if (document.readyState === 'complete') { post('skular:game-ready'); } else { window.addEventListener('load', () => post('skular:game-ready'), { once: true }); }
     }
 
+    // Anti squash (revisi 2026-12-10): some phones fire resize before full screen or rotation settles, so the
+    // size is re-checked a few times a second and a fresh resize event goes out when it changed.
+    (function watchSize() {
+        let w = window.innerWidth, h = window.innerHeight;
+        window.addEventListener('resize', () => { w = window.innerWidth; h = window.innerHeight; });
+        setInterval(() => {
+            if (window.innerWidth !== w || window.innerHeight !== h) {
+                w = window.innerWidth; h = window.innerHeight;
+                window.dispatchEvent(new Event('resize'));
+            }
+        }, 300);
+    })();
+
     const GFX_LEVELS = ['ringan', 'sedang', 'tinggi'];
     const GFX_LABELS = { ringan: 'Ringan', sedang: 'Sedang', tinggi: 'Tinggi' };
     const GFX_DPR = { ringan: 1, sedang: 1.5, tinggi: 2 };
