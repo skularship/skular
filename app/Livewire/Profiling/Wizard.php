@@ -188,10 +188,12 @@ class Wizard extends Component
 
         $profiling_service->complete($this->user(), $payload);
 
+        // Keputusan Farhan 2026-12-07: finishing profiling gives a one-time Diamond gift (coins.effort.milestones.profiling).
+        // Revisi 2026-12-10: also for mentees who profiled before the gift existed (paid once per account by reference).
+        $profiling_diamond = app(EffortRewardServiceInterface::class)->rewardMilestone($this->user(), 'profiling');
+
         if (! $was_profiled) {
             app(ActivityTrackerInterface::class)->track(ActivityName::ProfilingCompleted, user: $this->user());
-            // Keputusan Farhan 2026-12-07: finishing profiling gives a one-time Diamond gift (coins.effort.milestones.profiling).
-            app(EffortRewardServiceInterface::class)->rewardMilestone($this->user(), 'profiling');
 
             $this->celebrate(
                 title: __('Profilmu jadi, :name!', ['name' => (string) str($this->user()->name)->before(' ')]),
@@ -208,7 +210,7 @@ class Wizard extends Component
         session(['scholarships.matched' => true]);
 
         if ($was_profiled && is_string($intended) && $intended !== '') {
-            $this->smallWin(__('Profilmu sudah diperbarui!'));
+            $this->smallWin($profiling_diamond > 0 ? __('Profilmu sudah diperbarui! +:n Diamond', ['n' => $profiling_diamond]) : __('Profilmu sudah diperbarui!'));
             $this->redirect($intended, navigate: true);
 
             return ['ok' => true];

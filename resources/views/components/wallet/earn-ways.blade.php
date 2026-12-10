@@ -3,7 +3,9 @@
      Revisi 2026-12-09 (Farhan: "misi dan cara dapat Diamond satu tujuan, jadikan satu dan bisa diklik langsung"):
      today's missions sit in the same list on top, and every row is a link straight to where it is earned (the
      mentor-feedback row opens the floating Live Mentor). EXP is not shown anywhere.
-     Props: ways (list of {title, reward, note, url, action}), missions (MissionService::today() rows, optional;
+     Revisi 2026-12-10: a one-time milestone already paid shows "Beres" (listed last); one reached before the reward
+     existed (profiling) shows a Klaim button that calls the parent component's claimWay().
+     Props: ways (list of {key, title, reward, note, url, action, state}), missions (MissionService::today() rows, optional;
      claim buttons call the parent Livewire component's claim()), compact (top 3 effort ways only). --}}
 @props(['ways' => [], 'missions' => [], 'compact' => false])
 
@@ -44,8 +46,22 @@
         <ul @class(['grid gap-1.5', 'mt-2' => $missions === []])>
             @foreach ($compact ? array_slice($ways, 0, 3) : $ways as $way)
                 @php($action = $way['action'] ?? null)
-                @php($url = $way['url'] ?? null)
-                <li>
+                @php($state = $way['state'] ?? 'open')
+                @php($url = $state === 'open' ? ($way['url'] ?? null) : null)
+                <li wire:key="way-{{ $way['key'] ?? $loop->index }}" data-test="earn-way-{{ $way['key'] ?? $loop->index }}">
+                    @if ($state === 'claimable')
+                        <div class="flex items-center justify-between gap-3 rounded-xl bg-honey-soft/70 px-3 py-2 ring-1 ring-honey/40">
+                            <p class="min-w-0 text-sm font-semibold text-zinc-800">{{ $way['title'] }}</p>
+                            <button type="button" wire:click="claimWay('{{ $way['key'] }}')" wire:loading.attr="disabled" data-sfx="none" class="inline-flex shrink-0 items-center gap-1 rounded-xl sk-btn-3d sk-btn--primary px-3 py-1.5 text-xs" data-test="earn-way-claim-{{ $way['key'] }}">
+                                {{ __('Klaim') }} <x-icons.diamond class="size-3.5" :glint="false" />+{{ $way['reward'] }}
+                            </button>
+                        </div>
+                    @elseif ($state === 'done')
+                        <div class="flex items-center justify-between gap-3 rounded-xl bg-leaf-soft/50 px-3 py-2 opacity-80">
+                            <p class="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-zinc-600"><x-icons.app-icon name="check" variant="s" class="size-3.5 shrink-0 text-leaf" />{{ $way['title'] }}</p>
+                            <span class="shrink-0 font-display text-xs font-black text-leaf-ink">{{ __('Beres') }}</span>
+                        </div>
+                    @else
                     @if ($action === 'mentor')
                         <button type="button" x-on:click="$dispatch('live-mentor-open')" class="flex w-full items-start justify-between gap-3 rounded-xl bg-white px-3 py-2 text-left transition hover:bg-brand-cream" data-sfx="next" data-test="earn-way-link">
                     @elseif ($url)
@@ -71,6 +87,7 @@
                         </a>
                     @else
                         </div>
+                    @endif
                     @endif
                 </li>
             @endforeach

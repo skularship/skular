@@ -2,6 +2,7 @@
 
 use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\JourneyServiceInterface;
+use App\Livewire\Wallet\Badge;
 use App\Models\JourneyExperience;
 use App\Models\User;
 
@@ -47,4 +48,25 @@ test('only the first stories pay and the ways list shows the biggest reward firs
     expect($user->fresh()->coin_balance)->toBe(4)
         ->and($ways[0]['reward'])->toBe(max(array_column($ways, 'reward')))
         ->and(collect($ways)->firstWhere('note', '!=', null)['note'])->toContain('Sisa 0');
+});
+
+test('a mentee who profiled before the gift existed can claim the 30 Diamond once', function () {
+    $user = User::factory()->profiled()->create();
+    $rewards = app(EffortRewardServiceInterface::class);
+
+    expect(collect($rewards->ways($user))->firstWhere('key', 'profiling')['state'])->toBe('claimable');
+
+    Livewire\Livewire::actingAs($user)->test(Badge::class)->call('claimWay', 'profiling');
+    Livewire\Livewire::actingAs($user)->test(Badge::class)->call('claimWay', 'profiling');
+
+    expect($user->fresh()->coin_balance)->toBe(30)
+        ->and(collect($rewards->ways($user))->firstWhere('key', 'profiling')['state'])->toBe('done');
+});
+
+test('a mentee without a finished profiling cannot claim the profiling gift', function () {
+    $user = User::factory()->create(['profile_completed_at' => null]);
+
+    expect(app(EffortRewardServiceInterface::class)->claimMilestone($user, 'profiling'))->toBe(0)
+        ->and(app(EffortRewardServiceInterface::class)->claimMilestone($user->forceFill(['profile_completed_at' => now()]), 'jagoan'))->toBe(0)
+        ->and($user->fresh()->coin_balance)->toBe(0);
 });
