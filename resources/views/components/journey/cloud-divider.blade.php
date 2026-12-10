@@ -1,4 +1,5 @@
-{{-- Volumetric cloud divider of the Daftar path: 3 atmospheric depth planes (far mist, sculpted sunlit cumulus,
+{{-- Revisi 2026-12-10 (Farhan "awan lebih tebal & tegas, tetap fade"): bigger, denser clouds with a firmer underside,
+     still fading out on every edge. Volumetric cloud divider of the Daftar path: 3 atmospheric depth planes (far mist, sculpted sunlit cumulus,
      near translucent wisps) drifting smoothly at parallax speeds, with a multi-stop cubic fade on top, bottom,
      and sides so there is never a hard cut edge. Motion stops under prefers-reduced-motion. Prop: label. --}}
 @props([
@@ -17,13 +18,13 @@
 
     {{-- Far layer: soft large translucent clouds moving slowly. --}}
     <div class="sk-clouds__layer sk-clouds__layer--far" aria-hidden="true">
-        @foreach ([[150, 2], [118, 16], [164, 6], [132, 18]] as [$width, $top])
+        @foreach ([[178, 0], [146, 12], [190, 4], [158, 16], [170, 8]] as [$width, $top])
             <svg viewBox="0 0 130 66" class="shrink-0" style="width: {{ $width }}px; margin-top: {{ $top }}px">
                 <defs>
                     <linearGradient id="{{ $uid }}-f{{ $loop->index }}" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-                        <stop offset="68%" stop-color="var(--color-brand-cream-deep)" stop-opacity="0.88" />
-                        <stop offset="100%" stop-color="var(--color-brand-teal-soft)" stop-opacity="0.55" />
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="64%" stop-color="var(--color-brand-cream-deep)" stop-opacity="0.96" />
+                        <stop offset="100%" stop-color="var(--color-brand-teal-soft)" stop-opacity="0.8" />
                     </linearGradient>
                 </defs>
                 <path d="{{ $cumulus }}" fill="url(#{{ $uid }}-f{{ $loop->index }})" />
@@ -33,13 +34,13 @@
 
     {{-- Mid layer: sculpted cumulus with sunlit crown & soft teal-mist shadow underneath. --}}
     <div class="sk-clouds__layer sk-clouds__layer--back" aria-hidden="true">
-        @foreach ([[124, 22], [96, 10], [136, 26], [108, 14], [116, 20]] as [$width, $top])
-            <svg viewBox="0 0 130 66" class="shrink-0 drop-shadow-[0_6px_12px_rgb(28_95_115/0.09)]" style="width: {{ $width }}px; margin-top: {{ $top }}px">
+        @foreach ([[156, 18], [128, 8], [168, 22], [138, 10], [150, 16], [132, 24]] as [$width, $top])
+            <svg viewBox="0 0 130 66" class="shrink-0 drop-shadow-[0_8px_14px_rgb(28_95_115/0.16)]" style="width: {{ $width }}px; margin-top: {{ $top }}px">
                 <defs>
                     <linearGradient id="{{ $uid }}-m{{ $loop->index }}" x1="0.2" y1="0" x2="0.4" y2="1">
                         <stop offset="0%" stop-color="#ffffff" />
                         <stop offset="62%" stop-color="#fdfbf4" />
-                        <stop offset="100%" stop-color="var(--color-brand-teal-soft)" stop-opacity="0.82" />
+                        <stop offset="100%" stop-color="var(--color-brand-teal-soft)" />
                     </linearGradient>
                 </defs>
                 <path d="{{ $cumulus }}" fill="url(#{{ $uid }}-m{{ $loop->index }})" />
@@ -49,12 +50,12 @@
 
     {{-- Front layer: delicate foreground wisps drifting faster for realistic depth parallax. --}}
     <div class="sk-clouds__layer sk-clouds__layer--front" aria-hidden="true">
-        @foreach ([[140, 44], [104, 56], [148, 38], [116, 52]] as [$width, $top])
-            <svg viewBox="0 0 90 40" class="shrink-0 drop-shadow-[0_8px_16px_rgb(28_95_115/0.08)]" style="width: {{ $width }}px; margin-top: {{ $top }}px">
+        @foreach ([[168, 40], [130, 52], [176, 34], [142, 48]] as [$width, $top])
+            <svg viewBox="0 0 90 40" class="shrink-0 drop-shadow-[0_10px_16px_rgb(28_95_115/0.14)]" style="width: {{ $width }}px; margin-top: {{ $top }}px">
                 <defs>
                     <linearGradient id="{{ $uid }}-n{{ $loop->index }}" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
-                        <stop offset="100%" stop-color="var(--color-brand-cream)" stop-opacity="0.85" />
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="100%" stop-color="var(--color-brand-cream-deep)" stop-opacity="0.96" />
                     </linearGradient>
                 </defs>
                 <path d="{{ $wisp }}" fill="url(#{{ $uid }}-n{{ $loop->index }})" />

@@ -484,9 +484,9 @@
     .sk-label {
         color: var(--color-zinc-500);
         font-family: var(--font-display);
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--sk-scale, 1));
         font-weight: 700;
-        line-height: 16px;
+        line-height: calc(16px * var(--sk-scale, 1));
     }
 
     /* Skular step mark: a small amber pill under the active step of the lane
@@ -1455,7 +1455,7 @@
 }
 
 .sk-clouds__layer--back {
-    opacity: 0.85;
+    opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2011,12 +2011,35 @@ html[data-density='large'] {
     }
 }
 
-/* Revisi 2026-12-06: until the mentee picks a size, phones start on "Kecil" so the screen feels roomy. */
+/* Revisi 2026-12-06: until the mentee picks a size, phones start on "Kecil" so the screen feels roomy.
+   Revisi 2026-12-10 (keputusan Farhan "Kecil di HP lebih kecil lagi"): Kecil on a phone is 13px instead of 14px. */
 @media (width < 64rem) {
-    html[data-density='auto'] {
-        font-size: 87.5%;
+    html[data-density='auto'],
+    html[data-density='compact'] {
+        font-size: 81.25%;
     }
 }
+
+/* Revisi 2026-12-10 (keputusan Farhan "seluruh tampilan ikut, bukan hanya teks"): spacing, icons, and buttons already
+   follow the root size because Tailwind sizes are in rem. The few fixed-pixel text sizes (text-[13px] and friends)
+   follow the same scale here, so no part of the screen stays big. Tiny labels never go below 8.5px. */
+html { --sk-scale: 1; }
+html[data-density='compact'] { --sk-scale: 0.875; }
+html[data-density='large'] { --sk-scale: 1.15; }
+@media (width < 25rem) { html[data-density='large'] { --sk-scale: 1.03; } }
+@media (width < 64rem) { html[data-density='auto'], html[data-density='compact'] { --sk-scale: 0.8125; } }
+html[data-density] .text-\[9px\] { font-size: max(8.5px, calc(9px * var(--sk-scale))); }
+html[data-density] .text-\[10px\] { font-size: max(8.5px, calc(10px * var(--sk-scale))); }
+html[data-density] .text-\[11px\] { font-size: max(9px, calc(11px * var(--sk-scale))); }
+html[data-density] .text-\[13px\] { font-size: calc(13px * var(--sk-scale)); }
+html[data-density] .text-\[15px\] { font-size: calc(15px * var(--sk-scale)); }
+html[data-density] .text-\[17px\] { font-size: calc(17px * var(--sk-scale)); }
+html[data-density] .text-\[22px\] { font-size: calc(22px * var(--sk-scale)); }
+html[data-density] .text-\[26px\] { font-size: calc(26px * var(--sk-scale)); }
+html[data-density] .text-\[28px\] { font-size: calc(28px * var(--sk-scale)); }
+html[data-density] .text-\[30px\] { font-size: calc(30px * var(--sk-scale)); }
+html[data-density] .size-\[18px\] { width: calc(18px * var(--sk-scale)); height: calc(18px * var(--sk-scale)); }
+html[data-density] .size-\[22px\] { width: calc(22px * var(--sk-scale)); height: calc(22px * var(--sk-scale)); }
 
 /* Full-screen 3D celebration showcase (resources/js/celebrate.js + resources/js/stage-3d.js). */
 .sk-stage3d-canvas {
@@ -3711,21 +3734,21 @@ details.sk-accordion[open] > *:not(summary) {
         linear-gradient(
             to bottom,
             transparent 0%,
-            rgb(0 0 0 / 0.14) 10%,
-            rgb(0 0 0 / 0.55) 24%,
-            black 40%,
-            black 62%,
-            rgb(0 0 0 / 0.55) 78%,
-            rgb(0 0 0 / 0.14) 91%,
+            rgb(0 0 0 / 0.3) 8%,
+            rgb(0 0 0 / 0.78) 18%,
+            black 30%,
+            black 72%,
+            rgb(0 0 0 / 0.78) 84%,
+            rgb(0 0 0 / 0.3) 93%,
             transparent 100%
         ),
         linear-gradient(
             to right,
             transparent 0%,
-            rgb(0 0 0 / 0.45) 12%,
-            black 24%,
-            black 76%,
-            rgb(0 0 0 / 0.45) 88%,
+            rgb(0 0 0 / 0.55) 9%,
+            black 18%,
+            black 82%,
+            rgb(0 0 0 / 0.55) 91%,
             transparent 100%
         );
     -webkit-mask-composite: source-in;
@@ -3733,21 +3756,21 @@ details.sk-accordion[open] > *:not(summary) {
         linear-gradient(
             to bottom,
             transparent 0%,
-            rgb(0 0 0 / 0.14) 10%,
-            rgb(0 0 0 / 0.55) 24%,
-            black 40%,
-            black 62%,
-            rgb(0 0 0 / 0.55) 78%,
-            rgb(0 0 0 / 0.14) 91%,
+            rgb(0 0 0 / 0.3) 8%,
+            rgb(0 0 0 / 0.78) 18%,
+            black 30%,
+            black 72%,
+            rgb(0 0 0 / 0.78) 84%,
+            rgb(0 0 0 / 0.3) 93%,
             transparent 100%
         ),
         linear-gradient(
             to right,
             transparent 0%,
-            rgb(0 0 0 / 0.45) 12%,
-            black 24%,
-            black 76%,
-            rgb(0 0 0 / 0.45) 88%,
+            rgb(0 0 0 / 0.55) 9%,
+            black 18%,
+            black 82%,
+            rgb(0 0 0 / 0.55) 91%,
             transparent 100%
         );
     mask-composite: intersect;
@@ -3757,14 +3780,14 @@ details.sk-accordion[open] > *:not(summary) {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(70% 52% at 28% 52%, rgb(255 255 255 / 0.85), transparent 72%),
-        radial-gradient(65% 48% at 72% 48%, color-mix(in oklab, var(--color-brand-cream) 90%, white), transparent 74%),
-        linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-brand-cream) 72%, white) 48%, transparent);
+        radial-gradient(72% 56% at 28% 52%, white, transparent 74%),
+        radial-gradient(68% 52% at 72% 48%, color-mix(in oklab, var(--color-brand-cream) 82%, white), transparent 76%),
+        linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-brand-cream) 60%, white) 48%, transparent);
     pointer-events: none;
 }
 
 .sk-clouds__layer--far {
-    opacity: 0.72;
+    opacity: 0.9;
 }
 
 .sk-veil--volumetric {
@@ -4539,12 +4562,10 @@ html {
     touch-action: manipulation;
 }
 
-/* Phones (QC 2026-12-06): the small legal links of the full-screen game layout sat on the game ground and caught
-   taps; they show while the game menu (top-left) is open. */
-@media (pointer: coarse) {
-    html:not([data-game-menu]) [data-game-legal] {
-        display: none;
-    }
+/* Phones (QC 2026-12-06), every screen since 2026-12-10: the small legal links of the full-screen game layout sat on
+   the game ground (and the battle skill buttons); they show while the game menu (top-left) is open. */
+html:not([data-game-menu]) [data-game-legal] {
+    display: none;
 }
 
 /* "Cara daftar pakai Skular" (components/guide/how-it-works, revisi 2026-12-06 malam): one rail behind six stops,
@@ -4664,3 +4685,35 @@ html {
         transition: none;
     }
 }
+
+/* Feedback nudge (revisi 2026-12-10): an unanswered feedback row after a long or repeated look. */
+.sk-fb-nudge {
+    padding: 0.5rem;
+    background: color-mix(in oklab, var(--color-brand-gold) 14%, white);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-brand-gold) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-fb-nudge {
+        animation: sk-fb-nudge 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+}
+
+@keyframes sk-fb-nudge {
+    from {
+        transform: scale(0.96);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Game shell loader (partials/game-fullscreen): shown only when a game takes longer than 0.7 s to load. */
+.sk-game-spin { width: 56px; height: 56px; border-radius: 9999px; border: 4px solid rgb(255 255 255 / 0.1); border-top-color: var(--color-gold); border-right-color: var(--color-sky-soft); animation: sk-game-spin 0.9s linear infinite; }
+.sk-game-bar { display: block; width: 140px; height: 4px; border-radius: 9px; background: rgb(255 255 255 / 0.1); overflow: hidden; }
+.sk-game-bar::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 9px; background: var(--color-gold); animation: sk-game-bar 1.2s ease-in-out infinite; }
+@keyframes sk-game-spin { to { transform: rotate(360deg); } }
+@keyframes sk-game-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+/* Game pages: no swipe-to-go-back / pull-to-refresh while playing. */
+html:has([data-game-root]), html:has([data-game-root]) body { overscroll-behavior: none; }
+@media (prefers-reduced-motion: reduce) { .sk-game-spin, .sk-game-bar::after { animation: none; } }

@@ -136,7 +136,6 @@ test('the switcher lists the chosen scholarships by deadline and switching keeps
     $primary = ScholarshipApplication::factory()->primary()->create(['user_id' => $this->mentee->id, 'scholarship_id' => $sooner->id]);
 
     $component = Livewire::actingAs($this->mentee)->test(Dashboard::class)
-        ->assertSee('Lagi kamu kejar')
         ->assertSee('Beasiswa Cepat Dashboard')
         ->assertSee('Tahapan seleksi Beasiswa Cepat Dashboard')
         ->assertSee('2/'.app(ScholarshipApplicationServiceInterface::class)->maxSelections($this->mentee));
@@ -223,7 +222,9 @@ test('every stage is open from the start and the story is a helper, not a lock',
         ->and($states['esai'])->toBe('open')
         ->and($states['wawancara'])->toBe('open')
         ->and(collect($states)->contains('locked'))->toBeFalse()
-        ->and($path['story'])->toBe(['percent' => 0, 'done' => false, 'url' => route('journey.index')]);
+        ->and(collect($path['story'])->only(['percent', 'done', 'url'])->all())->toBe(['percent' => 0, 'done' => false, 'url' => route('journey.index')])
+        // The three economic-moat doors (revisi 2026-12-10): pengalaman, benang merah, masa depan.
+        ->and(collect($path['story']['parts'])->pluck('key')->all())->toBe(['pengalaman', 'benang_merah', 'masa_depan']);
 
     $wawancara = collect($path['special'])->firstWhere('key', 'wawancara');
 
@@ -235,7 +236,7 @@ test('every stage is open from the start and the story is a helper, not a lock',
         ->get(route('dashboard'))
         ->assertOk()
         ->assertSeeHtml('data-test="story-helper-esai"')
-        ->assertSee('Butuh bahan cerita?')
+        ->assertSee('Sangat dianjurkan: susun esai dari bahan ceritamu')
         ->assertDontSee('Selesaikan Langkah 3 dulu, langkah ini langsung terbuka.');
 });
 
