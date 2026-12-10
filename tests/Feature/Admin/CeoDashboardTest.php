@@ -14,6 +14,7 @@ use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\SupportTicket;
 use App\Models\User;
+use App\Support\IssuePlaybook;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -124,7 +125,20 @@ test('the complaint board keeps technical failures off and lists them on the Tek
 
     Livewire::actingAs(ceoAdmin())->test(IssueBoard::class)
         ->assertSee('Tombol simpan error')
+        ->assertSeeHtml('data-test="issue-fix"')
         ->assertSeeHtml('data-test="ai-autofix-note"');
+});
+
+test('every complaint and need carries a concrete suggested fix', function () {
+    $bug = IssuePlaybook::for(['id' => 'ticket-1', 'source' => 'Laporan mentee', 'category' => 'Bug / tampilan tidak sesuai']);
+    $other = IssuePlaybook::for(['id' => 'ticket-2', 'source' => 'Laporan mentee', 'category' => 'Lainnya']);
+    $pick = IssuePlaybook::for(['id' => 'pick-9', 'source' => 'Pilihan beasiswa', 'category' => 'Beasiswa']);
+    $unpaid = IssuePlaybook::for(['id' => 'checkout-unpaid', 'source' => 'Checkout belum bayar', 'category' => 'Pembayaran']);
+
+    expect($bug['action'])->toContain('ulangi di HP')
+        ->and($other['action'])->not->toContain('status AI')
+        ->and($pick['action'])->toContain('scholarships:apply-curated')
+        ->and($unpaid['action'])->toContain('Midtrans');
 });
 
 test('the CEO dashboard is the only dashboard: insight, charts and no link out', function () {

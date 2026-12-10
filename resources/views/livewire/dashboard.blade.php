@@ -1,7 +1,7 @@
 {{-- "Daftar" (App\Livewire\Dashboard), the "Langkah" page of the 2 halaman design (keputusan Farhan 2026-12-08:
      Info beasiswa = scholarships.show, Langkah = here).
      1. "Lagi kamu kejar": ONE stacked card of the shown scholarship (benefit, deadline, progress) with the other picks
-        peeking behind it; up/down (or a vertical swipe) goes to the previous/next scholarship. "Langkah hari ini" opens
+        peeking behind it; only the up/down buttons switch scholarship (revisi 2026-12-09: no swipe). "Langkah hari ini" opens
         the current step; "Info beasiswa" goes to page 1.
      2. The steps of that scholarship in their real timeline (JourneyService::path()): Cek Syarat with the real
         match, berkas checklist inline (Track\Berkas), what is sent with the application (esai, tes), Paket Daftar,
@@ -47,8 +47,9 @@
             @include('partials.daftar-stats', ['journey' => $journey])
         </div>
 
-        {{-- "Cara daftar pakai Skular" (revisi 2026-12-06 malam): open until the mentee folds it (per browser), then a
-             small pill brings it back. "Kamu di sini" follows the primary scholarship. --}}
+        {{-- "Cara daftar pakai Skular" (revisi 2026-12-06 malam): a small pill brings it back after folding (per browser).
+             "Kamu di sini" follows the primary scholarship. Minimize by default (keputusan Farhan 2026-12-08): closed
+             until the mentee opens it, so it never pops up again after switching cards. --}}
         @php
             $how_step = match (true) {
                 $primary === null => 1,
@@ -131,24 +132,21 @@
             >
                 @foreach ($peeks->reverse() as $peek)
                     @php $depth = $peeks->count() - $loop->index; @endphp
-                    <button
-                        type="button"
-                        x-on:click="flip(1)"
+                    <div
                         wire:key="peek-{{ $peek->id }}-{{ $depth }}"
                         @class([
-                            'sk-deck-peek sk-text-lift absolute flex items-end justify-center overflow-hidden rounded-[26px] pb-1.5 text-center font-display text-[0.6875rem] font-extrabold text-white',
+                            'sk-deck-peek sk-text-lift pointer-events-none absolute flex items-end justify-center overflow-hidden rounded-[26px] pb-1.5 text-center font-display text-[0.6875rem] font-extrabold text-white',
                             'inset-x-4 bottom-1 h-16 bg-brand-teal-deep/70' => $depth === 1,
                             'inset-x-9 -bottom-2 h-16 bg-brand-teal-deep/40' => $depth === 2,
                         ])
                         style="--deck-depth: {{ $depth }}"
                         x-bind:class="leaving === 'down' ? 'is-rising' : ''"
-                        aria-label="{{ __('Lihat beasiswa berikutnya') }}"
-                        data-sfx="none"
+                        aria-hidden="true"
                         data-test="stack-peek"
                     >
                         {{-- QC 2026-12-05: only the first peek is tall enough for a name; the deepest one stays a plain edge. --}}
                         <span @class(['block max-w-[85%] truncate', 'sr-only' => $depth === 2])>{{ $peek->scholarship?->scholarship_name }}</span>
-                    </button>
+                    </div>
                 @endforeach
 
                 <div

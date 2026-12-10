@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Auth;
  */
 class MenteeBehavior extends Widget
 {
-    protected static ?int $sort = -14;
+    protected static ?int $sort = -9;
 
     protected int|string|array $columnSpan = 'full';
 

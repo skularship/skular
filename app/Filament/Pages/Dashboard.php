@@ -11,6 +11,7 @@ use App\Filament\Widgets\IssueBoard;
 use App\Filament\Widgets\JourneyProgress;
 use App\Filament\Widgets\MenteeBehavior;
 use App\Filament\Widgets\MenteeFunnel;
+use App\Filament\Widgets\MenteeProfileInsight;
 use App\Filament\Widgets\ModuleFeedbackSummary;
 use App\Filament\Widgets\MoneyClosing;
 use App\Filament\Widgets\PaymentStats;
@@ -35,9 +36,9 @@ use Livewire\Attributes\Url;
 
 /**
  * "Dasbor", the CEO dashboard (revisi 2026-12-06, malam: CEO and technical views split). Numbers and charts only, in
- * reading order: Ringkasan (WeeklyInsight), Grafik pengguna (UserTrend: pendaftar, DAU, pembelian, kunjungan with a
- * day drill-down), Perilaku & retensi (MenteeBehavior, folded), Keluhan & kebutuhan (IssueBoard, folded), then
- * "Perlu ditindak" (ActionInbox). Shortcuts, operational widgets and technical problems live on Operational
+ * reading order: Ringkasan (WeeklyInsight), Peminat beasiswa (ScholarshipInterest), Langkah per beasiswa
+ * (ScholarshipStepProgress), Profil mentee (MenteeProfileInsight), Perilaku & retensi (MenteeBehavior), then
+ * "Perlu ditindak" (ActionInbox); the folded ones open on click. Shortcuts, operational widgets and technical problems live on Operational
  * ("Operasional & teknis"). Module-era widgets stay off both pages.
  *
  * P2 2026-12-08 (objektif 6 "dashboard per role"): three views on the same page, switched with the header buttons
