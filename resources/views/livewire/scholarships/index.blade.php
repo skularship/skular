@@ -146,11 +146,14 @@
                     <x-icons.app-icon name="arrows-up-down" class="size-5" />
                     <span class="hidden sm:inline">{{ __($sorts[$sort] ?? 'Urutkan') }}</span>
                 </button>
+                {{-- Revisi 2026-12-10 (Farhan: "urutkan terpotong di mobile"): on phones the options open as a bottom sheet
+                     above the bottom nav instead of a drop-down that ran off the left edge. --}}
+                <div x-show="sorting" x-cloak class="fixed inset-0 z-[55] bg-brand-ink/40 sm:hidden" x-transition.opacity x-on:click="sorting = false"></div>
                 <ul
                     x-show="sorting"
                     x-cloak
                     x-transition.origin.top.right
-                    class="absolute top-[calc(100%+8px)] right-0 z-40 w-56 overflow-hidden rounded-[20px] border-2 border-brand-line bg-white p-1.5 shadow-[0_6px_0_var(--color-brand-line),0_24px_50px_-20px_rgb(9_9_11/0.35)]"
+                    class="z-[56] overflow-hidden rounded-[20px] border-2 border-brand-line bg-white p-1.5 shadow-[0_6px_0_var(--color-brand-line),0_24px_50px_-20px_rgb(9_9_11/0.35)] max-sm:fixed max-sm:inset-x-3 max-sm:bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] sm:absolute sm:top-[calc(100%+8px)] sm:right-0 sm:z-40 sm:w-56"
                     role="menu"
                     data-test="sort-panel"
                 >
