@@ -27,6 +27,19 @@ dengan goal Skular**.
 
 ---
 
+## V2.22.0 (2026-12-10)
+- [Insting Farhan, 15 poin revisi] **Latihan di setiap tahap seleksi**: langkah Tes Bahasa dan Tes & Tahap Lain di Daftar punya kartu *Latihan bareng Skular* dengan tombol utama ke Try Out yang cocok (IELTS/TOEFL/Duolingo/TOEIC/SAT sesuai syarat beasiswa) atau Tes IQ + TBS, plus tautan ke situs tes resmi (bisa diubah di Pengaturan Situs > Latihan). `/latihan` juga punya bagian *Ambil sertifikat resminya*.
+  - Goal/Value: objektif 1 (lebih cepat): dari "aku perlu IELTS" langsung latihan di Skular, lalu ke situs resminya.
+  - Ukur dengan: klik Try Out dari langkah Tes Bahasa.
+- [Insting Farhan] **Kunci Pro tampil penuh**: semua fitur Pro yang terkunci menampilkan seluruh tampilannya dengan isi contoh, gembok beranimasi, dan awan halus; tombol tidak lagi menimpa teks (bug Paket Daftar). Kartu gembok polos di Pelajari soal, Pembahasan, Teori, hasil Try Out Gratis, materi/hasil Tes IQ, dan video Pro diganti.
+- [Insting Farhan] **Toko lebih simpel**: voucher terbaik dipasang otomatis (yang lain di balik *Ganti*), kode/referral/Lucky Draw dilipat jadi satu, dan satu pesan utama yang sesuai perilaku mentee (sudah pilih N beasiswa, beasiswa yang hampir beres, hasil Try Out menunggu).
+  - Ukur dengan: klik bayar per kunjungan Toko.
+- [Insting Farhan] **Kalender beasiswa**: filter sama seperti daftar (cari, jenjang, cakupan, dana, semester, syarat, lokasi, Pilihanku saja) dan saklar *Daftar / Kalender* yang jelas di judul halaman. Copy batas paket jadi "Pilih 7 Beasiswa? PRO".
+- [Insting Farhan] **Video kelas di tiap langkah**: langkah Daftar dan Kenali Diri tanpa video menampilkan bingkai *Video kelas · segera tayang*; judul per langkah dan saklar di Pengaturan Situs > Daftar > Video langkah. Video asli tetap lewat *Video langkah & Kelas* (kini juga untuk langkah cerita).
+- [Insting Farhan] **Game & web ringan**: perangkat lemah (RAM/CPU kecil, hemat data) otomatis memakai mode ringan (tanpa blur kaca, partikel setengah, layar 1x). Skular Arena bawaan grafis paling ringan dan tingkat Prajurit jauh lebih mudah; game arcade punya target menang cepat dan pilihan kesulitan baru muncul setelah menang pertama. Keluar game = keluar layar penuh.
+- [Feedback user] **Mentor AI**: setelah kirim, pertanyaanmu tetap terlihat di atas, chat tidak lompat ke paling bawah. **Try Out & Tes IQ**: tombol melayang *Mulai* yang menggulir ke tombol mulai.
+- [Insting Farhan] **Admin**: form Beasiswa punya *Pratinjau mentee* yang berubah langsung saat diketik (info, syarat, berkas, tahapan) + tautan ke halaman asli; Dasbor CEO dibuka ringkas (tombol *Analisis lengkap*) dengan pintasan ke Beasiswa.
+
 ## V2.21.0 (2026-12-10)
 - [Insting Farhan "improve pencocokan sampai pembuatan langkah", lanjutan celah V2.20.0] **Kelas sekolah dan tahun lulus**: di langkah jenjang profiling, siswa SMP/SMA/SMK memilih kelasnya (atau *Sudah lulus*), lulusan memilih tahun lulus. Keduanya opsional. Beasiswa khusus kelas 12 (BSI pelajar, Santri BAZNAS, Garuda S1 luar negeri) atau "lulusan maksimal N tahun" (Indonesia Bangkit 2 tahun) jadi *Kurang Cocok* bila tidak sesuai, belum diisi = ajakan mengisi.
   - Goal/Value: objektif 1 (lebih tepat): siswa kelas 10-11 tidak lagi melihat beasiswa kelas 12 sebagai "Sangat Cocok".
