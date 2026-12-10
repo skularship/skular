@@ -13,28 +13,6 @@ use App\Models\Scholarship;
 use App\Models\User;
 use Livewire\Livewire;
 
-/**
- * A complete, valid profiling batch as the browser sends it.
- *
- * @return array<string, string>
- */
-function validProfilingAnswers(int $cluster_id): array
-{
-    return [
-        'level' => 'S1',
-        'age' => '21',
-        'gpa' => '3.75',
-        'has_sktm' => '1',
-        'desired_level' => 'S2',
-        'desired_location' => 'luar_negeri',
-        'cluster' => (string) $cluster_id,
-        'study_field' => 'sains',
-        'campus_type' => 'negeri',
-        'province' => 'Jawa Barat',
-        'phone' => '081234567890',
-    ];
-}
-
 test('a guest is redirected to login before profiling', function () {
     $this->get(route('profiling'))->assertRedirect(route('login'));
 });

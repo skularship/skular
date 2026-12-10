@@ -70,3 +70,25 @@ function unlockApplicationFor(ScholarshipApplication $application): void
     app(CoinServiceInterface::class)->credit($user, (int) config('coins.unlock.application'), 'admin', 'test:unlock:'.$application->id);
     app(ApplicationAccessServiceInterface::class)->unlock($user, $application);
 }
+
+/**
+ * A complete, valid profiling batch as the browser sends it.
+ *
+ * @return array<string, string>
+ */
+function validProfilingAnswers(int $cluster_id): array
+{
+    return [
+        'level' => 'S1',
+        'age' => '21',
+        'gpa' => '3.75',
+        'has_sktm' => '1',
+        'desired_level' => 'S2',
+        'desired_location' => 'luar_negeri',
+        'cluster' => (string) $cluster_id,
+        'study_field' => 'sains',
+        'campus_type' => 'negeri',
+        'province' => 'Jawa Barat',
+        'phone' => '081234567890',
+    ];
+}
