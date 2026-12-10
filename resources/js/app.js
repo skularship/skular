@@ -7,6 +7,9 @@
  * work without JavaScript.
  */
 
+// Mode ringan for weak devices (html[data-lite], window.skularLite), first so every module below can read it.
+import './lite';
+
 // Onboarding coach marks (Alpine "productTour"), see resources/js/product-tour.js.
 import './product-tour';
 

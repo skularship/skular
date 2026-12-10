@@ -138,7 +138,8 @@ export function mount(container, initial = {}) {
     let W = 1, H = 1, DPR = 1;
     function resize() {
         const rect = container.getBoundingClientRect();
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        // Mode ringan (revisi 2026-12-10): weak devices draw the stage at 1x pixels.
+        DPR = Math.min(window.devicePixelRatio || 1, window.skularLite ? 1 : 2);
         W = Math.max(1, rect.width || window.innerWidth);
         H = Math.max(1, rect.height || window.innerHeight);
         canvas.width = Math.round(W * DPR);

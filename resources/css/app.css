@@ -4664,3 +4664,33 @@ html {
         transition: none;
     }
 }
+
+/* Mode ringan (revisi 2026-12-10, Farhan: "website sangat ringan & efisien tanpa menghilangkan animasi yang paling
+   penting"): on weak devices (few CPU cores, little memory, Data Saver; html[data-lite] set by app.js) desktops get
+   the same light look as phones (no live blur, no glass pseudo layers) and the looping decorations stand still.
+   Kept: small wins, celebrations, page transitions, button presses, progress bars. */
+html[data-lite] .sk-glass,
+html[data-lite] .sk-glass-dark,
+html[data-lite] .sk-nav.is-pill {
+    backdrop-filter: none;
+}
+
+html[data-lite] .sk-glass {
+    background: color-mix(in oklab, white 94%, var(--color-brand-cream));
+}
+
+html[data-lite] .sk-glass-dark {
+    background: var(--color-brand-teal-deep);
+}
+
+html[data-lite] .sk-glass::before,
+html[data-lite] .sk-glass::after {
+    display: none;
+}
+
+html[data-lite] :is(.sk-marquee, .sk-float, .sk-bob, .sk-cta-shine, .sk-diamond--float, [data-anim-loop]),
+html[data-lite] :is(.sk-marquee, .sk-float, .sk-bob, .sk-cta-shine, .sk-diamond--float, [data-anim-loop]) *,
+html[data-lite] :is(.sk-cta-shine, .sk-diamond[data-gleam])::before,
+html[data-lite] :is(.sk-cta-shine, .sk-diamond[data-gleam])::after {
+    animation-play-state: paused !important;
+}
