@@ -62,7 +62,6 @@ class Wizard extends Component
         'has_sktm' => 'SKTM',
         'desired_level' => 'Target',
         'desired_location' => 'Lokasi',
-        'cluster' => 'Bidang',
         'study_field' => 'Kampus & daerah',
         'phone' => 'Telepon',
     ];

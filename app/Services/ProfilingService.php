@@ -9,6 +9,7 @@ use App\Enums\EducationLevel;
 use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
+use App\Models\Cluster;
 use App\Models\User;
 use App\Support\LanguageScore;
 use Illuminate\Support\Facades\DB;
@@ -36,9 +37,28 @@ class ProfilingService implements ProfilingServiceInterface
         'age',
         'has_sktm',
         'desired_location',
-        'cluster',
+        // Revisi 2026-12-10 (Farhan): the separate "Bidang" step is gone; its cluster follows the rumpun jurusan.
         'study_field',
         'phone',
+    ];
+
+    /**
+     * Rumpun jurusan → bidang minat (cluster name), the reverse of Wizard::CLUSTER_FIELDS.
+     *
+     * @var array<string, string>
+     */
+    public const FIELD_CLUSTERS = [
+        'teknologi' => 'teknologi',
+        'sains' => 'engineering',
+        'teknik' => 'engineering',
+        'ekonomi_bisnis' => 'bisnis',
+        'sosial_hukum' => 'sosial',
+        'humaniora' => 'sosial',
+        'pendidikan' => 'pendidikan',
+        'agama' => 'pendidikan',
+        'kesehatan' => 'kesehatan',
+        'seni_desain' => 'seni',
+        'pertanian' => 'pertanian',
     ];
 
     /**
@@ -141,7 +161,7 @@ class ProfilingService implements ProfilingServiceInterface
                 'has_sktm' => (bool) $validated['has_sktm'],
                 'desired_level' => EducationLevel::from((string) $validated['desired_level']),
                 'desired_location' => LocationScope::from((string) $validated['desired_location']),
-                'cluster_id' => (int) $validated['cluster'],
+                'cluster_id' => self::clusterFor(StudyField::from((string) $validated['study_field'])) ?? (filled($validated['cluster'] ?? null) ? (int) $validated['cluster'] : $user->cluster_id),
                 'study_field' => StudyField::from((string) $validated['study_field']),
                 'campus_type' => CampusType::from((string) $validated['campus_type']),
                 'campus_name' => self::cleanText($validated['campus_name'] ?? null),
@@ -156,6 +176,22 @@ class ProfilingService implements ProfilingServiceInterface
         });
 
         return $user;
+    }
+
+    /**
+     * The bidang minat (cluster) that fits a rumpun jurusan (revisi 2026-12-10), or null when that cluster is not active.
+     */
+    public static function clusterFor(StudyField $field): ?int
+    {
+        $name = self::FIELD_CLUSTERS[$field->value] ?? null;
+
+        if ($name === null) {
+            return null;
+        }
+
+        $id = Cluster::query()->where('name', $name)->where('is_active', true)->value('id');
+
+        return $id === null ? null : (int) $id;
     }
 
     /**

@@ -48,7 +48,7 @@ class ProductTourService implements ProductTourServiceInterface
                 ['[data-tour="scholarship-filters"]', 'Cari dan filter', 'Ketik nama beasiswa, atau buka Filter buat saring jenjang, cakupan, dan lokasi. Filternya rapi terlipat biar halamannya tetap lega.'],
             ],
             ProductTour::Profiling => [
-                [null, 'Lengkapi Profil Diri', 'Jawab 9 pertanyaan singkat soal jenjang, usia, IPK, kampus, dan target studimu. Di halaman ini kamu juga bisa buka tab CV Saya kapan aja.'],
+                [null, 'Lengkapi Profil Diri', 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, kampus, dan target studimu. Di halaman ini kamu juga bisa buka tab CV Saya kapan aja.'],
                 ['[data-test="profiling-wizard"]', 'Satu pertanyaan per langkah', 'Pilih kondisi yang paling sesuai sama kamu sekarang biar hasil rekomendasinya makin akurat.'],
                 ['[data-test="profiling-next"]', 'Auto tersimpan sementara', 'Isianmu aman tersimpan di perangkat ini pas kamu pindah langkah, dan bisa kamu update kapan aja nanti.'],
             ],
