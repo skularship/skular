@@ -525,3 +525,16 @@ html, body {
         top: calc(max(8px, env(safe-area-inset-top)) + 46px);
     }
 }
+
+/* Revisi 2026-12-10: hint shown while the difficulty choice is still locked (first win opens it). */
+.arc-goal-hint {
+    margin: 12px auto 0;
+    max-width: 320px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(255, 209, 102, 0.14);
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    color: #ffe6a6;
+    font-size: 13px;
+    font-weight: 800;
+}
