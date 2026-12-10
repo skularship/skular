@@ -52,8 +52,10 @@ return [
             // 1.9 (2026-12-08): profiling asks campus kind, campus, study field, major and province (matching).
             // 1.10 (2026-12-08): Setoran Berkas also on Gratis, up to plans.free.vault_files documents.
             // 1.11 (2026-12-08): anonymous community numbers (sinyal komunitas) may show to other mentees.
-            'version' => '1.11',
-            'effective_at' => '2026-12-08',
+            // 1.12 (2026-12-10): optional gender, school grade and graduation year in profiling; the language score
+            // written in Tes Bahasa is also used for matching.
+            'version' => '1.12',
+            'effective_at' => '2026-12-10',
         ],
         'terms' => [
             // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).
