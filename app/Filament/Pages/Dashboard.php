@@ -12,6 +12,7 @@ use App\Filament\Widgets\JourneyProgress;
 use App\Filament\Widgets\MenteeBehavior;
 use App\Filament\Widgets\MenteeFunnel;
 use App\Filament\Widgets\MenteeProfileInsight;
+use App\Filament\Widgets\MenteeVoice;
 use App\Filament\Widgets\ModuleFeedbackSummary;
 use App\Filament\Widgets\MoneyClosing;
 use App\Filament\Widgets\PaymentStats;
@@ -100,8 +101,9 @@ class Dashboard extends BaseDashboard
         return match ($this->currentView()) {
             // Objektif 3 (keputusan Farhan 2026-12-08): "Perlu diperbaiki hari ini" opens every view.
             'teknis' => [FixToday::class, AiHealth::class, TechHealth::class, PaymentStats::class],
-            'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, ScholarshipStepCompletion::class, ScholarshipDataHealth::class],
-            default => [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, ScholarshipStepCompletion::class, ScholarshipInterest::class, ProfileInsight::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
+            // Keputusan Farhan 2026-12-10: "Suara mentee" sums up the short feedback and what mentees ask the mentor.
+            'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, MenteeVoice::class, ScholarshipStepCompletion::class, ScholarshipDataHealth::class],
+            default => [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, MenteeVoice::class, ScholarshipStepCompletion::class, ScholarshipInterest::class, ProfileInsight::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
         };
     }
 

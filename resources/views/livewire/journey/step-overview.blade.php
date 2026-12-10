@@ -113,6 +113,11 @@
         </ol>
     </section>
 
+    @if ($step === 'l5')
+        {{-- Keputusan Farhan 2026-12-10: interview answers are built from the mentee's own story, strongly recommended first. --}}
+        <x-journey.story-doors :parts="$snapshot->storyDoors()" for="wawancara" class="mt-5" />
+    @endif
+
     @if ($path_step !== null)
         <x-journey.why :step="$path_step" class="mt-5" />
     @endif

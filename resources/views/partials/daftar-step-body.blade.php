@@ -103,20 +103,11 @@
         @endif
     @endif
 
-    {{-- Langkah v2 (2026-12-07): the story material is a helper here, never a lock. One line; it
-         disappears once Kenali Diri is done. --}}
-    @if (in_array($leg['key'], ['esai', 'wawancara'], true) && isset($path['story']) && ! $path['story']['done'])
-        <a href="{{ $path['story']['url'] }}" wire:navigate class="mt-4 flex items-center gap-3 rounded-2xl border-2 border-dashed border-brand-teal/40 px-3 py-2.5 hover:border-brand-teal" data-sfx="next" data-test="story-helper-{{ $leg['key'] }}">
-            <x-icons.app-icon name="light-bulb" class="size-5 text-brand-teal-deep" />
-            <span class="min-w-0 flex-1">
-                <span class="block font-display text-sm font-extrabold text-brand-ink">{{ __('Butuh bahan cerita?') }}</span>
-                <span class="block text-xs text-zinc-600">{{ __('Kumpulkan pengalamanmu sekali, kepakai di semua esai & wawancara.') }}</span>
-                @if ($path['story']['percent'] > 0)
-                    <x-ui.cute-progress :value="$path['story']['percent']" size="sm" class="mt-1 w-28" :label="__('Progres bahan cerita')" />
-                @endif
-            </span>
-            <x-icons.app-icon name="chevron-right" class="size-4 text-zinc-400" />
-        </a>
+    {{-- Langkah v2 (2026-12-07): the story material is a helper here, never a lock. Keputusan Farhan 2026-12-10
+         (economic moat): strongly recommended before writing the essay or practising the interview, as three doors,
+         Pengalaman (masa lalu + sekarang), Benang merah (Ikigai), Masa depan, each earning Diamond once. --}}
+    @if (in_array($leg['key'], ['esai', 'wawancara'], true) && isset($path['story']))
+        <x-journey.story-doors :parts="$path['story']['parts'] ?? []" :percent="$path['story']['percent']" :for="$leg['key']" class="mt-4" />
     @endif
 
     @include('partials.step-videos', ['step_key' => $leg['key']])
@@ -157,10 +148,13 @@
     {{-- Feedback T1 (2026-12-08): one tap tells the team whether this step is clear. --}}
     @if ($primary !== null && $leg['key'] !== 'pilih')
         @php $verdict = $step_verdicts[$leg['key']] ?? null; @endphp
-        <div class="mt-5 flex items-center justify-center gap-2 border-t border-brand-line pt-3 text-xs text-zinc-500" data-test="step-feedback-{{ $leg['key'] }}">
+        {{-- Revisi 2026-12-10: lights up after a long or repeated look while unanswered (x-feedback.nudge), 1 Diamond once per step. --}}
+        <x-feedback.nudge :store="'step.'.$primary->id.'.'.$leg['key']" :answered="$verdict !== null" class="mt-5 border-t border-brand-line pt-3">
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-500" data-test="step-feedback-{{ $leg['key'] }}">
             <span>{{ __('Langkah ini jelas?') }}</span>
             <button type="button" wire:click="rateStep({{ $primary->id }}, '{{ $leg['key'] }}', 'clear')" data-sfx="select" @class(['inline-flex min-h-8 items-center gap-1 rounded-full border px-3 font-display font-extrabold transition', 'border-leaf bg-leaf-soft text-leaf-ink' => $verdict === 'clear', 'border-brand-line text-zinc-600 hover:border-leaf' => $verdict !== 'clear']) data-test="step-clear-{{ $leg['key'] }}">👍 {{ __('Jelas') }}</button>
             <button type="button" wire:click="rateStep({{ $primary->id }}, '{{ $leg['key'] }}', 'confused')" x-on:click="$dispatch('close-step')" data-sfx="select" @class(['inline-flex min-h-8 items-center gap-1 rounded-full border px-3 font-display font-extrabold transition', 'border-coral bg-coral-soft text-coral-ink' => $verdict === 'confused', 'border-brand-line text-zinc-600 hover:border-brand-orange' => $verdict !== 'confused']) data-test="step-confused-{{ $leg['key'] }}">😕 {{ __('Bingung') }}</button>
         </div>
+        </x-feedback.nudge>
     @endif
 @endif

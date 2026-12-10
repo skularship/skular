@@ -122,6 +122,8 @@ return [
             // Keputusan Farhan 2026-12-07: gift for finishing the profiling right after signing up.
             'profiling' => ['title' => 'Selesaikan profiling beasiswa', 'diamond' => 30, 'url' => '/profiling'],
             'jagoan' => ['title' => 'Pilih pengalaman jagoanmu', 'diamond' => 10, 'url' => '/kenali-diri#jagoan'],
+            // Keputusan Farhan 2026-12-10: the benang merah (Ikigai) earns Diamond like the other Kenali Diri steps.
+            'step_l2' => ['title' => 'Temukan benang merahmu (Ikigai)', 'diamond' => 15, 'url' => '/kenali-diri/langkah/l2'],
             'step_l3a' => ['title' => 'Selesaikan langkah Arah (mau jadi apa)', 'diamond' => 15, 'url' => '/kenali-diri/langkah/l3a'],
             'step_l3b' => ['title' => 'Selesaikan langkah Kontribusi', 'diamond' => 20, 'url' => '/kenali-diri/langkah/l3b'],
             'profile' => ['title' => 'Tuntaskan semua langkah Kenali Diri', 'diamond' => 25, 'url' => '/kenali-diri'],
@@ -131,6 +133,8 @@ return [
             // rated recommendation). Not counted as effort for the voucher tiers (VoucherService::effortScore()).
             'mentor_feedback' => ['title' => 'Kasih masukan ke Mentor AI', 'diamond' => 1],
             'match_feedback' => ['title' => 'Nilai rekomendasi beasiswa dari AI', 'diamond' => 1, 'url' => '/scholarships?cocokkan=1#rekomendasi'],
+            // Keputusan Farhan 2026-12-10: "Langkah ini jelas?" answered, once per step (not per scholarship).
+            'step_feedback' => ['title' => 'Jawab "Langkah ini jelas?" di tiap langkah', 'diamond' => 1, 'url' => '/dashboard'],
         ],
     ],
 

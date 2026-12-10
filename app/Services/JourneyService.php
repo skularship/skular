@@ -556,6 +556,7 @@ class JourneyService implements JourneyServiceInterface
 
         $draft = $this->ownedDraft($user, $draft_id);
         $was_done = [
+            'l2' => $snapshot->l2_done,
             'l3a' => $snapshot->l3a_done,
             'l3b' => $snapshot->l3b_done,
         ];
@@ -587,6 +588,11 @@ class JourneyService implements JourneyServiceInterface
         }
 
         $after = $this->snapshot($user);
+
+        // Keputusan Farhan 2026-12-10: the benang merah (Ikigai) is part of the moat too, so it earns Diamond as well.
+        if (! $was_done['l2'] && $after->l2_done) {
+            $this->rewards->rewardMilestone($user, 'step_l2');
+        }
 
         if (! $was_done['l3a'] && $after->l3a_done) {
             $this->xp->award($user, 'step:l3a', (int) config('journey.xp.step_3a', 50));
@@ -620,7 +626,7 @@ class JourneyService implements JourneyServiceInterface
      *
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  ScholarshipApplication|null  $application  The scholarship the path is for (with scholarship loaded), or null.
-     * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
+     * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string, parts: list<array{key: string, label: string, hint: string, done: bool, url: string, icon: string}>}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
      */
     public function path(JourneySnapshot $snapshot, ?ScholarshipApplication $application): array
     {
@@ -663,7 +669,7 @@ class JourneyService implements JourneyServiceInterface
      * @param  User  $user  The mentee.
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  Collection<int, ScholarshipApplication>  $applications  The mentee's applications with scholarship.
-     * @return array<int, array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}> Application id => path.
+     * @return array<int, array{needs_story: bool, story: array{percent: int, done: bool, url: string, parts: list<array{key: string, label: string, hint: string, done: bool, url: string, icon: string}>}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}> Application id => path.
      */
     public function paths(User $user, JourneySnapshot $snapshot, Collection $applications): array
     {
@@ -690,7 +696,7 @@ class JourneyService implements JourneyServiceInterface
      * @param  ScholarshipApplication|null  $application  The scholarship, or null before choosing one.
      * @param  array{berkas_percent: int, essay_done: int}|null  $summary  Berkas and essay progress of that scholarship.
      * @param  array<string, array{position: int, after_submit: bool}>  $stages  First position and phase of each path stage of the scholarship (see stageOrders()).
-     * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
+     * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string, parts: list<array{key: string, label: string, hint: string, done: bool, url: string, icon: string}>}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
      */
     private function buildPath(JourneySnapshot $snapshot, ?ScholarshipApplication $application, ?array $summary, array $stages = []): array
     {
@@ -837,6 +843,13 @@ class JourneyService implements JourneyServiceInterface
                 ! $snapshot->l2_done => $resume(['l2'], route('journey.map')),
                 default => $resume($mimpi_steps, route('profile.self')),
             },
+            // Keputusan Farhan 2026-12-10 (economic moat): the three pieces shown in the essay and interview steps,
+            // past + present experience, the benang merah (Ikigai), and the future, each with its own door.
+            'parts' => [
+                ['key' => 'pengalaman', 'label' => __('Pengalaman'), 'hint' => __('Masa lalu & sekarang'), 'done' => $snapshot->l1_done, 'url' => route('journey.index'), 'icon' => 'clock'],
+                ['key' => 'benang_merah', 'label' => __('Benang merah'), 'hint' => __('Ikigai-mu'), 'done' => $snapshot->l2_done, 'url' => $resume(['l2'], route('journey.map')), 'icon' => 'link'],
+                ['key' => 'masa_depan', 'label' => __('Masa depan'), 'hint' => __('Mau jadi apa'), 'done' => $mimpi_done, 'url' => $resume($mimpi_steps, route('profile.self')), 'icon' => 'rocket-launch'],
+            ],
         ];
 
         // Number the legs across both zones, then mark done / current / open / locked.

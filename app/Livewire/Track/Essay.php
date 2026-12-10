@@ -488,6 +488,7 @@ class Essay extends Component
             'pitfalls' => (array) config('journey.essay.pitfalls', []),
             'paraphrase_checklist' => (array) config('journey.essay.paraphrase_checklist', []),
             'canvas_done' => $application->essay_canvas_done_at !== null,
+            'story_doors' => $snapshot->storyDoors(),
         ]);
     }
 }

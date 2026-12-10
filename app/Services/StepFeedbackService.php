@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\StepFeedbackServiceInterface;
 use App\Models\ScholarshipApplication;
 use App\Models\StepFeedback;
@@ -28,6 +29,9 @@ class StepFeedbackService implements StepFeedbackServiceInterface
             ['user_id' => $user->id, 'scholarship_application_id' => $application->id, 'step_key' => $step_key],
             ['verdict' => $verdict],
         );
+
+        // Keputusan Farhan 2026-12-10: thanks with 1 Diamond, once per step key (the ledger reference is unique).
+        app(EffortRewardServiceInterface::class)->rewardMilestone($user, 'step_feedback', $step_key);
     }
 
     /**
@@ -47,8 +51,10 @@ class StepFeedbackService implements StepFeedbackServiceInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @param  bool  $include_clear  Also keep steps nobody answered "Bingung" (the admin summary).
      */
-    public function confusingSteps(int $days = 14): array
+    public function confusingSteps(int $days = 14, bool $include_clear = false): array
     {
         $rows = StepFeedback::query()
             ->where('updated_at', '>=', now()->subDays($days))
@@ -67,8 +73,25 @@ class StepFeedbackService implements StepFeedbackServiceInterface
                 'clear' => (int) $row->getAttribute('clear'),
                 'last_at' => $row->getAttribute('last_at') === null ? null : (string) $row->getAttribute('last_at'),
             ])
-            ->filter(fn (array $step): bool => $step['confused'] > 0)
+            ->filter(fn (array $step): bool => $include_clear || $step['confused'] > 0)
             ->sortByDesc('confused')
+            ->all());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function summary(int $days = 30): array
+    {
+        return array_values(collect($this->confusingSteps($days, true))
+            ->map(fn (array $step): array => [
+                'step' => $step['step'],
+                'title' => $step['title'],
+                'confused' => $step['confused'],
+                'clear' => $step['clear'],
+                'confused_percent' => (int) round($step['confused'] / max(1, $step['confused'] + $step['clear']) * 100),
+            ])
+            ->sortByDesc(fn (array $step): int => $step['confused_percent'] * 10000 + $step['confused'])
             ->all());
     }
 }

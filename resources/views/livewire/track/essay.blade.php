@@ -38,6 +38,9 @@
 
     <x-journey.why step="esai" />
 
+    {{-- Keputusan Farhan 2026-12-10: the essay is built from the mentee's own story, strongly recommended first. --}}
+    <x-journey.story-doors :parts="$story_doors" for="esai" />
+
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-[auto_1fr] sm:items-stretch">
         {{-- Mode switch: six guided blocks or one free canvas. --}}
         <div class="grid grid-cols-2 gap-1.5 self-start rounded-[20px] bg-surface-alt p-1.5" role="radiogroup" aria-label="{{ __('Cara menulis esai') }}" data-test="essay-mode">
