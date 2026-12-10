@@ -265,6 +265,27 @@
                                 class="sk-field max-h-28 min-h-11 flex-1 resize-none text-sm"
                                 data-test="live-mentor-input"
                             ></textarea>
+                            {{-- Revisi 2026-12-10: tanya pakai suara. Browser speech-to-text, gratis, tanpa unggah audio. --}}
+                            <div
+                                x-data="voiceDictation({ lang: 'id-ID' })"
+                                x-on:voice-text="$wire.question = (($wire.question || '').trim() + ' ' + $event.detail).trim(); $nextTick(() => $refs.input?.focus())"
+                                class="relative shrink-0"
+                            >
+                                <button
+                                    type="button"
+                                    x-on:click="toggle()"
+                                    data-sfx="none"
+                                    x-bind:aria-pressed="listening ? 'true' : 'false'"
+                                    x-bind:class="listening ? 'sk-grad-coral text-white' : 'bg-coral-soft text-coral-ink hover:bg-coral-soft/70'"
+                                    class="relative grid size-11 place-items-center rounded-2xl transition-colors"
+                                    aria-label="{{ __('Tanya pakai suara') }}"
+                                    data-test="live-mentor-voice"
+                                >
+                                    <span x-show="listening" x-cloak class="absolute inset-1.5 animate-ping rounded-xl bg-white/40 motion-reduce:animate-none" aria-hidden="true"></span>
+                                    <x-icons.app-icon name="microphone" variant="s" class="relative size-5" />
+                                </button>
+                                <p x-show="(listening && interim !== '') || error !== ''" x-cloak class="absolute right-0 bottom-full mb-2 w-60 rounded-xl bg-coral-soft px-3 py-2 text-[12px] text-coral-ink shadow-sm" x-bind:class="error !== '' ? 'font-semibold' : 'italic'" x-text="error !== '' ? error : interim" aria-live="polite"></p>
+                            </div>
                             <button type="submit" wire:loading.attr="disabled" wire:target="send, askTemplate, choose" data-sfx="ai" class="sk-btn-3d sk-btn--primary grid size-11 shrink-0 place-items-center rounded-2xl disabled:opacity-50" aria-label="{{ __('Kirim') }}" data-test="live-mentor-send">
                                 <x-icons.app-icon name="paper-airplane" variant="s" class="size-5" />
                             </button>
