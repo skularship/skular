@@ -7132,6 +7132,2138 @@
                 "closing_date": "2027-01-14"
             },
             "qc": "Sumber resmi siklus ini (admisi Fall 2027). Beasiswa otomatis untuk yang diterima, tanpa pendaftaran terpisah. Biaya pendaftaran USD 80 adalah biaya admisi kampus (bukan pungutan beasiswa). Untuk lulusan SMA (atau yang lulus paling lambat 31 Agu 2027), WNA tanpa kewarganegaraan Korea; mahasiswa yang sudah kuliah boleh daftar sebagai mahasiswa baru (bukan transfer), jadi school_grades sengaja tidak diisi. Skor bahasa hanya \"disarankan\", jadi language_minimums tidak diisi. Jalur Early (22 Sep-22 Okt 2026) sudah tutup. funding_type parsial: KAIST sendiri memperkirakan sisa biaya sekitar KRW 280 ribu/bulan. Harus menjaga IPK di atas 2,7/4,3 setelah tahun pertama. study_fields sains/teknologi/teknik karena KAIST kampus sains dan teknik (perlu dicek bila ada jurusan bisnis/humaniora S1). QC 5 fakta (tuition 8 semester; KRW 350.000/bulan; tutup 14 Jan 2027 18.00 KST; skor tes standar wajib; wawancara 3 Mar bila diminta) cocok."
+        },
+        {
+            "slug": "chevening",
+            "names": [
+                "Chevening Scholarship",
+                "Chevening Scholarships",
+                "Beasiswa Chevening",
+                "Chevening",
+                "Chevening Scholarship Indonesia",
+                "Beasiswa Chevening Inggris",
+                "Beasiswa Chevening UK",
+                "Chevening Awards",
+                "Beasiswa Pemerintah Inggris Chevening"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "Chevening Scholarship",
+                "location": "Inggris",
+                "link": "https://www.chevening.org/scholarship/indonesia/"
+            },
+            "distinct": [
+                "Fellowship",
+                "Fellowships",
+                "SIDS"
+            ],
+            "fields": {
+                "institution": "Pemerintah Inggris (FCDO), Chevening",
+                "link": "https://www.chevening.org/scholarship/indonesia/",
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Pendanaan penuh untuk master satu tahun di Inggris dari Pemerintah Inggris.",
+                "key_benefits": [
+                    "Pendanaan penuh untuk master satu tahun di kampus Inggris pilihanmu",
+                    "Jaringan alumni Chevening di seluruh dunia",
+                    "Beasiswa mitra tambahan (partner awards) dengan pesaing lebih sedikit"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "rekomendasi",
+                    "loa_unconditional"
+                ],
+                "usual_open_month": 8,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "master satu tahun",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Pendanaan penuh (fully-funded)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "GBP",
+                        "note": "Untuk hidup dan kuliah satu tahun di Inggris. Biaya wisuda tidak ditanggung.",
+                        "source_url": "https://www.chevening.org/scholarships/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online, pilih 3 program master di Inggris",
+                    "needs": "Isi aplikasi online Chevening (simpan kode akses unikmu), pilih 3 program master satu tahun di kampus Inggris yang berbeda, dan tulis nama serta kontak 2 perekomendasi. Syarat: minimal 2 tahun pengalaman kerja (2.800 jam) setelah lulus S1 dan bersedia pulang ke Indonesia minimal 2 tahun.",
+                    "example": null,
+                    "timing": "Biasanya Agustus-Oktober, tutup 11.00 UTC. Siklus 2027-28 sudah tutup",
+                    "source_url": "https://www.chevening.org/apply/application-timeline/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis 4 esai: kepemimpinan, relasi, pilihan program, rencana karier",
+                    "needs": "Jawab 4 pertanyaan: contoh kepemimpinan dan pengaruhmu, contoh membangun relasi profesional yang berdampak, alasan program pilihan pertamamu (modul yang relevan), dan rencana karier jangka pendek, menengah, panjang. Tulis sendiri: jawaban buatan AI dilarang dan dicek Chevening.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.chevening.org/resource-hub/guidance/application-criteria/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Daftar ke 3 kampus Inggris dan kejar unconditional offer",
+                    "needs": "Daftar ke kampus segera setelah aplikasi Chevening terkirim. Minimal satu unconditional offer wajib diunggah sebelum tenggat.",
+                    "example": null,
+                    "timing": "Siklus 2027-28: paling lambat 8 Jul 2027, 17.00 waktu Inggris",
+                    "source_url": "https://www.chevening.org/apply/application-timeline/",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Cek kelayakan dan penilaian reading committee",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Oktober-Januari",
+                    "source_url": "https://www.chevening.org/apply/application-timeline/",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Shortlist dan wawancara di Kedutaan Inggris",
+                    "needs": "Yang lolos shortlist diundang wawancara. Unggah tanda pengenal berfoto, ijazah S1, dan 2 surat rekomendasi paling lambat 7 hari kerja sebelum wawancara.",
+                    "example": null,
+                    "timing": "Shortlist pertengahan Februari, wawancara Maret-April",
+                    "source_url": "https://www.chevening.org/apply/application-timeline/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil",
+                    "needs": "Kuliah di Inggris mulai September/Oktober.",
+                    "example": null,
+                    "timing": "Mulai pertengahan Juni",
+                    "source_url": "https://www.chevening.org/apply/application-timeline/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "2 surat rekomendasi (bahasa Inggris)",
+                    "detail": "Dari orang yang mengenalmu secara profesional/akademik, bukan teman atau keluarga; ditujukan ke Kedutaan Inggris. Bahasa lain wajib dengan terjemahan notaris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.chevening.org/resource-hub/guidance/references/",
+                    "source_quote": "If you advance to the next stage of the application process, you’ll need to provide two reference letters."
+                },
+                {
+                    "name": "Ijazah S1",
+                    "detail": "Dokumen resmi kampus berisi gelar dan predikat; transkrip tidak diterima.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.chevening.org/resource-hub/guidance/prepare-your-application/",
+                    "source_quote": "Your undergraduate degree certificate."
+                },
+                {
+                    "name": "Tanda pengenal berfoto (KTP/paspor)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.chevening.org/apply/application-timeline/",
+                    "source_quote": "Documents include photo ID, undergraduate education certificate/diploma, and reference letters."
+                },
+                {
+                    "name": "Unconditional offer dari kampus Inggris",
+                    "detail": "Minimal satu dari 3 program pilihanmu.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.chevening.org/apply/application-timeline/",
+                    "source_quote": "The deadline to receive and submit at least one unconditional UK university offer is 17:00 BST (UK time) on 8 July 2027."
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Chevening in Indonesia",
+                    "url": "https://www.chevening.org/scholarship/indonesia/",
+                    "note": "Aplikasi 2027-2028 sudah tutup."
+                },
+                {
+                    "label": "Chevening: eligibility criteria",
+                    "url": "https://www.chevening.org/apply/eligibility/",
+                    "note": "Pengalaman kerja 2 tahun, 3 program, wajib pulang 2 tahun."
+                },
+                {
+                    "label": "Chevening: application timeline",
+                    "url": "https://www.chevening.org/apply/application-timeline/",
+                    "note": "Buka Agustus, tutup Oktober, wawancara Maret-April, hasil Juni."
+                },
+                {
+                    "label": "Chevening: application criteria",
+                    "url": "https://www.chevening.org/resource-hub/guidance/application-criteria/",
+                    "note": "4 area esai."
+                },
+                {
+                    "label": "Chevening: references",
+                    "url": "https://www.chevening.org/resource-hub/guidance/references/",
+                    "note": "2 perekomendasi."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi chevening.org (siklus 2027-28, Indonesia sudah tutup). Bulan buka Agustus. Tidak ada IPK minimum dan tidak ada syarat skor bahasa dari Chevening (ikut syarat kampus). Syarat pengalaman kerja 2 tahun (2.800 jam) setelah S1 tidak punya kolom pencocokan, jadi ditulis di langkah. Nominal dana tidak ditulis di halaman yang dibaca. Pegawai/keluarga pegawai pemerintah Inggris, British Council, dan kampus mitra tidak boleh daftar. QC 5 fakta (2.800 jam kerja; pendanaan penuh 1 tahun; buka Agustus/tutup Oktober; 2 surat rekomendasi; wawancara Maret-April) cocok."
+        },
+        {
+            "slug": "gks-undergraduate",
+            "names": [
+                "Global Korea Scholarship (GKS) for Undergraduate Degrees",
+                "Global Korea Scholarship for Undergraduate Degrees",
+                "GKS Undergraduate",
+                "GKS-U",
+                "Beasiswa GKS S1",
+                "Beasiswa GKS Undergraduate",
+                "Global Korea Scholarship Undergraduate",
+                "Global Korea Scholarship",
+                "Global Korea Scholarship (GKS)",
+                "Beasiswa Global Korea Scholarship",
+                "GKS",
+                "Beasiswa GKS",
+                "Beasiswa Pemerintah Korea",
+                "Beasiswa Pemerintah Korea Selatan",
+                "KGSP",
+                "Korean Government Scholarship Program"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "create": {
+                "name": "Global Korea Scholarship (GKS) for Undergraduate Degrees",
+                "location": "Korea Selatan",
+                "link": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1"
+            },
+            "distinct": [
+                "Graduate",
+                "Master",
+                "Masters",
+                "PhD",
+                "Doctoral",
+                "Japan",
+                "Jepang",
+                "Exchange",
+                "Pertukaran",
+                "KAIST"
+            ],
+            "fields": {
+                "institution": "NIIED, Pemerintah Korea Selatan",
+                "link": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                "school_grades": [
+                    12
+                ],
+                "maximum_age": 24,
+                "funding_type": "penuh",
+                "funding_summary": "Tiket pesawat, kursus bahasa Korea 1 tahun, biaya kuliah, dan tunjangan bulanan.",
+                "key_benefits": [
+                    "Tiket pesawat",
+                    "Kursus bahasa Korea 1 tahun",
+                    "Biaya kuliah S1 (4-6 tahun) atau D3 (2-3 tahun)",
+                    "Tunjangan bulanan"
+                ],
+                "usual_open_month": 9,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "selama program",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tiket, kursus bahasa, kuliah, tunjangan bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "KRW",
+                        "note": "Nominal tertulis di panduan GKS-U tiap tahun.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online jalur Kedutaan di Study in Korea",
+                    "needs": "Jalur Kedutaan (umum): pilih maksimal 3 kampus GKS, minimal satu kampus Tipe B; jalur R-GKS maksimal 2 kampus Tipe B. Jalur kampus (UIC sains-teknik atau D3): daftar langsung ke kampus GKS. Nilai: minimal 80%, atau 20% teratas di kelas, atau memenuhi batas IPK. Kamu dan kedua orang tua bukan WN Korea.",
+                    "example": null,
+                    "timing": "Panduan terbit September; jalur Kedutaan September, jalur kampus September-November",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi Kedutaan/kampus, NIIED, dan kampus tujuan",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Oktober-Desember",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman akhir NIIED",
+                    "needs": "Mulai dengan kursus bahasa Korea 1 tahun, lalu kuliah.",
+                    "example": null,
+                    "timing": "Desember",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "GKS Undergraduate User Guide",
+                    "url": "https://www.studyinkorea.go.kr/public/v3/download/gks_undergraduate_user_guide.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Study in Korea: GKS Undergraduate Degrees",
+                    "url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                    "note": "Kuota, jalur, syarat, jadwal September-Desember."
+                }
+            ],
+            "dates": null,
+            "qc": "Halaman resmi Study in Korea (GKS). Panduan GKS-U 2027 (lampiran pengumuman) belum terbaca dari jaringan riset, jadi daftar berkas dan nominal tunjangan belum diisi (perlu riset lanjutan). Siklus 2027 (pengumuman September 2026) sudah tutup. Usia di bawah 25. Syarat nilai alternatif (80% atau 20% teratas atau IPK), jadi minimum_report tidak diisi. Kuota 286 (Kedutaan 156, kampus 130). QC 5 fakta (umur <25; maks 3 kampus minimal 1 Tipe B; September; tiket/bahasa/kuliah/tunjangan; pengumuman Desember) cocok."
+        },
+        {
+            "slug": "tanoto-teladan",
+            "names": [
+                "Beasiswa TELADAN Tanoto Foundation",
+                "TELADAN Tanoto Foundation",
+                "Tanoto Foundation TELADAN",
+                "Beasiswa Tanoto Foundation",
+                "Tanoto Foundation",
+                "TELADAN",
+                "Beasiswa TELADAN",
+                "Tanoto Scholarship",
+                "Beasiswa Tanoto",
+                "Program TELADAN",
+                "Program TELADAN Tanoto Foundation",
+                "Tanoto Foundation Scholarship"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "create": {
+                "name": "Beasiswa TELADAN Tanoto Foundation",
+                "location": "Indonesia",
+                "link": "https://www.tanotofoundation.org/initiative/teladan/"
+            },
+            "distinct": [
+                "BEACON",
+                "Fellowship",
+                "Medical Research",
+                "Professorship",
+                "SDG Academy"
+            ],
+            "fields": {
+                "institution": "Tanoto Foundation",
+                "link": "https://www.tanotofoundation.org/initiative/teladan/",
+                "max_semester": 1,
+                "minimum_report": 80,
+                "funding_type": "penuh",
+                "funding_summary": "Biaya kuliah penuh + uang saku bulanan + pelatihan kepemimpinan semester 2-8.",
+                "key_benefits": [
+                    "Biaya kuliah penuh",
+                    "Uang saku bulanan",
+                    "Pelatihan kepemimpinan terstruktur semester 2-8",
+                    "Dana tambahan untuk kompetisi, konferensi, dan sertifikasi",
+                    "Peluang magang di jaringan industri mitra"
+                ],
+                "requirement_tags": [
+                    "prestasi"
+                ],
+                "usual_open_month": 7,
+                "scope": "dalam_negeri",
+                "campuses": [
+                    "Institut Pertanian Bogor",
+                    "Institut Teknologi Bandung",
+                    "Universitas Brawijaya",
+                    "Universitas Diponegoro",
+                    "Universitas Gadjah Mada",
+                    "Universitas Hasanuddin",
+                    "Universitas Indonesia",
+                    "Universitas Mulawarman",
+                    "Universitas Riau",
+                    "Universitas Sumatera Utara"
+                ]
+            },
+            "funding": {
+                "basis": "selama kuliah S1",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.tanotofoundation.org/initiative/teladan/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang saku bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Nominal tidak dipublikasikan.",
+                        "source_url": "https://www.tanotofoundation.org/registration-for-the-teladan-scholarship-program-by-tanoto-foundation-is-now-open/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online lewat situs Tanoto Foundation",
+                    "needs": "Untuk mahasiswa S1 reguler semester 1 di 10 kampus mitra, rata-rata rapor kelas 12 minimal 8, aktif berorganisasi, dan tidak sedang menerima beasiswa lain (kecuali KIP Kuliah). Pemegang KIP Kuliah boleh ikut.",
+                    "example": null,
+                    "timing": "TELADAN 2027: 1 Jul-7 Sep 2026 (sudah tutup)",
+                    "source_url": "https://www.tanotofoundation.org/initiative/teladan/",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima TELADAN",
+                    "needs": "Penerima wajib ikut program kepemimpinan semester 2-8 dan menolak beasiswa lain.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.tanotofoundation.org/registration-for-the-teladan-scholarship-program-by-tanoto-foundation-is-now-open/"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Tanoto Foundation: TELADAN",
+                    "url": "https://www.tanotofoundation.org/initiative/teladan/",
+                    "note": "Kampus mitra, pendaftaran TELADAN 2027 1 Jul-7 Sep 2026, manfaat."
+                },
+                {
+                    "label": "Tanoto Foundation: pendaftaran TELADAN dibuka",
+                    "url": "https://www.tanotofoundation.org/registration-for-the-teladan-scholarship-program-by-tanoto-foundation-is-now-open/",
+                    "note": "Syarat lengkap (cohort 2026)."
+                }
+            ],
+            "dates": null,
+            "qc": "Situs resmi Tanoto Foundation. Syarat lengkap dari pengumuman cohort 2026 (Juli 2025); halaman program menulis pendaftaran cohort 2027 1 Jul-7 Sep 2026 dan 10 kampus yang sama. Rapor kelas 12 minimal 8/10 = minimum_report 80. Berkas dan tahapan seleksi tidak dirinci di situs, jadi hanya daftar dan pengumuman. QC 5 fakta (S1 semester 1; biaya kuliah penuh + uang saku; 1 Jul-7 Sep 2026; 10 kampus mitra; rapor 8) cocok."
+        },
+        {
+            "slug": "djarum-beasiswa-plus",
+            "names": [
+                "Djarum Beasiswa Plus",
+                "Beasiswa Djarum Plus",
+                "Beasiswa Djarum",
+                "Djarum Foundation Beasiswa Plus",
+                "Beswan Djarum",
+                "Beasiswa Djarum Foundation",
+                "Djarum Beasiswa Plus (Djarum Foundation)",
+                "Beasiswa Plus Djarum"
+            ],
+            "levels": [
+                "S1",
+                "D4"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Djarum Beasiswa Plus",
+                "location": "Indonesia",
+                "link": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus"
+            },
+            "distinct": [
+                "Bakti Pendidikan",
+                "Badminton",
+                "Bulutangkis"
+            ],
+            "fields": {
+                "institution": "Djarum Foundation",
+                "link": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                "min_semester": 4,
+                "max_semester": 4,
+                "minimum_value": 3.0,
+                "requires_interview": true,
+                "funding_type": "tunjangan",
+                "funding_summary": "Dana pendidikan + pelatihan soft skills (Nation Building, Leadership, Community Empowerment).",
+                "key_benefits": [
+                    "Dana pendidikan",
+                    "Pelatihan soft skills: Nation Building, Leadership Development, Community Empowerment",
+                    "Kompetisi dan jaringan alumni Beswan Djarum"
+                ],
+                "requirement_tags": [
+                    "prestasi",
+                    "wawancara"
+                ],
+                "usual_open_month": 4,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "selama periode beasiswa",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dana pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dipublikasikan di situs resmi.",
+                        "source_url": "https://djarumbeasiswaplus.org/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online dan unggah berkas",
+                    "needs": "Untuk mahasiswa S1/D4 semester 4 dari semua jurusan di kampus mitra, IPK minimal 3,00 di semester 3 (dan dijaga sampai akhir semester 4), aktif berorganisasi, dan tidak sedang menerima beasiswa lain. Isi formulir lengkap; email konfirmasi terkirim setelahnya.",
+                    "example": null,
+                    "timing": "2026: 8 Apr-10 Jun (dibuka sekali setahun)",
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes tulis daring",
+                    "needs": "Undangan tes dikirim lewat email ke yang lolos seleksi administrasi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": "Untuk yang lolos tes tulis.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman di situs Djarum Beasiswa Plus",
+                    "needs": "Juga diumumkan di Bagian Kemahasiswaan kampus.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Pas foto 4x6 berwarna dengan jas almamater",
+                    "detail": "jpg/png, maks 500 KB.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "source_quote": "Scan pas foto ukuran 4 x 6 cm berwarna, memakai jas almamater (format file jpg atau png dengan ukuran maksimal 500 KB)."
+                },
+                {
+                    "name": "Kartu Tanda Mahasiswa (KTM)",
+                    "detail": "jpg/png, maks 500 KB.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "source_quote": "Scan Kartu Tanda Mahasiswa (format file jpg atau png dengan ukuran maksimal 500 KB)."
+                },
+                {
+                    "name": "KTP",
+                    "detail": "jpg/png, maks 500 KB.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "source_quote": "Scan Kartu Tanda Penduduk (format file jpg atau png dengan ukuran maksimal 500 KB)."
+                },
+                {
+                    "name": "Transkrip nilai sampai semester 3 (dilegalisir)",
+                    "detail": "PDF, maks 1 MB.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "source_quote": "Scan Transkrip Nilai sampai dengan semester III dan IPK yang telah dilegalisir otoritas kampus (format file pdf dengan ukuran maksimal 1 MB)."
+                },
+                {
+                    "name": "Bukti aktif organisasi, kepanitiaan, atau prestasi",
+                    "detail": "PDF, maks 1 MB.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "source_quote": "Scan Salinan Surat Keterangan / sertifikat aktif berorganisasi dan atau sertifikat kepanitiaan dan atau sertifikat prestasi yang diikuti / dimiliki (format file pdf dengan ukuran maksimal 1 MB)."
+                },
+                {
+                    "name": "Surat keterangan kampus: tidak menerima beasiswa lain",
+                    "detail": "PDF, maks 500 KB. Untuk pendaftar 2026 berlaku periode 1 Nov 2026-31 Okt 2027.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "source_quote": "Scan Surat keterangan dari kampus bahwa tidak sedang menerima beasiswa dari pihak lain (contoh untuk pendaftar 2026 adalah terhitung periode 1 November 2026 - 31 Oktober 2027). Format file pdf dengan ukuran maksimal 500 KB."
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Djarum Beasiswa Plus: Persyaratan",
+                    "url": "https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus",
+                    "note": "Syarat, berkas, alur, jadwal 2026."
+                },
+                {
+                    "label": "Djarum Beasiswa Plus: Mitra Perguruan Tinggi",
+                    "url": "https://djarumbeasiswaplus.org/our-program/partner-university",
+                    "note": "Daftar kampus mitra."
+                }
+            ],
+            "dates": null,
+            "qc": "Situs resmi djarumbeasiswaplus.org. Pendaftaran 2026 (8 Apr-10 Jun) sudah tutup; dibuka sekali setahun -> bulan buka April. Daftar kampus mitra dimuat lewat skrip, belum terbaca, jadi campuses kosong (wajib kuliah di kampus mitra). Nominal dana tidak ditulis di situs resmi. Tidak ada program untuk lulusan SMA, D3, atau S2. QC 5 fakta (semester 4; IPK 3,00; 8 Apr-10 Jun 2026; 6 berkas; tes tulis + wawancara) cocok."
+        },
+        {
+            "slug": "si-global-professionals",
+            "names": [
+                "SI Scholarship for Global Professionals",
+                "Swedish Institute Scholarships for Global Professionals",
+                "Swedish Institute Scholarship for Global Professionals",
+                "SISGP",
+                "Beasiswa SISGP",
+                "Swedish Institute Scholarship",
+                "Swedish Institute Scholarships",
+                "Beasiswa Swedish Institute",
+                "SI Scholarship",
+                "Beasiswa Pemerintah Swedia",
+                "Beasiswa Swedish Institute (SISGP)",
+                "Swedish Institute Scholarships for Global Professionals (SISGP)"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "SI Scholarship for Global Professionals",
+                "location": "Swedia",
+                "link": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+            },
+            "distinct": [
+                "Pioneering Women",
+                "Women in STEM",
+                "Visby",
+                "Baltic",
+                "Eastern Partnership",
+                "Short Course",
+                "Young Professionals"
+            ],
+            "fields": {
+                "institution": "Swedish Institute (Pemerintah Swedia)",
+                "link": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Tuition penuh + SEK 12.000/bulan + travel grant SEK 15.000. Master 1-2 tahun di Swedia.",
+                "key_benefits": [
+                    "Tuition penuh, dibayar langsung ke kampus",
+                    "Tunjangan hidup SEK 12.000 per bulan",
+                    "Travel grant SEK 15.000 (sekali)",
+                    "Jaringan SI Network for Global Professionals"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "selama master 1-2 tahun",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "SEK",
+                        "note": "Dibayar SI langsung ke kampus tiap semester.",
+                        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": 12000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "SEK",
+                        "note": null,
+                        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Travel grant",
+                        "amount": 15000,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "SEK",
+                        "note": "Tidak untuk yang sudah tinggal di Swedia.",
+                        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tidak ditanggung",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "SEK",
+                        "note": "Asuransi, keluarga, dan biaya pendaftaran University Admissions.",
+                        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "lainnya",
+                    "title": "Daftar program master di University Admissions",
+                    "needs": "Pilih maksimal 4 program master berbahasa Inggris yang eligible SI (Governance, Public Health, Entrepreneurship and Innovation, STEM), bayar biaya pendaftaran tepat waktu, lalu simpan nomor aplikasi 8 digit. Syarat: minimal 3.000 jam pengalaman kerja sebelum Februari 2027 dan pengalaman memimpin.",
+                    "example": null,
+                    "timing": "16 Okt 2026-15 Jan 2027",
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis motivasi dan siapkan CV template SI",
+                    "needs": "Motivasi ditulis di portal SI: kaitkan programmu dengan pembangunan berkelanjutan di Indonesia. CV maks 3 halaman pakai template SI 2027/2028. Kamu bisa dipilih acak untuk merekam video singkat.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi beasiswa di portal SI",
+                    "needs": "Satu aplikasi untuk semua programmu, dalam bahasa Inggris, dengan template resmi SI. Berkas salah format = gugur.",
+                    "example": null,
+                    "timing": "8-24 Feb 2027, tutup 14.59 CET",
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Screening dan penilaian SI",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Hasil seleksi University Admissions",
+                    "needs": "Kamu harus diterima (atau diterima bersyarat) di program eligible pada hari pengumuman; daftar cadangan tidak dihitung.",
+                    "example": null,
+                    "timing": "1 Apr 2027",
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima beasiswa SI",
+                    "needs": "Hanya penerima yang dihubungi; tawaran resmi lewat email akhir April.",
+                    "example": null,
+                    "timing": "22 Apr 2027",
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "CV template SI 2027/2028 (maks 3 halaman)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "source_quote": "You must use SI’s provided template for CV 2027/2028."
+                },
+                {
+                    "name": "Bukti pengalaman kerja dan kepemimpinan (template SI)",
+                    "detail": "Minimal 3.000 jam kerja; ditandatangani dan distempel instansi atau notaris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "source_quote": "You must use SI’s provided template for proof of work and leadership experience 2027/2028."
+                },
+                {
+                    "name": "2 surat rekomendasi (template SI)",
+                    "detail": "Satu wajib dari pengalaman kerja; ditandatangani dan distempel.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "source_quote": "You are required to submit two letters of reference from two different referees."
+                },
+                {
+                    "name": "Paspor atau KTP",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "source_quote": "You must submit a photocopy of your valid passport or National ID card with your scholarship application."
+                }
+            ],
+            "files": [
+                {
+                    "title": "Daftar program master eligible SI 2027/2028",
+                    "url": "https://si.se/app/uploads/2026/11/tillganglighetsanpassad-eligible-master-programmes-sgp-2027_2028-3.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Swedish Institute: SI Scholarship for Global Professionals",
+                    "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+                    "note": "Syarat, dana, berkas, jadwal 2027/2028; Indonesia termasuk 34 negara."
+                }
+            ],
+            "dates": {
+                "opening_date": "2027-02-08",
+                "closing_date": "2027-02-24"
+            },
+            "qc": "Sumber resmi si.se (2027/2028). Indonesia termasuk 34 negara eligible. Tidak boleh sudah punya gelar dari kampus Swedia atau pernah menerima beasiswa SI. Syarat bahasa mengikuti University Admissions. Tanggal = portal beasiswa SI; daftar program ke University Admissions lebih dulu (tutup 15 Jan 2027). QC 5 fakta (3.000 jam kerja; SEK 12.000/bulan; 8-24 Feb 2027; 2 surat rekomendasi template SI; pengumuman 22 Apr 2027) cocok."
+        },
+        {
+            "slug": "erasmus-mundus",
+            "names": [
+                "Erasmus Mundus Joint Masters",
+                "Erasmus Mundus Joint Master",
+                "Erasmus Mundus Joint Master Degrees",
+                "Erasmus Mundus",
+                "Beasiswa Erasmus Mundus",
+                "Erasmus Mundus Scholarship",
+                "EMJM",
+                "EMJMD",
+                "Beasiswa Erasmus Mundus Joint Masters",
+                "Erasmus Mundus Joint Master Degree (EMJMD)",
+                "Beasiswa Erasmus Mundus Eropa"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "sedang",
+            "create": {
+                "name": "Erasmus Mundus Joint Masters",
+                "location": "Eropa",
+                "link": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters"
+            },
+            "distinct": [
+                "Exchange",
+                "Pertukaran",
+                "Credit Mobility",
+                "Design Measures",
+                "Marie",
+                "MSCA"
+            ],
+            "fields": {
+                "institution": "Uni Eropa (Erasmus+), konsorsium kampus",
+                "link": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+                "funding_type": "penuh",
+                "funding_summary": "Beasiswa penuh dari konsorsium: biaya partisipasi, tiket, visa, dan tunjangan hidup. Master 1-2 tahun.",
+                "key_benefits": [
+                    "Biaya partisipasi (kuliah) ditanggung",
+                    "Kontribusi tiket, visa, dan tunjangan hidup",
+                    "Kuliah di beberapa negara, gelar joint atau multiple"
+                ],
+                "usual_open_month": 10,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "selama program 1-2 tahun",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya partisipasi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": "Ditanggung untuk penerima beasiswa.",
+                        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket, visa, tunjangan hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": "Kontribusi dari beasiswa; besaran mengikuti aturan program.",
+                        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pilih program di katalog EMJM dan daftar ke konsorsiumnya",
+                    "needs": "Cari program di katalog Erasmus Mundus. Tiap program punya syarat, berkas, tenggat, dan seleksi beasiswa sendiri; daftar langsung ke kampus/konsorsium penyelenggara, bukan ke Uni Eropa. Syarat umum: punya ijazah S1 atau di tahun terakhir S1.",
+                    "example": null,
+                    "timing": "Umumnya Oktober-Januari, untuk kuliah tahun ajaran berikutnya",
+                    "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi penerimaan dan beasiswa oleh konsorsium",
+                    "needs": "Harus diterima di program dulu, lalu dipilih untuk beasiswa.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerimaan dan beasiswa",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Ijazah S1 (atau bukti di tahun terakhir S1)",
+                    "detail": "Berkas lain mengikuti tiap program.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+                    "source_quote": "have a bachelor’s degree (first degree), or be in your last year of bachelor studies"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Erasmus+: Erasmus Mundus Joint Masters (students)",
+                    "url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+                    "note": "Cara daftar, syarat umum, cakupan beasiswa."
+                },
+                {
+                    "label": "EACEA: katalog Erasmus Mundus",
+                    "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+                    "note": "Daftar program yang didanai."
+                }
+            ],
+            "dates": null,
+            "qc": "Halaman resmi Erasmus+ (Komisi Eropa). Satu baris untuk payung Erasmus Mundus; tiap program punya tenggat dan syarat sendiri, jadi tanpa tanggal dan tanpa IPK/skor bahasa. Nominal tunjangan tidak tertulis di halaman yang dibaca. QC 5 fakta (S1 atau tahun terakhir; biaya partisipasi + tiket/visa/hidup; Oktober-Januari; ijazah; seleksi konsorsium) cocok."
+        },
+        {
+            "slug": "eiffel-master",
+            "names": [
+                "France Excellence Eiffel Scholarship",
+                "Eiffel Excellence Scholarship",
+                "Eiffel Scholarship",
+                "Beasiswa Eiffel",
+                "Beasiswa Eiffel Excellence",
+                "Eiffel Excellence Scholarship Program",
+                "France Excellence Eiffel",
+                "Beasiswa Eiffel Prancis",
+                "Beasiswa Eiffel Perancis",
+                "Beasiswa Eiffel S2",
+                "Eiffel Master Scholarship",
+                "Beasiswa Eiffel Master"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "France Excellence Eiffel Scholarship",
+                "location": "Prancis",
+                "link": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
+            },
+            "distinct": [
+                "BGF",
+                "Major",
+                "Make Our Planet",
+                "Charpak"
+            ],
+            "fields": {
+                "institution": "Kementerian Luar Negeri Prancis (Campus France)",
+                "link": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+                "maximum_age": 29,
+                "funding_type": "tunjangan",
+                "funding_summary": "Tunjangan €1.200/bulan + tiket internasional. asuransi. bantuan tempat tinggal. Tuition tidak ditanggung.",
+                "key_benefits": [
+                    "Tunjangan bulanan €1.200",
+                    "Tiket internasional dan bantuan transport domestik",
+                    "Asuransi dan bantuan mencari tempat tinggal",
+                    "Kegiatan budaya dan jaringan alumni Eiffel"
+                ],
+                "usual_open_month": 10,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "12-36 bulan sesuai tahun masuk master",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": 1200,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": "Berlaku sejak 1 Januari 2026.",
+                        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Layanan langsung",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": "Tiket internasional, bantuan transport domestik, asuransi, bantuan tempat tinggal, kegiatan budaya.",
+                        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": "Tidak ditanggung Eiffel.",
+                        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar ke program master di kampus Prancis",
+                    "needs": "Eiffel tidak bisa dilamar sendiri: kampus Prancis yang mengajukanmu ke Campus France. Daftar ke programnya, lalu tanyakan tenggat internal Eiffel di kampus itu (lebih awal dari tenggat Campus France). Bidang: biologi dan kesehatan, transisi ekologi, matematika dan digital, teknik, sejarah/bahasa/budaya Prancis, hukum dan politik, ekonomi dan manajemen.",
+                    "example": null,
+                    "timing": "Kampus mengirim ke Campus France paling lambat 6 Jan 2027",
+                    "source_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Kampus mengajukan pencalonanmu ke Campus France",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Paling lambat 6 Jan 2027",
+                    "source_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima Eiffel",
+                    "needs": "Studi wajib mulai 1 Sep-30 Nov 2027 dan tidak bisa ditunda.",
+                    "example": null,
+                    "timing": "Mulai 12 Apr 2027",
+                    "source_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Eiffel Programme rules – 2027 Session",
+                    "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Campus France: France Excellence Eiffel",
+                    "url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+                    "note": "Sesi 2027: buka Oktober 2026, tenggat 6 Jan 2027, hasil mulai 12 Apr 2027; usia."
+                },
+                {
+                    "label": "Aturan program Eiffel 2027",
+                    "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                    "note": "Bidang, durasi, tunjangan, tuition tidak ditanggung."
+                }
+            ],
+            "dates": {
+                "opening_date": null,
+                "closing_date": "2027-01-06"
+            },
+            "qc": "Sumber resmi Campus France (sesi 2027). Tenggat 6 Jan 2027 adalah batas kampus mengirim ke Campus France; pendaftar mengikuti tenggat internal kampus. Usia maksimal 29 (master). Tidak bisa digabung dengan beasiswa Pemerintah Prancis lain, Erasmus+, atau AUF. QC 5 fakta (usia; €1200/bulan; tenggat 6 Jan 2027; tuition tidak ditanggung; hasil mulai 12 Apr 2027) cocok."
+        },
+        {
+            "slug": "eiffel-doktor",
+            "names": [
+                "France Excellence Eiffel Scholarship",
+                "Eiffel Excellence Scholarship",
+                "Eiffel Scholarship",
+                "Beasiswa Eiffel",
+                "Beasiswa Eiffel Excellence",
+                "Eiffel Excellence Scholarship Program",
+                "France Excellence Eiffel",
+                "Beasiswa Eiffel Prancis",
+                "Beasiswa Eiffel Perancis",
+                "Beasiswa Eiffel S3",
+                "Eiffel Doctoral Scholarship",
+                "Beasiswa Eiffel Doktor"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "France Excellence Eiffel Scholarship",
+                "location": "Prancis",
+                "link": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
+            },
+            "distinct": [
+                "BGF",
+                "Major",
+                "Make Our Planet",
+                "Charpak"
+            ],
+            "fields": {
+                "institution": "Kementerian Luar Negeri Prancis (Campus France)",
+                "link": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+                "maximum_age": 35,
+                "funding_type": "tunjangan",
+                "funding_summary": "Tunjangan €2.000/bulan + tiket internasional. asuransi. bantuan tempat tinggal. Tuition tidak ditanggung.",
+                "key_benefits": [
+                    "Tunjangan bulanan €2.000",
+                    "Tiket internasional dan bantuan transport domestik",
+                    "Asuransi dan bantuan mencari tempat tinggal",
+                    "Kegiatan budaya dan jaringan alumni Eiffel"
+                ],
+                "usual_open_month": 10,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "12, 18, atau 36 bulan",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": 2000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": "Berlaku sejak 1 Januari 2026.",
+                        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Layanan langsung",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": "Tiket internasional, bantuan transport domestik, asuransi, bantuan tempat tinggal, kegiatan budaya.",
+                        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": "Tidak ditanggung Eiffel.",
+                        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar ke program doktor di kampus Prancis",
+                    "needs": "Eiffel tidak bisa dilamar sendiri: kampus Prancis yang mengajukanmu ke Campus France. Daftar ke programnya, lalu tanyakan tenggat internal Eiffel di kampus itu (lebih awal dari tenggat Campus France). Bidang: biologi dan kesehatan, transisi ekologi, matematika dan digital, teknik, sejarah/bahasa/budaya Prancis, hukum dan politik, ekonomi dan manajemen. Doktor: program dual degree atau co-tutelle dengan kampus mitra di luar Prancis.",
+                    "example": null,
+                    "timing": "Kampus mengirim ke Campus France paling lambat 6 Jan 2027",
+                    "source_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Kampus mengajukan pencalonanmu ke Campus France",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Paling lambat 6 Jan 2027",
+                    "source_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima Eiffel",
+                    "needs": "Studi wajib mulai 1 Sep-30 Nov 2027 dan tidak bisa ditunda.",
+                    "example": null,
+                    "timing": "Mulai 12 Apr 2027",
+                    "source_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Eiffel Programme rules – 2027 Session",
+                    "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Campus France: France Excellence Eiffel",
+                    "url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+                    "note": "Sesi 2027: buka Oktober 2026, tenggat 6 Jan 2027, hasil mulai 12 Apr 2027; usia."
+                },
+                {
+                    "label": "Aturan program Eiffel 2027",
+                    "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+                    "note": "Bidang, durasi, tunjangan, tuition tidak ditanggung."
+                }
+            ],
+            "dates": {
+                "opening_date": null,
+                "closing_date": "2027-01-06"
+            },
+            "qc": "Sumber resmi Campus France (sesi 2027). Tenggat 6 Jan 2027 adalah batas kampus mengirim ke Campus France; pendaftar mengikuti tenggat internal kampus. Usia maksimal 35 (doktor). Tidak bisa digabung dengan beasiswa Pemerintah Prancis lain, Erasmus+, atau AUF. QC 5 fakta (usia; €2000/bulan; tenggat 6 Jan 2027; tuition tidak ditanggung; hasil mulai 12 Apr 2027) cocok."
+        },
+        {
+            "slug": "swiss-government-excellence-phd",
+            "names": [
+                "Swiss Government Excellence Scholarships",
+                "Swiss Government Excellence Scholarship",
+                "Beasiswa Swiss Government Excellence",
+                "Beasiswa Pemerintah Swiss",
+                "Swiss Government Scholarship",
+                "ESKAS",
+                "Swiss Government Excellence Scholarship PhD",
+                "Beasiswa Swiss Excellence",
+                "Swiss Government Excellence Scholarships (ESKAS)"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "Swiss Government Excellence Scholarships",
+                "location": "Swiss",
+                "link": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html"
+            },
+            "distinct": [
+                "Art",
+                "Arts",
+                "Seni",
+                "Postdoc",
+                "Postdoctoral"
+            ],
+            "fields": {
+                "institution": "Pemerintah Swiss (SERI, komisi FCS/ESKAS)",
+                "link": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html",
+                "maximum_age": 35,
+                "requires_essay": true,
+                "funding_type": "tunjangan",
+                "funding_summary": "CHF 2.450/bulan untuk biaya hidup + asuransi kesehatan wajib. Tuition/biaya semester tidak ditanggung.",
+                "key_benefits": [
+                    "Tunjangan hidup CHF 2.450 per bulan",
+                    "Premi asuransi kesehatan wajib ditanggung",
+                    "12 bulan, bisa diperpanjang sampai 36 bulan"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "proposal",
+                    "cv",
+                    "rekomendasi"
+                ],
+                "usual_open_month": 8,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "12 bulan, bisa diperpanjang 2x sampai 36 bulan",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": 2450,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "CHF",
+                        "note": "Untuk satu orang.",
+                        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan wajib",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "CHF",
+                        "note": "Premi ditanggung untuk penerima dari negara non-EU/EFTA.",
+                        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tuition/biaya semester",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "CHF",
+                        "note": "Tidak ditanggung; sebagian kampus memungut sekitar CHF 600-2.000 per semester.",
+                        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "lainnya",
+                    "title": "Cari supervisor di kampus Swiss",
+                    "needs": "Wajib ada surat dukungan dari supervisor di Swiss (profesor/kepala lab yang berhak membimbing doktor). Mulai jauh hari: bisa berminggu-minggu sampai berbulan-bulan. Pendaftaran ke program doktor kampus adalah proses terpisah.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis motivation letter dan research proposal",
+                    "needs": "Motivation letter maks 2 halaman. Research proposal di formulir FCS/ESKAS maks 5 halaman, dengan timeline dan ringkasan untuk non-spesialis.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online lewat Kedutaan Swiss di Jakarta",
+                    "needs": "S2 harus selesai paling lambat 31 Jul 2027 (ETH Zurich: 30 Jun 2027). Usia maksimal 35.",
+                    "example": null,
+                    "timing": "Indonesia: 20 Agu-30 Nov 2026, 23.59 waktu Swiss (sudah tutup)",
+                    "source_url": "https://www.sbfi.admin.ch/dam/en/sd-web/ETBRLVHEDk7K/2026-08-04_Asia_List_of_countries_and_territories_complete.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian oleh FCS/ESKAS",
+                    "needs": "Dinilai dari profil kandidat, kualitas proyek riset, dan potensi kerja sama riset.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan beasiswa",
+                    "needs": "Beasiswa 2028-2029 diiklankan mulai Agustus 2027.",
+                    "example": null,
+                    "timing": "Paling lambat akhir Mei",
+                    "source_url": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Motivation letter (maks 2 halaman)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                    "source_quote": "Letter of motivation (max. 2 pages): reasons for stay in Switzerland, significance for future career and professional plans after the scholarship."
+                },
+                {
+                    "name": "Research proposal (formulir FCS/ESKAS, maks 5 halaman)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                    "source_quote": "Research proposal : detailed research plan with a timeline specifying key milestones and activities."
+                },
+                {
+                    "name": "Surat dukungan supervisor di Swiss",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                    "source_quote": "Letter of support from an academic supervisor at a Swiss higher education institution."
+                },
+                {
+                    "name": "CV singkat supervisor (maks 2 halaman)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                    "source_quote": "Short CV (max. 2 pages) from this academic supervisor."
+                }
+            ],
+            "files": [
+                {
+                    "title": "Daftar negara Asia: jadwal dan kontak (2027-2028)",
+                    "url": "https://www.sbfi.admin.ch/dam/en/sd-web/ETBRLVHEDk7K/2026-08-04_Asia_List_of_countries_and_territories_complete.pdf",
+                    "kind": "pengumuman"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "SERI: Swiss Government Excellence Scholarships 2027-2028",
+                    "url": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html",
+                    "note": "Usia 35, CHF 2.450/bulan, keputusan akhir Mei."
+                },
+                {
+                    "label": "SERI: at a glance",
+                    "url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+                    "note": "Syarat PhD scholarship, berkas, tuition tidak ditanggung."
+                },
+                {
+                    "label": "SERI: daftar negara Asia",
+                    "url": "https://www.sbfi.admin.ch/dam/en/sd-web/ETBRLVHEDk7K/2026-08-04_Asia_List_of_countries_and_territories_complete.pdf",
+                    "note": "Indonesia 20 Agu-30 Nov 2026, Research Fellowship dan PhD."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi SERI (2027-2028). Baris ini untuk PhD scholarship (lulusan S2 yang ingin S3 di Swiss); Research Fellowship (sedang S3 di luar Swiss) memakai syarat yang sama tetapi maksimal 12 bulan. Indonesia tutup 30 Nov 2026 -> bulan buka Agustus. Pendaftaran gratis; waspada tawaran palsu. QC 5 fakta (usia 35; CHF 2.450/bulan; 20 Agu-30 Nov 2026; surat supervisor; keputusan akhir Mei) cocok."
+        },
+        {
+            "slug": "mext-research-student",
+            "names": [
+                "MEXT Scholarship Research Student",
+                "MEXT Research Student Scholarship",
+                "MEXT Research Student",
+                "Beasiswa MEXT",
+                "MEXT",
+                "MEXT Scholarship",
+                "Monbukagakusho",
+                "Beasiswa Monbukagakusho",
+                "Beasiswa MEXT S2",
+                "Beasiswa MEXT S3",
+                "Japanese Government (MEXT) Scholarship",
+                "Beasiswa Pemerintah Jepang (MEXT)",
+                "Beasiswa Pemerintah Jepang",
+                "Beasiswa MEXT Research Student",
+                "MEXT Scholarship Embassy Recommendation",
+                "Beasiswa MEXT Jepang"
+            ],
+            "levels": [
+                "S2",
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "MEXT Scholarship (Research Student)",
+                "location": "Jepang",
+                "link": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html"
+            },
+            "distinct": [
+                "Undergraduate",
+                "Teacher Training",
+                "Japanese Studies",
+                "College of Technology",
+                "Specialized Training",
+                "Young Leaders",
+                "YLP",
+                "JDS",
+                "University Recommendation",
+                "Rekomendasi Universitas"
+            ],
+            "fields": {
+                "institution": "Pemerintah Jepang (MEXT), lewat Kedutaan Jepang",
+                "link": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+                "maximum_age": 34,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Bebas biaya ujian masuk dan kuliah + ¥144.000-145.000/bulan + tiket pesawat pergi-pulang.",
+                "key_benefits": [
+                    "Bebas biaya ujian masuk, pendaftaran, dan kuliah",
+                    "Tunjangan ¥144.000 (S2) atau ¥145.000 (S3) per bulan",
+                    "Tiket pesawat ke Jepang dan pulang",
+                    "Persiapan bahasa Jepang sebelum masuk kampus"
+                ],
+                "requirement_tags": [
+                    "wawancara",
+                    "rekomendasi",
+                    "proposal"
+                ],
+                "usual_open_month": 4,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama studi",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "JPY",
+                        "note": "Biaya ujian masuk, pendaftaran, dan kuliah dibebaskan.",
+                        "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan (S2 reguler)",
+                        "amount": 144000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "JPY",
+                        "note": "Research student/non-reguler ¥143.000; S3 ¥145.000.",
+                        "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket pesawat",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "JPY",
+                        "note": "Ke Jepang dan pulang setelah lulus, sesuai rute MEXT.",
+                        "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Siapkan berkas dan daftar ke Kedutaan Jepang",
+                    "needs": "Berkas dikirim ke Kedutaan/Konsulat Jepang di Indonesia, bukan ke MEXT. Lahir 2 April 1992 atau sesudahnya, dan bidang studi sama atau terkait jurusan S1/S2-mu.",
+                    "example": null,
+                    "timing": "Rekrutmen April-Mei tahun sebelum berangkat; jadwal pasti dari Kedutaan",
+                    "source_url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis Field of Study and Research Plan",
+                    "needs": "Pakai formulir 2027; jelaskan rencana riset secara rinci dan konkret.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Ujian tertulis bahasa Jepang dan Inggris di Kedutaan",
+                    "needs": "Semua pendaftar ikut kedua ujian. Hasil bahasa Jepang dipakai untuk kelas persiapan.",
+                    "example": null,
+                    "timing": "Seleksi pertama Mei-Juli",
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara di Kedutaan",
+                    "needs": "Tunjukkan tujuan studi yang jelas dan riset tentang kampus Jepang.",
+                    "example": null,
+                    "timing": "Seleksi pertama Mei-Juli",
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Cari kampus penerima dan isi Placement Preference",
+                    "needs": "Kirim formulir Placement Preference ke Kedutaan.",
+                    "example": null,
+                    "timing": "Pertengahan Sep-awal Okt",
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi kedua MEXT dan penempatan kampus",
+                    "needs": null,
+                    "example": null,
+                    "timing": "November",
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil seleksi dan kampus penempatan",
+                    "needs": "Diumumkan lewat Kedutaan; berangkat April atau Sep/Okt.",
+                    "example": null,
+                    "timing": "Januari-Maret",
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Application Form 2027",
+                    "detail": "Dengan foto terbaru.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Application Form"
+                },
+                {
+                    "name": "Placement Preference Application Form",
+                    "detail": "Diserahkan setelah lolos seleksi pertama.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Placement Preference Application Form"
+                },
+                {
+                    "name": "Field of Study and Research Plan",
+                    "detail": "Formulir 2027.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Field of Study and Research Plan"
+                },
+                {
+                    "name": "Transkrip nilai semua tahun kuliah",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Academic transcript for all academic years of university attended"
+                },
+                {
+                    "name": "Ijazah atau surat keterangan lulus",
+                    "detail": "Belum lulus: surat keterangan akan lulus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Certification of graduation or degree certificate of the university attended"
+                },
+                {
+                    "name": "Surat rekomendasi rektor/dekan/dosen pembimbing",
+                    "detail": "Format bebas.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Recommendation letter from the president/dean or the academic advisor at the current or last university attended"
+                },
+                {
+                    "name": "Surat keterangan sehat (formulir 2027)",
+                    "detail": "Diisi dokter.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Medical certificate"
+                },
+                {
+                    "name": "Abstrak skripsi/tesis (bila ada)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Abstracts of theses"
+                },
+                {
+                    "name": "Sertifikat bahasa Jepang/Inggris (bila ada)",
+                    "detail": "Maks 2 tahun.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Certificate of language proficiency"
+                },
+                {
+                    "name": "Surat rekomendasi atasan (bila bekerja)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "source_quote": "Recommendation letter from the present employer"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Application Guidelines for Research Students 2027",
+                    "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Study in Japan: MEXT Scholarship for 2027 Embassy Recommendation",
+                    "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+                    "note": "Formulir dan panduan 2027."
+                },
+                {
+                    "label": "Panduan Research Students 2027",
+                    "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+                    "note": "Usia, tunjangan, berkas, seleksi."
+                }
+            ],
+            "dates": null,
+            "qc": "Panduan resmi MEXT Research Students 2027 (Study in Japan/JASSO). Situs Kedutaan Jepang di Indonesia menolak akses otomatis, jadi tanggal pasti Indonesia belum dicek; rekrutmen April-Mei -> bulan buka April. Usia: lahir 2 Apr 1992 atau sesudahnya (maximum_age 34 untuk siklus ini). Tunjangan S2 ¥144.000, S3 ¥145.000, research student ¥143.000. QC 5 fakta (lahir >= 2 Apr 1992; ¥144.000/bulan; rekrutmen April-Mei; 7 berkas wajib; ujian bahasa + wawancara) cocok."
+        },
+        {
+            "slug": "nl-scholarship",
+            "names": [
+                "NL Scholarship",
+                "Holland Scholarship",
+                "Beasiswa NL Scholarship",
+                "Beasiswa Holland Scholarship",
+                "Beasiswa Holland",
+                "Holland Scholarship (NL Scholarship)",
+                "Beasiswa Belanda NL Scholarship",
+                "NL Scholarship (Holland Scholarship)"
+            ],
+            "levels": [
+                "SMA",
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "NL Scholarship",
+                "location": "Belanda",
+                "link": "https://www.studyinnl.org/finances/holland-scholarship"
+            },
+            "distinct": [
+                "Orange Knowledge",
+                "OKP",
+                "StuNed",
+                "Orange Tulip",
+                "Tulip"
+            ],
+            "fields": {
+                "institution": "Kementerian Pendidikan Belanda dan kampus Belanda peserta",
+                "link": "https://www.studyinnl.org/finances/holland-scholarship",
+                "funding_type": "parsial",
+                "funding_summary": "€5.000 sekali di tahun pertama. Bukan beasiswa tuition penuh.",
+                "key_benefits": [
+                    "€5.000 di tahun pertama studi",
+                    "Untuk S1 atau S2 penuh waktu di kampus Belanda peserta"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "sekali, tahun pertama",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Beasiswa tahun pertama",
+                        "amount": 5000,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "EUR",
+                        "note": "Bukan beasiswa tuition penuh.",
+                        "source_url": "https://www.studyinnl.org/finances/holland-scholarship",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar ke program S1/S2 di kampus Belanda peserta",
+                    "needs": "Untuk pelajar dari luar EEA yang belum punya gelar dari kampus Belanda. Daftar ke program penuh waktu di kampus peserta NL Scholarship; syarat tambahan, bidang, dan tenggat beasiswa ada di situs kampus masing-masing.",
+                    "example": null,
+                    "timing": "2027-2028 sedang dibuka; tenggat beda tiap kampus",
+                    "source_url": "https://www.studyinnl.org/finances/holland-scholarship",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dari kampus tujuan",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.studyinnl.org/finances/holland-scholarship"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Study in NL: NL Scholarship",
+                    "url": "https://www.studyinnl.org/finances/holland-scholarship",
+                    "note": "€5.000, syarat umum, kampus peserta 2027-2028."
+                }
+            ],
+            "dates": null,
+            "qc": "Situs resmi Study in NL (Nuffic). Pendaftaran 2027-2028 sedang dibuka tetapi tenggat diatur tiap kampus, jadi tanpa tanggal. Dana kecil (€5.000 sekali) -> parsial. Baris SMA = pendaftar S1. QC 5 fakta (luar EEA; €5.000; sedang dibuka; tenggat per kampus; belum punya gelar Belanda) cocok."
+        },
+        {
+            "slug": "mis-master",
+            "names": [
+                "Malaysia International Scholarship (MIS)",
+                "Malaysia International Scholarship",
+                "Beasiswa Malaysia International Scholarship",
+                "Beasiswa MIS Malaysia",
+                "Beasiswa Pemerintah Malaysia",
+                "Malaysia International Scholarship MIS"
+            ],
+            "exact_names": [
+                "MIS",
+                "Beasiswa MIS"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "sedang",
+            "create": {
+                "name": "Malaysia International Scholarship (MIS)",
+                "location": "Malaysia",
+                "link": "https://biasiswa.mohe.gov.my/INTER/"
+            },
+            "distinct": [
+                "MTCP",
+                "Commonwealth"
+            ],
+            "fields": {
+                "institution": "Kementerian Pendidikan Tinggi Malaysia (MOHE)",
+                "link": "https://biasiswa.mohe.gov.my/INTER/",
+                "minimum_value": 3.0,
+                "maximum_age": 40,
+                "requires_essay": false,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Tuition penuh + tunjangan hidup RM1.500/bulan selama masa beasiswa.",
+                "key_benefits": [
+                    "Tuition selama masa beasiswa",
+                    "Tunjangan hidup RM1.500 per bulan"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "language_minimums": {
+                    "ielts": 6.0
+                },
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "selama masa beasiswa",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "MYR",
+                        "note": "Untuk seluruh masa beasiswa.",
+                        "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": 1500,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "MYR",
+                        "note": "Dibayar tiap 4 bulan setelah laporan kemajuan.",
+                        "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di sistem MIS",
+                    "needs": "Isi formulir dan unggah berkas PDF (berbahasa Inggris atau dengan terjemahan resmi). Pilih kampus negeri atau swasta yang termasuk daftar MIS, studi penuh waktu.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi MOHE",
+                    "needs": "Dinilai dari prestasi akademik dan kokurikuler, kualitas proposal riset (topik terkait Malaysia diutamakan), dan kemampuan bahasa Inggris.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman: cek status penerimaan",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026/2027: cek status 8 Okt-31 Des 2026",
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Paspor (salinan dilegalisir, berlaku min. 6 bulan)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "A certified copy of the passport as evidence of nationality (with a minimum validity of 6 months);"
+                },
+                {
+                    "name": "Transkrip S1 (salinan dilegalisir)",
+                    "detail": "IPK minimal 3,00.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "A certified copy of the academic transcript(s):"
+                },
+                {
+                    "name": "Hasil IELTS/TOEFL atau surat bahasa pengantar Inggris",
+                    "detail": "IELTS 6,0 / TOEFL PBT 550 atau setara.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "A certified copy of English Proficiency test result (IELTS / TOEFL) or an official letter from the previous institution declaring English as the medium of instruction used for the obtained degree(s);"
+                },
+                {
+                    "name": "2 surat rekomendasi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "Letter of Recommendation from two (2) referees;"
+                },
+                {
+                    "name": "CV",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "Curriculum Vitae; and"
+                },
+                {
+                    "name": "Surat penerimaan kampus Malaysia (bila sudah ada)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "Admission letter to Malaysian university (if applicants are currently undertaking postgraduate studies or if applicants have secured admission to the university);"
+                },
+                {
+                    "name": "Research proposal (min. 1.000 kata)",
+                    "detail": "Wajib untuk S3 dan S2 riset.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "Research Proposal *for Masters by Research and PhD applicants only"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Guidelines MIS 2026",
+                    "url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "MOHE: Malaysia International Scholarship",
+                    "url": "https://biasiswa.mohe.gov.my/INTER/",
+                    "note": "Aplikasi 2026/2027 sudah tutup."
+                },
+                {
+                    "label": "Guidelines MIS 2026",
+                    "url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "note": "Syarat, berkas, dana."
+                }
+            ],
+            "dates": null,
+            "qc": "Panduan resmi MIS 2026 (MOHE). Indonesia termasuk negara ASEAN penerima. Aplikasi 2026/2027 sudah tutup; jendela pendaftaran tidak tertulis di panduan, jadi tanpa bulan buka. Usia maks 40. Skor bahasa: IELTS 6,0 atau TOEFL PBT 550, atau ijazah berbahasa pengantar Inggris (alternatif). Kedokteran, keperawatan, farmasi tidak termasuk. QC 5 fakta (IPK 3,00; RM1.500/bulan; usia; 2 surat rekomendasi; seleksi MOHE) cocok."
+        },
+        {
+            "slug": "mis-doktor",
+            "names": [
+                "Malaysia International Scholarship (MIS)",
+                "Malaysia International Scholarship",
+                "Beasiswa Malaysia International Scholarship",
+                "Beasiswa MIS Malaysia",
+                "Beasiswa Pemerintah Malaysia",
+                "Malaysia International Scholarship MIS"
+            ],
+            "exact_names": [
+                "MIS",
+                "Beasiswa MIS"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "only_levels": true,
+            "confidence": "sedang",
+            "create": {
+                "name": "Malaysia International Scholarship (MIS)",
+                "location": "Malaysia",
+                "link": "https://biasiswa.mohe.gov.my/INTER/"
+            },
+            "distinct": [
+                "MTCP",
+                "Commonwealth"
+            ],
+            "fields": {
+                "institution": "Kementerian Pendidikan Tinggi Malaysia (MOHE)",
+                "link": "https://biasiswa.mohe.gov.my/INTER/",
+                "minimum_value": 3.0,
+                "maximum_age": 45,
+                "requires_essay": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Tuition penuh + tunjangan hidup RM1.500/bulan selama masa beasiswa.",
+                "key_benefits": [
+                    "Tuition selama masa beasiswa",
+                    "Tunjangan hidup RM1.500 per bulan"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "rekomendasi",
+                    "cv",
+                    "proposal"
+                ],
+                "language_minimums": {
+                    "ielts": 6.0
+                },
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "selama masa beasiswa",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "MYR",
+                        "note": "Untuk seluruh masa beasiswa.",
+                        "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": 1500,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "MYR",
+                        "note": "Dibayar tiap 4 bulan setelah laporan kemajuan.",
+                        "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di sistem MIS",
+                    "needs": "Isi formulir dan unggah berkas PDF (berbahasa Inggris atau dengan terjemahan resmi). Pilih kampus negeri atau swasta yang termasuk daftar MIS, studi penuh waktu.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi MOHE",
+                    "needs": "Dinilai dari prestasi akademik dan kokurikuler, kualitas proposal riset (topik terkait Malaysia diutamakan), dan kemampuan bahasa Inggris.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman: cek status penerimaan",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026/2027: cek status 8 Okt-31 Des 2026",
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Paspor (salinan dilegalisir, berlaku min. 6 bulan)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "A certified copy of the passport as evidence of nationality (with a minimum validity of 6 months);"
+                },
+                {
+                    "name": "Transkrip S1 dan S2 (salinan dilegalisir)",
+                    "detail": "IPK minimal 3,00.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "A certified copy of the academic transcript(s):"
+                },
+                {
+                    "name": "Hasil IELTS/TOEFL atau surat bahasa pengantar Inggris",
+                    "detail": "IELTS 6,0 / TOEFL PBT 550 atau setara.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "A certified copy of English Proficiency test result (IELTS / TOEFL) or an official letter from the previous institution declaring English as the medium of instruction used for the obtained degree(s);"
+                },
+                {
+                    "name": "2 surat rekomendasi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "Letter of Recommendation from two (2) referees;"
+                },
+                {
+                    "name": "CV",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "Curriculum Vitae; and"
+                },
+                {
+                    "name": "Surat penerimaan kampus Malaysia (bila sudah ada)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "Admission letter to Malaysian university (if applicants are currently undertaking postgraduate studies or if applicants have secured admission to the university);"
+                },
+                {
+                    "name": "Research proposal (min. 1.000 kata)",
+                    "detail": "Wajib untuk S3 dan S2 riset.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "source_quote": "Research Proposal *for Masters by Research and PhD applicants only"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Guidelines MIS 2026",
+                    "url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "MOHE: Malaysia International Scholarship",
+                    "url": "https://biasiswa.mohe.gov.my/INTER/",
+                    "note": "Aplikasi 2026/2027 sudah tutup."
+                },
+                {
+                    "label": "Guidelines MIS 2026",
+                    "url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+                    "note": "Syarat, berkas, dana."
+                }
+            ],
+            "dates": null,
+            "qc": "Panduan resmi MIS 2026 (MOHE). Indonesia termasuk negara ASEAN penerima. Aplikasi 2026/2027 sudah tutup; jendela pendaftaran tidak tertulis di panduan, jadi tanpa bulan buka. Usia maks 45. Skor bahasa: IELTS 6,0 atau TOEFL PBT 550, atau ijazah berbahasa pengantar Inggris (alternatif). Kedokteran, keperawatan, farmasi tidak termasuk. QC 5 fakta (IPK 3,00; RM1.500/bulan; usia; 2 surat rekomendasi; seleksi MOHE) cocok."
         }
     ]
 }

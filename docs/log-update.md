@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.27.1 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 2: 13 program baru dari sumber resmi (Chevening, GKS S1, Tanoto TELADAN, Djarum Beasiswa Plus, SI Scholarship Swedia, Erasmus Mundus, Eiffel S2/S3, Swiss Government Excellence S3, MEXT Research Student S2/S3, NL Scholarship, Malaysia International Scholarship S2/S3), lengkap dengan tahapan, berkas berkutipan, dana, dan jadwal
+  - Goal/Value: moat data; pilihan luar negeri populer langsung punya langkah Daftar yang benar
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
 ## V2.27.0 (2026-12-10)
 - [Insting Farhan] Database Beasiswa Gelombang 2 batch 1: Fulbright S2/S3, LPDP S2/S3, Australia Awards S2/S3, GKS Graduate S2/S3, KIP Kuliah, KSE, dan KAIST S1 kini punya data lengkap dari sumber resmi (syarat, skor bahasa, besaran dana, tahapan dengan waktu, berkas dengan kutipan sumber)
   - Goal/Value: moat data; beasiswa paling dicari mentee langsung punya langkah Daftar yang benar
