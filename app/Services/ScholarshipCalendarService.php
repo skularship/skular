@@ -85,7 +85,7 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
      */
     public function month(int $year, int $month, ?int $user_id = null): array
     {
-        $first = CarbonImmutable::create($year, max(1, min(12, $month)), 1)?->locale('id') ?? CarbonImmutable::today()->startOfMonth();
+        $first = (CarbonImmutable::create($year, max(1, min(12, $month)), 1) ?? CarbonImmutable::today()->startOfMonth())->settings(['locale' => 'id']);
         $last = $first->endOfMonth()->startOfDay();
         $today = CarbonImmutable::today();
         $mine = $user_id === null ? [] : ScholarshipApplication::query()->where('user_id', $user_id)->pluck('scholarship_id')->all();
@@ -122,7 +122,7 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
             }
 
             // Open during this month (started before or in it, closes in or after it).
-            if (($open === null || $open->lessThanOrEqualTo($last)) && $close !== null && $close->greaterThanOrEqualTo($first) && ($open !== null || $close->greaterThanOrEqualTo($first))) {
+            if (($open === null || $open->lessThanOrEqualTo($last)) && $close !== null && $close->greaterThanOrEqualTo($first)) {
                 $open_now++;
             }
 
@@ -161,7 +161,7 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
         $agenda = [];
 
         foreach ($by_day as $date => $items) {
-            $day = CarbonImmutable::parse($date)->locale('id');
+            $day = CarbonImmutable::parse($date)->settings(['locale' => 'id']);
             $agenda[] = [
                 'date' => $date,
                 'label' => $day->translatedFormat('l, j F'),

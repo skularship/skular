@@ -1029,7 +1029,7 @@ class Scholarship extends Model
         $items = [];
 
         foreach (is_array($this->funding_breakdown) ? $this->funding_breakdown : [] as $item) {
-            if (! is_array($item) || ! is_string($item['label'] ?? null) || trim($item['label']) === '') {
+            if (trim($item['label']) === '') {
                 continue;
             }
 

@@ -202,7 +202,7 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
     private function wroteBefore(Scholarship $scholarship): bool
     {
         foreach ($scholarship->research_sources ?? [] as $source) {
-            if (($source['label'] ?? null) === self::SOURCE_LABEL) {
+            if ($source['label'] === self::SOURCE_LABEL) {
                 return true;
             }
         }

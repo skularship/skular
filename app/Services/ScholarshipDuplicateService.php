@@ -99,7 +99,7 @@ class ScholarshipDuplicateService implements ScholarshipDuplicateServiceInterfac
             return null;
         }
 
-        $canonical = $this->pick($rows->values()->all());
+        $canonical = $this->pick(array_values($rows->all()));
 
         return $canonical->id === $scholarship->id ? null : $canonical;
     }

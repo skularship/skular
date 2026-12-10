@@ -412,7 +412,7 @@ class UsersTable
     {
         $emails = collect(preg_split('/[\s,;]+/', mb_strtolower($text)) ?: [])
             ->map(fn (string $email): string => trim($email, " \t\n\r\0\x0B<>\"'"))
-            ->filter()
+            ->filter(fn (string $email): bool => $email !== '')
             ->unique()
             ->values();
 
@@ -421,7 +421,7 @@ class UsersTable
 
         return [
             'found' => $found,
-            'missing' => $emails->reject(fn (string $email): bool => in_array($email, $known, true))->values()->all(),
+            'missing' => array_values($emails->reject(fn (string $email): bool => in_array($email, $known, true))->all()),
         ];
     }
 

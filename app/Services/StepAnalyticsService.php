@@ -244,8 +244,8 @@ class StepAnalyticsService implements StepAnalyticsServiceInterface
         $result = [];
 
         foreach ($rows as $scholarship_id => $steps) {
-            $all = $steps->firstWhere('step_key', '_all');
-            $chosen = (int) ($all?->on_path ?? 0);
+            $all = $steps->first(fn (ScholarshipStepSnapshot $row): bool => $row->step_key === '_all');
+            $chosen = $all instanceof ScholarshipStepSnapshot ? $all->on_path : 0;
 
             if ($chosen === 0) {
                 continue;
@@ -268,11 +268,11 @@ class StepAnalyticsService implements StepAnalyticsServiceInterface
 
             $result[] = [
                 'id' => (int) $scholarship_id,
-                'name' => (string) ($scholarship?->scholarship_name ?? '#'.$scholarship_id),
-                'level' => (string) ($scholarship?->level->value ?? ''),
+                'name' => $scholarship->scholarship_name,
+                'level' => $scholarship->level->value,
                 'chosen' => $chosen,
-                'finished' => (int) ($all?->done ?? 0),
-                'finished_percent' => (int) round((int) ($all?->done ?? 0) / max(1, $chosen) * 100),
+                'finished' => $all->done,
+                'finished_percent' => (int) round($all->done / max(1, $chosen) * 100),
                 'steps' => $legs,
             ];
         }

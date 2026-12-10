@@ -234,7 +234,7 @@ class Berkas extends Component
         // Keputusan Farhan 2026-12-08: optional berkas and the ones that are only a guess (no source, not checked by
         // the team) go to the bottom, folded, and are not counted in "N dari M siap".
         $uncertain = collect($documents)
-            ->filter(fn (array $document): bool => ! ($document['required'] ?? true) || (blank($document['source_url'] ?? null) && ! ($document['verified'] ?? false)))
+            ->filter(fn (array $document): bool => ! $document['required'] || (blank($document['source_url'] ?? null) && ! ($document['verified'] ?? false)))
             ->map(fn (array $document): string => mb_strtolower(trim($document['name'])))
             ->all();
         $optional_items = array_values(array_filter($items, fn (array $item): bool => $item['type'] === 'unggah' && in_array(mb_strtolower(trim((string) $item['label'])), $uncertain, true)));

@@ -217,7 +217,7 @@ class ScholarshipBookletService implements ScholarshipBookletServiceInterface
         $seen = [];
 
         foreach ($scholarship->research_files ?? [] as $file) {
-            $url = is_array($file) && is_string($file['url'] ?? null) ? $file['url'] : '';
+            $url = $file['url'];
 
             if (! $this->looksLikePdf($url) || isset($seen[$url])) {
                 continue;
@@ -226,9 +226,9 @@ class ScholarshipBookletService implements ScholarshipBookletServiceInterface
             $seen[$url] = true;
             $files[] = [
                 'key' => 'f'.substr(md5($url), 0, 12),
-                'title' => (string) ($file['title'] ?? 'File resmi'),
-                'kind' => (string) ($file['kind'] ?? 'booklet'),
-                'year' => $this->year((string) ($file['title'] ?? '').' '.$url),
+                'title' => $file['title'] !== '' ? $file['title'] : 'File resmi',
+                'kind' => $file['kind'] !== '' ? $file['kind'] : 'booklet',
+                'year' => $this->year($file['title'].' '.$url),
                 'url' => $url,
             ];
         }
