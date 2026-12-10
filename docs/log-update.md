@@ -27,6 +27,15 @@ dengan goal Skular**.
 
 ---
 
+## V2.27.0 (2026-12-10)
+- [Insting Farhan] Database Beasiswa Gelombang 2 batch 1: Fulbright S2/S3, LPDP S2/S3, Australia Awards S2/S3, GKS Graduate S2/S3, KIP Kuliah, KSE, dan KAIST S1 kini punya data lengkap dari sumber resmi (syarat, skor bahasa, besaran dana, tahapan dengan waktu, berkas dengan kutipan sumber)
+  - Goal/Value: moat data; beasiswa paling dicari mentee langsung punya langkah Daftar yang benar
+  - Lolos tes ChatGPT? Ya: tiap angka dan berkas dicek ke halaman resmi siklus ini (QC 5 fakta per program), bukan ringkasan umum
+  - Ukur dengan: laporan *Info beasiswa salah* untuk 11 program ini, pilihan beasiswa per program
+- [Teknis Rafi] Penjaga duplikat pemasang data lebih ketat: nama yang hanya mirip (KIP vs KIP Kuliah, beda "luar negeri") dilaporkan, tidak ditimpa; program lain di halaman yang sama (`distinct`), skema/nama lama (`related`), alias pendek (`exact_names`), dan program yang tercatat di jenjang lain (`only_levels`) tidak pernah dibuat dobel
+  - Goal/Value: aturan Farhan "jangan menambah beasiswa yang sudah ada"
+  - Ukur dengan: pesan "mirip" di log migration, jumlah duplikat di `scholarships:dedupe`
+
 ## V2.26.0 (2026-12-10)
 - [Insting Farhan] **Daftar lebih ramping**: kartu beasiswa tanpa label pilihan, hitungan mentee lain, dan hitungan langkah; benefit tertutup di balik tombol hadiah; tenggat jadi chip; *Cara daftar* jadi pil kecil di baris streak. Label *Tahapan seleksi* di Jalan memakai pita awan yang lebih tebal dan tegas, sama seperti pembatas *Setelah kamu kirim*.
   - Goal/Value: mudah dipakai: layar pertama hanya yang penting.
