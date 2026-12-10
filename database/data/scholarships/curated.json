@@ -11338,6 +11338,744 @@
             ],
             "dates": null,
             "qc": "Sumber resmi isdb.org (booklet 2026). Indonesia tercantum sebagai negara anggota. Hanya lewat nominasi institusi (bukan pendaftar perorangan). Tenggat 2027-2028 tidak tertulis di halaman yang dibaca. Program postdoc (usia 40) tidak dimasukkan. QC 5 fakta (usia 35; S2 sains/teknologi; kerja/riset 2 tahun; nominasi institusi; kuliah + tunjangan) cocok."
+        },
+        {
+            "slug": "taiwanicdf-master",
+            "names": [
+                "TaiwanICDF Scholarship",
+                "TaiwanICDF Scholarship Program",
+                "TaiwanICDF Higher Education Scholarship",
+                "International Higher Education Scholarship Program",
+                "Beasiswa TaiwanICDF",
+                "Beasiswa ICDF",
+                "ICDF Scholarship",
+                "Beasiswa ICDF Taiwan",
+                "Taiwan ICDF Scholarship"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "TaiwanICDF Higher Education Scholarship",
+                "location": "Taiwan",
+                "link": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2"
+            },
+            "distinct": [
+                "Taiwan-Europe",
+                "TES",
+                "Taiwan Scholarship",
+                "MOE",
+                "Huayu",
+                "MOFA"
+            ],
+            "fields": {
+                "institution": "TaiwanICDF (International Cooperation and Development Fund)",
+                "link": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah dan biaya wajib kampus, tunjangan bulanan, asrama, asuransi, dan tiket pesawat.",
+                "key_benefits": [
+                    "Biaya kuliah dan biaya wajib kampus",
+                    "Tunjangan hidup bulanan dan asrama dari kampus",
+                    "Asuransi dan tiket pesawat internasional"
+                ],
+                "requirement_tags": [
+                    "esai"
+                ],
+                "usual_open_month": 12,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "master berbahasa Inggris di kampus Taiwan",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah dan biaya wajib kampus",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TWD",
+                        "note": null,
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TWD",
+                        "note": "Besarnya sesuai jenjang yang diterima.",
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asrama, asuransi, dan tiket pesawat internasional",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TWD",
+                        "note": "Tidak menanggung pasangan/anak.",
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pilih program di daftar TaiwanICDF 2027 dan cek syarat kampusnya",
+                    "needs": "Hanya program berbahasa Inggris di daftar resmi 2027 (35 program). Cek syarat kampus: nilai, bahasa, proposal, portofolio, atau wawancara bila ada.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis study plan",
+                    "needs": "Jelaskan studimu, alasan memilih program, dan rencana memakai ilmunya untuk pembangunan di Indonesia; pakai contoh nyata.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi beasiswa TaiwanICDF online",
+                    "needs": "Siapkan paspor, transkrip, study plan, rekomendasi, dan bukti bahasa sesuai permintaan.",
+                    "example": null,
+                    "timing": "2027: 1 Desember 2026-15 Maret 2027",
+                    "source_url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke kampus di Taiwan",
+                    "needs": "Pendaftaran kampus punya proses dan tenggat sendiri.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Ikuti arahan kantor perwakilan Taiwan",
+                    "needs": "Kantor perwakilan Taiwan yang ditunjuk mengatur pengiriman dan penilaian berkas.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan beasiswa dan admisi kampus",
+                    "needs": "Keputusan beasiswa dan admisi terpisah. Ijazah terakhir wajib diserahkan paling lambat 31 Juli 2027.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Transkrip dan ijazah",
+                    "detail": "Terjemahan resmi bila diminta kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Study plan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Surat rekomendasi",
+                    "detail": "Bila diminta kampus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "recommendations and language evidence as"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa Inggris",
+                    "detail": "Skor tes atau surat bahasa pengantar kuliah, sesuai syarat kampus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "recommendations and language evidence as"
+                }
+            ],
+            "files": [
+                {
+                    "label": "2027 TaiwanICDF Scholarship Application Guidebook",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+                },
+                {
+                    "label": "Programs Available for Application in 2027",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733687213.pdf&realname=Programs+Available+for+Application+in+2027_v2.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "TaiwanICDF Scholarship Program: Eligibility",
+                    "url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                    "note": "Aplikasi 2027 buka 1 Des 2026-15 Mar 2027."
+                },
+                {
+                    "label": "2027 TaiwanICDF Scholarship Application Guidebook",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "note": "52 negara (Indonesia termasuk), S1 hanya untuk negara sekutu diplomatik, cakupan dana, langkah."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-12-01",
+                "closing_date": "2027-03-15"
+            },
+            "qc": "Sumber resmi icdf.org.tw (guidebook 2027 v2). Indonesia ada di daftar Asia-Pasifik; S1 hanya untuk sekutu diplomatik Taiwan (Indonesia bukan), jadi entri hanya S2/S3. Nominal tunjangan tidak tertulis di guidebook. Syarat bahasa dan IPK ikut kampus. QC 5 fakta (1 Des 2026-15 Mar 2027; 52 negara; cakupan kuliah/tunjangan/asrama/asuransi/tiket; aplikasi kampus terpisah; ijazah paling lambat 31 Jul 2027) cocok."
+        },
+        {
+            "slug": "taiwanicdf-doktor",
+            "names": [
+                "TaiwanICDF Scholarship",
+                "TaiwanICDF Scholarship Program",
+                "TaiwanICDF Higher Education Scholarship",
+                "International Higher Education Scholarship Program",
+                "Beasiswa TaiwanICDF",
+                "Beasiswa ICDF",
+                "ICDF Scholarship",
+                "Beasiswa ICDF Taiwan",
+                "Taiwan ICDF Scholarship"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "TaiwanICDF Higher Education Scholarship",
+                "location": "Taiwan",
+                "link": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2"
+            },
+            "distinct": [
+                "Taiwan-Europe",
+                "TES",
+                "Taiwan Scholarship",
+                "MOE",
+                "Huayu",
+                "MOFA"
+            ],
+            "fields": {
+                "institution": "TaiwanICDF (International Cooperation and Development Fund)",
+                "link": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah dan biaya wajib kampus, tunjangan bulanan, asrama, asuransi, dan tiket pesawat.",
+                "key_benefits": [
+                    "Biaya kuliah dan biaya wajib kampus",
+                    "Tunjangan hidup bulanan dan asrama dari kampus",
+                    "Asuransi dan tiket pesawat internasional"
+                ],
+                "requirement_tags": [
+                    "esai"
+                ],
+                "usual_open_month": 12,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "doktor berbahasa Inggris di kampus Taiwan",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah dan biaya wajib kampus",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TWD",
+                        "note": null,
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TWD",
+                        "note": "Besarnya sesuai jenjang yang diterima.",
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asrama, asuransi, dan tiket pesawat internasional",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TWD",
+                        "note": "Tidak menanggung pasangan/anak.",
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pilih program di daftar TaiwanICDF 2027 dan cek syarat kampusnya",
+                    "needs": "Hanya program berbahasa Inggris di daftar resmi 2027 (35 program). Cek syarat kampus: nilai, bahasa, proposal, portofolio, atau wawancara bila ada.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis study plan",
+                    "needs": "Jelaskan studimu, alasan memilih program, dan rencana memakai ilmunya untuk pembangunan di Indonesia; pakai contoh nyata.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi beasiswa TaiwanICDF online",
+                    "needs": "Siapkan paspor, transkrip, study plan, rekomendasi, dan bukti bahasa sesuai permintaan.",
+                    "example": null,
+                    "timing": "2027: 1 Desember 2026-15 Maret 2027",
+                    "source_url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke kampus di Taiwan",
+                    "needs": "Pendaftaran kampus punya proses dan tenggat sendiri.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Ikuti arahan kantor perwakilan Taiwan",
+                    "needs": "Kantor perwakilan Taiwan yang ditunjuk mengatur pengiriman dan penilaian berkas.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan beasiswa dan admisi kampus",
+                    "needs": "Keputusan beasiswa dan admisi terpisah. Ijazah terakhir wajib diserahkan paling lambat 31 Juli 2027.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Transkrip dan ijazah",
+                    "detail": "Terjemahan resmi bila diminta kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Study plan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Surat rekomendasi",
+                    "detail": "Bila diminta kampus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "recommendations and language evidence as"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa Inggris",
+                    "detail": "Skor tes atau surat bahasa pengantar kuliah, sesuai syarat kampus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "recommendations and language evidence as"
+                }
+            ],
+            "files": [
+                {
+                    "label": "2027 TaiwanICDF Scholarship Application Guidebook",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+                },
+                {
+                    "label": "Programs Available for Application in 2027",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733687213.pdf&realname=Programs+Available+for+Application+in+2027_v2.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "TaiwanICDF Scholarship Program: Eligibility",
+                    "url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                    "note": "Aplikasi 2027 buka 1 Des 2026-15 Mar 2027."
+                },
+                {
+                    "label": "2027 TaiwanICDF Scholarship Application Guidebook",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "note": "52 negara (Indonesia termasuk), S1 hanya untuk negara sekutu diplomatik, cakupan dana, langkah."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-12-01",
+                "closing_date": "2027-03-15"
+            },
+            "qc": "Sumber resmi icdf.org.tw (guidebook 2027 v2). Indonesia ada di daftar Asia-Pasifik; S1 hanya untuk sekutu diplomatik Taiwan (Indonesia bukan), jadi entri hanya S2/S3. Nominal tunjangan tidak tertulis di guidebook. Syarat bahasa dan IPK ikut kampus. QC 5 fakta (1 Des 2026-15 Mar 2027; 52 negara; cakupan kuliah/tunjangan/asrama/asuransi/tiket; aplikasi kampus terpisah; ijazah paling lambat 31 Jul 2027) cocok."
+        },
+        {
+            "slug": "knight-hennessy-master",
+            "names": [
+                "Knight-Hennessy Scholars",
+                "Knight-Hennessy Scholarship",
+                "Knight Hennessy Scholars",
+                "Beasiswa Knight-Hennessy",
+                "Knight-Hennessy Scholars Stanford",
+                "Beasiswa Knight Hennessy"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Knight-Hennessy Scholars",
+                "location": "Amerika Serikat (Stanford)",
+                "link": "https://knight-hennessy.stanford.edu/admission"
+            },
+            "fields": {
+                "institution": "Knight-Hennessy Scholars, Stanford University",
+                "link": "https://knight-hennessy.stanford.edu/admission",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah di Stanford, tunjangan hidup, dan tiket pulang tahunan, sampai 3 tahun.",
+                "key_benefits": [
+                    "Biaya kuliah dan biaya terkait di Stanford",
+                    "Tunjangan hidup dan akademik, plus tiket pulang-pergi tahunan",
+                    "Dana pindahan sekali di tahun pertama"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "usual_open_month": 6,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "tiap tahun, sampai 3 tahun studi pascasarjana di Stanford",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Fellowship biaya kuliah dan biaya terkait",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Dibayar langsung ke Stanford.",
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup dan akademik",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Tempat tinggal, makan, buku, transportasi lokal.",
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket ekonomi pulang-pergi tahunan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana pindahan tahun pertama",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi Knight-Hennessy Scholars",
+                    "needs": "Resume, transkrip dan skor tes, surat rekomendasi, serta jawaban singkat dan esai. Syarat: S1 lulus paling lama 7 tahun sebelum mulai kuliah (untuk 2027: lulus 2020 atau sesudahnya).",
+                    "example": null,
+                    "timing": "Kohort 2028 dibuka musim panas 2027; kohort 2027 tutup 6 Okt 2026",
+                    "source_url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke program pascasarjana Stanford",
+                    "needs": "Kirim paling lambat tenggat program untuk pelamar KHS atau 1 Desember (mana yang lebih awal). MBA wajib Round 1.",
+                    "example": null,
+                    "timing": "Kohort 2027: paling lambat 1 Des 2026",
+                    "source_url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Video statement bila diundang",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Tahap finalis di Stanford",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima Knight-Hennessy",
+                    "needs": "Wajib juga diterima di program pascasarjana Stanford.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Knight-Hennessy: Admission",
+                    "url": "https://knight-hennessy.stanford.edu/admission",
+                    "note": "Kohort 2028 dibuka Juni 2027."
+                },
+                {
+                    "label": "Knight-Hennessy: Eligibility",
+                    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility",
+                    "note": "S1 maksimal 7 tahun sebelum mulai kuliah."
+                },
+                {
+                    "label": "Knight-Hennessy: Application Deadlines",
+                    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "note": "Tenggat KHS 6 Okt 2026, program Stanford maks 1 Des 2026."
+                },
+                {
+                    "label": "Knight-Hennessy: Funding",
+                    "url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                    "note": "Kuliah, tunjangan, tiket tahunan, sampai 3 tahun."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi knight-hennessy.stanford.edu. Kohort 2027 sudah tutup (6 Okt 2026); kohort 2028 dibuka musim panas/Juni 2027, tanggal belum ada. Batas 7 tahun sejak S1 tidak punya kolom pencocokan, ditulis di langkah. Isi tiap dokumen (resume, esai, rekomendasi) hanya dari menu situs, rinciannya tidak dibaca, jadi checklist dokumen dikosongkan. QC 5 fakta (tenggat 6 Okt 2026; program maks 1 Des 2026; S1 2020+; dana sampai 3 tahun; tiket tahunan) cocok."
+        },
+        {
+            "slug": "knight-hennessy-doktor",
+            "names": [
+                "Knight-Hennessy Scholars",
+                "Knight-Hennessy Scholarship",
+                "Knight Hennessy Scholars",
+                "Beasiswa Knight-Hennessy",
+                "Knight-Hennessy Scholars Stanford",
+                "Beasiswa Knight Hennessy"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Knight-Hennessy Scholars",
+                "location": "Amerika Serikat (Stanford)",
+                "link": "https://knight-hennessy.stanford.edu/admission"
+            },
+            "fields": {
+                "institution": "Knight-Hennessy Scholars, Stanford University",
+                "link": "https://knight-hennessy.stanford.edu/admission",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah di Stanford, tunjangan hidup, dan tiket pulang tahunan, sampai 3 tahun.",
+                "key_benefits": [
+                    "Biaya kuliah dan biaya terkait di Stanford",
+                    "Tunjangan hidup dan akademik, plus tiket pulang-pergi tahunan",
+                    "Dana pindahan sekali di tahun pertama"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "usual_open_month": 6,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "tiap tahun, sampai 3 tahun studi pascasarjana di Stanford",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Fellowship biaya kuliah dan biaya terkait",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Dibayar langsung ke Stanford.",
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup dan akademik",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Tempat tinggal, makan, buku, transportasi lokal.",
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket ekonomi pulang-pergi tahunan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana pindahan tahun pertama",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi Knight-Hennessy Scholars",
+                    "needs": "Resume, transkrip dan skor tes, surat rekomendasi, serta jawaban singkat dan esai. Syarat: S1 lulus paling lama 7 tahun sebelum mulai kuliah (untuk 2027: lulus 2020 atau sesudahnya).",
+                    "example": null,
+                    "timing": "Kohort 2028 dibuka musim panas 2027; kohort 2027 tutup 6 Okt 2026",
+                    "source_url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke program pascasarjana Stanford",
+                    "needs": "Kirim paling lambat tenggat program untuk pelamar KHS atau 1 Desember (mana yang lebih awal). MBA wajib Round 1.",
+                    "example": null,
+                    "timing": "Kohort 2027: paling lambat 1 Des 2026",
+                    "source_url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Video statement bila diundang",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Tahap finalis di Stanford",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima Knight-Hennessy",
+                    "needs": "Wajib juga diterima di program pascasarjana Stanford.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Knight-Hennessy: Admission",
+                    "url": "https://knight-hennessy.stanford.edu/admission",
+                    "note": "Kohort 2028 dibuka Juni 2027."
+                },
+                {
+                    "label": "Knight-Hennessy: Eligibility",
+                    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility",
+                    "note": "S1 maksimal 7 tahun sebelum mulai kuliah."
+                },
+                {
+                    "label": "Knight-Hennessy: Application Deadlines",
+                    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "note": "Tenggat KHS 6 Okt 2026, program Stanford maks 1 Des 2026."
+                },
+                {
+                    "label": "Knight-Hennessy: Funding",
+                    "url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                    "note": "Kuliah, tunjangan, tiket tahunan, sampai 3 tahun."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi knight-hennessy.stanford.edu. Kohort 2027 sudah tutup (6 Okt 2026); kohort 2028 dibuka musim panas/Juni 2027, tanggal belum ada. Batas 7 tahun sejak S1 tidak punya kolom pencocokan, ditulis di langkah. Isi tiap dokumen (resume, esai, rekomendasi) hanya dari menu situs, rinciannya tidak dibaca, jadi checklist dokumen dikosongkan. QC 5 fakta (tenggat 6 Okt 2026; program maks 1 Des 2026; S1 2020+; dana sampai 3 tahun; tiket tahunan) cocok."
         }
     ]
 }

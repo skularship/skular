@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.27.3 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 4: 4 program baru dari sumber resmi (TaiwanICDF Higher Education Scholarship S2/S3, Knight-Hennessy Scholars S2/S3), lengkap dengan syarat, tahapan, berkas berkutipan, dana, dan jadwal siklus ini
+  - Goal/Value: moat data; makin banyak program luar negeri yang langkah Daftarnya benar
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
 ## V2.27.2 (2026-12-10)
 - [Insting Farhan] Gelombang 2 batch 3: 11 program baru dari sumber resmi (BIB Kemenag-LPDP Unggulan Keagamaan S2/S3, ADik, MEXT S1, Gates Cambridge S2/S3, Schwarzman Scholars, ADB-Japan Scholarship Program, VLIRUOS ICP Connect, Hong Kong PhD Fellowship Scheme, IsDB Merit Scholarship S3), lengkap dengan syarat, skor bahasa, tahapan, berkas berkutipan, dan dana
   - Goal/Value: moat data; makin banyak program dalam dan luar negeri yang langkah Daftarnya benar
