@@ -9264,6 +9264,2818 @@
             ],
             "dates": null,
             "qc": "Panduan resmi MIS 2026 (MOHE). Indonesia termasuk negara ASEAN penerima. Aplikasi 2026/2027 sudah tutup; jendela pendaftaran tidak tertulis di panduan, jadi tanpa bulan buka. Usia maks 45. Skor bahasa: IELTS 6,0 atau TOEFL PBT 550, atau ijazah berbahasa pengantar Inggris (alternatif). Kedokteran, keperawatan, farmasi tidak termasuk. QC 5 fakta (IPK 3,00; RM1.500/bulan; usia; 2 surat rekomendasi; seleksi MOHE) cocok."
+        },
+        {
+            "slug": "bib-unggulan-keagamaan-magister",
+            "names": [
+                "Beasiswa Indonesia Bangkit",
+                "Beasiswa Indonesia Bangkit (BIB)",
+                "BIB Kemenag",
+                "Beasiswa BIB",
+                "Beasiswa Indonesia Bangkit Kemenag",
+                "Beasiswa Indonesia Bangkit Unggulan Keagamaan",
+                "Beasiswa Indonesia Bangkit (BIB) Unggulan Keagamaan",
+                "Beasiswa Kemenag"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Beasiswa Indonesia Bangkit (BIB) Unggulan Keagamaan",
+                "location": "Dalam dan luar negeri",
+                "link": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/"
+            },
+            "distinct": [
+                "Pesantren",
+                "PJJ",
+                "Double Degree",
+                "Akselerasi",
+                "Partnership",
+                "Targeted",
+                "ICRS",
+                "Kader Ulama",
+                "Afirmasi"
+            ],
+            "fields": {
+                "institution": "Kementerian Agama (PUSPENMA) dan LPDP",
+                "link": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/",
+                "maximum_age": 40,
+                "minimum_value": 3.0,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Pendanaan penuh Magister: kuliah, penelitian, biaya hidup bulanan, asuransi, dan transportasi.",
+                "key_benefits": [
+                    "Pendanaan penuh: dana pendidikan dan dana pendukung",
+                    "Durasi pendanaan maksimal 24 bulan",
+                    "Boleh daftar tanpa LoA: pilih 3 program studi tujuan"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "rekomendasi",
+                    "proposal",
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "ielts",
+                    "duolingo",
+                    "surat_sehat"
+                ],
+                "language_minimums": {
+                    "toefl_itp": 450,
+                    "duolingo": 80,
+                    "ielts": 5.0
+                },
+                "usual_open_month": 4
+            },
+            "funding": {
+                "basis": "Magister, maksimal 24 bulan",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dana pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Pendaftaran, SPP/UKT, tunjangan buku, penelitian tesis, seminar dan publikasi internasional.",
+                        "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana pendukung",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Transportasi, biaya hidup bulanan, asuransi kesehatan, kedatangan, visa (luar negeri).",
+                        "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar di portal LPDP dan isi status profesimu",
+                    "needs": "Daftar mandiri di beasiswalpdp-terintegrasi.kemenkeu.go.id. Sasaran Magister: guru binaan Kemenag (NUPTK/NPK), PNS Kemenag, tenaga kependidikan, dan alumni pendidikan keagamaan. Belum punya LoA unconditional? Pilih 3 program studi tujuan.",
+                    "example": null,
+                    "timing": "2026: 1 April-31 Mei. Siklus 2027 belum diumumkan",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis personal statement dan komitmen kembali ke Indonesia",
+                    "needs": "Isi di formulir online: personal statement serta komitmen kembali, rencana pasca studi, dan rencana kontribusi di Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan sertifikat bahasa (maks. 2 tahun)",
+                    "needs": "Magister dalam negeri: TOEFL ITP 450 / Duolingo 80 / IELTS 5.0; luar negeri: ITP 520 / iBT 61 / Duolingo 110 / IELTS 6.0. Prodi keagamaan Islam/Timur Tengah boleh sertifikat Bahasa Arab dari PTKIN.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi dan masa sanggah",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: administrasi 1-15 Juni, sanggah 17-18 Juni",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Asesmen kapasitas akademik dan psikologis",
+                    "needs": "Peserta wajib mengikuti simulasi sesuai jadwal.",
+                    "example": null,
+                    "timing": "2026: 25-29 Juni",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi wawancara (substansi)",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 3-20 Juli",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman kelulusan",
+                    "needs": "Yang lulus tanpa LoA diberi waktu mencari LoA unconditional: 12 bulan (dalam negeri) atau 18 bulan (luar negeri).",
+                    "example": null,
+                    "timing": "2026: 27 Juli, kuliah mulai Agustus",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP dan Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Kartu Tanda Penduduk (KTP)"
+                },
+                {
+                    "name": "Bukti status profesi (NUPTK/NPK/NIDN atau SK)",
+                    "detail": "Sesuai sasaran program; SK pengangkatan untuk tenaga kependidikan dan PNS Kemenag.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Bukti Nomor Unik/Status"
+                },
+                {
+                    "name": "Surat izin instansi/lembaga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Surat Izin"
+                },
+                {
+                    "name": "Surat rekomendasi akademisi/tokoh masyarakat",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Surat Rekomendasi"
+                },
+                {
+                    "name": "Proposal penelitian",
+                    "detail": "Cantumkan outline jadwal penelitian dari awal sampai selesai.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Proposal Penelitian"
+                },
+                {
+                    "name": "Ijazah dan transkrip (sekolah dan kuliah)",
+                    "detail": "IPK S1/D4 minimal 3,00 skala 4,00.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Scan Ijazah dan Transkrip pada"
+                },
+                {
+                    "name": "Sertifikat bahasa asing",
+                    "detail": "Berlaku paling lambat 2 tahun terakhir.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Sertifikat Bahasa Asing"
+                },
+                {
+                    "name": "Surat keterangan kesehatan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Surat Keterangan Kesehatan"
+                },
+                {
+                    "name": "Keterangan prestasi",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Keterangan"
+                }
+            ],
+            "files": [
+                {
+                    "label": "Panduan Pendaftaran BIB Unggulan Keagamaan Magister dan Doktor 2026",
+                    "url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Panduan Pendaftaran BIB Unggulan Keagamaan 2026 (Revisi ke-1, 1 April 2026)",
+                    "url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "note": "Syarat umum, khusus, dokumen, jadwal, komponen pendanaan."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber booklet resmi di portal LPDP (siklus 2026, sudah tutup). Usia maks 40 per 31 Des tahun daftar; IPK 3,00 (S1/D4); skor bahasa yang diisi = syarat dalam negeri (luar negeri lebih tinggi, Bahasa Arab PTKIN bisa jadi pengganti untuk prodi keagamaan Islam). Sasaran profesi (guru/dosen/PNS/alumni pendidikan keagamaan) tidak punya kolom pencocokan, jadi ditulis di langkah. Nominal per komponen tidak tertulis di booklet. QC 5 fakta (usia; IPK; jadwal 1 Apr-31 Mei; asesmen 25-29 Jun; pengumuman 27 Jul) cocok."
+        },
+        {
+            "slug": "bib-unggulan-keagamaan-doktor",
+            "names": [
+                "Beasiswa Indonesia Bangkit",
+                "Beasiswa Indonesia Bangkit (BIB)",
+                "BIB Kemenag",
+                "Beasiswa BIB",
+                "Beasiswa Indonesia Bangkit Kemenag",
+                "Beasiswa Indonesia Bangkit Unggulan Keagamaan",
+                "Beasiswa Indonesia Bangkit (BIB) Unggulan Keagamaan",
+                "Beasiswa Kemenag"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Beasiswa Indonesia Bangkit (BIB) Unggulan Keagamaan",
+                "location": "Dalam dan luar negeri",
+                "link": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/"
+            },
+            "distinct": [
+                "Pesantren",
+                "PJJ",
+                "Double Degree",
+                "Akselerasi",
+                "Partnership",
+                "Targeted",
+                "ICRS",
+                "Kader Ulama",
+                "Afirmasi"
+            ],
+            "fields": {
+                "institution": "Kementerian Agama (PUSPENMA) dan LPDP",
+                "link": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/",
+                "maximum_age": 48,
+                "minimum_value": 3.25,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Pendanaan penuh Doktor: kuliah, penelitian, biaya hidup bulanan, asuransi, dan transportasi.",
+                "key_benefits": [
+                    "Pendanaan penuh: dana pendidikan dan dana pendukung",
+                    "Durasi pendanaan maksimal 48 bulan",
+                    "Boleh daftar tanpa LoA: pilih 3 program studi tujuan"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "rekomendasi",
+                    "proposal",
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "ielts",
+                    "duolingo",
+                    "surat_sehat"
+                ],
+                "language_minimums": {
+                    "toefl_itp": 500,
+                    "duolingo": 90,
+                    "ielts": 5.5
+                },
+                "usual_open_month": 4
+            },
+            "funding": {
+                "basis": "Doktor, maksimal 48 bulan",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dana pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Pendaftaran, SPP/UKT, tunjangan buku, penelitian disertasi, seminar dan publikasi internasional.",
+                        "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana pendukung",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Transportasi, biaya hidup bulanan, asuransi kesehatan, kedatangan, visa (luar negeri), tunjangan keluarga.",
+                        "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar di portal LPDP dan isi status profesimu",
+                    "needs": "Daftar mandiri di beasiswalpdp-terintegrasi.kemenkeu.go.id. Sasaran Doktor: dosen binaan Kemenag (NIDN/NUPTK), PNS Kemenag, dan dosen Ma'had Aly (khusus luar negeri). Belum punya LoA unconditional? Pilih 3 program studi tujuan.",
+                    "example": null,
+                    "timing": "2026: 1 April-31 Mei. Siklus 2027 belum diumumkan",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis personal statement dan komitmen kembali ke Indonesia",
+                    "needs": "Isi di formulir online: personal statement serta komitmen kembali, rencana pasca studi, dan rencana kontribusi di Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan sertifikat bahasa (maks. 2 tahun)",
+                    "needs": "Doktor dalam negeri: TOEFL ITP 500 / Duolingo 90 / IELTS 5.5; luar negeri: ITP 550 / iBT 80 / Duolingo 120 / IELTS 6.5. Prodi keagamaan Islam/Timur Tengah boleh sertifikat Bahasa Arab dari PTKIN.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi dan masa sanggah",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: administrasi 1-15 Juni, sanggah 17-18 Juni",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Asesmen kapasitas akademik dan psikologis",
+                    "needs": "Peserta wajib mengikuti simulasi sesuai jadwal.",
+                    "example": null,
+                    "timing": "2026: 25-29 Juni",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi wawancara (substansi)",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 3-20 Juli",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman kelulusan",
+                    "needs": "Yang lulus tanpa LoA diberi waktu mencari LoA unconditional: 12 bulan (dalam negeri) atau 18 bulan (luar negeri).",
+                    "example": null,
+                    "timing": "2026: 27 Juli, kuliah mulai Agustus",
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP dan Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Kartu Tanda Penduduk (KTP)"
+                },
+                {
+                    "name": "Bukti status profesi (NUPTK/NPK/NIDN atau SK)",
+                    "detail": "Sesuai sasaran program; SK pengangkatan untuk tenaga kependidikan dan PNS Kemenag.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Bukti Nomor Unik/Status"
+                },
+                {
+                    "name": "Surat izin instansi/lembaga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Surat Izin"
+                },
+                {
+                    "name": "Surat rekomendasi akademisi/tokoh masyarakat",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Surat Rekomendasi"
+                },
+                {
+                    "name": "Proposal penelitian",
+                    "detail": "Cantumkan outline jadwal penelitian dari awal sampai selesai.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Proposal Penelitian"
+                },
+                {
+                    "name": "Ijazah dan transkrip (sekolah dan kuliah)",
+                    "detail": "IPK S2 minimal 3,25 skala 4,00.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Scan Ijazah dan Transkrip pada"
+                },
+                {
+                    "name": "Sertifikat bahasa asing",
+                    "detail": "Berlaku paling lambat 2 tahun terakhir.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Sertifikat Bahasa Asing"
+                },
+                {
+                    "name": "Surat keterangan kesehatan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Surat Keterangan Kesehatan"
+                },
+                {
+                    "name": "Keterangan prestasi",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "source_quote": "Dokumen Keterangan"
+                }
+            ],
+            "files": [
+                {
+                    "label": "Panduan Pendaftaran BIB Unggulan Keagamaan Magister dan Doktor 2026",
+                    "url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Panduan Pendaftaran BIB Unggulan Keagamaan 2026 (Revisi ke-1, 1 April 2026)",
+                    "url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s2-s3-unggulan-keagamaan_1776754628_z7km7SmI.pdf",
+                    "note": "Syarat umum, khusus, dokumen, jadwal, komponen pendanaan."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber booklet resmi di portal LPDP (siklus 2026, sudah tutup). Usia maks 48 per 31 Des tahun daftar; IPK 3,25 (S2); skor bahasa yang diisi = syarat dalam negeri (luar negeri lebih tinggi, Bahasa Arab PTKIN bisa jadi pengganti untuk prodi keagamaan Islam). Sasaran profesi (guru/dosen/PNS/alumni pendidikan keagamaan) tidak punya kolom pencocokan, jadi ditulis di langkah. Nominal per komponen tidak tertulis di booklet. QC 5 fakta (usia; IPK; jadwal 1 Apr-31 Mei; asesmen 25-29 Jun; pengumuman 27 Jul) cocok."
+        },
+        {
+            "slug": "adik",
+            "names": [
+                "Beasiswa Afirmasi Pendidikan Tinggi",
+                "Beasiswa Afirmasi Pendidikan Tinggi (ADik)",
+                "Afirmasi Pendidikan Tinggi",
+                "Beasiswa ADik",
+                "Program ADik",
+                "ADik Kemdiktisaintek",
+                "Beasiswa ADik Papua",
+                "Beasiswa ADik 3T"
+            ],
+            "exact_names": [
+                "ADik"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "only_levels": true,
+            "confidence": "sedang",
+            "create": {
+                "name": "Beasiswa Afirmasi Pendidikan Tinggi (ADik)",
+                "location": "Indonesia",
+                "link": "https://adik.kemdiktisaintek.go.id/"
+            },
+            "distinct": [
+                "ADEM",
+                "Pendidikan Menengah",
+                "Dosen",
+                "Pra-Doktoral",
+                "LPDP"
+            ],
+            "related": [
+                "KIP Kuliah Afirmasi"
+            ],
+            "fields": {
+                "institution": "Kemdiktisaintek (PPAPT)",
+                "link": "https://adik.kemdiktisaintek.go.id/",
+                "school_grades": [
+                    12
+                ],
+                "max_graduate_years": 1,
+                "minimum_report": 75,
+                "special_groups": [
+                    "papua",
+                    "daerah_3t"
+                ],
+                "requires_essay": false,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": null,
+                "funding_summary": "Bantuan biaya kuliah dari APBN untuk siswa Papua, daerah khusus 3T, dan anak pekerja migran.",
+                "key_benefits": [
+                    "Untuk siswa Papua, daerah khusus 3T, dan anak Pekerja Migran Indonesia",
+                    "Pilih maksimal 2 kampus, masing-masing 2 program studi",
+                    "Lewat jalur SNBP, UTBK-SNBT, atau seleksi mandiri ADik"
+                ],
+                "requirement_tags": [],
+                "usual_open_month": 2,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "kuliah S1/D3/D4 di kampus yang ditetapkan",
+                "year": 2026,
+                "items": []
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Minta sekolah mengusulkanmu ke Dinas Pendidikan",
+                    "needs": "ADik tidak didaftar sendiri: sekolah membantu mengisi berkas lalu Dinas Pendidikan kabupaten/kota/provinsi, Koordinator ADEM, atau Atdikbud mendaftarkanmu di SIM ADik sesuai kuota. Siapkan NIK, NISN, dan NPSN.",
+                    "example": null,
+                    "timing": "2026: 27 Februari-22 Mei",
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Tulis tangan deskripsi diri dan minta izin orang tua",
+                    "needs": "Deskripsi diri ditulis tangan sendiri sesuai template di laman ADik, plus surat persetujuan orang tua/wali.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Ikut seleksi masuk kampus (SNBP, UTBK-SNBT, atau mandiri ADik)",
+                    "needs": "Rata-rata rapor tiap semester dan 6 mapel jurusan minimal 75. Pilih maksimal 2 kampus, masing-masing 2 program studi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Verifikasi berkas dan seleksi oleh kampus",
+                    "needs": "Pimpinan kampus menentukan penerima ADik.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman: penetapan penerima ADik",
+                    "needs": "Penerima menandatangani surat perjanjian kinerja.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "NIK, NISN, dan NPSN",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "source_quote": "Nomor Induk Kependudukan (NIK)"
+                },
+                {
+                    "name": "Deskripsi diri tulisan tangan",
+                    "detail": "Sesuai template di laman ADik.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "source_quote": "Menyertakan deskripsi diri yang ditulis tangan sendiri oleh siswa pendaftar"
+                },
+                {
+                    "name": "Surat persetujuan orang tua/wali",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "source_quote": "Menyertakan surat persetujuan orang tua/wali"
+                },
+                {
+                    "name": "Rapor (rata-rata minimal 75)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "source_quote": "Nilai rapor rata-rata setiap semester untuk seluruh mata pelajaran minimal adalah 75"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Syarat dan Ketentuan ADik 2026",
+                    "url": "https://adik.kemdiktisaintek.go.id/syarat-dan-ketentuan-adik-2026/",
+                    "note": "Kriteria Papua, 3T, repatriasi; syarat; jalur; jadwal; tahapan."
+                },
+                {
+                    "label": "Laman ADik Kemdiktisaintek",
+                    "url": "https://adik.kemdiktisaintek.go.id/",
+                    "note": "Pedoman dan panduan SIM ADik 2026."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi adik.kemdiktisaintek.go.id (siklus 2026, sudah tutup). Lulusan tahun berjalan atau 1 tahun sebelumnya; rapor 75; didaftarkan Disdik/Koordinator ADEM/Atdikbud, bukan mandiri. Kelompok khusus: Papua dan 3T (anak PMI belum ada di daftar kelompok, ditulis di benefit). Komponen dan nominal bantuan tidak tertulis di halaman yang dibaca, jadi jenis dana kosong. ADik Disabilitas diusulkan kampus (pedoman terpisah). QC 5 fakta (rapor 75; maks 2 PT x 2 prodi; daftar 27 Feb-22 Mei; tidak menerima beasiswa APBN lain; deskripsi diri tulis tangan) cocok."
+        },
+        {
+            "slug": "mext-undergraduate",
+            "names": [
+                "MEXT Scholarship Undergraduate",
+                "MEXT Undergraduate Scholarship",
+                "MEXT Undergraduate",
+                "Beasiswa MEXT S1",
+                "Beasiswa MEXT Undergraduate",
+                "Japanese Government (MEXT) Scholarship Undergraduate",
+                "Beasiswa MEXT",
+                "MEXT",
+                "MEXT Scholarship",
+                "Monbukagakusho",
+                "Beasiswa Monbukagakusho",
+                "Japanese Government (MEXT) Scholarship",
+                "Beasiswa Pemerintah Jepang (MEXT)",
+                "Beasiswa Pemerintah Jepang",
+                "Beasiswa MEXT Jepang"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "MEXT Scholarship Undergraduate (Embassy Recommendation)",
+                "location": "Jepang",
+                "link": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-undergraduate.html"
+            },
+            "distinct": [
+                "Research",
+                "Research Student",
+                "Teacher Training",
+                "Japanese Studies",
+                "College of Technology",
+                "Specialized Training",
+                "Young Leaders",
+                "YLP",
+                "JDS",
+                "University Recommendation",
+                "Rekomendasi Universitas"
+            ],
+            "fields": {
+                "institution": "MEXT, Pemerintah Jepang (lewat Kedutaan Jepang)",
+                "link": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-undergraduate.html",
+                "maximum_age": 24,
+                "requires_essay": false,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Tunjangan ¥117.000/bulan, biaya ujian masuk dan kuliah dibebaskan, tiket pesawat pp.",
+                "key_benefits": [
+                    "Tunjangan ¥117.000 per bulan",
+                    "Biaya ujian masuk, pendaftaran, dan kuliah dibebaskan",
+                    "Tahun pertama kursus persiapan bahasa Jepang"
+                ],
+                "requirement_tags": [
+                    "wawancara",
+                    "rekomendasi",
+                    "surat_sehat"
+                ],
+                "usual_open_month": 4,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "S1 di Jepang termasuk 1 tahun persiapan",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": 117000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "JPY",
+                        "note": "Tambahan ¥2.000-3.000 di wilayah tertentu; bisa berubah tiap tahun anggaran.",
+                        "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya ujian masuk, pendaftaran, dan kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "JPY",
+                        "note": "Dibebaskan.",
+                        "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket pesawat ekonomi pergi-pulang",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "JPY",
+                        "note": null,
+                        "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar ke Kedutaan/Konsulat Jepang",
+                    "needs": "Pilih bidang (Sosial-Humaniora A/B atau Sains A/B/C) dan jurusan. Kirim 2 paket berkas (asli + salinan) ke Kedutaan. Syarat: lahir pada/setelah 2 April 2002 dan menyelesaikan 12 tahun sekolah paling lambat Maret 2027.",
+                    "example": null,
+                    "timing": "Rekrutmen April-Mei tahun sebelum berangkat",
+                    "source_url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-undergraduate.html",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Ujian tulis seleksi pertama di Kedutaan",
+                    "needs": "Sosial-Humaniora A: Jepang, Inggris, Matematika A. Sains: Jepang, Inggris, Matematika B, plus Fisika/Kimia/Biologi sesuai jalur. Kalkulator tidak boleh dipakai.",
+                    "example": null,
+                    "timing": "Seleksi pertama Mei-Agustus",
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara seleksi pertama di Kedutaan",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Seleksi pertama Mei-Agustus",
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi kedua oleh MEXT",
+                    "needs": "Yang lolos direkomendasikan ke MEXT. Ingin langsung masuk kampus (direct placement)? Isi Placement Preference Form.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil akhir lewat Kedutaan",
+                    "needs": "Tahun pertama kursus persiapan, kuliah S1 mulai April.",
+                    "example": null,
+                    "timing": "Setelah Februari 2027",
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi (FY2027) dengan pasfoto 4,5 x 3,5 cm",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "source_quote": "Use the FY2027 Application Form."
+                },
+                {
+                    "name": "Transkrip nilai semua tahun sekolah",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "source_quote": "Academic transcript(s) for all"
+                },
+                {
+                    "name": "Ijazah atau surat keterangan akan lulus",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "source_quote": "Certificate(s) of graduation of"
+                },
+                {
+                    "name": "Surat rekomendasi wali kelas atau kepala sekolah",
+                    "detail": "Format bebas; contoh tersedia di situs.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "source_quote": "Recommendation letter from either a"
+                },
+                {
+                    "name": "Surat keterangan sehat (formulir FY2027)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "source_quote": "Use the FY2027certificate form."
+                },
+                {
+                    "name": "Sertifikat bahasa Jepang/Inggris",
+                    "detail": "Bila punya; terbit paling lama 2 tahun sebelum mendaftar.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "source_quote": "Certificate of language proficiency"
+                }
+            ],
+            "files": [
+                {
+                    "label": "Application Guidelines MEXT Undergraduate 2027",
+                    "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Study in Japan: MEXT 2027 Embassy Recommendation (Undergraduate)",
+                    "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-undergraduate.html",
+                    "note": "Rekrutmen April-Mei, seleksi pertama Mei-Agustus."
+                },
+                {
+                    "label": "Application Guidelines Undergraduate 2027",
+                    "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+                    "note": "Usia, latar pendidikan, tunjangan, seleksi, dokumen."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi studyinjapan.go.jp (pedoman 2027). Lahir pada/setelah 2 Apr 2002 = usia maks 24; 12 tahun sekolah sampai Maret 2027. Tanggal tutup Kedutaan Indonesia tidak tertulis di sumber, jadi hanya bulan buka (April). Bidang seni/musik tidak bisa. QC 5 fakta (¥117.000; kuliah dibebaskan; ujian tulis per bidang; rekomendasi guru; hasil setelah Feb 2027) cocok."
+        },
+        {
+            "slug": "gates-cambridge-master",
+            "names": [
+                "Gates Cambridge Scholarship",
+                "Gates Cambridge Scholarships",
+                "Beasiswa Gates Cambridge",
+                "Gates Cambridge",
+                "Gates Cambridge Trust"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Gates Cambridge Scholarship",
+                "location": "Inggris",
+                "link": "https://www.gatescambridge.org/programme/the-scholarship/"
+            },
+            "distinct": [
+                "Gates Millennium",
+                "Gates Foundation Grant"
+            ],
+            "fields": {
+                "institution": "Gates Cambridge Trust, University of Cambridge",
+                "link": "https://www.gatescambridge.org/programme/the-scholarship/",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Biaya kuliah, tunjangan hidup £23.152/tahun, tiket pesawat, visa dan IHS di Cambridge.",
+                "key_benefits": [
+                    "Biaya kuliah (University Composition Fee) penuh",
+                    "Tunjangan hidup £23.152 per 12 bulan (tarif 2026-27)",
+                    "Tiket pesawat awal dan akhir studi, visa, dan Immigration Health Surcharge"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi"
+                ],
+                "usual_open_month": 9,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "master satu tahun (pro rata)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah (University Composition Fee)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": 23152,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "GBP",
+                        "note": "Untuk 12 bulan, tarif 2026-27; pro rata bila program lebih pendek.",
+                        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket pesawat ekonomi awal dan akhir studi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya visa dan Immigration Health Surcharge",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar kuliah dan dana di Graduate Application Portal Cambridge",
+                    "needs": "Satu formulir untuk masuk kuliah, college, dan dana. Isi bagian Gates Cambridge di seksi funding. Tenggat ikut Course Funding Deadline program di Course Directory.",
+                    "example": null,
+                    "timing": "Dibuka 11 Sep 2026; tenggat 8 Des 2026 atau 6 Jan 2027 (tergantung program)",
+                    "source_url": "https://www.gatescambridge.org/apply/timeline/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Jawab 4 pertanyaan Gates Cambridge",
+                    "needs": "Prestasi akademik (±200 kata), alasan memilih program (±200 kata), komitmen memperbaiki hidup orang lain (±300 kata), dan kapasitas kepemimpinan (±300 kata).",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Minta 2 referensi akademik + 1 referensi Gates",
+                    "needs": "Perekomendasi Gates menilai kecocokanmu dengan 4 kriteria beasiswa.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Peringkat dari departemen kampus",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Desember-Februari",
+                    "source_url": "https://www.gatescambridge.org/apply/timeline/",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian dan seleksi oleh panel Gates Cambridge",
+                    "needs": "Hasil seleksi tahap departemen diberitahu paling lambat 8 Maret 2027.",
+                    "example": null,
+                    "timing": "22-23 Maret 2027",
+                    "source_url": "https://www.gatescambridge.org/apply/timeline/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman: tawaran beasiswa",
+                    "needs": "Terima dalam 72 jam setelah tawaran.",
+                    "example": null,
+                    "timing": "Paling lambat awal April 2027",
+                    "source_url": "https://www.gatescambridge.org/apply/timeline/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Jawaban 4 pertanyaan seleksi Gates",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "source_quote": "In the funding application form, we ask four questions"
+                },
+                {
+                    "name": "Referensi Gates Cambridge",
+                    "detail": "Selain 2 referensi akademik untuk pendaftaran kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "source_quote": "Gates Cambridge applicants must arrange for someone to submit a reference"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Gates Cambridge: The Scholarship",
+                    "url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                    "note": "Sekitar 70 beasiswa per tahun, komponen dana."
+                },
+                {
+                    "label": "Gates Cambridge: Eligibility",
+                    "url": "https://www.gatescambridge.org/apply/eligibility/",
+                    "note": "Warga negara di luar Inggris; PhD, MLitt, atau master 1 tahun."
+                },
+                {
+                    "label": "Gates Cambridge: Timeline 2027/8",
+                    "url": "https://www.gatescambridge.org/apply/timeline/",
+                    "note": "Putaran internasional."
+                },
+                {
+                    "label": "Gates Cambridge: How to apply",
+                    "url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "note": "4 pertanyaan, proposal, referensi."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-09-11",
+                "closing_date": "2027-01-06"
+            },
+            "qc": "Sumber resmi gatescambridge.org (siklus 2027/8, putaran internasional). Tenggat ikut program: 8 Des 2026 atau 6 Jan 2027, tanggal tutup diisi yang paling akhir. Program sarjana, MASt, dan part-time selain PhD tidak bisa. Tidak ada syarat IPK angka. QC 5 fakta (buka 11 Sep 2026; £23.152; 4 pertanyaan; panel 22-23 Mar 2027; hasil diberitahu 8 Mar 2027) cocok."
+        },
+        {
+            "slug": "gates-cambridge-doktor",
+            "names": [
+                "Gates Cambridge Scholarship",
+                "Gates Cambridge Scholarships",
+                "Beasiswa Gates Cambridge",
+                "Gates Cambridge",
+                "Gates Cambridge Trust"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Gates Cambridge Scholarship",
+                "location": "Inggris",
+                "link": "https://www.gatescambridge.org/programme/the-scholarship/"
+            },
+            "distinct": [
+                "Gates Millennium",
+                "Gates Foundation Grant"
+            ],
+            "fields": {
+                "institution": "Gates Cambridge Trust, University of Cambridge",
+                "link": "https://www.gatescambridge.org/programme/the-scholarship/",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Biaya kuliah, tunjangan hidup £23.152/tahun, tiket pesawat, visa dan IHS di Cambridge.",
+                "key_benefits": [
+                    "Biaya kuliah (University Composition Fee) penuh",
+                    "Tunjangan hidup £23.152 per 12 bulan (tarif 2026-27)",
+                    "Tiket pesawat awal dan akhir studi, visa, dan Immigration Health Surcharge"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "proposal"
+                ],
+                "usual_open_month": 9,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "PhD sampai 4 tahun",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah (University Composition Fee)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": 23152,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "GBP",
+                        "note": "Untuk 12 bulan, tarif 2026-27; pro rata bila program lebih pendek.",
+                        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket pesawat ekonomi awal dan akhir studi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya visa dan Immigration Health Surcharge",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar kuliah dan dana di Graduate Application Portal Cambridge",
+                    "needs": "Satu formulir untuk masuk kuliah, college, dan dana. Isi bagian Gates Cambridge di seksi funding. Tenggat ikut Course Funding Deadline program di Course Directory.",
+                    "example": null,
+                    "timing": "Dibuka 11 Sep 2026; tenggat 8 Des 2026 atau 6 Jan 2027 (tergantung program)",
+                    "source_url": "https://www.gatescambridge.org/apply/timeline/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Jawab 4 pertanyaan Gates Cambridge",
+                    "needs": "Prestasi akademik (±200 kata), alasan memilih program (±200 kata), komitmen memperbaiki hidup orang lain (±300 kata), dan kapasitas kepemimpinan (±300 kata).",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Unggah research proposal (program PhD tertentu)",
+                    "needs": "Wajib untuk PhD yang tidak meminta proposal di pendaftaran kampus, mis. Chemistry, Physics, Medicine.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Minta 2 referensi akademik + 1 referensi Gates",
+                    "needs": "Perekomendasi Gates menilai kecocokanmu dengan 4 kriteria beasiswa.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Peringkat dari departemen kampus",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Desember-Februari",
+                    "source_url": "https://www.gatescambridge.org/apply/timeline/",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian dan seleksi oleh panel Gates Cambridge",
+                    "needs": "Hasil seleksi tahap departemen diberitahu paling lambat 8 Maret 2027.",
+                    "example": null,
+                    "timing": "22-23 Maret 2027",
+                    "source_url": "https://www.gatescambridge.org/apply/timeline/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman: tawaran beasiswa",
+                    "needs": "Terima dalam 72 jam setelah tawaran.",
+                    "example": null,
+                    "timing": "Paling lambat awal April 2027",
+                    "source_url": "https://www.gatescambridge.org/apply/timeline/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Jawaban 4 pertanyaan seleksi Gates",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "source_quote": "In the funding application form, we ask four questions"
+                },
+                {
+                    "name": "Referensi Gates Cambridge",
+                    "detail": "Selain 2 referensi akademik untuk pendaftaran kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "source_quote": "Gates Cambridge applicants must arrange for someone to submit a reference"
+                },
+                {
+                    "name": "Research proposal Gates",
+                    "detail": "Hanya untuk program PhD tertentu.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "source_quote": "Gates Cambridge requires PhD applicants to submit a research proposal"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Gates Cambridge: The Scholarship",
+                    "url": "https://www.gatescambridge.org/programme/the-scholarship/",
+                    "note": "Sekitar 70 beasiswa per tahun, komponen dana."
+                },
+                {
+                    "label": "Gates Cambridge: Eligibility",
+                    "url": "https://www.gatescambridge.org/apply/eligibility/",
+                    "note": "Warga negara di luar Inggris; PhD, MLitt, atau master 1 tahun."
+                },
+                {
+                    "label": "Gates Cambridge: Timeline 2027/8",
+                    "url": "https://www.gatescambridge.org/apply/timeline/",
+                    "note": "Putaran internasional."
+                },
+                {
+                    "label": "Gates Cambridge: How to apply",
+                    "url": "https://www.gatescambridge.org/apply/how-to-apply/",
+                    "note": "4 pertanyaan, proposal, referensi."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-09-11",
+                "closing_date": "2027-01-06"
+            },
+            "qc": "Sumber resmi gatescambridge.org (siklus 2027/8, putaran internasional). Tenggat ikut program: 8 Des 2026 atau 6 Jan 2027, tanggal tutup diisi yang paling akhir. Program sarjana, MASt, dan part-time selain PhD tidak bisa. Tidak ada syarat IPK angka. QC 5 fakta (buka 11 Sep 2026; £23.152; 4 pertanyaan; panel 22-23 Mar 2027; hasil diberitahu 8 Mar 2027) cocok."
+        },
+        {
+            "slug": "schwarzman",
+            "names": [
+                "Schwarzman Scholars",
+                "Schwarzman Scholarship",
+                "Beasiswa Schwarzman",
+                "Beasiswa Schwarzman Scholars",
+                "Schwarzman Scholars Tsinghua"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "Schwarzman Scholars",
+                "location": "Tiongkok",
+                "link": "https://www.schwarzmanscholars.org/admissions/"
+            },
+            "fields": {
+                "institution": "Schwarzman Scholars, Tsinghua University",
+                "link": "https://www.schwarzmanscholars.org/admissions/",
+                "maximum_age": 28,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Master satu tahun di Tsinghua didanai penuh: kuliah, asrama, makan, perjalanan, asuransi.",
+                "key_benefits": [
+                    "Kuliah, asrama, dan makan ditanggung",
+                    "Tiket ke dan dari Beijing, study tour, dan asuransi kesehatan",
+                    "Uang saku pribadi"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "wawancara",
+                    "toefl_ibt",
+                    "ielts",
+                    "duolingo"
+                ],
+                "language_minimums": {
+                    "toefl_ibt": 100,
+                    "ielts": 7.0,
+                    "duolingo": 130
+                },
+                "usual_open_month": 4,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "master satu tahun di Tsinghua University",
+                "year": 2028,
+                "items": [
+                    {
+                        "label": "Biaya kuliah, asrama, dan makan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://www.schwarzmanscholars.org/program-experience/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Perjalanan ke/dari Beijing dan study tour",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://www.schwarzmanscholars.org/program-experience/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan dan uang saku pribadi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://www.schwarzmanscholars.org/program-experience/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi aplikasi online (bahasa Inggris)",
+                    "needs": "Unggah transkrip semua jenjang (terjemahan bila bukan bahasa Inggris), pengalaman, dan video perkenalan 1 menit (dianjurkan). Syarat: punya gelar S1 sebelum 1 Agustus 2028 dan berusia 18-28 per 1 Agustus 2028.",
+                    "example": null,
+                    "timing": "Kelas 2028-2029: April-September 2027",
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis Leadership Essay dan Statement of Purpose",
+                    "needs": "Leadership Essay 750 kata dan Statement of Purpose 500 kata, plus 2 jawaban singkat. Semua harus tulisanmu sendiri.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan skor bahasa Inggris",
+                    "needs": "Minimal TOEFL iBT 100, IELTS 7, atau Duolingo 130. Dibebaskan bila pernah kuliah minimal 2 tahun berbahasa Inggris.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftarkan 3 perekomendasi",
+                    "needs": "Aplikasi boleh dikirim sebelum semua surat masuk; pantau statusnya.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara panel internasional",
+                    "needs": "Wawancara tatap muka akhir Oktober (London) dan awal November (New York).",
+                    "example": null,
+                    "timing": "Seleksi Oktober-November 2027",
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil seleksi",
+                    "needs": "Program dimulai Agustus 2028.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Transkrip semua jenjang kuliah",
+                    "detail": "Terjemahan resmi bila bukan bahasa Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "source_quote": "You are required to upload a transcript for each undergraduate and graduate degree you attended"
+                },
+                {
+                    "name": "Leadership Essay (750 kata) dan Statement of Purpose (500 kata)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "source_quote": "The two required essays are a Leadership Essay (750 words) and a Statement of Purpose (500 words)"
+                },
+                {
+                    "name": "3 surat rekomendasi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "source_quote": "Register three recommenders"
+                },
+                {
+                    "name": "Skor TOEFL iBT/IELTS/Duolingo",
+                    "detail": "Kecuali pernah kuliah 2 tahun berbahasa Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "source_quote": "IELTS: 7"
+                },
+                {
+                    "name": "Video perkenalan 1 menit",
+                    "detail": "Sangat dianjurkan, tidak wajib.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "source_quote": "Provide a link to your one-minute video introduction"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Schwarzman Scholars: Admissions",
+                    "url": "https://www.schwarzmanscholars.org/admissions/",
+                    "note": "Usia 18-28, gelar S1, wawancara Okt-Nov."
+                },
+                {
+                    "label": "Schwarzman Scholars: Application Instructions",
+                    "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+                    "note": "Jendela April-September 2027, esai, bahasa, rekomendasi."
+                },
+                {
+                    "label": "Schwarzman Scholars: Program Experience",
+                    "url": "https://www.schwarzmanscholars.org/program-experience/",
+                    "note": "Komponen beasiswa."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi schwarzmanscholars.org. Kelas 2027-2028 sudah tutup; kelas 2028-2029 jalur global April-September 2027 (tanggal tidak ditulis, jadi hanya bulan buka). Usia maks 28 dihitung per 1 Agt 2028. Skor bahasa dibebaskan bila kuliah 2 tahun berbahasa Inggris. Nominal tidak tertulis. QC 5 fakta (usia 18-28; esai 750/500 kata; 3 rekomendasi; TOEFL 100/IELTS 7; wawancara Okt-Nov) cocok."
+        },
+        {
+            "slug": "adb-jsp",
+            "names": [
+                "ADB-Japan Scholarship Program",
+                "ADB Japan Scholarship Program",
+                "ADB-JSP",
+                "ADB JSP",
+                "Beasiswa ADB-Japan",
+                "Beasiswa ADB",
+                "Asian Development Bank Japan Scholarship",
+                "Beasiswa ADB Japan Scholarship Program"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "ADB-Japan Scholarship Program (ADB-JSP)",
+                "location": "Asia-Pasifik (17 kampus di Jepang)",
+                "link": "https://www.adb.org/work-with-us/careers/japan-scholarship-program"
+            },
+            "distinct": [
+                "JJ/WBGSP",
+                "World Bank",
+                "JDS"
+            ],
+            "fields": {
+                "institution": "Asian Development Bank, didanai Pemerintah Jepang",
+                "link": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                "maximum_age": 35,
+                "requires_essay": false,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah, tunjangan bulanan termasuk tempat tinggal, buku, asuransi, dan perjalanan.",
+                "key_benefits": [
+                    "Biaya kuliah penuh dan tunjangan bulanan (termasuk tempat tinggal)",
+                    "Buku, asuransi kesehatan, dan biaya perjalanan",
+                    "27 kampus mitra di Asia-Pasifik, 17 di Jepang"
+                ],
+                "requirement_tags": [],
+                "study_fields": [
+                    "ekonomi_bisnis",
+                    "sosial_hukum",
+                    "sains",
+                    "teknologi",
+                    "teknik",
+                    "kesehatan",
+                    "pertanian"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "master di kampus mitra ADB-JSP",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan bulanan (termasuk tempat tinggal)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Buku, asuransi kesehatan, dan perjalanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": "Hibah tesis bisa tersedia untuk riset.",
+                        "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan diterima di program master kampus mitra",
+                    "needs": "Minta informasi dan formulir dari kampus mitra pilihanmu. Syarat: S1 dengan nilai sangat baik, minimal 2 tahun kerja penuh waktu setelah lulus, usia maks 35, tinggal dan bekerja di Indonesia, belum kuliah S2.",
+                    "example": null,
+                    "timing": "Jadwal ikut tiap kampus mitra",
+                    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim berkas ADB-JSP lewat kampus mitra",
+                    "needs": "Kirim dokumen ke kampus mitra, termasuk ADB-Japan Scholarship Program information sheet.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian dan shortlist oleh kampus mitra, seleksi akhir ADB",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil dari kampus mitra",
+                    "needs": "Wajib kembali dan bekerja di Indonesia minimal 2 tahun setelah lulus.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "ADB-JSP information sheet",
+                    "detail": "Formulir PDF di situs ADB.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                    "source_quote": "which include the ADB-Japan Scholarship Program information sheet"
+                },
+                {
+                    "name": "Surat penerimaan program master kampus mitra",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                    "source_quote": "Have gained admission to an approved master’s course at a Designated Institution."
+                },
+                {
+                    "name": "Ijazah S1",
+                    "detail": "Dengan catatan akademik sangat baik.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                    "source_quote": "Hold a bachelor's degree or its equivalent with superior academic record."
+                },
+                {
+                    "name": "Bukti 2 tahun pengalaman kerja penuh waktu",
+                    "detail": "Setelah lulus S1.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                    "source_quote": "Have at least two (2) years of full-time professional working experience"
+                }
+            ],
+            "files": [
+                {
+                    "label": "ADB-JSP Application Form (information sheet)",
+                    "url": "https://www.adb.org/sites/default/files/page/41935/insheet.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "ADB: ADB-Japan Scholarship Program",
+                    "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+                    "note": "Indonesia termasuk negara layak; syarat, manfaat, prosedur."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi adb.org. Indonesia tercantum di daftar negara. Usia maks 35 saat mendaftar; 2 tahun kerja penuh waktu setelah S1; tidak boleh tinggal/bekerja di luar negeri atau sedang S2. Jadwal dan syarat bahasa ikut kampus mitra, jadi tidak ada tanggal. QC 5 fakta (usia 35; kerja 2 tahun; kuliah penuh + tunjangan; daftar lewat kampus mitra; wajib pulang 2 tahun) cocok."
+        },
+        {
+            "slug": "vliruos-icp-connect",
+            "names": [
+                "VLIR-UOS ICP Connect Scholarship",
+                "VLIRUOS ICP Connect Scholarship",
+                "ICP Connect Scholarship",
+                "VLIR-UOS Scholarship",
+                "VLIRUOS Scholarship",
+                "Beasiswa VLIR-UOS",
+                "Beasiswa VLIRUOS",
+                "Beasiswa ICP Connect",
+                "VLIR-UOS ICP Scholarship"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "VLIRUOS ICP Connect Scholarship",
+                "location": "Belgia (Flanders)",
+                "link": "https://www.vliruos.be/en/scholarships"
+            },
+            "distinct": [
+                "Training",
+                "ITP",
+                "Short",
+                "PhD",
+                "Doctoral"
+            ],
+            "fields": {
+                "institution": "VLIRUOS, Belgia",
+                "link": "https://www.vliruos.be/en/scholarships",
+                "maximum_age": 45,
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah, perjalanan, asuransi, dan biaya hidup (makan dan tempat tinggal) selama program.",
+                "key_benefits": [
+                    "Biaya kuliah, perjalanan, asuransi, dan biaya hidup",
+                    "Untuk seluruh durasi program (12/24/36 bulan)",
+                    "Program berbahasa Inggris di kampus Flanders"
+                ],
+                "requirement_tags": [
+                    "esai"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "seluruh durasi program (12/24/36 bulan)",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah, perjalanan, dan asuransi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": null,
+                        "source_url": "https://www.vliruos.be/en/scholarships",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya hidup (makan dan tempat tinggal)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "EUR",
+                        "note": null,
+                        "source_url": "https://www.vliruos.be/en/scholarships",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pilih satu program ICP dan daftar lewat situs kampusnya",
+                    "needs": "Daftar program dan beasiswa sekaligus lewat situs kampus penyelenggara; tandai bahwa kamu melamar beasiswa. Hanya boleh 1 program ICP per tahun. Usia: master awal maks 35, advanced master maks 45 (per 1 Januari tahun masuk).",
+                    "example": null,
+                    "timing": "Tenggat beda tiap program; panggilan 2027-2028 sedang buka",
+                    "source_url": "https://www.vliruos.be/en/scholarships",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tunjukkan motivasimu sebagai agent of change",
+                    "needs": "Motivasi dan rencana karier yang relevan dengan pembangunan berkelanjutan dinilai, bukan hanya nilai akademik.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.vliruos.be/en/scholarships",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi oleh penyelenggara program",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.vliruos.be/en/scholarships",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman: VLIRUOS menghubungi penerima lewat email",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Paling lambat pertengahan Mei",
+                    "source_url": "https://www.vliruos.be/en/scholarships"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "VLIRUOS: Study Scholarships (ICP Connect)",
+                    "url": "https://www.vliruos.be/en/scholarships",
+                    "note": "Kriteria, cakupan dana, cara daftar, panggilan 2027-2028 buka."
+                },
+                {
+                    "label": "VLIRUOS: daftar 25 negara layak",
+                    "url": "https://www.vliruos.be/country-list-icp-scholarships",
+                    "note": "Indonesia termasuk (Asia Tenggara)."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi vliruos.be. Indonesia ada di daftar 25 negara. Usia maks diisi 45 (advanced master); master awal maks 35, ditulis di langkah. Ada juga 2 program bachelor profesional (min 19 tahun), tidak dimasukkan ke entri ini. Belum pernah menerima beasiswa pemerintah Belgia. Berkas ikut tiap program. QC 5 fakta (25 negara; usia 35/45; 1 program per tahun; dana mencakup kuliah/perjalanan/asuransi/hidup; kabar paling lambat pertengahan Mei) cocok."
+        },
+        {
+            "slug": "hkpfs",
+            "names": [
+                "Hong Kong PhD Fellowship Scheme",
+                "Hong Kong PhD Fellowship Scheme (HKPFS)",
+                "HKPFS",
+                "Beasiswa HKPFS",
+                "Beasiswa Hong Kong PhD Fellowship",
+                "Hong Kong PhD Fellowship"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "Hong Kong PhD Fellowship Scheme (HKPFS)",
+                "location": "Hong Kong",
+                "link": "https://cerg1.ugc.edu.hk/hkpfs/index.html"
+            },
+            "fields": {
+                "institution": "Research Grants Council (RGC) Hong Kong",
+                "link": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+                "requires_essay": false,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "tunjangan",
+                "funding_summary": "Tunjangan HK$344.400 per tahun + HK$14.400 per tahun untuk konferensi, sampai 3 tahun.",
+                "key_benefits": [
+                    "Tunjangan HK$344.400 per tahun (2026/27)",
+                    "HK$14.400 per tahun untuk konferensi dan perjalanan riset",
+                    "PhD di 8 kampus Hong Kong, sampai 3 tahun"
+                ],
+                "requirement_tags": [],
+                "usual_open_month": 9,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per tahun, sampai 3 tahun",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan tahunan",
+                        "amount": 344400,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "HKD",
+                        "note": "Tarif 2026/27, sekitar US$44.150.",
+                        "source_url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan konferensi dan perjalanan riset",
+                        "amount": 14400,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "HKD",
+                        "note": null,
+                        "source_url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Ajukan aplikasi awal HKPFS di sistem online RGC",
+                    "needs": "Dapatkan HKPFS Reference Number. Daftar sebagai mahasiswa PhD penuh waktu baru di salah satu dari 8 kampus: CityU, HKBU, Lingnan, CUHK, EdUHK, PolyU, HKUST, atau HKU. Ikuti juga pendaftaran PhD di kampus pilihanmu.",
+                    "example": null,
+                    "timing": "2027/28: 1 September-1 Desember 2026, 12.00 waktu Hong Kong",
+                    "source_url": "https://cerg1.ugc.edu.hk/hkpfs/Leaflet_HKPFS.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi lengkap ke kampus dengan HKPFS Reference Number",
+                    "needs": "Setelah aplikasi awal, kirim aplikasi PhD lengkap ke kampus pilihan dengan nomor referensi HKPFS. Tenggat kampus bisa langsung setelah tenggat aplikasi awal, jadi cek tiap kampus.",
+                    "example": null,
+                    "timing": "Ikut tenggat tiap kampus",
+                    "source_url": "https://cerg1.ugc.edu.hk/hkpfs/Leaflet_HKPFS.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Shortlist oleh kampus dan penilaian panel RGC",
+                    "needs": "Dinilai: prestasi akademik, kemampuan riset, komunikasi, dan kepemimpinan.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima fellowship",
+                    "needs": "Kuliah PhD biasanya mulai September.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://cerg1.ugc.edu.hk/hkpfs/index.html"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "label": "Leaflet HKPFS 2027/28",
+                    "url": "https://cerg1.ugc.edu.hk/hkpfs/Leaflet_HKPFS.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "RGC: Hong Kong PhD Fellowship Scheme",
+                    "url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+                    "note": "Kelayakan, 8 kampus, besaran fellowship 2026/27, kriteria."
+                },
+                {
+                    "label": "Leaflet HKPFS 2027/28",
+                    "url": "https://cerg1.ugc.edu.hk/hkpfs/Leaflet_HKPFS.pdf",
+                    "note": "Aplikasi awal 1 Sep-1 Des 2026."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi cerg1.ugc.edu.hk. Siklus 2027/28 tutup 1 Des 2026 (12.00 HKT), jadi hanya bulan buka September. Terbuka untuk semua kewarganegaraan. Biaya kuliah tidak disebut di halaman yang dibaca, jadi jenis dana = tunjangan. Berkas detail ikut kampus. QC 5 fakta (HK$344.400; HK$14.400; 8 kampus; 1 Sep-1 Des 2026; sampai 3 tahun) cocok."
+        },
+        {
+            "slug": "isdb-msp",
+            "names": [
+                "IsDB Merit Scholarship Program for High Technology",
+                "Merit Scholarship Program for High Technology (MSP)",
+                "IsDB Merit Scholarship",
+                "IsDB MSP",
+                "Beasiswa IsDB",
+                "IsDB Scholarship",
+                "Islamic Development Bank Scholarship",
+                "Beasiswa Islamic Development Bank",
+                "Beasiswa IsDB S3"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "only_levels": true,
+            "confidence": "sedang",
+            "create": {
+                "name": "IsDB Merit Scholarship Program for High Technology (MSP)",
+                "location": "Negara anggota IsDB",
+                "link": "https://www.isdb.org/scholarships/scholarship-programs"
+            },
+            "distinct": [
+                "Muslim Communities",
+                "SPMC",
+                "Least Developed",
+                "LDMC",
+                "ICF",
+                "Undergraduate",
+                "Prize"
+            ],
+            "fields": {
+                "institution": "Islamic Development Bank (IsDB)",
+                "link": "https://www.isdb.org/scholarships/scholarship-programs",
+                "maximum_age": 35,
+                "requires_essay": false,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah, tunjangan bulanan, asuransi, dana tesis dan konferensi, tiket pulang-pergi.",
+                "key_benefits": [
+                    "Biaya kuliah dibayar langsung ke kampus",
+                    "Tunjangan bulanan sesuai biaya hidup negara studi",
+                    "Asuransi, dana penulisan tesis, konferensi, dan tiket pesawat"
+                ],
+                "requirement_tags": [
+                    "proposal"
+                ],
+                "study_fields": [
+                    "sains",
+                    "teknologi",
+                    "teknik",
+                    "kesehatan",
+                    "pertanian"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "PhD sekitar 3 tahun",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": "Dibayar langsung ke kampus.",
+                        "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan bulanan (status lajang)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "USD",
+                        "note": "Sesuai biaya hidup di negara studi.",
+                        "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi, dana tesis, konferensi, tiket pp dan dana kedatangan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Minta institusimu menominasikanmu",
+                    "needs": "MSP hanya untuk peneliti/dosen yang terikat institusi pendidikan atau riset di negaranya; institusi yang menominasikan. Syarat: usia maks 35, S2 sains/teknologi dengan nilai sangat baik, minimal 2 tahun pengalaman kerja/riset, dan publikasi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Dapatkan admisi PhD dan proposal riset yang disahkan institusi",
+                    "needs": "Admisi atau undangan dari kampus wajib. Proposal riset di bidang yang disetujui harus disahkan institusi penominasi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di portal beasiswa IsDB",
+                    "needs": "isdbscholarships.smartsimple.com",
+                    "example": null,
+                    "timing": "Panggilan 2027-2028 sudah dibuka",
+                    "source_url": "https://www.isdb.org/scholarships/scholarship-programs",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian dan persetujuan kantor Gubernur IsDB",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima dari IsDB",
+                    "needs": "Jangan ambil keputusan soal pekerjaanmu sebelum ada pemberitahuan resmi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Surat admisi atau undangan dari kampus",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                    "source_quote": "Prior admission or invitation from a"
+                },
+                {
+                    "name": "Proposal riset disahkan institusi penominasi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                    "source_quote": "proposal endorsed by the nominating"
+                }
+            ],
+            "files": [
+                {
+                    "label": "Booklet MSP PhD (IsDB)",
+                    "url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "IsDB: Scholarship Programs 2027-2028",
+                    "url": "https://www.isdb.org/scholarships/scholarship-programs",
+                    "note": "Pendaftaran 2027-2028 dibuka; portal SmartSimple."
+                },
+                {
+                    "label": "Booklet MSP PhD",
+                    "url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+                    "note": "Kelayakan, institusi penominasi, manfaat; Indonesia negara anggota."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi isdb.org (booklet 2026). Indonesia tercantum sebagai negara anggota. Hanya lewat nominasi institusi (bukan pendaftar perorangan). Tenggat 2027-2028 tidak tertulis di halaman yang dibaca. Program postdoc (usia 40) tidak dimasukkan. QC 5 fakta (usia 35; S2 sains/teknologi; kerja/riset 2 tahun; nominasi institusi; kuliah + tunjangan) cocok."
+        },
+        {
+            "slug": "taiwanicdf-master",
+            "names": [
+                "TaiwanICDF Scholarship",
+                "TaiwanICDF Scholarship Program",
+                "TaiwanICDF Higher Education Scholarship",
+                "International Higher Education Scholarship Program",
+                "Beasiswa TaiwanICDF",
+                "Beasiswa ICDF",
+                "ICDF Scholarship",
+                "Beasiswa ICDF Taiwan",
+                "Taiwan ICDF Scholarship"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "TaiwanICDF Higher Education Scholarship",
+                "location": "Taiwan",
+                "link": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2"
+            },
+            "distinct": [
+                "Taiwan-Europe",
+                "TES",
+                "Taiwan Scholarship",
+                "MOE",
+                "Huayu",
+                "MOFA"
+            ],
+            "fields": {
+                "institution": "TaiwanICDF (International Cooperation and Development Fund)",
+                "link": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah dan biaya wajib kampus, tunjangan bulanan, asrama, asuransi, dan tiket pesawat.",
+                "key_benefits": [
+                    "Biaya kuliah dan biaya wajib kampus",
+                    "Tunjangan hidup bulanan dan asrama dari kampus",
+                    "Asuransi dan tiket pesawat internasional"
+                ],
+                "requirement_tags": [
+                    "esai"
+                ],
+                "usual_open_month": 12,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "master berbahasa Inggris di kampus Taiwan",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah dan biaya wajib kampus",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TWD",
+                        "note": null,
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TWD",
+                        "note": "Besarnya sesuai jenjang yang diterima.",
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asrama, asuransi, dan tiket pesawat internasional",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TWD",
+                        "note": "Tidak menanggung pasangan/anak.",
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pilih program di daftar TaiwanICDF 2027 dan cek syarat kampusnya",
+                    "needs": "Hanya program berbahasa Inggris di daftar resmi 2027 (35 program). Cek syarat kampus: nilai, bahasa, proposal, portofolio, atau wawancara bila ada.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis study plan",
+                    "needs": "Jelaskan studimu, alasan memilih program, dan rencana memakai ilmunya untuk pembangunan di Indonesia; pakai contoh nyata.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi beasiswa TaiwanICDF online",
+                    "needs": "Siapkan paspor, transkrip, study plan, rekomendasi, dan bukti bahasa sesuai permintaan.",
+                    "example": null,
+                    "timing": "2027: 1 Desember 2026-15 Maret 2027",
+                    "source_url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke kampus di Taiwan",
+                    "needs": "Pendaftaran kampus punya proses dan tenggat sendiri.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Ikuti arahan kantor perwakilan Taiwan",
+                    "needs": "Kantor perwakilan Taiwan yang ditunjuk mengatur pengiriman dan penilaian berkas.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan beasiswa dan admisi kampus",
+                    "needs": "Keputusan beasiswa dan admisi terpisah. Ijazah terakhir wajib diserahkan paling lambat 31 Juli 2027.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Transkrip dan ijazah",
+                    "detail": "Terjemahan resmi bila diminta kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Study plan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Surat rekomendasi",
+                    "detail": "Bila diminta kampus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "recommendations and language evidence as"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa Inggris",
+                    "detail": "Skor tes atau surat bahasa pengantar kuliah, sesuai syarat kampus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "recommendations and language evidence as"
+                }
+            ],
+            "files": [
+                {
+                    "label": "2027 TaiwanICDF Scholarship Application Guidebook",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+                },
+                {
+                    "label": "Programs Available for Application in 2027",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733687213.pdf&realname=Programs+Available+for+Application+in+2027_v2.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "TaiwanICDF Scholarship Program: Eligibility",
+                    "url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                    "note": "Aplikasi 2027 buka 1 Des 2026-15 Mar 2027."
+                },
+                {
+                    "label": "2027 TaiwanICDF Scholarship Application Guidebook",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "note": "52 negara (Indonesia termasuk), S1 hanya untuk negara sekutu diplomatik, cakupan dana, langkah."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-12-01",
+                "closing_date": "2027-03-15"
+            },
+            "qc": "Sumber resmi icdf.org.tw (guidebook 2027 v2). Indonesia ada di daftar Asia-Pasifik; S1 hanya untuk sekutu diplomatik Taiwan (Indonesia bukan), jadi entri hanya S2/S3. Nominal tunjangan tidak tertulis di guidebook. Syarat bahasa dan IPK ikut kampus. QC 5 fakta (1 Des 2026-15 Mar 2027; 52 negara; cakupan kuliah/tunjangan/asrama/asuransi/tiket; aplikasi kampus terpisah; ijazah paling lambat 31 Jul 2027) cocok."
+        },
+        {
+            "slug": "taiwanicdf-doktor",
+            "names": [
+                "TaiwanICDF Scholarship",
+                "TaiwanICDF Scholarship Program",
+                "TaiwanICDF Higher Education Scholarship",
+                "International Higher Education Scholarship Program",
+                "Beasiswa TaiwanICDF",
+                "Beasiswa ICDF",
+                "ICDF Scholarship",
+                "Beasiswa ICDF Taiwan",
+                "Taiwan ICDF Scholarship"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "TaiwanICDF Higher Education Scholarship",
+                "location": "Taiwan",
+                "link": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2"
+            },
+            "distinct": [
+                "Taiwan-Europe",
+                "TES",
+                "Taiwan Scholarship",
+                "MOE",
+                "Huayu",
+                "MOFA"
+            ],
+            "fields": {
+                "institution": "TaiwanICDF (International Cooperation and Development Fund)",
+                "link": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah dan biaya wajib kampus, tunjangan bulanan, asrama, asuransi, dan tiket pesawat.",
+                "key_benefits": [
+                    "Biaya kuliah dan biaya wajib kampus",
+                    "Tunjangan hidup bulanan dan asrama dari kampus",
+                    "Asuransi dan tiket pesawat internasional"
+                ],
+                "requirement_tags": [
+                    "esai"
+                ],
+                "usual_open_month": 12,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "doktor berbahasa Inggris di kampus Taiwan",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah dan biaya wajib kampus",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TWD",
+                        "note": null,
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TWD",
+                        "note": "Besarnya sesuai jenjang yang diterima.",
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asrama, asuransi, dan tiket pesawat internasional",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TWD",
+                        "note": "Tidak menanggung pasangan/anak.",
+                        "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pilih program di daftar TaiwanICDF 2027 dan cek syarat kampusnya",
+                    "needs": "Hanya program berbahasa Inggris di daftar resmi 2027 (35 program). Cek syarat kampus: nilai, bahasa, proposal, portofolio, atau wawancara bila ada.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis study plan",
+                    "needs": "Jelaskan studimu, alasan memilih program, dan rencana memakai ilmunya untuk pembangunan di Indonesia; pakai contoh nyata.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi beasiswa TaiwanICDF online",
+                    "needs": "Siapkan paspor, transkrip, study plan, rekomendasi, dan bukti bahasa sesuai permintaan.",
+                    "example": null,
+                    "timing": "2027: 1 Desember 2026-15 Maret 2027",
+                    "source_url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke kampus di Taiwan",
+                    "needs": "Pendaftaran kampus punya proses dan tenggat sendiri.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Ikuti arahan kantor perwakilan Taiwan",
+                    "needs": "Kantor perwakilan Taiwan yang ditunjuk mengatur pengiriman dan penilaian berkas.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan beasiswa dan admisi kampus",
+                    "needs": "Keputusan beasiswa dan admisi terpisah. Ijazah terakhir wajib diserahkan paling lambat 31 Juli 2027.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Transkrip dan ijazah",
+                    "detail": "Terjemahan resmi bila diminta kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Study plan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "Gather your passport, academic records, study plan,"
+                },
+                {
+                    "name": "Surat rekomendasi",
+                    "detail": "Bila diminta kampus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "recommendations and language evidence as"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa Inggris",
+                    "detail": "Skor tes atau surat bahasa pengantar kuliah, sesuai syarat kampus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "source_quote": "recommendations and language evidence as"
+                }
+            ],
+            "files": [
+                {
+                    "label": "2027 TaiwanICDF Scholarship Application Guidebook",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+                },
+                {
+                    "label": "Programs Available for Application in 2027",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733687213.pdf&realname=Programs+Available+for+Application+in+2027_v2.pdf"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "TaiwanICDF Scholarship Program: Eligibility",
+                    "url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2",
+                    "note": "Aplikasi 2027 buka 1 Des 2026-15 Mar 2027."
+                },
+                {
+                    "label": "2027 TaiwanICDF Scholarship Application Guidebook",
+                    "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf",
+                    "note": "52 negara (Indonesia termasuk), S1 hanya untuk negara sekutu diplomatik, cakupan dana, langkah."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-12-01",
+                "closing_date": "2027-03-15"
+            },
+            "qc": "Sumber resmi icdf.org.tw (guidebook 2027 v2). Indonesia ada di daftar Asia-Pasifik; S1 hanya untuk sekutu diplomatik Taiwan (Indonesia bukan), jadi entri hanya S2/S3. Nominal tunjangan tidak tertulis di guidebook. Syarat bahasa dan IPK ikut kampus. QC 5 fakta (1 Des 2026-15 Mar 2027; 52 negara; cakupan kuliah/tunjangan/asrama/asuransi/tiket; aplikasi kampus terpisah; ijazah paling lambat 31 Jul 2027) cocok."
+        },
+        {
+            "slug": "knight-hennessy-master",
+            "names": [
+                "Knight-Hennessy Scholars",
+                "Knight-Hennessy Scholarship",
+                "Knight Hennessy Scholars",
+                "Beasiswa Knight-Hennessy",
+                "Knight-Hennessy Scholars Stanford",
+                "Beasiswa Knight Hennessy"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Knight-Hennessy Scholars",
+                "location": "Amerika Serikat (Stanford)",
+                "link": "https://knight-hennessy.stanford.edu/admission"
+            },
+            "fields": {
+                "institution": "Knight-Hennessy Scholars, Stanford University",
+                "link": "https://knight-hennessy.stanford.edu/admission",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah di Stanford, tunjangan hidup, dan tiket pulang tahunan, sampai 3 tahun.",
+                "key_benefits": [
+                    "Biaya kuliah dan biaya terkait di Stanford",
+                    "Tunjangan hidup dan akademik, plus tiket pulang-pergi tahunan",
+                    "Dana pindahan sekali di tahun pertama"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "usual_open_month": 6,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "tiap tahun, sampai 3 tahun studi pascasarjana di Stanford",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Fellowship biaya kuliah dan biaya terkait",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Dibayar langsung ke Stanford.",
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup dan akademik",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Tempat tinggal, makan, buku, transportasi lokal.",
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket ekonomi pulang-pergi tahunan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana pindahan tahun pertama",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi Knight-Hennessy Scholars",
+                    "needs": "Resume, transkrip dan skor tes, surat rekomendasi, serta jawaban singkat dan esai. Syarat: S1 lulus paling lama 7 tahun sebelum mulai kuliah (untuk 2027: lulus 2020 atau sesudahnya).",
+                    "example": null,
+                    "timing": "Kohort 2028 dibuka musim panas 2027; kohort 2027 tutup 6 Okt 2026",
+                    "source_url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke program pascasarjana Stanford",
+                    "needs": "Kirim paling lambat tenggat program untuk pelamar KHS atau 1 Desember (mana yang lebih awal). MBA wajib Round 1.",
+                    "example": null,
+                    "timing": "Kohort 2027: paling lambat 1 Des 2026",
+                    "source_url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Video statement bila diundang",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Tahap finalis di Stanford",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima Knight-Hennessy",
+                    "needs": "Wajib juga diterima di program pascasarjana Stanford.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Knight-Hennessy: Admission",
+                    "url": "https://knight-hennessy.stanford.edu/admission",
+                    "note": "Kohort 2028 dibuka Juni 2027."
+                },
+                {
+                    "label": "Knight-Hennessy: Eligibility",
+                    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility",
+                    "note": "S1 maksimal 7 tahun sebelum mulai kuliah."
+                },
+                {
+                    "label": "Knight-Hennessy: Application Deadlines",
+                    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "note": "Tenggat KHS 6 Okt 2026, program Stanford maks 1 Des 2026."
+                },
+                {
+                    "label": "Knight-Hennessy: Funding",
+                    "url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                    "note": "Kuliah, tunjangan, tiket tahunan, sampai 3 tahun."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi knight-hennessy.stanford.edu. Kohort 2027 sudah tutup (6 Okt 2026); kohort 2028 dibuka musim panas/Juni 2027, tanggal belum ada. Batas 7 tahun sejak S1 tidak punya kolom pencocokan, ditulis di langkah. Isi tiap dokumen (resume, esai, rekomendasi) hanya dari menu situs, rinciannya tidak dibaca, jadi checklist dokumen dikosongkan. QC 5 fakta (tenggat 6 Okt 2026; program maks 1 Des 2026; S1 2020+; dana sampai 3 tahun; tiket tahunan) cocok."
+        },
+        {
+            "slug": "knight-hennessy-doktor",
+            "names": [
+                "Knight-Hennessy Scholars",
+                "Knight-Hennessy Scholarship",
+                "Knight Hennessy Scholars",
+                "Beasiswa Knight-Hennessy",
+                "Knight-Hennessy Scholars Stanford",
+                "Beasiswa Knight Hennessy"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Knight-Hennessy Scholars",
+                "location": "Amerika Serikat (Stanford)",
+                "link": "https://knight-hennessy.stanford.edu/admission"
+            },
+            "fields": {
+                "institution": "Knight-Hennessy Scholars, Stanford University",
+                "link": "https://knight-hennessy.stanford.edu/admission",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah di Stanford, tunjangan hidup, dan tiket pulang tahunan, sampai 3 tahun.",
+                "key_benefits": [
+                    "Biaya kuliah dan biaya terkait di Stanford",
+                    "Tunjangan hidup dan akademik, plus tiket pulang-pergi tahunan",
+                    "Dana pindahan sekali di tahun pertama"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "usual_open_month": 6,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "tiap tahun, sampai 3 tahun studi pascasarjana di Stanford",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Fellowship biaya kuliah dan biaya terkait",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Dibayar langsung ke Stanford.",
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup dan akademik",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Tempat tinggal, makan, buku, transportasi lokal.",
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket ekonomi pulang-pergi tahunan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana pindahan tahun pertama",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "USD",
+                        "note": null,
+                        "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi Knight-Hennessy Scholars",
+                    "needs": "Resume, transkrip dan skor tes, surat rekomendasi, serta jawaban singkat dan esai. Syarat: S1 lulus paling lama 7 tahun sebelum mulai kuliah (untuk 2027: lulus 2020 atau sesudahnya).",
+                    "example": null,
+                    "timing": "Kohort 2028 dibuka musim panas 2027; kohort 2027 tutup 6 Okt 2026",
+                    "source_url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke program pascasarjana Stanford",
+                    "needs": "Kirim paling lambat tenggat program untuk pelamar KHS atau 1 Desember (mana yang lebih awal). MBA wajib Round 1.",
+                    "example": null,
+                    "timing": "Kohort 2027: paling lambat 1 Des 2026",
+                    "source_url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Video statement bila diundang",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Tahap finalis di Stanford",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima Knight-Hennessy",
+                    "needs": "Wajib juga diterima di program pascasarjana Stanford.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://knight-hennessy.stanford.edu/admission"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Knight-Hennessy: Admission",
+                    "url": "https://knight-hennessy.stanford.edu/admission",
+                    "note": "Kohort 2028 dibuka Juni 2027."
+                },
+                {
+                    "label": "Knight-Hennessy: Eligibility",
+                    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility",
+                    "note": "S1 maksimal 7 tahun sebelum mulai kuliah."
+                },
+                {
+                    "label": "Knight-Hennessy: Application Deadlines",
+                    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/application-deadlines",
+                    "note": "Tenggat KHS 6 Okt 2026, program Stanford maks 1 Des 2026."
+                },
+                {
+                    "label": "Knight-Hennessy: Funding",
+                    "url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+                    "note": "Kuliah, tunjangan, tiket tahunan, sampai 3 tahun."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi knight-hennessy.stanford.edu. Kohort 2027 sudah tutup (6 Okt 2026); kohort 2028 dibuka musim panas/Juni 2027, tanggal belum ada. Batas 7 tahun sejak S1 tidak punya kolom pencocokan, ditulis di langkah. Isi tiap dokumen (resume, esai, rekomendasi) hanya dari menu situs, rinciannya tidak dibaca, jadi checklist dokumen dikosongkan. QC 5 fakta (tenggat 6 Okt 2026; program maks 1 Des 2026; S1 2020+; dana sampai 3 tahun; tiket tahunan) cocok."
         }
     ]
 }
