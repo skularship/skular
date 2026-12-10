@@ -3,6 +3,7 @@
 namespace App\Support\SiteSettings;
 
 use App\Models\Product;
+use App\Support\PracticeLinks;
 use App\Support\SiteSettings\SettingDefinition as D;
 use Illuminate\Support\Str;
 
@@ -138,7 +139,15 @@ final class SettingRegistry
      */
     private static function latihan(): array
     {
+        $official = [];
+
+        // Revisi 2026-12-10: official test links in Daftar (Tes Bahasa) and /latihan, changed by the team without code.
+        foreach (PracticeLinks::LABELS as $key => $label) {
+            $official[] = new D("practice.official_urls|{$key}", 'latihan', 'Tautan tes resmi', "Situs resmi {$label}", D::TYPE_TEXT, help: 'Alamat lengkap diawali https://. Kosongkan untuk menyembunyikan tautan.', max_length: 300);
+        }
+
         return [
+            ...$official,
             new D('plans.free.tryout_free_attempts', 'latihan', 'Akun Gratis', 'Jatah Try Out akun Gratis', D::TYPE_INTEGER, money: true, min: 0, max: 20, cost: 'Writing/Speaking dinilai AI. Tiap attempt tambahan = biaya AI.'),
             new D('tryout.mentor.limit', 'latihan', 'Mentor AI', 'Pertanyaan mentor Try Out per mentee', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Tiap pertanyaan = 1 panggilan AI.'),
             new D('iq.mentor.daily_limit', 'latihan', 'Mentor AI', 'Pertanyaan mentor Tes IQ per hari', D::TYPE_INTEGER, money: true, min: 0, max: 100, cost: 'Tiap pertanyaan = 1 panggilan AI.'),

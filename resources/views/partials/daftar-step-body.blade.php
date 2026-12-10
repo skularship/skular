@@ -24,6 +24,11 @@
         {{ $leg['unlock'] ?? __('Langkah ini terbuka setelah langkah sebelumnya selesai.') }}
     </p>
 @else
+    {{-- Revisi 2026-12-10 (Farhan): Tes Bahasa and Tes & Tahap Lain lead with practice in Skular + official tests. --}}
+    @if (in_array($leg['key'], ['tes', 'lainnya'], true))
+        @include('partials.step-practice', ['step_key' => $leg['key']])
+    @endif
+
     {{-- 2 halaman (2026-12-08): the work of these steps happens right here, first thing in the dropdown. --}}
     @if ($leg['key'] === 'berkas' && $primary !== null)
         <div class="mt-4"><livewire:track.berkas :application="$primary" lazy :key="'berkas-'.$primary->id" /></div>
