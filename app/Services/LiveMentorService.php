@@ -17,6 +17,7 @@ use App\Exceptions\AiMentorException;
 use App\Models\LiveMentorFeedback;
 use App\Models\LiveMentorMessage;
 use App\Models\User;
+use App\Support\TextRedactor;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -126,7 +127,7 @@ class LiveMentorService implements LiveMentorServiceInterface
         }
 
         $reference = 'live_mentor:'.Str::uuid()->toString();
-        $message = $this->charge($user, $reference, $context, $session_uuid, $template_key, mb_strlen($question));
+        $message = $this->charge($user, $reference, $context, $session_uuid, $template_key, $question);
 
         $preferences = $this->preferences($user);
         $role = (string) data_get(config('live_mentor.modes'), $mode.'.instructions', '');
@@ -149,6 +150,7 @@ class LiveMentorService implements LiveMentorServiceInterface
 
             // Farhan's house style (and the eval set): no em-dash in what mentees read; a comma reads the same.
             $answer = trim((string) preg_replace('/\s*—\s*/u', ', ', trim((string) $response)));
+            [$answer, $choices] = $this->splitChoices($answer);
 
             if ($answer === '') {
                 throw new AiMentorException(__('Mentor belum memberi jawaban. Diamond-mu sudah dikembalikan, coba kirim lagi ya.'));
@@ -180,7 +182,116 @@ class LiveMentorService implements LiveMentorServiceInterface
             'latency_ms' => (int) round((microtime(true) - $started) * 1000),
         ])->save();
 
-        return new LiveMentorReplyData(answer: $answer, cost: $message->cost, used_profile: $used_profile);
+        return new LiveMentorReplyData(answer: $answer, cost: $message->cost, used_profile: $used_profile, choices: $choices);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function topicOf(string $question): string
+    {
+        $text = ' '.Str::lower($question).' ';
+        $best = 'lainnya';
+        $best_hits = 0;
+
+        foreach ((array) config('live_mentor.topics', []) as $key => $topic) {
+            $hits = 0;
+
+            foreach ((array) ($topic['cues'] ?? []) as $cue) {
+                $hits += preg_match_all('/(?<![\p{L}])'.preg_quote(Str::lower((string) $cue), '/').'(?![\p{L}])/u', $text);
+            }
+
+            if ($hits > $best_hits) {
+                $best = (string) $key;
+                $best_hits = $hits;
+            }
+        }
+
+        return $best;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function interests(User $user): array
+    {
+        $days = max(1, (int) config('live_mentor.knowledge.window_days', 60));
+
+        return array_values(LiveMentorMessage::query()
+            ->where('user_id', $user->id)
+            ->where('created_at', '>=', now()->subDays($days))
+            ->whereNotNull('topic')
+            ->where('topic', '!=', 'lainnya')
+            ->selectRaw('topic, COUNT(*) as total')
+            ->groupBy('topic')
+            ->orderByDesc('total')
+            ->limit(max(1, (int) config('live_mentor.knowledge.top', 3)))
+            ->pluck('topic')
+            ->map(fn (mixed $topic): string => (string) data_get(config('live_mentor.topics'), $topic.'.label', $topic))
+            ->all());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function topicInsights(int $days, int $recent = 8): array
+    {
+        $since = now()->subDays(max(1, $days));
+        $labels = fn (string $topic): string => (string) data_get(config('live_mentor.topics'), $topic.'.label', $topic === 'lainnya' ? 'Lainnya' : $topic);
+
+        $topics = array_values(LiveMentorMessage::query()
+            ->where('created_at', '>=', $since)
+            ->whereNotNull('topic')
+            ->selectRaw('topic, COUNT(*) as total, COUNT(DISTINCT user_id) as mentees')
+            ->groupBy('topic')
+            ->orderByDesc('total')
+            ->get()
+            ->map(fn (LiveMentorMessage $row): array => ['topic' => (string) $row->topic, 'label' => $labels((string) $row->topic), 'total' => (int) $row->getAttribute('total'), 'mentees' => (int) $row->getAttribute('mentees')])
+            ->all());
+
+        $questions = array_values(LiveMentorMessage::query()
+            ->where('created_at', '>=', $since)
+            ->whereNotNull('question_text')
+            ->latest('id')
+            ->limit(max(0, $recent))
+            ->get(['topic', 'context_type', 'question_text', 'created_at'])
+            ->map(fn (LiveMentorMessage $row): array => [
+                'topic' => $labels((string) ($row->topic ?? 'lainnya')),
+                'page' => $row->context_type,
+                'text' => (string) $row->question_text,
+                'at' => $row->created_at?->toIso8601String() ?? '',
+            ])
+            ->all());
+
+        return ['topics' => $topics, 'questions' => $questions];
+    }
+
+    /**
+     * Take the [[pilihan]] block off the answer and return its choices (keputusan Farhan 2026-12-10).
+     *
+     * @return array{0: string, 1: list<string>}
+     */
+    private function splitChoices(string $answer): array
+    {
+        if (preg_match('/\[\[pilihan\]\](.*?)(?:\[\[\/pilihan\]\]|$)/isu', $answer, $match, PREG_OFFSET_CAPTURE) !== 1) {
+            return [$answer, []];
+        }
+
+        $max = max(1, (int) config('live_mentor.choices.max', 4));
+        $chars = max(10, (int) config('live_mentor.choices.max_chars', 60));
+        $choices = [];
+
+        foreach (preg_split('/\R/u', (string) $match[1][0]) ?: [] as $line) {
+            $line = trim((string) preg_replace('/^\s*(?:[-*•]|[a-zA-Z0-9][.)])\s*/u', '', $line));
+
+            if ($line !== '' && ! str_contains(Str::lower($line), 'tulis sendiri') && count($choices) < $max) {
+                $choices[] = Str::limit($line, $chars, '…');
+            }
+        }
+
+        $text = trim(substr($answer, 0, (int) $match[0][1]).substr($answer, (int) $match[0][1] + strlen((string) $match[0][0])));
+
+        return [$text !== '' ? $text : $answer, count($choices) >= 2 ? array_values(array_unique($choices)) : []];
     }
 
     /**
@@ -316,9 +427,16 @@ class LiveMentorService implements LiveMentorServiceInterface
     /**
      * Charge the next tier and record the pending question, under the user row lock.
      */
-    private function charge(User $user, string $reference, LiveMentorContextData $context, string $session_uuid, ?string $template_key, int $question_chars): LiveMentorMessage
+    private function charge(User $user, string $reference, LiveMentorContextData $context, string $session_uuid, ?string $template_key, string $question): LiveMentorMessage
     {
-        return DB::transaction(function () use ($user, $reference, $context, $session_uuid, $template_key, $question_chars): LiveMentorMessage {
+        // Keputusan Farhan 2026-12-10: the question becomes knowledge (topic + masked text, never the answer).
+        $topic = $this->topicOf($question);
+        $question_text = (bool) config('live_mentor.knowledge.store_text', true)
+            ? TextRedactor::redact($question, max(40, (int) config('live_mentor.knowledge.max_chars', 300)))
+            : null;
+        $question_chars = mb_strlen($question);
+
+        return DB::transaction(function () use ($user, $reference, $context, $session_uuid, $template_key, $question_chars, $topic, $question_text): LiveMentorMessage {
             User::query()->whereKey($user->id)->lockForUpdate()->first();
 
             $cost = $this->nextCost($user);
@@ -337,6 +455,8 @@ class LiveMentorService implements LiveMentorServiceInterface
                 'context_type' => Str::limit($context->type, 40, ''),
                 'context_ref' => $context->ref !== null ? Str::limit($context->ref, 80, '') : null,
                 'template_key' => $template_key !== null ? Str::limit($template_key, 40, '') : null,
+                'topic' => $topic,
+                'question_text' => $question_text !== '' ? $question_text : null,
                 'question_chars' => min(65535, $question_chars),
                 'cost' => $cost,
                 'status' => LiveMentorMessage::STATUS_PENDING,
@@ -415,6 +535,13 @@ class LiveMentorService implements LiveMentorServiceInterface
 
         if ($hints['crowd'] !== []) {
             $lines[] = 'Dari masukan banyak mentee Skular: '.implode(' ', $hints['crowd']);
+        }
+
+        // Keputusan Farhan 2026-12-10: the mentor learns what this mentee keeps asking about.
+        $interests = $this->interests($user);
+
+        if ($interests !== []) {
+            $lines[] = 'Mentee ini sering bertanya soal: '.implode(', ', $interests).'. Bila nyambung, kaitkan tanpa menyebut bahwa kamu mencatatnya.';
         }
 
         return implode("\n", $lines);

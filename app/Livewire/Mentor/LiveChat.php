@@ -23,9 +23,12 @@ use Livewire\Component;
  * with answers. The transcript lives in the server session only (never in the database).
  *
  * Masukan mentee 2026-12-09 ("nggak bisa lihat percakapan sebelumnya, tiap chat kayak beda konteks"): closing the
- * panel, the feedback card and the idle timeout no longer wipe the transcript; the conversation (and the history the
- * model reads) goes on until the mentee taps "Obrolan baru" or the login session ends. The idle timeout only starts a
- * new feedback session id.
+ * panel, the feedback card and the idle timeout no longer wipe the transcript. The idle timeout only starts a new
+ * feedback session id.
+ *
+ * Keputusan Farhan 2026-12-10 ("jangan selamanya menyimpan teks, tapi punya konteks"): the conversation belongs to ONE
+ * page. While the mentee stays on it the mentor keeps the earlier turns; another page (or "Mulai ulang") starts a fresh
+ * conversation. When the mentor asks back it offers simple choices (tap = ask), plus "Tulis sendiri".
  */
 class LiveChat extends Component
 {
@@ -167,6 +170,26 @@ class LiveChat extends Component
         }
 
         $this->ask($mentor, $contexts, $text, $focus, $title, $key);
+    }
+
+    /**
+     * Answer the mentor's question back by tapping one of its choices (keputusan Farhan 2026-12-10). The choice text
+     * is read from the server transcript, never from the browser.
+     *
+     * @param  int  $index  Position of the choice under the last answer.
+     * @param  string|null  $focus  What is in view.
+     * @param  string  $title  Browser title of the page.
+     */
+    public function choose(LiveMentorServiceInterface $mentor, LiveMentorContextServiceInterface $contexts, int $index, ?string $focus = null, string $title = ''): void
+    {
+        $last = collect($this->transcript())->last();
+        $choice = is_array($last) && $last['role'] === 'assistant' ? ($last['choices'][$index] ?? null) : null;
+
+        if (! is_string($choice) || $choice === '') {
+            return;
+        }
+
+        $this->ask($mentor, $contexts, $choice, $focus, $title, null);
     }
 
     /**
@@ -331,7 +354,11 @@ class LiveChat extends Component
 
         $context = $contexts->resolve($user, $this->route_name, $this->route_params, $focus, Str::limit($title, 120, ''));
         $history = array_values(array_filter($this->transcript(), fn (array $turn): bool => ! ($turn['error'] ?? false)));
-        $history = array_map(fn (array $turn): array => ['role' => $turn['role'], 'content' => $turn['content']], $history);
+        // The choices the mentor offered stay in the history, so a tapped "B" makes sense to the model.
+        $history = array_map(fn (array $turn): array => [
+            'role' => $turn['role'],
+            'content' => $turn['content'].(($turn['choices'] ?? []) !== [] ? "\n(Pilihan yang kamu tawarkan: ".implode('; ', $turn['choices']).')' : ''),
+        ], $history);
 
         try {
             $reply = $mentor->ask($user, $text, $context, $history, $this->sessionUuid(), $template_key, $this->mode);
@@ -348,7 +375,7 @@ class LiveChat extends Component
         }
 
         $this->push(['role' => 'user', 'content' => $text, 'label' => $context->label]);
-        $this->push(['role' => 'assistant', 'content' => $reply->answer, 'cost' => $reply->cost, 'profile' => $reply->used_profile]);
+        $this->push(['role' => 'assistant', 'content' => $reply->answer, 'cost' => $reply->cost, 'profile' => $reply->used_profile, 'choices' => $reply->choices]);
         $this->question = '';
         $this->remind_preferences = $mentor->shouldRemindPreferences($user);
         $this->dispatch('wallet-updated');
@@ -427,26 +454,38 @@ class LiveChat extends Component
     }
 
     /**
-     * Turns kept in the session.
+     * Turns kept in the session for THIS page (another page's conversation reads as empty).
      *
-     * @return array<int, array{role: string, content: string, label?: string, error?: bool, cost?: int, profile?: bool}>
+     * @return array<int, array{role: string, content: string, label?: string, error?: bool, cost?: int, profile?: bool, choices?: list<string>}>
      */
     private function transcript(): array
     {
-        $turns = session()->get(self::TRANSCRIPT_KEY, []);
+        $stored = session()->get(self::TRANSCRIPT_KEY, []);
 
-        return is_array($turns) ? array_values($turns) : [];
+        if (! is_array($stored) || ($stored['page'] ?? null) !== $this->pageKey() || ! is_array($stored['turns'] ?? null)) {
+            return [];
+        }
+
+        return array_values($stored['turns']);
     }
 
     /**
-     * Add one turn to the session transcript.
+     * Add one turn to the session transcript; on a new page the old conversation is dropped first.
      *
-     * @param  array{role: string, content: string, label?: string, error?: bool, cost?: int, profile?: bool}  $turn
+     * @param  array{role: string, content: string, label?: string, error?: bool, cost?: int, profile?: bool, choices?: list<string>}  $turn
      */
     private function push(array $turn): void
     {
         $turns = [...$this->transcript(), $turn];
-        session()->put(self::TRANSCRIPT_KEY, array_slice($turns, -self::MAX_TRANSCRIPT));
+        session()->put(self::TRANSCRIPT_KEY, ['page' => $this->pageKey(), 'turns' => array_slice($turns, -self::MAX_TRANSCRIPT)]);
+    }
+
+    /**
+     * The page the conversation belongs to: route name + its parameters.
+     */
+    private function pageKey(): string
+    {
+        return $this->route_name.'|'.json_encode($this->route_params);
     }
 
     /**

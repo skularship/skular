@@ -43,7 +43,7 @@ test('the price rises by 2 Diamond every 3 questions of a day', function () {
     expect($prices)->toBe([1, 1, 1, 3, 3, 3, 5, 5, 5]);
 });
 
-test('a question is charged before the model and only metadata is stored', function () {
+test('a question is charged before the model and its answer is never stored', function () {
     LiveMentorAgent::fake(array_fill(0, 4, 'Mulai dari langkah 1 ya.'));
 
     foreach (range(1, 4) as $n) {
@@ -56,9 +56,11 @@ test('a question is charged before the model and only metadata is stored', funct
         ->and(LiveMentorMessage::query()->where('status', LiveMentorMessage::STATUS_ANSWERED)->count())->toBe(4)
         ->and($this->mentor->nextCost($this->user->fresh()))->toBe(3);
 
-    $row = LiveMentorMessage::query()->firstOrFail()->toArray();
-    expect(json_encode($row))->not->toContain('Halaman ini buat apa')
-        ->and(json_encode($row))->not->toContain('Mulai dari langkah');
+    // Keputusan Farhan 2026-12-10: the question (masked) and its topic are knowledge; the answer is never stored.
+    $row = LiveMentorMessage::query()->firstOrFail();
+    expect($row->question_text)->toBe('Halaman ini buat apa ya?')
+        ->and($row->topic)->toBe('skular')
+        ->and(json_encode($row->toArray()))->not->toContain('Mulai dari langkah');
 });
 
 test('the price tier resets the next day', function () {
@@ -193,7 +195,7 @@ test('closing the panel keeps the conversation and the next question carries it 
         ->call('send', null, 'Daftar')
         ->assertSee('Jawaban pertama.');
 
-    // Masukan mentee 2026-12-09: close (feedback skipped), reopen on another page, the transcript is still there.
+    // Masukan mentee 2026-12-09: close (feedback skipped), reopen on the same page, the transcript is still there.
     $chat->call('requestClose')->assertReturned(false)->call('skipFeedback');
     $chat->call('requestClose')->assertReturned(true);
 
@@ -308,4 +310,62 @@ test('on a scholarship page the mentor tells team-checked data apart from unchec
     expect($text)->toContain('Berkas (dicek tim Skular): KTP')
         ->toContain('belum dicek tim): CV')
         ->toContain('Wawancara akhir (riset AI, belum dicek tim)');
+});
+
+test('the conversation belongs to one page: another page starts fresh', function () {
+    LiveMentorAgent::fake(['Jawaban baru.'])->preventStrayPrompts();
+    // Keputusan Farhan 2026-12-10: a conversation from another page is neither shown nor sent as history.
+    session()->put('live_mentor.transcript', ['page' => 'scholarships.index|[]', 'turns' => [
+        ['role' => 'user', 'content' => 'Pertanyaan di halaman lain'],
+        ['role' => 'assistant', 'content' => 'Jawaban di halaman lain.'],
+    ]]);
+
+    Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->call('skipSetup')
+        ->assertDontSee('Jawaban di halaman lain.')
+        ->set('question', 'Langkah ini buat apa?')
+        ->call('send', null, 'Daftar')
+        ->assertSee('Jawaban baru.');
+
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => collect($prompt->messages ?? [])->doesntContain(fn ($message): bool => str_contains((string) $message->content, 'halaman lain')));
+});
+
+test('a question back comes with choices to tap and a tapped choice is asked from the server transcript', function () {
+    LiveMentorAgent::fake([
+        "Kamu mau fokus ke mana dulu?\n[[pilihan]]\nA. Esai dulu\nB. Berkas dulu\nC. Tulis sendiri\n[[/pilihan]]",
+        'Oke, kita mulai dari esai.',
+    ]);
+
+    $chat = Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->call('skipSetup')
+        ->set('question', 'Aku harus mulai dari mana?')
+        ->call('send', null, 'Daftar')
+        ->assertSee('Kamu mau fokus ke mana dulu?')
+        ->assertDontSee('[[pilihan]]')
+        ->assertSeeHtml('data-test="live-mentor-choice-0"')
+        ->assertSeeHtml('data-test="live-mentor-choice-1"')
+        ->assertDontSeeHtml('data-test="live-mentor-choice-2"')
+        ->assertSeeHtml('data-test="live-mentor-choice-own"');
+
+    $chat->call('choose', 0, null, 'Daftar')->assertSee('Oke, kita mulai dari esai.');
+
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Esai dulu'));
+    expect(LiveMentorMessage::query()->latest('id')->first()->topic)->toBe('esai');
+});
+
+test('the mentor learns the topics a mentee asks about most', function () {
+    LiveMentorAgent::fake(array_fill(0, 3, 'Oke.'));
+
+    foreach (['Gimana bikin esai yang bagus?', 'Esai motivasi panjangnya berapa?', 'Berkas SKTM dari mana?'] as $question) {
+        $this->mentor->ask($this->user->fresh(), $question, $this->context, [], 'sesi-1');
+    }
+
+    expect($this->mentor->interests($this->user))->toBe(['Esai & motlet', 'Berkas']);
+
+    LiveMentorAgent::fake(['Oke lagi.']);
+    $this->mentor->ask($this->user->fresh(), 'Halo', $this->context, [], 'sesi-1');
+
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'sering bertanya soal: Esai & motlet, Berkas'));
 });
