@@ -13111,6 +13111,821 @@
                 "closing_date": "2027-03-31"
             },
             "qc": "Sumber resmi nzscholarships.govt.nz. Untuk Indonesia hanya pascasarjana (S1 hanya Timor-Leste). Usia minimal 18, tanpa batas atas (diutamakan di bawah 40), jadi usia maksimal dikosongkan. Skor bahasa adalah panduan umum pascasarjana (IELTS 6,5, TOEFL iBT 90), syarat pasti ikut kampus. QC 5 fakta (portal 1-31 Mar 2027; 1 tahun kerja; psikometri 10 hari; wawancara 40 menit; IELTS dibayar untuk Indonesia) cocok."
+        },
+        {
+            "slug": "kjmu",
+            "names": [
+                "Kartu Jakarta Mahasiswa Unggul",
+                "Kartu Jakarta Mahasiswa Unggul (KJMU)",
+                "KJMU",
+                "Beasiswa KJMU",
+                "Beasiswa Kartu Jakarta Mahasiswa Unggul",
+                "KJMU DKI Jakarta"
+            ],
+            "exact_names": [
+                "KJMU"
+            ],
+            "levels": [
+                "S1",
+                "D4",
+                "D3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Kartu Jakarta Mahasiswa Unggul (KJMU)",
+                "location": "DKI Jakarta (PTN/PTS dalam negeri)",
+                "link": "https://p4op.jakarta.go.id/kjmu"
+            },
+            "distinct": [
+                "S2 Dalam Negeri",
+                "Magister",
+                "KJP"
+            ],
+            "fields": {
+                "institution": "Dinas Pendidikan Provinsi DKI Jakarta (P4OP)",
+                "link": "https://p4op.jakarta.go.id/kjmu",
+                "provinces": [
+                    "DKI Jakarta"
+                ],
+                "sktm_require": false,
+                "requires_essay": false,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "parsial",
+                "funding_summary": "Rp9 juta per semester untuk biaya pendidikan dan biaya pendukung personal.",
+                "key_benefits": [
+                    "Bantuan Rp9.000.000 per semester",
+                    "Untuk biaya penyelenggaraan pendidikan dan biaya pendukung personal",
+                    "Pendaftaran gratis, sampai lulus tepat waktu"
+                ],
+                "requirement_tags": [
+                    "sktm"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "per semester, D3/D4/S1 sampai lulus tepat waktu",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya pendidikan",
+                        "amount": 9000000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "Untuk biaya penyelenggaraan pendidikan dan biaya pendukung personal.",
+                        "source_url": "https://p4op.jakarta.go.id/kjmu",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Buat akun di portal KJMU dan lengkapi datamu",
+                    "needs": "Untuk mahasiswa D3/D4/S1 dari keluarga kurang mampu di DKI Jakarta, kuliah di PTN atau PTS. Isi data diri, wali, dan kontak darurat. Penerima tidak boleh menerima beasiswa lain dari APBN/APBD, menikah, atau bekerja penuh waktu.",
+                    "example": null,
+                    "timing": "Tahap II 2026: 30 September-11 Oktober 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Unggah berkas pendaftaran",
+                    "needs": "Mahasiswa baru: surat permohonan, surat pernyataan, surat ketaatan, surat kuasa pendebetan, ijazah SMA, KRS, KHS, dan instrumen kelayakan. Mahasiswa lanjutan: surat permohonan, surat pernyataan, surat ketaatan, dan instrumen kelayakan.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Verifikasi oleh perguruan tinggi",
+                    "needs": "Kampusmu memeriksa data dan berkasmu.",
+                    "example": null,
+                    "timing": "30 September-20 Oktober 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Verifikasi oleh Dinas Pendidikan",
+                    "needs": "Dinas Pendidikan DKI Jakarta memverifikasi hasil kampus.",
+                    "example": null,
+                    "timing": "16-21 Oktober 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima lewat Keputusan Gubernur",
+                    "needs": "Dana disalurkan setelah penetapan.",
+                    "example": null,
+                    "timing": "22-29 Oktober 2026; dana disalurkan 30 Oktober 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Surat permohonan bantuan sosial biaya pendidikan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "source_quote": "Surat Permohonan Bantuan Sosial Biaya Pendidikan."
+                },
+                {
+                    "name": "Surat pernyataan calon penerima",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "source_quote": "Surat Pernyataan Calon Penerima Bantuan Sosial Biaya Pendidikan."
+                },
+                {
+                    "name": "Surat pernyataan ketaatan penggunaan bantuan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "source_quote": "Surat Pernyataan Ketaatan Penggunaan Bantuan Biaya Peningkatan Mutu Pendidikan."
+                },
+                {
+                    "name": "Surat kuasa pendebetan biaya pendidikan",
+                    "detail": "Untuk mahasiswa baru.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "source_quote": "Surat Kuasa Pendebetan Biaya Penyelenggaraan Pendidikan."
+                },
+                {
+                    "name": "Ijazah SMA/sederajat, KRS, dan KHS",
+                    "detail": "Untuk mahasiswa baru.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "source_quote": "Ijazah SMA/Sederajat, KRS, dan KHS."
+                },
+                {
+                    "name": "Instrumen kelayakan",
+                    "detail": "Sesuai variabel Kepgub 1250 Tahun 2020.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "source_quote": "Instrumen Kelayakan sesuai dengan variabel dalam Kepgub 1250 Tahun 2020."
+                },
+                {
+                    "name": "Surat perpanjangan semester dari kampus",
+                    "detail": "Hanya untuk D3 semester 7 atau D4/S1 semester 9.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu",
+                    "source_quote": "Surat perpanjangan semester dan Surat Keterangan dari kampus yang menyatakan perpanjangan studi"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Portal Pendaftaran KJMU (Dinas Pendidikan DKI Jakarta)",
+                    "url": "https://p4op.jakarta.go.id/kjmu",
+                    "note": "Timeline Tahap II 2026, besaran Rp9 juta per semester, tata cara, berkas, larangan."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-09-30",
+                "closing_date": "2026-10-11"
+            },
+            "qc": "Sumber resmi portal P4OP Dinas Pendidikan DKI Jakarta (p4op.jakarta.go.id/kjmu). Jadwal yang tertulis hanya Tahap II 2026 (sudah tutup); tahap berikutnya belum diumumkan, jadi bulan buka dikosongkan. Kriteria ekonomi memakai instrumen kelayakan (Kepgub 1250/2020), tidak menyebut SKTM, jadi SKTM tidak diwajibkan dan tag sktm hanya penanda keluarga kurang mampu, sama seperti KIP Kuliah. QC 5 fakta (30 Sep-11 Okt 2026; Rp9 juta/semester; verifikasi kampus 30 Sep-20 Okt; Kepgub 22-29 Okt; dana 30 Okt) cocok."
+        },
+        {
+            "slug": "jakarta-unggul-s2",
+            "names": [
+                "Beasiswa Jakarta Unggul S2 Dalam Negeri",
+                "Beasiswa Jakarta Unggul",
+                "Beasiswa S2 Dalam Negeri Pemprov DKI Jakarta",
+                "Beasiswa S2 DKI Jakarta",
+                "Beasiswa Pendidikan Program Magister (S2) Dalam Negeri Provinsi DKI Jakarta",
+                "Beasiswa Magister Pemprov DKI Jakarta"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Beasiswa Jakarta Unggul S2 Dalam Negeri",
+                "location": "DKI Jakarta (kampus dalam negeri)",
+                "link": "https://p4op.jakarta.go.id/kjmu/beasiswa"
+            },
+            "distinct": [
+                "KJMU",
+                "Mahasiswa Unggul",
+                "Luar Negeri"
+            ],
+            "fields": {
+                "institution": "Dinas Pendidikan Provinsi DKI Jakarta (P4OP)",
+                "link": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                "provinces": [
+                    "DKI Jakarta"
+                ],
+                "minimum_value": 3.0,
+                "requires_essay": false,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": null,
+                "funding_summary": "Biaya pendidikan S2 di prodi dalam negeri yang ditetapkan Pemprov DKI, dengan ikatan pengabdian.",
+                "key_benefits": [
+                    "Dukungan biaya pendidikan magister di kampus dalam negeri",
+                    "Jalur reguler, afirmasi (DTSEN desil 1-5, disabilitas), dan kekhasan Betawi/keagamaan/kebudayaan"
+                ],
+                "requirement_tags": [
+                    "wawancara"
+                ],
+                "usual_open_month": 11,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "S2 dalam negeri, ikatan pengabdian minimal 2 kali masa studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya pendidikan program magister",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Besarannya tidak tertulis di portal.",
+                        "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pastikan kamu dan prodi S2-mu memenuhi kriteria",
+                    "needs": "NIK dan domisili DKI Jakarta, lulus D4/S1 dengan IPK minimal 3,00, sudah diterima atau kuliah S2 paling tinggi semester 2, belum pernah lulus S2, dan prodi termasuk yang ditetapkan Pemprov DKI. Tidak untuk kelas eksekutif, karyawan, jarak jauh, akhir pekan, atau internasional.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar mandiri di portal dan unggah berkas",
+                    "needs": "Buat akun, lengkapi data diri, wali, dan kontak darurat, lalu unggah berkas wajib dan dokumen pendukung jalurmu (reguler, afirmasi, atau kekhasan).",
+                    "example": null,
+                    "timing": "2026: 23-30 November 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Verifikasi administrasi oleh perguruan tinggi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "23 November-1 Desember 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Asesmen akademik oleh perguruan tinggi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2-4 Desember 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Asesmen wawancara oleh Pemprov DKI Jakarta",
+                    "needs": null,
+                    "example": null,
+                    "timing": "7-8 Desember 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima lewat Keputusan Gubernur",
+                    "needs": "Dana disalurkan setelah penetapan.",
+                    "example": null,
+                    "timing": "9-14 Desember 2026; dana disalurkan 14 Desember 2026",
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Surat permohonan beasiswa pendidikan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "Surat Permohonan Beasiswa Pendidikan;"
+                },
+                {
+                    "name": "Surat pernyataan calon penerima bermeterai",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "Surat Pernyataan Calon Penerima Beasiswa Pendidikan bermeterai cukup;"
+                },
+                {
+                    "name": "Surat pernyataan ketaatan penggunaan bantuan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "Surat Pernyataan Ketaatan Penggunaan Bantuan Biaya Peningkatan Mutu Pendidikan;"
+                },
+                {
+                    "name": "Surat pernyataan belum pernah menempuh atau lulus S2",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "Surat Pernyataan Belum Pernah Menempuh Pendidikan Program Magister (Strata Dua)"
+                },
+                {
+                    "name": "KTP",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "fotokopi Kartu Tanda Penduduk;"
+                },
+                {
+                    "name": "Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "fotokopi Kartu Keluarga;"
+                },
+                {
+                    "name": "Ijazah dan transkrip D4/S1 yang dilegalisasi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "salinan ijazah dan transkrip nilai jenjang diploma empat atau sarjana (strata satu) yang telah dilegalisasi;"
+                },
+                {
+                    "name": "Surat lulus seleksi atau LoA program S2",
+                    "detail": "Dokumen prioritas.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "Surat Keterangan Lulus Seleksi atau Letter of Acceptance (LoA) dari Perguruan Tinggi pada program magister"
+                },
+                {
+                    "name": "Surat keterangan aktif kuliah S2",
+                    "detail": "Khusus penerimaan tahun anggaran 2026.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "Surat Keterangan Aktif Kuliah pada program magister (strata dua) dari Perguruan Tinggi"
+                },
+                {
+                    "name": "Bukti prestasi atau karya ilmiah",
+                    "detail": "Jalur reguler, sebagai nilai tambah.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "Publikasi, prosiding, sertifikat seminar ilmiah, atau dokumen hasil penelitian/karya ilmiah."
+                },
+                {
+                    "name": "Bukti terdaftar DTSEN desil 1-5",
+                    "detail": "Jalur afirmasi keluarga prasejahtera.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "source_quote": "dokumen atau data yang menunjukkan terdaftar dalam DTSEN pada Desil 1 sampai dengan Desil 5."
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Portal Pendaftaran Beasiswa S2 Dalam Negeri (Dinas Pendidikan DKI Jakarta)",
+                    "url": "https://p4op.jakarta.go.id/kjmu/beasiswa",
+                    "note": "Timeline 2026, kriteria, berkas per jalur, larangan."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-11-23",
+                "closing_date": "2026-11-30"
+            },
+            "qc": "Sumber resmi portal P4OP Dinas Pendidikan DKI Jakarta (p4op.jakarta.go.id/kjmu/beasiswa). Besaran dana dan daftar prodi yang ditetapkan tidak tertulis di portal, jadi jenis dana dikosongkan. Jalur afirmasi disabilitas hanya salah satu jalur, jadi kelompok khusus tidak diisi. QC 5 fakta (23-30 Nov 2026; IPK 3,00; maks semester 2 S2; wawancara Pemprov 7-8 Des; Kepgub 9-14 Des) cocok."
+        },
+        {
+            "slug": "yenching-academy",
+            "names": [
+                "Yenching Academy",
+                "Yenching Academy of Peking University",
+                "Yenching Scholars",
+                "Yenching Academy Scholarship",
+                "Beasiswa Yenching",
+                "Beasiswa Yenching Academy",
+                "Yenching Scholarship"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Yenching Academy of Peking University",
+                "location": "Tiongkok (Peking University)",
+                "link": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm"
+            },
+            "distinct": [
+                "Zhuoyue"
+            ],
+            "fields": {
+                "institution": "Yenching Academy, Peking University",
+                "link": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah, asrama, tunjangan bulanan, satu tiket pulang-pergi, dan biaya studi lapangan.",
+                "key_benefits": [
+                    "Biaya kuliah dan asrama",
+                    "Tunjangan bulanan",
+                    "Satu tiket pulang-pergi dan biaya studi lapangan"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "rekomendasi",
+                    "cv",
+                    "wawancara",
+                    "ielts",
+                    "toefl_ibt"
+                ],
+                "language_minimums": {
+                    "ielts": 7.0
+                },
+                "usual_open_month": 9,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "master China Studies 2 tahun di Peking University",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "CNY",
+                        "note": null,
+                        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asrama",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "CNY",
+                        "note": null,
+                        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "CNY",
+                        "note": null,
+                        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Satu tiket pulang-pergi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "CNY",
+                        "note": null,
+                        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya studi lapangan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "CNY",
+                        "note": null,
+                        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "tes",
+                    "title": "Tes IELTS atau TOEFL, skor dikirim langsung ke Yenching",
+                    "needs": "Minimal IELTS Academic 7,0 atau TOEFL iBT 5 (skor lama 100+ hasil 1 Sep 2025-21 Jan 2026 juga diterima). Tes setelah 1 Sep 2025; kode TOEFL C488. Tidak perlu bila S1-mu berbahasa pengantar Inggris.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis personal statement dan statement of research interest",
+                    "needs": "Personal statement maks 750 kata; statement of research interest maks 1.500 kata (tanpa sitasi), dalam bahasa Inggris.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Minta 2 surat rekomendasi akademik",
+                    "needs": "Hanya dari profesor atau lektor kepala di bidang studi yang kamu tuju, dalam bahasa Inggris atau Mandarin.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi di portal Yenching",
+                    "needs": "Syarat: S1 apa pun (atau lulus Agustus tahun masuk), prestasi akademik, minat studi Tiongkok, kepemimpinan, dan bahasa Inggris. Mahasiswa/alumni kampus mitra wajib ikut seleksi internal kampus dulu.",
+                    "example": null,
+                    "timing": "Kohort 2027: 1 September-30 November 2026 (09.00 waktu Beijing)",
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara online",
+                    "needs": "Finalis dihubungi sekitar seminggu sebelum wawancara.",
+                    "example": null,
+                    "timing": "Musim dingin atau awal musim semi",
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS/Frequently_Asked_Questions.htm",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman Yenching Scholars",
+                    "needs": "Program master 2 tahun dimulai September.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS/Frequently_Asked_Questions.htm"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi online",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "source_quote": "Completed online application form;"
+                },
+                {
+                    "name": "Personal statement",
+                    "detail": "Maks 750 kata.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "source_quote": "Personal statement (750 words or less);"
+                },
+                {
+                    "name": "Statement of research interest",
+                    "detail": "Maks 1.500 kata, tanpa sitasi.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "source_quote": "Statement of Research Interest (maximum 1500 words, excluding citations);"
+                },
+                {
+                    "name": "CV",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "source_quote": "Curriculum Vitae;"
+                },
+                {
+                    "name": "Transkrip resmi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "source_quote": "Official transcript(s);"
+                },
+                {
+                    "name": "Ijazah atau surat keterangan masih kuliah",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "source_quote": "Diploma(s) or Certificate(s) of Enrollment;"
+                },
+                {
+                    "name": "2 surat rekomendasi akademik",
+                    "detail": "Dari profesor atau lektor kepala di bidang tujuan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "source_quote": "Two academic letters of recommendation (Chinese or English):"
+                },
+                {
+                    "name": "Skor IELTS/TOEFL resmi",
+                    "detail": "Dikirim langsung oleh lembaga tes; tidak perlu bila S1 berbahasa pengantar Inggris.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "source_quote": "English requirements and minimum scores*:"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Yenching Academy: Application",
+                    "url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+                    "note": "Syarat, berkas, skor bahasa, tenggat internasional 30 Nov 2026, cakupan fellowship."
+                },
+                {
+                    "label": "Yenching Academy: FAQ",
+                    "url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS/Frequently_Asked_Questions.htm",
+                    "note": "Wawancara online musim dingin/awal semi, tanpa batas usia ketat, program 2 tahun."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-09-01",
+                "closing_date": "2026-11-30"
+            },
+            "qc": "Sumber resmi yenchingacademy.pku.edu.cn. Kohort 2027 untuk pelamar internasional sudah tutup (30 Nov 2026). Tanpa batas usia ketat (FAQ: belum ada yang diterima di atas 29), jadi usia maksimal dikosongkan. TOEFL kini skala 1-6 (minimal 5), jadi hanya IELTS 7,0 yang dipakai di pencocokan. QC 5 fakta (buka 1 Sep 2026; tutup 30 Nov 2026; PS 750 kata; 2 rekomendasi profesor; IELTS 7,0) cocok."
+        },
+        {
+            "slug": "jardine-oxbridge-pascasarjana",
+            "names": [
+                "Jardine Scholarship",
+                "Jardine Foundation Scholarship",
+                "Beasiswa Jardine",
+                "Beasiswa Jardine Foundation",
+                "Jardine Oxford & Cambridge Postgraduate Scholarship",
+                "Jardine Oxford and Cambridge Postgraduate Scholarship",
+                "Jardine Foundation Oxbridge Scholarship"
+            ],
+            "levels": [
+                "S2",
+                "S3"
+            ],
+            "confidence": "sedang",
+            "create": {
+                "name": "Jardine Foundation Scholarship (Oxford & Cambridge)",
+                "location": "Inggris (Oxford dan Cambridge)",
+                "link": "https://www.jardine-foundation.org/scholarship-schemes"
+            },
+            "distinct": [
+                "HKU",
+                "Fulbright University Vietnam",
+                "Undergraduate",
+                "UG Scheme",
+                "Jardine-UGM PG",
+                "Jardine-ITB PG"
+            ],
+            "fields": {
+                "institution": "Jardine Foundation",
+                "link": "https://www.jardine-foundation.org/scholarship-schemes",
+                "requires_essay": false,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Biaya kuliah dan college, tunjangan tahunan, Immigration Health Surcharge, dan tiket pulang-pergi.",
+                "key_benefits": [
+                    "Biaya kuliah universitas dan biaya college",
+                    "Tunjangan tahunan untuk tempat tinggal, makan, dan keperluan lain",
+                    "Immigration Health Surcharge dan tiket ekonomi pulang-pergi"
+                ],
+                "requirement_tags": [
+                    "wawancara",
+                    "loa_conditional"
+                ],
+                "usual_open_month": 2,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "pascasarjana penuh waktu di Oxford/Cambridge, sampai 4 tahun",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah universitas",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "GBP",
+                        "note": "Dibayar langsung ke universitas.",
+                        "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya college",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "GBP",
+                        "note": "Dibayar langsung ke college.",
+                        "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan tahunan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "GBP",
+                        "note": "Dibayar 3 kali setahun; cicilan pertama lebih besar.",
+                        "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Immigration Health Surcharge",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket ekonomi berangkat dan pulang",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar ke Oxford atau Cambridge dan pilih college mitra Jardine",
+                    "needs": "Mitra Oxford: Exeter, Oriel, The Queen's, Trinity. Mitra Cambridge: Downing, Magdalene, Peterhouse, Trinity. Syarat: warga atau penduduk Indonesia minimal 7 tahun, di awal karier, dan sehat.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Ajukan beasiswa Jardine lewat college mitra atau skema bersama",
+                    "needs": "Formulir lewat kantor admisi college mitra, atau lewat Jardine Cambridge Graduate Scholarship / Jardine Oxford Graduate Scholarship (kirim aplikasi Oxford paling lambat tenggat Desember/Januari). Alumni atau dosen UGM dan ITB juga bisa dinominasikan kampusnya (aplikasi April, wawancara Jakarta Agustus).",
+                    "example": null,
+                    "timing": "Februari: aplikasi tersedia di college",
+                    "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Review dan seleksi",
+                    "needs": "Dinilai dari prestasi dan potensi akademik, kepemimpinan, kontribusi ke masyarakat, dan kebutuhan finansial.",
+                    "example": null,
+                    "timing": "Maret",
+                    "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": "Skema umum diwawancara di London.",
+                    "example": null,
+                    "timing": "April",
+                    "source_url": "https://www.jardine-foundation.org/scholarship-schemes",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima Jardine Scholarship",
+                    "needs": "Beasiswa baru dikonfirmasi setelah kamu diterima di college mitra.",
+                    "example": null,
+                    "timing": "Mei; studi mulai Oktober",
+                    "source_url": "https://www.jardine-foundation.org/scholarship-schemes"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Jardine Foundation: Scholarship schemes",
+                    "url": "https://www.jardine-foundation.org/scholarship-schemes",
+                    "note": "Skema pascasarjana Oxford & Cambridge: syarat (Indonesia termasuk), cakupan dana, college mitra, siklus tahunan."
+                }
+            ],
+            "dates": null,
+            "qc": "Sumber resmi jardine-foundation.org. Skema S1 Oxbridge dihentikan mulai 2027, skema pascasarjana tetap. Berkas lewat college atau skema bersama dan tidak dirinci di halaman Jardine, jadi checklist dikosongkan; keyakinan sedang. QC 5 fakta (Indonesia di daftar negara; minimal 7 tahun; sampai 4 tahun; 8 college mitra; siklus Feb-Mei) cocok."
         }
     ]
 }

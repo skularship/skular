@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.27.5 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 6: 4 program baru dari sumber resmi (KJMU dan Beasiswa Jakarta Unggul S2 dari portal Dinas Pendidikan DKI Jakarta, Yenching Academy Peking University, Jardine Foundation Oxford & Cambridge S2/S3), lengkap dengan jadwal, berkas berkutipan, dan dana
+  - Goal/Value: moat data; mentee Jakarta langsung punya langkah KJMU dan S2 daerah yang benar, plus dua pilihan luar negeri bergengsi
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
 ## V2.27.4 (2026-12-10)
 - [Insting Farhan] Gelombang 2 batch 5: 4 program baru dari sumber resmi (DAAD EPOS S2, DAAD Research Grants doktor di Jerman, Manaaki New Zealand Scholarship S2/S3), lengkap dengan syarat, tahapan, berkas berkutipan, dan dana
   - Goal/Value: moat data; pilihan Jerman dan Selandia Baru langsung punya langkah Daftar yang benar
