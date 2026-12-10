@@ -1,6 +1,8 @@
 {{-- Fullscreen launcher for Skular Arcade games (Skular Bird, Skular Run, Skular vs Zombie). --}}
 <div
     class="fixed inset-0 bg-navy"
+    {{-- Above the in-flow cookie banner (z-60) so "Menu Game" (Keluar) is always reachable; inline so it also beats the landscape rule. --}}
+    style="z-index: 61"
     data-game-root
     x-effect="open ? (document.documentElement.dataset.gameMenu = '1') : delete document.documentElement.dataset.gameMenu"
     data-test="arcade-page-{{ $slug }}"
@@ -37,7 +39,7 @@
 
     @include('partials.game-landscape', ['force_landscape' => $landscape])
 
-    <div class="pointer-events-none fixed start-2 top-2 z-30 flex items-start gap-2 sm:start-3 sm:top-3">
+    <div class="pointer-events-none fixed start-2 top-2 z-[90] flex items-start gap-2 sm:start-3 sm:top-3">
         <button
             type="button"
             x-on:click="open = ! open"
@@ -57,10 +59,6 @@
             <span class="inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-display text-xs font-black text-white" data-test="arcade-diamonds">
                 <x-icons.diamond class="size-4" :glint="false" />
                 <span class="num" x-text="Number(diamonds).toLocaleString('id-ID')">{{ number_format($state['diamonds'], 0, ',', '.') }}</span> {{ __('Diamond') }}
-            </span>
-            <span class="inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-display text-xs font-black text-white">
-                <x-icons.app-icon name="bolt" variant="s" class="size-4 text-tangerine" />
-                <span class="num" x-text="Number(xp).toLocaleString('id-ID')">{{ number_format($state['xp'], 0, ',', '.') }}</span> EXP
             </span>
             @if (config('pricing.enabled'))
                 <a href="{{ route('premium').'#diamond' }}" wire:navigate class="inline-flex h-8 items-center gap-1 rounded-full bg-honey px-3 font-display text-xs font-black text-ink">

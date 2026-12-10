@@ -7,11 +7,16 @@ use Illuminate\Support\Collection;
 
 /**
  * Scholarship facts the Skular team checked by hand (revisi 2026-12-09, `database/data/scholarships/curated.json`):
- * berkas, selection stages, benefits and limits that replace what the AI research wrote, locked so only an admin
- * changes them again.
+ * berkas, selection stages, funding amounts with their sources, and eligibility limits, written as verified team data
+ * so the AI research never replaces them (verifikasi bertahap, aturan 18).
  */
 interface CuratedScholarshipServiceInterface
 {
+    /**
+     * Label of the source row every curated scholarship carries; also marks data this service wrote.
+     */
+    public const SOURCE_LABEL = 'Dicek manual tim Skular';
+
     /**
      * Every curated entry from the data file, optionally only the given slugs.
      *
@@ -21,7 +26,8 @@ interface CuratedScholarshipServiceInterface
     public function entries(array $only = []): array;
 
     /**
-     * Scholarships whose name holds every `match` fragment and whose level equals the entry's level.
+     * Scholarships whose name equals one of the entry's `names` (case and spacing ignored) and whose level is one of
+     * its `levels`. Duplicate rows (`duplicate_of_id`) are included, so a hidden copy carries the same facts.
      *
      * @param  array<string, mixed>  $entry
      * @return Collection<int, Scholarship>
@@ -29,11 +35,13 @@ interface CuratedScholarshipServiceInterface
     public function candidates(array $entry): Collection;
 
     /**
-     * Write the entry onto the scholarship and lock it: research status `admin`, "Sudah dipelajari", the stages as
-     * team steps (AI steps are replaced, steps the team wrote are kept). Mentee checklists stay as they are.
+     * Write the entry onto the scholarship: documents verified, stages as verified team steps (AI steps are replaced,
+     * steps the team wrote in the admin are kept), funding and eligibility marked as checked by the team, research
+     * status `admin`, "Sudah dipelajari". A checklist the team wrote in the admin is only replaced with $force.
+     * Mentee checklists and applications are never touched.
      *
      * @param  array<string, mixed>  $entry
-     * @return array{steps: bool} Whether the special steps were written.
+     * @return array{steps: bool, documents: bool} Whether the special steps and the berkas were written.
      */
-    public function apply(Scholarship $scholarship, array $entry): array;
+    public function apply(Scholarship $scholarship, array $entry, bool $force = false): array;
 }

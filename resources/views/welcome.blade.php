@@ -31,7 +31,7 @@
             'art' => 'find',
             'eyebrow' => 'Langkah 1',
             'title' => 'Temukan beberapa beasiswa yang pas buatmu',
-            'text' => 'Jawab 8 pertanyaan santai. Skular langsung kasih beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Simpan beberapa sekaligus, nggak cuma satu.',
+            'text' => 'Isi profil singkat soal dirimu. Skular langsung kasih beasiswa yang cocok sama profilmu, lengkap dengan alasannya. Simpan beberapa sekaligus, nggak cuma satu.',
             'ink' => 'text-tangerine-ink',
             'wash' => 'sk-grad-mist',
         ],
@@ -39,7 +39,7 @@
             'art' => 'prepare',
             'eyebrow' => 'Langkah 2',
             'title' => 'Siapkan berkasnya bareng kami',
-            'text' => 'Ceritakan pengalamanmu sekali aja. Bahannya kepakai lagi buat esai dan berkas di semua beasiswa pilihanmu, jadi kamu nggak mulai dari nol tiap daftar.',
+            'text' => 'Cek syarat dan benefitnya cocok, lalu ikuti tahapan asli tiap beasiswa. Profil dan berkasmu kepakai lagi di semua beasiswa pilihanmu.',
             'ink' => 'text-coral-ink',
             'wash' => 'sk-grad-dawn',
         ],
@@ -196,7 +196,7 @@
                              component's own inline-flex never overrides `hidden`. --}}
                         <span class="hidden sm:flex">
                             <x-actions.link-button :href="route('dashboard')" wire:navigate size="sm" iconTrailing="arrow-right" class="rounded-full">
-                                {{ __('Dashboard') }}
+                                {{ __('Lanjut persiapan') }}
                             </x-actions.link-button>
                         </span>
                     @else
@@ -254,7 +254,7 @@
 
                         @auth
                             <x-actions.link-button :href="route('dashboard')" wire:navigate iconTrailing="arrow-right" class="w-full">
-                                {{ __('Dashboard') }}
+                                {{ __('Lanjut persiapan') }}
                             </x-actions.link-button>
                         @else
                             <x-actions.link-button :href="route('login')" variant="outline" class="w-full">
@@ -274,7 +274,7 @@
                 class="sk-grad-dawn relative isolate -mt-20 overflow-hidden pt-24 pb-14 sm:pt-28 lg:flex lg:min-h-[44rem] lg:items-center lg:pb-20"
                 aria-labelledby="hero-heading"
             >
-                <div class="mx-auto grid w-full max-w-6xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-12">
+                <div class="mx-auto grid grid-cols-1 w-full max-w-6xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-12">
                     <figure class="sk-fade-up mx-auto w-full max-w-[19rem] sm:max-w-sm lg:order-first lg:max-w-none">
                         @include('partials.landing-art', ['art' => 'hero'])
                     </figure>
@@ -286,7 +286,7 @@
                         </h1>
 
                         <p class="sk-fade-up mx-auto mt-5 max-w-md text-lg leading-relaxed font-medium text-zinc-700 sm:text-xl lg:mx-0">
-                            {{ __('Cara seru dan terarah buat siap daftar lebih banyak beasiswa, lebih cepat.') }}
+                            {{ __('Daftar banyak beasiswa dalam satu website, lebih cepat, lebih tepat.') }}
                         </p>
 
                         <div class="sk-fade-up sk-fade-up--late mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 lg:mx-0">
@@ -317,7 +317,7 @@
                     <span class="sk-rail start-[2.375rem] sm:start-[2.625rem] md:start-1/2" aria-hidden="true"><span class="sk-rail__fill"></span></span>
 
                     @foreach ($features as $index => $feature)
-                        <article class="relative grid items-center gap-8 ps-12 md:grid-cols-2 md:gap-24 md:ps-0" data-test="landing-step">
+                        <article class="relative grid grid-cols-1 items-center gap-8 ps-12 md:grid-cols-2 md:gap-24 md:ps-0" data-test="landing-step">
                             <span class="sk-grad-sunrise absolute start-0 top-1 z-10 grid size-9 place-items-center rounded-full font-display text-sm font-black text-brand-ink shadow-[0_4px_0_var(--color-brand-gold-edge)] ring-4 ring-white md:start-1/2 md:top-1/2 md:size-12 md:-translate-x-1/2 md:-translate-y-1/2 md:text-lg" x-data x-reveal:scale aria-hidden="true">{{ $index + 1 }}</span>
                             <div @class(['md:order-last' => $index % 2 === 1]) x-data x-reveal:{{ $index % 2 === 1 ? 'left' : 'right' }}>
                                 <p class="font-display text-sm font-black {{ $feature['ink'] }}">{{ __($feature['eyebrow']) }}</p>
@@ -383,7 +383,7 @@
 
                     <ul class="mt-10 flex flex-col gap-3">
                         @foreach ($compare as $index => [$before, $after])
-                            <li class="sk-compare-row grid items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-3" x-data x-reveal="{{ $index }}">
+                            <li class="sk-compare-row grid grid-cols-1 items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-3" x-data x-reveal="{{ $index }}">
                                 <p class="rounded-[20px] bg-brand-cream px-5 py-4 text-[0.9375rem] text-zinc-600 line-through decoration-brand-sand">{{ __($before) }}</p>
                                 <span class="sk-compare-arrow sk-grad-sunrise mx-auto grid size-10 place-items-center rounded-full text-ink" aria-hidden="true">
                                     <x-icons.app-icon name="arrow-right" class="size-[18px] rotate-90 sm:rotate-0" />
@@ -433,7 +433,7 @@
         {{-- 8. Footer: disclaimer, links, legal --}}
         <footer class="bg-navy-dark text-zinc-300">
             <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
-                <div class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
                     <div class="lg:col-span-2">
                         <x-brand.app-logo href="{{ route('home') }}" class="me-0 min-h-11 w-fit rounded-lg" />
 
@@ -464,7 +464,7 @@
                             @auth
                                 <li>
                                     <a href="{{ route('dashboard') }}" wire:navigate class="flex min-h-11 items-center text-sm transition-colors hover:text-brand-amber">
-                                        {{ __('Dashboard') }}
+                                        {{ __('Lanjut persiapan') }}
                                     </a>
                                 </li>
                                 <li>

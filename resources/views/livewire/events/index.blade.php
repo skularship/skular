@@ -39,7 +39,7 @@
             data-test="events-empty"
         />
     @else
-        <div class="grid gap-5 sm:grid-cols-2" data-test="event-list">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2" data-test="event-list">
             @foreach ($events as $event)
                 @php
                     $is_registered = in_array($event->id, $registered_ids, true);

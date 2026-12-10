@@ -4,14 +4,18 @@ namespace App\Services;
 
 use App\Concerns\ProfilingRules;
 use App\Contracts\ProfilingServiceInterface;
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
+use App\Enums\StudyField;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 /**
- * Reads and persists the eight profiling answers on the users table in one transaction.
+ * Reads and persists the profiling answers on the users table in one transaction (the "Kampus & jurusan" step
+ * since data beasiswa 2026-12-08: campus kind, campus, study field, major, province).
  */
 class ProfilingService implements ProfilingServiceInterface
 {
@@ -23,13 +27,16 @@ class ProfilingService implements ProfilingServiceInterface
      * @var array<int, string>
      */
     public const STEPS = [
-        'level',
-        'age',
-        'gpa',
-        'has_sktm',
+        // Keputusan Farhan 2026-12-09 ("kita mau langsung tau dia menuju ke mana"): the goal first, the scholarship
+        // jenjang the mentee aims for; then the current level (+ semester) and the score that fits it (IPK or rapor).
         'desired_level',
+        'level',
+        'gpa',
+        'age',
+        'has_sktm',
         'desired_location',
         'cluster',
+        'study_field',
         'phone',
     ];
 
@@ -103,23 +110,41 @@ class ProfilingService implements ProfilingServiceInterface
      */
     public function complete(User $user, array $answers): User
     {
-        $validated = Validator::make($answers, $this->profilingRules(), $this->profilingMessages())
-            ->validate();
+        $validated = $this->withScoreCheck(
+            Validator::make($answers, $this->profilingRules(), $this->profilingMessages()),
+            $answers,
+        )->validate();
 
         $level = EducationLevel::from((string) $validated['level']);
         $semester = filter_var($answers['semester'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 14]]);
+        $semester = $semester !== false && self::isCollegeLevel($level) ? $semester : null;
+        $uses_report = self::usesReportGrade($level, $semester);
+        [$school_grade, $graduation_year] = self::gradeAndGraduation($level, $semester, $answers);
 
-        DB::transaction(function () use ($user, $validated, $level, $semester): void {
+        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report, $school_grade, $graduation_year): void {
             $user->forceFill([
                 'level' => $level,
                 // Optional (revisi 2026-12-07): only kept for a mentee who is in college now.
-                'current_semester' => $semester !== false && self::isCollegeLevel($level) ? $semester : null,
+                'current_semester' => $semester,
+                // Optional (revisi 2026-12-10): school grade while at school, graduation year once graduated.
+                'school_grade' => $school_grade,
+                'graduation_year' => $graduation_year,
                 'age' => (int) $validated['age'],
-                'gpa' => (float) $validated['gpa'],
+                // Optional (revisi 2026-12-09): an earlier answer is kept when none is given now.
+                'gender' => filled($validated['gender'] ?? null) ? Gender::from((string) $validated['gender']) : $user->gender,
+                // Keputusan Farhan 2026-12-08: a school / first semester student answers the report grade; an IPK
+                // stored earlier is kept as is (data mentee adalah aset), it is only not asked now.
+                'gpa' => $uses_report ? $user->gpa : (float) $validated['gpa'],
+                'report_average' => $uses_report ? (float) $validated['report_average'] : ($validated['report_average'] ?? $user->report_average),
                 'has_sktm' => (bool) $validated['has_sktm'],
                 'desired_level' => EducationLevel::from((string) $validated['desired_level']),
                 'desired_location' => LocationScope::from((string) $validated['desired_location']),
                 'cluster_id' => (int) $validated['cluster'],
+                'study_field' => StudyField::from((string) $validated['study_field']),
+                'campus_type' => CampusType::from((string) $validated['campus_type']),
+                'campus_name' => self::cleanText($validated['campus_name'] ?? null),
+                'major' => self::cleanText($validated['major'] ?? null),
+                'province' => filled($validated['province'] ?? null) ? (string) $validated['province'] : null,
                 'phone' => (string) $validated['phone'],
                 'profile_completed_at' => now(),
             ])->save();
@@ -129,11 +154,64 @@ class ProfilingService implements ProfilingServiceInterface
     }
 
     /**
+     * The school grade and graduation year that fit the level (revisi 2026-12-10, both optional).
+     *
+     * A school student answers a grade of their level (SMP 7-9, SMA/SMK 10-12) or "lulus"; a graduate (school "lulus",
+     * or college without a semester) may give the year they graduated, up to now and ten years back.
+     *
+     * @param  array<string, mixed>  $answers
+     * @return array{0: int|null, 1: int|null}
+     */
+    public static function gradeAndGraduation(EducationLevel $level, ?int $semester, array $answers): array
+    {
+        $grade_answer = $answers['school_grade'] ?? null;
+        $grades = $level === EducationLevel::SMP ? [7, 9] : [10, 12];
+        $grade = $level->isSchool()
+            ? filter_var($grade_answer, FILTER_VALIDATE_INT, ['options' => ['min_range' => $grades[0], 'max_range' => $grades[1]]])
+            : false;
+        $graduated = ($level->isSchool() && $grade_answer === 'lulus') || (self::isCollegeLevel($level) && $semester === null);
+        $year = $graduated
+            ? filter_var($answers['graduation_year'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => (int) now()->year - 10, 'max_range' => (int) now()->year]])
+            : false;
+
+        return [$grade === false ? null : $grade, $year === false ? null : $year];
+    }
+
+    /**
      * Whether a mentee at this level is in college and can have a current semester.
      */
     public static function isCollegeLevel(?EducationLevel $level): bool
     {
         return in_array($level, [EducationLevel::D3, EducationLevel::D4, EducationLevel::S1, EducationLevel::S2, EducationLevel::S3], true);
+    }
+
+    /**
+     * Persisted sub-answers of the "Kampus & jurusan" step.
+     *
+     * Also the optional gender answered with the age (revisi 2026-12-09).
+     *
+     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null}
+     */
+    public function studyFieldParts(User $user): array
+    {
+        return [
+            'gender' => $user->gender?->value,
+            'report_average' => $user->report_average === null ? null : (float) $user->report_average,
+            'campus_type' => $user->campus_type?->value,
+            'campus_name' => $user->campus_name,
+            'major' => $user->major,
+            'province' => $user->province,
+        ];
+    }
+
+    /**
+     * Trimmed free text, or null when empty.
+     */
+    private static function cleanText(mixed $value): ?string
+    {
+        $value = is_string($value) ? trim(strip_tags($value)) : '';
+
+        return $value === '' ? null : mb_substr($value, 0, 120);
     }
 
     /**
@@ -157,11 +235,15 @@ class ProfilingService implements ProfilingServiceInterface
         return match ($step) {
             'level' => $user->level?->value,
             'age' => $user->age,
-            'gpa' => $user->gpa === null ? null : (float) $user->gpa,
+            // The "Nilai" step counts as answered with an IPK or, for school students, a report grade.
+            'gpa' => $user->gpa !== null
+                ? (float) $user->gpa
+                : ($user->report_average === null ? null : (float) $user->report_average),
             'has_sktm' => $user->has_sktm,
             'desired_level' => $user->desired_level?->value,
             'desired_location' => $user->desired_location?->value,
             'cluster' => $user->cluster_id,
+            'study_field' => $user->study_field?->value,
             'phone' => $user->phone,
             default => null,
         };

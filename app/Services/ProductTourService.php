@@ -19,6 +19,11 @@ use App\Models\User;
 class ProductTourService implements ProductTourServiceInterface
 {
     /**
+     * Key of the "Welcome to Skular" onboarding in users.onboarding_tours (not a page tour).
+     */
+    public const WELCOME = 'welcome';
+
+    /**
      * Get the coach-mark steps of a tour, in order.
      *
      * @param  ProductTour  $tour  The tour.
@@ -31,35 +36,41 @@ class ProductTourService implements ProductTourServiceInterface
                 [null, 'Selamat datang di Skular', 'Di sini kamu nyiapin banyak beasiswa sekaligus: temukan yang cocok, siapkan berkasnya sekali, lalu latihan sampai pede.'],
                 ['#manfaat', 'Tiga langkah, itu aja', 'Temukan beberapa beasiswa yang pas, siapkan berkasnya bareng kami, lalu latihan sampai siap wawancara.'],
                 ['#cek-kesiapan', 'Cek kesiapanmu dulu', 'Penasaran seberapa siap kamu sekarang? Cobain Profiling Kilat di sini tanpa perlu login.'],
-                ['#beda', 'Kenapa Skular beda', 'Ceritamu disiapkan sekali, lalu dipakai ulang buat banyak beasiswa. AI cuma bantu merapikan, kamu yang nulis.'],
+                ['#beda', 'Kenapa Skular beda', 'Data dan berkasmu disiapkan sekali, lalu dipakai ulang buat banyak beasiswa. AI cuma bantu merapikan, kamu yang nulis.'],
                 ['#mulai', 'Siap mulai?', 'Daftar gratis, isi Profil Diri, dan biar Skular yang urutin langkah persiapanmu.'],
             ],
             ProductTour::Scholarships => [
                 [null, 'Semua beasiswa di satu halaman', 'Pilihanmu di paling atas, lalu rekomendasi buatmu, lalu semua beasiswa lain. Santai, lihat-lihat dulu aja.'],
-                ['[data-tour="match-cta"]', 'Biar Skular yang pilihin', 'Klik tombol ini, jawab 8 pertanyaan singkat, dan Skular bakal nyariin beasiswa yang paling klop sama profilmu.'],
-                ['[data-tour="list"]', 'Rekomendasi buatmu', 'Kartu berbingkai ini paling cocok sama Profil Dirimu. Labelnya Sangat Cocok, Cocok, atau Kurang Cocok.'],
-                ['[data-tour="mine"]', 'Centang, langsung naik ke Pilihanku', 'Tekan tombol bulat di kartu buat masukin beasiswa ke Pilihanku (maksimal 5). Tiap beasiswa langsung dapat jalannya sendiri di Daftar.'],
+                // One step for both states (Fase B 2026-12-08): the profiling invitation and the recommendations
+                // never show together, and a missing target used to open a centred card with the wrong copy.
+                ['[data-tour="list"]', 'Rekomendasi buatmu', 'Skular nyocokin beasiswa sama Profil Dirimu, lalu kasih label Sangat Cocok, Cocok, atau Kurang Cocok.'],
+                ['[data-tour="mine"]', 'Centang, langsung naik ke Pilihanku', 'Tekan tombol bulat di kartu buat masukin beasiswa ke Pilihanku, sesuai jatah paketmu. Tiap beasiswa langsung dapat jalannya sendiri di Daftar.'],
                 ['[data-tour="scholarship-filters"]', 'Cari dan filter', 'Ketik nama beasiswa, atau buka Filter buat saring jenjang, cakupan, dan lokasi. Filternya rapi terlipat biar halamannya tetap lega.'],
             ],
             ProductTour::Profiling => [
-                [null, 'Lengkapi Profil Diri', 'Jawab 8 pertanyaan singkat soal jenjang, usia, IPK, dan target studimu. Di halaman ini kamu juga bisa buka tab CV Saya kapan aja.'],
+                [null, 'Lengkapi Profil Diri', 'Jawab 9 pertanyaan singkat soal jenjang, usia, IPK, kampus, dan target studimu. Di halaman ini kamu juga bisa buka tab CV Saya kapan aja.'],
                 ['[data-test="profiling-wizard"]', 'Satu pertanyaan per langkah', 'Pilih kondisi yang paling sesuai sama kamu sekarang biar hasil rekomendasinya makin akurat.'],
                 ['[data-test="profiling-next"]', 'Auto tersimpan sementara', 'Isianmu aman tersimpan di perangkat ini pas kamu pindah langkah, dan bisa kamu update kapan aja nanti.'],
             ],
             ProductTour::Recommendation => [
                 ['[data-test="recommendation-grid"]', 'Beasiswa yang klop buat kamu', 'Tiap kartu punya label Sangat Cocok, Cocok, atau Kurang Cocok sesuai profilmu. Buka detailnya buat lihat alasannya.'],
-                ['[data-test="scholarship-card"] label', 'Pilih maksimal 5 beasiswa', 'Centang beasiswa yang pengen kamu kejar. Yang pendaftarannya udah tutup otomatis nggak bisa dipilih ya.'],
-                ['[data-test="make-primary"]', 'Tandai fokus utamamu', 'Klik "Jadikan utama" buat nentuin satu beasiswa yang esainya kamu garap duluan di Daftar.'],
-                ['[data-test="confirm-selection"]', 'Simpan & gas', 'Begitu disimpan, lima langkah persiapanmu langsung siap di menu Daftar.'],
+                ['[data-test="scholarship-card"] label', 'Pilih beasiswa incaranmu', 'Centang beasiswa yang pengen kamu kejar, sesuai jatah paketmu. Yang pendaftarannya udah tutup otomatis nggak bisa dipilih ya.'],
+                ['[data-test="make-primary"]', 'Tandai fokus utamamu', 'Klik "Jadikan utama" buat nentuin beasiswa yang jalannya tampil duluan di Daftar.'],
+                ['[data-test="confirm-selection"]', 'Simpan & gas', 'Begitu disimpan, jalan tiap beasiswa langsung siap di menu Daftar.'],
             ],
             ProductTour::Dashboard => [
-                ['[data-tour="dashboard-hero"]', 'Ganti beasiswa di sini', 'Tiap kartu adalah beasiswa pilihanmu. Ketuk salah satu, jalannya langsung berganti. Langkah bertanda rantai progresnya sama di semua beasiswa.'],
-                ['[data-test="how-it-works"]', 'Cara daftar pakai Skular', 'Pilih beasiswa, baca syaratnya, penuhi bareng Skular, ambil paketnya, lalu kamu daftar sendiri di situs resmi.'],
-                ['[data-tour="lane"]', 'Satu jalan, langkah demi langkah', 'Mulai dari syarat dan berkas beasiswamu. Langkah cerita dipakai ulang buat semua beasiswa, jadi daftar beasiswa berikutnya tinggal isi yang kurang.'],
-                [null, 'Yang terkunci boleh diintip', 'Ketuk langkah mana pun buat lihat isinya, gunanya, dan cara membukanya. Begitu langkah sebelumnya beres, langkah itu langsung terbuka.'],
-                ['[data-tour="tracks"]', 'Beasiswa pilihanmu', 'Simpan sesuai jatah paketmu di menu Beasiswa. Nggak semua beasiswa minta esai atau wawancara, jadi jalannya menyesuaikan.'],
+                ['[data-tour="dashboard-hero"]', 'Ganti beasiswa di sini', 'Tiap kartu adalah beasiswa pilihanmu. Ketuk salah satu, jalannya langsung berganti. Yang sudah kamu isi kepakai lagi di beasiswa lain.'],
+                ['[data-test="how-it-works"]', 'Cara daftar pakai Skular', 'Pilih beasiswa, baca syarat & alurnya, isi berkas dan latihan bareng Skular, export, lalu daftar sendiri di situs resmi. Tiap langkah bisa diketuk.'],
+                ['[data-tour="lane"]', 'Semua langkah di satu halaman', 'Ketuk langkah buat buka isinya. Berkas dicentang dan hasil seleksi dicatat langsung di sini, sesuai urutan seleksi aslinya.'],
+                ['[data-test="today-step"]', 'Langkah hari ini', 'Bingung mulai dari mana? Ketuk ini, Skular langsung bukain langkah berikutnya.'],
+                ['[data-test="daftar-data-home"]', 'Rumah Data', 'Profil, cerita, CV, dan berkasmu ngumpul di sini. Isi sekali, kepakai di semua beasiswa.'],
+                ['[data-tour="tracks"]', 'Semua beasiswamu', 'Progres, langkah berikutnya, dan tenggat tiap beasiswa ada di sini. Ketuk satu buat ganti jalannya.'],
                 ['[data-tour="main-nav"]', 'Menu utamamu', 'Daftar buat langkah persiapanmu, Beasiswa buat cari target, Latihan dan Game buat asah kemampuan, Pengaturan buat sisanya. Kabar baru muncul di lonceng kanan atas.'],
                 ['[data-tour="live-mentor"]', 'Bingung? Tanya Mentor', 'Mentor AI tahu halaman dan soal yang lagi kamu buka.'],
+            ],
+            ProductTour::DataHome => [
+                ['[data-test="data-home-hero"]', 'Rumah Datamu', 'Semua yang kamu isi sekali ngumpul di sini, lalu dipakai ulang buat tiap beasiswa pilihanmu.'],
+                ['[data-test="data-home-items"]', 'Siap, Sebagian, atau Belum', 'Ketuk satu baris buat melengkapinya. "Dipakai di N beasiswamu" nunjukin seberapa sering data itu kepakai.'],
             ],
             ProductTour::KenaliDiri => [
                 ['[data-tour="hero"]', 'Kenali dirimu lewat cerita', 'Bahan esai dan wawancara terbaik datang dari pengalamanmu sendiri. Di sini kamu mengumpulkannya pelan-pelan.'],
@@ -97,7 +108,7 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::Tryout => [
                 ['[data-tour="tryout-hero"]', 'Try Out', 'Simulasi IELTS, TOEFL, SAT, TOEFL ITP, dan Tes Bakat Skolastik dengan format mirip aslinya.'],
                 ['[data-test="exam-list"]', 'Pilih jenis tes', 'Ketuk satu jenis tes untuk melihat paket soalnya, pilih mode Latihan atau Ujian, lalu mulai. Waktu berjalan dari server, jadi kamu bisa lanjut kalau koneksi putus.'],
-                [null, 'Hasilnya gratis', 'Setelah selesai, kamu langsung melihat band estimasi dan level per subtes. Ini estimasi latihan, bukan skor resmi.'],
+                [null, 'Lihat hasilmu', 'Setelah selesai, hasil dan pembahasannya ada di halaman hasil (dibuka dengan Pro atau Diamond). Ini estimasi latihan, bukan skor resmi.'],
             ],
             ProductTour::Iq => [
                 ['[data-tour="iq-hero"]', 'Tes IQ Latihan', 'Soal Numerik, Visuospasial, Verbal, Logika, dan Teks dalam waktu terbatas. Ini latihan, bukan tes IQ resmi.'],
@@ -116,8 +127,8 @@ class ProductTourService implements ProductTourServiceInterface
             ProductTour::Pro => [
                 [null, 'Selamat datang di Pro! ✨', 'Ini yang sekarang kebuka buat kamu. Yuk kenalan bentar, cuma sebentar kok.'],
                 [null, 'Pilih sampai 7 beasiswa', 'Di menu Beasiswa kamu bisa mencentang sampai 7 beasiswa sekaligus, masing-masing dengan jalannya sendiri.'],
-                [null, 'Tulis esai bareng contoh', 'Langkah Tulis Esai / Motlet-mu sekarang terbuka penuh, lengkap dengan contoh dan mode Kanvas.'],
-                [null, 'Berkas sampai detail', 'Di Persiapkan Berkasnya, tiap berkas punya contoh dan detail formatnya. Simpan filenya di Setoran Berkas, plus pengingat deadline lewat email.'],
+                [null, 'Tulis esai bareng contoh', 'Langkah Esai / Motlet sekarang terbuka penuh, lengkap dengan contoh dan mode Kanvas.'],
+                [null, 'Berkas sampai detail', 'Di Seleksi Berkas, tiap berkas punya contoh dan detail formatnya. Simpan filenya di Setoran Berkas, plus pengingat deadline lewat email.'],
                 [null, 'Hasil Try Out lengkap', 'Skor estimasi, kunci, pembahasan, mode Pelajari soal, teori, dan mentor Try Out kebuka semua. Tes IQ Latihan juga.'],
                 [null, 'Soal Diamond', 'Pro berbayar beli fitur Diamond dengan harga Pro. Kalau Pro-mu hadiah dari tim (Pro Terbatas), harga Diamond-nya tetap harga biasa.'],
                 ['[data-test="bottom-nav"]', 'Gas mulai!', 'Mulai dari menu Daftar ya. Tur ini bisa kamu ulang kapan saja dari Pengaturan > Panduan.'],
@@ -153,6 +164,23 @@ class ProductTourService implements ProductTourServiceInterface
     }
 
     /**
+     * Fase B 2026-12-08 (fewer floating layers): onboarding profiling already says what to do, so its tour waits;
+     * the Daftar tour explains the scholarship stack and path, so it waits for the first chosen scholarship.
+     * "Ulangi tur" in Pengaturan still opens any tour.
+     *
+     * @param  User  $user  The signed-in mentee.
+     * @param  ProductTour  $tour  The tour on the current page.
+     */
+    public function isRelevantNow(User $user, ProductTour $tour): bool
+    {
+        return match ($tour) {
+            ProductTour::Profiling => $user->hasCompletedProfile(),
+            ProductTour::Dashboard => $user->scholarshipApplications()->exists(),
+            default => true,
+        };
+    }
+
+    /**
      * Remember that the mentee finished or skipped a tour.
      *
      * @param  User  $user  The signed-in mentee.
@@ -167,6 +195,29 @@ class ProductTourService implements ProductTourServiceInterface
         $tours = $this->completedTours($user);
         $tours[$tour->value] = now()->toIso8601String();
 
+        $user->forceFill(['onboarding_tours' => $tours])->save();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function shouldWelcome(User $user): bool
+    {
+        return ! array_key_exists(self::WELCOME, $this->completedTours($user)) && ! $user->hasCompletedProfile();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function markWelcomed(User $user): void
+    {
+        $tours = $this->completedTours($user);
+
+        if (array_key_exists(self::WELCOME, $tours)) {
+            return;
+        }
+
+        $tours[self::WELCOME] = now()->toIso8601String();
         $user->forceFill(['onboarding_tours' => $tours])->save();
     }
 

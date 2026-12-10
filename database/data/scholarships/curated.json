@@ -1,11 +1,21 @@
 {
-    "_comment": "Data beasiswa yang dicek manual tim Skular (revisi 2026-12-09). Dipasang oleh `php artisan scholarships:apply-curated`; beasiswa yang dipasang berstatus research 'admin' + 'Sudah dipelajari' sehingga AI tidak pernah menimpanya. `match` = semua potongan kata harus ada di nama beasiswa (huruf kecil) dan jenjang harus sama. Field yang tidak ditulis tidak diubah.",
+    "_comment": "Data beasiswa yang dicek manual tim Skular (revisi 2026-12-09). Dipasang oleh `php artisan scholarships:apply-curated --apply` dan migration 2026_12_23_100100. `names` = nama baris persis (huruf besar/kecil diabaikan), `levels` = jenjang. Berkas dan tahapan ditulis sebagai data tim terverifikasi; dana dan syarat bersumber `admin`, jadi riset AI tidak pernah menimpanya. `qc` dan `confidence` catatan internal tim, tidak tampil ke mentee. Revisi 2026-12-10: `school_grades`, `max_graduate_years`, `language_minimums`, `special_groups` hanya diisi bila tertulis di sumber dan berlaku untuk semua pendaftar (jalur afirmasi/prestasi saja tidak dihitung).",
     "checked_at": "2026-12-09",
+    "method": "Situs resmi dan booklet/panduan PDF dulu, lalu pengumuman kampus dan media. Angka dan tanggal dipakai bila sumber resmi menyebutnya atau minimal dua sumber berbeda sepakat; yang hanya dari satu sumber ditandai di qc. Data tahun lalu ditandai tahunnya.",
+    "skipped": [
+        "Tiebymin Academy (SMA): tidak ada sumber publik",
+        "Beasiswa Bantuan Belajar Mahasiswa (S1): tidak ada program bernama persis ini",
+        "Beasiswa Bestari (S1): tidak ada sumber publik"
+    ],
     "scholarships": [
         {
             "slug": "gudang-garam",
-            "match": ["gudang garam"],
-            "level": "S1",
+            "names": [
+                "Beasiswa Gudang Garam"
+            ],
+            "levels": [
+                "S1"
+            ],
             "fields": {
                 "institution": "PT Gudang Garam Tbk",
                 "min_semester": 2,
@@ -16,46 +26,143 @@
                 "requires_interview": false,
                 "requires_language_test": false,
                 "funding_type": "parsial",
-                "benefit_value": 6120000,
-                "funding_summary": "Bantuan biaya pendidikan dari PT Gudang Garam Tbk yang disalurkan lewat kampus. Contoh 2026 di UNJ: Rp510 ribu per bulan selama 1 tahun.",
+                "funding_summary": "Bantuan pendidikan lewat kampus. Contoh UNJ 2026: Rp510 ribu per bulan selama 1 tahun.",
                 "key_benefits": [
                     "Bantuan biaya pendidikan (contoh UNJ 2026: Rp510 ribu/bulan selama 12 bulan)",
                     "Boleh dipakai untuk biaya kuliah dan kebutuhan belajar",
                     "Jadi Duta Lembaga Gudang Garam di kampusmu"
                 ],
-                "requirement_tags": ["cv"],
+                "requirement_tags": [
+                    "cv"
+                ],
                 "usual_open_month": 2
             },
+            "funding": {
+                "total_min": 6120000,
+                "precision": "around",
+                "basis": "contoh UNJ 2026: Rp510 ribu x 12 bulan",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya pendidikan (contoh UNJ 2026)",
+                        "amount": 510000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Besaran disalurkan lewat kampus, bisa beda tiap kampus.",
+                        "source_url": "https://www.pojoksatu.id/edugov/1087385437/beasiswa-gudang-garam-unj-2026-dibuka-mahasiswa-bisa-dapat-bantuan-rp510-ribu-per-bulan-selama-setahun",
+                        "confirmations": 1
+                    }
+                ]
+            },
             "documents": [
-                {"name": "Formulir pendaftaran dari kampus", "detail": "Formatnya beda tiap kampus. Ambil di bagian kemahasiswaan atau tautan pengumuman kampusmu.", "required": true},
-                {"name": "Kartu Tanda Mahasiswa (KTM) aktif", "detail": "Fotokopi/scan KTM yang masih berlaku.", "required": true},
-                {"name": "KTP", "detail": "Fotokopi/scan KTP.", "required": true},
-                {"name": "Transkrip / cetak IPK SIAKAD terbaru", "detail": "IPK minimal 3,00 (patokan umum; cek angka di kampusmu).", "required": true},
-                {"name": "Bukti bayar registrasi (UKT) semester terakhir", "detail": "Bukti kamu terdaftar aktif semester ini.", "required": true},
-                {"name": "Surat keterangan aktif kuliah", "detail": "Dari fakultas atau biro akademik.", "required": true},
-                {"name": "Pas foto terbaru", "detail": "Latar polos, rapi.", "required": true},
-                {"name": "Daftar riwayat hidup (CV)", "detail": "Satu halaman: data diri, pendidikan, organisasi, prestasi.", "required": true},
-                {"name": "Surat pernyataan tidak menerima beasiswa lain", "detail": "Di UNJ diunduh lewat sistem Sipermawa; kampus lain biasanya menyediakan format sendiri.", "required": true},
-                {"name": "Sertifikat prestasi atau organisasi", "detail": "Kalau ada. Membantu saat seleksi berkas.", "required": false}
+                {
+                    "name": "Formulir pendaftaran dari kampus",
+                    "detail": "Formatnya beda tiap kampus. Ambil di bagian kemahasiswaan atau tautan pengumuman kampusmu.",
+                    "required": true
+                },
+                {
+                    "name": "Kartu Tanda Mahasiswa (KTM) aktif",
+                    "detail": "Fotokopi/scan KTM yang masih berlaku.",
+                    "required": true
+                },
+                {
+                    "name": "KTP",
+                    "detail": "Fotokopi/scan KTP.",
+                    "required": true
+                },
+                {
+                    "name": "Transkrip / cetak IPK SIAKAD terbaru",
+                    "detail": "IPK minimal 3,00 (patokan umum; cek angka di kampusmu).",
+                    "required": true
+                },
+                {
+                    "name": "Bukti bayar registrasi (UKT) semester terakhir",
+                    "detail": "Bukti kamu terdaftar aktif semester ini.",
+                    "required": true
+                },
+                {
+                    "name": "Surat keterangan aktif kuliah",
+                    "detail": "Dari fakultas atau biro akademik.",
+                    "required": true
+                },
+                {
+                    "name": "Pas foto terbaru",
+                    "detail": "Latar polos, rapi.",
+                    "required": true
+                },
+                {
+                    "name": "Daftar riwayat hidup (CV)",
+                    "detail": "Satu halaman: data diri, pendidikan, organisasi, prestasi.",
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak menerima beasiswa lain",
+                    "detail": "Di UNJ diunduh lewat sistem Sipermawa; kampus lain biasanya menyediakan format sendiri.",
+                    "required": true
+                },
+                {
+                    "name": "Sertifikat prestasi atau organisasi",
+                    "detail": "Kalau ada. Membantu saat seleksi berkas.",
+                    "required": false
+                }
             ],
             "stages": [
-                {"kind": "berkas", "title": "Pantau pengumuman kemahasiswaan kampusmu", "needs": "Beasiswa ini dibuka lewat kampus, bukan pendaftaran langsung ke Gudang Garam. Cek web/IG kemahasiswaan kampusmu.", "timing": "Biasanya Februari-Mei (UNJ 2026: 1-10 Mei)"},
-                {"kind": "berkas", "title": "Kumpulkan berkas sesuai format kampus", "needs": "Lengkapi formulir kampus, KTM, KTP, transkrip, bukti bayar UKT, surat aktif kuliah, CV, dan surat tidak menerima beasiswa lain.", "example": "UNJ 2026 menerima berkas online lewat tautan pendaftaran; berkas fisik hanya bila diminta.", "timing": null},
-                {"kind": "lainnya", "title": "Seleksi berkas oleh kampus", "needs": "Kampus menyaring IPK, keaktifan, dan kelengkapan berkas, lalu mengusulkan nama ke Gudang Garam.", "timing": "UNJ 2026: 11-13 Mei"},
-                {"kind": "kirim", "title": "Pengumuman dan laporan penggunaan dana", "needs": "Penerima wajib membuat laporan pertanggungjawaban (SPJ) dan siap jadi Duta Lembaga.", "timing": "UNJ 2026: 14 Mei"}
+                {
+                    "kind": "berkas",
+                    "title": "Pantau pengumuman kemahasiswaan kampusmu",
+                    "needs": "Beasiswa ini dibuka lewat kampus, bukan pendaftaran langsung ke Gudang Garam. Cek web/IG kemahasiswaan kampusmu.",
+                    "timing": "Biasanya Februari-Mei (UNJ 2026: 1-10 Mei)"
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Kumpulkan berkas sesuai format kampus",
+                    "needs": "Lengkapi formulir kampus, KTM, KTP, transkrip, bukti bayar UKT, surat aktif kuliah, CV, dan surat tidak menerima beasiswa lain.",
+                    "example": "UNJ 2026 menerima berkas online lewat tautan pendaftaran; berkas fisik hanya bila diminta.",
+                    "timing": null
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi berkas oleh kampus",
+                    "needs": "Kampus menyaring IPK, keaktifan, dan kelengkapan berkas, lalu mengusulkan nama ke Gudang Garam.",
+                    "timing": "UNJ 2026: 11-13 Mei"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dan laporan penggunaan dana",
+                    "needs": "Penerima wajib membuat laporan pertanggungjawaban (SPJ) dan siap jadi Duta Lembaga.",
+                    "timing": "UNJ 2026: 14 Mei"
+                }
             ],
             "files": [],
             "sources": [
-                {"label": "Pengumuman Beasiswa Gudang Garam UNJ 2026 (Pojok Satu)", "url": "https://www.pojoksatu.id/edugov/1087385437/beasiswa-gudang-garam-unj-2026-dibuka-mahasiswa-bisa-dapat-bantuan-rp510-ribu-per-bulan-selama-setahun", "note": "Jadwal, besaran, dan berkas versi UNJ 2026."},
-                {"label": "FMIPA Universitas Udayana 2025", "url": "https://fmipa.unud.ac.id/posts/informasi-beasiswa-pt-gudang-garam-2025-diperpanjang-kembali", "note": "Berkas dikumpulkan ke biro kemahasiswaan kampus."},
-                {"label": "Tirto: kriteria Beasiswa Gudang Garam 2023", "url": "https://tirto.id/info-beasiswa-gudang-garam-2023-kriteria-syarat-pendaftaran-gBVN", "note": "Semester 2-6, KTM aktif, bukti bayar, cetak IPK, kewajiban SPJ dan Duta Lembaga."}
+                {
+                    "label": "Pengumuman Beasiswa Gudang Garam UNJ 2026 (Pojok Satu)",
+                    "url": "https://www.pojoksatu.id/edugov/1087385437/beasiswa-gudang-garam-unj-2026-dibuka-mahasiswa-bisa-dapat-bantuan-rp510-ribu-per-bulan-selama-setahun",
+                    "note": "Jadwal, besaran, dan berkas versi UNJ 2026."
+                },
+                {
+                    "label": "FMIPA Universitas Udayana 2025",
+                    "url": "https://fmipa.unud.ac.id/posts/informasi-beasiswa-pt-gudang-garam-2025-diperpanjang-kembali",
+                    "note": "Berkas dikumpulkan ke biro kemahasiswaan kampus."
+                },
+                {
+                    "label": "Tirto: kriteria Beasiswa Gudang Garam 2023",
+                    "url": "https://tirto.id/info-beasiswa-gudang-garam-2023-kriteria-syarat-pendaftaran-gBVN",
+                    "note": "Semester 2-6, KTM aktif, bukti bayar, cetak IPK, kewajiban SPJ dan Duta Lembaga."
+                }
             ],
-            "qc": "Belum ada halaman resmi Gudang Garam; semua lewat kampus. Syarat 2026 terkonfirmasi untuk UNJ; semester 2-6 dan IPK 3,00 dari siklus 2023-2025."
+            "qc": "Belum ada halaman resmi Gudang Garam; semua lewat kampus. Syarat 2026 terkonfirmasi untuk UNJ; semester 2-6 dan IPK 3,00 dari siklus 2023-2025.",
+            "confidence": "sedang"
         },
         {
             "slug": "bank-indonesia",
-            "match": ["bank indonesia"],
-            "level": "S1",
+            "names": [
+                "Beasiswa Bank Indonesia"
+            ],
+            "levels": [
+                "S1"
+            ],
             "fields": {
                 "institution": "Bank Indonesia",
                 "min_semester": 3,
@@ -67,48 +174,171 @@
                 "requires_interview": true,
                 "requires_language_test": false,
                 "funding_type": "tunjangan",
-                "benefit_value": 24000000,
-                "funding_summary": "Bantuan Pendidikan Kebanksentralan: uang saku Rp1-1,5 juta per bulan sampai 4 semester, lewat kampus mitra BI. Penerima wajib aktif di komunitas GenBI.",
+                "funding_summary": "Uang saku Rp1-1,5 juta per bulan sampai 4 semester lewat kampus mitra BI, plus komunitas GenBI.",
                 "key_benefits": [
                     "Uang saku Rp1-1,5 juta per bulan (nominal tergantung jalur dan wilayah BI)",
                     "Maksimal 4 semester",
                     "Masuk komunitas Generasi Baru Indonesia (GenBI): pelatihan kepemimpinan dan kegiatan sosial"
                 ],
-                "requirement_tags": ["rekomendasi", "esai", "wawancara"],
+                "requirement_tags": [
+                    "rekomendasi",
+                    "esai",
+                    "wawancara"
+                ],
                 "usual_open_month": 3
             },
+            "funding": {
+                "basis": "maksimal 4 semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Uang saku (jalur Reguler s.d. Unggulan)",
+                        "amount": 1000000,
+                        "amount_max": 1500000,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Nominal tergantung jalur dan kantor BI wilayah.",
+                        "source_url": "https://portalbpsdm.jambiprov.go.id/artikel/pekerjaan-pendidikan/beasiswa-bank-indonesia-2026-syarat-dokumen-prodi-prioritas-dan-cara-daftar/",
+                        "confirmations": 2
+                    }
+                ]
+            },
             "documents": [
-                {"name": "Surat permohonan beasiswa", "detail": "Ditujukan ke Bank Indonesia lewat kampus; format dari kampusmu.", "required": true},
-                {"name": "Formulir biodata Bank Indonesia", "detail": "Formulir dari BI (di beberapa kampus disebut Form A.1). Ambil dari pengumuman kampus.", "required": true},
-                {"name": "KTP dan KTM", "detail": "Usia maksimal 23 tahun saat ditetapkan jadi penerima.", "required": true},
-                {"name": "Transkrip / KHS terbaru", "detail": "Jalur Reguler IPK minimal 3,00; jalur Unggulan minimal 3,50.", "required": true},
-                {"name": "Surat keterangan aktif kuliah", "detail": "Minimal semester 3 untuk S1/D4.", "required": true},
-                {"name": "Motivation letter / esai", "detail": "Banyak kampus memintanya. Ceritakan kenapa kamu dan kontribusimu untuk GenBI.", "required": true},
-                {"name": "Surat rekomendasi kampus/fakultas", "detail": "Biasanya dari dekan atau wakil dekan kemahasiswaan.", "required": true},
-                {"name": "Surat pernyataan tidak menerima beasiswa lain", "detail": "Termasuk tidak terikat ikatan dinas.", "required": true},
-                {"name": "Surat pernyataan tidak ada hubungan keluarga dengan pegawai BI", "detail": "Diminta di sebagian kampus.", "required": false},
-                {"name": "Sertifikat TOEFL/IELTS", "detail": "Khusus jalur Unggulan di sebagian kampus.", "required": false}
+                {
+                    "name": "Surat permohonan beasiswa",
+                    "detail": "Ditujukan ke Bank Indonesia lewat kampus; format dari kampusmu.",
+                    "required": true
+                },
+                {
+                    "name": "Formulir biodata Bank Indonesia",
+                    "detail": "Formulir dari BI (di beberapa kampus disebut Form A.1). Ambil dari pengumuman kampus.",
+                    "required": true
+                },
+                {
+                    "name": "KTP dan KTM",
+                    "detail": "Usia maksimal 23 tahun saat ditetapkan jadi penerima.",
+                    "required": true
+                },
+                {
+                    "name": "Transkrip / KHS terbaru",
+                    "detail": "Jalur Reguler IPK minimal 3,00; jalur Unggulan minimal 3,50.",
+                    "required": true
+                },
+                {
+                    "name": "Surat keterangan aktif kuliah",
+                    "detail": "Minimal semester 3 untuk S1/D4.",
+                    "required": true
+                },
+                {
+                    "name": "Motivation letter / esai",
+                    "detail": "Banyak kampus memintanya. Ceritakan kenapa kamu dan kontribusimu untuk GenBI.",
+                    "required": true
+                },
+                {
+                    "name": "Surat rekomendasi kampus/fakultas",
+                    "detail": "Biasanya dari dekan atau wakil dekan kemahasiswaan.",
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak menerima beasiswa lain",
+                    "detail": "Termasuk tidak terikat ikatan dinas.",
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak ada hubungan keluarga dengan pegawai BI",
+                    "detail": "Diminta di sebagian kampus.",
+                    "required": false
+                },
+                {
+                    "name": "Sertifikat TOEFL/IELTS",
+                    "detail": "Khusus jalur Unggulan di sebagian kampus.",
+                    "required": false
+                }
             ],
             "stages": [
-                {"kind": "berkas", "title": "Daftar lewat kampus mitra BI", "needs": "Pendaftaran dibuka kemahasiswaan kampus yang jadi mitra kantor BI di wilayahmu. Unggah atau serahkan berkas sesuai pengumuman kampus.", "timing": "Akhir Maret-April (2026: mis. 27 Maret-6 April, beberapa kampus sampai 17 April)"},
-                {"kind": "lainnya", "title": "Seleksi administrasi di kampus", "needs": "Kampus mengecek IPK, semester, usia, dan berkas, lalu mengirim kandidat ke Bank Indonesia.", "timing": "April"},
-                {"kind": "tes", "title": "Tes tulis / psikotes (sebagian wilayah)", "needs": "Beberapa kantor BI mengadakan tes tertulis atau psikotes sebelum wawancara.", "timing": "Awal Mei (2026: mis. 7 Mei)"},
-                {"kind": "wawancara", "title": "Wawancara dengan Bank Indonesia", "needs": "Disiapkan: motivasi, pengalaman organisasi, pemahaman peran BI (stabilitas rupiah, sistem pembayaran), dan rencana kontribusi di GenBI.", "example": "Pertanyaan yang sering muncul: kenapa kamu butuh beasiswa ini, apa yang kamu tahu tentang BI, kegiatan sosial apa yang ingin kamu buat bersama GenBI.", "timing": "Mei (2026: 4-8 Mei atau 20 Mei, tergantung wilayah)"},
-                {"kind": "kirim", "title": "Pengumuman penerima & masuk GenBI", "needs": "Penerima menandatangani komitmen dan wajib aktif di GenBI selama menerima beasiswa.", "timing": "Pertengahan-akhir Mei"}
+                {
+                    "kind": "berkas",
+                    "title": "Daftar lewat kampus mitra BI",
+                    "needs": "Pendaftaran dibuka kemahasiswaan kampus yang jadi mitra kantor BI di wilayahmu. Unggah atau serahkan berkas sesuai pengumuman kampus.",
+                    "timing": "Akhir Maret-April (2026: mis. 27 Maret-6 April, beberapa kampus sampai 17 April)"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi di kampus",
+                    "needs": "Kampus mengecek IPK, semester, usia, dan berkas, lalu mengirim kandidat ke Bank Indonesia.",
+                    "timing": "April"
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes tulis / psikotes (sebagian wilayah)",
+                    "needs": "Beberapa kantor BI mengadakan tes tertulis atau psikotes sebelum wawancara.",
+                    "timing": "Awal Mei (2026: mis. 7 Mei)"
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara dengan Bank Indonesia",
+                    "needs": "Disiapkan: motivasi, pengalaman organisasi, pemahaman peran BI (stabilitas rupiah, sistem pembayaran), dan rencana kontribusi di GenBI.",
+                    "example": "Pertanyaan yang sering muncul: kenapa kamu butuh beasiswa ini, apa yang kamu tahu tentang BI, kegiatan sosial apa yang ingin kamu buat bersama GenBI.",
+                    "timing": "Mei (2026: 4-8 Mei atau 20 Mei, tergantung wilayah)"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima & masuk GenBI",
+                    "needs": "Penerima menandatangani komitmen dan wajib aktif di GenBI selama menerima beasiswa.",
+                    "timing": "Pertengahan-akhir Mei"
+                }
             ],
-            "files": [],
+            "files": [
+                {
+                    "title": "Seleksi Beasiswa Pendidikan Kebanksentralan 2026 (Undiksha)",
+                    "url": "https://cdn.undiksha.ac.id/wp-content/uploads/sites/7/2026/05/07100550/8-Seleksi-Beasiswa-Pendidikan-Kebanksentralan-Tahun-2026.pdf",
+                    "kind": "pengumuman"
+                },
+                {
+                    "title": "Pengumuman Beasiswa BI 2026 (Unimal)",
+                    "url": "https://unimal.ac.id/images/Beasiswa/Pengumuman_Beasiswa_BI_2026.pdf",
+                    "kind": "pengumuman"
+                }
+            ],
             "sources": [
-                {"label": "UIN Jakarta: pendaftaran Beasiswa BI 2026", "url": "https://www.biroaakk.uinjkt.ac.id/id/pendaftaran-beasiswa-bank-indonesia-lewat-genbi-uin-jakarta-2026-resmi-dibuka", "note": "Pengumuman kampus mitra 2026."},
-                {"label": "UPN Veteran Yogyakarta: Beasiswa BI 2026", "url": "https://www.upnyk.ac.id/berita/bank-indonesia-buka-beasiswa-untuk-mahasiswa-upn-veteran-yogyakarta-2026", "note": "Pengumuman kampus mitra 2026."},
-                {"label": "Prodi Sains Data UIN Salatiga: regulasi GenBI 2026", "url": "https://saintek.uinsalatiga.ac.id/sd/2026/07/02/kupas-tuntas-beasiswa-genbi-bank-indonesia-2026-intip-regulasi-persyaratan-hingga-fasilitas-bebas-kkn/", "note": "Syarat, fasilitas, kewajiban GenBI."},
-                {"label": "Bisnis.com: kriteria dan tahapan Beasiswa BI 2026", "url": "https://kabar24.bisnis.com/read/20260201/243/1948940/beasiswa-bank-indonesia-2026-kriteria-tahapan-dan-daftar-program-studi", "note": "Tahapan seleksi dan prodi."}
+                {
+                    "label": "UIN Jakarta: pendaftaran Beasiswa BI 2026",
+                    "url": "https://www.biroaakk.uinjkt.ac.id/id/pendaftaran-beasiswa-bank-indonesia-lewat-genbi-uin-jakarta-2026-resmi-dibuka",
+                    "note": "Pengumuman kampus mitra 2026."
+                },
+                {
+                    "label": "UPN Veteran Yogyakarta: Beasiswa BI 2026",
+                    "url": "https://www.upnyk.ac.id/berita/bank-indonesia-buka-beasiswa-untuk-mahasiswa-upn-veteran-yogyakarta-2026",
+                    "note": "Pengumuman kampus mitra 2026."
+                },
+                {
+                    "label": "Prodi Sains Data UIN Salatiga: regulasi GenBI 2026",
+                    "url": "https://saintek.uinsalatiga.ac.id/sd/2026/07/02/kupas-tuntas-beasiswa-genbi-bank-indonesia-2026-intip-regulasi-persyaratan-hingga-fasilitas-bebas-kkn/",
+                    "note": "Syarat, fasilitas, kewajiban GenBI."
+                },
+                {
+                    "label": "Bisnis.com: kriteria dan tahapan Beasiswa BI 2026",
+                    "url": "https://kabar24.bisnis.com/read/20260201/243/1948940/beasiswa-bank-indonesia-2026-kriteria-tahapan-dan-daftar-program-studi",
+                    "note": "Tahapan seleksi dan prodi."
+                },
+                {
+                    "label": "Portal BPSDM Jambi: Beasiswa BI 2026",
+                    "url": "https://portalbpsdm.jambiprov.go.id/artikel/pekerjaan-pendidikan/beasiswa-bank-indonesia-2026-syarat-dokumen-prodi-prioritas-dan-cara-daftar/",
+                    "note": "Syarat, dokumen, dan besaran uang saku."
+                }
             ],
-            "qc": "Nominal Unggulan vs Reguler tidak konsisten antar sumber (Rp1 jt vs Rp1,5 jt), jadi ditulis rentang. Tes tulis hanya di sebagian wilayah. Batas semester atas tidak seragam, dikosongkan."
+            "qc": "Nominal Unggulan vs Reguler tidak konsisten antar sumber (Rp1 jt vs Rp1,5 jt), jadi ditulis rentang. Tes tulis hanya di sebagian wilayah. Batas semester atas tidak seragam, dikosongkan.",
+            "confidence": "tinggi"
         },
         {
             "slug": "bsi-unggulan",
-            "match": ["bsi", "unggulan"],
-            "level": "S1",
+            "names": [
+                "BSI Scholarship Unggulan"
+            ],
+            "levels": [
+                "S1",
+                "D4"
+            ],
             "fields": {
                 "institution": "BSI Maslahat (Bank Syariah Indonesia)",
                 "min_semester": 1,
@@ -119,51 +349,183 @@
                 "requires_interview": true,
                 "requires_language_test": false,
                 "funding_type": "penuh",
-                "benefit_value": 100000000,
-                "funding_summary": "UKT ditanggung penuh semester 1-8 + uang saku sampai Rp1,5 juta per bulan + laptop, untuk mahasiswa baru jalur SNBP/undangan di 10 PTN mitra.",
+                "funding_summary": "UKT ditanggung semester 1-8 + uang saku sampai Rp1,5 juta/bulan + laptop, untuk maba di PTN mitra.",
                 "key_benefits": [
                     "UKT ditanggung penuh semester 1 sampai 8",
                     "Uang saku sampai Rp1,5 juta per bulan",
                     "Fasilitas laptop",
                     "Pembinaan, mentoring, dan magang"
                 ],
-                "requirement_tags": ["sktm", "esai", "wawancara", "prestasi"],
+                "requirement_tags": [
+                    "sktm",
+                    "esai",
+                    "wawancara",
+                    "prestasi"
+                ],
                 "usual_open_month": 4
             },
+            "funding": {
+                "basis": "UKT semester 1-8 ditanggung + uang saku",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "UKT ditanggung penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Semester 1 sampai 8.",
+                        "source_url": "https://bsimaslahat.or.id/bsi-scholarship-unggulan-2026-resmi-dibuka-yuk-simak-syarat-jadwal-dan-benefitnya/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang saku (maksimal)",
+                        "amount": 1500000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://bsimaslahat.or.id/bsi-scholarship-unggulan-2026-resmi-dibuka-yuk-simak-syarat-jadwal-dan-benefitnya/",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Laptop",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Fasilitas, bukan uang tunai.",
+                        "source_url": "https://bsimaslahat.or.id/bsi-scholarship-unggulan-2026-resmi-dibuka-yuk-simak-syarat-jadwal-dan-benefitnya/",
+                        "confirmations": 1
+                    }
+                ]
+            },
             "documents": [
-                {"name": "Bukti lulus SNBP / jalur undangan di PTN mitra", "detail": "Prodi pilihanmu wajib terakreditasi minimal A/Unggul. Mitra 2026 antara lain UI, UGM, ITB, Unair, IPB, Unpad.", "required": true},
-                {"name": "SKTM atau bukti terdaftar DTKS", "detail": "SKTM dari Lurah/Kepala Desa, terbit maksimal 12 bulan terakhir. SKTM lama sering jadi alasan gugur.", "required": true},
-                {"name": "Scan rapor kelas 10-12", "detail": "Semua semester, jelas terbaca.", "required": true},
-                {"name": "KTP", "detail": "Atau identitas lain bila belum punya KTP, sesuai booklet.", "required": true},
-                {"name": "Kartu Keluarga", "detail": "Scan berwarna.", "required": true},
-                {"name": "Esai sesuai booklet", "detail": "Ikuti tema, panjang, dan format di booklet batch yang kamu ikuti (ada batch yang meminta tulis tangan di lembar khusus).", "required": true},
-                {"name": "Foto rumah", "detail": "Tampak depan dan dalam, sesuai instruksi formulir.", "required": true},
-                {"name": "Foto diri formal berseragam sekolah", "detail": "Rapi, latar polos.", "required": true},
-                {"name": "Bukti follow TikTok dan Instagram BSI Scholarship", "detail": "Screenshot halaman profil yang sudah di-follow.", "required": true},
-                {"name": "Sertifikat prestasi", "detail": "Kalau ada, akademik maupun non-akademik.", "required": false},
-                {"name": "Surat pernyataan komitmen (penerima KIP-K)", "detail": "Penerima KIP-K boleh daftar, tetapi wajib mundur dari KIP-K bila lolos.", "required": false}
+                {
+                    "name": "Bukti lulus SNBP / jalur undangan di PTN mitra",
+                    "detail": "Prodi pilihanmu wajib terakreditasi minimal A/Unggul. Mitra 2026 antara lain UI, UGM, ITB, Unair, IPB, Unpad.",
+                    "required": true
+                },
+                {
+                    "name": "SKTM atau bukti terdaftar DTKS",
+                    "detail": "SKTM dari Lurah/Kepala Desa, terbit maksimal 12 bulan terakhir. SKTM lama sering jadi alasan gugur.",
+                    "required": true
+                },
+                {
+                    "name": "Scan rapor kelas 10-12",
+                    "detail": "Semua semester, jelas terbaca.",
+                    "required": true
+                },
+                {
+                    "name": "KTP",
+                    "detail": "Atau identitas lain bila belum punya KTP, sesuai booklet.",
+                    "required": true
+                },
+                {
+                    "name": "Kartu Keluarga",
+                    "detail": "Scan berwarna.",
+                    "required": true
+                },
+                {
+                    "name": "Esai sesuai booklet",
+                    "detail": "Ikuti tema, panjang, dan format di booklet batch yang kamu ikuti (ada batch yang meminta tulis tangan di lembar khusus).",
+                    "required": true
+                },
+                {
+                    "name": "Foto rumah",
+                    "detail": "Tampak depan dan dalam, sesuai instruksi formulir.",
+                    "required": true
+                },
+                {
+                    "name": "Foto diri formal berseragam sekolah",
+                    "detail": "Rapi, latar polos.",
+                    "required": true
+                },
+                {
+                    "name": "Bukti follow TikTok dan Instagram BSI Scholarship",
+                    "detail": "Screenshot halaman profil yang sudah di-follow.",
+                    "required": true
+                },
+                {
+                    "name": "Sertifikat prestasi",
+                    "detail": "Kalau ada, akademik maupun non-akademik.",
+                    "required": false
+                },
+                {
+                    "name": "Surat pernyataan komitmen (penerima KIP-K)",
+                    "detail": "Penerima KIP-K boleh daftar, tetapi wajib mundur dari KIP-K bila lolos.",
+                    "required": false
+                }
             ],
             "stages": [
-                {"kind": "berkas", "title": "Daftar online + unggah berkas", "needs": "Isi formulir online, unggah semua berkas dan esai. Tautan ada di kanal BSI Scholarship (linktr.ee/BSI_Scholarship).", "timing": "Batch 1 (SNBP) 2026: 2-12 April"},
-                {"kind": "lainnya", "title": "Seleksi administrasi", "needs": "Kelengkapan dan masa berlaku berkas dicek, terutama SKTM/DTKS.", "timing": "2026: 13-14 April"},
-                {"kind": "tes", "title": "Tes tulis", "needs": "Tes potensi/akademik dasar. Latih soal penalaran dan pengetahuan umum.", "timing": "2026: 15 April"},
-                {"kind": "wawancara", "title": "Wawancara", "needs": "Siapkan cerita kondisi keluarga, prestasi, motivasi kuliah, dan rencana kontribusi setelah lulus.", "example": "Pertanyaan yang sering muncul: bagaimana kamu membagi waktu belajar dan membantu keluarga, apa rencana 4 tahun kuliahmu.", "timing": "2026: 20-22 April"},
-                {"kind": "kirim", "title": "Pengumuman awardee", "needs": "Awardee mengikuti pembinaan BSI dan menjaga IPK sesuai ketentuan.", "timing": "2026: 27 April (Batch 2 jalur SNBT dibuka Mei)"}
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + unggah berkas",
+                    "needs": "Isi formulir online, unggah semua berkas dan esai. Tautan ada di kanal BSI Scholarship (linktr.ee/BSI_Scholarship).",
+                    "timing": "Batch 1 (SNBP) 2026: 2-12 April"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": "Kelengkapan dan masa berlaku berkas dicek, terutama SKTM/DTKS.",
+                    "timing": "2026: 13-14 April"
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes tulis",
+                    "needs": "Tes potensi/akademik dasar. Latih soal penalaran dan pengetahuan umum.",
+                    "timing": "2026: 15 April"
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": "Siapkan cerita kondisi keluarga, prestasi, motivasi kuliah, dan rencana kontribusi setelah lulus.",
+                    "example": "Pertanyaan yang sering muncul: bagaimana kamu membagi waktu belajar dan membantu keluarga, apa rencana 4 tahun kuliahmu.",
+                    "timing": "2026: 20-22 April"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman awardee",
+                    "needs": "Awardee mengikuti pembinaan BSI dan menjaga IPK sesuai ketentuan.",
+                    "timing": "2026: 27 April (Batch 2 jalur SNBT dibuka Mei)"
+                }
             ],
             "files": [
-                {"title": "Informasi Pendaftaran BSI Scholarship Unggulan 2026 Batch 1 (FEB UB)", "url": "https://feb.ub.ac.id/wp-content/uploads/2026/04/00403_Informasi-Pendaftaran-BSI-Scholarship-Unggulan-2026-Batch-1-Jalur-Undangan.pdf", "kind": "panduan"}
+                {
+                    "title": "Informasi Pendaftaran BSI Scholarship Unggulan 2026 Batch 1 (FEB UB)",
+                    "url": "https://feb.ub.ac.id/wp-content/uploads/2026/04/00403_Informasi-Pendaftaran-BSI-Scholarship-Unggulan-2026-Batch-1-Jalur-Undangan.pdf",
+                    "kind": "panduan"
+                }
             ],
             "sources": [
-                {"label": "BSI Maslahat: BSI Scholarship Unggulan 2026", "url": "https://bsimaslahat.or.id/bsi-scholarship-unggulan-2026-resmi-dibuka-yuk-simak-syarat-jadwal-dan-benefitnya/", "note": "Pengumuman penyelenggara: syarat, jadwal, benefit."},
-                {"label": "FEB Universitas Brawijaya (PDF 2026)", "url": "https://feb.ub.ac.id/wp-content/uploads/2026/04/00403_Informasi-Pendaftaran-BSI-Scholarship-Unggulan-2026-Batch-1-Jalur-Undangan.pdf", "note": "Informasi pendaftaran Batch 1 jalur undangan."},
-                {"label": "ITERA: daftar syarat BSI Scholarship Unggulan 2026", "url": "https://blog.itera.ac.id/daftar-syarat-bsi-scholarship-unggulan-2026-yang-perlu-diketahui/", "note": "Daftar berkas."}
+                {
+                    "label": "BSI Maslahat: BSI Scholarship Unggulan 2026",
+                    "url": "https://bsimaslahat.or.id/bsi-scholarship-unggulan-2026-resmi-dibuka-yuk-simak-syarat-jadwal-dan-benefitnya/",
+                    "note": "Pengumuman penyelenggara: syarat, jadwal, benefit."
+                },
+                {
+                    "label": "FEB Universitas Brawijaya (PDF 2026)",
+                    "url": "https://feb.ub.ac.id/wp-content/uploads/2026/04/00403_Informasi-Pendaftaran-BSI-Scholarship-Unggulan-2026-Batch-1-Jalur-Undangan.pdf",
+                    "note": "Informasi pendaftaran Batch 1 jalur undangan."
+                },
+                {
+                    "label": "ITERA: daftar syarat BSI Scholarship Unggulan 2026",
+                    "url": "https://blog.itera.ac.id/daftar-syarat-bsi-scholarship-unggulan-2026-yang-perlu-diketahui/",
+                    "note": "Daftar berkas."
+                }
             ],
-            "qc": "Jadwal 2026 konsisten di 3 sumber. Format esai berbeda antar sumber (tulis tangan vs unggah), jadi diarahkan ke booklet batch."
+            "qc": "Jadwal 2026 konsisten di 3 sumber. Format esai berbeda antar sumber (tulis tangan vs unggah), jadi diarahkan ke booklet batch.",
+            "confidence": "tinggi"
         },
         {
             "slug": "mtf-friend",
-            "match": ["mtf"],
-            "level": "S1",
+            "names": [
+                "Beasiswa MTF Friend Scholarship"
+            ],
+            "levels": [
+                "S1",
+                "D4"
+            ],
             "fields": {
                 "institution": "PT Mandiri Tunas Finance",
                 "min_semester": 7,
@@ -174,44 +536,151 @@
                 "requires_interview": true,
                 "requires_language_test": false,
                 "funding_type": "tunjangan",
-                "funding_summary": "Bantuan dana pendidikan untuk mahasiswa S1 tingkat akhir + peluang jalur rekrutmen Management Trainee MTF. Nominal belum diumumkan untuk siklus terbaru.",
+                "funding_summary": "Bantuan dana pendidikan S1 tingkat akhir + peluang jalur Management Trainee MTF.",
                 "key_benefits": [
                     "Bantuan dana pendidikan tingkat akhir",
                     "Peluang jalur rekrutmen Management Trainee MTF",
                     "Pembinaan dan jejaring dari MTF Career Expo"
                 ],
-                "requirement_tags": ["esai", "wawancara", "prestasi"],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "prestasi"
+                ],
                 "usual_open_month": null
             },
+            "funding": {
+                "items": [
+                    {
+                        "label": "Uang tunai beasiswa",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dipublikasikan.",
+                        "source_url": "https://indbeasiswa.com/?p=4725",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Peluang jalur Management Trainee MTF",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
             "documents": [
-                {"name": "Formulir pendaftaran online", "detail": "Data diri, akademik, dan organisasi.", "required": true},
-                {"name": "Transkrip nilai", "detail": "IPK minimal 3,00.", "required": true},
-                {"name": "KTM / bukti mahasiswa aktif tingkat akhir", "detail": "Belum dinyatakan lulus oleh kampus.", "required": true},
-                {"name": "Esai maksimal 500 kata", "detail": "Temanya ditentukan MTF tiap periode (pernah: inovasi digital di industri pembiayaan). Esai jadi penentu besar penilaian.", "required": true},
-                {"name": "Bukti aktif organisasi", "detail": "Sertifikat, SK kepanitiaan, atau surat keterangan organisasi.", "required": true},
-                {"name": "Sertifikat prestasi", "detail": "Akademik atau non-akademik, kalau ada.", "required": false},
-                {"name": "Bukti follow Instagram @karirmtf", "detail": "Screenshot profil yang sudah di-follow.", "required": true},
-                {"name": "Surat pernyataan tidak menerima beasiswa lain", "detail": "Diminta di beberapa periode.", "required": false}
+                {
+                    "name": "Formulir pendaftaran online",
+                    "detail": "Data diri, akademik, dan organisasi.",
+                    "required": true
+                },
+                {
+                    "name": "Transkrip nilai",
+                    "detail": "IPK minimal 3,00.",
+                    "required": true
+                },
+                {
+                    "name": "KTM / bukti mahasiswa aktif tingkat akhir",
+                    "detail": "Belum dinyatakan lulus oleh kampus.",
+                    "required": true
+                },
+                {
+                    "name": "Esai maksimal 500 kata",
+                    "detail": "Temanya ditentukan MTF tiap periode (pernah: inovasi digital di industri pembiayaan). Esai jadi penentu besar penilaian.",
+                    "required": true
+                },
+                {
+                    "name": "Bukti aktif organisasi",
+                    "detail": "Sertifikat, SK kepanitiaan, atau surat keterangan organisasi.",
+                    "required": true
+                },
+                {
+                    "name": "Sertifikat prestasi",
+                    "detail": "Akademik atau non-akademik, kalau ada.",
+                    "required": false
+                },
+                {
+                    "name": "Bukti follow Instagram @karirmtf",
+                    "detail": "Screenshot profil yang sudah di-follow.",
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak menerima beasiswa lain",
+                    "detail": "Diminta di beberapa periode.",
+                    "required": false
+                }
             ],
             "stages": [
-                {"kind": "berkas", "title": "Ikuti MTF Career Expo & daftar online", "needs": "Pendaftaran dibuka bersama rangkaian MTF Career Expo. Pantau Instagram @karirmtf.", "timing": "Tidak tetap; umumkan lewat @karirmtf"},
-                {"kind": "esai", "title": "Seleksi administrasi + esai", "needs": "Esai maksimal 500 kata sesuai tema periode itu, plus bukti organisasi dan prestasi.", "timing": null},
-                {"kind": "tes", "title": "Psikotes online", "needs": "Tes logika, numerik, dan kepribadian. Latih soal psikotes kerja.", "timing": null},
-                {"kind": "wawancara", "title": "Wawancara online", "needs": "Disiapkan: cerita organisasi, alasan tertarik industri pembiayaan, rencana karier.", "timing": null},
-                {"kind": "kirim", "title": "Pengumuman penerima", "needs": "Penerima mengikuti pembinaan dan bisa diarahkan ke rekrutmen MT.", "timing": null}
+                {
+                    "kind": "berkas",
+                    "title": "Ikuti MTF Career Expo & daftar online",
+                    "needs": "Pendaftaran dibuka bersama rangkaian MTF Career Expo. Pantau Instagram @karirmtf.",
+                    "timing": "Tidak tetap; umumkan lewat @karirmtf"
+                },
+                {
+                    "kind": "esai",
+                    "title": "Seleksi administrasi + esai",
+                    "needs": "Esai maksimal 500 kata sesuai tema periode itu, plus bukti organisasi dan prestasi.",
+                    "timing": null
+                },
+                {
+                    "kind": "tes",
+                    "title": "Psikotes online",
+                    "needs": "Tes logika, numerik, dan kepribadian. Latih soal psikotes kerja.",
+                    "timing": null
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara online",
+                    "needs": "Disiapkan: cerita organisasi, alasan tertarik industri pembiayaan, rencana karier.",
+                    "timing": null
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": "Penerima mengikuti pembinaan dan bisa diarahkan ke rekrutmen MT.",
+                    "timing": null
+                }
             ],
             "files": [],
             "sources": [
-                {"label": "Ruangguru: Beasiswa MTF", "url": "https://www.ruangguru.com/blog/ingin-dapat-keringanan-biaya-kuliah-daftar-beasiswa-mtf-sekarang", "note": "Syarat dan alur seleksi."},
-                {"label": "Kuliahan: MTF Friend Scholarship 2025", "url": "https://kuliahan.com/beasiswa-mandiri-tunas-finance/", "note": "Siklus 2025 lewat MTF Career Expo."},
-                {"label": "BEM FK Unud: Beasiswa MTF Friends", "url": "https://bemfkunud.com/2020/12/07/beasiswa-mtf-friends/", "note": "Batas esai 500 kata, psikotes dan wawancara online."}
+                {
+                    "label": "Ruangguru: Beasiswa MTF",
+                    "url": "https://www.ruangguru.com/blog/ingin-dapat-keringanan-biaya-kuliah-daftar-beasiswa-mtf-sekarang",
+                    "note": "Syarat dan alur seleksi."
+                },
+                {
+                    "label": "Kuliahan: MTF Friend Scholarship 2025",
+                    "url": "https://kuliahan.com/beasiswa-mandiri-tunas-finance/",
+                    "note": "Siklus 2025 lewat MTF Career Expo."
+                },
+                {
+                    "label": "BEM FK Unud: Beasiswa MTF Friends",
+                    "url": "https://bemfkunud.com/2020/12/07/beasiswa-mtf-friends/",
+                    "note": "Batas esai 500 kata, psikotes dan wawancara online."
+                },
+                {
+                    "label": "Indbeasiswa: MTF Friend Scholarship",
+                    "url": "https://indbeasiswa.com/?p=4725",
+                    "note": "Tahapan administrasi & esai, psikotes, wawancara online."
+                }
             ],
-            "qc": "Tidak ada pengumuman 2026 di sumber mana pun; data dari siklus 2020-2025. Perlu dicek ulang tim sebelum dipasang."
+            "qc": "Tidak ada pengumuman 2026 di sumber mana pun; data dari siklus 2020-2025. Perlu dicek ulang tim sebelum dipasang.",
+            "confidence": "rendah"
         },
         {
             "slug": "lps",
-            "match": ["lps"],
-            "level": "S1",
+            "names": [
+                "Beasiswa Utama LPS (BUL)"
+            ],
+            "levels": [
+                "S1"
+            ],
             "fields": {
                 "institution": "Lembaga Penjamin Simpanan (LPS)",
                 "min_semester": 3,
@@ -223,39 +692,3528 @@
                 "requires_interview": true,
                 "requires_language_test": true,
                 "funding_type": "tunjangan",
-                "benefit_value": 36000000,
-                "funding_summary": "Uang saku bulanan + bantuan riset skripsi dan wisuda untuk mahasiswa S1 semester 3-5 di kampus mitra. Dua jalur: Prestasi (IPK 3,50 + TOEFL 500) dan Kurang Mampu (IPK 3,25 + SKTM).",
+                "funding_summary": "Uang saku Rp1,5 juta/bulan selama 1 tahun + bantuan riset skripsi & wisuda (data 2024).",
                 "key_benefits": [
                     "Uang saku Rp1,5 juta per bulan",
                     "Bantuan biaya riset skripsi dan wisuda",
                     "Pelatihan dan pengembangan diri dari LPS"
                 ],
-                "requirement_tags": ["toefl_itp", "rekomendasi", "esai", "wawancara"],
+                "requirement_tags": [
+                    "toefl_itp",
+                    "rekomendasi",
+                    "esai",
+                    "wawancara"
+                ],
                 "usual_open_month": 8
             },
+            "funding": {
+                "total_min": 18000000,
+                "precision": "exact",
+                "basis": "Rp1,5 juta x 12 bulan (data 2024)",
+                "year": 2024,
+                "items": [
+                    {
+                        "label": "Uang saku",
+                        "amount": 1500000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Selama 1 tahun.",
+                        "source_url": "https://www.detik.com/edu/beasiswa/d-7556430/beasiswa-utama-lps-2024-dibuka-mahasiswa-cek",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Bantuan riset skripsi dan wisuda",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dirinci.",
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
             "documents": [
-                {"name": "Surat rekomendasi fakultas", "detail": "Dari dekan/wakil dekan kemahasiswaan.", "required": true},
-                {"name": "Transkrip / KHS", "detail": "Minimal 40 SKS. IPK minimal 3,50 (Prestasi) atau 3,25 (Kurang Mampu).", "required": true},
-                {"name": "KTP dan KTM", "detail": "Usia di bawah 24 tahun saat mendaftar.", "required": true},
-                {"name": "Surat pernyataan tidak menerima beasiswa lain", "detail": "Bermeterai.", "required": true},
-                {"name": "Motivation letter berbahasa Inggris", "detail": "Wajib untuk jalur Prestasi.", "required": true},
-                {"name": "Sertifikat TOEFL minimal 500 / setara", "detail": "Wajib untuk jalur Prestasi.", "required": false},
-                {"name": "SKTM dari desa/kelurahan", "detail": "Wajib untuk jalur Kurang Mampu.", "required": false}
+                {
+                    "name": "Surat rekomendasi fakultas",
+                    "detail": "Dari dekan/wakil dekan kemahasiswaan.",
+                    "required": true
+                },
+                {
+                    "name": "Transkrip / KHS",
+                    "detail": "Minimal 40 SKS. IPK minimal 3,50 (Prestasi) atau 3,25 (Kurang Mampu).",
+                    "required": true
+                },
+                {
+                    "name": "KTP dan KTM",
+                    "detail": "Usia di bawah 24 tahun saat mendaftar.",
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak menerima beasiswa lain",
+                    "detail": "Bermeterai.",
+                    "required": true
+                },
+                {
+                    "name": "Motivation letter berbahasa Inggris",
+                    "detail": "Wajib untuk jalur Prestasi.",
+                    "required": true
+                },
+                {
+                    "name": "Sertifikat TOEFL minimal 500 / setara",
+                    "detail": "Wajib untuk jalur Prestasi.",
+                    "required": false
+                },
+                {
+                    "name": "SKTM dari desa/kelurahan",
+                    "detail": "Wajib untuk jalur Kurang Mampu.",
+                    "required": false
+                }
             ],
             "stages": [
-                {"kind": "berkas", "title": "Daftar lewat portal kemahasiswaan kampus", "needs": "Hanya kampus mitra LPS yang membuka. Pilih jalur Prestasi atau Kurang Mampu, lalu unggah berkas.", "timing": "2025: akhir Agustus-awal September (Undip 25 Agustus-7 September)"},
-                {"kind": "lainnya", "title": "Seleksi administrasi kampus", "needs": "Kampus mengecek semester, SKS, IPK, usia, dan kelengkapan berkas.", "timing": null},
-                {"kind": "wawancara", "title": "Wawancara oleh kampus", "needs": "Disiapkan: motivasi, prestasi/kondisi ekonomi, dan rencana skripsi.", "timing": null},
-                {"kind": "kirim", "title": "Kampus mengusulkan nama ke LPS + pengumuman", "needs": "Kampus mengirim nama terpilih ke LPS (kuota sekitar 10 mahasiswa per kampus pada 2023).", "timing": null}
+                {
+                    "kind": "berkas",
+                    "title": "Daftar lewat portal kemahasiswaan kampus",
+                    "needs": "Hanya kampus mitra LPS yang membuka. Pilih jalur Prestasi atau Kurang Mampu, lalu unggah berkas.",
+                    "timing": "2025: akhir Agustus-awal September (Undip 25 Agustus-7 September)"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi kampus",
+                    "needs": "Kampus mengecek semester, SKS, IPK, usia, dan kelengkapan berkas.",
+                    "timing": null
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara oleh kampus",
+                    "needs": "Disiapkan: motivasi, prestasi/kondisi ekonomi, dan rencana skripsi.",
+                    "timing": null
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Kampus mengusulkan nama ke LPS + pengumuman",
+                    "needs": "Kampus mengirim nama terpilih ke LPS (kuota sekitar 10 mahasiswa per kampus pada 2023).",
+                    "timing": null
+                }
+            ],
+            "files": [
+                {
+                    "title": "Informasi Beasiswa Utama LPS 2024 (FEB UB)",
+                    "url": "https://feb.ub.ac.id/wp-content/uploads/2024/09/00999_Informasi-Beasiswa-Utama-LPS-2024.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Kemahasiswaan Undip: pembukaan Beasiswa LPS 2025",
+                    "url": "https://kemahasiswaan.undip.ac.id/pembukaan-beasiswa-lps-tahun-2025/",
+                    "note": "Jadwal dan syarat 2025."
+                },
+                {
+                    "label": "Kemahasiswaan Unand: Beasiswa Utama LPS 2025 Angkatan 3",
+                    "url": "https://kemahasiswaan.unand.ac.id/index.php/layanan/informasi-beasiswa/81-beasiswa-utama-lps-2025-angkatan-3",
+                    "note": "Syarat jalur Prestasi dan Kurang Mampu."
+                },
+                {
+                    "label": "FH Universitas Brawijaya: BUL 2025 Angkatan 3",
+                    "url": "https://hukum.ub.ac.id/en/informasi-pendaftaran-beasiswa-utama-lps-2025-angkatan-3/",
+                    "note": "Informasi pendaftaran 2025."
+                },
+                {
+                    "label": "FP Universitas Brawijaya (PDF 2023)",
+                    "url": "https://fp.ub.ac.id/wp-content/uploads/2023/10/Informasi-Pendaftaran.pdf",
+                    "note": "Alur seleksi lewat kampus dan kuota per kampus."
+                },
+                {
+                    "label": "Detik: Beasiswa Utama LPS 2024",
+                    "url": "https://www.detik.com/edu/beasiswa/d-7556430/beasiswa-utama-lps-2024-dibuka-mahasiswa-cek",
+                    "note": "Rp1,5 juta per bulan selama 1 tahun, jalur Berprestasi/Tidak Mampu/3T."
+                },
+                {
+                    "label": "FMIPA ITB: BUL 2025 angkatan 3",
+                    "url": "https://fmipa.itb.ac.id/en/perpanjangan-beasiswa-utama-lps-tahun-2025-angkatan-3",
+                    "note": "Pendaftaran angkatan 3 (2025)."
+                }
+            ],
+            "qc": "Belum ada info 2026; data dari angkatan 3 (2025). Bendera tes bahasa aktif karena jalur Prestasi meminta TOEFL 500.",
+            "confidence": "sedang"
+        },
+        {
+            "slug": "u-go",
+            "names": [
+                "Beasiswa u-Go (Asia Foundation)"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "gender": "perempuan",
+                "institution": "U-Go bersama Yayasan Inotek",
+                "funding_summary": "Bantuan biaya kuliah di PTN untuk siswi SMA/SMK + mentoring dan life skills. Nominal tidak diumumkan.",
+                "key_benefits": [
+                    "Bantuan biaya kuliah di PTN",
+                    "Mentoring, life skills, dan kewirausahaan",
+                    "Khusus perempuan, gap year maksimal 2 tahun"
+                ],
+                "usual_open_month": 5
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dipublikasikan.",
+                        "source_url": "https://fpmipa1.upi.edu/news/beasiswa-u-go-buka-peluang-perempuan-muda-indonesia-raih-mimpi",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Mentoring, life skills, kewirausahaan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://inotek.org/en/cellebration-u-go-scholarship-program/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online",
+                    "needs": "Untuk siswi SMA/SMK (gap year maksimal 2 tahun) yang lanjut ke PTN.",
+                    "timing": "2026: 5 Mei-6 Juni"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "FPMIPA UPI: Beasiswa U-Go",
+                    "url": "https://fpmipa1.upi.edu/news/beasiswa-u-go-buka-peluang-perempuan-muda-indonesia-raih-mimpi",
+                    "note": "Syarat dan jadwal 2026."
+                },
+                {
+                    "label": "Yayasan Inotek: program U-Go",
+                    "url": "https://inotek.org/en/cellebration-u-go-scholarship-program/",
+                    "note": "Penyelenggara di Indonesia."
+                },
+                {
+                    "label": "U-Go: Indonesia",
+                    "url": "https://ugouniversity.org/countries/indonesia",
+                    "note": "Profil program."
+                }
+            ],
+            "qc": "Penyelenggara U-Go + Yayasan Inotek, bukan Asia Foundation seperti nama baris. Nominal tidak dipublikasikan."
+        },
+        {
+            "slug": "sekolah-cendekia-baznas",
+            "names": [
+                "Sekolah Cendekia BAZNAS"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "BAZNAS RI",
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Sekolah asrama gratis 6 tahun (SMP-SMA) untuk lulusan SD dari keluarga dhuafa.",
+                "key_benefits": [
+                    "Pendidikan SMP-SMA gratis 6 tahun",
+                    "Asrama dan makan ditanggung",
+                    "Pembinaan karakter dan keagamaan"
+                ]
+            },
+            "funding": {
+                "basis": "6 tahun, SMP sampai SMA",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Pendidikan + asrama + makan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Gratis penuh selama 6 tahun.",
+                        "source_url": "https://pojoksatu.id/edugov/sekolah-cendekia-baznas-2027-2028-dibuka-gratis-smp-sma-untuk-anak-dhuafa-ini-syarat-dan-jadwalnya",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "dates": {
+                "closing_date": "2027-01-05"
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online dan unggah berkas",
+                    "needs": "Daftar di simak.cendekiaedu.id. Untuk lulusan SD yang akan masuk SMP.",
+                    "timing": "Siklus 2027/28: sampai 5 Januari 2027"
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes akademik",
+                    "needs": null,
+                    "timing": null,
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Survei faktual ke rumah",
+                    "needs": "Tim mengecek kondisi keluarga langsung.",
+                    "timing": null
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara orang tua",
+                    "needs": null,
+                    "timing": null
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes baca Al-Qur'an dan psikotes",
+                    "needs": null,
+                    "timing": null,
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman akhir",
+                    "needs": null,
+                    "timing": "3 Mei 2027"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Pojok Satu: Sekolah Cendekia BAZNAS 2027/2028",
+                    "url": "https://pojoksatu.id/edugov/sekolah-cendekia-baznas-2027-2028-dibuka-gratis-smp-sma-untuk-anak-dhuafa-ini-syarat-dan-jadwalnya",
+                    "note": "Jadwal, syarat, dan tahapan siklus 2027/28."
+                },
+                {
+                    "label": "Indbeasiswa: Sekolah Cendekia BAZNAS",
+                    "url": "https://indbeasiswa.com/sekolah-cendekia-baznas/",
+                    "note": "Tahapan seleksi tahun sebelumnya."
+                }
+            ],
+            "qc": "Baris berjenjang SMA, tetapi programnya untuk lulusan SD (masuk SMP, 6 tahun)."
+        },
+        {
+            "slug": "beasiswa-unggulan",
+            "names": [
+                "Beasiswa Unggulan"
+            ],
+            "levels": [
+                "S1",
+                "D4"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Kemendikdasmen (Puslapdik)",
+                "requires_essay": true,
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Biaya pendidikan (UKT) + biaya hidup + buku, sampai 8 semester. Nominal mengikuti perjanjian kerja sama.",
+                "key_benefits": [
+                    "Biaya pendidikan (UKT)",
+                    "Biaya hidup bulanan",
+                    "Bantuan buku"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara"
+                ],
+                "usual_open_month": 8
+            },
+            "funding": {
+                "basis": "sampai 8 semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya pendidikan (UKT)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Sesuai tagihan kampus.",
+                        "source_url": "https://achmadnurhidayat.id/kemendikdasmen-buka-pendaftaran-beasiswa-unggulan-2026",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal per bulan diatur dalam perjanjian kerja sama.",
+                        "source_url": null,
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Bantuan buku",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + unggah berkas dan esai",
+                    "needs": "Daftar di portal Beasiswa Unggulan Kemendikdasmen. Siapkan esai dan berkas sesuai pedoman.",
+                    "timing": "2026: 20-24 Agustus"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "timing": null,
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": null,
+                    "timing": null
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman, pembekalan, dan kontrak",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Achmad Nurhidayat: BU 2026 dibuka",
+                    "url": "https://achmadnurhidayat.id/kemendikdasmen-buka-pendaftaran-beasiswa-unggulan-2026",
+                    "note": "Jadwal 20-24 Agustus 2026."
+                },
+                {
+                    "label": "GNFI: Beasiswa Unggulan 2026",
+                    "url": "https://www.goodnewsfromindonesia.id/short/pendaftaran-beasiswa-unggulan-2026-sudah-buka-bisa-untuk-jenjang-apa-saja",
+                    "note": "Jenjang dan rincian."
+                },
+                {
+                    "label": "Kolaka Pos: BU 2026 syarat dan jalur",
+                    "url": "https://kolakaposnews.fajar.co.id/2026/08/21/kemendikdasmen-buka-beasiswa-unggulan-2026-syarat-s1-s3-dan-jalur-seleksi/",
+                    "note": "Syarat S1-S3 dan jalur seleksi."
+                }
+            ],
+            "qc": "Nominal biaya hidup tidak dipublikasikan untuk 2026 (angka Rp1,4 jt/bulan adalah data 2020, tidak dipakai)."
+        },
+        {
+            "slug": "bsi-pelajar",
+            "names": [
+                "Beasiswa BSI Maslahat"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "BSI Maslahat (BSI Scholarship Pelajar)",
+                "sktm_require": true,
+                "estimated_quota": 1500,
+                "funding_type": "tunjangan",
+                "funding_summary": "Uang saku + bimbingan SNBT untuk siswa kelas 12 dari keluarga prasejahtera. Kuota 1.500.",
+                "key_benefits": [
+                    "Uang saku pelajar",
+                    "Bimbingan persiapan SNBT",
+                    "Peluang lanjut BSI Scholarship mahasiswa"
+                ],
+                "requirement_tags": [
+                    "sktm"
+                ],
+                "usual_open_month": 7,
+                "school_grades": [
+                    12
+                ]
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Uang saku",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dipublikasikan.",
+                        "source_url": "https://bcasekuritas.co.id/latest-news/news/bsi-siapkan-1500-kuota-schoolarship-pelajar-2026",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Bimbingan SNBT",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online",
+                    "needs": "Untuk siswa kelas 12 SMA/SMK/sederajat dari keluarga prasejahtera.",
+                    "timing": "2026: 10-30 Juli"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "timing": "2026: 31 Juli-10 Agustus",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes tulis",
+                    "needs": null,
+                    "timing": "2026: 15 Agustus",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman",
+                    "needs": null,
+                    "timing": "2026: 21 Agustus"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "SKTM atau kartu KIP",
+                    "detail": "Bukti keluarga prasejahtera.",
+                    "required": true
+                },
+                {
+                    "name": "Rapor",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Foto rumah",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Bukti follow Instagram/TikTok BSI Scholarship",
+                    "detail": null,
+                    "required": true
+                }
             ],
             "files": [],
             "sources": [
-                {"label": "Kemahasiswaan Undip: pembukaan Beasiswa LPS 2025", "url": "https://kemahasiswaan.undip.ac.id/pembukaan-beasiswa-lps-tahun-2025/", "note": "Jadwal dan syarat 2025."},
-                {"label": "Kemahasiswaan Unand: Beasiswa Utama LPS 2025 Angkatan 3", "url": "https://kemahasiswaan.unand.ac.id/index.php/layanan/informasi-beasiswa/81-beasiswa-utama-lps-2025-angkatan-3", "note": "Syarat jalur Prestasi dan Kurang Mampu."},
-                {"label": "FH Universitas Brawijaya: BUL 2025 Angkatan 3", "url": "https://hukum.ub.ac.id/en/informasi-pendaftaran-beasiswa-utama-lps-2025-angkatan-3/", "note": "Informasi pendaftaran 2025."},
-                {"label": "FP Universitas Brawijaya (PDF 2023)", "url": "https://fp.ub.ac.id/wp-content/uploads/2023/10/Informasi-Pendaftaran.pdf", "note": "Alur seleksi lewat kampus dan kuota per kampus."}
+                {
+                    "label": "BCA Sekuritas: BSI siapkan 1.500 kuota pelajar 2026",
+                    "url": "https://bcasekuritas.co.id/latest-news/news/bsi-siapkan-1500-kuota-schoolarship-pelajar-2026",
+                    "note": "Kuota dan jadwal 2026."
+                },
+                {
+                    "label": "Indbeasiswa: BSI Scholarship Pelajar",
+                    "url": "https://indbeasiswa.com/?p=6745",
+                    "note": "Syarat dan berkas."
+                }
             ],
-            "qc": "Belum ada info 2026; data dari angkatan 3 (2025). Bendera tes bahasa aktif karena jalur Prestasi meminta TOEFL 500."
+            "qc": "Rapor minimal 80 hanya di satu sumber, tidak dipasang sebagai syarat."
+        },
+        {
+            "slug": "rumah-kepemimpinan",
+            "names": [
+                "Beasiswa Pemimpin Indonesia (Rumah Kepemimpinan)"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Rumah Kepemimpinan",
+                "funding_type": "parsial",
+                "funding_summary": "Pembinaan kepemimpinan 2 tahun + asrama (jalur asrama) + uang saku untuk mahasiswa D4/S1.",
+                "key_benefits": [
+                    "Pembinaan kepemimpinan 2 tahun",
+                    "Asrama (jalur asrama)",
+                    "Uang saku bulanan"
+                ]
+            },
+            "funding": {
+                "basis": "selama 2 tahun pembinaan",
+                "items": [
+                    {
+                        "label": "Uang saku",
+                        "amount": 500000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Sekitar; dari satu sumber.",
+                        "source_url": "https://kuliahan.com/beasiswa-rumah-kepemimpinan-dibuka/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asrama",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Untuk jalur asrama.",
+                        "source_url": "http://uiupdate.ui.ac.id/node/14773",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Pembinaan 2 tahun",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "UI Update: Beasiswa Rumah Kepemimpinan",
+                    "url": "http://uiupdate.ui.ac.id/node/14773",
+                    "note": "Jalur asrama dan non-asrama."
+                },
+                {
+                    "label": "Kuliahan: Rumah Kepemimpinan dibuka",
+                    "url": "https://kuliahan.com/beasiswa-rumah-kepemimpinan-dibuka/",
+                    "note": "Syarat dan fasilitas."
+                }
+            ],
+            "qc": "Situs resmi tidak terbaca; uang saku Rp500 ribu dari satu sumber, nilai paket Rp66 juta dari data lama tidak dipakai."
+        },
+        {
+            "slug": "garuda-s1-ln",
+            "names": [
+                "Beasiswa Garuda Luar Negri",
+                "Beasiswa Garuda Luar Negeri"
+            ],
+            "levels": [
+                "D4",
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Kemdiktisaintek + LPDP",
+                "minimum_report": 85,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah S1 di luar negeri ditanggung penuh: tuition, biaya hidup, kedatangan, asuransi, dana darurat.",
+                "key_benefits": [
+                    "Tuition penuh",
+                    "Biaya hidup bulanan",
+                    "Tunjangan kedatangan dan asuransi kesehatan",
+                    "Dana darurat"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "toefl_ibt"
+                ],
+                "school_grades": [
+                    12
+                ],
+                "language_minimums": {
+                    "ielts": 6.5,
+                    "toefl_ibt": 80
+                }
+            },
+            "funding": {
+                "basis": "selama studi S1",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tuition / UKT",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.detik.com/edu/beasiswa/d-7879079/kemdiktisaintek-luncurkan-beasiswa-garuda-buat-s1-ke-luar-negeri-cek-syaratnya",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Biaya hidup bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.detik.com/edu/beasiswa/d-7879079/kemdiktisaintek-luncurkan-beasiswa-garuda-buat-s1-ke-luar-negeri-cek-syaratnya",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan kedatangan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana darurat",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tidak termasuk",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Program foundation/pathway tidak dibiayai.",
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + unggah rapor dan skor bahasa",
+                    "needs": "Untuk siswa kelas 12 (bukan lulusan tahun lalu). Skor IELTS 6,5 / TOEFL iBT 80 bisa diganti surat keterangan sekolah saat daftar.",
+                    "timing": "2026 Gel. I: 15 Februari-15 Maret"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "timing": "2026: 16-30 Maret",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes Bakat Skolastik",
+                    "needs": "Latih penalaran verbal, kuantitatif, dan logika.",
+                    "timing": "2026: 10-20 April",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Rapor semester 1-5",
+                    "detail": "Rata-rata minimal 85.",
+                    "required": true
+                },
+                {
+                    "name": "Sertifikat IELTS 6,5 / TOEFL iBT 80",
+                    "detail": "Saat daftar boleh diganti surat keterangan dari sekolah.",
+                    "required": false
+                },
+                {
+                    "name": "LoA kampus luar negeri",
+                    "detail": "Tidak wajib saat daftar.",
+                    "required": false
+                }
+            ],
+            "files": [
+                {
+                    "title": "Buku Panduan Pendaftaran Beasiswa Garuda Sarjana 2026",
+                    "url": "https://beasiswagaruda.kemdiktisaintek.go.id/Buku-Panduan-Pendaftaran-Beasiswa-Garuda-Sarjana-2026.pdf",
+                    "kind": "panduan"
+                },
+                {
+                    "title": "QnA Beasiswa Garuda Sarjana 2026",
+                    "url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/qna-seputar-beasiswa-garuda-sarjana-2026_1771822412_U6FsVahX.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Kompas TV: Garuda Sarjana dibuka",
+                    "url": "https://www.kompas.tv/info-publik/651010/beasiswa-garuda-sarjana-resmi-dibuka-cek-jadwal-syarat-dan-benefit-yang-didapat",
+                    "note": "Jadwal, syarat, dan benefit 2026."
+                },
+                {
+                    "label": "Detik: Beasiswa Garuda S1 luar negeri",
+                    "url": "https://www.detik.com/edu/beasiswa/d-7879079/kemdiktisaintek-luncurkan-beasiswa-garuda-buat-s1-ke-luar-negeri-cek-syaratnya",
+                    "note": "Komponen pendanaan."
+                },
+                {
+                    "label": "NU Online: Beasiswa Garuda S1",
+                    "url": "https://nu.or.id/nasional/beasiswa-garuda-buka-kuliah-gratis-di-luar-negeri-jenjang-s1-berikut-persyaratan-dan-jadwalnya-TPe7m",
+                    "note": "Persyaratan dan jadwal."
+                },
+                {
+                    "label": "Pojok Satu: Garuda S1 LN dibuka 12 November",
+                    "url": "https://pojoksatu.id/edugov/beasiswa-garuda-s1-luar-negeri-2026-dibuka-12-november-ini-syarat-iq-110-sat-1-170-dan-cara-daftar",
+                    "note": "Pembukaan siklus berikutnya (satu sumber)."
+                }
+            ],
+            "qc": "Fully funded konsisten di semua sumber. Pembukaan siklus berikut 12 November 2026 hanya dari satu sumber, jadi tanggal tidak dipasang."
+        },
+        {
+            "slug": "grabscholar",
+            "names": [
+                "Beasiswa Grab Kuliah"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Grab Indonesia (GrabScholar)",
+                "funding_type": "penuh",
+                "funding_summary": "GrabScholar S1: biaya kuliah + biaya hidup/akomodasi + laptop. Nominal tidak dirinci.",
+                "key_benefits": [
+                    "Biaya kuliah",
+                    "Biaya hidup dan akomodasi",
+                    "Laptop",
+                    "Peluang magang"
+                ],
+                "usual_open_month": 6
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.grab.com/id/press/others/berhasil-dukung-5-700-penerima-manfaat-meraih-pendidikan-grabscholar-2026-kembali-dibuka-untuk-generasi-muda-indonesia/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya hidup / akomodasi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.grab.com/id/press/others/berhasil-dukung-5-700-penerima-manfaat-meraih-pendidikan-grabscholar-2026-kembali-dibuka-untuk-generasi-muda-indonesia/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Laptop",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di Benih Baik",
+                    "needs": "Terbuka untuk umum dan keluarga mitra Grab.",
+                    "timing": "2026: 17 Juni-31 Juli (diperpanjang)"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP dan Kartu Keluarga",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak menerima beasiswa lain",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "LoA / bukti diterima di kampus",
+                    "detail": null,
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Grab: GrabScholar 2026 kembali dibuka",
+                    "url": "https://www.grab.com/id/press/others/berhasil-dukung-5-700-penerima-manfaat-meraih-pendidikan-grabscholar-2026-kembali-dibuka-untuk-generasi-muda-indonesia/",
+                    "note": "Siaran pers penyelenggara."
+                },
+                {
+                    "label": "IndoTelko: GrabScholar 2026",
+                    "url": "https://www.indotelko.com/read/1782357316/grabscholar-2026-dibuka-grab-perluas-akses-pendidikan-bagi-generasi-muda-indonesia",
+                    "note": "Jadwal dan kategori."
+                },
+                {
+                    "label": "Benih Baik: Beasiswa Grab",
+                    "url": "https://www.benihbaik.com/beasiswa-grab",
+                    "note": "Halaman pendaftaran."
+                }
+            ],
+            "qc": "Syarat rapor berbeda antar tahun (8,5 di 2024, 90 di 2026 menurut satu sumber), tidak dipasang."
+        },
+        {
+            "slug": "japfa",
+            "names": [
+                "Beasiswa JAPFA untuk Anak Negeri"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "PT Japfa Comfeed + Edu Farmers International Foundation",
+                "minimum_value": 3.0,
+                "funding_type": "parsial",
+                "funding_summary": "Rp2-3,5 juta per semester + uang saku, selama 4 semester, plus pelatihan kepemimpinan.",
+                "key_benefits": [
+                    "Bantuan pendidikan Rp2-3,5 juta per semester",
+                    "Uang saku / tunjangan",
+                    "Pelatihan kepemimpinan dan kenal industri"
+                ],
+                "usual_open_month": 7
+            },
+            "funding": {
+                "total_min": 8000000,
+                "total_max": 14000000,
+                "precision": "around",
+                "basis": "4 semester, belum termasuk uang saku",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan pendidikan",
+                        "amount": 2000000,
+                        "amount_max": 3500000,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://akurat.co/pendidikan/879269/beasiswa-japfa-2026-untuk-anak-negeri-masih-dibuka-bantuan-hingga-rp3-5-juta-per-semester",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang saku / tunjangan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dirinci.",
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + unggah berkas",
+                    "needs": null,
+                    "timing": "2026: 10 Juli-16 Agustus"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Akurat: Beasiswa JAPFA 2026",
+                    "url": "https://akurat.co/pendidikan/879269/beasiswa-japfa-2026-untuk-anak-negeri-masih-dibuka-bantuan-hingga-rp3-5-juta-per-semester",
+                    "note": "Bantuan hingga Rp3,5 juta per semester."
+                },
+                {
+                    "label": "RM.id: JAPFA cohort 2026",
+                    "url": "https://rm.id/baca-berita/education/320647/beasiswa-japfa-untuk-anak-negeri-cohort-2026-perluas-akses-pendidikan",
+                    "note": "Program dan penyelenggara."
+                }
+            ],
+            "qc": "Batas pendaftaran berbeda antar sumber (16 Agustus vs 30 September 2026)."
+        },
+        {
+            "slug": "talenta-indonesia",
+            "names": [
+                "Beasiswa Talenta Indonesia"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Puspresnas Kemendikdasmen + LPDP",
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah S1 dalam/luar negeri untuk peraih medali: UKT, buku, skripsi; LN plus biaya hidup & visa.",
+                "key_benefits": [
+                    "UKT / tuition",
+                    "Biaya hidup (LN)",
+                    "Buku dan bantuan skripsi",
+                    "Visa dan settlement allowance (LN)"
+                ],
+                "requirement_tags": [
+                    "rekomendasi",
+                    "prestasi"
+                ],
+                "usual_open_month": 2
+            },
+            "funding": {
+                "basis": "selama studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dalam negeri: pendaftaran, UKT, buku, bantuan skripsi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.kompas.tv/info-publik/651911/kemendikdasmen-dan-lpdp-buka-beasiswa-talenta-indonesia-ini-syarat-dan-skemanya?page=all",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Luar negeri: UKT, asuransi, biaya hidup bulanan, visa, settlement",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.kompas.tv/info-publik/651911/kemendikdasmen-dan-lpdp-buka-beasiswa-talenta-indonesia-ini-syarat-dan-skemanya?page=all",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + unggah bukti medali",
+                    "needs": "Untuk peraih medali ajang Puspresnas 2024-2025.",
+                    "timing": "2026: 19 Februari-2 Mei"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "timing": "2026: 3-17 Mei",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman bertahap dan penetapan",
+                    "needs": null,
+                    "timing": "2026: 19 Mei, 22 Juli, penetapan 13 Agustus"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Bukti medali / prestasi 2024-2025",
+                    "detail": "Dari ajang yang diakui Puspresnas.",
+                    "required": true
+                },
+                {
+                    "name": "Surat rekomendasi guru pembimbing/pelatih",
+                    "detail": "Diketahui kepala sekolah.",
+                    "required": true
+                }
+            ],
+            "files": [
+                {
+                    "title": "Booklet Beasiswa Talenta Indonesia",
+                    "url": "https://integrasilpdp.kemenkeu.go.id/api/v1/file/cms/master-details/booklet/booklet-beasiswa-talenta-indonesia_1773334929_gZpUAmdo.pdf",
+                    "kind": "booklet"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Kompas TV: Talenta Indonesia",
+                    "url": "https://www.kompas.tv/info-publik/651911/kemendikdasmen-dan-lpdp-buka-beasiswa-talenta-indonesia-ini-syarat-dan-skemanya?page=all",
+                    "note": "Syarat dan skema DN/LN."
+                },
+                {
+                    "label": "Detik: Talenta Indonesia 2026 dibuka",
+                    "url": "https://www.detik.com/edu/beasiswa/d-8363896/pendaftaran-beasiswa-talenta-indonesia-2026-resmi-dibuka-peraih-medali-osn-gas-daftar",
+                    "note": "Jadwal 2026."
+                }
+            ],
+            "qc": "Jadwal dan komponen konsisten antar sumber."
+        },
+        {
+            "slug": "meratus",
+            "names": [
+                "Beasiswa Meratus Mechanics"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "rendah",
+            "fields": {
+                "institution": "Meratus Foundation (Future Mechanics)",
+                "funding_summary": "Untuk SMK/D3/D4 teknik: bantuan biaya pendidikan + tunjangan bulanan + magang di Meratus.",
+                "key_benefits": [
+                    "Bantuan biaya pendidikan",
+                    "Tunjangan bulanan",
+                    "Coaching dan magang",
+                    "Peluang ikatan dinas (S&K)"
+                ],
+                "usual_open_month": 6
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya pendidikan + tunjangan bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dipublikasikan.",
+                        "source_url": "https://indbeasiswa.com/?p=7625",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Indbeasiswa: Meratus Future Mechanics",
+                    "url": "https://indbeasiswa.com/?p=7625",
+                    "note": "Satu-satunya sumber; tenggat 21 Juni 2026."
+                }
+            ],
+            "qc": "Hanya satu sumber, kepercayaan rendah. Tahapan dan berkas belum dipasang."
+        },
+        {
+            "slug": "nrc-fellowship",
+            "names": [
+                "Beasiswa Nutriood Research Center Fellowship"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Nutrifood Research Center",
+                "requires_interview": true,
+                "funding_type": "parsial",
+                "funding_summary": "Dana riset gizi & kesehatan sampai Rp50 juta per proyek + pelatihan. Bukan biaya hidup.",
+                "key_benefits": [
+                    "Dana riset sampai Rp50 juta",
+                    "Pelatihan riset",
+                    "Mentor dari juri",
+                    "Bisa jadi skripsi"
+                ],
+                "usual_open_month": 1
+            },
+            "funding": {
+                "basis": "dana riset maksimal per proyek",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dana riset (maksimal)",
+                        "amount": 50000000,
+                        "amount_max": null,
+                        "unit": "total",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Kirim proposal riset online",
+                    "needs": "Untuk mahasiswa aktif S1/S2 bidang gizi dan kesehatan.",
+                    "timing": "2026: sampai 28 Februari"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi proposal",
+                    "needs": null,
+                    "timing": "Akhir Maret"
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Presentasi dan wawancara",
+                    "needs": null,
+                    "timing": null
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Pelatihan lalu riset bersama mentor",
+                    "needs": null,
+                    "timing": "Selesai November 2026"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Proposal riset",
+                    "detail": "Topik gizi dan kesehatan.",
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Nutrifood: NRC Fellowship",
+                    "url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/",
+                    "note": "Halaman penyelenggara."
+                }
+            ],
+            "qc": "Ini dana riset, bukan beasiswa biaya hidup."
+        },
+        {
+            "slug": "sdm-sawit",
+            "names": [
+                "Beasiswa SDM Sawit (BPDPKS)"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "BPDP (Kemenkeu)",
+                "maximum_age": 23,
+                "requires_interview": true,
+                "estimated_quota": 5000,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah gratis D1-S1 perkebunan: UKT, praktikum, wisuda, uang saku bulanan, buku, tiket pulang.",
+                "key_benefits": [
+                    "UKT / SPP penuh",
+                    "Uang saku bulanan (sesuai indeks kota)",
+                    "Biaya praktikum, buku, dan wisuda",
+                    "Tiket pulang-pergi"
+                ],
+                "usual_open_month": 6
+            },
+            "funding": {
+                "basis": "selama studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "UKT / SPP",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.jawapos.com/pendidikan/2606020295/yuk-cek-beasiswa-sdm-sawit-2026-dari-bpdp-blu-kemenkeu-mulai-dibuka-3-juni",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Uang saku bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Sesuai indeks kota.",
+                        "source_url": "https://www.jawapos.com/pendidikan/2606020295/yuk-cek-beasiswa-sdm-sawit-2026-dari-bpdp-blu-kemenkeu-mulai-dibuka-3-juni",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Praktikum, buku, wisuda",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket pulang-pergi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online",
+                    "needs": "Daftar di sdmperkebunan.bpdp.or.id. Lulusan SMA/SMK, usia maksimal 23.",
+                    "timing": "2026: 3-20 Juni"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "timing": "2026: sampai 24 Juni",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes akademik",
+                    "needs": null,
+                    "timing": "2026: 23 Juli-29 Agustus",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": null,
+                    "timing": "2026: 23 Juli-29 Agustus"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Jawa Pos: Beasiswa SDM Sawit 2026",
+                    "url": "https://www.jawapos.com/pendidikan/2606020295/yuk-cek-beasiswa-sdm-sawit-2026-dari-bpdp-blu-kemenkeu-mulai-dibuka-3-juni",
+                    "note": "Jadwal dan benefit 2026."
+                },
+                {
+                    "label": "RM.id: kuota naik jadi 5.000",
+                    "url": "https://rm.id/baca-berita/ekonomi-bisnis/312839/bpdp-buka-beasiswa-sdm-sawit-2026-kuota-naik-jadi-5000-orang",
+                    "note": "Kuota 2026."
+                },
+                {
+                    "label": "Detik: SDM Sawit 2025",
+                    "url": "https://www.detik.com/edu/beasiswa/d-7918421/beasiswa-sdm-sawit-2025-kementan-d1-s1-kuliah-gratis-dapat-uang-saku-buku",
+                    "note": "Komponen pendanaan."
+                }
+            ],
+            "qc": "Jadwal dan kuota 2026 konsisten di 3 sumber."
+        },
+        {
+            "slug": "desamind",
+            "names": [
+                "Beasiswa Desamind"
+            ],
+            "levels": [
+                "S1",
+                "D3"
+            ],
+            "confidence": "rendah",
+            "fields": {
+                "institution": "Desamind",
+                "min_semester": 2,
+                "max_semester": 6,
+                "funding_summary": "Bantuan dana pendidikan untuk mahasiswa dari desa + Leadership Camp. Nominal tidak dicantumkan.",
+                "key_benefits": [
+                    "Bantuan dana pendidikan",
+                    "Leadership Camp dan kegiatan Desamind"
+                ]
+            },
+            "funding": {
+                "items": [
+                    {
+                        "label": "Bantuan dana pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dicantumkan.",
+                        "source_url": "https://indbeasiswa.com/beasiswa-desamind-untuk-mahasiswa/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Buku Panduan Beasiswa Desamind x JBS Impactpreneur 2026",
+                    "url": "https://beasiswa.desamind.id/storage/assets/panduan/Buku%20Panduan%20-%20Beasiswa%20Desamind%20x%20JBS%20Impactpreneur%202026.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Indbeasiswa: Beasiswa Desamind",
+                    "url": "https://indbeasiswa.com/beasiswa-desamind-untuk-mahasiswa/",
+                    "note": "Syarat edisi 2025 (semester 2-6, asal desa)."
+                }
+            ],
+            "qc": "Data utama dari edisi 2025; panduan 2026 untuk jalur baru lulusan SMA."
+        },
+        {
+            "slug": "astra1st",
+            "names": [
+                "Beasiswa Astra 1st"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Astra (Astra1st)",
+                "min_semester": 4,
+                "max_semester": 6,
+                "requires_essay": true,
+                "funding_summary": "Beasiswa + program pengembangan intensif Juni-November untuk mahasiswa S1 semester 4 atau 6.",
+                "key_benefits": [
+                    "Bantuan beasiswa",
+                    "Program pengembangan intensif",
+                    "Jadi duta Astra"
+                ],
+                "requirement_tags": [
+                    "esai"
+                ]
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan beasiswa",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dirinci.",
+                        "source_url": "https://www.detik.com/edu/beasiswa/d-8468529/beasiswa-astra1st-2026-dibuka-mahasiswa-s1-cek",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + jawab pertanyaan seleksi",
+                    "needs": "Unggah transkrip/IPK dan jawaban esai.",
+                    "timing": null
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Program intensif",
+                    "needs": null,
+                    "timing": "Juni-November 2026"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Transkrip / bukti IPK",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Esai / jawaban pertanyaan seleksi",
+                    "detail": null,
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Detik: Astra1st 2026 dibuka",
+                    "url": "https://www.detik.com/edu/beasiswa/d-8468529/beasiswa-astra1st-2026-dibuka-mahasiswa-s1-cek",
+                    "note": "Syarat semester 4 atau 6."
+                },
+                {
+                    "label": "Babel Insight: Astra1st 2026",
+                    "url": "https://www.babelinsight.id/pendaftaran-beasiswa-astra1st-2026-dibuka-cek-syarat-dan-cara-daftar-resmi-di-sini",
+                    "note": "Cara daftar."
+                }
+            ],
+            "qc": "Nominal tidak dipublikasikan."
+        },
+        {
+            "slug": "indonesia-bangkit",
+            "names": [
+                "Beasiswa Indonesia Bangkit"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Kementerian Agama + LPDP",
+                "maximum_age": 24,
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah S1 ditanggung penuh: biaya pendidikan + biaya hidup + biaya akademik lain.",
+                "key_benefits": [
+                    "Biaya pendidikan penuh",
+                    "Biaya hidup bulanan",
+                    "Biaya akademik lain",
+                    "Letter of Guarantee"
+                ],
+                "requirement_tags": [
+                    "wawancara"
+                ],
+                "usual_open_month": 4,
+                "school_grades": [
+                    12
+                ],
+                "max_graduate_years": 2
+            },
+            "funding": {
+                "basis": "selama studi S1",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://kabar24.bisnis.com/read/20260408/79/1965217/ini-jadwal-syarat-dan-alur-pendaftaran-beasiswa-indonesia-bangkit-s1",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Biaya hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://kabar24.bisnis.com/read/20260408/79/1965217/ini-jadwal-syarat-dan-alur-pendaftaran-beasiswa-indonesia-bangkit-s1",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya akademik lain",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online",
+                    "needs": "Lulusan MA/SMA/SMK 2024-2026, usia maksimal 24.",
+                    "timing": "2026: 1 April-31 Mei (diperpanjang)"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "timing": "2026: 1-15 Juni",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Asesmen akademik/skolastik dan psikologi",
+                    "needs": null,
+                    "timing": "2026: 25-29 Juni",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara substansi",
+                    "needs": null,
+                    "timing": "Juli 2026"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman",
+                    "needs": null,
+                    "timing": "2026: 27-28 Juli"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Booklet BIB Kemenag S1 Pesantren",
+                    "url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s1-pesantren_1776754628_xc7ih1me.pdf",
+                    "kind": "booklet"
+                },
+                {
+                    "title": "Booklet BIB Kemenag S1 PJJ",
+                    "url": "https://beasiswalpdp-terintegrasi.kemenkeu.go.id/api/file/cms/master-details/booklet/program-bib-kemenag-s1-pjj_1776754672_XhbPm67w.pdf",
+                    "kind": "booklet"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Bisnis.com: jadwal dan alur BIB S1",
+                    "url": "https://kabar24.bisnis.com/read/20260408/79/1965217/ini-jadwal-syarat-dan-alur-pendaftaran-beasiswa-indonesia-bangkit-s1",
+                    "note": "Jadwal, syarat, alur."
+                },
+                {
+                    "label": "Medcom: Kemenag buka BIB 2026",
+                    "url": "https://www.medcom.id/pendidikan/news-pendidikan/yKXeDaXN-kemenag-buka-pendaftaran-bib-2026-kuliah-gratis-sampai-s2-ini-syarat-bagi-santri",
+                    "note": "Syarat santri."
+                },
+                {
+                    "label": "Jawa Pos: BIB masuk asesmen",
+                    "url": "https://www.jawapos.com/nasional/2606280077/antusiasme-tinggi-kemenag-catat-8000-pendaftar-beasiswa-indonesia-bangkit-masuk-tahap-asesmen-akademik-dan-psikologi",
+                    "note": "Tahap asesmen akademik dan psikologi."
+                }
+            ],
+            "qc": "Jadwal konsisten antar sumber; tanggal pengumuman 27 atau 28 Juli."
+        },
+        {
+            "slug": "pertamina-sobat-bumi",
+            "names": [
+                "Beasiswa Pertamina Sobat Bumi"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Pertamina Foundation",
+                "min_semester": 2,
+                "max_semester": 6,
+                "minimum_value": 3.0,
+                "requires_essay": true,
+                "requires_interview": true,
+                "estimated_quota": 680,
+                "funding_summary": "Bantuan UKT Rp3-4 juta/semester + biaya hidup Rp750 ribu/bulan (data 2025), maks 8 semester.",
+                "key_benefits": [
+                    "Bantuan UKT/SPP sesuai kampus",
+                    "Biaya hidup bulanan",
+                    "Green Initiative Program",
+                    "Capacity & Character Building"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "prestasi"
+                ],
+                "usual_open_month": 4
+            },
+            "funding": {
+                "basis": "maksimal 8 semester (S1/D4)",
+                "year": 2025,
+                "items": [
+                    {
+                        "label": "Bantuan UKT/SPP",
+                        "amount": 3000000,
+                        "amount_max": 4000000,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "Sesuai kampus.",
+                        "source_url": "https://tirto.id/info-beasiswa-pertamina-sobat-bumi-2025-jadwal-daftar-kampus-hkCQ",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya hidup",
+                        "amount": 750000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://tirto.id/info-beasiswa-pertamina-sobat-bumi-2025-jadwal-daftar-kampus-hkCQ",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + unggah berkas",
+                    "needs": "Kuliah di kampus mitra Pertamina Foundation, IP terakhir minimal 3,00.",
+                    "timing": "2026: sampai 31 Mei"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "timing": null,
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": null,
+                    "timing": null
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "FGD (perangkingan)",
+                    "needs": null,
+                    "timing": null,
+                    "after": true
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KHS per semester",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Motivation letter",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Bukti organisasi dan prestasi",
+                    "detail": "Termasuk karya tulis bila ada.",
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Kompas TV: Sobat Bumi 2026 dibuka",
+                    "url": "https://www.kompas.tv/info-publik/666834/pendaftaran-beasiswa-pertamina-sobat-bumi-2026-dibuka-ini-kriteria-dan-berkas-yang-harus-disiapkan",
+                    "note": "Kriteria dan berkas 2026."
+                },
+                {
+                    "label": "Tirto: Sobat Bumi 2025",
+                    "url": "https://tirto.id/info-beasiswa-pertamina-sobat-bumi-2025-jadwal-daftar-kampus-hkCQ",
+                    "note": "Besaran UKT dan biaya hidup 2025."
+                },
+                {
+                    "label": "Industry.co.id: 680 penerima",
+                    "url": "https://www.industry.co.id/read/160336/pertamina-berikan-beasiswa-kepada-680-mahasiswa-di-23-provinsi",
+                    "note": "Kuota 680 mahasiswa di 23 provinsi."
+                }
+            ],
+            "qc": "Nominal dari siklus 2025; 2026 belum merinci angka."
+        },
+        {
+            "slug": "guru-rpl",
+            "names": [
+                "Beasiswa S1 dan D4 untuk Guru (RPL)"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Kemendikdasmen",
+                "estimated_quota": 150000,
+                "funding_type": "parsial",
+                "funding_summary": "Rp3 juta per semester, maksimal 4 semester, untuk guru aktif yang belum D4/S1 (skema RPL).",
+                "key_benefits": [
+                    "Bantuan Rp3 juta per semester",
+                    "Maksimal 4 semester",
+                    "Skema RPL (pengalaman mengajar diakui)"
+                ],
+                "usual_open_month": 8
+            },
+            "funding": {
+                "total_min": 12000000,
+                "precision": "exact",
+                "basis": "Rp3 juta x maksimal 4 semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan pendidikan",
+                        "amount": 3000000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.merahputih.com/post/read/150-ribu-guru-bakal-dapat-beasiswa-diberi-rp-3-juta-per-semester",
+                        "confirmations": 3
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar sebagai guru aktif",
+                    "needs": "Guru terdaftar di Dapodik yang belum/tidak sedang D4/S1.",
+                    "timing": "Sekitar Agustus 2026"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP dan Kartu Keluarga",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Bukti guru aktif (Dapodik)",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak menerima beasiswa lain",
+                    "detail": null,
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Metro TV: 150 ribu beasiswa guru",
+                    "url": "https://www.metrotvnews.com/read/NG9Czgpl-kemendikdasmen-sediakan-150-ribu-beasiswa-d4-dan-s1-untuk-guru",
+                    "note": "Kuota 2026."
+                },
+                {
+                    "label": "Merah Putih: Rp3 juta per semester",
+                    "url": "https://www.merahputih.com/post/read/150-ribu-guru-bakal-dapat-beasiswa-diberi-rp-3-juta-per-semester",
+                    "note": "Besaran bantuan."
+                },
+                {
+                    "label": "Detik: syarat skema RPL",
+                    "url": "https://www.detik.com/edu/sekolah/d-7900461/syarat-daftar-bantuan-pendidikan-lanjut-kuliah-d4-s1-untuk-guru-skema-rpl-catat",
+                    "note": "Syarat pendaftaran."
+                }
+            ],
+            "qc": "Besaran Rp3 juta/semester sama dengan 2025, dikonfirmasi 3 sumber."
+        },
+        {
+            "slug": "bca-finance-peduli",
+            "names": [
+                "Beasiswa BCA Peduli"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "PT BCA Finance (BCA Finance Peduli)",
+                "funding_type": "tunjangan",
+                "funding_summary": "Bantuan tunai Rp3,5 juta per semester untuk mahasiswa aktif S1/D4.",
+                "key_benefits": [
+                    "Rp3,5 juta per semester (tunai)"
+                ],
+                "usual_open_month": 5
+            },
+            "funding": {
+                "basis": "per semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan tunai",
+                        "amount": 3500000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.medcom.id/pendidikan/news-pendidikan/VNn7P4Ab-pendaftaran-beasiswa-bca-finance-peduli-2026-dibuka-ini-syarat-dan-link-daftarnya",
+                        "confirmations": 3
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online",
+                    "needs": "Mahasiswa aktif S1/D4 PTN/PTS, aktif organisasi, butuh dukungan ekonomi.",
+                    "timing": "2026: 16 Mei-21 Juni"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman",
+                    "needs": "Diumumkan lewat Instagram @mybcaf.",
+                    "timing": "2026: 6 Agustus"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Surat keterangan fakultas tidak menerima beasiswa lain",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Transkrip / KHS",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Bukti aktif organisasi",
+                    "detail": null,
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Medcom: BCA Finance Peduli 2026",
+                    "url": "https://www.medcom.id/pendidikan/news-pendidikan/VNn7P4Ab-pendaftaran-beasiswa-bca-finance-peduli-2026-dibuka-ini-syarat-dan-link-daftarnya",
+                    "note": "Syarat dan tautan daftar."
+                },
+                {
+                    "label": "Kompas TV: BCA Finance dibuka sampai 21 Juni",
+                    "url": "https://www.kompas.tv/info-publik/675348/pendaftaran-beasiswa-bca-finance-masih-dibuka-hingga-21-juni-cek-syarat-dan-cara-daftarnya",
+                    "note": "Jadwal 2026."
+                },
+                {
+                    "label": "Detik: BCA Finance Peduli 2025",
+                    "url": "https://www.detik.com/edu/beasiswa/d-7909018/beasiswa-bca-finance-peduli-2025-buat-mahasiswa-dana-rp-3-5-juta-per-semester",
+                    "note": "Rp3,5 juta per semester."
+                }
+            ],
+            "qc": "Nama baris \"BCA Peduli\"; program yang aktif bernama BCA Finance Peduli."
+        },
+        {
+            "slug": "osc-medcom",
+            "names": [
+                "Beasiswa OSC Medcom.id"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Medcom.id",
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah S1 gratis sampai lulus di PTS mitra (tanpa uang pangkal dan biaya semester).",
+                "key_benefits": [
+                    "Kuliah S1 gratis sampai lulus",
+                    "Tanpa uang pangkal",
+                    "Di kampus swasta mitra"
+                ],
+                "usual_open_month": 4
+            },
+            "funding": {
+                "basis": "sampai lulus S1",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah (uang pangkal + semester)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Ditanggung sampai lulus di PTS mitra. Pendaftaran berbayar Rp50 ribu.",
+                        "source_url": "https://www.metrotvnews.com/play/bzGCemZd-beasiswa-osc-2026-dibuka-lebih-awal-ini-syarat-dan-cara-daftarnya",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "tes",
+                    "title": "Tes online",
+                    "needs": null,
+                    "timing": null,
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Seleksi berkas",
+                    "needs": null,
+                    "timing": null
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes akhir",
+                    "needs": null,
+                    "timing": null,
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman awardee",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Metro TV: OSC 2026 dibuka",
+                    "url": "https://www.metrotvnews.com/play/bzGCemZd-beasiswa-osc-2026-dibuka-lebih-awal-ini-syarat-dan-cara-daftarnya",
+                    "note": "Syarat dan cara daftar."
+                },
+                {
+                    "label": "Metro TV: 116 peraih OSC 2026",
+                    "url": "https://www.metrotvnews.com/play/NxGCP7AR-osc-awards-2026-resmi-umumkan-116-peraih-beasiswa-dari-seluruh-indonesia",
+                    "note": "Hasil 2026."
+                }
+            ],
+            "qc": "Siklus 2026 sudah tutup (21 April-3 Juni). Ada biaya pendaftaran."
+        },
+        {
+            "slug": "hoshizora",
+            "names": [
+                "Beasiswa Mimpi Anak Negeri (Hoshizora)"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Hoshizora Foundation",
+                "funding_type": "tunjangan",
+                "funding_summary": "Bantuan biaya pendidikan bulanan untuk siswa SD kelas IV sampai SMA kelas X dari keluarga prasejahtera.",
+                "key_benefits": [
+                    "Bantuan biaya pendidikan bulanan",
+                    "Forum pengembangan kapasitas"
+                ],
+                "usual_open_month": 7
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Nominal tidak dipublikasikan.",
+                        "source_url": "https://indbeasiswa.com/?p=7683",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online",
+                    "needs": null,
+                    "timing": "2026: 6-19 Juli"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Indbeasiswa: Beasiswa Mimpi Anak Negeri",
+                    "url": "https://indbeasiswa.com/?p=7683",
+                    "note": "Syarat dan jadwal 2026."
+                },
+                {
+                    "label": "Achmad Nurhidayat: Hoshizora buka pendaftaran",
+                    "url": "https://achmadnurhidayat.id/hoshizora-foundation-buka-pendaftaran-beasiswa-mimpi-anak-negeri",
+                    "note": "Pengumuman 2026."
+                }
+            ],
+            "qc": "Nominal tidak dipublikasikan."
+        },
+        {
+            "slug": "stipendium-hungaricum",
+            "names": [
+                "Stipendium Hungaricum"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Pemerintah Hungaria (Tempus Public Foundation)",
+                "funding_type": "penuh",
+                "funding_summary": "Bebas tuition + stipend HUF 43.700/bulan + akomodasi + asuransi kesehatan.",
+                "key_benefits": [
+                    "Bebas tuition",
+                    "Stipend bulanan HUF 43.700 (S1)",
+                    "Asrama atau HUF 40.000/bulan untuk akomodasi",
+                    "Asuransi kesehatan"
+                ],
+                "usual_open_month": 11
+            },
+            "funding": {
+                "basis": "per bulan selama studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Bebas biaya kuliah.",
+                        "source_url": "https://stipendiumhungaricum.hu/apply/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Stipend bulanan (S1)",
+                        "amount": 43700,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "HUF",
+                        "note": null,
+                        "source_url": "https://stipendiumhungaricum.hu/news/application-is-on-for-the-2026-2027-stipendium-hungaricum-scholarship/",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Bantuan akomodasi",
+                        "amount": 40000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "HUF",
+                        "note": "Atau tempat di asrama.",
+                        "source_url": "https://stipendiumhungaricum.hu/news/application-is-on-for-the-2026-2027-stipendium-hungaricum-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di portal Stipendium Hungaricum",
+                    "needs": "Pilih program dan kampus, unggah berkas.",
+                    "timing": "Batas umumnya 15 Januari"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Nominasi oleh Kemdiktisaintek",
+                    "needs": "Indonesia mengirim nominasi lewat Kemdiktisaintek.",
+                    "timing": null,
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi oleh kampus tujuan",
+                    "needs": null,
+                    "timing": null,
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Tawaran Beasiswa Stipendium Hungaricum 2026/2027 (Kemdiktisaintek)",
+                    "url": "https://www.dikti.go.id/api/file/humas-production/2025/10/3915-Tawaran-Beasiswa-Stipendium-Hungaricum-Tahun-2026-2027.pdf",
+                    "kind": "pengumuman"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Stipendium Hungaricum: cara daftar",
+                    "url": "https://stipendiumhungaricum.hu/apply/",
+                    "note": "Halaman penyelenggara."
+                },
+                {
+                    "label": "Stipendium Hungaricum: pendaftaran 2026/2027",
+                    "url": "https://stipendiumhungaricum.hu/news/application-is-on-for-the-2026-2027-stipendium-hungaricum-scholarship/",
+                    "note": "Besaran stipend dan akomodasi."
+                },
+                {
+                    "label": "Detik: beasiswa S1-S3 di Hongaria",
+                    "url": "https://www.detik.com/edu/beasiswa/d-8180836/beasiswa-s1-s3-2026-di-hongaria-ada-asrama-dan-bantuan-biaya-hidup",
+                    "note": "Ringkasan benefit."
+                }
+            ],
+            "qc": "Batas 2027/28 diperkirakan 15 Januari 2027 tetapi belum resmi, jadi tanggal tidak dipasang."
+        },
+        {
+            "slug": "indonesia-maju",
+            "names": [
+                "Beasiswa Indonesia Maju"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "rendah",
+            "fields": {
+                "institution": "Puspresnas Kemendikdasmen",
+                "funding_summary": "Untuk peraih prestasi: jalur bergelar S1/S2 DN/LN dan jalur persiapan S1 luar negeri.",
+                "key_benefits": [
+                    "Jalur bergelar S1/S2 dalam dan luar negeri",
+                    "Jalur non-gelar persiapan S1 luar negeri"
+                ]
+            },
+            "funding": {
+                "items": [
+                    {
+                        "label": "Pendanaan studi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Rincian 2026 belum diumumkan.",
+                        "source_url": "https://dealls.com/pengembangan-karir/beasiswa-indonesia-maju",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Dealls: Beasiswa Indonesia Maju",
+                    "url": "https://dealls.com/pengembangan-karir/beasiswa-indonesia-maju",
+                    "note": "Gambaran program."
+                }
+            ],
+            "qc": "Data 2026 sedikit; kepercayaan rendah."
+        },
+        {
+            "slug": "mdj",
+            "names": [
+                "Bantuan Biaya Pendidikan Masa Depan Jakarta (MDJ)"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "BAZNAS (BAZIS) DKI Jakarta",
+                "sktm_require": true,
+                "min_semester": 1,
+                "max_semester": 7,
+                "estimated_quota": 3600,
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan UKT untuk mahasiswa D3-S1 ber-KTP DKI dari keluarga prasejahtera. Kuota 3.600.",
+                "key_benefits": [
+                    "Bantuan UKT"
+                ],
+                "requirement_tags": [
+                    "sktm"
+                ],
+                "usual_open_month": 11
+            },
+            "funding": {
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Bantuan UKT",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak tercantum di sumber.",
+                        "source_url": "https://pojoksatu.id/edugov/beasiswa-masa-depan-jakarta-baznas-2027-dibuka-16-november-mahasiswa-d3-hingga-s1-bisa-daftar",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "dates": {
+                "opening_date": "2026-11-16",
+                "closing_date": "2026-12-06"
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + unggah berkas",
+                    "needs": "Daftar di portal MDJ BAZNAS BAZIS DKI.",
+                    "timing": "Siklus 2027: 16 November-6 Desember 2026"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "timing": "7-13 Desember 2026",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dan akad penerima",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [
+                {
+                    "name": "SKTM",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "KTP DKI Jakarta",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak menerima beasiswa lain",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Akad calon penerima",
+                    "detail": null,
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Pojok Satu: MDJ 2027 dibuka 16 November",
+                    "url": "https://pojoksatu.id/edugov/beasiswa-masa-depan-jakarta-baznas-2027-dibuka-16-november-mahasiswa-d3-hingga-s1-bisa-daftar",
+                    "note": "Jadwal siklus 2027."
+                },
+                {
+                    "label": "Gebrak: kuota 3.600",
+                    "url": "https://www.gebrak.id/?p=62983",
+                    "note": "Kuota."
+                },
+                {
+                    "label": "Indbeasiswa: MDJ",
+                    "url": "https://indbeasiswa.com/?p=3753",
+                    "note": "Berkas siklus sebelumnya."
+                }
+            ],
+            "qc": "Nominal UKT tidak tercantum."
+        },
+        {
+            "slug": "rusia",
+            "names": [
+                "Beasiswa Pemerintah Rusia (kuota)"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Pemerintah Rusia (Kementerian Sains dan Pendidikan Tinggi)",
+                "estimated_quota": 300,
+                "funding_type": "parsial",
+                "funding_summary": "Bebas tuition + tunjangan bulanan. Biaya hidup, tiket, asuransi, asrama ditanggung sendiri.",
+                "key_benefits": [
+                    "Bebas tuition penuh",
+                    "Tunjangan bulanan (stipend)",
+                    "Asrama murah (bayar sendiri)"
+                ],
+                "requirement_tags": [
+                    "portofolio"
+                ],
+                "usual_open_month": 11
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Bebas penuh.",
+                        "source_url": "https://rri.co.id/en/international/1840991/russia-opens-300-scholarships-for-indonesian-students-2026-2027",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Tunjangan bulanan (stipend)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://rri.co.id/en/international/1840991/russia-opens-300-scholarships-for-indonesian-students-2026-2027",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tidak termasuk",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Biaya hidup, tiket, asuransi, dan asrama dibayar sendiri.",
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di education-in-russia.com",
+                    "needs": "Siklus 2027/28 dibuka 15 November 2026.",
+                    "timing": null
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi portofolio, ujian masuk, atau Olimpiade Open Doors",
+                    "needs": null,
+                    "timing": null,
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "RRI: Rusia buka 300 beasiswa",
+                    "url": "https://rri.co.id/en/international/1840991/russia-opens-300-scholarships-for-indonesian-students-2026-2027",
+                    "note": "Kuota 2026/27."
+                },
+                {
+                    "label": "Republika: kuota kuliah gratis Rusia",
+                    "url": "https://news.republika.co.id/berita/tgip6c522/rusia-sediakan-kuota-kuliah-gratis-ratusan-mahasiswa-indonesia-manfaatkan-kesempatan",
+                    "note": "Komponen beasiswa."
+                },
+                {
+                    "label": "Pojok Satu: dibuka 15 November",
+                    "url": "https://pojoksatu.id/edugov/beasiswa-pemerintah-rusia-2027-dibuka-15-november-s1-hingga-s3-gratis-kuliah-ini-fasilitasnya",
+                    "note": "Pembukaan siklus 2027/28."
+                }
+            ],
+            "qc": "Tanggal tutup siklus 2027/28 belum diumumkan."
+        },
+        {
+            "slug": "adaro",
+            "names": [
+                "Beasiswa PT Adaro Indonesia"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "PT Adaro Indonesia (lewat kampus mitra)",
+                "min_semester": 3,
+                "max_semester": 7,
+                "minimum_value": 3.0,
+                "funding_type": "tunjangan",
+                "funding_summary": "Rp800 ribu per bulan (dibayar per 3 bulan) selama 12 bulan, lewat kampus mitra (data 2024-25).",
+                "key_benefits": [
+                    "Rp800 ribu per bulan",
+                    "Disalurkan lewat kampus mitra"
+                ],
+                "usual_open_month": 4
+            },
+            "funding": {
+                "total_min": 9600000,
+                "precision": "exact",
+                "basis": "Rp800 ribu x 12 bulan (Agu 2024-Jul 2025)",
+                "year": 2024,
+                "items": [
+                    {
+                        "label": "Bantuan bulanan",
+                        "amount": 800000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Dibayar per 3 bulan.",
+                        "source_url": "https://www.ipb.ac.id/?p=78292",
+                        "confirmations": 2
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar lewat Ditmawa kampus mitra",
+                    "needs": "Hanya kampus dan jurusan tertentu (teknik, MIPA, pertanian, dll).",
+                    "timing": "Contoh IPB 2024: 4 April-12 Mei"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "IPB: Beasiswa Adaro",
+                    "url": "https://www.ipb.ac.id/?p=78292",
+                    "note": "Besaran dan jadwal 2024."
+                },
+                {
+                    "label": "Himatika UGM: Beasiswa Adaro",
+                    "url": "https://himatika.fmipa.ugm.ac.id/?p=4506",
+                    "note": "Syarat semester dan IPK."
+                },
+                {
+                    "label": "Antara Kalsel: Adaro beasiswa S1",
+                    "url": "https://kalsel.antaranews.com/berita/430707/adaro-bagikan-beasiswa-s1-sejak-2016",
+                    "note": "Latar program."
+                }
+            ],
+            "qc": "Nominal dari periode 2024-25."
+        },
+        {
+            "slug": "asean-undergraduate",
+            "names": [
+                "Asean Undergraduate Scholarship"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Universitas di Singapura (NUS, NTU, SMU, SUTD, SIT)",
+                "funding_type": "penuh",
+                "funding_summary": "Subsidi tuition + S$5.800/tahun biaya hidup + S$3.000/tahun akomodasi + laptop S$1.750.",
+                "key_benefits": [
+                    "Subsidi tuition (MOE Tuition Grant, ikatan kerja 3 tahun di Singapura)",
+                    "Biaya hidup S$5.800 per tahun",
+                    "Akomodasi S$3.000 per tahun",
+                    "Laptop S$1.750 sekali"
+                ]
+            },
+            "funding": {
+                "total_min": 110000000,
+                "precision": "around",
+                "basis": "tunai per tahun (S$8.800, kurs sekitar Rp12.500)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya hidup",
+                        "amount": 5800,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "SGD",
+                        "note": null,
+                        "source_url": "https://ntu.edu.sg/admissions/undergraduate/scholarships/asean-scholarship",
+                        "confirmations": 3
+                    },
+                    {
+                        "label": "Akomodasi",
+                        "amount": 3000,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "SGD",
+                        "note": null,
+                        "source_url": "https://ntu.edu.sg/admissions/undergraduate/scholarships/asean-scholarship",
+                        "confirmations": 3
+                    },
+                    {
+                        "label": "Laptop",
+                        "amount": 1750,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "SGD",
+                        "note": null,
+                        "source_url": "https://ntu.edu.sg/admissions/undergraduate/scholarships/asean-scholarship",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Subsidi tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Lewat MOE Tuition Grant: ikatan kerja 3 tahun di Singapura.",
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar kuliah ke universitas Singapura",
+                    "needs": "Kamu otomatis dipertimbangkan saat mendaftar kuliah; tidak ada formulir beasiswa terpisah.",
+                    "timing": null
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Syarat & ketentuan ASEAN Undergraduate Scholarship (NTU)",
+                    "url": "https://www3.ntu.edu.sg/oad2/pdfs/TnC_ASEAN.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "NTU: ASEAN Undergraduate Scholarship",
+                    "url": "https://ntu.edu.sg/admissions/undergraduate/scholarships/asean-scholarship",
+                    "note": "Besaran 2026."
+                },
+                {
+                    "label": "SMU: ASEAN Undergraduate Scholarship",
+                    "url": "https://admissions.smu.edu.sg/financial-aid/asean-undergraduate-scholarship",
+                    "note": "Benefit dan syarat."
+                },
+                {
+                    "label": "SIT: ASEAN Undergraduate Scholarship",
+                    "url": "https://singaporetech.edu.sg/admissions/scholarships/asean-undergraduate-scholarship-aus",
+                    "note": "Benefit dan syarat."
+                }
+            ],
+            "qc": "Konversi rupiah perkiraan; nilai resmi dalam S$."
+        },
+        {
+            "slug": "glow-and-lovely",
+            "names": [
+                "Beasiswa Glow and Lovely"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "gender": "perempuan",
+                "institution": "Glow & Lovely + Hoshizora Foundation",
+                "funding_type": "parsial",
+                "funding_summary": "Khusus perempuan: reguler sekitar Rp17,5 juta untuk 4 tahun + laptop; parsial Rp10 juta (data 2025).",
+                "key_benefits": [
+                    "Reguler: sekitar Rp17,5 juta selama 4 tahun + laptop",
+                    "Parsial: Rp10 juta untuk 1 tahun",
+                    "Khusus perempuan"
+                ],
+                "usual_open_month": 5
+            },
+            "funding": {
+                "total_min": 17500000,
+                "precision": "around",
+                "basis": "jalur reguler, selama 4 tahun (data 2025)",
+                "year": 2025,
+                "items": [
+                    {
+                        "label": "Jalur reguler (lulusan SMA/SMK/MA)",
+                        "amount": 17500000,
+                        "amount_max": null,
+                        "unit": "total",
+                        "currency": "IDR",
+                        "note": "Selama 4 tahun + laptop.",
+                        "source_url": "https://indbeasiswa.com/beasiswa-glow-and-lovely/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Jalur parsial (mahasiswi)",
+                        "amount": 10000000,
+                        "amount_max": null,
+                        "unit": "total",
+                        "currency": "IDR",
+                        "note": "Untuk 1 tahun.",
+                        "source_url": "https://indbeasiswa.com/beasiswa-glow-and-lovely/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di kelasberbagicerah.com",
+                    "needs": "Khusus perempuan; ceritakan rencana kontribusi sosialmu.",
+                    "timing": "2026: sampai 15 Juli (diperpanjang)"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Indbeasiswa: Glow & Lovely",
+                    "url": "https://indbeasiswa.com/beasiswa-glow-and-lovely/",
+                    "note": "Besaran dan syarat."
+                },
+                {
+                    "label": "Himatika UGM: info Glow & Lovely 2025",
+                    "url": "https://himatika.fmipa.ugm.ac.id/2025/03/21/info-beasiswa-glow-and-lovely",
+                    "note": "Syarat 2025."
+                },
+                {
+                    "label": "Times Indonesia: 100 penerima",
+                    "url": "https://timesindonesia.co.id/indonesia-positif/566233/glow--lovely-genjot-akses-pendidikan-100-perempuan-muda-terima-beasiswa-reguler-dan-parsial-di-tahun-ke9",
+                    "note": "Jumlah penerima reguler dan parsial."
+                }
+            ],
+            "qc": "Nominal dari 2025."
+        },
+        {
+            "slug": "turkiye-burslari",
+            "names": [
+                "Türkiye Bursları"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "YTB (Pemerintah Turki)",
+                "maximum_age": 20,
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Tuition + stipend bulanan + asrama + asuransi + kursus bahasa Turki 1 tahun + tiket sekali.",
+                "key_benefits": [
+                    "Tuition penuh",
+                    "Stipend bulanan",
+                    "Asrama dan asuransi kesehatan",
+                    "Kursus bahasa Turki 1 tahun",
+                    "Tiket pulang-pergi sekali"
+                ],
+                "requirement_tags": [
+                    "wawancara"
+                ],
+                "usual_open_month": 1
+            },
+            "funding": {
+                "basis": "selama studi",
+                "items": [
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.uni2study.com/articles/turkiye-burslari-dates-stipend",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Stipend bulanan (S1)",
+                        "amount": 6500,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TRY",
+                        "note": "Angka berbeda antar sumber; cek pengumuman resmi.",
+                        "source_url": "https://www.uni2study.com/articles/turkiye-burslari-dates-stipend",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asrama, asuransi, kursus bahasa Turki, tiket sekali",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di turkiyeburslari.gov.tr",
+                    "needs": "Usia S1 di bawah 21 tahun.",
+                    "timing": "Biasanya 10 Januari-20 Februari"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi berkas",
+                    "needs": null,
+                    "timing": null,
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": null,
+                    "timing": null
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Uni2Study: jadwal dan stipend",
+                    "url": "https://www.uni2study.com/articles/turkiye-burslari-dates-stipend",
+                    "note": "Jadwal dan besaran stipend."
+                },
+                {
+                    "label": "Scholarships Central: Türkiye Bursları",
+                    "url": "https://www.scholarshipscentral.com/blog/turkiye-burslari-scholarship",
+                    "note": "Benefit."
+                },
+                {
+                    "label": "UPC: panggilan 2026",
+                    "url": "https://www.upc.edu/sri/en/news/2026-turkiye-scholarships-call-now-open",
+                    "note": "Jadwal 2026."
+                }
+            ],
+            "qc": "Besaran stipend berbeda antar sumber, ditandai."
+        },
+        {
+            "slug": "santri-baznas",
+            "names": [
+                "Beasiswa Santri BAZNAS"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "BAZNAS RI",
+                "estimated_quota": 2500,
+                "funding_summary": "Bantuan biaya kuliah + pembinaan masuk kuliah untuk santri dhuafa berprestasi. Target 2.500 santri.",
+                "key_benefits": [
+                    "Bantuan biaya kuliah",
+                    "Pembinaan masuk perguruan tinggi"
+                ],
+                "usual_open_month": 9,
+                "school_grades": [
+                    12
+                ],
+                "special_groups": [
+                    "santri"
+                ]
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Nominal tidak dirinci.",
+                        "source_url": "https://www.nu.or.id/nasional/baznas-luncurkan-beasiswa-santri-target-2-500-orang-menuju-perguruan-tinggi-Lj1Qv",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar kolektif lewat pesantren",
+                    "needs": "Pesantren mendaftarkan santri kelas 12 (2024: maksimal 30 santri per pesantren).",
+                    "timing": "2026: 1-14 September"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "NU Online: BAZNAS luncurkan Beasiswa Santri",
+                    "url": "https://www.nu.or.id/nasional/baznas-luncurkan-beasiswa-santri-target-2-500-orang-menuju-perguruan-tinggi-Lj1Qv",
+                    "note": "Target 2.500 santri."
+                },
+                {
+                    "label": "RCTI+: Beasiswa Santri BAZNAS 2026",
+                    "url": "https://www.rctiplus.com/news/detail/gaya-hidup/5462158/beasiswa-santri-baznas-2026-dibuka--cek-syarat-dan-cara-pendaftaran",
+                    "note": "Syarat dan cara daftar."
+                }
+            ],
+            "qc": "Baris ini duplikat tersembunyi; data dipasang di baris ini."
+        },
+        {
+            "slug": "cimb-niaga",
+            "names": [
+                "Beasiswa CIMB Niaga Scholarship"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "CIMB Niaga (Kejar Mimpi)",
+                "min_semester": 5,
+                "max_semester": 5,
+                "minimum_value": 3.25,
+                "estimated_quota": 50,
+                "funding_type": "parsial",
+                "funding_summary": "Biaya kuliah 4 semester + biaya skripsi + pengembangan diri untuk mahasiswa semester 5.",
+                "key_benefits": [
+                    "Biaya kuliah/operasional pendidikan 4 semester",
+                    "Biaya skripsi",
+                    "Program pengembangan diri"
+                ],
+                "requirement_tags": [
+                    "prestasi"
+                ],
+                "usual_open_month": 7
+            },
+            "funding": {
+                "basis": "4 semester + skripsi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah / operasional pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "4 semester.",
+                        "source_url": "https://www.cimbniaga.co.id/id/kejar-mimpi/beasiswa-cimb-niaga",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya skripsi dan pengembangan diri",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.cimbniaga.co.id/id/kejar-mimpi/beasiswa-cimb-niaga",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online",
+                    "needs": "Mahasiswa aktif semester 5 S1/D4, IPK minimal 3,25, aktif organisasi.",
+                    "timing": "2026: sampai sekitar 18-25 Agustus"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Penganugerahan penerima",
+                    "needs": null,
+                    "timing": "4 November 2026"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Transkrip / KHS",
+                    "detail": "IPK minimal 3,25.",
+                    "required": true
+                },
+                {
+                    "name": "Bukti prestasi dan organisasi",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Surat pernyataan tidak terikat ikatan dinas",
+                    "detail": null,
+                    "required": true
+                }
+            ],
+            "files": [
+                {
+                    "title": "Informasi program beasiswa CIMB Niaga 2025",
+                    "url": "https://www.cimbniaga.co.id/content/dam/cimb/kejar-mimpi/Informasi-program-beasiswa-2025.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "CIMB Niaga: Beasiswa Kejar Mimpi",
+                    "url": "https://www.cimbniaga.co.id/id/kejar-mimpi/beasiswa-cimb-niaga",
+                    "note": "Halaman penyelenggara."
+                },
+                {
+                    "label": "Detik: CIMB Niaga 2025",
+                    "url": "https://www.detik.com/edu/beasiswa/d-8051036/beasiswa-cimb-niaga-2025-resmi-dibuka-mahasiswa-dapat-bantuan-ukt-plus-skripsi",
+                    "note": "Bantuan UKT + skripsi."
+                },
+                {
+                    "label": "Warta Ekonomi: 50 penerima 2025",
+                    "url": "https://wartaekonomi.co.id/read588993/cimb-niaga-umumkan-50-penerima-beasiswa-2025",
+                    "note": "Jumlah penerima."
+                }
+            ],
+            "qc": "Batas 2026 berbeda tipis antar sumber (18 vs 25 Agustus)."
+        },
+        {
+            "slug": "paragon",
+            "names": [
+                "Beasiswa Paragon"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "ParagonCorp (PSP Excellence & PSP Elevate)",
+                "min_semester": 1,
+                "max_semester": 1,
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan UKT sampai Rp7 juta per semester + pengembangan diri untuk mahasiswa baru.",
+                "key_benefits": [
+                    "Bantuan UKT sampai Rp7 juta per semester",
+                    "Pengembangan diri dan kepemimpinan",
+                    "Jaringan alumni"
+                ],
+                "usual_open_month": 8
+            },
+            "funding": {
+                "basis": "per semester sampai lulus",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan UKT (maksimal)",
+                        "amount": 7000000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "2024: Rp6,25 juta per semester.",
+                        "source_url": "https://www.qoo10.co.id/news/544114/beasiswa-paragoncorp-2026-ukt-hingga-rp7-juta/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online",
+                    "needs": "Mahasiswa baru semester 1. Jalur Excellence (S1) atau Elevate.",
+                    "timing": "2026: 10 Agustus-10 September"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman",
+                    "needs": null,
+                    "timing": "November 2026"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Industry.co.id: dua jalur PSP 2026",
+                    "url": "https://www.industry.co.id/read/154636/ini-dua-jalur-beasiswa-paragoncorp-scholarship-program-2026-bagi-generasi-muda",
+                    "note": "Jalur Excellence dan Elevate."
+                },
+                {
+                    "label": "Qoo10 News: UKT hingga Rp7 juta",
+                    "url": "https://www.qoo10.co.id/news/544114/beasiswa-paragoncorp-2026-ukt-hingga-rp7-juta/",
+                    "note": "Besaran 2026."
+                },
+                {
+                    "label": "Detik: Paragon 2024",
+                    "url": "https://www.detik.com/edu/beasiswa/d-7420493/beasiswa-paragon-2024-dibuka-mahasiswa-bisa-dapat-rp-6-juta-sampai-lulus",
+                    "note": "Besaran 2024 sebagai pembanding."
+                }
+            ],
+            "qc": "Rp7 juta dari satu sumber 2026; 2024 Rp6,25 juta."
+        },
+        {
+            "slug": "dataprint",
+            "names": [
+                "Beasiswa DataPrint"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "DataPrint",
+                "funding_type": "tunjangan",
+                "funding_summary": "Rp500 ribu sekali untuk 15 penerima per periode, 4 periode per tahun.",
+                "key_benefits": [
+                    "Rp500 ribu tunai"
+                ],
+                "requirement_tags": [
+                    "esai"
+                ]
+            },
+            "funding": {
+                "total_min": 500000,
+                "precision": "exact",
+                "basis": "sekali, per periode",
+                "items": [
+                    {
+                        "label": "Bantuan tunai",
+                        "amount": 500000,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://indbeasiswa.com/beasiswa-dataprint/",
+                        "confirmations": 2
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + kirim video esai",
+                    "needs": "Penilaian: video esai, prestasi, keaktifan.",
+                    "timing": "4 periode per tahun"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman per periode",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Video esai",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Bukti prestasi / keaktifan",
+                    "detail": null,
+                    "required": false
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Indbeasiswa: Beasiswa DataPrint",
+                    "url": "https://indbeasiswa.com/beasiswa-dataprint/",
+                    "note": "Syarat dan besaran."
+                },
+                {
+                    "label": "Pojok Satu: DataPrint periode 2",
+                    "url": "https://pojoksatu.id/edugov/beasiswa-dataprint-2025-periode-2-masih-dibuka-cek-syarat-dan-jadwalnya",
+                    "note": "Jadwal periode."
+                }
+            ],
+            "qc": "Penerima periode sebelumnya tidak boleh daftar lagi."
+        },
+        {
+            "slug": "cimb-asean",
+            "names": [
+                "CIMB ASEAN Scholarship"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "CIMB Group",
+                "maximum_age": 23,
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Semua biaya akademik + living allowance + subsidi tiket dan visa. Ikatan kerja di CIMB maks 5 tahun.",
+                "key_benefits": [
+                    "Semua biaya akademik",
+                    "Living allowance",
+                    "Subsidi tiket dan visa"
+                ],
+                "requirement_tags": [
+                    "wawancara"
+                ],
+                "usual_open_month": 4
+            },
+            "funding": {
+                "basis": "selama studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya akademik (pendaftaran, ujian, tuition)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.cimb.com/en/careers/students/cimb-asean-scholarship.html",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Living allowance",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://www.cimb.com/en/careers/students/cimb-asean-scholarship.html",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Subsidi tiket dan visa",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": null,
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Ikatan kerja",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Bekerja di CIMB maksimal 5 tahun.",
+                        "source_url": null,
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online + offer letter S1",
+                    "needs": "Usia maksimal 23, sudah punya offer dari universitas bereputasi.",
+                    "timing": "2026: sekitar April"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Screening",
+                    "needs": null,
+                    "timing": null,
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Online assessment",
+                    "needs": null,
+                    "timing": null,
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Assessment centre",
+                    "needs": null,
+                    "timing": null,
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara manajemen senior",
+                    "needs": null,
+                    "timing": null
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Offer letter S1",
+                    "detail": null,
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "CIMB: CIMB ASEAN Scholarship",
+                    "url": "https://www.cimb.com/en/careers/students/cimb-asean-scholarship.html",
+                    "note": "Halaman penyelenggara."
+                },
+                {
+                    "label": "UniEnrol: CIMB ASEAN Scholarship",
+                    "url": "https://unienrol.com/scholarships/external/international/detail/cimb-asean-scholarship",
+                    "note": "Benefit dan tahapan."
+                },
+                {
+                    "label": "Portal BPSDM Jambi: CIMB ASEAN 2026",
+                    "url": "https://portalbpsdm.jambiprov.go.id/artikel/pekerjaan-pendidikan/beasiswa-cimb-asean-scholarship-2026-syarat-cara-mendaftar-dan-jadwal/",
+                    "note": "Jadwal 2026."
+                }
+            ],
+            "qc": "Laptop/buku hanya disebut sumber Indonesia, tidak dipasang."
+        },
+        {
+            "slug": "danish-government",
+            "names": [
+                "Danish Government Scholarship"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Universitas di Denmark",
+                "funding_type": "parsial",
+                "funding_summary": "Bebas tuition penuh atau sebagian; sebagian kampus menambah tunjangan hidup. Otomatis saat daftar kuliah.",
+                "key_benefits": [
+                    "Bebas tuition penuh atau sebagian",
+                    "Tunjangan hidup (sebagian kampus)"
+                ]
+            },
+            "funding": {
+                "items": [
+                    {
+                        "label": "Tuition",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Bebas penuh atau sebagian, tergantung kampus.",
+                        "source_url": "https://studyindenmark.dk/study-options/scholarships",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Hanya di sebagian kampus; visa tetap butuh bukti dana sendiri.",
+                        "source_url": "https://www.sdu.dk/en/uddannelse/bachelor/bachelor-admission/scholarships-grants",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar kuliah ke universitas Denmark",
+                    "needs": "Untuk S1 hanya program tertentu; dipertimbangkan otomatis tanpa formulir terpisah.",
+                    "timing": null
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Study in Denmark: scholarships",
+                    "url": "https://studyindenmark.dk/study-options/scholarships",
+                    "note": "Aturan umum."
+                },
+                {
+                    "label": "SDU: scholarships S1",
+                    "url": "https://www.sdu.dk/en/uddannelse/bachelor/bachelor-admission/scholarships-grants",
+                    "note": "Contoh kampus."
+                }
+            ],
+            "qc": "Besaran beda tiap kampus."
+        },
+        {
+            "slug": "pemuda-tangguh-surabaya",
+            "names": [
+                "Beasiswa Pemuda Tangguh Surabaya, kategori mahasiswa (regional)"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Pemkot Surabaya",
+                "minimum_value": 3.0,
+                "funding_type": "parsial",
+                "funding_summary": "UKT Rp2,5 juta per semester + uang saku Rp300-350 ribu per bulan untuk mahasiswa ber-KTP Surabaya.",
+                "key_benefits": [
+                    "UKT Rp2,5 juta per semester",
+                    "Uang saku Rp300-350 ribu per bulan (maks 5x per semester)"
+                ],
+                "usual_open_month": 4
+            },
+            "funding": {
+                "basis": "per semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "UKT",
+                        "amount": 2500000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://koran-jakarta.com/2026-04-15/perhatian-anda-ber-ktp-surabaya-pendaftaran-beasiswa-tangguh-dibuka-pemkot-ini-tanggal-dan-syaratnya",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Uang saku",
+                        "amount": 300000,
+                        "amount_max": 350000,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Maksimal 5x per semester; sumber berbeda Rp300/350 ribu.",
+                        "source_url": "https://timesindonesia.co.id/pendidikan/598087/skema-baru-beasiswa-pemuda-tangguh-surabaya-dana-disalurkan-lewat-sekolah-dan-kuota-ditambah",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di besmart.surabaya.go.id",
+                    "needs": "KTP Surabaya, mahasiswa aktif PTN/PTS mitra Pemkot, belum menikah.",
+                    "timing": "2026 gelombang April: 13-24 April"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP Surabaya",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Bukti mahasiswa aktif",
+                    "detail": null,
+                    "required": true
+                },
+                {
+                    "name": "Transkrip",
+                    "detail": "IPK minimal 3,00.",
+                    "required": true
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Koran Jakarta: pendaftaran dibuka",
+                    "url": "https://koran-jakarta.com/2026-04-15/perhatian-anda-ber-ktp-surabaya-pendaftaran-beasiswa-tangguh-dibuka-pemkot-ini-tanggal-dan-syaratnya",
+                    "note": "Tanggal dan syarat 2026."
+                },
+                {
+                    "label": "Times Indonesia: skema baru",
+                    "url": "https://timesindonesia.co.id/pendidikan/598087/skema-baru-beasiswa-pemuda-tangguh-surabaya-dana-disalurkan-lewat-sekolah-dan-kuota-ditambah",
+                    "note": "Uang saku dan skema penyaluran."
+                },
+                {
+                    "label": "Detik: kuota dan uang ditambah",
+                    "url": "https://www.detik.com/edu/beasiswa/d-8140199/kabar-baik-kuota-dan-uang-beasiswa-pemuda-tangguh-2026-bakal-ditambah",
+                    "note": "Perubahan 2026."
+                }
+            ],
+            "qc": "Uang saku berbeda antar sumber, ditulis rentang."
+        },
+        {
+            "slug": "chinese-government",
+            "names": [
+                "Chinese Government Scholarship (China-Indonesia)"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Pemerintah Tiongkok (CSC) lewat Kedubes RRT Jakarta",
+                "estimated_quota": 20,
+                "funding_type": "penuh",
+                "funding_summary": "Tuition + asrama + asuransi + stipend RMB 2.500/bulan (S1). Wajib tes CSCA.",
+                "key_benefits": [
+                    "Tuition penuh",
+                    "Asrama",
+                    "Asuransi kesehatan",
+                    "Stipend RMB 2.500 per bulan (S1)"
+                ]
+            },
+            "funding": {
+                "basis": "per bulan selama studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Stipend bulanan (S1)",
+                        "amount": 2500,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "CNY",
+                        "note": null,
+                        "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                        "confirmations": 2
+                    },
+                    {
+                        "label": "Tuition, asrama, asuransi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "dates": {
+                "opening_date": "2026-10-27",
+                "closing_date": "2027-02-14"
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di campuschina.org",
+                    "needs": "Pakai kode agensi Indonesia 3602. Siapkan skor tes CSCA (wajib untuk S1).",
+                    "timing": "27 Oktober 2026-14 Februari 2027"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Review oleh Kedubes",
+                    "needs": null,
+                    "timing": "15 Februari-1 Maret 2027",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Hasil seleksi",
+                    "needs": null,
+                    "timing": "Juli-Agustus 2027"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Skor tes CSCA",
+                    "detail": "Wajib untuk pelamar S1.",
+                    "required": true
+                }
+            ],
+            "files": [
+                {
+                    "title": "Pengumuman Kedubes RRT: CGS 2027/2028",
+                    "url": "https://id.china-embassy.gov.cn/whjy/Study_China/202610/P020261027634896536750.pdf",
+                    "kind": "pengumuman"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Kedubes RRT: Chinese Government Scholarship 2027/28",
+                    "url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "note": "Jadwal, kuota, dan benefit."
+                },
+                {
+                    "label": "Dealls: Chinese Government Scholarship",
+                    "url": "https://dealls.com/pengembangan-karir/chinese-government-schorlarship",
+                    "note": "Ringkasan."
+                }
+            ],
+            "qc": "Langsung dari pengumuman kedutaan."
+        },
+        {
+            "slug": "bpi",
+            "names": [
+                "Beasiswa Pendidikan Indonesia"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Kemendikdasmen + LPDP",
+                "funding_summary": "2026 jenjang D4/S1 hanya jalur GTK: calon guru (maks 8 semester) dan guru RPL (maks 4 semester).",
+                "key_benefits": [
+                    "Calon guru: maksimal 8 semester",
+                    "Guru RPL: maksimal 4 semester"
+                ],
+                "usual_open_month": 8
+            },
+            "funding": {
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Komponen pendanaan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Ditetapkan LPDP.",
+                        "source_url": "https://www.medcom.id/pendidikan/news-pendidikan/aNr1AZWK-bpi-gtk-2026-segera-dibuka-beasiswa-d4-s1-kemendikdasmen-untuk-guru-dan-calon-guru-cek-syaratnya",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online (jalur GTK)",
+                    "needs": "Calon guru: belum/tidak sedang D4/S1, tidak menerima beasiswa lain.",
+                    "timing": "2026: 7-15 Agustus"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Medcom: BPI GTK 2026",
+                    "url": "https://www.medcom.id/pendidikan/news-pendidikan/aNr1AZWK-bpi-gtk-2026-segera-dibuka-beasiswa-d4-s1-kemendikdasmen-untuk-guru-dan-calon-guru-cek-syaratnya",
+                    "note": "Jalur dan syarat 2026."
+                },
+                {
+                    "label": "GNFI: BPI 2026 dibuka",
+                    "url": "https://www.goodnewsfromindonesia.id/short/beasiswa-pendidikan-indonesia-2026-resmi-dibuka-tenaga-pendidik-ayo-daftar",
+                    "note": "Jadwal 2026."
+                }
+            ],
+            "qc": "Jalur S1 umum BPI 2026 lewat Talenta Indonesia dan Indonesia Maju."
         }
     ]
 }

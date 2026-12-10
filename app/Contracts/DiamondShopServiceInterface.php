@@ -14,16 +14,18 @@ use Illuminate\Validation\ValidationException;
 interface DiamondShopServiceInterface
 {
     /**
-     * Items for sale.
+     * Items for sale. Limited items (shop_stocks, keputusan Farhan 2026-12-09) carry their seats left, batch label,
+     * event and closing time; a closed, sold-out or past-closing item is locked.
      *
-     * @return list<array{key: string, title: string, description: string, cost: int, type: string, icon: string, locked: bool}>
+     * @return list<array{key: string, title: string, description: string, cost: int, type: string, icon: string, locked: bool, stock: int|null, label: string|null, event_url: string|null, sold_out: bool}>
      */
     public function items(): array;
 
     /**
-     * Buy one item: spend the Diamond and apply it (AI bonus now, or a request for the team).
+     * Buy one item: spend the Diamond and apply it (AI bonus now, or a request for the team). A limited item takes one
+     * seat under the shop_stocks row lock and, when it belongs to an event, registers the mentee for it.
      *
-     * @throws ValidationException When the item is unknown or the balance is too low.
+     * @throws ValidationException When the item is unknown, closed, sold out, or the balance is too low.
      */
     public function redeem(User $user, string $key): DiamondRedemption;
 

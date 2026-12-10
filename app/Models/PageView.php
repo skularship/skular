@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $visit_key Random id of the browsing session (kept in the session, survives login).
  * @property string $path
  * @property string|null $route_name
+ * @property string|null $variant Daftar view of a Daftar visit (jalan | simpel), null elsewhere.
  * @property string|null $previous_path Page viewed just before in the same visit (flows).
  * @property string $source Traffic source of the visit (direct, google, instagram, internal, ...).
  * @property string|null $referrer_host
@@ -26,7 +27,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonImmutable $viewed_at
  * @property-read User|null $user
  */
-#[Fillable(['token', 'user_id', 'visit_key', 'path', 'route_name', 'previous_path', 'source', 'referrer_host', 'utm_campaign', 'device', 'duration_seconds', 'viewed_at'])]
+#[Fillable(['token', 'user_id', 'visit_key', 'path', 'route_name', 'variant', 'previous_path', 'source', 'referrer_host', 'utm_campaign', 'device', 'duration_seconds', 'viewed_at'])]
 class PageView extends Model
 {
     /**

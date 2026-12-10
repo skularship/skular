@@ -60,6 +60,12 @@ class StepOverview extends Component
             'open' => (bool) ($snapshot->unlocked[$this->step] ?? false),
             'started' => collect($keys)->contains(fn (string $key): bool => $snapshot->answer($key) !== ''),
             'start_url' => $first_open !== null ? route('journey.question', ['key' => $first_open]) : route('journey.index'),
+            // Restricted -> solusi: a locked step always points at the step that opens it.
+            'unlock_url' => match ($this->step) {
+                'l3a' => route('journey.step', ['step' => 'l2']),
+                'l3b' => route('journey.step', ['step' => 'l3a']),
+                default => route('journey.index'),
+            },
             'path_step' => match ($this->step) {
                 'l2' => 'nyambung',
                 'l3a', 'l3b' => 'mimpi',

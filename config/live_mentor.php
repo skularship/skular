@@ -35,10 +35,12 @@ return [
 
     'max_question_length' => 600,
 
-    // Turns of the current session kept for the conversation (server session, not stored in the database).
-    'history_turns' => 8,
+    // Turns (question + answer = 2) the model reads as the conversation so far (server session, not stored in the
+    // database). Masukan mentee 2026-12-09: 8 felt like "tiap chat beda konteks", now the last 8 exchanges.
+    'history_turns' => 16,
 
-    // A session ends after this many idle minutes; the next question starts a new one (and the feedback is asked).
+    // After this many idle minutes the next question starts a new feedback session (and the feedback is asked). The
+    // conversation itself stays until the mentee taps "Obrolan baru" (masukan mentee 2026-12-09).
     'session_idle_minutes' => 30,
 
     // Words that show the mentee asks about themself: the profile summary goes in directly (otherwise a tool lets

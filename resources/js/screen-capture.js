@@ -2,10 +2,14 @@
  * Automatic page snapshot for the Laporkan sheet (revisi 2026-12-07): renders the visible part of the page
  * from the DOM (no browser permission prompt), skipping the report dock itself. Returns a JPEG File or null.
  * The image stays in the browser until the mentee sends the report, and can be removed before sending.
+ * Perbaikan 2026-12-09 (form Tanya / lapor terasa freeze): the render stops at the bottom of the screen, uses at
+ * most 1.25x pixels, and images fully outside the screen are not downloaded or inlined.
  */
 import { domToCanvas } from 'modern-screenshot';
 
 const MAX_WIDTH = 1600;
+const MAX_SCALE = 1.25;
+const BLANK_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const TIMEOUT_MS = 4000;
 
 /**
@@ -23,13 +27,37 @@ function stripFrameworkAttributes(root) {
     });
 }
 
+/**
+ * Addresses of <img> elements that are entirely outside the screen (and not also shown on it), so the snapshot
+ * swaps them for a blank pixel instead of downloading and inlining every picture on a long page.
+ */
+function offscreenImages(height) {
+    const outside = new Set();
+    const inside = new Set();
+    Array.from(document.images).forEach((image) => {
+        const url = image.currentSrc || image.src;
+        if (! url || url.startsWith('data:')) {
+            return;
+        }
+        const box = image.getBoundingClientRect();
+        (box.bottom < 0 || box.top > height ? outside : inside).add(url);
+    });
+    inside.forEach((url) => outside.delete(url));
+
+    return outside;
+}
+
 window.skularCaptureScreen = async function captureScreen() {
     try {
         const width = window.innerWidth;
         const height = window.innerHeight;
-        const scale = Math.min(window.devicePixelRatio || 1, MAX_WIDTH / width);
+        const scale = Math.min(window.devicePixelRatio || 1, MAX_SCALE, MAX_WIDTH / width);
+        const offscreen = offscreenImages(height);
         const render = domToCanvas(document.documentElement, {
             scale,
+            // Nothing below the screen is drawn: the page layout stays the same, only the canvas is shorter.
+            height: Math.min(document.documentElement.scrollHeight, Math.ceil(window.scrollY + height)),
+            fetchFn: async (url) => (offscreen.has(url) ? BLANK_IMAGE : false),
             backgroundColor: getComputedStyle(document.body).backgroundColor || '#ffffff',
             filter: (node) => ! (node instanceof Element && node.closest('[data-float-dock], [data-no-capture]')),
             onCloneNode: stripFrameworkAttributes,

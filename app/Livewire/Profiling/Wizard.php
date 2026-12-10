@@ -9,8 +9,10 @@ use App\Contracts\EffortRewardServiceInterface;
 use App\Contracts\ProfilingServiceInterface;
 use App\Data\CvSectionData;
 use App\Enums\ActivityName;
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
 use App\Enums\LocationScope;
+use App\Enums\StudyField;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\Cluster;
 use App\Models\User;
@@ -56,12 +58,29 @@ class Wizard extends Component
     public const STEP_LABELS = [
         'level' => 'Jenjang',
         'age' => 'Usia',
-        'gpa' => 'IPK',
+        'gpa' => 'Nilai',
         'has_sktm' => 'SKTM',
         'desired_level' => 'Target',
         'desired_location' => 'Lokasi',
         'cluster' => 'Bidang',
+        'study_field' => 'Kampus & daerah',
         'phone' => 'Telepon',
+    ];
+
+    /**
+     * First guess of the rumpun jurusan from the bidang minat (cluster name), for mentees profiled before 2026-12-08.
+     *
+     * @var array<string, string>
+     */
+    public const CLUSTER_FIELDS = [
+        'teknologi' => 'teknologi',
+        'bisnis' => 'ekonomi_bisnis',
+        'sosial' => 'sosial_hukum',
+        'pendidikan' => 'pendidikan',
+        'kesehatan' => 'kesehatan',
+        'engineering' => 'teknik',
+        'seni' => 'seni_desain',
+        'pertanian' => 'pertanian',
     ];
 
     /**
@@ -93,6 +112,19 @@ class Wizard extends Component
 
         $this->answers = $profiling_service->values($this->user());
         $this->answers['semester'] = $this->user()->current_semester;
+        // Revisi 2026-12-10: a school-level mentee with a graduation year answered "Sudah lulus".
+        $this->answers['school_grade'] = $this->user()->school_grade
+            ?? ($this->user()->level?->isSchool() && $this->user()->graduation_year !== null ? 'lulus' : null);
+        $this->answers['graduation_year'] = $this->user()->graduation_year;
+        // values() counts a report grade as the "Nilai" answer; the IPK field itself only starts from a real IPK.
+        $this->answers['gpa'] = $this->user()->gpa === null ? null : (float) $this->user()->gpa;
+        $this->answers = [...$this->answers, ...$profiling_service->studyFieldParts($this->user())];
+
+        // Data beasiswa 2026-12-08: a mentee profiled before the "Kampus & jurusan" step starts from a guess based
+        // on their bidang minat, one tap to confirm.
+        if (($this->answers['study_field'] ?? null) === null && $this->user()->cluster !== null) {
+            $this->answers['study_field'] = self::CLUSTER_FIELDS[$this->user()->cluster->name] ?? null;
+        }
 
         if (! $this->user()->hasCompletedProfile()) {
             $tracker->track(ActivityName::ProfilingStarted);
@@ -117,11 +149,21 @@ class Wizard extends Component
         $steps = $profiling_service->steps();
         $payload = [];
 
-        foreach ($steps as $step) {
+        foreach ([...$steps, ...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS] as $step) {
             $payload[$step] = $this->normaliseValue($step, $answers[$step] ?? null);
         }
 
-        $validator = Validator::make($payload, $this->profilingRules(), [], $this->profilingAttributes());
+        $payload['semester'] = $this->normaliseValue('semester', $answers['semester'] ?? null);
+        // Revisi 2026-12-10: optional, asked on the level step; the service keeps only values that fit the level.
+        $payload['school_grade'] = $this->normaliseValue('school_grade', $answers['school_grade'] ?? null);
+        $payload['graduation_year'] = $this->normaliseValue('graduation_year', $answers['graduation_year'] ?? null);
+        // Revisi 2026-12-09: optional, answered with the age.
+        $payload['gender'] = $this->normaliseValue('gender', $answers['gender'] ?? null);
+
+        $validator = $this->withScoreCheck(
+            Validator::make($payload, $this->profilingRules(), [], $this->profilingAttributes()),
+            $payload,
+        );
 
         if ($validator->fails()) {
             $errors = $validator->errors();
@@ -134,7 +176,6 @@ class Wizard extends Component
             ];
         }
 
-        $payload['semester'] = $answers['semester'] ?? null;
         $this->answers = $payload;
         $this->resetErrorBag();
 
@@ -150,7 +191,7 @@ class Wizard extends Component
             $this->celebrate(
                 title: __('Profilmu jadi, :name!', ['name' => (string) str($this->user()->name)->before(' ')]),
                 lines: [
-                    __('Delapan langkah beres. Sekarang Skular kenal kamu.'),
+                    __('Semua langkah beres. Sekarang Skular kenal kamu.'),
                     __('Habis ini kamu langsung lihat beasiswa yang paling cocok buatmu.'),
                 ],
                 badge: 'sparkles',
@@ -233,6 +274,45 @@ class Wizard extends Component
     }
 
     /**
+     * Rumpun jurusan options with example majors (data beasiswa 2026-12-08).
+     *
+     * @return array<string, array{label: string, examples: string}>
+     */
+    #[Computed]
+    public function studyFieldOptions(): array
+    {
+        $options = [];
+
+        foreach (StudyField::cases() as $field) {
+            $options[$field->value] = ['label' => $field->label(), 'examples' => $field->examples()];
+        }
+
+        return $options;
+    }
+
+    /**
+     * Campus kind options.
+     *
+     * @return array<string, string>
+     */
+    #[Computed]
+    public function campusTypeOptions(): array
+    {
+        return CampusType::options();
+    }
+
+    /**
+     * Indonesian provinces for the domicile answer.
+     *
+     * @return list<string>
+     */
+    #[Computed]
+    public function provinceOptions(): array
+    {
+        return array_values((array) config('regions.provinces', []));
+    }
+
+    /**
      * Get the temporary answers the browser starts from.
      *
      * @return array<string, mixed>
@@ -251,8 +331,15 @@ class Wizard extends Component
             };
         }
 
-        $semester = $this->answers['semester'] ?? null;
-        $answers['semester'] = $semester === null || $semester === '' ? null : (string) $semester;
+        foreach (['semester', 'school_grade', 'graduation_year'] as $part) {
+            $value = $this->answers[$part] ?? null;
+            $answers[$part] = $value === null || $value === '' ? null : (string) $value;
+        }
+
+        foreach ([...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS] as $part) {
+            $value = $this->answers[$part] ?? null;
+            $answers[$part] = $value === null || $value === '' ? null : (string) $value;
+        }
 
         return $answers;
     }
@@ -342,16 +429,23 @@ class Wizard extends Component
      */
     private function firstInvalidStep(array $errors, array $steps): int
     {
+        $first = null;
+
+        // The earliest step in the wizard order wins, whatever order the rules report their errors in.
         foreach (array_keys($errors) as $key) {
             $step = explode('.', (string) $key)[0];
+            $step = in_array($step, self::STUDY_FIELD_PARTS, true) ? 'study_field' : $step;
+            $step = in_array($step, self::SCORE_PARTS, true) ? 'gpa' : $step;
+            $step = $step === 'gender' ? 'age' : $step;
+            $step = $step === 'semester' ? 'level' : $step;
             $index = array_search($step, $steps, true);
 
             if ($index !== false) {
-                return $index + 1;
+                $first = $first === null ? $index : min($first, $index);
             }
         }
 
-        return 1;
+        return $first === null ? 1 : $first + 1;
     }
 
     /**

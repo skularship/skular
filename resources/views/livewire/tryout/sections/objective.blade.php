@@ -69,8 +69,8 @@
 
         <div @class([
             'mx-auto w-full max-w-7xl gap-6 px-4 py-6 sm:px-6',
-            'grid lg:grid-cols-[55fr_45fr]' => $is_reading,
-            'grid lg:grid-cols-[1fr_18rem]' => ! $is_reading,
+            'grid grid-cols-1 lg:grid-cols-[55fr_45fr]' => $is_reading,
+            'grid grid-cols-1 lg:grid-cols-[1fr_18rem]' => ! $is_reading,
         ])>
             @if ($is_reading && $unit)
                 <article

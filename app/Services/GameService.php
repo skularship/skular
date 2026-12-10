@@ -95,6 +95,7 @@ class GameService implements GameServiceInterface
 
         $groups = Scholarship::query()
             ->whereIn('status', [ScholarshipStatus::Active->value, ScholarshipStatus::Closed->value])
+            ->whereNull('duplicate_of_id')
             ->latest('updated_at')
             ->limit(200)
             ->get()
@@ -143,16 +144,17 @@ class GameService implements GameServiceInterface
             $facts[] = $this->fact(__(':name bisa didaftar buat jenjang :level.', ['name' => $name, 'level' => $level]), false, __('Mitos. Jenjang yang dibuka: :levels. :check', ['levels' => $level_names, 'check' => $check]));
         }
 
-        // Selection flags, only once the team or the AI research confirmed them.
-        $confirmed = $rows->every(fn (Scholarship $row): bool => $row->isLearned() || $row->analysis_status === 'done' || $row->researched_at !== null);
+        // Selection stages, only once the team learned the scholarship (keputusan Farhan 2026-12-08: the default-on
+        // flags and unchecked AI stages taught myths such as "KIP-K minta esai").
+        $confirmed = $rows->every(fn (Scholarship $row): bool => $row->isLearned());
 
         if ($confirmed) {
             foreach ([
-                'requires_essay' => [__('Seleksi :name minta esai atau motivation letter.'), __('esai/motivation letter')],
-                'requires_interview' => [__('Seleksi :name ada tahap wawancara.'), __('wawancara')],
-                'requires_language_test' => [__('Daftar :name butuh skor tes bahasa (TOEFL/IELTS dan sejenisnya).'), __('skor tes bahasa')],
-            ] as $column => [$text, $thing]) {
-                $values = $rows->map(fn (Scholarship $row): bool => (bool) $row->{$column})->unique();
+                'esai' => [__('Seleksi :name minta esai atau motivation letter.'), __('esai/motivation letter')],
+                'wawancara' => [__('Seleksi :name ada tahap wawancara.'), __('wawancara')],
+                'tes' => [__('Daftar :name butuh skor tes bahasa (TOEFL/IELTS dan sejenisnya).'), __('skor tes bahasa')],
+            ] as $stage => [$text, $thing]) {
+                $values = $rows->map(fn (Scholarship $row): bool => $row->selectionNeeds()[$stage])->unique();
 
                 if ($values->count() === 1) {
                     $answer = (bool) $values->first();

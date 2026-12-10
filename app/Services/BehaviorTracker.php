@@ -92,6 +92,8 @@ class BehaviorTracker implements BehaviorTrackerInterface
                 'visit_key' => (string) $session->get('behavior.visit'),
                 'path' => $path,
                 'route_name' => Str::limit((string) $request->route()?->getName(), 90, '') ?: null,
+                // Keputusan Farhan 2026-12-08: which Daftar view this visit used (jalan | simpel), to compare them.
+                'variant' => $user instanceof User && $request->route()?->getName() === 'dashboard' ? $user->daftarView() : null,
                 'previous_path' => $session->get('behavior.last_path'),
                 'source' => (string) $session->get('behavior.source', 'direct'),
                 'referrer_host' => $session->get('behavior.referrer'),

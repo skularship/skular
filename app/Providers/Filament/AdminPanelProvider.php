@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Enums\AdminRole;
 use App\Filament\Pages\Dashboard;
 use App\Models\User;
+use App\Support\AdminFocus;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -111,13 +112,14 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Pengaturan Situs')->collapsed(),
                 NavigationGroup::make('Administrasi Sistem')->collapsed(),
             ])
-            // Revisi 2026-12-07 (Farhan): charts, behaviour, retention and complaints live in the team dashboard; the
-            // panel keeps only what is acted on here. Super Admin only (the dashboard has its own login).
+            // Keputusan Farhan 2026-12-08 malam: /admin is the only dashboard (dashboard.skularship.com is retired).
             ->navigationItems([
-                NavigationItem::make('Insight lengkap')
-                    ->url((string) config('skular_dashboard.public_url'), shouldOpenInNewTab: true)
-                    ->icon(Heroicon::OutlinedPresentationChartLine)
-                    ->sort(-10)
+                // Keputusan Farhan 2026-12-08: the menu follows the dashboard view; Super Admin can still open all.
+                NavigationItem::make('menu-focus')
+                    ->label(fn (): string => AdminFocus::showsAll(auth()->user() instanceof User ? auth()->user() : null) ? 'Menu ringkas' : 'Semua menu')
+                    ->url(fn (): string => request()->fullUrlWithQuery(['menu' => AdminFocus::showsAll(auth()->user() instanceof User ? auth()->user() : null) ? 'ringkas' : 'semua']))
+                    ->icon(Heroicon::OutlinedSquares2x2)
+                    ->sort(1000)
                     ->visible(fn (): bool => auth()->user() instanceof User && auth()->user()->hasRole(AdminRole::SuperAdmin->value)),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')

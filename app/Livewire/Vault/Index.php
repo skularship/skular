@@ -17,8 +17,8 @@ use Livewire\WithFileUploads;
 /**
  * "Setoran Berkas" (the Vault, renamed in revisi 2026-12-06): private storage for application documents, organised
  * around what the mentee's scholarships still ask for ("Yang lagi ditagih"): deposit once, reuse in every checklist.
- * Pro can add files; Gratis sees the page locked with an upgrade button, and a mentee whose Pro ended can still
- * download and delete what is already there.
+ * Pro can add files; Gratis gets plans.free.vault_files documents free (keputusan Farhan 2026-12-08, B), then sees
+ * the upload locked with an upgrade button. Every plan can still download and delete what is already there.
  */
 #[Title('Setoran Berkas')]
 class Index extends Component
@@ -83,7 +83,7 @@ class Index extends Component
      *
      * @return View The livewire.vault.index view.
      */
-    public function render(EntitlementServiceInterface $entitlements): View
+    public function render(EntitlementServiceInterface $entitlements, VaultServiceInterface $vault): View
     {
         $user = $this->user();
         $applications = $user->scholarshipApplications()->with(['scholarship', 'checklistItems'])->orderByDesc('is_primary')->orderBy('id')->get();
@@ -104,10 +104,16 @@ class Index extends Component
             }
         }
 
+        $free_left = $vault->freeSlotsLeft($user);
+
         uasort($wanted, fn (array $a, array $b): int => count($b['scholarships']) <=> count($a['scholarships']));
 
         return view('livewire.vault.index', [
-            'can_upload' => $entitlements->can($user, 'vault'),
+            // Pro, or Gratis with free slots left (plans.free.vault_files, keputusan Farhan 2026-12-08).
+            'is_pro' => $entitlements->can($user, 'vault'),
+            'free_left' => $free_left,
+            'can_upload' => $free_left === null || $free_left > 0,
+            'free_files' => (int) config('plans.free.vault_files'),
             'documents' => $user->vaultDocuments()->latest('id')->get(),
             'applications' => $applications,
             'wanted' => array_slice(array_values($wanted), 0, 12),

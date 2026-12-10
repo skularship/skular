@@ -80,3 +80,11 @@ test('the promo banner switch in Pengaturan hides every promo slide and the Pro 
 
     Livewire::actingAs($mentee)->test(ProNudge::class)->assertViewHas('active', false);
 });
+
+test('step pages mark themselves so the promo banners step aside, other pages keep them', function () {
+    // Keputusan Farhan 2026-12-08: on Daftar, Kenali Diri and Jalur a mentee only sees the steps, Pro and Diamond.
+    $this->actingAs(User::factory()->create());
+
+    $this->get(route('dashboard'))->assertOk()->assertSee('data-step-page', false);
+    $this->get(route('scholarships.index'))->assertOk()->assertDontSee('data-step-page', false);
+});

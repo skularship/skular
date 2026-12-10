@@ -5,8 +5,11 @@ namespace App\Services;
 use App\Contracts\CoinServiceInterface;
 use App\Contracts\DiamondShopServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
+use App\Enums\EventRegistrationStatus;
 use App\Models\DiamondRedemption;
+use App\Models\EventRegistration;
 use App\Models\JourneyAiUsage;
+use App\Models\ShopStock;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -30,11 +33,14 @@ class DiamondShopService implements DiamondShopServiceInterface
     public function items(): array
     {
         $items = [];
+        $stocks = ShopStock::query()->with('event:id,slug,title')->get()->keyBy('item');
 
         foreach ((array) config('coins.shop', []) as $key => $item) {
             if (! is_array($item) || (int) ($item['cost'] ?? 0) <= 0) {
                 continue;
             }
+
+            $stock = $stocks->get((string) $key);
 
             $items[] = [
                 'key' => (string) $key,
@@ -43,7 +49,12 @@ class DiamondShopService implements DiamondShopServiceInterface
                 'cost' => (int) $item['cost'],
                 'type' => (string) ($item['type'] ?? 'request'),
                 'icon' => (string) ($item['icon'] ?? 'gift'),
-                'locked' => (bool) ($item['locked'] ?? false),
+                // Keputusan Farhan 2026-12-09: a limited item is open only while the team keeps it open with seats left.
+                'locked' => $stock instanceof ShopStock ? ! $stock->isAvailable() : (bool) ($item['locked'] ?? false),
+                'stock' => $stock instanceof ShopStock && $stock->is_open ? $stock->stock : null,
+                'label' => $stock instanceof ShopStock && $stock->is_open ? $stock->label : null,
+                'event_url' => $stock instanceof ShopStock && $stock->is_open && $stock->event !== null ? route('events.show', $stock->event) : null,
+                'sold_out' => $stock instanceof ShopStock && $stock->is_open && $stock->stock !== null && $stock->stock <= 0,
             ];
         }
 
@@ -61,6 +72,10 @@ class DiamondShopService implements DiamondShopServiceInterface
             throw ValidationException::withMessages(['shop' => __('Barang ini sudah nggak dijual.')]);
         }
 
+        if ($item['sold_out']) {
+            throw ValidationException::withMessages(['shop' => __('Yah, kursinya sudah habis. Pantau lagi batch berikutnya ya.')]);
+        }
+
         if ($item['locked']) {
             throw ValidationException::withMessages(['shop' => __('Segera hadir. Belum bisa ditukar ya.')]);
         }
@@ -69,6 +84,19 @@ class DiamondShopService implements DiamondShopServiceInterface
         $item['cost'] = app(EntitlementServiceInterface::class)->diamondPrice($user, (int) $item['cost']);
 
         return DB::transaction(function () use ($user, $item): DiamondRedemption {
+            // Limited item: take one seat under the row lock, so two mentees never get the last seat.
+            $stock = ShopStock::query()->where('item', $item['key'])->lockForUpdate()->first();
+
+            if ($stock instanceof ShopStock) {
+                if (! $stock->isAvailable()) {
+                    throw ValidationException::withMessages(['shop' => __('Yah, kursinya sudah habis. Pantau lagi batch berikutnya ya.')]);
+                }
+
+                if ($stock->stock !== null) {
+                    $stock->decrement('stock');
+                }
+            }
+
             $redemption = DiamondRedemption::query()->create([
                 'user_id' => $user->id,
                 'item' => $item['key'],
@@ -79,6 +107,13 @@ class DiamondShopService implements DiamondShopServiceInterface
 
             // Throws (and rolls the row back) when the balance is too low.
             $this->coins->debit($user, $item['cost'], 'shop', 'shop:'.$redemption->id);
+
+            if ($stock instanceof ShopStock && $stock->event_id !== null) {
+                EventRegistration::query()->updateOrCreate(
+                    ['event_id' => $stock->event_id, 'user_id' => $user->id],
+                    ['status' => EventRegistrationStatus::Registered],
+                );
+            }
 
             if ($item['type'] === 'ai_quota') {
                 $usage = JourneyAiUsage::query()->firstOrCreate(

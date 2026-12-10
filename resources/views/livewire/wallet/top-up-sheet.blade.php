@@ -126,7 +126,7 @@
             </div>
 
             <div class="mt-4 flex items-center justify-between gap-3">
-                <p class="text-xs text-white/60">{{ __('Bayar di sini, Diamond masuk otomatis.') }}</p>
+                <p class="text-xs text-white/60">{{ __('Bayar di sini, Diamond masuk otomatis. Dari HP bisa langsung pakai GoPay.') }}</p>
                 <a href="{{ route('premium') }}#diamond" wire:navigate class="shrink-0 rounded-full border border-white/25 px-3 py-1.5 font-display text-xs font-black text-white/85 hover:bg-white/10" data-test="top-up-to-shop">{{ __('Pergi ke Toko') }}</a>
             </div>
         </section>

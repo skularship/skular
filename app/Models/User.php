@@ -4,8 +4,11 @@ namespace App\Models;
 
 use App\Contracts\EmailVerificationServiceInterface;
 use App\Enums\AdminRole;
+use App\Enums\CampusType;
 use App\Enums\EducationLevel;
+use App\Enums\Gender;
 use App\Enums\LocationScope;
+use App\Enums\StudyField;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
@@ -37,8 +40,17 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $avatar_url
  * @property EducationLevel|null $level
  * @property int|null $current_semester Current college semester from profiling (null = not in college / not answered).
+ * @property int|null $school_grade School grade 7-12 from profiling (revisi 2026-12-10, null = not at school / not answered).
+ * @property int|null $graduation_year Year the mentee finished their current level (null = still studying / not answered).
+ * @property CampusType|null $campus_type Campus kind now, or aimed for when not in college yet (profiling, 2026-12-08).
+ * @property string|null $campus_name Campus name as typed (optional).
+ * @property StudyField|null $study_field Rumpun jurusan, current or planned.
+ * @property string|null $major Major as typed (optional).
+ * @property string|null $province Domicile province (config/regions.php).
  * @property int|null $age
+ * @property Gender|null $gender Optional answer in profiling (revisi 2026-12-09), null = not answered.
  * @property string|null $gpa
+ * @property string|null $report_average Average report grade 0-100 for school / first semester students (2026-12-08).
  * @property bool|null $has_sktm
  * @property EducationLevel|null $desired_level
  * @property LocationScope|null $desired_location
@@ -51,7 +63,10 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string $ui_density Text size of the app (App\Enums\UiDensity value: compact, normal, large).
  * @property Carbon|null $ui_density_chosen_at When the mentee picked a text size (null = phones get small).
  * @property bool $tours_enabled Whether page tours open by themselves (default true).
+ * @property Carbon|null $support_reply_unread_at When a Tanya / lapor answer arrived that the mentee has not opened yet.
  * @property bool $promo_banner_enabled Whether promo banners and the Pro offer pop-up show (default true, revisi 2026-12-05).
+ * @property string|null $daftar_view Daftar view the mentee picked: jalan (Duolingo, default) | simpel (dropdowns); null = not picked.
+ * @property int $daftar_view_switches How often the mentee switched the Daftar view.
  * @property string|null $acquisition_source First-touch traffic source before sign-up (BehaviorTracker), e.g. instagram, google.
  * @property string|null $acquisition_campaign First-touch utm_campaign, if any.
  * @property string|null $acquisition_landing First page of that visit.
@@ -92,7 +107,9 @@ use Spatie\Permission\Traits\HasRoles;
     'avatar_url',
     'level',
     'age',
+    'gender',
     'gpa',
+    'report_average',
     'has_sktm',
     'desired_level',
     'desired_location',
@@ -107,6 +124,19 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+
+    /**
+     * Daftar views (keputusan Farhan 2026-12-08): "jalan" (Duolingo style, the default) and "simpel" (dropdowns).
+     */
+    public const DAFTAR_VIEWS = ['jalan', 'simpel'];
+
+    /**
+     * The Daftar view to show: the one the mentee picked, else "jalan".
+     */
+    public function daftarView(): string
+    {
+        return in_array($this->daftar_view, self::DAFTAR_VIEWS, true) ? (string) $this->daftar_view : 'jalan';
+    }
 
     /**
      * Locale every email and notification to this user is rendered in.
@@ -216,17 +246,25 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'password' => 'hashed',
             'level' => EducationLevel::class,
             'current_semester' => 'integer',
+            'school_grade' => 'integer',
+            'graduation_year' => 'integer',
+            'campus_type' => CampusType::class,
+            'study_field' => StudyField::class,
             'desired_level' => EducationLevel::class,
             'desired_location' => LocationScope::class,
             'gpa' => 'decimal:2',
+            'report_average' => 'decimal:2',
             'has_sktm' => 'boolean',
             'age' => 'integer',
+            'gender' => Gender::class,
             'profile_completed_at' => 'datetime',
             'feedback_commitment_at' => 'datetime',
             'notices_seen_at' => 'datetime',
             'tours_enabled' => 'boolean',
             'ui_density_chosen_at' => 'datetime',
+            'support_reply_unread_at' => 'datetime',
             'promo_banner_enabled' => 'boolean',
+            'daftar_view_switches' => 'integer',
             'coin_balance' => 'integer',
             'tags' => 'array',
             'onboarding_tours' => 'array',

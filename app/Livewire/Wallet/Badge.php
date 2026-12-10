@@ -13,7 +13,7 @@ use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
- * Diamond + EXP badge at the top of every mentee page (revisi 2026-12-08). The panel lists today's missions with a
+ * Diamond badge at the top of every mentee page (revisi 2026-12-08; EXP hidden since 2026-12-09). The panel lists today's missions with a
  * "Klaim" button and links to the Diamond shop. The browser reports small actions (a finished game round, looking at
  * Pilihanku) through window event `skular:mission`; MissionServiceInterface caps them on the server.
  */
@@ -74,7 +74,8 @@ class Badge extends Component
         } elseif ($result['diamonds'] > 0) {
             $this->smallWin(__('Wah, langka! +:n Diamond', ['n' => $result['diamonds']]));
         } else {
-            $this->smallWin(__('+:n EXP', ['n' => $result['xp']]));
+            // Revisi 2026-12-09 (Farhan): EXP is not shown to mentees.
+            $this->smallWin(__('Misi beres!'));
         }
     }
 

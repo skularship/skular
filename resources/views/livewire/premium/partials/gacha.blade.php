@@ -9,9 +9,12 @@
 @endphp
 {{-- Interactive 4-Mode Lucky Draw Skular --}}
 @php
-    $weights = (array) config('voucher.spin_weights', []);
+    // Keputusan Farhan 2026-12-09: never a zonk, so a 0% weight is neither drawn (VoucherService) nor listed.
+    $weights = array_filter((array) ($is_diamond_gacha ? config('voucher.diamond_spin_weights', config('voucher.spin_weights', [])) : config('voucher.spin_weights', [])), fn ($weight, $percent): bool => (int) $percent > 0 && (int) $weight > 0, ARRAY_FILTER_USE_BOTH);
     $weight_total = max(1, array_sum($weights));
-    $tier_of = fn (int $percent): string => $percent <= 0 ? 'zonk' : ($percent >= 12 ? 'legend' : ($percent >= 10 ? 'epic' : 'rare'));
+    // Tiers follow the top prize, so the Promo Desember weights (up to 40%) still have rare/epic/legend.
+    $top_percent = max(1, (int) max(array_keys($weights) ?: [1]));
+    $tier_of = fn (int $percent): string => $percent <= 0 ? 'zonk' : ($percent >= $top_percent * 0.75 ? 'legend' : ($percent >= $top_percent * 0.5 ? 'epic' : 'rare'));
     $tier_names = ['zonk' => __('Zonk'), 'rare' => __('Rare'), 'epic' => __('Epic'), 'legend' => __('LEGENDARY')];
     $gacha_modes = [
         ['id' => 'tap', 'label' => __('Tap Cepat'), 'hint' => __('Spam tap orb sampai OVERDRIVE!')],

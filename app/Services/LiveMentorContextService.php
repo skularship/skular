@@ -12,6 +12,7 @@ use App\Data\TryoutReviewItemData;
 use App\Models\Module;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
+use App\Models\ScholarshipStep;
 use App\Models\Tryout;
 use App\Models\TryoutAttempt;
 use App\Models\User;
@@ -67,7 +68,7 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
                 $route === 'scholarships.show' => $this->scholarship($params),
                 str_starts_with($route, 'jalur.') => $this->track($user, $route, $params),
                 str_starts_with($route, 'journey.') || $route === 'profile.self' => $this->journeyPage($route, $params),
-                $route === 'dashboard' => $this->dashboard(),
+                $route === 'dashboard' => $this->dashboard($user, $focus),
                 $route === 'modules.show' => $this->module($params),
                 default => null,
             };
@@ -245,7 +246,11 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
             return null;
         }
 
-        $documents = collect($scholarship->research_documents ?? [])->pluck('name')->filter()->take(15)->implode(', ');
+        // P4 2026-12-08 (objektif 5): the mentor tells team-checked data apart from AI research that nobody checked yet.
+        $rows = collect($scholarship->research_documents ?? [])->filter(fn (array $row): bool => filled($row['name']));
+        $verified_documents = $rows->filter(fn (array $row): bool => (bool) ($row['verified'] ?? false) || $scholarship->research_status === 'admin')->pluck('name')->take(15)->implode(', ');
+        $ai_documents = $rows->reject(fn (array $row): bool => (bool) ($row['verified'] ?? false) || $scholarship->research_status === 'admin')->pluck('name')->take(15)->implode(', ');
+        $stages = $scholarship->steps()->get()->map(fn (ScholarshipStep $step): string => $step->title.($step->isVerified() ? ' (dicek tim)' : ' (riset AI, belum dicek tim)'))->implode(', ');
 
         $lines = array_filter([
             "Halaman detail beasiswa {$scholarship->scholarship_name}".($scholarship->institution ? " dari {$scholarship->institution}" : '').'.',
@@ -256,8 +261,12 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
             $scholarship->maximum_age ? 'Usia maksimal: '.$scholarship->maximum_age.' tahun' : null,
             $scholarship->sktm_require ? 'Meminta SKTM.' : null,
             $scholarship->opening_date || $scholarship->closing_date ? 'Pendaftaran: '.($scholarship->opening_date?->translatedFormat('j F Y') ?? '?').' sampai '.($scholarship->closing_date?->translatedFormat('j F Y') ?? '?') : null,
-            'Seleksi meminta: '.implode(', ', array_filter([$scholarship->requires_essay ? 'esai/motlet' : null, $scholarship->requires_interview ? 'wawancara' : null, $scholarship->requires_language_test ? 'skor tes bahasa' : null])),
-            $documents !== '' ? 'Berkas yang biasa diminta: '.$documents : null,
+            // Keputusan Farhan 2026-12-08: the written, sourced stages, never the default-on flags.
+            'Seleksi meminta: '.(implode(', ', array_filter([($needs = $scholarship->selectionNeeds())['esai'] ? 'esai/motlet' : null, $needs['wawancara'] ? 'wawancara' : null, $needs['tes'] ? 'skor tes bahasa' : null])) ?: 'belum dicek tim, cek situs resmi'),
+            $verified_documents !== '' ? 'Berkas (dicek tim Skular): '.$verified_documents : null,
+            $ai_documents !== '' ? 'Berkas (riset AI dari sumber resmi, belum dicek tim): '.$ai_documents : null,
+            $stages !== '' ? 'Tahapan seleksi urut: '.$stages : null,
+            'Untuk data "belum dicek tim", sebut bahwa itu hasil riset dan minta mentee memastikan di situs resmi.',
             $scholarship->key_benefits ? 'Keunggulan: '.implode('; ', array_slice($scholarship->key_benefits, 0, 5)) : null,
             $scholarship->values_sought ? 'Nilai yang dicari: '.implode('; ', array_slice($scholarship->values_sought, 0, 5)) : null,
             'Skular tidak berafiliasi dengan penyelenggara; syarat terbaru selalu di situs resminya.',
@@ -321,15 +330,41 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
     }
 
     /**
-     * The Daftar page: the whole path.
+     * The Daftar page: the path of the scholarship on the front card (Langkah v2), its steps in order with their state
+     * and the step to do now, so the mentor answers about this mentee's own path, not a generic one. No names.
      */
-    private function dashboard(): LiveMentorContextData
+    private function dashboard(User $user, ?string $focus = null): LiveMentorContextData
     {
-        $legs = collect(array_keys((array) config('journey.path', [])))
-            ->map(fn (string $key): string => '- '.$this->legTitle($key).': '.(string) config("journey.path.{$key}.why", ''))
+        $applications = $user->scholarshipApplications()->with('scholarship')->get();
+        $shown = $applications->firstWhere('is_primary', true) ?? $applications->sortBy('id')->first();
+        $path = $this->journey->path($this->journey->snapshot($user), $shown instanceof ScholarshipApplication ? $shown : null);
+        $states = ['done' => 'selesai', 'current' => 'kerjakan sekarang', 'open' => 'bisa dibuka', 'locked' => 'terkunci'];
+
+        $legs = collect([...$path['intro'], ...$path['shared'], ...$path['special']])
+            ->map(fn (array $leg): string => '- '.$this->legTitle((string) $leg['key']).' ('.($states[(string) ($leg['state'] ?? '')] ?? 'bisa dibuka').'): '.(string) config('journey.path.'.$leg['key'].'.why', ''))
             ->implode("\n");
 
-        return new LiveMentorContextData('langkah', __('Daftar'), "Halaman Daftar: jalan persiapan beasiswa langkah demi langkah.\n{$legs}", 'dashboard');
+        $head = $shown instanceof ScholarshipApplication
+            ? 'Halaman Daftar: jalan persiapan beasiswa '.$shown->scholarship->scholarship_name.' ('.$applications->count().' beasiswa dipilih), urut tahapan seleksi aslinya. Bahan cerita (Kenali Diri) hanya alat bantu esai dan wawancara, bukan syarat.'
+            : 'Halaman Daftar: mentee belum memilih beasiswa. Langkah pertama: pilih beasiswa di menu Beasiswa.';
+
+        // P3 2026-12-08: "Tanya Mentor AI soal langkah ini" marks the open step sheet (data-mentor-focus="langkah:{key}").
+        $step_key = $this->focusCode($focus, 'langkah');
+        $open_leg = $step_key === null ? null : collect([...$path['intro'], ...$path['shared'], ...$path['special']])->firstWhere('key', $step_key);
+
+        if (is_array($open_leg)) {
+            $own = $shown instanceof ScholarshipApplication
+                ? $shown->scholarship->steps()->get()->filter(fn (ScholarshipStep $step): bool => $step->pathKey() === $step_key)->map(fn (ScholarshipStep $step): string => '- '.$step->title.(filled($step->body) ? ': '.mb_substr((string) $step->body, 0, 300) : '').(filled($step->timing) ? ' ('.$step->timing.')' : ''))->implode("\n")
+                : '';
+            $head .= "\nMentee sedang membuka langkah \"".$this->legTitle($step_key).'" ('.($states[(string) ($open_leg['state'] ?? '')] ?? 'bisa dibuka').'). Isi langkah: '
+                .(string) config("journey.path.{$step_key}.inside", '').' Hasilnya: '.(string) config("journey.path.{$step_key}.result", '')
+                .($own !== '' ? "\nTahapan asli beasiswa ini di langkah tersebut:\n{$own}" : '')
+                ."\nJawab khusus untuk langkah ini.";
+
+            return new LiveMentorContextData('langkah', $this->legTitle($step_key), $head, 'dashboard');
+        }
+
+        return new LiveMentorContextData('langkah', __('Daftar'), $head.($legs !== '' ? "\n{$legs}" : ''), 'dashboard');
     }
 
     /**
@@ -434,7 +469,7 @@ class LiveMentorContextService implements LiveMentorContextServiceInterface
             str_starts_with($route, 'game.') => 'menu Game',
             str_starts_with($route, 'settings.') => 'Pengaturan',
             $route === 'premium' => 'Toko',
-            $route === 'profiling' => 'profiling 8 langkah untuk rekomendasi beasiswa',
+            $route === 'profiling' => 'profiling 9 langkah untuk rekomendasi beasiswa',
             $route === 'vault.index' => 'Setoran Berkas',
             $route === 'cv.show' => 'CV Saya',
             $route === 'practice.index' => 'menu Latihan',

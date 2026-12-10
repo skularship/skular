@@ -121,9 +121,17 @@ test('mentee hot pages stay within their query budget', function () {
     // essay blocks. The old module curriculum is no longer read here.
     // Revisi 2026-12-05: +1 page view insert per page and, once per account, +1 first-touch source (behaviour tracking).
     // Revisi 2026-12-07: +2 for Pro Terbatas gifts (personal notices in the bell, gift welcome check) on every page.
-    expect($dashboard['count'])->toBeLessThanOrEqual(22)
+    // Revisi 2026-12-08 (Langkah v2 Jalur Inti): +6 for the picks summary, Cek Syarat match, written stages,
+    // Rumah Data card and the per-scholarship unlock check (one query per mentee).
+    // Revisi 2026-12-08 (Fase B + Feedback T1): +1 tour relevance check (tour waits for the first pick),
+    // +1 "Langkah ini jelas?" answers of the scholarship shown.
+    // P5 2026-12-08 (objektif 7): +1 grouped count for "N mentee lain lagi menyiapkan ini" (cached 60 minutes).
+    // Revisi 2026-12-08 malam: "Cara daftar" links reuse the page's main pick (dashboard and catalog) and the paths
+    // reuse the loaded mentee instead of one user query per pick (-2).
+    // Keputusan Farhan 2026-12-09: +1 on the catalog for the "Paling cocok" order (one matching query).
+    expect($dashboard['count'])->toBeLessThanOrEqual(31)
         ->and($module['count'])->toBeLessThanOrEqual(25)
-        ->and($catalog['count'])->toBeLessThanOrEqual(10);
+        ->and($catalog['count'])->toBeLessThanOrEqual(11);
 });
 
 test('progress overview reads the curriculum a bounded number of times', function () {

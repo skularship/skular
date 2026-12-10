@@ -21,6 +21,13 @@ class ApplicationAccessService implements ApplicationAccessServiceInterface
     public const REASON = 'application_unlock';
 
     /**
+     * Unlock references per mentee read in this request (reference => index).
+     *
+     * @var array<int, array<string, int>>
+     */
+    private array $unlocked = [];
+
+    /**
      * Build the service.
      */
     public function __construct(
@@ -33,12 +40,25 @@ class ApplicationAccessService implements ApplicationAccessServiceInterface
      */
     public function can(User $user, ScholarshipApplication $application, string $feature): bool
     {
-        if ($this->entitlements->can($user, $feature)) {
+        // Toko off = nothing can be bought, so the berkas and essay tools are open for everyone (same rule as the
+        // Try Out result, AGENTS rule 5) instead of a dead-end "Buka Pro".
+        if (! config('pricing.enabled') || $this->entitlements->can($user, $feature)) {
             return true;
         }
 
-        return $application->user_id === $user->id
-            && CoinTransaction::query()->where('user_id', $user->id)->where('reference', $this->reference($application))->exists();
+        if ($application->user_id !== $user->id) {
+            return false;
+        }
+
+        // One query per mentee per request: Daftar asks for every pick (berkas + esai).
+        $this->unlocked[$user->id] ??= CoinTransaction::query()
+            ->where('user_id', $user->id)
+            ->where('reference', 'like', 'application_unlock:%')
+            ->pluck('reference')
+            ->flip()
+            ->all();
+
+        return isset($this->unlocked[$user->id][$this->reference($application)]);
     }
 
     /**
@@ -65,6 +85,7 @@ class ApplicationAccessService implements ApplicationAccessServiceInterface
         }
 
         $this->coins->debit($user, $this->unlockCost(), self::REASON, $this->reference($application));
+        unset($this->unlocked[$user->id]);
     }
 
     /**

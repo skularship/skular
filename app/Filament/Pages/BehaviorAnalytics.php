@@ -10,6 +10,7 @@ use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Auth;
+use UnitEnum;
 
 /**
  * "Perilaku Pengguna" (revisi 2026-12-05, Super Admin only): first-party behaviour analytics. Funnel from visit to
@@ -28,8 +29,8 @@ class BehaviorAnalytics extends Page
 
     protected static ?int $navigationSort = -2;
 
-    /** Revisi 2026-12-07 (Farhan): data menus live in dashboard.skularship.com; the URL still opens. */
-    protected static bool $shouldRegisterNavigation = false;
+    /** Keputusan Farhan 2026-12-08 malam: /admin is the only dashboard again, so the page is back in the menu. */
+    protected static string|UnitEnum|null $navigationGroup = 'Pemantauan Mentee';
 
     /**
      * @var view-string

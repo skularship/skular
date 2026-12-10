@@ -33,6 +33,9 @@ return [
         'berkas_deep' => false,
         'essay' => false,
         'max_scholarships' => 2,
+        // Keputusan Farhan 2026-12-08 (B): "Taruh di Skular" is free for the first few berkas, so a Gratis mentee feels
+        // the reuse before Pro. Counts every document in Setoran Berkas; reusing a stored one costs nothing.
+        'vault_files' => 3,
     ],
 
     'pro' => [

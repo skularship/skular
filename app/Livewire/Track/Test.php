@@ -7,6 +7,7 @@ use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Livewire\Track\Concerns\LoadsOwnApplication;
 use App\Models\ScholarshipApplication;
+use App\Support\LanguageScore;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
@@ -36,6 +37,12 @@ class Test extends Component
     public string $score = '';
 
     /**
+     * Shown inside its Daftar step sheet (P3 2026-12-08, objektif 1): no page hero, no bottom bar.
+     */
+    #[Locked]
+    public bool $inline = false;
+
+    /**
      * Open the plan.
      *
      * @param  ScholarshipApplication  $application  Route model.
@@ -46,6 +53,16 @@ class Test extends Component
 
         $this->application_id = $application->id;
         $this->score = (string) $application->test_score;
+
+        // Banyak (Langkah v2): an empty score starts from the mentee's latest score on another pick. It is only a
+        // suggestion in the form; this application keeps nothing until the mentee saves (rule 9).
+        if (trim($this->score) === '') {
+            $this->score = (string) $this->mentee()->scholarshipApplications()
+                ->whereKeyNot($application->id)
+                ->whereNotNull('test_score')->where('test_score', '!=', '')
+                ->latest('updated_at')
+                ->value('test_score');
+        }
     }
 
     /**
@@ -62,6 +79,7 @@ class Test extends Component
         }
 
         $this->dispatch('sfx', name: 'success');
+        $this->dispatch('daftar-refresh');
         $this->smallWin(__('Skor tesmu tercatat!'));
     }
 
@@ -74,10 +92,16 @@ class Test extends Component
     {
         $application = $this->application();
 
+        // Revisi 2026-12-10: the minimum score this scholarship asks for, and whether the saved score reaches it.
+        $minimums = $application->scholarship->languageMinimums();
+        $known = array_intersect_key(LanguageScore::parse($application->test_score), $minimums);
+
         return view('livewire.track.test', [
             'application' => $application,
             'plan' => app(JourneyContentServiceInterface::class)->testPlan(),
             'saved' => filled($application->test_score),
+            'target' => $minimums === [] ? null : LanguageScore::line($minimums),
+            'target_met' => $known === [] ? null : collect($known)->contains(fn (float $score, string $key): bool => $score >= $minimums[$key]),
         ]);
     }
 }

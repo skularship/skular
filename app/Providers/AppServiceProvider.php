@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\AdaptiveQuestionSelectorInterface;
 use App\Contracts\AdminGrantServiceInterface;
+use App\Contracts\AiEvalServiceInterface;
 use App\Contracts\AiFeedbackServiceInterface;
 use App\Contracts\AnswerCheckerInterface;
 use App\Contracts\ApplicationAccessServiceInterface;
@@ -16,11 +17,14 @@ use App\Contracts\BrainstormingSessionServiceInterface;
 use App\Contracts\CeoDashboardServiceInterface;
 use App\Contracts\CheckoutServiceInterface;
 use App\Contracts\CoinServiceInterface;
+use App\Contracts\CommunitySignalServiceInterface;
 use App\Contracts\ConsentServiceInterface;
 use App\Contracts\ContentOverrideServiceInterface;
 use App\Contracts\CuratedScholarshipServiceInterface;
 use App\Contracts\CvServiceInterface;
+use App\Contracts\DailyDigestServiceInterface;
 use App\Contracts\DashboardInsightsServiceInterface;
+use App\Contracts\DataHomeServiceInterface;
 use App\Contracts\DiamondEventServiceInterface;
 use App\Contracts\DiamondShopServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
@@ -55,12 +59,14 @@ use App\Contracts\ModuleOutlineServiceInterface;
 use App\Contracts\ModuleReadinessServiceInterface;
 use App\Contracts\NoticeServiceInterface;
 use App\Contracts\OriginalityCheckerInterface;
+use App\Contracts\PackageExportServiceInterface;
 use App\Contracts\PaymentGatewayInterface;
 use App\Contracts\PaymentWebhookServiceInterface;
 use App\Contracts\PracticeSubmissionServiceInterface;
 use App\Contracts\PremiumShowcaseServiceInterface;
 use App\Contracts\PricingServiceInterface;
 use App\Contracts\ProductTourServiceInterface;
+use App\Contracts\ProfileInsightServiceInterface;
 use App\Contracts\ProfilingServiceInterface;
 use App\Contracts\ProgressServiceInterface;
 use App\Contracts\PromoBannerServiceInterface;
@@ -69,7 +75,10 @@ use App\Contracts\ReferralServiceInterface;
 use App\Contracts\RichContentRendererInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
+use App\Contracts\ScholarshipBookletServiceInterface;
 use App\Contracts\ScholarshipCalendarServiceInterface;
+use App\Contracts\ScholarshipDataHealthServiceInterface;
+use App\Contracts\ScholarshipDuplicateServiceInterface;
 use App\Contracts\ScholarshipImageServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
@@ -80,10 +89,15 @@ use App\Contracts\ScholarshipTrackServiceInterface;
 use App\Contracts\SiteAnalyticsServiceInterface;
 use App\Contracts\SiteSettingServiceInterface;
 use App\Contracts\SkularDashboardReportsInterface;
-use App\Contracts\SkularDashboardSyncInterface;
 use App\Contracts\SpeakingAssessmentServiceInterface;
+use App\Contracts\StepAnalyticsServiceInterface;
+use App\Contracts\StepFeedbackServiceInterface;
+use App\Contracts\StepVideoServiceInterface;
 use App\Contracts\SubscriptionServiceInterface;
+use App\Contracts\SupportAgentServiceInterface;
 use App\Contracts\SupportTicketServiceInterface;
+use App\Contracts\SupportTriageServiceInterface;
+use App\Contracts\TeamDashboardServiceInterface;
 use App\Contracts\TryoutAnswerServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Contracts\TryoutBankImportServiceInterface;
@@ -99,12 +113,14 @@ use App\Contracts\VaultServiceInterface;
 use App\Contracts\VoucherServiceInterface;
 use App\Contracts\WritingAssessmentServiceInterface;
 use App\Contracts\XpServiceInterface;
+use App\Filament\Navigation\FocusedNavigationManager;
 use App\Filament\RichEditor\FontFamilyPlugin;
 use App\Filament\RichEditor\FontSizePlugin;
 use App\Models\User;
 use App\Services\ActivityTracker;
 use App\Services\AdaptiveQuestionSelector;
 use App\Services\AdminGrantService;
+use App\Services\AiEvalService;
 use App\Services\AiFeedbackService;
 use App\Services\AnswerChecker;
 use App\Services\ApplicationAccessService;
@@ -116,11 +132,14 @@ use App\Services\BrainstormingSessionService;
 use App\Services\CeoDashboardService;
 use App\Services\CheckoutService;
 use App\Services\CoinService;
+use App\Services\CommunitySignalService;
 use App\Services\ConsentService;
 use App\Services\ContentOverrideService;
 use App\Services\CuratedScholarshipService;
 use App\Services\CvService;
+use App\Services\DailyDigestService;
 use App\Services\DashboardInsightsService;
+use App\Services\DataHomeService;
 use App\Services\DiamondEventService;
 use App\Services\DiamondShopService;
 use App\Services\DocumentExampleService;
@@ -156,11 +175,13 @@ use App\Services\ModuleOutlineService;
 use App\Services\ModuleReadinessService;
 use App\Services\NoticeService;
 use App\Services\OriginalityChecker;
+use App\Services\PackageExportService;
 use App\Services\PaymentWebhookService;
 use App\Services\PracticeSubmissionService;
 use App\Services\PremiumShowcaseService;
 use App\Services\PricingService;
 use App\Services\ProductTourService;
+use App\Services\ProfileInsightService;
 use App\Services\ProfilingService;
 use App\Services\ProgressService;
 use App\Services\PromoBannerService;
@@ -169,7 +190,10 @@ use App\Services\ReferralService;
 use App\Services\RichContentRenderer;
 use App\Services\ScholarshipAnalysisService;
 use App\Services\ScholarshipApplicationService;
+use App\Services\ScholarshipBookletService;
 use App\Services\ScholarshipCalendarService;
+use App\Services\ScholarshipDataHealthService;
+use App\Services\ScholarshipDuplicateService;
 use App\Services\ScholarshipImageService;
 use App\Services\ScholarshipLogoService;
 use App\Services\ScholarshipMatchingService;
@@ -180,10 +204,15 @@ use App\Services\ScholarshipTrackService;
 use App\Services\SiteAnalyticsService;
 use App\Services\SiteSettingService;
 use App\Services\SkularDashboardReports;
-use App\Services\SkularDashboardSync;
 use App\Services\SpeakingAssessmentService;
+use App\Services\StepAnalyticsService;
+use App\Services\StepFeedbackService;
+use App\Services\StepVideoService;
 use App\Services\SubscriptionService;
+use App\Services\SupportAgentService;
 use App\Services\SupportTicketService;
+use App\Services\SupportTriageService;
+use App\Services\TeamDashboardService;
 use App\Services\TryoutAnswerService;
 use App\Services\TryoutAttemptService;
 use App\Services\TryoutBankImportService;
@@ -202,11 +231,14 @@ use App\Services\XpService;
 use App\Support\DiamondEarned;
 use App\Support\DiamondShortfall;
 use App\Support\MaterialStyles;
+use App\Support\VoucherBoost;
 use Carbon\CarbonImmutable;
+use Filament\Navigation\NavigationManager;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Foundation\Events\LocaleUpdated;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -230,6 +262,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->registerServiceBindings();
+        // Objektif 6 (keputusan Farhan 2026-12-08): the admin menu only shows the groups of the current view.
+        $this->app->scoped(NavigationManager::class, fn (): NavigationManager => new FocusedNavigationManager);
     }
 
     /**
@@ -239,6 +273,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // Pengaturan Situs: admin overrides replace config values before anything reads them.
         $this->app->make(SiteSettingServiceInterface::class)->applyOverrides();
+        // Promo Desember (keputusan Farhan 2026-12-08): bigger Pro vouchers until voucher.boost.until, then normal.
+        VoucherBoost::apply();
         $this->configureDefaults();
         $this->registerPerformanceInstrumentation();
         $this->optimizeBladeComponents();
@@ -408,7 +444,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CuratedScholarshipServiceInterface::class, CuratedScholarshipService::class);
         $this->app->bind(AdminGrantServiceInterface::class, AdminGrantService::class);
         $this->app->bind(SkularDashboardReportsInterface::class, SkularDashboardReports::class);
-        $this->app->bind(SkularDashboardSyncInterface::class, SkularDashboardSync::class);
         $this->app->scoped(DocumentExampleServiceInterface::class, DocumentExampleService::class);
         // Scoped: the Fortify response reads the outcome of the send made earlier in the same request.
         $this->app->scoped(EmailVerificationServiceInterface::class, EmailVerificationService::class);
@@ -417,6 +452,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ConsentServiceInterface::class, ConsentService::class);
         $this->app->bind(ScholarshipAnalysisServiceInterface::class, ScholarshipAnalysisService::class);
         $this->app->bind(ScholarshipResearchServiceInterface::class, ScholarshipResearchService::class);
+        $this->app->bind(ScholarshipDuplicateServiceInterface::class, ScholarshipDuplicateService::class);
+        $this->app->bind(ScholarshipBookletServiceInterface::class, ScholarshipBookletService::class);
+        $this->app->bind(CuratedScholarshipServiceInterface::class, fn (): CuratedScholarshipService => new CuratedScholarshipService);
+        $this->app->bind(ScholarshipDataHealthServiceInterface::class, ScholarshipDataHealthService::class);
         $this->app->bind(ScholarshipLogoServiceInterface::class, ScholarshipLogoService::class);
         $this->app->bind(ScholarshipCalendarServiceInterface::class, ScholarshipCalendarService::class);
         $this->app->bind(VoucherServiceInterface::class, VoucherService::class);
@@ -432,6 +471,13 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ArenaServiceInterface::class, ArenaService::class);
         $this->app->bind(UserPreferenceServiceInterface::class, UserPreferenceService::class);
         $this->app->bind(MatchFeedbackServiceInterface::class, MatchFeedbackService::class);
+        $this->app->bind(StepFeedbackServiceInterface::class, StepFeedbackService::class);
+        $this->app->bind(StepAnalyticsServiceInterface::class, StepAnalyticsService::class);
+        $this->app->bind(ProfileInsightServiceInterface::class, ProfileInsightService::class);
+        $this->app->bind(TeamDashboardServiceInterface::class, TeamDashboardService::class);
+        $this->app->bind(DailyDigestServiceInterface::class, DailyDigestService::class);
+        $this->app->bind(AiEvalServiceInterface::class, AiEvalService::class);
+        $this->app->bind(CommunitySignalServiceInterface::class, CommunitySignalService::class);
         $this->app->bind(PaymentGatewayInterface::class, MidtransGateway::class);
         $this->app->bind(PaymentWebhookServiceInterface::class, PaymentWebhookService::class);
         $this->app->bind(PricingServiceInterface::class, PricingService::class);
@@ -466,6 +512,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ScholarshipPathServiceInterface::class, ScholarshipPathService::class);
         $this->app->bind(ScholarshipReportServiceInterface::class, ScholarshipReportService::class);
         $this->app->bind(SupportTicketServiceInterface::class, SupportTicketService::class);
+        $this->app->bind(SupportTriageServiceInterface::class, SupportTriageService::class);
+        $this->app->bind(SupportAgentServiceInterface::class, SupportAgentService::class);
         $this->app->bind(TwibbonServiceInterface::class, TwibbonService::class);
 
         // Kenali Diri journey, scholarship tracks and Admin Product in-place editing.
@@ -473,8 +521,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(JourneyAiServiceInterface::class, JourneyAiService::class);
         $this->app->bind(JourneyContentServiceInterface::class, JourneyContentService::class);
         $this->app->bind(JourneyServiceInterface::class, JourneyService::class);
+        $this->app->bind(DataHomeServiceInterface::class, DataHomeService::class);
         $this->app->bind(OriginalityCheckerInterface::class, OriginalityChecker::class);
         $this->app->bind(ScholarshipTrackServiceInterface::class, ScholarshipTrackService::class);
+        $this->app->bind(PackageExportServiceInterface::class, PackageExportService::class);
         $this->app->bind(XpServiceInterface::class, XpService::class);
 
         // Diamond Skular: daily missions and the Diamond shop (revisi 2026-12-08).
@@ -482,6 +532,8 @@ class AppServiceProvider extends ServiceProvider
         // Singleton: it remembers the values from code that the overrides replaced.
         $this->app->singleton(SiteSettingServiceInterface::class, SiteSettingService::class);
         $this->app->bind(DiamondShopServiceInterface::class, DiamondShopService::class);
+        // Scoped: one read of every active video per request, shared by all step bodies of Daftar.
+        $this->app->scoped(StepVideoServiceInterface::class, StepVideoService::class);
 
         // Try Out (simulasi IELTS): domain separate from the module flow.
         $this->app->bind(AdaptiveQuestionSelectorInterface::class, AdaptiveQuestionSelector::class);
@@ -517,6 +569,9 @@ class AppServiceProvider extends ServiceProvider
         // QC mobile 2026-12-06: the UI is Indonesian, so translatedFormat()/diffForHumans() read "Des", "Desember",
         // "2 minggu lagi" instead of English month names. APP_LOCALE itself stays as configured (AGENTS.md).
         Date::setLocale('id');
+        // QA 2026-12-08: every Livewire update calls app()->setLocale() with APP_LOCALE, and Laravel then resets
+        // Carbon to it, so dates re-rendered after a click read "May" instead of "Mei". Keep Carbon Indonesian.
+        Event::listen(LocaleUpdated::class, fn () => Date::setLocale('id'));
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),

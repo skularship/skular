@@ -15,6 +15,9 @@ use App\Livewire\Mentor\LiveChat;
 use App\Models\CoinTransaction;
 use App\Models\LiveMentorFeedback;
 use App\Models\LiveMentorMessage;
+use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
+use App\Models\ScholarshipStep;
 use App\Models\Subscription;
 use App\Models\Tryout;
 use App\Models\User;
@@ -129,8 +132,8 @@ test('feedback needs an answered session and own tags become hints', function ()
     expect(LiveMentorFeedback::query()->count())->toBe(2)
         ->and(LiveMentorFeedback::query()->first()->tags)->toBe(['terlalu_panjang'])
         ->and($this->mentor->learnedHints($this->user)['own'])->toBe(['Jawab lebih ringkas dari biasanya.'])
-        // Useful feedback earns 1 Diamond once a day (two sessions, one reward).
-        ->and(CoinTransaction::query()->where('user_id', $this->user->id)->where('reference', 'like', 'effort:mentor_feedback:%')->count())->toBe(1);
+        // Keputusan Farhan 2026-12-09: every feedback earns 1 Diamond (two sessions, two rewards).
+        ->and(CoinTransaction::query()->where('user_id', $this->user->id)->where('reference', 'like', 'effort:mentor_feedback:%')->count())->toBe(2);
 });
 
 test('the Pembahasan context holds the key of the question in view only for Pro', function () {
@@ -180,6 +183,48 @@ test('the floating mentor shows on the Daftar page and runs a session with feedb
     expect(LiveMentorFeedback::query()->count())->toBe(1);
 });
 
+test('closing the panel keeps the conversation and the next question carries it as history', function () {
+    LiveMentorAgent::fake(['Jawaban pertama.', 'Jawaban kedua.'])->preventStrayPrompts();
+
+    $chat = Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->call('skipSetup')
+        ->set('question', 'Apa itu esai beasiswa?')
+        ->call('send', null, 'Daftar')
+        ->assertSee('Jawaban pertama.');
+
+    // Masukan mentee 2026-12-09: close (feedback skipped), reopen on another page, the transcript is still there.
+    $chat->call('requestClose')->assertReturned(false)->call('skipFeedback');
+    $chat->call('requestClose')->assertReturned(true);
+
+    Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->assertSee('Apa itu esai beasiswa?')
+        ->assertSee('Jawaban pertama.')
+        ->set('question', 'Contohnya gimana?')
+        ->call('send', null, 'Daftar')
+        ->assertSee('Jawaban kedua.');
+
+    LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'Contohnya gimana?')
+        && collect($prompt->messages ?? [])->contains(fn ($message): bool => str_contains((string) $message->content, 'Jawaban pertama.')));
+});
+
+test('"Obrolan baru" clears the conversation after its feedback', function () {
+    LiveMentorAgent::fake(['Jawaban pertama.']);
+
+    $chat = Livewire::actingAs($this->user)->test(LiveChat::class)
+        ->call('open')
+        ->call('skipSetup')
+        ->set('question', 'Apa itu esai beasiswa?')
+        ->call('send', null, 'Daftar')
+        ->call('newSession')
+        ->assertSet('screen', 'feedback')
+        ->set('rating', 'bagus')
+        ->call('submitFeedback');
+
+    $chat->assertDontSee('Jawaban pertama.');
+});
+
 test('the galak tone switches the style to slang without insults beyond the lesson', function () {
     LiveMentorAgent::fake(['Hadeh. Sini gue ajarin.']);
     $this->mentor->savePreferences($this->user, ['length' => 'singkat', 'tone' => 'galak', 'format' => 'poin', 'examples' => 'ya']);
@@ -217,4 +262,50 @@ test('a role mode adds its trusted role and the profile summary to the prompt', 
     LiveMentorAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<peran_sesi>')
         && str_contains($prompt->prompt, 'asesor/pewawancara')
         && str_contains($prompt->prompt, '<profil_mentee>'));
+});
+
+test('on Daftar the mentor sees this mentee path in order, not a generic one (Langkah v2)', function () {
+    $mentee = User::factory()->profiled()->create();
+    ScholarshipApplication::factory()->primary()->create([
+        'user_id' => $mentee->id,
+        'scholarship_id' => Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Konteks Uji'])->id,
+    ]);
+
+    $context = app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'dashboard', []);
+
+    expect($context->text)->toContain('Beasiswa Konteks Uji')
+        ->toContain('kerjakan sekarang')
+        ->toContain('Cek Syarat')
+        ->not->toContain($mentee->email);
+});
+
+test('asking about one open Daftar step gives the mentor that step and the scholarship own stage (P3)', function () {
+    $mentee = User::factory()->profiled()->create();
+    $scholarship = Scholarship::factory()->create(['scholarship_name' => 'Beasiswa Fokus Uji']);
+    ScholarshipApplication::factory()->primary()->create(['user_id' => $mentee->id, 'scholarship_id' => $scholarship->id]);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'wawancara', 'title' => 'Wawancara panel', 'body' => 'Tiga juri, 20 menit.', 'source' => 'team']);
+
+    $context = app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'dashboard', [], 'langkah:wawancara');
+
+    expect($context->label)->not->toBe('Daftar')
+        ->and($context->text)->toContain('sedang membuka langkah')
+        ->toContain('Tiga juri, 20 menit.');
+
+    // A focus that is not a path key falls back to the whole path.
+    expect(app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'dashboard', [], 'langkah:<script>')->label)->toBe('Daftar');
+});
+
+test('on a scholarship page the mentor tells team-checked data apart from unchecked AI research (P4)', function () {
+    $mentee = User::factory()->profiled()->create();
+    $scholarship = Scholarship::factory()->create(['research_documents' => [
+        ['key' => 'ktp', 'name' => 'KTP', 'detail' => null, 'required' => true, 'example' => null, 'source_url' => 'https://x.test', 'verified' => true],
+        ['key' => 'cv', 'name' => 'CV', 'detail' => null, 'required' => true, 'example' => null, 'source_url' => 'https://x.test', 'verified' => false],
+    ]]);
+    ScholarshipStep::query()->create(['scholarship_id' => $scholarship->id, 'position' => 1, 'kind' => 'wawancara', 'title' => 'Wawancara akhir', 'source' => ScholarshipStep::SOURCE_AI]);
+
+    $text = app(LiveMentorContextServiceInterface::class)->resolve($mentee, 'scholarships.show', ['scholarship' => $scholarship->id])->text;
+
+    expect($text)->toContain('Berkas (dicek tim Skular): KTP')
+        ->toContain('belum dicek tim): CV')
+        ->toContain('Wawancara akhir (riset AI, belum dicek tim)');
 });

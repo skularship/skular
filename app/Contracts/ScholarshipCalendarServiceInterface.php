@@ -15,4 +15,16 @@ interface ScholarshipCalendarServiceInterface
      * @return list<array{month: int, label: string, items: list<array{id: int, name: string, level: string, kind: string, day: int|null, is_mine: bool}>}>
      */
     public function months(int $year, ?int $user_id = null): array;
+
+    /**
+     * One month as a real calendar (keputusan Farhan 2026-12-08: layout like a wall calendar): weeks Monday-Sunday
+     * with the scholarships that open or close on each day, the ones that usually open this month (estimate), and an
+     * agenda of the days that have something (for phones).
+     *
+     * @param  int  $year  Calendar year.
+     * @param  int  $month  Month 1-12.
+     * @param  int|null  $user_id  The mentee, to mark their own scholarships.
+     * @return array{label: string, weeks: list<list<array{date: string, day: int, in_month: bool, is_today: bool, items: list<array{id: int, name: string, level: string, kind: string, day: int|null, is_mine: bool}>}>>, usual: list<array{id: int, name: string, level: string, kind: string, day: int|null, is_mine: bool}>, agenda: list<array{date: string, label: string, is_today: bool, items: list<array{id: int, name: string, level: string, kind: string, day: int|null, is_mine: bool}>}>, open_now: int}
+     */
+    public function month(int $year, int $month, ?int $user_id = null): array;
 }

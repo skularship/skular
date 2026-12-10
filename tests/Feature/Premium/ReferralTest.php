@@ -35,12 +35,12 @@ test('a friend gets 10 percent off the current price and the order remembers the
 
     $order = app(CheckoutServiceInterface::class)->start($buyer, 'pro_12bln', strtolower($code));
 
-    expect($order->amount)->toBe(225000)
-        ->and($order->discount_amount)->toBe(25000)
+    expect($order->amount)->toBe(135000)
+        ->and($order->discount_amount)->toBe(15000)
         ->and($order->promo_code)->toBe($code)
         ->and($order->referrer_user_id)->toBe($owner->id);
 
-    Http::assertSent(fn ($request) => ($request['transaction_details']['gross_amount'] ?? null) === 225000);
+    Http::assertSent(fn ($request) => ($request['transaction_details']['gross_amount'] ?? null) === 135000);
 });
 
 test('the same order is reused only with the same code', function () {
@@ -91,9 +91,9 @@ test('referral, voucher code and gacha stack, each on what is left', function ()
 
     $order = app(CheckoutServiceInterface::class)->start($buyer, 'pro_12bln', $code, voucher_id: $voucher->id, boost_id: $boost->id);
 
-    // 250.000 - 25.000 (referral) = 225.000, - 22.500 (voucher) = 202.500, - 10.125 (gacha) = 192.375.
-    expect($order->amount)->toBe(192375)
-        ->and($order->discount_amount)->toBe(57625)
+    // 150.000 - 15.000 (referral) = 135.000, - 13.500 (voucher) = 121.500, - 6.075 (gacha) = 115.425.
+    expect($order->amount)->toBe(115425)
+        ->and($order->discount_amount)->toBe(34575)
         ->and($order->referrer_user_id)->toBe($owner->id)
         ->and($order->user_voucher_id)->toBe($voucher->id)
         ->and($order->gacha_voucher_id)->toBe($boost->id);

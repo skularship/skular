@@ -73,6 +73,8 @@ return [
         'max_steps' => 8,
         'lock_seconds' => 90,
         'retry_after_minutes' => 10,
+        // Keputusan Farhan 2026-12-08: no stages from general knowledge (no source) unless the team turns this on.
+        'fallback_agent' => (bool) env('AI_SCHOLARSHIP_ANALYSIS_FALLBACK', false),
     ],
 
     /*
@@ -113,6 +115,55 @@ return [
         'max_documents' => 12,
         'max_stages' => 7,
         'max_files' => 6,
+        // Data beasiswa 2026-12-08: scholarships researched per night by `scholarships:research` (never opened ones
+        // first). One run is one small text-model call per scholarship; check the provider bill before raising it.
+        'backfill_per_run' => (int) env('AI_SCHOLARSHIP_BACKFILL_PER_RUN', 25),
+        // Riset massal (keputusan Farhan 2026-12-08: "cukup 1 kali riset tapi maksimal"): the nightly job studies each
+        // scholarship ONCE with this bigger budget (more pages, the official booklet PDF, a longer agent timeout; it
+        // runs in the console, so the 60 s web limit does not apply), then never again unless the team asks
+        // (`--all`, `--id`). A site that keeps failing is tried at most `max_attempts` nights. Check the provider bill
+        // before raising the budget: a booklet adds roughly 3k prompt tokens per scholarship, once.
+        'deep' => [
+            'extra_pages' => 4,
+            'deep_pages' => 2,
+            'extra_page_chars' => 30000,
+            'prompt_chars' => 9000,
+            'extra_prompt_chars' => 4000,
+            'booklets' => 2,
+            'booklet_pages' => 40,
+            'booklet_chars' => 60000,
+            'booklet_prompt_chars' => 12000,
+            'booklet_timeout_seconds' => 20,
+            'booklet_max_bytes' => 15000000,
+            // Poppler's pdftotext (apt install poppler-utils); without it the booklets are skipped.
+            'pdftotext' => env('PDFTOTEXT_PATH', 'pdftotext'),
+            'agent_timeout_seconds' => 120,
+            'max_attempts' => 2,
+        ],
+        // Riset multi-sumber (permintaan Farhan 2026-12-09, "jangan cuma cari dari 1 laman ... akurat dan
+        // akuntabel"): in the one-time deep research only, an internet search (OpenRouter web plugin, about USD 0.02
+        // per search) finds up to `pages` independent pages (campus, government, news) that are read as comparison
+        // sources W1..Wn. They never add berkas, stages or eligibility (official sources only); they only cross-check
+        // the funding amount: an amount is kept when an official source states it, or when at least
+        // `min_confirmations` different sites state the same number.
+        'cross_check' => [
+            'enabled' => (bool) env('AI_RESEARCH_CROSS_CHECK', true),
+            'web_results' => 6,
+            'pages' => 3,
+            'page_chars' => 20000,
+            'prompt_chars' => 2500,
+            'min_confirmations' => 2,
+        ],
+        // Booklet (keputusan Farhan 2026-12-08 malam, Beasiswa Garuda): the newest booklet or last year's from the
+        // official site; else an internet search for "booklet beasiswa {nama} {tahun lalu}" through OpenRouter's web
+        // search plugin (about USD 0.02 per search at 5 results, once per scholarship per `search_every_days`; check
+        // the provider bill before raising it); else mentees upload it (`uploads_per_day` per mentee).
+        'booklet' => [
+            'web_search' => (bool) env('AI_BOOKLET_WEB_SEARCH', true),
+            'web_results' => 5,
+            'search_every_days' => 30,
+            'uploads_per_day' => 3,
+        ],
     ],
 
     /*
@@ -125,6 +176,12 @@ return [
     | based on your application's available caching stores and needs.
     |
     */
+
+    // P4 2026-12-08 (objektif 5): `php artisan ai:eval` (cases in database/data/ai-eval) must pass at least this share
+    // of cases before a prompt or model change is released. The model itself still comes only from providers below.
+    'eval' => [
+        'min_pass_percent' => (int) env('AI_EVAL_MIN_PASS_PERCENT', 80),
+    ],
 
     'caching' => [
         'embeddings' => [

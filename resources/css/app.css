@@ -774,8 +774,14 @@
 .sk-reveal.is-in {
     opacity: 1;
     transform: none;
-    filter: blur(0);
+    /* "none", not blur(0): any other filter value makes the element the containing block of its position:fixed
+       children, so a bottom sheet inside a revealed card would sit on the card instead of the screen. */
+    filter: none;
     clip-path: inset(0 0 0 0);
+}
+
+.sk-reveal.is-in:not([data-rv='clip']) {
+    clip-path: none;
 }
 
 /* Page entrance after wire:navigate. Fill mode "backwards" so no transform is
@@ -1995,6 +2001,14 @@ html[data-density='compact'] {
 
 html[data-density='large'] {
     font-size: 115%;
+}
+
+/* Revisi 2026-12-08 (QA HP 360px): 115% on a narrow phone pushed the header and cards off the screen. "Besar" stays
+   bigger than the default there, but within what a 360-400px screen can hold. */
+@media (width < 25rem) {
+    html[data-density='large'] {
+        font-size: 103%;
+    }
 }
 
 /* Revisi 2026-12-06: until the mentee picks a size, phones start on "Kecil" so the screen feels roomy. */
@@ -4615,5 +4629,38 @@ html {
 @media print {
     body:has(.sk-package) :is(header, nav, aside, [data-float-dock], [data-scroll-hide]) {
         display: none !important;
+    }
+}
+
+/* Phones and tablets light and simple (keputusan Farhan 2026-12-08): no live blur behind the glass bars (solid cream
+   instead) and no scroll-in animation; content is simply there. Desktop keeps both. */
+@media (max-width: 1023px) {
+    .sk-glass,
+    .sk-glass-dark {
+        backdrop-filter: none;
+    }
+
+    .sk-glass {
+        background: color-mix(in oklab, white 94%, var(--color-brand-cream));
+    }
+
+    .sk-glass-dark {
+        background: var(--color-brand-teal-deep);
+    }
+
+    .sk-glass::before,
+    .sk-glass::after {
+        display: none;
+    }
+
+    :root .sk-reveal,
+    :root .sk-reveal[data-rv],
+    :root .sk-reveal.is-above,
+    :root .sk-reveal.is-above[data-rv] {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        clip-path: none;
+        transition: none;
     }
 }

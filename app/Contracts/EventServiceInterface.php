@@ -83,6 +83,12 @@ interface EventServiceInterface
     public function canSeeLink(User $user, Event $event): bool;
 
     /**
+     * Player URL of the YouTube/Drive live stream for a registered mentee,
+     * from 30 minutes before the start until the event ends; null otherwise.
+     */
+    public function streamEmbedFor(User $user, Event $event): ?string;
+
+    /**
      * Mark registrations as attended (admin bulk action) and record event_attended once each.
      *
      * @param  iterable<EventRegistration>  $registrations

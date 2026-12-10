@@ -1,4 +1,6 @@
-{{-- "Lanjutkan dengan Google" button linking to the Google OAuth redirect route (GoogleAuthController). --}}
+{{-- "Lanjutkan dengan Google" button linking to the Google OAuth redirect route (GoogleAuthController). A failed
+     Google sign-in comes back as the "google" error (revisi 2026-12-09), shown right under the button, so it never
+     opens the email form. --}}
 @php
     $configured = app(\App\Contracts\GoogleAuthServiceInterface::class)->isConfigured();
 @endphp
@@ -6,7 +8,7 @@
 @if ($configured)
     <a
         href="{{ route('auth.google.redirect') }}"
-        class="inline-flex h-10 w-full items-center justify-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal"
+        class="inline-flex h-12 w-full items-center justify-center gap-3 rounded-xl border-2 border-zinc-300 bg-white px-4 text-base font-semibold text-zinc-800 shadow-sm transition hover:border-zinc-300 hover:bg-zinc-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal"
         data-test="google-login-button"
     >
         <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -19,3 +21,7 @@
         {{ __('Lanjutkan dengan Google') }}
     </a>
 @endif
+
+@error('google')
+    <p class="-mt-3 text-center text-sm font-semibold text-red-600" role="alert" data-test="google-login-error">{{ $message }}</p>
+@enderror

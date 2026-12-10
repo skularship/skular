@@ -258,7 +258,7 @@
             @endif
         </div>
 
-        <div class="grid gap-3 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div class="sk-rise sk-rise-2 rounded-[22px] border border-line bg-white p-4">
                 <p class="font-display text-sm font-bold text-ink">{{ __('Kekuatan jawaban') }}</p>
                 <ul class="mt-2 space-y-1.5">

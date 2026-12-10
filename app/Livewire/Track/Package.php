@@ -4,7 +4,9 @@ namespace App\Livewire\Track;
 
 use App\Contracts\ApplicationAccessServiceInterface;
 use App\Contracts\JourneyServiceInterface;
+use App\Contracts\PackageExportServiceInterface;
 use App\Contracts\ScholarshipTrackServiceInterface;
+use App\Contracts\StepAnalyticsServiceInterface;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
@@ -18,7 +20,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Paket Daftar (/jalur/{application}/paket, revisi 2026-12-06 malam, "export hasilnya"): everything the mentee made
- * for one scholarship on one page, ready to copy into the official form, download as text or save as PDF (print).
+ * for one scholarship on one page: each part ready to copy, everything as one .zip (uploaded berkas + texts), or
+ * saved as PDF (print).
  * Also shows what carries over to the next scholarship. Only the mentee's own data; the essay text only when the
  * essay is open for them (plans.*.essay), otherwise a lock with the way to open it.
  */
@@ -34,6 +37,13 @@ class Package extends Component
     public int $application_id = 0;
 
     /**
+     * Shown inside its Daftar step sheet (P3 2026-12-08, objektif 1): no back link, "Tandai sudah kirim" opens the Kirim
+     * step on the same page.
+     */
+    #[Locked]
+    public bool $inline = false;
+
+    /**
      * Open the package; other mentees' applications are 404.
      *
      * @param  ScholarshipApplication  $application  Route model.
@@ -46,30 +56,45 @@ class Package extends Component
     }
 
     /**
-     * Mark the package as exported (first copy, download or print), which finishes the "Ambil Paket Daftarmu" step.
+     * Mark the package as exported (first copy, download or print), which finishes the "Paket Daftar" step.
      */
     public function markExported(): void
     {
         $application = $this->application();
+        app(StepAnalyticsServiceInterface::class)->record($this->user(), $application->id, 'export', 'export');
 
         if ($application->exported_at === null) {
             $application->forceFill(['exported_at' => now()])->save();
+            $this->dispatch('daftar-refresh');
             $this->smallWin(__('Paketmu siap dibawa ke situs resmi!'));
         }
     }
 
     /**
-     * Download the package as a plain text file (the mentee's own words only).
+     * Download the package as one .zip (keputusan Farhan 2026-12-08, revisi malam: "isi .zip berkas yang pernah
+     * diunggah, bukan .txt"): the files the mentee uploaded (this scholarship's berkas first, then the rest of Setoran
+     * Berkas) plus the essay as a Word .docx. Nothing uploaded and no essay yet = a nudge instead of an empty zip.
      */
-    public function download(): StreamedResponse
+    public function download(PackageExportServiceInterface $export): ?StreamedResponse
     {
-        $this->markExported();
-        $text = $this->plainText();
-        $name = 'paket-daftar-'.Str::slug($this->application()->scholarship->scholarship_name).'.txt';
+        $data = $this->package();
+        $documents = $data['needs_essay'] && $data['essay'] !== '' ? ['Esai' => $data['essay']."\n"] : [];
+        $zip = $export->zip($this->application(), $documents);
 
-        return response()->streamDownload(function () use ($text): void {
-            echo $text;
-        }, $name, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        if ($zip['files'] === 0 && $documents === []) {
+            @unlink($zip['path']);
+            $this->dispatch('toast', variant: 'info', text: __('Belum ada berkas yang kamu unggah. Taruh berkasmu di langkah Seleksi Berkas dulu ya.'));
+
+            return null;
+        }
+
+        $this->markExported();
+        $name = 'paket-daftar-'.Str::slug($data['scholarship']->scholarship_name).'.zip';
+
+        return response()->streamDownload(function () use ($zip): void {
+            readfile($zip['path']);
+            @unlink($zip['path']);
+        }, $name, ['Content-Type' => 'application/zip']);
     }
 
     /**
@@ -109,18 +134,20 @@ class Package extends Component
             : implode("\n\n", array_column($blocks, 'body'));
 
         $berkas = $tracks->berkas($application, $snapshot->profile_complete);
+        $needs = $scholarship->selectionNeeds();
 
         return [
             'application' => $application,
             'scholarship' => $scholarship,
-            'needs_essay' => $scholarship->requires_essay,
+            // Keputusan Farhan 2026-12-08 (Esai di KIP-K): the written stages decide, not the default-on flags.
+            'needs_essay' => $needs['esai'],
             'essay_open' => $essay_open,
             'essay' => $essay_open ? $essay : '',
             'essay_words' => $essay === '' ? 0 : str_word_count(preg_replace('/[^\pL\pN\s]/u', ' ', $essay) ?? ''),
             'berkas' => $berkas,
             'berkas_ready' => count(array_filter($berkas, fn (array $item): bool => $item['status'] === 'siap')),
             'test_score' => $application->test_score,
-            'needs_test' => $scholarship->requires_language_test,
+            'needs_test' => $needs['tes'],
             'champions' => $snapshot->champions->map(fn ($experience): array => [
                 'name' => (string) $experience->name,
                 'role' => (string) $experience->role,
@@ -140,6 +167,7 @@ class Package extends Component
         $data = $this->package();
         $lines = [
             'PAKET DAFTAR: '.$data['scholarship']->scholarship_name,
+            'File berkas yang sudah kamu lampirkan ada di folder Berkas.',
             'Dibuat di Skular. Daftar tetap lewat situs resmi'.($data['scholarship']->link ? ': '.$data['scholarship']->link : '.'),
             '',
         ];

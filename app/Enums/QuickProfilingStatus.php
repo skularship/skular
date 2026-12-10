@@ -39,7 +39,7 @@ enum QuickProfilingStatus: string implements HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::SMA => 'SMA/SMK',
+            self::SMA => 'SMP/SMA/SMK',
             self::S1 => 'D4/S1',
             self::S2 => 'S2',
             self::S3 => 'S3',
@@ -55,7 +55,7 @@ enum QuickProfilingStatus: string implements HasLabel
     public function description(): string
     {
         return match ($this) {
-            self::SMA => 'Masih sekolah di SMA atau SMK.',
+            self::SMA => 'Masih sekolah di SMP, SMA, atau SMK.',
             self::S1 => 'Sedang kuliah D4 atau S1.',
             self::S2 => 'Sedang kuliah magister.',
             self::S3 => 'Sedang menempuh doktoral.',

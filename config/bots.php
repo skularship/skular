@@ -39,6 +39,11 @@ return [
     // Substrings that are always let through even if they also match a list above (our own fetcher).
     'allow' => ['SkularBot'],
 
+    // Automated QA pass (revisi 2026-12-07, staging): a request whose `X-Skular-QA` header equals this secret skips the
+    // agent block and the guest limit, so the team's Playwright crawler can check every page. Empty = off. Set it only
+    // on staging, never commit the value.
+    'qa_token' => (string) env('BOT_QA_TOKEN', ''),
+
     // Page views per minute per IP for visitors who are not signed in (0 = off). Livewire updates are not counted.
     'guest_per_minute' => (int) env('BOT_GUEST_PER_MINUTE', 120),
 ];

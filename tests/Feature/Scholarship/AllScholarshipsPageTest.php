@@ -254,3 +254,49 @@ test('the catalog works without profiling and offers a visible clear-filter butt
         ->call('resetFilters')
         ->assertSet('level', '');
 });
+
+test('an empty profile filter offers every scholarship when others are open', function () {
+    $mentee = User::factory()->profiled()->create([
+        'level' => EducationLevel::S1,
+        'desired_level' => EducationLevel::S1,
+        'desired_location' => LocationScope::DalamNegeri,
+    ]);
+    Scholarship::factory()->forLevel(EducationLevel::S3)->withoutRequirements()->create([
+        'scholarship_name' => 'Beasiswa Doktor Uji',
+        'scope' => LocationScope::LuarNegeri,
+        'closing_date' => now()->addDays(30)->toDateString(),
+    ]);
+
+    Livewire::actingAs($mentee)
+        ->test(Index::class)
+        ->assertSee('Belum ada lagi yang pas sama profilmu')
+        ->assertSeeHtml('data-test="empty-show-everything"')
+        ->call('showEverything')
+        ->assertSee('Beasiswa Doktor Uji');
+});
+
+test('a chosen scholarship never shows again in the list through another jenjang or letter case', function () {
+    // Masukan mentee 2026-12-09: "Beasiswa BSI Scholarship muncul 2 kali".
+    $chosen = catalogScholarship('BSI Scholarship Uji');
+    $other_level = catalogScholarship('BSI Scholarship Uji', ['level' => EducationLevel::SMA]);
+    $other_case = catalogScholarship(' bsi scholarship uji ');
+    catalogScholarship('Beasiswa Lain Uji');
+
+    app(ScholarshipApplicationServiceInterface::class)->select($this->mentee, [$chosen->id]);
+
+    $component = Livewire::actingAs($this->mentee)->test(Index::class)->set('show_recommendations', false);
+    $listed = collect($component->viewData('scholarships')->items());
+
+    expect($listed->pluck('scholarship_name')->all())->toBe(['Beasiswa Lain Uji'])
+        ->and($component->viewData('variants')->get(Scholarship::nameKey('BSI Scholarship Uji'))->pluck('id')->sort()->values()->all())
+        ->toBe(collect([$chosen->id, $other_level->id, $other_case->id])->sort()->values()->all());
+});
+
+test('same-name scholarships of different letter case share one card', function () {
+    catalogScholarship('Beasiswa Kembar Uji');
+    catalogScholarship('BEASISWA KEMBAR UJI ');
+
+    $listed = collect(Livewire::actingAs($this->mentee)->test(Index::class)->set('show_recommendations', false)->viewData('scholarships')->items());
+
+    expect($listed)->toHaveCount(1);
+});

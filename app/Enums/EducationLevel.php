@@ -12,6 +12,7 @@ enum EducationLevel: string implements HasLabel
 {
     use HasSelectOptions;
 
+    case SMP = 'SMP';
     case SMA = 'SMA';
     case SMK = 'SMK';
     case D3 = 'D3';
@@ -38,11 +39,21 @@ enum EducationLevel: string implements HasLabel
     public function matchingLevels(): array
     {
         return match ($this) {
+            // Keputusan Farhan 2026-12-08: SMP students (scholarships for SMP or to continue to SMA).
+            self::SMP => [self::SMP],
             self::SMA, self::SMK => [self::SMA, self::SMK],
             self::D3, self::D4 => [self::D3, self::D4],
             self::S1 => [self::S1],
             self::S2, self::S3 => [self::S2],
         };
+    }
+
+    /**
+     * Whether a student at this level has report grades (rapor) instead of an IPK.
+     */
+    public function isSchool(): bool
+    {
+        return in_array($this, [self::SMP, self::SMA, self::SMK], true);
     }
 
     /**

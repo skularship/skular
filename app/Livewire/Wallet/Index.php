@@ -27,6 +27,25 @@ class Index extends Component
     use CelebratesSmallWins;
 
     /**
+     * Claim a finished mission from the "Cara dapat Diamond" list (revisi 2026-12-09: missions live in that list).
+     */
+    public function claim(string $key, MissionServiceInterface $missions): void
+    {
+        try {
+            $result = $missions->claim($this->user(), $key);
+        } catch (ValidationException $exception) {
+            $this->dispatch('toast', variant: 'info', text: (string) collect($exception->errors())->flatten()->first());
+
+            return;
+        }
+
+        $found = $result['diamonds'] + $result['bonus'];
+        $this->dispatch('sfx', name: $found > 0 ? 'unlock' : 'success');
+        $this->dispatch('wallet-updated');
+        $this->smallWin($found > 0 ? __('+:n Diamond', ['n' => $found]) : __('Misi beres!'));
+    }
+
+    /**
      * Buy one shop item.
      */
     public function redeem(string $key, DiamondShopServiceInterface $shop): void

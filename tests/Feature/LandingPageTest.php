@@ -31,7 +31,7 @@ test('the hero keeps a single h1 with one message and two stacked actions', func
 
     expect(substr_count($content, '<h1'))->toBe(1)
         ->and($text)->toContain('Satu persiapan, banyak beasiswa.')
-        ->and($text)->toContain('Cara seru dan terarah buat siap daftar lebih banyak beasiswa, lebih cepat.')
+        ->and($text)->toContain('Daftar banyak beasiswa dalam satu website, lebih cepat, lebih tepat.')
         ->and($text)->toContain('Mulai sekarang')
         ->and($text)->toContain('Aku sudah punya akun');
 });

@@ -9,15 +9,19 @@ use App\Http\Controllers\BehaviorDurationController;
 use App\Http\Controllers\EventCalendarController;
 use App\Http\Controllers\HealthCheckController;
 use App\Http\Controllers\IqMaterialPdfController;
+use App\Http\Controllers\OfficialLinkController;
+use App\Http\Controllers\ScholarshipFileController;
 use App\Http\Controllers\ScholarshipMediaController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SubmissionProofController;
 use App\Http\Controllers\TryoutMediaController;
 use App\Http\Controllers\TryoutTheoryPdfController;
+use App\Http\Controllers\TwibbonMediaController;
 use App\Http\Controllers\VaultDownloadController;
 use App\Livewire\Checklist\Show as ChecklistShow;
 use App\Livewire\Cv\Show as CvShow;
 use App\Livewire\Dashboard;
+use App\Livewire\DataHome;
 use App\Livewire\Events\Index as EventsIndex;
 use App\Livewire\Events\Show as EventShow;
 use App\Livewire\Faq\Index as FaqIndex;
@@ -49,10 +53,8 @@ use App\Livewire\Scholarships\Show as ScholarshipShow;
 use App\Livewire\Scholarships\Tracker;
 use App\Livewire\Settings\Hub as SettingsHub;
 use App\Livewire\Support\Help;
-use App\Livewire\Track\Berkas as TrackBerkas;
 use App\Livewire\Track\Essay as TrackEssay;
 use App\Livewire\Track\Package as TrackPackage;
-use App\Livewire\Track\Show as TrackShow;
 use App\Livewire\Track\Test as TrackTest;
 use App\Livewire\Tryout\Index as TryoutIndex;
 use App\Livewire\Tryout\Result as TryoutResult;
@@ -136,14 +138,18 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('kenali-diri/langkah/{step}', JourneyStepOverview::class)->where('step', 'l2|l3a|l3b|l5')->name('journey.step');
         Route::livewire('kenali-diri/tanya/{key}', JourneyQuestion::class)->where('key', '[a-z_.]+')->name('journey.question');
         Route::livewire('profil-diri', JourneyProfilDiri::class)->name('profile.self');
+        // Rumah Data (Langkah v2): everything filled once and reused by every chosen scholarship.
+        Route::livewire('data-saya', DataHome::class)->name('data.home');
 
-        // Jalur beasiswa per chosen scholarship: ticket, berkas, esai per blok, tes bahasa.
-        Route::livewire('jalur/{application}', TrackShow::class)->name('jalur.show');
-        Route::livewire('jalur/{application}/berkas', TrackBerkas::class)->name('jalur.berkas');
+        // Jalur beasiswa per chosen scholarship: esai per blok, tes bahasa, Paket Daftar. 2 halaman (keputusan Farhan
+        // 2026-12-08): the ticket/submit page and the berkas checklist live in the Daftar dropdowns; old links land there.
+        Route::get('jalur/{application}', fn (string $application) => redirect()->route('dashboard', ['jalur' => $application]))->whereNumber('application')->name('jalur.show');
+        Route::get('jalur/{application}/berkas', fn (string $application) => redirect()->to(route('dashboard', ['jalur' => $application]).'#langkah-berkas'))->whereNumber('application')->name('jalur.berkas');
         Route::livewire('jalur/{application}/esai', TrackEssay::class)->name('jalur.esai');
         Route::livewire('jalur/{application}/tes', TrackTest::class)->name('jalur.tes');
         Route::livewire('jalur/{application}/paket', TrackPackage::class)->name('jalur.paket');
         // The old module curriculum (Daftar modul, Latihan) is retired (revisi 2026-12-04): old links land on Daftar.
+        // The module player and akses-gratis are archived too (2026-12-08): they redirect unless content.module_player.
         Route::redirect('roadmap', '/dashboard')->name('roadmap.show');
         Route::livewire('modules/{module}', ModulePlayer::class)->name('modules.show');
         Route::livewire('akses-gratis', FeedbackCommitment::class)->name('feedback.commitment');
@@ -152,8 +158,14 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('scholarships/saya', Tracker::class)->name('scholarships.tracker');
         Route::livewire('scholarships/kalender', Calendar::class)->name('scholarships.calendar');
         Route::livewire('scholarships/{application}/twibbon', Generator::class)->name('twibbon.show');
+        // Twibbon frames and the mentee's own result, same origin (no storage:link dependency, QA 2026-12-08).
+        Route::get('media/twibbon/{path}', TwibbonMediaController::class)->where('path', 'twibbon/(templates|results)/[A-Za-z0-9._-]+')->middleware('throttle:300,1')->name('twibbon.media');
         // Card images and organiser logos, same origin (no storage:link / APP_URL dependency).
         Route::get('media/beasiswa/{path}', ScholarshipMediaController::class)->where('path', 'scholarship(s|-logos)/[A-Za-z0-9._-]+')->middleware('throttle:600,1')->name('scholarships.media');
+        // P1 2026-12-08: "Situs resmi" goes through here so the click is counted (step event official_link).
+        Route::get('scholarships/{scholarship}/situs-resmi', OfficialLinkController::class)->middleware('throttle:60,1')->name('scholarships.official');
+        // Permintaan Farhan 2026-12-09: booklets and official PDFs open in the page's own viewer (Skular's copy).
+        Route::get('scholarships/{scholarship}/file/{key}', ScholarshipFileController::class)->where('key', '[fb][a-z0-9]{1,12}')->middleware('throttle:60,1')->name('scholarships.file');
         Route::livewire('scholarships/{scholarship}', ScholarshipShow::class)->name('scholarships.show');
         Route::livewire('cv', CvShow::class)->name('cv.show');
         Route::livewire('bantuan', Help::class)->name('support.index');

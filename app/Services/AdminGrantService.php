@@ -147,6 +147,57 @@ class AdminGrantService implements AdminGrantServiceInterface
     /**
      * {@inheritDoc}
      */
+    public function blast(User $admin, iterable $users, array $missing_emails, int $diamond, int $pro_days, bool $limited, string $reason, bool $queue_missing = true): array
+    {
+        $reason = $this->guard($admin, $reason);
+
+        if ($diamond <= 0 && $pro_days <= 0) {
+            throw ValidationException::withMessages(['diamond' => __('Isi Diamond, hari Pro, atau keduanya.')]);
+        }
+
+        if ($pro_days > 3650) {
+            throw ValidationException::withMessages(['pro_days' => __('Isi 1 sampai 3.650 hari.')]);
+        }
+
+        $recipients = collect($users)->unique('id')->values();
+        $diamond_sent = $diamond > 0 && $recipients->isNotEmpty() ? $this->sendDiamond($admin, $recipients, $diamond, $reason) : 0;
+        $batch = 'blast:'.Str::uuid();
+        $pro_sent = 0;
+
+        if ($pro_days > 0) {
+            foreach ($recipients as $user) {
+                $this->extendPro($admin, $user, $pro_days, $reason, $batch, $limited);
+                $pro_sent++;
+            }
+        }
+
+        $queued = 0;
+
+        if ($queue_missing) {
+            foreach (array_unique($missing_emails) as $email) {
+                $email = mb_strtolower(trim($email));
+
+                if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+                    continue;
+                }
+
+                PendingGrant::query()->create([
+                    'email' => $email,
+                    'pro_days' => $pro_days > 0 ? $pro_days : null,
+                    'pro_limited' => $limited,
+                    'diamond' => $diamond > 0 ? $diamond : null,
+                    'reason' => $reason,
+                ]);
+                $queued++;
+            }
+        }
+
+        return ['diamond' => $diamond_sent, 'pro' => $pro_sent, 'queued' => $queued];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public function applyPendingGrants(User $user): int
     {
         if ($user->email_verified_at === null || $user->email === '') {

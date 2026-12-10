@@ -123,7 +123,9 @@
                 {{ $started ? __('Lanjutkan') : __('Mulai!') }}
             </x-actions.link-button>
         @else
-            <p class="flex-1 text-center text-sm font-semibold text-muted" data-test="step-locked">{{ __('Terbuka setelah langkah sebelumnya.') }}</p>
+            <x-actions.link-button size="lg" variant="outline" class="flex-1" :href="$unlock_url" wire:navigate icon-trailing="arrow-right" data-test="step-locked">
+                {{ __('Selesaikan langkah sebelumnya dulu') }}
+            </x-actions.link-button>
         @endif
     </x-ui.cta-bar>
 </div>

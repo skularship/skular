@@ -15,10 +15,12 @@ use App\Models\EssayBlock;
 use App\Models\JourneyAiDraft;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use App\Models\VaultDocument;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 
 /**
  * The per-scholarship steps of a Jalur (ESTAFET "Langkah dinamis").
@@ -42,17 +44,34 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
     ) {}
 
     /**
-     * Get the selection stages shown on the ticket.
+     * Get the selection stages shown on the ticket, in order (Langkah v2): the scholarship's own stages from
+     * `scholarship_steps` when the team or the AI research wrote them, else `journey.default_stages`. A stage the
+     * mentee already reported under an older name stays first in the list, so no reported result disappears.
+     * Every list ends with the announcement.
      *
      * @param  ScholarshipApplication  $application  The Jalur.
      * @return array<int, string>
      */
     public function stages(ScholarshipApplication $application): array
     {
-        /** @var array<int, string> $stages */
-        $stages = config('journey.default_stages', ['Administrasi', 'Wawancara', 'Pengumuman']);
+        $own = $application->scholarship->steps()->pluck('title')
+            ->map(fn (string $title): string => mb_substr(trim($title), 0, 80))
+            ->filter(fn (string $title): bool => $title !== '')
+            ->unique()
+            ->values()
+            ->all();
 
-        return $stages;
+        /** @var array<int, string> $stages */
+        $stages = $own !== [] ? $own : config('journey.default_stages', ['Administrasi', 'Wawancara', 'Pengumuman']);
+
+        if ($own !== [] && ! collect($own)->contains(fn (string $title): bool => str_contains(mb_strtolower($title), 'pengumuman'))) {
+            $stages[] = 'Pengumuman';
+        }
+
+        $reported = array_keys($this->stageResults($application));
+        $legacy = array_values(array_diff($reported, $stages));
+
+        return [...$legacy, ...$stages];
     }
 
     /**
@@ -110,7 +129,9 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
         $summaries = [];
 
         foreach ($this->berkasFor($user, $applications, $profile_complete) as $id => $row) {
-            $documents = array_filter($row['items'], fn (array $item): bool => $item['type'] !== 'khusus');
+            // Langkah v2: "Bukti prestasi" follows the story steps, which never gate the path, so it is shown as a
+            // helper but never holds the Berkas step back.
+            $documents = array_filter($row['items'], fn (array $item): bool => $item['type'] !== 'khusus' && $item['id'] !== 'prestasi');
             $ready = count(array_filter($documents, fn (array $item): bool => $item['status'] === 'siap'));
             $percent = $documents === [] ? 0 : (int) floor($ready / count($documents) * 100);
 
@@ -275,8 +296,8 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             }
 
             // Only the special documents this scholarship asks for.
-            if (($row['step'] ?? null) === 'esai' && ! $scholarship->requires_essay
-                || ($row['step'] ?? null) === 'tes' && ! $scholarship->requires_language_test) {
+            // Keputusan Farhan 2026-12-08: the written stages decide (no essay for KIP-K unless a source says so).
+            if (in_array($row['step'] ?? null, ['esai', 'tes'], true) && ! ($needs ??= $scholarship->selectionNeeds())[$row['step']]) {
                 continue;
             }
 
@@ -513,6 +534,11 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
             ]);
         }
 
+        // An acceptance is final: a stage list that changed later must never turn it into a rejection (aturan 9).
+        if ($application->result === ApplicationResult::Accepted) {
+            throw ValidationException::withMessages(['result' => 'Hasil akhirmu sudah tercatat lolos.']);
+        }
+
         DB::transaction(function () use ($user, $application, $stage, $outcome, $stages): void {
             ApplicationStageResult::query()->updateOrCreate(
                 ['scholarship_application_id' => $application->id, 'stage' => $stage],
@@ -555,5 +581,76 @@ class ScholarshipTrackService implements ScholarshipTrackServiceInterface
         }
 
         return JourneyAiDraft::query()->where('user_id', $user->id)->find($draft_id);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function adoptResearchDocuments(ScholarshipApplication $application, array $have_keys): void
+    {
+        $documents = $application->scholarship->research_documents ?? [];
+        $have = array_map('strval', $have_keys);
+
+        DB::transaction(function () use ($application, $documents, $have): void {
+            $existing = $application->checklistItems()->get()->keyBy(fn (ChecklistItem $item): string => mb_strtolower(trim($item->label)));
+            $position = (int) $application->checklistItems()->max('position');
+
+            foreach ($documents as $document) {
+                $label = mb_substr((string) $document['name'], 0, 160);
+                $is_done = in_array((string) $document['key'], $have, true);
+                $item = $existing->get(mb_strtolower(trim($label)));
+
+                if ($item === null) {
+                    $application->checklistItems()->create(['label' => $label, 'is_done' => $is_done, 'position' => ++$position]);
+                } elseif ($is_done && ! $item->is_done) {
+                    $item->forceFill(['is_done' => true])->save();
+                }
+            }
+
+            $application->forceFill(['documents_confirmed_at' => now()])->save();
+        });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function toggleChecklistItem(ScholarshipApplication $application, int $item_id): bool
+    {
+        $item = ChecklistItem::query()
+            ->where('scholarship_application_id', $application->id)
+            ->whereKey($item_id)
+            ->firstOrFail();
+
+        // Unticking makes the item not ready again: the Setoran Berkas document stays in the vault, only detached.
+        $item->forceFill($item->is_done || $item->vault_document_id !== null
+            ? ['is_done' => false, 'kept_in' => null, 'vault_document_id' => null]
+            : ['is_done' => true])->save();
+
+        return $item->is_done;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function keepChecklistItem(ScholarshipApplication $application, int $item_id, string $kept_in, ?int $document_id = null): void
+    {
+        if (! in_array($kept_in, ['sendiri', 'skular'], true) || ($kept_in === 'skular' && $document_id === null)) {
+            throw new InvalidArgumentException('Unknown place for a berkas.');
+        }
+
+        $item = ChecklistItem::query()
+            ->where('scholarship_application_id', $application->id)
+            ->whereKey($item_id)
+            ->firstOrFail();
+
+        if ($kept_in === 'skular') {
+            VaultDocument::query()->where('user_id', $application->user_id)->whereKey($document_id)->firstOrFail();
+        }
+
+        $item->forceFill([
+            'is_done' => true,
+            'kept_in' => $kept_in,
+            'vault_document_id' => $kept_in === 'skular' ? $document_id : null,
+        ])->save();
     }
 }

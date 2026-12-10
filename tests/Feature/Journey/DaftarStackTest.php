@@ -3,13 +3,15 @@
 use App\Contracts\ScholarshipApplicationServiceInterface;
 use App\Enums\EducationLevel;
 use App\Livewire\Dashboard;
+use App\Livewire\Track\Package;
+use App\Livewire\Track\Test;
 use App\Models\Scholarship;
 use App\Models\User;
 use Livewire\Livewire;
 
 /**
- * Daftar (revisi 2026-12-05): one stacked scholarship card with up/down, far locked steps folded into a stub,
- * and sheets that lead with a filled example.
+ * Daftar (revisi 2026-12-05, Langkah v2 2026-12-07): one stacked scholarship card with up/down, every stage open
+ * (no stub), and sheets that lead with a filled example.
  */
 beforeEach(function () {
     $this->mentee = User::factory()->profiled()->create();
@@ -34,21 +36,39 @@ test('the stacked card shows one scholarship with its benefit and moves down and
     expect($this->mentee->scholarshipApplications()->where('is_primary', true)->value('scholarship_id'))->toBe($this->scholarships[2]->id);
 });
 
-test('only the first locked step of each zone is drawn and the rest fold into a stub', function () {
-    $component = Livewire::actingAs($this->mentee)->test(Dashboard::class)
-        ->assertSeeHtml('data-test="langkah-stub"')
-        ->assertSeeHtml('data-test="langkah-nyambung"')
-        ->assertDontSeeHtml('data-test="langkah-mimpi"');
-
-    $component->set('show_all', true)
-        ->assertSeeHtml('data-test="langkah-mimpi"')
-        ->assertDontSeeHtml('data-test="langkah-stub"');
+test('with every stage open nothing folds into a stub (Langkah v2)', function () {
+    Livewire::actingAs($this->mentee)->test(Dashboard::class)
+        ->assertDontSeeHtml('data-test="langkah-stub"')
+        ->assertSeeHtml('data-test="langkah-esai"')
+        ->assertSeeHtml('data-test="langkah-kirim"')
+        ->assertDontSeeHtml('data-test="langkah-cerita"');
 });
 
-test('an open step sheet leads with a filled example and a locked one shows a teaser', function () {
+test('an open step sheet leads with a filled example and no teaser lock', function () {
+    // Cek Syarat shows the mentee's own match instead of an example (Langkah v2).
     Livewire::actingAs($this->mentee)->test(Dashboard::class)
-        ->assertSeeHtml('data-test="example-cerita"')
+        ->assertSeeHtml('data-test="sheet-match"')
+        ->assertDontSeeHtml('data-test="example-syarat"')
+        ->assertSeeHtml('data-test="example-esai"')
         ->assertSee('Contoh hasil yang bagus')
-        ->assertSeeHtml('data-test="peek-nyambung"')
-        ->assertSee('Nanti hasilmu kira-kira begini');
+        ->assertDontSee('Nanti hasilmu kira-kira begini');
+});
+
+test('skor tes and Paket Daftar are done inside their Daftar step sheet, with a full-screen link (P3)', function () {
+    $application = $this->mentee->scholarshipApplications()->where('scholarship_id', $this->scholarships[0]->id)->firstOrFail();
+
+    Livewire::actingAs($this->mentee)->test(Dashboard::class)
+        ->assertSeeHtml('data-test="sheet-fullscreen-export"')
+        ->assertDontSeeHtml('data-test="sheet-go-export"');
+
+    Livewire::actingAs($this->mentee)->test(Package::class, ['application' => $application, 'inline' => true])
+        ->assertSeeHtml('data-test="package-download"')
+        ->assertDontSeeHtml('data-test="package-print"')
+        ->assertDontSee('Kembali ke jalur');
+
+    Livewire::actingAs($this->mentee)->test(Test::class, ['application' => $application, 'inline' => true])
+        ->assertSeeHtml('data-test="test-score"')
+        ->set('score', 'IELTS 7.0')
+        ->call('save')
+        ->assertDispatched('daftar-refresh');
 });

@@ -12,6 +12,7 @@ use Livewire\Component;
 
 /**
  * Running promo banner (revisi 2026-12-07): Lucky Draw discount, testimonials, and Skular Arena sliding on their own.
+ * Hidden on step pages (keputusan Farhan 2026-12-08, see the view).
  * Two places: "top" next to the notification bell (desktop), "sidebar" as a card above the account. Lazy, so it
  * adds nothing to the first render; the mentee can close the sidebar card for the browser session.
  */

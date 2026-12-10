@@ -21,6 +21,11 @@ use Livewire\Component;
  * (window.skularMentorFocus). Template questions per page kind, daily Diamond tiers (LiveMentorServiceInterface),
  * the answer-style setup on first open plus reminders, and a short feedback card when the mentee closes a session
  * with answers. The transcript lives in the server session only (never in the database).
+ *
+ * Masukan mentee 2026-12-09 ("nggak bisa lihat percakapan sebelumnya, tiap chat kayak beda konteks"): closing the
+ * panel, the feedback card and the idle timeout no longer wipe the transcript; the conversation (and the history the
+ * model reads) goes on until the mentee taps "Obrolan baru" or the login session ends. The idle timeout only starts a
+ * new feedback session id.
  */
 class LiveChat extends Component
 {
@@ -32,7 +37,17 @@ class LiveChat extends Component
 
     private const SETUP_SEEN_KEY = 'live_mentor.setup_seen';
 
-    private const MAX_TRANSCRIPT = 24;
+    /**
+     * Session id whose feedback the mentee skipped: closing the panel does not ask again for it.
+     */
+    private const FEEDBACK_SKIPPED_KEY = 'live_mentor.feedback_skipped';
+
+    /**
+     * Set when the feedback card came from "Obrolan baru": the transcript is cleared after it.
+     */
+    private const CLEAR_AFTER_FEEDBACK_KEY = 'live_mentor.clear_after_feedback';
+
+    private const MAX_TRANSCRIPT = 60;
 
     #[Locked]
     public string $route_name = '';
@@ -214,7 +229,7 @@ class LiveChat extends Component
      */
     public function requestClose(LiveMentorServiceInterface $mentor): bool
     {
-        if ($this->screen === 'chat' && $mentor->needsFeedback($this->user(), $this->sessionUuid())) {
+        if ($this->screen === 'chat' && session()->get(self::FEEDBACK_SKIPPED_KEY) !== $this->sessionUuid() && $mentor->needsFeedback($this->user(), $this->sessionUuid())) {
             session()->put(self::FEEDBACK_DUE_KEY, $this->sessionUuid());
             $this->screen = 'feedback';
 
@@ -225,7 +240,7 @@ class LiveChat extends Component
     }
 
     /**
-     * Send the session feedback, then start a fresh session.
+     * Send the session feedback; the conversation stays unless it came from "Obrolan baru".
      */
     public function submitFeedback(LiveMentorServiceInterface $mentor): void
     {
@@ -239,28 +254,30 @@ class LiveChat extends Component
             return;
         }
 
-        $this->closeSession();
+        $this->finishFeedback();
         $this->dispatch('sfx', name: 'success');
         $this->dispatch('live-mentor-close');
         $this->dispatch('toast', variant: 'success', text: __('Makasih! Mentor bakal menyesuaikan jawabannya buat kamu.'));
     }
 
     /**
-     * Skip the feedback; the session still ends.
+     * Skip the feedback; the conversation stays unless it came from "Obrolan baru".
      */
     public function skipFeedback(): void
     {
-        $this->closeSession();
+        session()->put(self::FEEDBACK_SKIPPED_KEY, (string) session()->get(self::FEEDBACK_DUE_KEY, $this->sessionUuid()));
+        $this->finishFeedback();
         $this->dispatch('live-mentor-close');
     }
 
     /**
-     * Start a new conversation now.
+     * Start a new conversation now (the only way the transcript is cleared on purpose).
      */
     public function newSession(LiveMentorServiceInterface $mentor): void
     {
-        if ($mentor->needsFeedback($this->user(), $this->sessionUuid())) {
+        if (session()->get(self::FEEDBACK_SKIPPED_KEY) !== $this->sessionUuid() && $mentor->needsFeedback($this->user(), $this->sessionUuid())) {
             session()->put(self::FEEDBACK_DUE_KEY, $this->sessionUuid());
+            session()->put(self::CLEAR_AFTER_FEEDBACK_KEY, true);
             $this->screen = 'feedback';
 
             return;
@@ -339,7 +356,8 @@ class LiveChat extends Component
     }
 
     /**
-     * Keep the session alive, or end it after the idle time (its feedback becomes due).
+     * Keep the session alive, or start a new session id after the idle time (its feedback becomes due). The
+     * transcript stays, so the mentee can scroll back and the mentor keeps the earlier turns as history.
      */
     private function rollSession(LiveMentorServiceInterface $mentor): void
     {
@@ -352,7 +370,7 @@ class LiveChat extends Component
                 session()->put(self::FEEDBACK_DUE_KEY, (string) $state['uuid']);
             }
 
-            session()->forget([self::SESSION_KEY, self::TRANSCRIPT_KEY]);
+            session()->forget(self::SESSION_KEY);
             $state = null;
         }
 
@@ -363,11 +381,29 @@ class LiveChat extends Component
     }
 
     /**
-     * End the current session and any due feedback.
+     * After the feedback card: clear the conversation only when the mentee asked for a new one.
+     */
+    private function finishFeedback(): void
+    {
+        if (session()->pull(self::CLEAR_AFTER_FEEDBACK_KEY, false)) {
+            $this->closeSession();
+
+            return;
+        }
+
+        session()->forget(self::FEEDBACK_DUE_KEY);
+        $this->rating = '';
+        $this->tags = [];
+        $this->note = '';
+        $this->screen = 'chat';
+    }
+
+    /**
+     * End the current session, its transcript and any due feedback.
      */
     private function closeSession(): void
     {
-        session()->forget([self::SESSION_KEY, self::TRANSCRIPT_KEY, self::FEEDBACK_DUE_KEY]);
+        session()->forget([self::SESSION_KEY, self::TRANSCRIPT_KEY, self::FEEDBACK_DUE_KEY, self::FEEDBACK_SKIPPED_KEY, self::CLEAR_AFTER_FEEDBACK_KEY]);
         $this->rating = '';
         $this->tags = [];
         $this->note = '';

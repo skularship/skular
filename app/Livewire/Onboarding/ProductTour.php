@@ -79,7 +79,8 @@ class ProductTour extends Component
             'key' => $tour->value,
             'steps' => array_map(fn (TourStepData $step): array => $step->toArray(), $tour_service->steps($tour)),
             // The Pro tour never opens by itself here: Notifications\GiftWelcome starts it after the celebration.
-            'auto_start' => $tour !== ProductTourEnum::Pro && $user instanceof User && $tour_service->shouldAutoStart($user, $tour),
+            'auto_start' => $tour !== ProductTourEnum::Pro && $user instanceof User && $tour_service->shouldAutoStart($user, $tour)
+                && $tour_service->isRelevantNow($user, $tour),
         ]);
     }
 }

@@ -29,6 +29,10 @@ return [
 
     'launching_until' => env('PRICING_LAUNCHING_UNTIL'),
 
+    // Keputusan Farhan 2026-12-08: a Pro order never goes below this after referral + voucher + Lucky Draw stack
+    // (closing target Rp25.000-75.000). Checked on the server (CheckoutService::start()) and shown in Toko.
+    'min_pro_price' => (int) env('PRICING_MIN_PRO_PRICE', 25000),
+
     /*
     |--------------------------------------------------------------------------
     | Default plan

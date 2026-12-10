@@ -73,8 +73,10 @@
             </div>
         </div>
 
-        <div class="relative flex items-center gap-2" data-tour="scholarship-filters">
-            <label class="relative min-w-0 flex-1">
+        {{-- Revisi 2026-12-08 (Farhan: "tombol search tertutup filter"): on every phone the search takes its own full row,
+             the Filter / Cara daftar / Urutkan buttons sit below it, so nothing can squeeze or cover the field. --}}
+        <div class="relative flex flex-wrap items-center gap-2" data-tour="scholarship-filters">
+            <label class="relative min-w-0 flex-1 max-sm:basis-full">
                 <span class="sr-only">{{ __('Cari beasiswa') }}</span>
                 <x-icons.app-icon name="magnifying-glass" class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-zinc-400" />
                 <input
@@ -108,23 +110,23 @@
 
             {{-- "Cara daftar" (revisi 2026-12-06 malam): the six-stop flow in a sheet. --}}
             <div x-data="{ how: false }" class="contents">
-                <button type="button" x-on:click="how = true" class="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3.5 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="select" data-test="open-how">
-                    <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar') }}
+                <button type="button" x-on:click="how = true" class="inline-flex size-10 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-brand-line bg-white font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50 sm:w-auto sm:px-4" aria-label="{{ __('Cara daftar') }}" data-sfx="select" data-test="open-how">
+                    <x-icons.app-icon name="map" class="size-4" /><span class="hidden sm:inline">{{ __('Cara daftar') }}</span>
                 </button>
                 <template x-teleport="body">
                     <div x-show="how" x-cloak x-on:keydown.escape.window="how = false" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="{{ __('Cara daftar beasiswa pakai Skular') }}">
                         <div class="absolute inset-0 bg-brand-ink/45" x-show="how" x-transition.opacity x-on:click="how = false"></div>
                         <div x-show="how" x-transition class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-t-[26px] bg-white p-6 shadow-xl sm:rounded-[26px]">
                             <button type="button" x-on:click="how = false" class="absolute end-4 top-4 grid size-9 place-items-center rounded-xl text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Tutup') }}" data-sfx="back"><x-icons.app-icon name="x-mark" class="size-5" /></button>
-                            <x-guide.how-it-works />
+                            <x-guide.how-it-works :application="$primary_application" />
                         </div>
                     </div>
                 </template>
             </div>
 
             {{-- Kalender Beasiswa (masukan mentee 2026-12-06). --}}
-            <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3.5 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="next" data-test="open-calendar">
-                <x-icons.app-icon name="calendar-days" class="size-4" />{{ __('Kalender') }}
+            <a href="{{ route('scholarships.calendar') }}" wire:navigate class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-4 font-display text-sm font-bold text-brand-ink hover:border-brand-teal/50" data-sfx="next" data-test="open-calendar">
+                <x-icons.app-icon name="calendar-days" class="size-4" /><span>{{ __('Kalender') }}</span>
             </a>
 
             {{-- "Urutkan" on its own (revisi 2026-12-06): one tap, no panel to scroll through. --}}
@@ -135,8 +137,8 @@
                     x-bind:aria-expanded="sorting ? 'true' : 'false'"
                     @class([
                         'flex h-12 shrink-0 items-center gap-2 rounded-full border-2 px-3 font-display text-sm font-extrabold transition sm:px-4',
-                        'border-brand-orange bg-brand-peach-soft text-tangerine-ink' => $sort !== 'deadline',
-                        'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort === 'deadline',
+                        'border-brand-orange bg-brand-peach-soft text-tangerine-ink' => $sort !== 'match',
+                        'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $sort === 'match',
                     ])
                     data-sfx="select"
                     data-test="sort-toggle"
@@ -166,7 +168,8 @@
             </div>
 
             {{-- Folded filters: bottom sheet on phones, drop-down panel from sm up. --}}
-            <div x-show="filters" x-cloak class="fixed inset-0 z-40 bg-brand-ink/40 sm:hidden" x-transition.opacity x-on:click="filters = false"></div>
+            {{-- The phone sheet sits above the bottom nav (z-30) and the Mentor / Tanya dock (z-40). --}}
+            <div x-show="filters" x-cloak class="fixed inset-0 z-[55] bg-brand-ink/40 sm:hidden" x-transition.opacity x-on:click="filters = false"></div>
             <div
                 x-show="filters"
                 x-cloak
@@ -178,7 +181,7 @@
                 x-transition:leave="transition duration-150 ease-in"
                 x-transition:leave-start="opacity-100"
                 x-transition:leave-end="translate-y-4 opacity-0 sm:-translate-y-1"
-                class="fixed inset-x-0 bottom-0 z-50 max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-white p-5 pb-8 shadow-xl sm:absolute sm:inset-x-auto sm:top-[calc(100%+10px)] sm:right-0 sm:bottom-auto sm:w-[420px] sm:rounded-[22px] sm:border-2 sm:border-brand-line sm:pb-5"
+                class="fixed inset-x-0 bottom-0 z-[60] max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-white p-5 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-xl sm:absolute sm:z-50 sm:inset-x-auto sm:top-[calc(100%+10px)] sm:right-0 sm:bottom-auto sm:w-[420px] sm:rounded-[22px] sm:border-2 sm:border-brand-line sm:pb-5"
                 role="dialog"
                 aria-label="{{ __('Filter beasiswa') }}"
                 data-test="filter-panel"
@@ -284,7 +287,7 @@
                     </button>
                 @endforeach
                 @if ($active_filters !== [])
-                    <button type="button" wire:click="showEverything" class="font-display text-[0.8125rem] font-extrabold text-brand-teal-deep hover:underline" data-test="show-everything">{{ __('Lihat semua beasiswa') }}</button>
+                    <button type="button" wire:click="showEverything" class="inline-flex min-h-7 items-center font-display text-[0.8125rem] font-extrabold text-brand-teal-deep hover:underline" data-test="show-everything">{{ __('Lihat semua beasiswa') }}</button>
                 @endif
                 @if ($has_profile_filters && ! $on_profile)
                     <button type="button" wire:click="applyProfileFilters" class="inline-flex items-center gap-1 rounded-full border-2 border-dashed border-brand-teal/50 px-3 py-0.5 font-display text-[0.8125rem] font-extrabold text-brand-teal-deep hover:bg-brand-teal-soft" data-test="apply-profile">
@@ -308,8 +311,8 @@
             </h2>
             @if ($mine->isNotEmpty())
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <a href="{{ route('scholarships.tracker') }}" wire:navigate class="font-display text-sm font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="open-tracker">{{ __('Bukti daftar & hasil') }}</a>
-                    <a href="{{ route('dashboard') }}" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat jalannya di Daftar') }}</a>
+                    <a href="{{ route('scholarships.tracker') }}" wire:navigate class="inline-flex min-h-7 items-center font-display text-sm font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="open-tracker">{{ __('Bukti daftar & hasil') }}</a>
+                    <a href="{{ route('dashboard') }}" wire:navigate class="inline-flex min-h-7 items-center font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lihat jalannya di Daftar') }}</a>
                 </div>
             @endif
         </div>
@@ -319,16 +322,16 @@
                 <x-edit.text key="ui:beasiswa.mine.empty" :default="__('Belum ada. Tekan + di kartu beasiswa.')" :label="__('Beasiswa: Pilihanku kosong')" />
             </p>
         @else
-            <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-test="mine-grid">
+            <ul class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-test="mine-grid">
                 @foreach ($mine as $application)
-                    <x-scholarships.pick-card :scholarship="$application->scholarship" :selected="true" :primary="$application->is_primary" :just-moved="$just_moved === $application->scholarship_id">
+                    <x-scholarships.pick-card :scholarship="$application->scholarship" :selected="true" :primary="$application->is_primary" :just-moved="$just_moved === $application->scholarship_id" :variants="$variants->get(\App\Models\Scholarship::nameKey($application->scholarship?->scholarship_name), [])" :selected-ids="$selected_ids">
                         {{-- Revisi 2026-12-05: a plain "Detail" link, so the details are one tap away without the preview. --}}
                         <span class="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-                        <a href="{{ route('scholarships.show', $application->scholarship) }}" wire:navigate class="font-display font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="mine-detail">{{ __('Detail') }}</a>
+                        <a href="{{ route('scholarships.show', $application->scholarship) }}" wire:navigate class="inline-flex min-h-8 items-center font-display font-extrabold text-zinc-500 hover:text-brand-ink hover:underline" data-test="mine-detail">{{ __('Detail') }}</a>
                         @if ($application->is_primary)
-                            <a href="{{ route('jalur.show', $application) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Ringkasan jalur') }}</a>
+                            <a href="{{ route('dashboard', ['jalur' => $application->id]) }}" wire:navigate class="inline-flex min-h-7 items-center font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Buka langkahnya') }}</a>
                         @else
-                            <button type="button" wire:click="makePrimary({{ $application->scholarship_id }})" class="font-display font-extrabold text-brand-teal-deep hover:underline" data-test="make-primary">{{ __('Jadikan utama') }}</button>
+                            <button type="button" wire:click="makePrimary({{ $application->scholarship_id }})" class="inline-flex min-h-8 items-center font-display font-extrabold text-brand-teal-deep hover:underline" data-test="make-primary">{{ __('Jadikan utama') }}</button>
                         @endif
                         </span>
                     </x-scholarships.pick-card>
@@ -343,7 +346,7 @@
 
     {{-- Rekomendasi, or the profiling invitation. --}}
     @if (! $has_profile)
-        <section class="rounded-[26px] sk-grad-sunrise p-[2.5px] shadow-[0_5px_0_var(--color-brand-gold-edge)]" data-tour="match-cta" data-test="match-cta">
+        <section class="rounded-[26px] sk-grad-sunrise p-[2.5px] shadow-[0_5px_0_var(--color-brand-gold-edge)]" data-tour="list" data-test="match-cta">
             <div class="flex flex-col gap-4 rounded-[24px] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div class="flex items-start gap-4">
                     <x-ui.icon-badge icon="sparkles" tone="amber" size="lg" solid />
@@ -377,6 +380,14 @@
         </section>
     @elseif ($show_recommendations && $recommended->isNotEmpty())
         <section id="rekomendasi" aria-labelledby="rekomendasi-title" data-test="recommendation-section" data-tour="list" x-show="! matching" x-transition.opacity.duration.400ms>
+            {{-- Data beasiswa 2026-12-08: mentees profiled before the "Kampus & jurusan" step are asked once, in one tap. --}}
+            @if (auth()->user()?->hasCompletedProfile() && (auth()->user()->campus_type === null || auth()->user()->study_field === null))
+                <a href="{{ route('profiling', ['step' => array_search('study_field', \App\Services\ProfilingService::STEPS, true) + 1]) }}" wire:navigate class="mb-3 flex items-center gap-3 rounded-2xl border-2 border-brand-line bg-white px-4 py-3 text-sm text-zinc-700 hover:border-brand-teal/50" data-test="complete-campus">
+                    <x-icons.app-icon name="academic-cap" class="size-5 shrink-0 text-brand-teal" />
+                    <span class="min-w-0 flex-1"><span class="font-display font-bold text-brand-ink">{{ __('Isi kampus & jurusanmu') }}</span> {{ __('biar rekomendasinya lebih tepat.') }}</span>
+                    <x-icons.app-icon name="chevron-right" class="size-4 shrink-0 text-zinc-400" />
+                </a>
+            @endif
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 id="rekomendasi-title" class="flex items-center gap-2 text-xl font-black text-brand-ink">
                     <span class="grid size-8 place-items-center rounded-xl sk-grad-sunrise text-brand-ink"><x-icons.app-icon name="sparkles" variant="s" class="size-4" /></span>
@@ -389,12 +400,12 @@
             {{-- Revisi 2026-12-06 malam (Farhan): a fresh random pick and layout on every visit, popping in each time. --}}
             <ul @class([
                 'sk-rec-pop mt-3',
-                'grid gap-4 sm:grid-cols-2 lg:grid-cols-3' => $recommend_layout === 'grid',
-                'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:[&>*:first-child]:col-span-2 sm:[&>*:first-child]:row-span-1' => $recommend_layout === 'spotlight',
+                'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3' => $recommend_layout === 'grid',
+                'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:[&>*:first-child]:col-span-2 sm:[&>*:first-child]:row-span-1' => $recommend_layout === 'spotlight',
                 'flex snap-x gap-4 overflow-x-auto pb-3 [&>*]:w-[85%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] lg:[&>*]:w-[31%]' => $recommend_layout === 'carousel',
             ]) data-test="recommendation-grid" data-layout="{{ $recommend_layout }}" wire:key="rec-{{ implode('-', $recommended_ids) }}">
                 @foreach ($recommended as $match)
-                    <x-scholarships.pick-card :scholarship="$match['scholarship']" :recommended="$match['tier']" :tier-variant="$match['tier_variant']" :disabled="$at_limit" :just-moved="$just_moved === $match['scholarship']->id" :variants="$variants->get($match['scholarship']->scholarship_name, [])" :selected-ids="$selected_ids">
+                    <x-scholarships.pick-card :scholarship="$match['scholarship']" :recommended="$match['tier']" :tier-variant="$match['tier_variant']" :disabled="$at_limit" :just-moved="$just_moved === $match['scholarship']->id" :variants="$variants->get(\App\Models\Scholarship::nameKey($match['scholarship']->scholarship_name), [])" :selected-ids="$selected_ids">
                         <a href="{{ route('scholarships.show', $match['scholarship']) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Detail') }}</a>
                     </x-scholarships.pick-card>
                 @endforeach
@@ -434,12 +445,12 @@
                 :icon="filled($search) ? 'magnifying-glass' : ($filtering ? 'funnel' : 'academic-cap')"
                 :title="filled($search)
                     ? __('Yah, belum ketemu!')
-                    : ($filtering ? __('Tidak ada hasil untuk filter ini') : ($mine->isNotEmpty() || $recommended->isNotEmpty() ? __('Semua beasiswa sudah tampil di atas') : __('Belum ada beasiswa yang tersedia')))"
+                    : ($filtering ? __('Tidak ada hasil untuk filter ini') : ($mine->isNotEmpty() || $recommended->isNotEmpty() ? __('Semua beasiswa sudah tampil di atas') : ($others_beyond_profile ? __('Belum ada lagi yang pas sama profilmu') : __('Belum ada beasiswa yang tersedia'))))"
                 :description="filled($search)
                     ? __('Coba gunakan kata kunci lain atau periksa kembali penulisan pencarianmu.')
                     : ($filtering
                         ? __('Coba ubah atau reset filter agar kamu bisa menemukan lebih banyak pilihan.')
-                        : __('Katalog akan bertambah begitu admin menambahkan beasiswa. Cek lagi nanti ya.'))"
+                        : ($others_beyond_profile ? __('Intip semua beasiswa, siapa tahu ada yang tetap bisa kamu kejar.') : __('Katalog akan bertambah begitu admin menambahkan beasiswa. Cek lagi nanti ya.')))"
                 data-test="scholarship-empty"
             >
                 @if ($lacking !== [])
@@ -447,6 +458,8 @@
                 @endif
                 @if ($filtering)
                     <x-actions.button type="button" variant="outline" icon="x-mark" wire:click="resetFilters">{{ __('Hapus filter') }}</x-actions.button>
+                @elseif ($others_beyond_profile)
+                    <x-actions.button type="button" variant="outline" icon="academic-cap" wire:click="showEverything" data-test="empty-show-everything">{{ __('Lihat semua beasiswa') }}</x-actions.button>
                 @endif
             </x-ui.empty-state>
         @else
@@ -457,7 +470,7 @@
                 data-test="scholarship-grid"
             >
                 @foreach ($scholarships as $scholarship)
-                    <x-scholarships.pick-card :scholarship="$scholarship" :disabled="$at_limit || ! $scholarship->isOpen()" :just-moved="$just_moved === $scholarship->id" :variants="$variants->get($scholarship->scholarship_name, [])" :selected-ids="$selected_ids">
+                    <x-scholarships.pick-card :scholarship="$scholarship" :disabled="$at_limit || ! $scholarship->isSelectable()" :just-moved="$just_moved === $scholarship->id" :variants="$variants->get(\App\Models\Scholarship::nameKey($scholarship->scholarship_name), [])" :selected-ids="$selected_ids">
                         <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="font-display font-extrabold text-brand-teal-deep hover:underline">{{ __('Detail') }}</a>
                     </x-scholarships.pick-card>
                 @endforeach

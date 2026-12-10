@@ -5,6 +5,7 @@ namespace App\Contracts;
 use App\Enums\ApplicationResult;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
@@ -96,6 +97,18 @@ interface ScholarshipApplicationServiceInterface
      * Promote an application to be the mentee's primary scholarship.
      */
     public function setPrimary(User $user, ScholarshipApplication $application): void;
+
+    /**
+     * Finish the "Cek Kecocokan" step (Langkah v2): the mentee saw the requirements and their match. The first call
+     * counts, later calls change nothing.
+     *
+     * @param  User  $user  The mentee; must own the application.
+     * @param  ScholarshipApplication  $application  The picked scholarship.
+     * @return bool True when this call finished the step.
+     *
+     * @throws AuthorizationException When the application belongs to another mentee.
+     */
+    public function markRequirementsChecked(User $user, ScholarshipApplication $application): bool;
 
     /**
      * Record the mentee's confirmation that they submitted the application externally.

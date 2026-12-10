@@ -360,6 +360,18 @@ class Index extends Component
         $voucher_discount = $picked instanceof UserVoucher ? $vouchers->discount($picked, $after_referral) : 0;
         $after_first = max(0, $after_referral - $voucher_discount);
         $boost_discount = $boost instanceof UserVoucher ? $vouchers->discount($boost, $after_first) : 0;
+        // Same floor as CheckoutService::start() (keputusan Farhan 2026-12-08): the last discount gives way first.
+        $floor = $pricing->proFloor($base_amount);
+
+        if ($after_first - $boost_discount < $floor) {
+            $boost_discount = max(0, $after_first - $floor);
+
+            if ($after_first < $floor) {
+                $voucher_discount = max(0, $after_referral - $floor);
+                $after_first = $after_referral - $voucher_discount;
+                $boost_discount = 0;
+            }
+        }
 
         $diamond_boost = $user instanceof User ? $vouchers->bestDiamondBoost($user) : null;
 
@@ -408,7 +420,8 @@ class Index extends Component
     private function effort(User $user): array
     {
         $application_ids = $user->scholarshipApplications()->pluck('id');
-        $essay_needed = $user->scholarshipApplications()->whereHas('scholarship', fn ($query) => $query->where('requires_essay', true))->count()
+        $essay_needed = $user->scholarshipApplications()->with('scholarship')->get()
+            ->filter(fn ($application): bool => $application->scholarship->selectionNeeds()['esai'])->count()
             * count((array) config('journey.essay.blocks', []));
         $essay_done = EssayBlock::query()->whereIn('scholarship_application_id', $application_ids)->where('is_done', true)->count();
         $berkas_done = ChecklistItem::query()->whereIn('scholarship_application_id', $application_ids)->where(fn ($query) => $query->where('is_done', true)->orWhereNotNull('vault_document_id'))->count();
@@ -441,7 +454,7 @@ class Index extends Component
 
         foreach ($user->scholarshipApplications()->with('scholarship')->get() as $application) {
             $berkas = ChecklistItem::query()->where('scholarship_application_id', $application->id)->where('is_done', false)->whereNull('vault_document_id')->count();
-            $essay = $application->scholarship->requires_essay
+            $essay = $application->scholarship->selectionNeeds()['esai']
                 ? max(0, $blocks - EssayBlock::query()->where('scholarship_application_id', $application->id)->where('is_done', true)->count())
                 : 0;
             $left = $berkas + $essay;
@@ -450,7 +463,7 @@ class Index extends Component
                 $best = [
                     'name' => (string) $application->scholarship->scholarship_name,
                     'left' => $left,
-                    'url' => $berkas > 0 ? route('jalur.berkas', $application) : route('jalur.esai', $application),
+                    'url' => $berkas > 0 ? route('dashboard', ['jalur' => $application->id]).'#langkah-berkas' : route('jalur.esai', $application),
                 ];
             }
         }

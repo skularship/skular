@@ -122,6 +122,7 @@
             <ul>
                 <li>{{ __('Midtrans: saat kamu menekan tombol bayar di halaman Paket, Skular memuat skrip pembayaran Midtrans Snap. Midtrans bisa memasang cookie sendiri yang diperlukan untuk memproses pembayaran dan mencegah penipuan. Skrip ini tidak dimuat di halaman lain.') }}</li>
                 <li>{{ __('Google: bila kamu masuk dengan Google, kamu diarahkan ke halaman Google yang memakai cookie Google sendiri.') }}</li>
+                <li>{{ __('YouTube dan Google Drive: rekaman dan siaran live event bisa diputar langsung di halaman event. Pemutarnya baru dimuat setelah kamu menekan tombol putar; YouTube dipakai dalam mode privasi yang ditingkatkan (youtube-nocookie.com), tetapi YouTube/Google tetap bisa memakai cookie atau penyimpanan browser sendiri saat video diputar.') }}</li>
             </ul>
             <p>{{ __('Cookie pihak ketiga diatur oleh kebijakan masing-masing penyedia.') }}</p>
         </x-legal.section>

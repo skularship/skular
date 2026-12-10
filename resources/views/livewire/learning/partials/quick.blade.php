@@ -71,7 +71,7 @@
                     <p class="text-sm font-semibold text-zinc-800">{{ $question->question }}</p>
                 </div>
 
-                <div class="mt-4 grid gap-3 sm:grid-cols-2 sm:ps-10">
+                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:ps-10">
                     @foreach (['1' => __('Benar'), '0' => __('Salah')] as $value => $label)
                         @php $selected = $given === $value; @endphp
 

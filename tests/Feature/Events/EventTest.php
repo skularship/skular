@@ -17,6 +17,7 @@ use App\Models\Event;
 use App\Models\EventRegistration;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Support\VideoEmbed;
 use Database\Seeders\RoleSeeder;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Support\Facades\Mail;
@@ -269,8 +270,10 @@ test('a Gratis mentee watches only the Pro recording marked as free preview and 
         ->assertSee('Buka dengan Pro')
         ->assertDontSee('https://www.youtube.com/watch?v=terkunci');
 
+    // Rekaman YouTube diputar langsung di halaman event (VideoEmbed), bukan lagi tautan keluar.
     $this->actingAs($this->mentee)->get(route('events.show', $preview))->assertOk()
-        ->assertSee('https://www.youtube.com/watch?v=pratinjau')
+        ->assertSeeHtml('data-test="event-recording-player"')
+        ->assertSee('https://www.youtube-nocookie.com/embed/pratinjau?rel=0')
         ->assertSeeHtml('data-test="free-preview-note"')
         ->assertDontSeeHtml('data-test="register-event"');
 
@@ -339,4 +342,43 @@ test('only one event is the free preview, and duplicating it never moves the mar
         ->assertHasNoFormErrors();
 
     expect(Event::query()->where('is_free_preview', true)->pluck('id')->all())->toBe([$first->id]);
+});
+
+test('YouTube and Drive links become embeddable players', function (string $link, ?string $expected) {
+    expect(VideoEmbed::url($link))->toBe($expected);
+})->with([
+    ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0'],
+    ['https://youtu.be/dQw4w9WgXcQ', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0'],
+    ['https://www.youtube.com/live/dQw4w9WgXcQ?si=x', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0'],
+    ['https://drive.google.com/file/d/1AbC_d-EF/view?usp=sharing', 'https://drive.google.com/file/d/1AbC_d-EF/preview'],
+    ['https://zoom.us/j/123', null],
+    ['javascript:alert(1)', null],
+]);
+
+test('the live stream plays on the event page only for registered mentees while it runs', function () {
+    $event = Event::factory()->create([
+        'starts_at' => now()->subMinutes(10),
+        'ends_at' => now()->addHour(),
+        'stream_url' => 'https://youtu.be/dQw4w9WgXcQ',
+    ]);
+
+    expect($this->events->streamEmbedFor($this->mentee, $event))->toBeNull();
+
+    EventRegistration::query()->create(['event_id' => $event->id, 'user_id' => $this->mentee->id, 'status' => EventRegistrationStatus::Registered]);
+
+    expect($this->events->streamEmbedFor($this->mentee, $event))->toBe('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0');
+
+    Livewire::actingAs($this->mentee)->test(Show::class, ['event' => $event])
+        ->assertSeeHtml('data-test="event-stream-player"');
+});
+
+test('a YouTube recording plays inside the event page', function () {
+    $event = Event::factory()->create([
+        'starts_at' => now()->subDays(2),
+        'ends_at' => now()->subDays(2)->addHour(),
+        'recording_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    ]);
+
+    Livewire::actingAs($this->mentee)->test(Show::class, ['event' => $event])
+        ->assertSeeHtml('data-test="event-recording-player"');
 });

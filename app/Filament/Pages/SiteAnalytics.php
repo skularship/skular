@@ -42,9 +42,6 @@ class SiteAnalytics extends BaseDashboard
 
     protected static ?int $navigationSort = 5;
 
-    /** Revisi 2026-12-07 (Farhan): data menus live in dashboard.skularship.com; the URL still opens. */
-    protected static bool $shouldRegisterNavigation = false;
-
     protected static string|UnitEnum|null $navigationGroup = 'Administrasi Sistem';
 
     /**

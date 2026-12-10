@@ -37,3 +37,4 @@ yarn-error.log
 /public/vendor/livewire/*.map
 /public/vendor/livewire/*.esm.js
 /public/vendor/livewire/livewire.csp*
+/qa-report

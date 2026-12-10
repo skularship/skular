@@ -11,6 +11,7 @@ use App\Models\EssayBlock;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
@@ -55,12 +56,11 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
             return 0;
         }
 
-        // Only scholarships that are still open for registration may be chosen,
-        // so a lapsed closing date can never be selected even while the record
-        // still carries the "active" status.
+        // Only active, non-duplicate scholarships may be chosen. Keputusan Farhan 2026-12-09 ("masuk belum dibuka"):
+        // one whose window already closed is still chosen, to be prepared for its next cycle.
         $scholarships = Scholarship::query()
             ->whereIn('id', $ids)
-            ->open()
+            ->selectable()
             ->orderBy('closing_date')
             ->get();
 
@@ -185,7 +185,7 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
         /** @var array<int, int> $available */
         $available = Scholarship::query()
             ->whereIn('id', $ids)
-            ->open()
+            ->selectable()
             ->pluck('id')
             ->all();
 
@@ -322,6 +322,29 @@ class ScholarshipApplicationService implements ScholarshipApplicationServiceInte
             $user->scholarshipApplications()->whereKeyNot($application->id)->update(['is_primary' => false]);
             $application->forceFill(['is_primary' => true])->save();
         });
+    }
+
+    /**
+     * Finish the "Cek Kecocokan" step (Langkah v2): the mentee saw the requirements and their match. The first call
+     * counts, later calls change nothing.
+     *
+     * @param  User  $user  The mentee; must own the application.
+     * @param  ScholarshipApplication  $application  The picked scholarship.
+     * @return bool True when this call finished the step.
+     *
+     * @throws AuthorizationException When the application belongs to another mentee.
+     */
+    public function markRequirementsChecked(User $user, ScholarshipApplication $application): bool
+    {
+        $this->authorizeOwnership($user, $application);
+
+        if ($application->requirements_read_at !== null) {
+            return false;
+        }
+
+        $application->forceFill(['requirements_read_at' => CarbonImmutable::now()])->save();
+
+        return true;
     }
 
     /**

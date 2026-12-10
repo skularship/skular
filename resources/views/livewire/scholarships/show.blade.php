@@ -4,17 +4,24 @@
      3. Syarat Pendaftar (right under the hero): requirement chips grouped (tes, dokumen, seleksi) plus IPK/usia/SKTM tiles.
      4. Tahapan seleksi: the special steps (team or AI, shown the same) as a timeline.
      Then the match reasons, benefits, values, note and "Informasi Tidak Akurat?".
-     Masukan mentee 2026-12-06: "Syarat Berkas" (Checklist berkas) moved to the bottom, folded. Revisi 2026-12-06: "Checklist berkas" (AI research, save → steps); the match shows only
-     after "Cocokkan dengan profilku" with the matching animation; test chips lead to Latihan. --}}
+     Masukan mentee 2026-12-06: "Syarat Berkas" moved to the bottom, folded; the match shows only after "Cek kecocokan"
+     with the matching animation; test chips lead to Latihan.
+     2 halaman (keputusan Farhan 2026-12-08): this is page 1, "Info beasiswa" (the landing page of one scholarship:
+     general info, requirements, stages, the berkas the AI found, the material video). Everything the mentee does
+     (ticking berkas, submitting, reporting results) happens on page 2, the steps on Daftar. --}}
 @php
     $days = $scholarship->daysRemaining();
     $is_open = $scholarship->isOpen();
+    // Keputusan Farhan 2026-12-09: a closed cycle is "Belum dibuka" (greyed) and can still be chosen to prepare early.
+    $is_lit = $scholarship->windowState()['state'] === 'open';
+    $waits_next_cycle = $scholarship->hasClosedThisCycle();
+    $can_pick = $scholarship->isSelectable();
     $urgent = $is_open && $days !== null && $days <= 14;
     $benefit = $scholarship->benefitLine();
     $total_days = ($scholarship->opening_date && $scholarship->closing_date) ? max(1, (int) $scholarship->opening_date->diffInDays($scholarship->closing_date)) : null;
     $time_left = ($total_days !== null && $days !== null) ? (int) round(min(1, $days / $total_days) * 100) : null;
     $tiles = array_filter([
-        ['icon' => 'banknotes', 'label' => __('Pendanaan'), 'value' => $scholarship->funding_type?->label(), 'tone' => 'leaf'],
+        ['icon' => 'banknotes', 'label' => __('Pendanaan'), 'value' => $funding['amount'] ?? $scholarship->funding_type?->label(), 'tone' => 'leaf'],
         ['icon' => 'academic-cap', 'label' => __('Jenjang'), 'value' => $scholarship->level->label(), 'tone' => 'ocean'],
         ['icon' => 'globe-alt', 'label' => __('Cakupan'), 'value' => $scholarship->scope?->isStudyDestination() ? $scholarship->scope->label() : null, 'tone' => 'mist'],
         ['icon' => 'map-pin', 'label' => __('Lokasi'), 'value' => $scholarship->location, 'tone' => 'dawn'],
@@ -38,12 +45,12 @@
     <section class="sk-grad-ocean sk-text-lift relative overflow-hidden rounded-[28px] text-white shadow-[0_6px_0_var(--color-brand-teal-deep)]" data-test="scholarship-detail" @if (blank($scholarship->logo_path) && filled($scholarship->link)) wire:init="loadLogo" @endif>
         {{-- Revisi 2026-12-06: the banner shows the scholarship logo (rule 10: identification only) when there is one. --}}
         <div class="relative h-36 overflow-hidden sm:h-44">
-            <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_open" />
+            <x-scholarship.card-image :url="$scholarship->image_url" :logo="$scholarship->logo_url" :alt="$scholarship->scholarship_name" :muted="! $is_lit" />
             @if (blank($scholarship->logo_url))
                 <span class="absolute inset-0 bg-brand-teal-deep/30" aria-hidden="true"></span>
             @endif
             <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
-                <span @class(['rounded-full px-3 py-1 font-display text-xs font-extrabold', 'bg-brand-gold text-brand-ink' => $is_open, 'bg-white/85 text-brand-ink' => ! $is_open])>{{ $scholarship->status->label() }}</span>
+                <span @class(['rounded-full px-3 py-1 font-display text-xs font-extrabold', 'bg-brand-gold text-brand-ink' => $is_lit, 'bg-white/85 text-brand-ink' => ! $is_lit]) data-test="openness">{{ $scholarship->opennessLabel() }}</span>
                 @if ($urgent)
                     <span class="inline-flex items-center gap-1 rounded-full bg-coral px-3 py-1 font-display text-xs font-extrabold text-white"><x-icons.app-icon name="fire" class="size-3.5" />{{ __(':count hari lagi', ['count' => $days]) }}</span>
                 @endif
@@ -73,13 +80,19 @@
             </div>
 
             <div class="flex shrink-0 items-center gap-3 rounded-[22px] bg-white/12 px-4 py-3" data-test="deadline-ring">
-                <x-ui.ring-progress :value="$time_left ?? ($is_open ? 100 : 0)" :size="64" :stroke="7" tone="gold" :label="__('Sisa waktu pendaftaran')">
-                    <span class="num text-sm font-black text-white">{{ $days ?? '-' }}</span>
+                <x-ui.ring-progress :value="$waits_next_cycle ? 0 : ($time_left ?? ($is_open ? 100 : 0))" :size="64" :stroke="7" tone="gold" :label="__('Sisa waktu pendaftaran')">
+                    <span class="num text-sm font-black text-white">{{ $waits_next_cycle ? '-' : ($days ?? '-') }}</span>
                 </x-ui.ring-progress>
                 <div>
-                    <p class="font-display text-xs font-bold text-white/75">{{ __('Ditutup') }}</p>
-                    <p class="font-display text-sm font-extrabold">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
-                    <p class="text-xs text-white/75">{{ $days === null ? __('tanpa tenggat') : __(':days hari lagi', ['days' => $days]) }}</p>
+                    @if ($waits_next_cycle)
+                        <p class="font-display text-xs font-bold text-white/75">{{ __('Belum dibuka') }}</p>
+                        <p class="font-display text-sm font-extrabold" data-test="next-cycle">{{ $scholarship->windowLabel() }}</p>
+                        <p class="text-xs text-white/75">{{ __('Siapkan dari sekarang') }}</p>
+                    @else
+                        <p class="font-display text-xs font-bold text-white/75">{{ __('Ditutup') }}</p>
+                        <p class="font-display text-sm font-extrabold">{{ $scholarship->closing_date?->translatedFormat('d M Y') ?? __('Belum ditentukan') }}</p>
+                        <p class="text-xs text-white/75">{{ $days === null ? __('tanpa tenggat') : __(':days hari lagi', ['days' => $days]) }}</p>
+                    @endif
                 </div>
             </div>
         </div>
@@ -98,19 +111,12 @@
             @enderror
 
             <div class="flex flex-wrap items-center gap-3">
-                @if ($application && $documents !== [] && ! $documents_saved)
-                    {{-- The primary button always points at the next thing to do: here, the berkas checklist. --}}
-                    <x-actions.link-button href="#checklist-berkas" iconTrailing="arrow-down" data-test="go-checklist">
-                        {{ __('Centang berkasmu dulu') }}
-                    </x-actions.link-button>
-                    <x-actions.button type="button" variant="outline" icon="academic-cap" wire:click="study" data-test="study-scholarship">
-                        {{ __('Pelajari') }}
-                    </x-actions.button>
-                @elseif ($application)
+                @if ($application)
+                    {{-- 2 halaman (2026-12-08): page 1 informs, the steps live on Daftar. --}}
                     <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
-                        {{ __('Pelajari') }}
+                        {{ __('Buka langkahnya') }}
                     </x-actions.button>
-                @elseif (! $is_open)
+                @elseif (! $can_pick)
                     <x-actions.button type="button" disabled icon="lock-closed">
                         {{ __('Pendaftaran ditutup') }}
                     </x-actions.button>
@@ -118,16 +124,11 @@
                     <x-actions.button type="button" disabled icon="lock-closed" data-test="limit-reached">
                         {{ __('Kuota :count beasiswa penuh', ['count' => $max_selections]) }}
                     </x-actions.button>
-                @elseif ($documents !== [])
-                    <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
-                        {{ __('Pelajari') }}
-                    </x-actions.button>
-                    <x-actions.link-button href="#checklist-berkas" variant="outline" iconTrailing="arrow-down" data-test="go-checklist">
-                        {{ __('Cek berkasnya dulu') }}
-                    </x-actions.link-button>
-                    <x-actions.button type="button" variant="outline" icon="plus" wire:click="addToSelection" loading="scholarship.save" data-test="add-selection">
-                        {{ __('Masukkan ke Pilihanku') }}
-                    </x-actions.button>
+                    {{-- Restricted -> solusi: free a slot or get more with Pro. --}}
+                    <x-actions.link-button variant="outline" :href="route('scholarships.index').'#pilihanku-title'" wire:navigate data-test="limit-manage">{{ __('Kelola pilihan') }}</x-actions.link-button>
+                    @if (config('pricing.enabled'))
+                        <x-actions.link-button variant="outline" icon="sparkles" :href="route('premium')" wire:navigate data-test="limit-pro">{{ __('Tambah slot dengan Pro') }}</x-actions.link-button>
+                    @endif
                 @else
                     <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-scholarship">
                         {{ __('Pelajari') }}
@@ -138,8 +139,16 @@
                     <span class="text-xs text-white/80">{{ __('Sisa :count slot pilihan.', ['count' => $remaining_slots]) }}</span>
                 @endif
 
+                @if ($viewable_files !== [])
+                    {{-- Permintaan Farhan 2026-12-09: the booklet opens on this page (viewer sheet below). --}}
+                    <button type="button" x-data x-on:click="$dispatch('booklet-open', @js(['url' => route('scholarships.file', [$scholarship, $viewable_files[0]['key']]), 'title' => $viewable_files[0]['title'], 'source' => $viewable_files[0]['url']]))" data-sfx="select" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 font-display text-sm font-extrabold text-brand-ink transition hover:bg-white/90" data-test="read-booklet">
+                        <x-icons.app-icon name="book-open" class="size-4" />
+                        {{ __('Baca booklet') }}
+                    </button>
+                @endif
+
                 @if (filled($scholarship->link))
-                    <a href="{{ $scholarship->link }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border-2 border-white/40 px-4 py-2 font-display text-sm font-extrabold text-white transition hover:bg-white/10">
+                    <a href="{{ route('scholarships.official', $scholarship) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border-2 border-white/40 px-4 py-2 font-display text-sm font-extrabold text-white transition hover:bg-white/10">
                         <x-icons.app-icon name="arrow-up-right" class="size-4" />
                         {{ __('Situs resmi') }}
                     </a>
@@ -176,6 +185,19 @@
         @if ($scholarship->semesterLabel() !== null)
             <p class="text-sm text-zinc-600" data-test="semester-requirement">{{ __('Untuk mahasiswa :range', ['range' => $scholarship->semesterLabel()]) }}</p>
         @endif
+        {{-- Revisi 2026-12-10: the other limits matching uses, one short line each. --}}
+        @if ($scholarship->schoolGradeLabel() !== null)
+            <p class="text-sm text-zinc-600" data-test="grade-requirement">{{ __('Untuk :grade', ['grade' => $scholarship->schoolGradeLabel()]) }}</p>
+        @endif
+        @if ($scholarship->gender !== null)
+            <p class="text-sm text-zinc-600" data-test="gender-requirement">{{ __('Khusus :gender', ['gender' => mb_strtolower($scholarship->gender->getLabel())]) }}</p>
+        @endif
+        @if ($scholarship->languageMinimums() !== [])
+            <p class="text-sm text-zinc-600" data-test="language-requirement">{{ __('Skor bahasa minimal :scores', ['scores' => \App\Support\LanguageScore::line($scholarship->languageMinimums())]) }}</p>
+        @endif
+        @if ($scholarship->specialGroups() !== [])
+            <p class="text-sm text-zinc-600" data-test="group-requirement">{{ __('Khusus :groups', ['groups' => implode(' atau ', array_map(fn ($group) => $group->label(), $scholarship->specialGroups()))]) }}</p>
+        @endif
 
         @foreach ($requirement_groups as $group => $tags)
             <div>
@@ -196,22 +218,46 @@
             </div>
         @endforeach
 
+        {{-- Keputusan Farhan 2026-12-08: every value the AI filled names its source (folded, minimize by default). --}}
+        @php $field_sources = $scholarship->fieldSourceRows(); @endphp
+        @if ($field_sources !== [])
+            <x-ui.fold :title="__('Sumber syarat ini')" icon="link" tone="mist" data-test="field-sources">
+                <ul class="space-y-1.5 text-sm text-zinc-700">
+                    @foreach ($field_sources as $row)
+                        <li class="flex flex-wrap items-baseline gap-x-2" data-test="field-source">
+                            <span class="font-display text-xs font-bold text-zinc-500">{{ $row['label'] }}</span>
+                            @if ($row['url'])
+                                <a href="{{ $row['url'] }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-teal-deep underline">{{ parse_url($row['url'], PHP_URL_HOST) }}</a>
+                                @if ($row['quote'])
+                                    <span class="w-full text-xs italic text-zinc-500">"{{ $row['quote'] }}"</span>
+                                @endif
+                            @else
+                                <span class="text-xs text-zinc-500">{{ __('Info umum, cek ulang di situs resmi') }}</span>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+            </x-ui.fold>
+        @endif
+
         @if ($scholarship->verification_date)
             <p class="text-xs text-zinc-500">{{ __('Tanggal verifikasi: :date', ['date' => $scholarship->verification_date->translatedFormat('d M Y')]) }}</p>
         @endif
-        {{-- Revisi 2026-12-06 malam: the "Baca Syaratnya" step of the path, done with one tap here. --}}
+        {{-- The "Cek Syarat" step of the path (Langkah v2), done with one tap here or by checking the match. --}}
         @if ($application)
             <div class="flex flex-wrap items-center gap-3 border-t border-brand-line pt-4" data-test="requirements-read">
                 @if ($application->requirements_read_at)
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 font-display text-sm font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" variant="s" class="size-4" />{{ __('Syarat sudah kamu baca') }}</span>
-                    <a href="#checklist-berkas" class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lanjut ke berkas') }}</a>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 font-display text-sm font-extrabold text-leaf-ink"><x-icons.app-icon name="check-badge" variant="s" class="size-4" />{{ __('Kecocokan sudah dicek') }}</span>
+                    <a href="{{ route('dashboard', ['jalur' => $application->id]) }}#langkah-berkas" wire:navigate class="font-display text-sm font-extrabold text-brand-teal-deep hover:underline">{{ __('Lanjut ke berkas') }}</a>
                 @else
-                    <x-actions.button type="button" wire:click="markRequirementsRead" icon="check" data-sfx="check" data-test="requirements-read-button">{{ __('Oke, aku sudah baca syaratnya') }}</x-actions.button>
+                    <x-actions.button type="button" wire:click="markRequirementsRead" icon="check" data-sfx="check" data-test="requirements-read-button">{{ __('Oke, syaratnya sudah kucek') }}</x-actions.button>
                 @endif
             </div>
         @endif
     </x-ui.card>
 
+
+    <x-scholarship.community :signals="$community" />
 
     {{-- Sekilas: the facts as big tiles. --}}
     @if ($tiles !== [])
@@ -232,9 +278,79 @@
     @endif
 
 
+    {{-- Besaran dana (permintaan Farhan 2026-12-09): the exact total, a range or an estimate when known, else only the
+         funding type; each item with its source and how many independent sites state the amount. --}}
+    @if ($funding !== null || $funding_items !== [])
+        @php
+            $funding_kind = [
+                'exact' => __('Angka pasti'),
+                'range' => __('Kisaran'),
+                'around' => __('Perkiraan'),
+                'item' => __('Komponen utama'),
+            ][$funding['kind'] ?? ''] ?? null;
+            $funding_old = ($funding['year'] ?? null) !== null && $funding['year'] < now()->year;
+        @endphp
+        <x-ui.card id="besaran-dana" class="flex scroll-mt-24 flex-col gap-4" data-test="funding-card">
+            <div class="flex flex-wrap items-center gap-3">
+                <x-ui.icon-badge icon="banknotes" tone="leaf" />
+                <h2 class="text-lg font-black text-brand-ink">{{ __('Besaran dana') }}</h2>
+                @if (($funding['year'] ?? null) !== null)
+                    <span @class(['rounded-full px-2.5 py-0.5 font-display text-xs font-extrabold', 'bg-honey-soft text-honey-ink' => $funding_old, 'bg-leaf-soft text-leaf-ink' => ! $funding_old]) data-test="funding-year">
+                        {{ $funding_old ? __('Data :year', ['year' => $funding['year']]) : $funding['year'] }}
+                    </span>
+                @endif
+            </div>
+
+            <div class="flex flex-col gap-1">
+                @if (filled($funding['amount'] ?? null))
+                    <p class="num font-display text-3xl font-black text-brand-ink sm:text-4xl" data-test="funding-amount">{{ $funding['amount'] }}</p>
+                    <p class="text-sm text-zinc-600">
+                        @if ($funding_kind)
+                            <span class="font-display font-extrabold text-leaf-ink">{{ $funding_kind }}</span>
+                        @endif
+                        @if (filled($funding['basis']))
+                            · {{ $funding['basis'] }}
+                        @endif
+                    </p>
+                @elseif (filled($funding['label'] ?? null))
+                    <p class="font-display text-2xl font-black text-brand-ink" data-test="funding-amount">{{ $funding['label'] }}</p>
+                    <p class="text-sm text-zinc-500">{{ __('Nominal belum diumumkan penyelenggara.') }}</p>
+                @endif
+            </div>
+
+            @if ($funding_items !== [])
+                <ul class="divide-y divide-brand-line rounded-[18px] border-2 border-brand-line bg-white" data-test="funding-items">
+                    @foreach ($funding_items as $funding_item)
+                        <li class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-4 py-3">
+                            <div class="min-w-0 flex-1">
+                                <p class="font-display text-sm font-extrabold text-brand-ink">{{ $funding_item['label'] }}</p>
+                                @if (filled($funding_item['note']))
+                                    <p class="text-xs text-zinc-500">{{ $funding_item['note'] }}</p>
+                                @endif
+                            </div>
+                            <div class="flex shrink-0 flex-col items-end gap-1">
+                                @if (filled($funding_item['value']))
+                                    <p class="num font-display text-sm font-black text-leaf-ink">{{ $funding_item['value'] }}</p>
+                                @endif
+                                @if (filled($funding_item['source_url']))
+                                    <a href="{{ $funding_item['source_url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-teal-deep underline" data-test="funding-source">
+                                        {{ $funding_item['confirmations'] >= 2 ? __(':count sumber sepakat', ['count' => $funding_item['confirmations']]) : __('Sumber') }}
+                                        <x-icons.app-icon name="arrow-up-right" class="size-3" />
+                                    </a>
+                                @endif
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
+            <p class="text-xs text-zinc-500">{{ __('Cek ulang angka di situs resmi sebelum daftar.') }}</p>
+        </x-ui.card>
+    @endif
+
     {{-- Tahapan seleksi: special steps; a scholarship still being studied says when they appear. --}}
     @if ($scholarship->steps->isNotEmpty())
-        <x-ui.card class="flex flex-col gap-4" data-test="detail-steps">
+        <x-ui.card id="tahapan-seleksi" class="flex scroll-mt-24 flex-col gap-4" data-test="detail-steps">
             <div class="flex items-center gap-3">
                 <x-ui.icon-badge icon="map" tone="teal" />
                 <h2 class="text-lg font-black text-brand-ink">{{ __('Tahapan seleksi') }}</h2>
@@ -243,12 +359,22 @@
                 @foreach ($scholarship->steps as $step)
                     <li class="relative">
                         <span class="sk-grad-ocean absolute top-0 -left-[37px] grid size-6 place-items-center rounded-full text-white ring-4 ring-white"><span class="num font-display text-xs font-black">{{ $loop->iteration }}</span></span>
-                        <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ $step->title }}</p>
+                        <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">
+                            {{ $step->title }}
+                            @if ($step->happensAfterSubmit())
+                                <span class="ms-1 inline-block rounded-full bg-sky-soft px-2 py-0.5 align-middle font-display text-[0.6875rem] font-extrabold text-sky-ink" data-test="stage-after-submit">{{ __('Setelah kirim') }}</span>
+                            @endif
+                        </p>
                         @if ($step->timing)
                             <p class="text-xs text-zinc-500">{{ $step->timing }}</p>
                         @endif
                         @if ($step->body)
                             <x-ui.more :text="$step->body" class="mt-0.5 text-sm text-zinc-700" />
+                        @endif
+                        @if ($step->source_url)
+                            <a href="{{ $step->source_url }}" target="_blank" rel="noopener noreferrer" class="mt-0.5 inline-block text-xs font-bold text-brand-teal-deep underline" data-test="stage-source">{{ __('Sumber: :host', ['host' => parse_url($step->source_url, PHP_URL_HOST)]) }}</a>
+                        @elseif ($step->isFromAi())
+                            <p class="mt-0.5 text-xs text-zinc-500" data-test="stage-source-general">{{ __('Info umum, cek ulang di situs resmi') }}</p>
                         @endif
                     </li>
                 @endforeach
@@ -313,7 +439,7 @@
                     <x-ui.pill :variant="$tier_variant" icon="sparkles" class="sk-congrats-target" x-ref="tier">{{ $match->tier->label() }}</x-ui.pill>
                 </div>
 
-                <ul class="grid gap-2 sm:grid-cols-2">
+                <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     @foreach ($match->reasons as $reason)
                         <li class="flex items-start gap-2 rounded-2xl bg-zinc-50 px-4 py-3 text-sm">
                             <x-icons.app-icon
@@ -353,7 +479,7 @@
     @else
         <div class="flex flex-col gap-3 rounded-[22px] border-2 border-dashed border-brand-line bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="match-need-profile">
             <p class="text-sm text-zinc-600">{{ __('Lengkapi Profil Diri dulu biar kecocokanmu bisa dicek.') }}</p>
-            <x-actions.link-button :href="route('profile.self')" wire:navigate variant="outline" iconTrailing="arrow-right">{{ __('Lengkapi profil') }}</x-actions.link-button>
+            <x-actions.link-button :href="route('profiling')" wire:navigate variant="outline" iconTrailing="arrow-right">{{ __('Lengkapi profil') }}</x-actions.link-button>
         </div>
     @endif
 
@@ -394,6 +520,15 @@
         </x-ui.card>
     @endif
 
+    @if ($scholarship->videoEmbedUrl() !== null)
+        {{-- 2 halaman (2026-12-08): the material video is general information, so it lives on this page. --}}
+        <x-ui.fold :title="__('Video materi beasiswa')" icon="play-circle" tone="coral" data-test="scholarship-video">
+            <div class="aspect-video overflow-hidden rounded-2xl bg-brand-ink/5">
+                <iframe src="{{ $scholarship->videoEmbedUrl() }}" title="{{ __('Video materi :name', ['name' => $scholarship->scholarship_name]) }}" class="size-full" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </x-ui.fold>
+    @endif
+
     @if (filled($scholarship->note))
         {{-- Revisi 2026-12-05: folded by default, so the page stays clean. --}}
         <x-ui.fold :title="__('Catatan')" icon="document-text" tone="ocean" data-test="scholarship-note">
@@ -401,8 +536,8 @@
         </x-ui.fold>
     @endif
 
-    {{-- Syarat Berkas (masukan mentee 2026-12-06): long list, so it sits low on the page and starts folded; the
-         hero buttons and Jalur links (#checklist-berkas) open it. The content stays in the HTML (research still runs). --}}
+    {{-- Syarat Berkas (masukan mentee 2026-12-06): long list, so it sits low on the page and starts folded; links to
+         #checklist-berkas open it. Read-only since 2 halaman (2026-12-08): the ticks live in the berkas step on Daftar. --}}
     <div id="checklist-berkas" class="scroll-mt-24" x-data="{ open: location.hash === '#checklist-berkas' }" x-on:hashchange.window="if (location.hash === '#checklist-berkas') { open = true }" data-test="berkas-fold">
         <button type="button" x-on:click="open = ! open" x-bind:aria-expanded="open ? 'true' : 'false'" data-sfx="select" class="flex w-full items-center gap-3 rounded-[20px] border border-brand-line bg-white px-4 py-3 text-start hover:bg-brand-cream/60" data-test="berkas-fold-toggle">
             <x-ui.icon-badge icon="clipboard-document-check" tone="teal" />
@@ -421,8 +556,8 @@
                 <div class="flex items-center gap-3">
                     <x-ui.icon-badge icon="clipboard-document-check" tone="teal" />
                     <div>
-                        <h2 class="text-lg font-black text-brand-ink">{{ __('Checklist berkas') }}</h2>
-                        <p class="text-sm text-zinc-600">{{ __('Centang yang udah kamu punya. Sisanya jadi PR di Jalur-mu.') }}</p>
+                        <h2 class="text-lg font-black text-brand-ink">{{ __('Berkas yang dibutuhkan') }}</h2>
+                        <p class="text-sm text-zinc-600">{{ __('Dirangkum dari sumber resminya.') }}</p>
                     </div>
                 </div>
 
@@ -436,6 +571,12 @@
                     </span>
                 @endif
             </div>
+
+            @if ($needs_booklet && ! ($documents === [] && $researching))
+                <div class="mb-3">
+                    <livewire:scholarships.booklet-upload :scholarship="$scholarship" :key="'booklet-'.$scholarship->id" />
+                </div>
+            @endif
 
             @if ($documents === [] && $researching)
                 <div wire:init="runResearch" wire:poll.6s.keep-alive data-test="research-waiting">
@@ -489,91 +630,39 @@
                         </span>
                     </div>
                 @endif
+                @php
+                    // Keputusan Farhan 2026-12-08: optional berkas and guesses (no source, not checked by the team) last, folded.
+                    $is_guess = fn (array $document): bool => ! ($document['required'] ?? true) || (blank($document['source_url'] ?? null) && ! ($document['verified'] ?? false) && $research_status !== 'admin');
+                    $sure_documents = array_values(array_filter($documents, fn (array $document): bool => ! $is_guess($document)));
+                    $guess_documents = array_values(array_filter($documents, $is_guess));
+                @endphp
                 <ul class="grid gap-2" data-test="document-list">
-                    @foreach ($documents as $document)
-                        @php $checked = in_array($document['key'], $have, true); @endphp
-                        <li wire:key="doc-{{ $document['key'] }}" x-data="{ source: false, example: false, visual: false }" @class(['rounded-[18px] border-2 transition', 'border-brand-teal/40 bg-brand-teal-soft/40' => $checked, 'border-brand-line bg-white' => ! $checked])>
-                            <div class="flex items-start gap-3 p-3">
-                                <input type="checkbox" id="doc-{{ $document['key'] }}" value="{{ $document['key'] }}" wire:model.live="have" data-sfx="check" class="mt-1 size-5 shrink-0 rounded-md border-2 border-brand-line text-brand-teal focus:ring-brand-teal" data-test="document-check" />
-                                <div class="min-w-0 flex-1">
-                                    <label for="doc-{{ $document['key'] }}" class="flex cursor-pointer flex-wrap items-center gap-2 font-display text-[0.9375rem] font-extrabold text-brand-ink">
-                                        <span @class(['line-through decoration-brand-teal/60' => $checked])>{{ $document['name'] }}</span>
-                                        <span @class(['rounded-full px-2 py-0.5 text-[0.6875rem] font-extrabold', 'bg-coral-soft text-coral-ink' => $document['required'], 'bg-zinc-100 text-zinc-500' => ! $document['required']])>{{ $document['required'] ? __('Wajib') : __('Opsional') }}</span>
-                                    </label>
-                                    @if (filled($document['detail']))
-                                        <p class="mt-0.5 text-sm text-zinc-600">{{ $document['detail'] }}</p>
-                                    @endif
-                                    <div class="mt-1.5 flex flex-wrap gap-1.5">
-                                        @if ($document['visual'] ?? null)
-                                            <button type="button" x-on:click="visual = ! visual" data-sfx="select" class="inline-flex items-center gap-1 rounded-full bg-sky-soft px-2.5 py-0.5 font-display text-[0.6875rem] font-extrabold text-sky-ink" data-test="document-visual-toggle">
-                                                <x-icons.app-icon name="photo" class="size-3.5" />{{ __('Lihat contoh') }}
-                                            </button>
-                                        @endif
-                                        @if (filled($document['example']))
-                                            <button type="button" x-on:click="example = ! example" data-sfx="select" class="inline-flex items-center gap-1 rounded-full bg-honey-soft px-2.5 py-0.5 font-display text-[0.6875rem] font-extrabold text-honey-ink">
-                                                <x-icons.app-icon name="light-bulb" class="size-3.5" />{{ __('Contoh') }}
-                                            </button>
-                                        @endif
-                                        <button type="button" x-on:click="source = ! source" data-sfx="select" class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-0.5 font-display text-[0.6875rem] font-extrabold text-zinc-600 hover:text-brand-ink" data-test="check-source">
-                                            <x-icons.app-icon name="magnifying-glass" class="size-3.5" />{{ __('Cek sumber') }}
-                                        </button>
-                                    </div>
-                                    @if ($document['visual'] ?? null)
-                                        <figure x-cloak x-show="visual" x-transition.opacity class="mt-2 overflow-hidden rounded-xl border border-brand-line bg-zinc-50 p-2" data-test="document-visual">
-                                            <a href="{{ $document['visual']['image_url'] }}" target="_blank" rel="noopener">
-                                                <img src="{{ $document['visual']['image_url'] }}" alt="{{ $document['visual']['alt'] }}" loading="lazy" class="mx-auto max-h-72 w-auto rounded-lg">
-                                            </a>
-                                            <figcaption class="mt-1.5 text-xs text-zinc-600">
-                                                <span class="font-bold">{{ __('Contoh :title (fiktif)', ['title' => $document['visual']['title']]) }}.</span>
-                                                {{ $document['visual']['note'] }}
-                                            </figcaption>
-                                        </figure>
-                                    @endif
-                                    <p x-cloak x-show="example" x-transition.opacity class="mt-2 rounded-xl bg-honey-soft/60 px-3 py-2 text-sm text-zinc-700">{{ $document['example'] }}</p>
-                                    <p x-cloak x-show="source" x-transition.opacity class="mt-2 rounded-xl bg-zinc-50 px-3 py-2 text-xs text-zinc-600">
-                                        @if (filled($document['source_url']))
-                                            {{ __('Ketemu di sumber resmi penyelenggara.') }}
-                                            @if (filled($document['source_quote'] ?? null))
-                                                <span class="mt-1 block italic text-zinc-700" data-test="source-quote">"{{ $document['source_quote'] }}"</span>
-                                            @endif
-                                            <a href="{{ $document['source_url'] }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-teal-deep underline">{{ __('Buka sumbernya') }}</a>
-                                        @elseif ($research_status === \App\Contracts\ScholarshipResearchServiceInterface::STATUS_ADMIN)
-                                            {{-- Revisi 2026-12-09: hand-checked lists name their sources under "Cek semua sumber". --}}
-                                            {{ __('Dicek tim Skular. Format bisa beda tiap kampus, cocokkan dengan pengumuman kampusmu.') }}
-                                        @else
-                                            {{ __('Lazim diminta. Cek situs resminya.') }}
-                                        @endif
-                                    </p>
-                                </div>
-                            </div>
-                        </li>
+                    @foreach ($sure_documents as $document)
+                        @include('livewire.scholarships.partials.document-item')
                     @endforeach
                 </ul>
+                @if ($guess_documents !== [])
+                    <x-ui.fold :title="__('Opsional / dugaan kami (:n)', ['n' => count($guess_documents)])" icon="question-mark-circle" tone="mist" data-test="document-optional">
+                        <p class="mb-2 text-xs text-zinc-500">{{ __('Ini cuma dugaan kami: lebih baik ada. Selalu ikuti informasi resmi.') }}</p>
+                        <ul class="grid gap-2">
+                            @foreach ($guess_documents as $document)
+                                @include('livewire.scholarships.partials.document-item')
+                            @endforeach
+                        </ul>
+                    </x-ui.fold>
+                @endif
 
                 @if (! $scholarship->isLearned())
                     <p class="text-xs text-zinc-500">{{ __('Cek ulang di situs resminya sebelum submit.') }}</p>
                 @endif
 
-                @php
-                    $have_count = count(array_intersect($have, array_column($documents, 'key')));
-                    $can_save = $application || ($is_open && ! $at_limit);
-                @endphp
-
-                <div class="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-brand-cream/70 px-4 py-3">
-                    <p class="font-display text-sm font-extrabold text-brand-ink">
-                        <span class="num">{{ $have_count }}/{{ count($documents) }}</span> {{ __('berkas udah kamu punya') }}
-                    </p>
-                    @if ($documents_saved)
-                        <div class="flex flex-wrap items-center gap-2">
-                            <x-actions.button type="button" variant="outline" icon="check" wire:click="saveDocuments" loading="save" data-test="update-documents">{{ __('Update centang') }}</x-actions.button>
-                            <x-actions.link-button :href="route('dashboard')" wire:navigate iconTrailing="arrow-right" data-test="documents-next">{{ __('Lanjut ke langkah berikutnya') }}</x-actions.link-button>
-                        </div>
-                    @elseif ($can_save)
-                        <x-actions.button type="button" icon="check-circle" wire:click="saveDocuments" loading="save" data-sfx="success" data-test="save-documents">
-                            {{ $application ? __('Simpan & lanjut') : __('Simpan & masukkan ke Pilihanku') }}
-                        </x-actions.button>
-                    @elseif ($at_limit)
-                        <x-actions.link-button :href="route('premium')" wire:navigate variant="outline" icon="lock-closed">{{ __('Slot penuh, tambah slot dengan Pro') }}</x-actions.link-button>
+                {{-- 2 halaman (2026-12-08): this page only informs; the mentee ticks in the berkas step on Daftar. --}}
+                <div class="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-brand-cream/70 px-4 py-3" data-test="berkas-cta">
+                    <p class="font-display text-sm font-extrabold text-brand-ink">{{ __('Centang berkasmu di langkah persiapan.') }}</p>
+                    @if ($application)
+                        <x-actions.link-button :href="route('dashboard', ['jalur' => $application->id]).'#langkah-berkas'" wire:navigate iconTrailing="arrow-right" data-test="go-checklist">{{ __('Centang berkasku') }}</x-actions.link-button>
+                    @elseif ($can_pick && ! $at_limit)
+                        <x-actions.button type="button" icon="academic-cap" wire:click="study" data-test="study-from-berkas">{{ __('Mulai persiapan') }}</x-actions.button>
                     @endif
                 </div>
 
@@ -593,17 +682,42 @@
             {{-- Official files: the AI only keeps links that were really on the official page. --}}
             <div class="flex flex-col gap-2" data-test="official-files">
                 <p class="sk-label">{{ __('File resmi') }}</p>
-                @if ($research_files !== [])
+                @php
+                    $viewable_urls = collect($viewable_files)->pluck('key', 'url')->filter(fn ($key, $url): bool => filled($url))->all();
+                    $stored_booklets = collect($viewable_files)->filter(fn (array $file): bool => str_starts_with($file['key'], 'b') && ! collect($research_files)->pluck('url')->contains($file['url']))->values();
+                @endphp
+                @if ($research_files !== [] || $stored_booklets->isNotEmpty())
                     <div class="grid gap-2 sm:grid-cols-2">
-                        @foreach ($research_files as $file)
-                            <a href="{{ $file['url'] }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 rounded-[18px] border-2 border-brand-line bg-white p-3 transition hover:-translate-y-0.5 hover:border-brand-teal/40" data-test="official-file">
-                                <span class="sk-grad-coral grid size-11 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="document-text" class="size-6" /></span>
+                        @foreach ($stored_booklets as $booklet_file)
+                            <button type="button" x-data x-on:click="$dispatch('booklet-open', @js(['url' => route('scholarships.file', [$scholarship, $booklet_file['key']]), 'title' => $booklet_file['title'], 'source' => $booklet_file['url']]))" data-sfx="select" class="group flex items-center gap-3 rounded-[18px] border-2 border-brand-line bg-white p-3 text-start transition hover:-translate-y-0.5 hover:border-brand-teal/40" data-test="official-file">
+                                <span class="sk-grad-coral grid size-11 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="book-open" class="size-6" /></span>
                                 <span class="min-w-0 flex-1">
-                                    <span class="block truncate font-display text-sm font-extrabold text-brand-ink">{{ $file['title'] }}</span>
-                                    <span class="text-xs text-zinc-500">{{ ucfirst($file['kind']) }} · {{ __('dari situs resmi') }}</span>
+                                    <span class="block truncate font-display text-sm font-extrabold text-brand-ink">{{ $booklet_file['title'] }}</span>
+                                    <span class="text-xs text-zinc-500">{{ __('Booklet') }}@if ($booklet_file['year']) · {{ $booklet_file['year'] }}@endif · {{ __('baca di sini') }}</span>
                                 </span>
-                                <x-icons.app-icon name="arrow-up-right" class="size-4 text-zinc-400 group-hover:text-brand-teal-deep" />
-                            </a>
+                                <x-icons.app-icon name="eye" class="size-4 text-zinc-400 group-hover:text-brand-teal-deep" />
+                            </button>
+                        @endforeach
+                        @foreach ($research_files as $file)
+                            @if (isset($viewable_urls[$file['url']]))
+                                <button type="button" x-data x-on:click="$dispatch('booklet-open', @js(['url' => route('scholarships.file', [$scholarship, $viewable_urls[$file['url']]]), 'title' => $file['title'], 'source' => $file['url']]))" data-sfx="select" class="group flex items-center gap-3 rounded-[18px] border-2 border-brand-line bg-white p-3 text-start transition hover:-translate-y-0.5 hover:border-brand-teal/40" data-test="official-file">
+                                    <span class="sk-grad-coral grid size-11 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="book-open" class="size-6" /></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate font-display text-sm font-extrabold text-brand-ink">{{ $file['title'] }}</span>
+                                        <span class="text-xs text-zinc-500">{{ ucfirst($file['kind']) }} · {{ __('baca di sini') }}</span>
+                                    </span>
+                                    <x-icons.app-icon name="eye" class="size-4 text-zinc-400 group-hover:text-brand-teal-deep" />
+                                </button>
+                            @else
+                                <a href="{{ $file['url'] }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 rounded-[18px] border-2 border-brand-line bg-white p-3 transition hover:-translate-y-0.5 hover:border-brand-teal/40" data-test="official-file">
+                                    <span class="sk-grad-coral grid size-11 shrink-0 place-items-center rounded-xl text-white"><x-icons.app-icon name="document-text" class="size-6" /></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate font-display text-sm font-extrabold text-brand-ink">{{ $file['title'] }}</span>
+                                        <span class="text-xs text-zinc-500">{{ ucfirst($file['kind']) }} · {{ __('dari situs resmi') }}</span>
+                                    </span>
+                                    <x-icons.app-icon name="arrow-up-right" class="size-4 text-zinc-400 group-hover:text-brand-teal-deep" />
+                                </a>
+                            @endif
                         @endforeach
                     </div>
                 @else
@@ -658,6 +772,13 @@
         </section>
         </div>
     </div>
+
+    <x-ui.disclaimer align="start" :label="__('Catatan sumber')" data-test="scholarship-disclaimer">
+        {{ __('Cek syarat terbaru di sumbernya. Skular tidak berafiliasi dengan penyelenggara.') }}
+        @if (filled($scholarship->link))
+            <a href="{{ route('scholarships.official', $scholarship) }}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-brand-teal-deep hover:underline">{{ __('Situs resmi') }}</a>
+        @endif
+    </x-ui.disclaimer>
 
     {{-- "Informasi Tidak Akurat?": mentees flag wrong data; admins review it in Filament (ScholarshipInfoReports). --}}
     <div class="flex flex-col gap-3 rounded-3xl border border-dashed border-brand-teal/25 bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-test="report-info">
@@ -757,4 +878,40 @@
             </div>
         </form>
     </x-overlay.modal>
+
+    {{-- Booklet viewer sheet (permintaan Farhan 2026-12-09, resources/js/booklet-viewer.js): opens on this page from any
+         "Baca booklet" / file button; wire:ignore keeps the drawn pages when Livewire re-renders the page. --}}
+    <div wire:ignore x-data="bookletViewer" x-on:booklet-open.window="open($event.detail.url, $event.detail.title, $event.detail.source)" data-test="booklet-viewer">
+        <template x-teleport="body">
+            <div x-cloak x-show="shown" x-transition.opacity class="fixed inset-0 z-[90] flex items-stretch justify-center bg-brand-ink/70 sm:p-4" x-on:click.self="close()" role="dialog" aria-modal="true" :aria-label="title">
+                <div class="flex h-full w-full max-w-4xl flex-col overflow-hidden bg-white sm:rounded-[22px]">
+                    <div class="flex items-center gap-2 border-b border-brand-line px-3 py-2.5 sm:px-4">
+                        <x-icons.app-icon name="book-open" class="size-5 shrink-0 text-brand-teal-deep" />
+                        <p class="min-w-0 flex-1 truncate font-display text-sm font-extrabold text-brand-ink" x-text="title"></p>
+                        <span x-show="status === 'ready'" class="num hidden shrink-0 font-display text-xs font-bold text-zinc-500 sm:inline" x-text="current + ' / ' + pages"></span>
+                        <button type="button" x-show="status === 'ready'" x-on:click="setZoom(-0.2)" class="grid size-8 place-items-center rounded-lg text-brand-ink hover:bg-zinc-100" aria-label="{{ __('Perkecil') }}"><x-icons.app-icon name="minus" class="size-4" /></button>
+                        <button type="button" x-show="status === 'ready'" x-on:click="setZoom(0.2)" class="grid size-8 place-items-center rounded-lg text-brand-ink hover:bg-zinc-100" aria-label="{{ __('Perbesar') }}"><x-icons.app-icon name="plus" class="size-4" /></button>
+                        <a x-show="status === 'ready'" :href="download" download class="grid size-8 place-items-center rounded-lg text-brand-ink hover:bg-zinc-100" aria-label="{{ __('Unduh') }}"><x-icons.app-icon name="arrow-down-tray" class="size-4" /></a>
+                        <button type="button" x-on:click="close()" data-sfx="back" class="grid size-8 place-items-center rounded-lg text-brand-ink hover:bg-zinc-100" aria-label="{{ __('Tutup') }}" data-test="booklet-close"><x-icons.app-icon name="x-mark" class="size-5" /></button>
+                    </div>
+                    <div x-ref="scroller" class="flex-1 overflow-y-auto bg-zinc-100 p-2 sm:p-4">
+                        <div x-show="status === 'loading'" class="grid h-full place-items-center">
+                            <p class="font-display text-sm font-bold text-zinc-500">{{ __('Membuka booklet...') }}</p>
+                        </div>
+                        <div x-show="status === 'error'" class="grid h-full place-items-center p-6 text-center">
+                            <div class="flex flex-col items-center gap-3">
+                                <p class="font-display text-sm font-bold text-zinc-600">{{ __('Booklet belum bisa dibuka di sini.') }}</p>
+                                <a x-show="source" :href="source" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-display text-sm font-extrabold text-brand-teal-deep underline">{{ __('Buka di situs resmi') }}<x-icons.app-icon name="arrow-up-right" class="size-4" /></a>
+                            </div>
+                        </div>
+                        <div x-show="status === 'ready'" class="flex flex-col gap-3">
+                            <template x-for="number in pages" :key="number">
+                                <div :data-page="number" class="min-h-[70vh] w-full"></div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
 </div>

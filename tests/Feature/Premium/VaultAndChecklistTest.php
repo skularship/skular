@@ -3,6 +3,7 @@
 use App\Contracts\VaultServiceInterface;
 use App\Exceptions\VaultException;
 use App\Livewire\Checklist\Show as ChecklistShow;
+use App\Livewire\Track\Berkas;
 use App\Livewire\Vault\Index as VaultIndex;
 use App\Models\ChecklistItem;
 use App\Models\ScholarshipApplication;
@@ -39,20 +40,41 @@ test('while Premium is off the vault, checklist and download do not exist', func
     $this->actingAs($user)->get(route('checklist.show', $application))->assertNotFound();
 });
 
-test('a Gratis mentee sees the vault locked and cannot upload', function () {
+test('a Gratis mentee stores 3 berkas free, then sees the vault locked (keputusan Farhan 2026-12-08, B)', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)->get(route('vault.index'))->assertOk()
-        ->assertSee('vault-locked', false)
-        ->assertSee('Lihat paket Pro');
+        ->assertSee('vault-free-left', false)
+        ->assertSee('Gratis 3 lagi')
+        ->assertDontSee('vault-locked', false);
+
+    foreach (['Transkrip', 'KTP', 'CV'] as $title) {
+        Livewire::actingAs($user)->test(VaultIndex::class)
+            ->set('title', $title)
+            ->set('file', UploadedFile::fake()->create(mb_strtolower($title).'.pdf', 100, 'application/pdf'))
+            ->call('save')
+            ->assertHasNoErrors();
+    }
 
     Livewire::actingAs($user)->test(VaultIndex::class)
-        ->set('title', 'Transkrip')
-        ->set('file', UploadedFile::fake()->create('transkrip.pdf', 100, 'application/pdf'))
+        ->assertSeeHtml('data-test="vault-locked"')
+        ->assertSee('Jatah 3 berkas gratismu sudah kepakai')
+        ->set('title', 'Ijazah')
+        ->set('file', UploadedFile::fake()->create('ijazah.pdf', 100, 'application/pdf'))
         ->call('save')
         ->assertHasErrors('file');
 
-    expect(VaultDocument::query()->count())->toBe(0);
+    expect(VaultDocument::query()->where('user_id', $user->id)->count())->toBe(3);
+
+    // With no free slots configured, Setoran Berkas is Pro only again.
+    config(['plans.free.vault_files' => 0]);
+    $other = User::factory()->create();
+    Livewire::actingAs($other)->test(VaultIndex::class)
+        ->assertSeeHtml('data-test="vault-locked"')
+        ->set('title', 'KTP')
+        ->set('file', UploadedFile::fake()->create('ktp.pdf', 100, 'application/pdf'))
+        ->call('save')
+        ->assertHasErrors('file');
 });
 
 test('a Pro mentee uploads to the private disk and downloads their own file', function () {
@@ -113,11 +135,14 @@ test('the vault stops at the configured number of files', function () {
     expect(VaultDocument::query()->count())->toBe(1);
 });
 
-test('after Pro ends the mentee keeps the files and can still delete them but not upload', function () {
+test('after Pro ends the mentee keeps the files and can still delete them, uploads follow the Gratis slots', function () {
     $user = proUser();
     $document = VaultDocument::query()->create([
         'user_id' => $user->id, 'title' => 'CV', 'path' => 'vault/1/cv.pdf', 'original_name' => 'cv.pdf', 'size_kb' => 10,
     ]);
+    foreach (['KTP', 'KK'] as $title) {
+        VaultDocument::query()->create(['user_id' => $user->id, 'title' => $title, 'path' => "vault/1/{$title}.pdf", 'original_name' => "{$title}.pdf", 'size_kb' => 10]);
+    }
     Storage::disk('local')->put($document->path, 'x');
     Subscription::query()->where('user_id', $user->id)->update(['active_until' => now()->subDay()]);
 
@@ -127,7 +152,7 @@ test('after Pro ends the mentee keeps the files and can still delete them but no
         ->toThrow(VaultException::class);
 
     Livewire::actingAs($user->fresh())->test(VaultIndex::class)->call('delete', $document->id);
-    expect(VaultDocument::query()->count())->toBe(0);
+    expect(VaultDocument::query()->count())->toBe(2);
     Storage::disk('local')->assertMissing($document->path);
 });
 
@@ -201,18 +226,104 @@ test('a Gratis mentee sees the checklist locked and cannot change it', function 
     expect($application->checklistItems()->count())->toBe(0);
 });
 
-test('the Checklist Berkas is Pro: free mentees see a sample under the cloud with both solutions', function () {
+test('the berkas list and ticks are free, samples are Pro, Taruh di Skular is free for 3 berkas', function () {
     $free = User::factory()->profiled()->create();
     $free_application = ScholarshipApplication::factory()->primary()->create(['user_id' => $free->id]);
+    $item = $free_application->checklistItems()->create(['label' => 'Ijazah', 'is_done' => false, 'position' => 1]);
 
-    $this->actingAs($free)->get(route('jalur.berkas', $free_application))->assertOk()
-        ->assertSee('Checklist berkas ada di Pro')
+    Livewire::actingAs($free)->test(Berkas::class, ['application' => $free_application])
+        ->assertSee('Ijazah')
+        ->assertSee('Contoh & format tiap berkas ada di Pro')
         ->assertSee('Buka beasiswa ini saja')
-        ->assertSeeHtml('data-test="pro-cloud"');
+        ->assertSeeHtml('data-test="upload-berkas"')
+        ->assertSee('Gratis 3 lagi')
+        ->assertDontSeeHtml('data-test="keep-skular-pro"')
+        ->call('keepOwn', $item->id)
+        ->assertDispatched('daftar-refresh')
+        ->assertSeeHtml('data-test="berkas-kept-own"');
+
+    expect($item->fresh())->is_done->toBeTrue()->kept_in->toBe('sendiri');
 
     $pro = proUser();
     $pro_application = ScholarshipApplication::factory()->primary()->create(['user_id' => $pro->id]);
+    $pro_application->checklistItems()->create(['label' => 'Ijazah', 'is_done' => false, 'position' => 1]);
 
-    $this->actingAs($pro)->get(route('jalur.berkas', $pro_application))->assertOk()
-        ->assertDontSee('Persiapan berkas mendalam ada di Pro');
+    Livewire::actingAs($pro)->test(Berkas::class, ['application' => $pro_application])
+        ->assertSeeHtml('data-test="upload-berkas"')
+        ->assertDontSeeHtml('data-test="keep-skular-free"')
+        ->assertDontSeeHtml('data-test="keep-skular-pro"')
+        ->assertDontSee('Contoh & format tiap berkas ada di Pro');
+});
+
+test('a Gratis mentee puts 3 berkas in Skular from Daftar, the 4th asks for Pro, reuse stays free', function () {
+    $free = User::factory()->profiled()->create();
+    $application = ScholarshipApplication::factory()->primary()->create(['user_id' => $free->id]);
+    $items = collect(['KTP', 'KK', 'Ijazah', 'Transkrip'])->map(fn (string $label, int $position) => $application->checklistItems()->create(['label' => $label, 'is_done' => false, 'position' => $position]));
+
+    foreach ($items->take(3) as $item) {
+        Livewire::actingAs($free)->test(Berkas::class, ['application' => $application])
+            ->set('upload', UploadedFile::fake()->create('berkas.pdf', 50, 'application/pdf'))
+            ->call('storeUpload', $item->id)
+            ->assertHasNoErrors();
+    }
+
+    $last = $items->last();
+    $component = Livewire::actingAs($free)->test(Berkas::class, ['application' => $application])
+        ->assertSeeHtml('data-test="keep-skular-pro"')
+        ->assertDontSeeHtml('data-test="upload-berkas"')
+        ->set('upload', UploadedFile::fake()->create('transkrip.pdf', 50, 'application/pdf'))
+        ->call('storeUpload', $last->id)
+        ->assertHasErrors('upload');
+
+    expect(VaultDocument::query()->where('user_id', $free->id)->count())->toBe(3)
+        ->and($last->fresh()->is_done)->toBeFalse();
+
+    // Reusing a stored berkas on the next scholarship costs no slot.
+    $ktp = VaultDocument::query()->where('user_id', $free->id)->where('title', 'KTP')->sole();
+    $next = ScholarshipApplication::factory()->create(['user_id' => $free->id]);
+    $next_ktp = $next->checklistItems()->create(['label' => 'Scan KTP', 'is_done' => false, 'position' => 1]);
+
+    Livewire::actingAs($free)->test(Berkas::class, ['application' => $next])
+        ->assertSeeHtml('data-test="use-document"')
+        ->call('useDocument', $next_ktp->id, $ktp->id);
+
+    expect($next_ktp->fresh())->kept_in->toBe('skular')->vault_document_id->toBe($ktp->id);
+});
+
+test('a berkas put in Skular lands in Setoran Berkas and is offered again on the next scholarship (2026-12-08)', function () {
+    $pro = proUser();
+    $first = ScholarshipApplication::factory()->primary()->create(['user_id' => $pro->id]);
+    $ktp = $first->checklistItems()->create(['label' => 'KTP', 'is_done' => false, 'position' => 1]);
+
+    Livewire::actingAs($pro)->test(Berkas::class, ['application' => $first])
+        ->set('upload', UploadedFile::fake()->create('ktp.pdf', 120, 'application/pdf'))
+        ->call('storeUpload', $ktp->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('daftar-refresh')
+        ->assertSeeHtml('data-test="berkas-kept-skular"');
+
+    $document = VaultDocument::query()->where('user_id', $pro->id)->sole();
+
+    expect($document->title)->toBe('KTP')
+        ->and($ktp->fresh())->kept_in->toBe('skular')->vault_document_id->toBe($document->id);
+    Storage::disk('local')->assertExists($document->path);
+
+    // The next scholarship offers the same document, one tap.
+    $second = ScholarshipApplication::factory()->create(['user_id' => $pro->id]);
+    $next_ktp = $second->checklistItems()->create(['label' => 'Scan KTP', 'is_done' => false, 'position' => 1]);
+    // Same label on another scholarship is already ready; this one has another label, so it asks.
+    Livewire::actingAs($pro)->test(Berkas::class, ['application' => $second])
+        ->assertSeeHtml('data-test="use-document"')
+        ->call('useDocument', $next_ktp->id, $document->id)
+        ->call('toggleItem', $next_ktp->id);
+
+    // Unticking detaches the document but keeps it in Setoran Berkas.
+    expect($next_ktp->fresh())->is_done->toBeFalse()->kept_in->toBeNull()->vault_document_id->toBeNull()
+        ->and(VaultDocument::query()->whereKey($document->id)->exists())->toBeTrue();
+
+    // Someone else's document is never attached.
+    $foreign = VaultDocument::query()->create(['user_id' => User::factory()->create()->id, 'title' => 'KTP', 'path' => 'vault/x/ktp.pdf', 'original_name' => 'ktp.pdf', 'mime' => 'application/pdf', 'size_kb' => 1]);
+    Livewire::actingAs($pro)->test(Berkas::class, ['application' => $second])
+        ->call('useDocument', $next_ktp->id, $foreign->id)
+        ->assertNotFound();
 });

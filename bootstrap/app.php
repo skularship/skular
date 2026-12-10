@@ -20,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function (): void {
             // Server-to-server webhooks: no session, cookies or CSRF, but throttled.
             Route::middleware('throttle:120,1')->group(base_path('routes/payments.php'));
+
+            // Feedback T3: the nightly repair agent (bearer token, no session), see routes/agent.php.
+            Route::middleware('throttle:30,1')->group(base_path('routes/agent.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

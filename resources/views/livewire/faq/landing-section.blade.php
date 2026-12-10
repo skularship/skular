@@ -3,7 +3,7 @@
     @if ($faqs->isNotEmpty())
         <section id="faq" class="relative scroll-mt-24 overflow-hidden bg-warm-sand py-16 sm:py-24" data-test="landing-faq-section">
 
-            <div class="relative mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-14">
+            <div class="relative mx-auto grid grid-cols-1 w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-14">
                 <div class="lg:sticky lg:top-24">
                     <x-ui.pill variant="brand" icon="chat-bubble-left-right">{{ __('FAQ') }}</x-ui.pill>
 

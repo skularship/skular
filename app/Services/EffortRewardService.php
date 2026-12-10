@@ -112,15 +112,25 @@ class EffortRewardService implements EffortRewardServiceInterface
         $max = (int) ($config['max_experiences'] ?? 7);
         $left = $user instanceof User ? max(0, $max - $this->paidStories($user)) : $max;
 
+        // Revisi 2026-12-09 (Farhan): every way is clickable and leads straight to where it is earned.
         $ways = [[
             'title' => (string) __('Cerita pengalaman lengkap dan detail'),
             'reward' => (int) ($config['good'] ?? 0) + (int) ($config['great'] ?? 0),
             'note' => (string) __('Semua bagian terisi, pakai angka/hasil nyata, kata-katamu sendiri. Sisa :n cerita berhadiah.', ['n' => $left]),
+            'url' => route('journey.experience.new', absolute: false),
+            'action' => null,
         ]];
 
-        foreach ((array) config('coins.effort.milestones', []) as $milestone) {
+        foreach ((array) config('coins.effort.milestones', []) as $key => $milestone) {
             if (is_array($milestone) && (int) ($milestone['diamond'] ?? 0) > 0) {
-                $ways[] = ['title' => (string) __((string) ($milestone['title'] ?? '')), 'reward' => (int) $milestone['diamond'], 'note' => null];
+                $ways[] = [
+                    'title' => (string) __((string) ($milestone['title'] ?? '')),
+                    'reward' => (int) $milestone['diamond'],
+                    'note' => null,
+                    'url' => is_string($milestone['url'] ?? null) && $milestone['url'] !== '' ? $milestone['url'] : null,
+                    // The mentor feedback is earned in the floating Live Mentor, opened in place.
+                    'action' => $key === 'mentor_feedback' ? 'mentor' : null,
+                ];
             }
         }
 

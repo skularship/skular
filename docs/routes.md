@@ -13,19 +13,20 @@ Skular adalah aplikasi **Livewire server-rendered**, bukan API JSON. Aksi di hal
 | `/auth/google/redirect`, `/auth/google/callback` | Login/daftar dengan Google | Publik, throttle 30/menit |
 | `/profiling` | Halaman terpadu **Profil Diri** (`?tab=profil\|cv`, `?step=1..8`): Tab Profil & Target Beasiswa (ringkasan + wizard 8 langkah) dan Tab CV Saya | auth + verified |
 | `/profiling/recommendation` | Redirect ke `/scholarships#rekomendasi` (rekomendasi kini bagian halaman Beasiswa) | auth + verified |
-| `/dashboard` | **Daftar**: kartu pengganti beasiswa + jalan per beasiswa (langkah cerita bersama, awan, langkah khusus sesuai syarat) | auth + verified |
+| `/dashboard` | **Daftar**: kartu pengganti beasiswa + jalan per beasiswa (Langkah v2: Cek Kecocokanmu, berkas, awan, lalu tahapan seleksi sesuai urutan aslinya; bahan cerita hanya pintasan di lembar Esai/Wawancara), ringkasan semua pilihan + Langkah hari ini | auth + verified |
+| `/data-saya` | **Rumah Data**: Profil Diri, bank cerita, CV, Setoran Berkas (bila Premium aktif), skor tes; label Siap/Sebagian/Belum diisi/Pro + "Dipakai di N beasiswamu" | auth + verified |
 | `/kenali-diri` | **Kenali diri**: peta pengalaman, koleksi kategori, langkah 1-3 | auth + verified |
 | `/kenali-diri/pengalaman/baru` | Membuat pengalaman kosong (memakai ulang yang masih kosong) lalu mengalihkan ke editornya | auth + verified |
 | `/kenali-diri/pengalaman/{experience}/{part?}` | Editor STAR+L, `part` = `kategori\|info\|situasi\|tugas\|aksi\|hasil\|pelajaran\|selesai`; pengalaman orang lain → 404 | auth + verified, pemilik |
-| `/kenali-diri/jagoan` | Pilih 3-6 jagoan (terbuka setelah 5 pengalaman lengkap) | auth + verified |
+| `/kenali-diri/jagoan` | Redirect ke `/kenali-diri#jagoan` (jagoan dipilih langsung di kartu pengalaman) | auth + verified |
 | `/kenali-diri/peta-diri` | Ringkasan Ikigai + SWOT | auth + verified |
 | `/kenali-diri/tanya/{key}` | Satu pertanyaan Langkah 2/3/5 (`key` dari `config/journey.php`, mis. `wawancara.perkenalan`); terkunci bila langkah sebelumnya belum selesai | auth + verified |
 | `/profil-diri` | Tab **Profil diri** (`?untuk={application}` untuk konteks satu jalur) | auth + verified |
 | `/jalur/{application}` (+ `/berkas`, `/esai`, `/tes`) | **Jalur** satu beasiswa pilihan: tiket, berkas, esai per blok, tes, submit, laporan hasil tahap | auth + verified, pemilik (lainnya 404) |
 | `/roadmap` | Dialihkan ke `/dashboard` (kurikulum modul lama tidak dipakai mentee sejak revisi 2026-12-04) | auth + verified |
-| `/pengaturan` | Menu **Pengaturan**: Profil Diri, ringkasan cerita, CV, Try Out, Tes IQ, Event, Vault + paket (bila Premium aktif), Panduan, Bantuan, akun, efek suara, keluar | auth + verified |
-| `/modules/{module}` | Module player (`?section=opening\|praktik\|quick\|checkpoint`; `?section=pahami` dipetakan ke `praktik`); draf → 404, modul terkunci → 403, checkpoint dialihkan ke praktik bila gate belum terpenuhi | auth + verified |
-| `/akses-gratis` | Komitmen akses gratis ("Oke, aku setuju!" memberi masukan jujur di akhir setiap modul). `?modul={id}` = lanjut ke modul itu setelah setuju; tanpa parameter lanjut ke rekomendasi (profiling tidak lagi mampir ke sini) | auth + verified |
+| `/pengaturan` | Menu **Pengaturan**: Rumah Data, Profil Diri, ringkasan cerita, CV, Try Out, Tes IQ, Event, Vault + paket (bila Premium aktif), Panduan, Bantuan, akun, efek suara, keluar | auth + verified |
+| `/modules/{module}` | **Diarsipkan 2026-12-08:** mengalihkan ke Daftar kecuali `MODULE_PLAYER_ENABLED`. Module player (`?section=opening\|praktik\|quick\|checkpoint`; `?section=pahami` dipetakan ke `praktik`); draf → 404, modul terkunci → 403, checkpoint dialihkan ke praktik bila gate belum terpenuhi | auth + verified |
+| `/akses-gratis` | **Diarsipkan 2026-12-08** (mengalihkan ke Daftar kecuali `MODULE_PLAYER_ENABLED`). Komitmen akses gratis ("Oke, aku setuju!" memberi masukan jujur di akhir setiap modul). `?modul={id}` = lanjut ke modul itu setelah setuju; tanpa parameter lanjut ke rekomendasi (profiling tidak lagi mampir ke sini) | auth + verified |
 | `/event` | Daftar event (`?tab=rekaman` untuk rekaman) | auth + verified |
 | `/event/{event:slug}` | Detail event, daftar (+ pertanyaan singkat), batal, link acara H-1 untuk peserta, masukan 1-5 setelah acara; draf/batal/di luar audiens → 404 | auth + verified |
 | `/event/{event:slug}/kalender` | Unduh file .ics (tanpa link acara) | auth + verified |
@@ -75,6 +76,9 @@ Saat `UNDER_CONSTRUCTION=true` (`config('app.under_construction')`, berlaku sete
 | GET | `/vault/{document}/unduh` | vault.download | `Http\Controllers\VaultDownloadController` | `auth`, `verified`, `legal.consent` (hanya pemilik) |
 | GET | `/scholarships/{application}/checklist` | checklist.show | `Livewire\Checklist\Show (Livewire page)` | `auth`, `verified`, `legal.consent` (hanya pemilik, Pro untuk mengubah) |
 | POST | `/payments/midtrans/notification` | payments.midtrans.notification | `Http\Controllers\MidtransWebhookController` | `throttle:120,1` (tanpa CSRF/session, dimuat dari `routes/payments.php`) |
+| GET | `/agent/support/tickets` | agent.support.index | `Http\Controllers\SupportAgentController@index` | `throttle:30,1` + `AuthenticateSupportAgent` (Bearer `SUPPORT_AGENT_TOKEN`, kosong = 404; `routes/agent.php`, Feedback T3) |
+| POST | `/agent/support/tickets/{ticket}` | agent.support.update | `Http\Controllers\SupportAgentController@update` | idem; agent melapor progres, tidak pernah menutup tiket |
+| GET | `/agent/support/digest` | agent.support.digest | `Http\Controllers\SupportAgentController@digest` | idem; digest harian "5 hal yang perlu diperbaiki hari ini" (V2.16.0, `DailyDigestServiceInterface`) |
 | GET | `/faq` | faq.index | `Livewire\Faq\Index (Livewire page)` | — |
 | GET | `/kebijakan-privasi` | legal.privacy | `view legal.privacy` (Route::view, loop `LegalDocument`) | — (tetap tampil walau Premium mati) |
 | GET | `/syarat-ketentuan` | legal.terms | `view legal.terms` | — |
@@ -83,6 +87,7 @@ Saat `UNDER_CONSTRUCTION=true` (`config('app.under_construction')`, berlaku sete
 | GET | `/persetujuan` | legal.consent | `Livewire\Legal\Consent (Livewire page)` | `auth` (tanpa `legal.consent`) |
 | GET | `/roadmap` | roadmap.show | `Route::redirect` → `/dashboard` | `auth`, `verified`, `legal.consent` |
 | GET | `/pengaturan` | settings.hub | `Livewire\Settings\Hub (Livewire page)` | `auth`, `verified`, `legal.consent` |
+| GET | `/data-saya` | data.home | `Livewire\DataHome (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/panduan` | guide.index | `Livewire\Onboarding\Guide (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/bantuan` | support.index | `Livewire\Support\Help (Livewire page)` | `auth`, `verified`, `legal.consent` |
 | GET | `/library` | library.index | `Route::redirect` → `/dashboard` | `auth`, `verified`, `legal.consent` |

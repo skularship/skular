@@ -45,6 +45,14 @@ class SupportTicketService implements SupportTicketServiceInterface
             'description' => $this->plainText($input['description'] ?? null),
             'page_url' => $this->plainText($input['page_url'] ?? null),
         ]);
+        $evidence = $this->evidence($input['evidence'] ?? null) ?? [];
+
+        // The page kind (ids become {id}) lets the automatic check find the same report from other mentees.
+        if ($data['page_url'] !== null) {
+            $evidence['path'] = SkularDashboardReports::normalisePath((string) (parse_url($data['page_url'], PHP_URL_PATH) ?: '/'));
+        }
+
+        $evidence = $evidence === [] ? null : $evidence;
 
         // The screenshot is written before the transaction so a slow upload
         // never holds the row lock; it is removed again if storing fails.
@@ -52,7 +60,7 @@ class SupportTicketService implements SupportTicketServiceInterface
         $path = is_string($path) ? $path : null;
 
         try {
-            return DB::transaction(function () use ($user, $data, $path, $user_agent): SupportTicket {
+            return DB::transaction(function () use ($user, $data, $path, $user_agent, $evidence): SupportTicket {
                 // Serialise concurrent submissions of the same mentee so the
                 // daily cap cannot be raced past.
                 User::query()->whereKey($user->id)->lockForUpdate()->first();
@@ -77,6 +85,8 @@ class SupportTicketService implements SupportTicketServiceInterface
                     'screenshot_path' => $path,
                     'user_agent' => $user_agent === null ? null : Str::limit($this->plainText($user_agent), 500, ''),
                     'status' => SupportTicketStatus::New,
+                    'evidence' => $evidence,
+                    'triage_status' => 'pending',
                 ]);
             });
         } catch (Throwable $exception) {
@@ -111,6 +121,107 @@ class SupportTicketService implements SupportTicketServiceInterface
         $this->thankReporter($ticket, $status);
 
         return $ticket;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function reply(SupportTicket $ticket, User $admin, string $reply): SupportTicket
+    {
+        $text = mb_substr($this->plainText($reply), 0, self::MAX_DESCRIPTION_LENGTH);
+
+        if ($text === '') {
+            throw ValidationException::withMessages(['reply' => __('Tulis balasannya dulu.')]);
+        }
+
+        $ticket->forceFill([
+            'reply' => $text,
+            'reply_source' => 'admin',
+            'replied_at' => now(),
+            'handled_by' => $admin->id,
+            'status' => $ticket->status === SupportTicketStatus::New ? SupportTicketStatus::InProgress : $ticket->status,
+        ])->save();
+
+        $ticket->user?->forceFill(['support_reply_unread_at' => now()])->save();
+
+        return $ticket;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function inbox(User $user, int $limit = 5): array
+    {
+        return array_values(SupportTicket::query()
+            ->where('user_id', $user->id)
+            ->latest('id')
+            ->limit(max(1, $limit))
+            ->get(['id', 'category', 'status', 'created_at', 'reply', 'reply_source'])
+            ->map(fn (SupportTicket $ticket): array => [
+                'id' => $ticket->id,
+                // The words of the Tanya / lapor chips, not the admin labels.
+                'kind' => match ($ticket->category) {
+                    SupportTicketCategory::Confusing => __('Aku bingung'),
+                    SupportTicketCategory::Error, SupportTicketCategory::Bug => __('Ada error'),
+                    SupportTicketCategory::Scholarship => __('Info beasiswa salah'),
+                    SupportTicketCategory::Other, SupportTicketCategory::Design => __('Saran / lainnya'),
+                    default => $ticket->category->getLabel(),
+                },
+                'status' => match ($ticket->status) {
+                    SupportTicketStatus::New => __('Diterima'),
+                    SupportTicketStatus::InProgress => __('Lagi dicek'),
+                    SupportTicketStatus::Resolved => __('Sudah beres'),
+                    SupportTicketStatus::Closed => __('Ditutup'),
+                },
+                'tone' => match ($ticket->status) {
+                    SupportTicketStatus::Resolved => 'leaf',
+                    SupportTicketStatus::InProgress => 'honey',
+                    default => 'mist',
+                },
+                'at' => (string) $ticket->created_at?->setTimezone('Asia/Jakarta')->translatedFormat('d M, H:i'),
+                'reply' => $ticket->reply,
+                'from_ai' => $ticket->reply_source === 'ai',
+            ])
+            ->all());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function markRepliesRead(User $user): void
+    {
+        if ($user->support_reply_unread_at !== null) {
+            $user->forceFill(['support_reply_unread_at' => null])->save();
+        }
+    }
+
+    /**
+     * Clean the browser facts sent with a report: at most 3 short errors and failed requests, a known Daftar step and a
+     * scholarship id. Untrusted, kept as plain text.
+     *
+     * @return array{errors?: list<string>, failed?: list<string>, step?: string, scholarship_id?: int}|null
+     */
+    private function evidence(mixed $input): ?array
+    {
+        if (! is_array($input)) {
+            return null;
+        }
+
+        $list = fn (mixed $items, int $max): array => is_array($items)
+            ? array_values(array_filter(array_map(fn (mixed $item): string => mb_substr($this->plainText($item), 0, $max), array_slice($items, -3))))
+            : [];
+
+        $step = $this->plainText($input['step'] ?? null);
+        $scholarship_id = $input['scholarship_id'] ?? null;
+
+        $evidence = array_filter([
+            'errors' => $list($input['errors'] ?? null, 200),
+            'failed' => $list($input['failed'] ?? null, 120),
+            'step' => $step !== '' && is_array(config('journey.path.'.$step)) ? $step : null,
+            'scholarship_id' => is_numeric($scholarship_id) && (int) $scholarship_id > 0 ? (int) $scholarship_id : null,
+        ], fn (mixed $value): bool => $value !== null && $value !== []);
+
+        return $evidence === [] ? null : $evidence;
     }
 
     /**
@@ -162,10 +273,10 @@ class SupportTicketService implements SupportTicketServiceInterface
         }
 
         // Revisi 2026-12-07: a ready-to-send template with the ticket number, problem and page, so the admin can act at once.
+        // Feedback T1 2026-12-08: offered after every report (mentees already chat on WhatsApp), so it is no longer "URGENT".
         $lines = [
-            __('Halo Admin Skular, saya :name. Ada masalah URGENT nih 🙏', ['name' => $user->name]),
+            __('Halo tim Skular, saya :name. Lanjut dari laporan #:id ya 🙏', ['name' => $user->name, 'id' => $ticket->id]),
             '',
-            __('No. laporan: #:id', ['id' => $ticket->id]),
             __('Masalah: :kind', ['kind' => $ticket->category->getLabel()]),
             __('Judul: :subject', ['subject' => Str::limit($ticket->subject, 80)]),
         ];

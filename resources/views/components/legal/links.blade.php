@@ -6,10 +6,10 @@
 
 <nav {{ $attributes->merge(['class' => 'flex flex-wrap items-center gap-x-5 gap-y-2 text-sm']) }} aria-label="{{ __('Informasi legal') }}" data-test="legal-links">
     @foreach (\App\Enums\LegalDocument::cases() as $legalDocument)
-        <a href="{{ route($legalDocument->routeName()) }}" class="{{ $linkClass }}">{{ $legalDocument->label() }}</a>
+        <a href="{{ route($legalDocument->routeName()) }}" class="inline-flex min-h-8 items-center {{ $linkClass }}">{{ $legalDocument->label() }}</a>
     @endforeach
 
     @if ($cookieSettings)
-        <button type="button" data-cookie-settings class="{{ $linkClass }} cursor-pointer text-start">{{ __('Pengaturan cookie') }}</button>
+        <button type="button" data-cookie-settings class="inline-flex min-h-8 items-center {{ $linkClass }} cursor-pointer text-start">{{ __('Pengaturan cookie') }}</button>
     @endif
 </nav>

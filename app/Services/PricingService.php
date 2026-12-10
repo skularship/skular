@@ -48,6 +48,14 @@ class PricingService implements PricingServiceInterface
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function proFloor(int $base_amount): int
+    {
+        return max(0, min($base_amount, (int) config('pricing.min_pro_price', 25000)));
+    }
+
+    /**
      * Get the active product for a code, or null.
      */
     public function product(string $code): ?Product

@@ -93,6 +93,14 @@ class CheckoutService implements CheckoutServiceInterface
             $discount += $boost_discount;
         }
 
+        // Keputusan Farhan 2026-12-08: the stacked discounts never take a Pro order below the floor.
+        $floor = $this->pricing->proFloor($quote->amount);
+
+        if ($amount < $floor) {
+            $discount = max(0, $discount - ($floor - $amount));
+            $amount = $floor;
+        }
+
         $reusable = ! $reuse_pending ? null : Order::query()
             ->where('user_id', $user->id)
             ->where('product_id', $product->id)

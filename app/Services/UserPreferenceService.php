@@ -34,4 +34,19 @@ class UserPreferenceService implements UserPreferenceServiceInterface
     {
         $user->forceFill(['promo_banner_enabled' => $enabled])->save();
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setDaftarView(User $user, string $view): void
+    {
+        if (! in_array($view, User::DAFTAR_VIEWS, true) || $user->daftarView() === $view) {
+            return;
+        }
+
+        $user->forceFill([
+            'daftar_view' => $view,
+            'daftar_view_switches' => min(65535, $user->daftar_view_switches + 1),
+        ])->save();
+    }
 }

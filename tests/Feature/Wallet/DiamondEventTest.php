@@ -27,12 +27,13 @@ test('an event shows only in its places once approved, and a mentee claims it on
     $mentee = User::factory()->create();
     $event = DiamondEvent::factory()->create(['reward' => 7, 'places' => ['daftar']]);
 
-    Livewire::actingAs($mentee)->test(DiamondEvents::class, ['place' => 'daftar'])->assertDontSee($event->title);
+    Livewire::actingAs($mentee)->test(DiamondEvents::class, ['place' => 'wallet'])->assertDontSee($event->title);
 
     $event->forceFill(['approved_at' => now()])->save();
 
     Livewire::actingAs($mentee)->test(DiamondEvents::class, ['place' => 'toko'])->assertDontSee($event->title);
-    Livewire::actingAs($mentee)->test(DiamondEvents::class, ['place' => 'daftar'])
+    // Events once placed on Daftar now show in the Diamond panel (keputusan Farhan 2026-12-08).
+    Livewire::actingAs($mentee)->test(DiamondEvents::class, ['place' => 'wallet'])
         ->assertSee($event->title)
         ->call('claim', $event->id)
         ->assertDispatched('wallet-updated')

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\SupportTickets\Tables;
 
 use App\Contracts\SupportTicketServiceInterface;
+use App\Contracts\SupportTriageServiceInterface;
 use App\Enums\SupportTicketCategory;
 use App\Enums\SupportTicketStatus;
 use App\Models\SupportTicket;
@@ -26,9 +27,34 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /**
  * List table of the Tiket bantuan resource: columns, filters, the ticket
  * detail view, the private screenshot download and the status actions.
+ * Feedback T2 (2026-12-08): the automatic check (Bukti), the AI sorting and the reply the mentee sees.
  */
 class SupportTicketsTable
 {
+    /**
+     * Admin labels of the nightly repair agent's progress (SupportAgentServiceInterface::STATUSES, Feedback T3).
+     *
+     * @var array<string, string>
+     */
+    public const AGENT_LABELS = [
+        'dikerjakan' => 'Sedang dikerjakan',
+        'diperbaiki_staging' => 'Diperbaiki di staging, cek dulu',
+        'butuh_manusia' => 'Butuh tim',
+    ];
+
+    /**
+     * Admin labels of the automatic check (SupportTriageServiceInterface::VERIFICATIONS).
+     *
+     * @var array<string, string>
+     */
+    public const VERIFICATION_LABELS = [
+        'terbukti' => 'Terbukti (error tercatat)',
+        'pola' => 'Banyak mentee',
+        'diteruskan' => 'Diteruskan ke AI riset',
+        'belum' => 'Belum ada bukti',
+        'ragu' => 'Kurang jelas',
+    ];
+
     /**
      * Add columns, filters and actions to the table.
      *
@@ -51,6 +77,45 @@ class SupportTicketsTable
                 TextColumn::make('category')
                     ->label('Jenis')
                     ->badge(),
+                TextColumn::make('verification')
+                    ->label('Bukti')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => self::VERIFICATION_LABELS[$state] ?? '—')
+                    ->color(fn (?string $state): string => match ($state) {
+                        'terbukti', 'pola' => 'danger',
+                        'diteruskan' => 'info',
+                        'ragu' => 'gray',
+                        default => 'warning',
+                    })
+                    ->tooltip(fn (SupportTicket $record): ?string => $record->verification_note)
+                    ->placeholder('—'),
+                TextColumn::make('triage_severity')
+                    ->label('Prioritas')
+                    ->badge()
+                    ->color(fn (?string $state): string => match ($state) {
+                        'tinggi' => 'danger',
+                        'sedang' => 'warning',
+                        default => 'gray',
+                    })
+                    ->placeholder('—')
+                    ->toggleable(),
+                TextColumn::make('agent_status')
+                    ->label('AI Agent')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => self::AGENT_LABELS[$state] ?? '—')
+                    ->color(fn (?string $state): string => match ($state) {
+                        'diperbaiki_staging' => 'success',
+                        'butuh_manusia' => 'warning',
+                        default => 'gray',
+                    })
+                    ->tooltip(fn (SupportTicket $record): ?string => $record->agent_note)
+                    ->placeholder('—')
+                    ->toggleable(),
+                IconColumn::make('reply')
+                    ->label('Dibalas')
+                    ->boolean()
+                    ->getStateUsing(fn (SupportTicket $record): bool => filled($record->reply))
+                    ->toggleable(),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
@@ -77,6 +142,12 @@ class SupportTicketsTable
                 SelectFilter::make('category')
                     ->label('Jenis')
                     ->options(SupportTicketCategory::options()),
+                SelectFilter::make('verification')
+                    ->label('Bukti')
+                    ->options(self::VERIFICATION_LABELS),
+                SelectFilter::make('agent_status')
+                    ->label('AI Agent')
+                    ->options(self::AGENT_LABELS),
             ])
             ->recordActions([
                 ViewAction::make()
@@ -110,6 +181,26 @@ class SupportTicketsTable
                                     ->columnSpanFull(),
                                 TextEntry::make('user_agent')->label('Browser')->placeholder('—')->columnSpanFull(),
                             ]),
+                        Section::make('Cek otomatis & AI')
+                            ->columns(2)
+                            ->schema([
+                                TextEntry::make('verification')->label('Bukti')->badge()
+                                    ->formatStateUsing(fn (?string $state): string => self::VERIFICATION_LABELS[$state] ?? '—')->placeholder('—'),
+                                TextEntry::make('triage_severity')->label('Prioritas (AI)')->badge()->placeholder('—'),
+                                TextEntry::make('verification_note')->label('Yang ditemukan sistem')->placeholder('— (belum ada bukti)')->columnSpanFull(),
+                                TextEntry::make('triage_summary')->label('Ringkasan AI')->placeholder('— (belum dipilah)')->columnSpanFull(),
+                                TextEntry::make('duplicate_of_id')->label('Sama dengan tiket')
+                                    ->formatStateUsing(fn (?int $state): string => $state === null ? '—' : '#'.$state)->placeholder('—'),
+                                TextEntry::make('triage_kind')->label('Jenis menurut AI')->placeholder('—'),
+                                TextEntry::make('agent_status')->label('AI Agent perbaikan')->badge()
+                                    ->formatStateUsing(fn (?string $state): string => self::AGENT_LABELS[$state] ?? '—')->placeholder('— (belum diambil)'),
+                                TextEntry::make('agent_ref')->label('Commit di staging')->placeholder('—')->copyable(),
+                                TextEntry::make('agent_note')->label('Catatan AI Agent (cara cek di staging)')
+                                    ->extraAttributes(['style' => 'white-space: pre-line'])->placeholder('—')->columnSpanFull(),
+                                TextEntry::make('reply')->label('Balasan yang dilihat mentee')
+                                    ->formatStateUsing(fn (SupportTicket $record): string => (string) $record->reply.($record->reply_source === 'ai' ? ' (Mentor AI)' : ''))
+                                    ->placeholder('— (belum dibalas)')->columnSpanFull(),
+                            ]),
                         Section::make('Penanganan')
                             ->columns(2)
                             ->schema([
@@ -130,7 +221,58 @@ class SupportTicketsTable
                     ->action(fn (SupportTicket $record): ?StreamedResponse => Storage::disk('local')->exists((string) $record->screenshot_path)
                         ? Storage::disk('local')->download((string) $record->screenshot_path)
                         : null),
+                Action::make('reply')
+                    ->label('Balas mentee')
+                    ->icon('heroicon-o-chat-bubble-left-right')
+                    ->color('primary')
+                    ->authorize('update')
+                    ->visible(fn (SupportTicket $record): bool => $record->user_id !== null)
+                    ->modalHeading('Balas mentee')
+                    ->modalDescription('Balasan muncul di tombol Tanya / lapor mentee (dengan titik merah) dan menggantikan jawaban Mentor AI.')
+                    ->fillForm(fn (SupportTicket $record): array => ['reply' => $record->reply_source === 'admin' ? $record->reply : null])
+                    ->schema([
+                        Textarea::make('reply')
+                            ->label('Balasan (dilihat mentee, pakai "kamu")')
+                            ->required()
+                            ->rows(4)
+                            ->maxLength(SupportTicketServiceInterface::MAX_DESCRIPTION_LENGTH),
+                    ])
+                    ->action(function (SupportTicket $record, array $data): void {
+                        $admin = Auth::user();
+
+                        if (! $admin instanceof User) {
+                            return;
+                        }
+
+                        app(SupportTicketServiceInterface::class)->reply($record, $admin, (string) ($data['reply'] ?? ''));
+
+                        Notification::make()->success()->title('Balasan terkirim ke mentee')->send();
+                    }),
                 ActionGroup::make([
+                    Action::make('retriage')
+                        ->label('Cek & pilah ulang')
+                        ->icon('heroicon-o-arrow-path')
+                        ->authorize('update')
+                        ->action(function (SupportTicket $record): void {
+                            $record->forceFill(['triage_status' => 'pending', 'triage_attempts' => 0])->save();
+                            $done = app(SupportTriageServiceInterface::class)->triage($record);
+
+                            Notification::make()->{$done ? 'success' : 'warning'}()
+                                ->title($done ? 'Tiket sudah dicek dan dipilah ulang' : 'Cek otomatis selesai, pemilahan AI belum berhasil')
+                                ->send();
+                        }),
+                    Action::make('requeueAgent')
+                        ->label('Kembalikan ke AI Agent')
+                        ->icon('heroicon-o-cpu-chip')
+                        ->authorize('update')
+                        ->visible(fn (SupportTicket $record): bool => $record->agent_status !== null && $record->status->isOpen())
+                        ->requiresConfirmation()
+                        ->modalDescription('Tiket masuk lagi ke antrean AI Agent perbaikan malam. Catatan agent sebelumnya tetap tersimpan.')
+                        ->action(function (SupportTicket $record): void {
+                            $record->forceFill(['agent_status' => null, 'agent_updated_at' => now()])->save();
+
+                            Notification::make()->success()->title('Tiket kembali ke antrean AI Agent')->send();
+                        }),
                     self::statusAction('startHandling', SupportTicketStatus::InProgress, 'Tangani', 'heroicon-o-wrench-screwdriver', 'info'),
                     self::statusAction('resolve', SupportTicketStatus::Resolved, 'Tandai selesai', 'heroicon-o-check-circle', 'success'),
                     self::statusAction('close', SupportTicketStatus::Closed, 'Tutup', 'heroicon-o-x-circle', 'gray'),

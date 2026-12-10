@@ -15,7 +15,7 @@
                 {{ $selected ? __('Pilih paket soalnya. Skor estimasi bisa kamu lihat gratis.') : __('Pilih jenis tesnya dulu, nanti paket soalnya muncul.') }}
             </p>
             <div x-data="{ open: false }" class="mt-3">
-                <button type="button" x-on:click="open = ! open" class="inline-flex items-center gap-1 text-sm font-semibold text-white/80 hover:text-white" data-sfx="select">
+                <button type="button" x-on:click="open = ! open" class="inline-flex min-h-7 items-center gap-1 text-sm font-semibold text-white/80 hover:text-white" data-sfx="select">
                     {{ __('Gimana cara kerjanya?') }}
                     <x-icons.app-icon name="chevron-down" class="size-4 transition-transform" x-bind:class="open && 'rotate-180'" />
                 </button>
@@ -80,7 +80,7 @@
             data-test="tryout-empty"
         />
     @else
-        <div class="grid gap-5 md:grid-cols-2" data-test="tryout-list">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2" data-test="tryout-list">
             @foreach ($cards as $card)
                 @php
                     $tryout = $card['tryout'];

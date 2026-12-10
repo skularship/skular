@@ -12,7 +12,7 @@
             </span>
             <h1 class="mt-5 text-[28px] font-bold text-ink">{{ __('Langkah :number belum terbuka', ['number' => $step['number']]) }}</h1>
             <p class="mt-3 text-[15px] text-body">{{ __('Selesaikan langkah sebelumnya dulu. Jawabanmu di sana jadi bahan langkah ini.') }}</p>
-            <x-actions.link-button class="mt-6" :href="route('journey.index')" wire:navigate variant="outline">{{ __('Ke Kenali diri') }}</x-actions.link-button>
+            <x-actions.link-button class="mt-6" :href="match ($question['step'] ?? null) { 'l3a' => route('journey.step', ['step' => 'l2']), 'l3b' => route('journey.step', ['step' => 'l3a']), default => route('journey.index') }" wire:navigate variant="outline">{{ __('Selesaikan langkah sebelumnya') }}</x-actions.link-button>
         </div>
 
         {{-- A locked step can still be peeked at: what it is for and what the mentee gets. --}}

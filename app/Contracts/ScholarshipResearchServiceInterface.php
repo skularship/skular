@@ -39,10 +39,15 @@ interface ScholarshipResearchServiceInterface
      * and marked as read. It ignores a closed tab (ignore_user_abort), so the result is saved for everyone even when
      * the mentee leaves the page.
      *
+     * The deep run (riset massal, keputusan Farhan 2026-12-08: "cukup 1 kali riset tapi maksimal") reads more pages
+     * and the official booklet PDF with a longer budget, and marks the scholarship deep_researched_at so the nightly
+     * job never studies it again.
+     *
      * @param  bool  $force  Run even when a result exists (refresh).
+     * @param  bool  $deep  The one-time maximal run (console only: no 60 s web request limit).
      * @return bool True when the scholarship has a berkas checklist afterwards.
      */
-    public function research(Scholarship $scholarship, bool $force = false): bool;
+    public function research(Scholarship $scholarship, bool $force = false, bool $deep = false): bool;
 
     /**
      * Whether this mentee may refresh the scholarship now: the weekly window has passed, or they have a report the

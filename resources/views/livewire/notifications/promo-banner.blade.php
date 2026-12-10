@@ -2,8 +2,15 @@
      skBillboard helper (fx.js, pauses on hover and when the tab is hidden).
      - variant "top": a slim pill next to the notification bell (desktop).
      - variant "sidebar": a card above the account, with a picture area and a close button (hidden for the session).
-     Data: $slides (PromoBannerService), $variant. --}}
-<div>
+     Data: $slides (PromoBannerService), $variant.
+     Keputusan Farhan 2026-12-08 ("rapikan tampilan monetisasi"): hidden on step pages ([data-step-page]: Daftar,
+     Kenali Diri, Jalur), so a mentee there only sees the steps, Pro and Diamond. Checked again after wire:navigate
+     because the banner is persisted across pages. --}}
+<div
+    x-data="{ step_page: !! document.querySelector('[data-step-page]') }"
+    x-on:livewire:navigated.document="step_page = !! document.querySelector('[data-step-page]')"
+    x-show="! step_page"
+>
     @if ($slides !== [])
         @if ($variant === 'sidebar')
             <div x-data="{ hidden: sessionStorage.getItem('skular.promo.sidebar') === '1' }" x-show="! hidden">

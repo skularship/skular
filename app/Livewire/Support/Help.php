@@ -3,6 +3,7 @@
 namespace App\Livewire\Support;
 
 use App\Contracts\SupportTicketServiceInterface;
+use App\Contracts\SupportTriageServiceInterface;
 use App\Enums\SupportTicketCategory;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -103,6 +104,7 @@ class Help extends Component
         $this->reset('category', 'subject', 'description', 'page_url', 'screenshot');
         $this->resetErrorBag();
         $this->urgent_url = $ticket_service->urgentWhatsappUrl($this->user(), $ticket);
+        app(SupportTriageServiceInterface::class)->triageAfterResponse($ticket);
 
         $this->dispatch('toast', variant: 'success', text: __('Terima kasih, laporanmu sudah kami terima. Tim Skular akan segera mengeceknya.'));
     }

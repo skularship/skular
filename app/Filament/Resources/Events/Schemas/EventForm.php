@@ -6,6 +6,8 @@ use App\Enums\EventAudience;
 use App\Enums\EventStatus;
 use App\Enums\EventType;
 use App\Models\Event;
+use App\Support\VideoEmbed;
+use Carbon\CarbonImmutable;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\MarkdownEditor;
@@ -36,6 +38,7 @@ class EventForm
         return $schema
             ->components([
                 Section::make('Acara')
+                    ->description('Cukup isi judul, jenis, dan waktu. Sisanya opsional.')
                     ->schema([
                         TextInput::make('title')
                             ->label('Judul')
@@ -46,14 +49,8 @@ class EventForm
                                 if (blank($get('slug'))) {
                                     $set('slug', Str::slug((string) $state));
                                 }
-                            }),
-                        TextInput::make('slug')
-                            ->label('Alamat (slug)')
-                            ->helperText('Dipakai di URL /event/{slug}. Huruf kecil dan tanda hubung.')
-                            ->required()
-                            ->alphaDash()
-                            ->maxLength(150)
-                            ->unique(Event::class, 'slug', ignoreRecord: true),
+                            })
+                            ->columnSpanFull(),
                         Select::make('type')
                             ->label('Jenis')
                             ->options(EventType::options())
@@ -62,12 +59,70 @@ class EventForm
                             ->label('Status')
                             ->options(EventStatus::options())
                             ->default(EventStatus::Draft->value)
-                            ->helperText('Hanya event Terbit yang tampil ke mentee. Event yang sudah punya pendaftar tidak bisa dihapus; pakai Dibatalkan.')
+                            ->helperText('Hanya Terbit yang tampil ke mentee.')
+                            ->required(),
+                        DateTimePicker::make('starts_at')
+                            ->label('Mulai (WIB)')
+                            ->timezone(Event::DISPLAY_TIMEZONE)
+                            ->seconds(false)
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(function (Get $get, Set $set, mixed $state): void {
+                                if (blank($get('ends_at')) && filled($state)) {
+                                    $set('ends_at', CarbonImmutable::parse((string) $state)->addHours(2)->format('Y-m-d H:i:s'));
+                                }
+                            })
+                            ->required(),
+                        DateTimePicker::make('ends_at')
+                            ->label('Selesai (WIB)')
+                            ->helperText('Otomatis 2 jam setelah mulai, ubah bila perlu.')
+                            ->timezone(Event::DISPLAY_TIMEZONE)
+                            ->seconds(false)
+                            ->after('starts_at')
                             ->required(),
                         MarkdownEditor::make('description')
                             ->label('Deskripsi')
                             ->helperText('Markdown. Pakai sapaan "kamu".')
                             ->columnSpanFull(),
+                    ])
+                    ->columns(2),
+
+                Section::make('Link acara & rekaman')
+                    ->description('Link YouTube atau Google Drive diputar langsung di halaman event Skular.')
+                    ->schema([
+                        TextInput::make('location_url')
+                            ->label('Link Zoom/Meet')
+                            ->helperText('Hanya tampil untuk mentee yang terdaftar, mulai H-1.')
+                            ->url()
+                            ->maxLength(255)
+                            ->columnSpanFull(),
+                        TextInput::make('stream_url')
+                            ->label('Link live YouTube/Drive')
+                            ->helperText('Diputar di halaman event untuk mentee terdaftar selama acara berjalan.')
+                            ->url()
+                            ->maxLength(255)
+                            ->rule(fn (): \Closure => function (string $attribute, mixed $value, \Closure $fail): void {
+                                if (filled($value) && VideoEmbed::url((string) $value) === null) {
+                                    $fail('Pakai link YouTube (watch/live/youtu.be) atau Google Drive (/file/d/...).');
+                                }
+                            })
+                            ->columnSpanFull(),
+                        TextInput::make('recording_url')
+                            ->label('Link rekaman')
+                            ->helperText('Isi setelah acara. Link YouTube/Drive diputar langsung di website, link lain dibuka di tab baru.')
+                            ->url()
+                            ->maxLength(255)
+                            ->columnSpanFull(),
+                        Toggle::make('is_free_preview')
+                            ->label('Pratinjau gratis')
+                            ->helperText('Rekaman event khusus Pro ini bisa ditonton mentee Gratis sebagai contoh. Hanya satu event yang bisa ditandai.')
+                            ->visible(fn (Get $get): bool => $get('audience') === EventAudience::Pro->value || $get('audience') === EventAudience::Pro)
+                            ->columnSpanFull(),
+                    ])
+                    ->collapsible(),
+
+                Section::make('Lanjutan (opsional)')
+                    ->description('Poster, alamat, kuota, siapa yang bisa daftar, pertanyaan pendaftaran.')
+                    ->schema([
                         FileUpload::make('image_path')
                             ->label('Poster')
                             ->image()
@@ -77,44 +132,12 @@ class EventForm
                             ->directory(Event::IMAGE_DIRECTORY)
                             ->visibility('public')
                             ->columnSpanFull(),
-                    ])
-                    ->columns(2),
-
-                Section::make('Waktu dan tempat')
-                    ->schema([
-                        DateTimePicker::make('starts_at')
-                            ->label('Mulai (WIB)')
-                            ->timezone(Event::DISPLAY_TIMEZONE)
-                            ->seconds(false)
-                            ->required(),
-                        DateTimePicker::make('ends_at')
-                            ->label('Selesai (WIB)')
-                            ->timezone(Event::DISPLAY_TIMEZONE)
-                            ->seconds(false)
-                            ->after('starts_at')
-                            ->required(),
-                        TextInput::make('location_url')
-                            ->label('Link Zoom/Meet')
-                            ->helperText('Hanya tampil untuk mentee yang terdaftar, mulai H-1.')
-                            ->url()
-                            ->maxLength(255)
-                            ->columnSpanFull(),
-                        TextInput::make('recording_url')
-                            ->label('Link rekaman')
-                            ->helperText('Isi setelah acara; tampil di tab Rekaman.')
-                            ->url()
-                            ->maxLength(255)
-                            ->columnSpanFull(),
-                        Toggle::make('is_free_preview')
-                            ->label('Pratinjau gratis')
-                            ->helperText('Rekaman event khusus Pro ini bisa ditonton mentee Gratis sebagai contoh (1 rekaman pratinjau). Hanya satu event yang bisa ditandai: menandai event ini akan melepas tanda di event lain.')
-                            ->visible(fn (Get $get): bool => $get('audience') === EventAudience::Pro->value || $get('audience') === EventAudience::Pro)
-                            ->columnSpanFull(),
-                    ])
-                    ->columns(2),
-
-                Section::make('Peserta')
-                    ->schema([
+                        TextInput::make('slug')
+                            ->label('Alamat (slug)')
+                            ->helperText('Otomatis dari judul. Dipakai di URL /event/{slug}.')
+                            ->alphaDash()
+                            ->maxLength(150)
+                            ->unique(Event::class, 'slug', ignoreRecord: true),
                         TextInput::make('capacity')
                             ->label('Kapasitas')
                             ->helperText('Kosongkan untuk tanpa batas.')
@@ -128,7 +151,7 @@ class EventForm
                             ->required(),
                         TextInput::make('invite_tag')
                             ->label('Tag undangan')
-                            ->helperText('Hanya mentee dengan tag ini (diatur di menu Pengguna) yang bisa melihat dan mendaftar. Contoh: alumni_akademi_unggulan.')
+                            ->helperText('Hanya mentee dengan tag ini (diatur di menu Pengguna) yang bisa melihat dan mendaftar.')
                             ->alphaDash()
                             ->maxLength(64)
                             ->visible(fn (Get $get): bool => $get('audience') === EventAudience::Undangan->value || $get('audience') === EventAudience::Undangan)
@@ -147,7 +170,9 @@ class EventForm
                             ->helperText('Maksimal '.Event::MAX_QUESTIONS.' pertanyaan singkat, semuanya wajib dijawab saat mendaftar.')
                             ->columnSpanFull(),
                     ])
-                    ->columns(2),
+                    ->columns(2)
+                    ->collapsible()
+                    ->collapsed(),
             ]);
     }
 }

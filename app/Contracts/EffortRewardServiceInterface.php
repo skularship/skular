@@ -34,7 +34,7 @@ interface EffortRewardServiceInterface
     /**
      * Ways to earn Diamond for the mentee, biggest first, with how many story rewards are left.
      *
-     * @return list<array{title: string, reward: int, note: string|null}>
+     * @return list<array{title: string, reward: int, note: string|null, url: string|null, action: string|null}>
      */
     public function ways(?User $user = null): array;
 }

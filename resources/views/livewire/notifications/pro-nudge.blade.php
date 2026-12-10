@@ -52,6 +52,8 @@
                     @if ($offer['expires'])
                         <p class="text-[0.6875rem] text-white/60">{{ __('Berakhir :when', ['when' => $offer['expires']]) }}</p>
                     @endif
+                    {{-- Keputusan Farhan 2026-12-09: the percent follows the mentee's effort (voucher.nudge.effort_tiers). --}}
+                    <p class="text-[0.6875rem] text-gold/90" data-test="pro-nudge-effort">{{ __('Makin rajin kamu, makin gede diskon berikutnya.') }}</p>
                 </div>
                 <button type="button" x-on:click="copy(@js($offer['code']))" class="shrink-0 rounded-full bg-white/10 px-3 py-1.5 font-display text-xs font-black hover:bg-white/20" data-sfx="select">
                     <span x-show="! copied">{{ __('Salin') }}</span>

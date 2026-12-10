@@ -36,8 +36,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $essay_canvas_originality Kata-katamu percent of the canvas against that draft.
  * @property CarbonImmutable|null $essay_canvas_done_at When the mentee marked the canvas essay as finished.
  * @property CarbonImmutable|null $documents_confirmed_at When the mentee saved the AI berkas checklist (revisi 2026-12-06).
- * @property CarbonImmutable|null $requirements_read_at When the mentee confirmed reading the requirements ("Baca Syaratnya").
+ * @property CarbonImmutable|null $requirements_read_at When the mentee checked the requirements and their match ("Cek Syarat", Langkah v2).
  * @property CarbonImmutable|null $exported_at When the mentee first copied/downloaded/printed the Paket Daftar.
+ * @property string|null $test_score Language test score the mentee wrote (Tes Bahasa), free text.
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Scholarship $scholarship

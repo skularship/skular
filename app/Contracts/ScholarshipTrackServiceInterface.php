@@ -5,8 +5,10 @@ namespace App\Contracts;
 use App\Models\EssayBlock;
 use App\Models\ScholarshipApplication;
 use App\Models\User;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 
 /**
  * The per-scholarship steps of a Jalur: berkas, esai per blok, tes, submit and stage results.
@@ -128,4 +130,36 @@ interface ScholarshipTrackServiceInterface
      * @throws ValidationException When a finished essay is empty.
      */
     public function saveEssayCanvas(User $user, ScholarshipApplication $application, string $body, bool $done, ?int $draft_id): void;
+
+    /**
+     * Put the berkas the AI found on the scholarship page into the mentee's checklist (once per label), tick the
+     * ones the mentee has and mark the checklist as saved (2 halaman, 2026-12-08: done right in Daftar). Never unticks.
+     *
+     * @param  ScholarshipApplication  $application  The mentee's own Jalur.
+     * @param  array<int, string>  $have_keys  Keys of scholarships.research_documents the mentee already has.
+     */
+    public function adoptResearchDocuments(ScholarshipApplication $application, array $have_keys): void;
+
+    /**
+     * Tick or untick one checklist item of this Jalur (free for every plan, AGENTS rule 17).
+     *
+     * @param  ScholarshipApplication  $application  The mentee's own Jalur.
+     * @param  int  $item_id  Checklist item id of this Jalur.
+     * @return bool Whether the item is ticked now.
+     */
+    public function toggleChecklistItem(ScholarshipApplication $application, int $item_id): bool;
+
+    /**
+     * Tick one checklist item with where the mentee keeps it (keputusan Farhan 2026-12-08): "sendiri" (on their own
+     * device) or "skular" (a Setoran Berkas document of theirs, attached so the next scholarship can reuse it).
+     *
+     * @param  ScholarshipApplication  $application  The mentee's own Jalur.
+     * @param  int  $item_id  Checklist item id of this Jalur.
+     * @param  string  $kept_in  sendiri | skular.
+     * @param  int|null  $document_id  One of the mentee's own Setoran Berkas documents (required for skular).
+     *
+     * @throws ModelNotFoundException When the item or the document is not the mentee's.
+     * @throws InvalidArgumentException When the place is unknown or skular comes without a document.
+     */
+    public function keepChecklistItem(ScholarshipApplication $application, int $item_id, string $kept_in, ?int $document_id = null): void;
 }

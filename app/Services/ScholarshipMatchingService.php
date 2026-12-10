@@ -7,10 +7,14 @@ use App\Data\MatchReasonData;
 use App\Data\ScholarshipData;
 use App\Data\ScholarshipMatchData;
 use App\Data\UserProfileData;
+use App\Enums\CampusType;
 use App\Enums\LocationScope;
 use App\Enums\MatchTier;
 use App\Enums\ScholarshipStatus;
+use App\Enums\SpecialGroup;
+use App\Enums\StudyField;
 use App\Models\Scholarship;
+use App\Support\LanguageScore;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
@@ -23,10 +27,31 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
     private const WEIGHT_AGE = 30;
 
+    /**
+     * Weight of a scholarship limited to one gender (revisi 2026-12-09).
+     */
+    private const WEIGHT_GENDER = 30;
+
     private const WEIGHT_SKTM = 30;
 
     /** Weight of the semester requirement (revisi 2026-12-07), only counted when both sides are known. */
     private const WEIGHT_SEMESTER = 30;
+
+    /**
+     * Weight of the school grade / graduate limit and of a minimum language score (revisi 2026-12-10).
+     */
+    private const WEIGHT_GRADE = 30;
+
+    private const WEIGHT_LANGUAGE = 20;
+
+    /**
+     * Weight of the study field, campus kind and province limits (data beasiswa 2026-12-08).
+     */
+    private const WEIGHT_FIELD = 40;
+
+    private const WEIGHT_CAMPUS = 30;
+
+    private const WEIGHT_PROVINCE = 30;
 
     /**
      * Bonuses applied when the scholarship also fits the mentee's preferences.
@@ -50,9 +75,11 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
     /**
      * Match available scholarships against the mentee profile.
      *
-     * Education level and location scope are hard filters. GPA, age, SKTM,
-     * deadline, cluster and desired level only affect the score and reasons so
-     * the mentee always sees why a scholarship is (not) a fit.
+     * Education level (current or aimed-for, UserProfileData::eligibleLevelValues()) and location scope are hard filters. GPA, age, SKTM,
+     * semester, study field, campus kind and province (data beasiswa 2026-12-08) make a scholarship "Kurang Cocok" when
+     * the mentee does not meet them; deadline, cluster and desired level only affect the score and reasons so the
+     * mentee always sees why a scholarship is (not) a fit. A scholarship whose limits were never checked is at most
+     * "Cocok".
      *
      * @return Collection<int, ScholarshipMatchData>
      */
@@ -60,7 +87,8 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
     {
         $candidates = Scholarship::query()
             ->where('status', ScholarshipStatus::Active)
-            ->whereIn('level', $profile_data->level->matchingLevelValues())
+            ->whereNull('duplicate_of_id')
+            ->whereIn('level', $profile_data->eligibleLevelValues())
             ->where(function (Builder $query) use ($profile_data): void {
                 // Only a study-destination scope (dalam/luar negeri) can rule a
                 // scholarship out. A null scope, or a funding category stored in
@@ -109,7 +137,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             return false;
         }
 
-        if (! in_array($scholarship->level->value, $profile_data->level->matchingLevelValues(), true)) {
+        if (! in_array($scholarship->level->value, $profile_data->eligibleLevelValues(), true)) {
             return false;
         }
 
@@ -118,6 +146,32 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
         return $scholarship->scope === null
             || ! $scholarship->scope->isStudyDestination()
             || $scholarship->scope === $profile_data->desired_location;
+    }
+
+    /**
+     * Whether the mentee fits the school grade / graduate limit (revisi 2026-12-10); null when it cannot be told yet.
+     */
+    private function gradeFit(UserProfileData $profile_data, Scholarship $scholarship): ?bool
+    {
+        $grades = $scholarship->schoolGrades();
+        $years = $scholarship->max_graduate_years;
+
+        if ($profile_data->level->isSchool() && $profile_data->school_grade !== null) {
+            return $grades === [] || in_array($profile_data->school_grade, $grades, true);
+        }
+
+        if ($profile_data->isGraduated()) {
+            return $years === null
+                ? $grades === []
+                : (int) now()->year - (int) $profile_data->graduation_year <= $years;
+        }
+
+        // In college and still studying: past school, but when they finished school is not known.
+        if (ProfilingService::isCollegeLevel($profile_data->level)) {
+            return $years === null ? false : null;
+        }
+
+        return null;
     }
 
     /**
@@ -130,10 +184,44 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
         $available = 0;
         $meets_eligibility = true;
 
-        // Grade point average.
+        // Grade point average, or the report grade for a school / first semester student (keputusan Farhan
+        // 2026-12-08: they have no IPK yet, so an IPK minimum only informs and minimum_report is what counts).
         $minimum_gpa = $scholarship->minimumGpa();
+        $minimum_report = $scholarship->minimum_report;
 
-        if ($minimum_gpa === null) {
+        if ($profile_data->usesReportGrade()) {
+            if ($minimum_report === null) {
+                $reasons[] = new MatchReasonData(
+                    'Nilai',
+                    $minimum_gpa === null
+                        ? 'Tidak ada batasan nilai minimum.'
+                        : sprintf('Syarat IPK minimum %s berlaku setelah kamu punya IPK.', number_format($minimum_gpa, 2)),
+                    true,
+                    informational: true,
+                );
+            } else {
+                $available += self::WEIGHT_GPA;
+                $report = $profile_data->report_average;
+                $report_satisfied = $report !== null && $report >= $minimum_report;
+
+                if ($report_satisfied) {
+                    $earned += self::WEIGHT_GPA;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Nilai',
+                    sprintf(
+                        'Rata-rata rapormu (%s) %s syarat minimum (%d).',
+                        $report === null ? 'belum diisi' : rtrim(rtrim(number_format($report, 2, ',', ''), '0'), ','),
+                        $report_satisfied ? 'memenuhi' : 'belum memenuhi',
+                        $minimum_report,
+                    ),
+                    $report_satisfied,
+                );
+            }
+        } elseif ($minimum_gpa === null) {
             $reasons[] = new MatchReasonData('IPK', 'Tidak ada batasan IPK minimum.', true, informational: true);
         } else {
             $available += self::WEIGHT_GPA;
@@ -147,7 +235,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             $reasons[] = new MatchReasonData(
                 'IPK',
                 sprintf(
-                    'IPK Anda (%s) %s syarat minimum (%s).',
+                    'IPK kamu (%s) %s syarat minimum (%s).',
                     $gpa === null ? 'belum tersedia' : number_format($gpa, 2),
                     $gpa_satisfied ? 'memenuhi' : 'belum memenuhi',
                     number_format($minimum_gpa, 2),
@@ -176,13 +264,37 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             $reasons[] = new MatchReasonData(
                 'Usia',
                 $age_satisfied
-                    ? sprintf('Usia Anda (%d tahun) memenuhi syarat maksimal (%d tahun).', $profile_data->age, $maximum_age)
-                    : sprintf('Usia Anda (%d tahun) melebihi batas maksimal (%d tahun).', $profile_data->age, $maximum_age),
+                    ? sprintf('Usia kamu (%d tahun) memenuhi syarat maksimal (%d tahun).', $profile_data->age, $maximum_age)
+                    : sprintf('Usia kamu (%d tahun) melebihi batas maksimal (%d tahun).', $profile_data->age, $maximum_age),
                 $age_satisfied,
             );
 
             if (! $age_satisfied) {
                 $meets_eligibility = false;
+            }
+        }
+
+        // Gender (revisi 2026-12-09): only a scholarship limited to one gender says anything. A mentee who has not
+        // answered is not ruled out (the answer is optional), but the match stays at most "Cocok" below.
+        $gender_unknown = false;
+
+        if ($scholarship->gender !== null) {
+            $label = mb_strtolower($scholarship->gender->getLabel());
+
+            if ($profile_data->gender === null) {
+                $gender_unknown = true;
+                $reasons[] = new MatchReasonData('Jenis kelamin', sprintf('Khusus %s. Isi jenis kelaminmu di Profil Diri biar pasti.', $label), true, informational: true);
+            } else {
+                $available += self::WEIGHT_GENDER;
+                $gender_satisfied = $profile_data->gender === $scholarship->gender;
+
+                if ($gender_satisfied) {
+                    $earned += self::WEIGHT_GENDER;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData('Jenis kelamin', sprintf('Khusus %s.', $label), $gender_satisfied);
             }
         }
 
@@ -210,6 +322,77 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             );
         }
 
+        // School grade or graduates (revisi 2026-12-10), e.g. "kelas 12 atau lulusan maksimal 2 tahun terakhir".
+        $grade_label = $scholarship->schoolGradeLabel();
+
+        if ($grade_label !== null) {
+            $grade_fit = $this->gradeFit($profile_data, $scholarship);
+            $you = match (true) {
+                $profile_data->level->isSchool() && $profile_data->school_grade !== null => sprintf('kamu kelas %d', $profile_data->school_grade),
+                $profile_data->graduation_year !== null => sprintf('kamu lulus %d', $profile_data->graduation_year),
+                default => sprintf('kamu sudah %s', $profile_data->level->label()),
+            };
+
+            if ($grade_fit === null) {
+                $reasons[] = new MatchReasonData('Kelas', sprintf('Beasiswa ini untuk %s. Isi kelas atau tahun lulusmu di Profil Diri biar bisa dicek.', $grade_label), true, informational: true);
+            } else {
+                $available += self::WEIGHT_GRADE;
+
+                if ($grade_fit) {
+                    $earned += self::WEIGHT_GRADE;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData('Kelas', sprintf('Beasiswa ini untuk %s, %s.', $grade_label, $you), $grade_fit);
+            }
+        }
+
+        // Minimum language score (revisi 2026-12-10): read from what the mentee wrote in Tes Bahasa. A score below the
+        // minimum keeps the match at most "Cocok" (a test can be taken again), it never rules the scholarship out.
+        $language_short = false;
+        $minimums = $scholarship->languageMinimums();
+
+        if ($minimums !== []) {
+            $line = LanguageScore::line($minimums);
+            $known = array_intersect_key($profile_data->language_scores, $minimums);
+
+            if ($known === []) {
+                $reasons[] = new MatchReasonData('Skor bahasa', sprintf('Butuh %s. Tulis skormu di langkah Tes Bahasa biar bisa dicek.', $line), true, informational: true);
+            } else {
+                $available += self::WEIGHT_LANGUAGE;
+                $language_met = collect($known)->contains(fn (float $score, string $key): bool => $score >= $minimums[$key]);
+                $yours = LanguageScore::line($known);
+
+                if ($language_met) {
+                    $earned += self::WEIGHT_LANGUAGE;
+                } else {
+                    $language_short = true;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Skor bahasa',
+                    $language_met
+                        ? sprintf('Skormu (%s) memenuhi syarat %s.', $yours, $line)
+                        : sprintf('Skormu (%s) belum sampai %s. Masih bisa tes ulang.', $yours, $line),
+                    $language_met,
+                );
+            }
+        }
+
+        // Groups the scholarship is only for (revisi 2026-12-10). Skular does not ask about them (several are
+        // sensitive data), so the limit is explained and the match is never called "Sangat Cocok".
+        $groups = $scholarship->specialGroups();
+
+        if ($groups !== []) {
+            $reasons[] = new MatchReasonData(
+                'Khusus',
+                sprintf('Khusus %s. Pastikan kamu termasuk ya.', implode(' atau ', array_map(fn (SpecialGroup $group): string => $group->label(), $groups))),
+                true,
+                informational: true,
+            );
+        }
+
         // SKTM / KHI letter.
         if ($scholarship->sktm_require) {
             $available += self::WEIGHT_SKTM;
@@ -222,8 +405,8 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             $reasons[] = new MatchReasonData(
                 'SKTM/KHI',
                 $sktm_satisfied
-                    ? 'Anda memiliki SKTM/KHI yang dipersyaratkan.'
-                    : 'Beasiswa ini memerlukan SKTM/KHI yang belum Anda miliki.',
+                    ? 'Kamu punya SKTM/KHI yang dipersyaratkan.'
+                    : 'Beasiswa ini memerlukan SKTM/KHI yang belum kamu punya.',
                 $sktm_satisfied,
             );
 
@@ -232,6 +415,117 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             }
         } else {
             $reasons[] = new MatchReasonData('SKTM/KHI', 'Tidak memerlukan SKTM/KHI.', true, informational: true);
+        }
+
+        // Data beasiswa 2026-12-08: study field, campus kind, campus list and province. A limit the mentee did not
+        // answer yet is explained, never held against them; a campus name that is not on the list only asks to check.
+        $needs_check = false;
+        $fields = $scholarship->acceptedStudyFields();
+
+        if ($fields !== []) {
+            $field_labels = implode(', ', array_map(fn (StudyField $field): string => $field->label(), $fields));
+
+            if ($profile_data->study_field === null) {
+                $reasons[] = new MatchReasonData('Jurusan', sprintf('Beasiswa ini untuk rumpun %s. Isi jurusanmu di Profil Diri biar bisa dicek.', $field_labels), true, informational: true);
+            } else {
+                $available += self::WEIGHT_FIELD;
+                $field_satisfied = in_array($profile_data->study_field, $fields, true);
+
+                if ($field_satisfied) {
+                    $earned += self::WEIGHT_FIELD;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Jurusan',
+                    $field_satisfied
+                        ? sprintf('Rumpun jurusanmu (%s) diterima beasiswa ini.', $profile_data->study_field->label())
+                        : sprintf('Beasiswa ini hanya untuk rumpun %s, jurusanmu %s.', $field_labels, $profile_data->study_field->label()),
+                    $field_satisfied,
+                );
+            }
+        }
+
+        // The campus limits are about the mentee's own campus only for a scholarship at the level they study now;
+        // otherwise (e.g. aiming for S2, or still at school) they are about the campus they will choose.
+        $own_campus = ProfilingService::isCollegeLevel($profile_data->level)
+            && in_array($scholarship->level, $profile_data->level->matchingLevels(), true)
+            && $profile_data->campus_type !== null
+            && $profile_data->campus_type !== CampusType::Belum;
+        $types = $scholarship->acceptedCampusTypes();
+
+        if ($types !== []) {
+            $type_labels = implode(' atau ', array_map(fn (CampusType $type): string => $type->label(), $types));
+
+            if (! $own_campus) {
+                $reasons[] = new MatchReasonData('Kampus', sprintf('Beasiswa ini untuk kampus %s. Pastikan kampus tujuanmu termasuk.', $type_labels), true, informational: true);
+            } else {
+                $available += self::WEIGHT_CAMPUS;
+                $type_satisfied = in_array($profile_data->campus_type, $types, true);
+
+                if ($type_satisfied) {
+                    $earned += self::WEIGHT_CAMPUS;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Kampus',
+                    $type_satisfied
+                        ? sprintf('Kampusmu (%s) diterima beasiswa ini.', $profile_data->campus_type->label())
+                        : sprintf('Beasiswa ini hanya untuk kampus %s, kampusmu %s.', $type_labels, $profile_data->campus_type->label()),
+                    $type_satisfied,
+                );
+            }
+        }
+
+        $campuses = $scholarship->campusList();
+
+        if ($campuses !== []) {
+            $shown = implode(', ', array_slice($campuses, 0, 5)).(count($campuses) > 5 ? sprintf(' dan %d lainnya', count($campuses) - 5) : '');
+
+            if (! $own_campus || blank($profile_data->campus_name)) {
+                $reasons[] = new MatchReasonData('Kampus mitra', sprintf('Hanya untuk kampus tertentu: %s.', $shown), true, informational: true);
+            } elseif ($scholarship->acceptsCampus($profile_data->campus_name)) {
+                $reasons[] = new MatchReasonData('Kampus mitra', 'Kampusmu termasuk kampus yang diterima.', true);
+            } else {
+                $needs_check = true;
+                $reasons[] = new MatchReasonData('Kampus mitra', sprintf('Kampusmu belum ketemu di daftar kampus yang diterima (%s). Cek lagi di situs resmi.', $shown), false);
+            }
+        }
+
+        $provinces = $scholarship->provinceList();
+
+        if ($provinces !== []) {
+            $province_labels = implode(', ', $provinces);
+
+            if (blank($profile_data->province)) {
+                $reasons[] = new MatchReasonData('Domisili', sprintf('Beasiswa ini untuk warga %s. Isi provinsimu di Profil Diri biar bisa dicek.', $province_labels), true, informational: true);
+            } else {
+                $available += self::WEIGHT_PROVINCE;
+                $province_satisfied = in_array($profile_data->province, $provinces, true);
+
+                if ($province_satisfied) {
+                    $earned += self::WEIGHT_PROVINCE;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Domisili',
+                    $province_satisfied
+                        ? sprintf('Domisilimu (%s) termasuk wilayah beasiswa ini.', $profile_data->province)
+                        : sprintf('Beasiswa ini untuk warga %s, domisilimu %s.', $province_labels, $profile_data->province),
+                    $province_satisfied,
+                );
+            }
+        }
+
+        // Limits nobody checked yet are not proof of a fit: such a scholarship is never called "Sangat Cocok".
+        if (! $scholarship->eligibilityChecked()) {
+            $needs_check = true;
+            $reasons[] = new MatchReasonData('Syarat', 'Syarat lengkapnya masih kami cek. Baca juga di situs resminya ya.', true, informational: true);
         }
 
         // Bonuses.
@@ -281,9 +575,10 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
         if ($scholarship->closing_date !== null) {
             if (! $scholarship->isOpen()) {
+                // Keputusan Farhan 2026-12-09: "cocok" means the requirements are met, so a closed cycle only lowers
+                // the order (open ones first) and never the tier; the mentee can prepare for the next cycle.
                 $penalty += self::PENALTY_DEADLINE_PASSED;
-                $deadline_urgent = true;
-                $reasons[] = new MatchReasonData('Deadline', 'Pendaftaran sudah ditutup.', false);
+                $reasons[] = new MatchReasonData('Jadwal', 'Belum dibuka lagi. Siapkan dari sekarang untuk pendaftaran berikutnya.', true, informational: true);
             } elseif ($days_remaining !== null && $days_remaining <= self::URGENT_DEADLINE_DAYS) {
                 $penalty += self::PENALTY_DEADLINE_SOON;
                 $deadline_urgent = true;
@@ -307,7 +602,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
         $tier = match (true) {
             ! $meets_eligibility => MatchTier::Low,
-            $deadline_urgent => MatchTier::Good,
+            $deadline_urgent, $needs_check, $gender_unknown, $language_short, $groups !== [] => MatchTier::Good,
             default => MatchTier::VeryGood,
         };
 

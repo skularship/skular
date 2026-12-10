@@ -55,7 +55,7 @@
 
             <div class="flex min-w-0 flex-1 flex-col">
                 <!-- Mobile Header -->
-                <header class="sk-app-header sk-glass sticky top-0 z-30 flex min-h-16 items-center gap-2 rounded-b-[22px] px-4 py-3 lg:hidden">
+                <header class="sk-app-header sk-glass sticky top-0 z-30 flex min-h-16 items-center gap-2 rounded-b-[22px] px-4 py-3 max-[400px]:gap-1.5 max-[400px]:px-3 lg:hidden">
                     <button
                         type="button"
                         x-on:click="$store.sidebar.open = true"
@@ -76,6 +76,11 @@
                 </header>
 
                 <main data-page-root data-auto-reveal class="min-w-0 flex-1 overflow-x-clip px-4 pt-6 pb-28 sm:px-6 lg:p-8 lg:pt-5">
+                    @if (request()->routeIs('dashboard', 'journey.*', 'jalur.*'))
+                        {{-- Step page (keputusan Farhan 2026-12-08): only the steps, Pro and Diamond here; the promo
+                             banners (Lucky Draw, Arena, ...) step aside (promo-banner view). --}}
+                        <span hidden data-step-page></span>
+                    @endif
                     @if (request()->routeIs('journey.*', 'jalur.*'))
                         {{-- Ambience zone (revisi 2026-12-05): the calm music only plays inside the langkah pages. --}}
                         <span hidden data-ambient-zone></span>
@@ -90,9 +95,8 @@
                         <livewire:notifications.bell />
                     </div>
 
-                    {{-- Revisi 2026-12-06: notices shown open, sliding like a running billboard (lazy, after the page). --}}
-                    <livewire:notifications.billboard />
-
+                    {{-- Keputusan Farhan 2026-12-08: no billboard across the top any more; notices live in the bell (top
+                         right) and the small promo card above the account (bottom left). --}}
                     {{ $slot }}
 
                     {{-- The desktop sidebar carries these links; phones get them under the page. --}}
@@ -141,6 +145,8 @@
         {{-- Revisi 2026-12-07: personal Pro discount pop-up for non-Pro mentees (every few minutes + after a step). --}}
         <livewire:notifications.pro-nudge />
         <livewire:notifications.gift-welcome />
+        {{-- Keputusan Farhan 2026-12-08: short "Welcome to Skular" for a new account (replaces the first long tour). --}}
+        <livewire:onboarding.welcome />
 
         @persist('toast')
             @include('partials.toast', ['above_mobile_nav' => true])

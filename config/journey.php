@@ -509,9 +509,11 @@ return [
     ],
 
     /*
-    | The Daftar path (revisi 2026-12-04 malam). Langkah 1-3 ("cerita", "nyambung", "mimpi") are shared by every
-    | scholarship that asks for an essay/motlet or an interview; the rest is per scholarship and only shown when the
-    | scholarship needs it (scholarships.requires_*). Revisi 2026-12-05: every text is short and casual; "example"
+    | The Daftar path (revisi 2026-12-04 malam, Langkah v2 2026-12-07). Each scholarship's path is its own stages:
+    | "syarat" (Cek Kecocokanmu), "berkas", what is sent with the application (esai, tes), "export" and "kirim",
+    | then what happens after submitting (wawancara, lainnya) and "hasil", each phase in the scholarship's real order
+    | (scholarship_steps.position + after_submit, scholarships.requires_* as fallback). "cerita", "nyambung" and "mimpi"
+    | are the story material, a helper inside the essay and interview sheets that never gates the path. Revisi 2026-12-05: every text is short and casual; "example"
     | is a filled, good result the mentee can copy the shape of (shown instead of long explanations), "why",
     | "inside" and "result" stay folded until tapped. Admin Product can override every text in place
     | (ui:langkah.{key}.{field}).
@@ -545,8 +547,8 @@ return [
             'icon' => 'flag',
         ],
         'berkas' => [
-            'title' => 'Persiapkan Berkasnya',
-            'subtitle' => 'Kenali beasiswanya, centang berkasnya',
+            'title' => 'Seleksi Berkas',
+            'subtitle' => 'Centang berkas yang diminta',
             'why' => 'Banyak yang gugur bukan karena kurang hebat, tapi berkasnya kurang atau telat.',
             'inside' => 'Info beasiswa, video materi, dan checklist berkas.',
             'result' => 'Semua berkas siap sebelum tenggat.',
@@ -554,7 +556,7 @@ return [
             'icon' => 'document-text',
         ],
         'esai' => [
-            'title' => 'Tulis Esai / Motlet-mu',
+            'title' => 'Esai / Motlet',
             'subtitle' => 'Blok demi blok, pakai ceritamu',
             'why' => 'Esai itu tempat juri dengar suaramu sebelum ketemu kamu.',
             'inside' => '6 blok: hook, perkenalan, masalah, bukti, kontribusi, penutup.',
@@ -563,52 +565,87 @@ return [
             'icon' => 'pencil',
         ],
         'tes' => [
-            'title' => 'Siapkan Skor Bahasamu',
-            'subtitle' => 'Jadwal latihan mundur dari tenggat',
+            'title' => 'Tes Bahasa',
+            'subtitle' => 'Skor IELTS, TOEFL, atau tes yang diminta',
             'why' => 'Hasil tes butuh waktu keluar. Telat tes, berkas lain jadi sia-sia.',
             'inside' => 'Rencana latihan sekitar 9 minggu dan tempat catat skormu.',
             'result' => 'Skor tercatat dan siap dilampirkan.',
             'example' => 'Target IELTS 6.5. Minggu 1-3 listening dan reading, minggu 4-6 writing task 2, minggu 7-9 simulasi penuh. Tes tanggal 20 Januari.',
             'icon' => 'language',
         ],
+        // Keputusan Farhan 2026-12-09: step names are the common selection-stage words (Seleksi Berkas, Esai / Motlet,
+        // Tes Bahasa, Wawancara, Kirim Pendaftaran, Pengumuman), short and known by every applicant.
+        // Keputusan Farhan 2026-12-08 malam: "seleksi" is shown while the selection stages of the scholarship are
+        // still unknown.
+        'seleksi' => [
+            'title' => 'Cek Tahap Seleksi',
+            'subtitle' => 'Tahapnya belum ketemu',
+            'why' => 'Tahu tahapnya dari awal bikin kamu siap: esai, tes, atau wawancara.',
+            'inside' => 'Tahapan seleksi beasiswa ini dari booklet atau situs resminya.',
+            'result' => 'Kamu tahu urutan seleksinya.',
+            'example' => 'Seleksi berkas, lalu tes online, lalu wawancara.',
+            'icon' => 'queue-list',
+        ],
+        // Langkah v2 (2026-12-07): the scholarship's other written stages (selection tests, LGD, psikotes, ...), shown
+        // only when scholarship_steps has them; its sheet lists them in order with their timing.
+        'lainnya' => [
+            'title' => 'Tes & Tahap Lain',
+            'subtitle' => 'Tes seleksi, psikotes, atau diskusi kelompok',
+            'why' => 'Tiap beasiswa punya tahap sendiri, misalnya diskusi kelompok atau psikotes. Tahu dari awal bikin kamu nggak kaget.',
+            'inside' => 'Daftar tahap khusus beasiswa ini lengkap dengan perkiraan waktunya.',
+            'result' => 'Kamu tahu urutan tahapnya dan kapan harus siap.',
+            'example' => 'Diskusi kelompok (LGD) sekitar 2 minggu setelah lolos berkas. Latihan: ringkas pendapatmu dalam 1 menit, dengarkan dulu, lalu tanggapi.',
+            'icon' => 'user-group',
+        ],
         'wawancara' => [
-            'title' => 'Latihan Wawancara',
-            'subtitle' => 'Pertanyaan yang paling sering keluar',
+            'title' => 'Wawancara',
+            'subtitle' => 'Latihan pertanyaan yang paling sering keluar',
             'why' => 'Wawancara ngecek kamu sama nggak dengan berkasmu. Latihan bikin kamu nggak gampang gugup.',
             'inside' => '5 pertanyaan yang hampir selalu keluar.',
             'result' => 'Jawaban siap pakai yang nyambung dengan esaimu.',
             'example' => '"Kenapa kami harus pilih kamu?" Karena aku sudah mulai: 2 tahun ngajar baca 30 anak di desaku. Beasiswa ini bikin programnya bisa jalan di 5 desa lagi.',
             'icon' => 'chat-bubble-left-right',
         ],
+        // Keputusan Farhan 2026-12-08: "Kirim" is only the moment the mentee submits on the official site; what
+        // happens after it (wawancara, LGD, ...) comes next on the path, and "hasil" records every stage at the end.
         'kirim' => [
-            'title' => 'Daftar di Situs Resmi & Catat Hasilnya',
-            'subtitle' => 'Kamu yang kirim, Skular yang pantau',
-            'why' => 'Skular nggak pernah daftar atas namamu. Kamu kirim sendiri, lalu catat biar tiap tahap kepantau.',
-            'inside' => 'Tandai sudah kirim, lalu lapor hasil tiap tahap.',
-            'result' => 'Riwayat seleksi yang rapi, plus twibbon kalau lolos.',
-            'example' => 'Dikirim 3 Maret. Lolos administrasi 20 Maret. Wawancara 2 April. Pengumuman akhir 30 April.',
+            'title' => 'Kirim Pendaftaran',
+            'subtitle' => 'Kamu yang kirim di situs resminya',
+            'why' => 'Skular nggak pernah daftar atas namamu. Kamu kirim sendiri sebelum tenggat, lalu tandai di sini biar tahap berikutnya kepantau.',
+            'inside' => 'Ambil paket, buka situs resmi, lalu tandai sudah kirim.',
+            'result' => 'Pendaftaranmu masuk sebelum tenggat.',
+            'example' => 'Dikirim 3 Maret jam 20.15, nomor pendaftaran disimpan.',
             'icon' => 'paper-airplane',
         ],
+        'hasil' => [
+            'title' => 'Pengumuman',
+            'subtitle' => 'Catat lolos atau belum tiap tahap',
+            'why' => 'Tiap pengumuman dicatat biar kamu tahu tahap berikutnya, dan pengalamanmu bantu mentee lain.',
+            'inside' => 'Daftar tahap seleksi beasiswa ini, tinggal tap Lolos atau Nggak lolos.',
+            'result' => 'Riwayat seleksi yang rapi, plus twibbon kalau lolos.',
+            'example' => 'Lolos administrasi 20 Maret. Wawancara 2 April. Pengumuman akhir 30 April.',
+            'icon' => 'trophy',
+        ],
         'syarat' => [
-            'title' => 'Baca Syaratnya',
-            'subtitle' => 'Cek kamu boleh daftar atau belum',
-            'why' => 'Sebelum capek nyiapin, pastikan kamu masuk kriterianya: jenjang, IPK, usia, dan tesnya.',
-            'inside' => 'Syarat pendaftar dan berkas yang diminta, langsung dari info beasiswanya.',
-            'result' => 'Kamu tahu pasti apa yang harus dipenuhi.',
+            'title' => 'Cek Syarat',
+            'subtitle' => 'Syarat dan benefitnya pas buatmu?',
+            'why' => 'Sebelum capek nyiapin, pastikan kamu masuk kriterianya (jenjang, IPK, usia, tes) dan benefitnya memang kamu butuhkan.',
+            'inside' => 'Syarat beasiswa dicocokkan dengan Profil Diri-mu, plus ringkasan benefitnya.',
+            'result' => 'Kamu tahu cocok atau belum, dan apa yang masih kurang.',
             'example' => 'S1 aktif semester 3-7, IPK minimal 3,00, usia maksimal 23 tahun, wajib esai dan wawancara.',
             'icon' => 'clipboard-document-check',
         ],
         'export' => [
-            'title' => 'Ambil Paket Daftarmu',
+            'title' => 'Paket Daftar',
             'subtitle' => 'Semua hasilmu dalam satu halaman',
-            'why' => 'Formulir resmi minta esai, data, dan berkas. Di sini semuanya udah rapi, tinggal salin atau unduh.',
+            'why' => 'Formulir pendaftarannya minta esai, data, dan berkas. Di sini semuanya udah rapi, tinggal salin atau unduh.',
             'inside' => 'Esai, checklist berkas, skor tes, dan cerita jagoanmu, siap disalin atau disimpan PDF.',
-            'result' => 'Paket siap tempel ke formulir pendaftaran resmi.',
+            'result' => 'Paket siap tempel ke formulir pendaftarannya.',
             'example' => 'Esai 612 kata disalin, 7 dari 8 berkas siap, skor IELTS 6.5 dicatat, PDF paket tersimpan.',
             'icon' => 'arrow-down-tray',
         ],
         'pilih' => [
-            'title' => 'Pilih Beasiswamu',
+            'title' => 'Pilih Beasiswa',
             'subtitle' => 'Simpan beberapa beasiswa sekaligus',
             'why' => 'Tiap beasiswa minta langkah beda. Begitu kamu pilih, jalannya langsung menyesuaikan.',
             'inside' => 'Rekomendasi sesuai profilmu dan semua beasiswa yang masih buka.',
@@ -629,6 +666,11 @@ return [
         'otomatis' => ['title' => 'Siap otomatis', 'note' => 'Diambil dari data yang sudah kamu isi'],
         'unggah' => ['title' => 'Berkas administrasi', 'note' => 'Sekali setor di Setoran Berkas, dipakai di semua jalur'],
         'khusus' => ['title' => 'Berkas khusus', 'note' => 'Disiapkan lewat langkah tersendiri'],
+    ],
+
+    // Paket Daftar .zip (keputusan Farhan 2026-12-08 malam): the files the mentee uploaded, at most this many MB.
+    'package' => [
+        'max_mb' => 100,
     ],
 
     'essay' => [
@@ -741,5 +783,15 @@ return [
 
     // Selection stages shown on the ticket when a scholarship has none set.
     'default_stages' => ['Administrasi', 'Wawancara', 'Pengumuman'],
+
+    // P1 2026-12-08 (objektif 3): Daftar step measurement (StepAnalyticsService, steps:snapshot 23:50 WIB).
+    'analytics' => [
+        // A step that stays "Langkah hari ini" this many days counts as stuck.
+        'stuck_days' => 7,
+        // The same event of the same step is recorded at most once per this many minutes.
+        'dedupe_minutes' => 30,
+        // Steps on fewer paths than this are left out of "langkah terburuk" (too little data).
+        'min_on_path' => 3,
+    ],
 
 ];

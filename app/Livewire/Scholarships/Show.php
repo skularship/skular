@@ -3,9 +3,11 @@
 namespace App\Livewire\Scholarships;
 
 use App\Contracts\ActivityTrackerInterface;
+use App\Contracts\CommunitySignalServiceInterface;
 use App\Contracts\DocumentExampleServiceInterface;
 use App\Contracts\ScholarshipAnalysisServiceInterface;
 use App\Contracts\ScholarshipApplicationServiceInterface;
+use App\Contracts\ScholarshipBookletServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipMatchingServiceInterface;
 use App\Contracts\ScholarshipReportServiceInterface;
@@ -22,7 +24,6 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -40,13 +41,6 @@ class Show extends Component
     use CelebratesSmallWins;
 
     public Scholarship $scholarship;
-
-    /**
-     * Keys of the researched documents the mentee already has.
-     *
-     * @var array<int, string>
-     */
-    public array $have = [];
 
     /**
      * Whether the mentee asked to see the match with their profile.
@@ -182,93 +176,36 @@ class Show extends Component
     }
 
     /**
-     * Save the berkas checklist: puts the scholarship in Pilihanku when needed (plan cap checked by the service),
-     * adds every researched document to the application's checklist (ticked = already have), and lets the AI study
-     * the selection steps next.
+     * "Oke, syaratnya sudah kucek": finishes the "Cek Kecocokan" step of this scholarship's path (Langkah v2). Only
+     * for a scholarship the mentee picked; the first tap counts.
      */
-    public function saveDocuments(
-        ScholarshipApplicationServiceInterface $application_service,
-        ScholarshipAnalysisServiceInterface $analysis,
-    ): void {
-        /** @var User $user */
-        $user = Auth::user();
-        $documents = $this->scholarship->research_documents ?? [];
-
-        if ($documents === []) {
-            return;
-        }
-
-        $application = $this->application($user);
-
-        if (! $application instanceof ScholarshipApplication) {
-            $this->addToSelection($application_service);
-            $application = $this->application($user);
-
-            if (! $application instanceof ScholarshipApplication) {
-                return;
-            }
-        }
-
-        $keys = array_column($documents, 'key');
-        $have = array_values(array_intersect($keys, array_map('strval', $this->have)));
-
-        DB::transaction(function () use ($application, $documents, $have): void {
-            $existing = $application->checklistItems()->get()->keyBy(fn ($item): string => mb_strtolower(trim($item->label)));
-            $position = (int) $application->checklistItems()->max('position');
-
-            foreach ($documents as $document) {
-                $label = mb_substr($document['name'], 0, 160);
-                $is_done = in_array($document['key'], $have, true);
-                $item = $existing->get(mb_strtolower(trim($label)));
-
-                if ($item === null) {
-                    $application->checklistItems()->create(['label' => $label, 'is_done' => $is_done, 'position' => ++$position]);
-                } elseif ($is_done && ! $item->is_done) {
-                    // Only ever ticks: an item the mentee already ticked is never unticked from here.
-                    $item->forceFill(['is_done' => true])->save();
-                }
-            }
-
-            $application->forceFill(['documents_confirmed_at' => CarbonImmutable::now()])->save();
-        });
-
-        $this->dispatch('sfx', name: 'check');
-        $this->smallWin(__('Checklist berkas tersimpan. Gas ke langkah berikutnya!'));
-
-        // The steps come after the berkas (revisi 2026-12-06). A closed tab does not stop it.
-        if ($analysis->isPending($this->scholarship)) {
-            $analysis->analyze($this->scholarship);
-            $this->scholarship->refresh();
-        }
-    }
-
-    /**
-     * "Aku sudah baca syaratnya" (revisi 2026-12-06 malam): finishes the "Baca Syaratnya" step of this scholarship's
-     * path. Only for a scholarship the mentee picked; the first tap counts, later taps change nothing.
-     */
-    public function markRequirementsRead(): void
+    public function markRequirementsRead(ScholarshipApplicationServiceInterface $application_service): void
     {
         /** @var User $user */
         $user = Auth::user();
         $application = $this->application($user);
 
-        if (! $application instanceof ScholarshipApplication) {
-            return;
-        }
-
-        if ($application->requirements_read_at === null) {
-            $application->forceFill(['requirements_read_at' => CarbonImmutable::now()])->save();
+        if ($application instanceof ScholarshipApplication && $application_service->markRequirementsChecked($user, $application)) {
             $this->dispatch('sfx', name: 'success');
-            $this->dispatch('small-win', text: __('Syarat beres dibaca. Lanjut siapin berkasnya!'));
+            $this->dispatch('small-win', text: __('Syarat beres dicek. Lanjut siapin berkasnya!'));
         }
     }
 
     /**
-     * Show the match with the profile (after the matching animation in the browser).
+     * Show the match with the profile (after the matching animation in the browser). For a picked scholarship this
+     * also finishes its "Cek Kecocokan" step (Langkah v2).
      */
-    public function checkMatch(): void
+    public function checkMatch(ScholarshipApplicationServiceInterface $application_service): void
     {
         $this->show_match = true;
+
+        /** @var User $user */
+        $user = Auth::user();
+        $application = $this->application($user);
+
+        if ($application instanceof ScholarshipApplication) {
+            $application_service->markRequirementsChecked($user, $application);
+        }
     }
 
     /**
@@ -283,21 +220,19 @@ class Show extends Component
             abort(404);
         }
 
-        $this->scholarship = $scholarship->loadMissing('cluster');
+        // Keputusan Farhan 2026-12-08 ("beasiswa double"): a duplicate row opens the row that stays, unless the mentee
+        // already picked this one (their data stays where it is).
+        if ($scholarship->duplicate_of_id !== null
+            && ! ScholarshipApplication::query()->where('user_id', Auth::id())->where('scholarship_id', $scholarship->id)->exists()
+            && ($canonical = Scholarship::query()->find($scholarship->duplicate_of_id)) instanceof Scholarship
+            && in_array($canonical->status, ScholarshipStatus::publiclyVisible(), true)) {
+            $this->scholarship = $scholarship;
+            $this->redirect(route('scholarships.show', $canonical), navigate: true);
 
-        /** @var User $user */
-        $user = Auth::user();
-        $application = $this->application($user);
-
-        if ($application instanceof ScholarshipApplication) {
-            $done = $application->checklistItems()->where('is_done', true)->pluck('label')->map(fn (string $label): string => mb_strtolower(trim($label)))->all();
-
-            foreach ($scholarship->research_documents ?? [] as $document) {
-                if (in_array(mb_strtolower(trim($document['name'])), $done, true)) {
-                    $this->have[] = $document['key'];
-                }
-            }
+            return;
         }
+
+        $this->scholarship = $scholarship->loadMissing('cluster');
 
         $tracker->track(ActivityName::ScholarshipOpened, ['scholarship_id' => $scholarship->id]);
     }
@@ -355,8 +290,8 @@ class Show extends Component
      */
     private function select(User $user, ScholarshipApplicationServiceInterface $application_service): bool
     {
-        if (! $this->scholarship->isOpen()) {
-            $this->addError('selection', __('Pendaftaran beasiswa ini sudah ditutup.'));
+        if (! $this->scholarship->isSelectable()) {
+            $this->addError('selection', __('Beasiswa ini belum bisa dipilih.'));
 
             return false;
         }
@@ -421,8 +356,13 @@ class Show extends Component
             'research_status' => $this->scholarship->research_status,
             'researching' => $research->needsResearch($this->scholarship) || $research->isRunning($this->scholarship),
             'can_refresh' => $research->canRefresh($this->scholarship, $user),
+            // Keputusan Farhan 2026-12-08 malam: no booklet found, so mentees can upload last year's.
+            'needs_booklet' => app(ScholarshipBookletServiceInterface::class)->needsHelp($this->scholarship),
+            // Permintaan Farhan 2026-12-09: booklets and official PDFs open in the page's own viewer.
+            'viewable_files' => app(ScholarshipBookletServiceInterface::class)->viewable($this->scholarship),
+            'funding' => $this->scholarship->fundingHeadline(),
+            'funding_items' => $this->scholarship->fundingItems(),
             'next_refresh' => $next_refresh === null ? null : CarbonImmutable::instance($next_refresh),
-            'documents_saved' => $application?->documents_confirmed_at !== null,
             'steps_pending' => $application?->documents_confirmed_at !== null && $analysis->isPending($this->scholarship),
             'can_match' => $user->hasCompletedProfile(),
             'match_chips' => $this->matchChips($user),
@@ -433,6 +373,8 @@ class Show extends Component
             'remaining_slots' => $application_service->remainingSlots($user),
             'max_selections' => $application_service->maxSelections($user),
             'active_application_id' => $application_service->activeApplication($user)?->scholarship_id,
+            // P5 2026-12-08 (objektif 7): anonymous counts from other mentees (k >= community.min_count).
+            'community' => app(CommunitySignalServiceInterface::class)->forScholarship($this->scholarship, $user, viewer_chose: $application !== null),
         ]);
     }
 

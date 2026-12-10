@@ -47,23 +47,32 @@ return [
             // 1.4 (2026-12-05): Live Mentor AI (page context, a profile summary when needed, feedback learning).
             // 1.5 (2026-12-05): first-party page-view tracking (source, previous page, visible time, device).
             // 1.6 (2026-12-07): Laporkan attaches a snapshot of the open page automatically (sent only with the report).
-            'version' => '1.6',
-            'effective_at' => '2026-12-07',
+            // 1.7 (2026-12-07): the scholarship cap follows the plan, match check and stage results are named.
+            // 1.8 (2026-12-08): Tanya / lapor (automatic check, AI sorting and answer, "Langkah ini jelas?").
+            // 1.9 (2026-12-08): profiling asks campus kind, campus, study field, major and province (matching).
+            // 1.10 (2026-12-08): Setoran Berkas also on Gratis, up to plans.free.vault_files documents.
+            // 1.11 (2026-12-08): anonymous community numbers (sinyal komunitas) may show to other mentees.
+            // 1.12 (2026-12-10): optional gender, school grade and graduation year in profiling; the language score
+            // written in Tes Bahasa is also used for matching.
+            'version' => '1.12',
+            'effective_at' => '2026-12-10',
         ],
         'terms' => [
             // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).
             // 1.2 (2026-12-05): referral no longer needs launching pricing and stacks with voucher and Lucky Draw.
             // 1.3 (2026-12-05): scholarship logos are shown for identification only; organisers can ask for removal.
-            'version' => '1.3',
-            'effective_at' => '2026-12-05',
+            // 1.4 (2026-12-08): after Pro ends, new Setoran Berkas documents follow the Gratis free slots.
+            'version' => '1.4',
+            'effective_at' => '2026-12-08',
         ],
         'cookies' => [
-            'version' => '1.0',
-            'effective_at' => '2026-11-16',
+            'version' => '1.1',
+            'effective_at' => '2026-12-09',
         ],
         'refund' => [
-            'version' => '1.0',
-            'effective_at' => '2026-11-16',
+            // 1.1 (2026-12-08): only Setoran Berkas uploads beyond the Gratis free slots count as using Pro.
+            'version' => '1.1',
+            'effective_at' => '2026-12-08',
         ],
     ],
 

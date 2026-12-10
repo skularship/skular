@@ -11,7 +11,6 @@ use App\Enums\OrderStatus;
 use App\Models\Cluster;
 use App\Models\Order;
 use App\Models\Scholarship;
-use App\Models\ScholarshipApplication;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -51,7 +50,7 @@ class MenteeInsightsService implements MenteeInsightsServiceInterface
                 ->chunkById(200, function (Collection $users) use (&$per, &$total, $empty): void {
                     foreach ($users as $user) {
                         /** @var User $user */
-                        $applications = $user->scholarshipApplications->filter(fn (ScholarshipApplication $application): bool => $application->scholarship !== null)->values();
+                        $applications = $user->scholarshipApplications->values();
 
                         if ($applications->isEmpty()) {
                             continue;
@@ -81,10 +80,10 @@ class MenteeInsightsService implements MenteeInsightsServiceInterface
                                 }
 
                                 $done = ($leg['state'] ?? '') === 'done' ? 1 : 0;
-                                $per[$id]['cells'][$key]['of']++;
-                                $per[$id]['cells'][$key]['done'] += $done;
-                                $total['cells'][$key]['of']++;
-                                $total['cells'][$key]['done'] += $done;
+                                $cell = $per[$id]['cells'][$key];
+                                $per[$id]['cells'][$key] = ['done' => $cell['done'] + $done, 'of' => $cell['of'] + 1];
+                                $cell = $total['cells'][$key];
+                                $total['cells'][$key] = ['done' => $cell['done'] + $done, 'of' => $cell['of'] + 1];
                             }
 
                             $current = $path['current'];
