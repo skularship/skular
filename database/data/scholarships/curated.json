@@ -4252,6 +4252,2871 @@
                 }
             ],
             "qc": "Jalur S1 umum BPI 2026 lewat Talenta Indonesia dan Indonesia Maju."
+        },
+        {
+            "slug": "fulbright-master",
+            "names": [
+                "Fulbright Master's Degree Scholarship",
+                "Fulbright Master’s Degree Scholarship",
+                "Fulbright Master Scholarship",
+                "Beasiswa Fulbright S2",
+                "Beasiswa Fulbright Master",
+                "Beasiswa Fulbright Magister",
+                "Beasiswa Fulbright",
+                "Fulbright",
+                "Fulbright Scholarship",
+                "Fulbright Scholarship Program",
+                "Beasiswa Fulbright (AMINEF)",
+                "Beasiswa Fulbright AMINEF"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "Fulbright Master's Degree Scholarship",
+                "location": "Amerika Serikat",
+                "link": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/"
+            },
+            "distinct": [
+                "FLTA",
+                "Foreign Language Teaching",
+                "Teaching Assistant",
+                "Visiting Scholar",
+                "Humphrey",
+                "Hays",
+                "Distinguished Awards",
+                "DAI",
+                "Kennedy Center",
+                "Heritage Science",
+                "Community College",
+                "Global Undergraduate",
+                "Senior Research",
+                "Non-Degree",
+                "Non Degree",
+                "US-ASEAN",
+                "ASEAN",
+                "Research Award",
+                "Specialist"
+            ],
+            "fields": {
+                "institution": "AMINEF (Fulbright Indonesia)",
+                "link": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                "minimum_value": 3.0,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Grant maks USD 52.000/tahun (tuition. biaya hidup. asuransi) + tiket. visa J-1. biaya tes. 1-2 tahun.",
+                "key_benefits": [
+                    "Grant maksimal USD 52.000 per tahun untuk tuition dan biaya hidup bulanan",
+                    "Asuransi kesehatan Fulbright (ASPE) dan asuransi kampus",
+                    "Tiket domestik dan internasional, visa J-1, tunjangan settling-in dan pulang",
+                    "Biaya tes TOEFL iBT, GRE/GMAT, dan pendaftaran kampus AS",
+                    "Program Gateway/pra-akademik sebelum kuliah"
+                ],
+                "requirement_tags": [
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "ielts",
+                    "duolingo",
+                    "gre",
+                    "gmat",
+                    "esai",
+                    "wawancara",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "language_minimums": {
+                    "toefl_itp": 550,
+                    "toefl_ibt": 80,
+                    "ielts": 6.5,
+                    "duolingo": 125
+                },
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per tahun selama studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Grant (maksimal)",
+                        "amount": 52000,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Untuk tuition, biaya hidup bulanan, asuransi ASPE, dan asuransi kampus.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Program Support",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": "Tiket domestik dan internasional, visa J-1/J-2, tunjangan settling-in dan pulang, program Gateway, biaya tes TOEFL iBT/GRE/GMAT, dan biaya pendaftaran kampus.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Keluarga",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": "Boleh dibawa ke AS, tetapi tidak dibiayai.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Buat akun dan isi aplikasi online AMINEF",
+                    "needs": "Daftar di stu.aminef.or.id/grantee, unduh panduan pengisian (tombol Download Guide), lalu isi aplikasi dalam bahasa Inggris. Tulis email 3 perekomendasi dengan benar: link surat rekomendasi baru terkirim setelah kamu klik Submit, dan aplikasi yang sudah dikirim tidak bisa diubah.",
+                    "example": null,
+                    "timing": "Tutup 15 Feb 2027, 23.59 WIB",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis study objective, personal statement, dan academic writing",
+                    "needs": "Study objective 1 halaman, personal statement 1 halaman, dan satu contoh tulisan akademik, semuanya dalam bahasa Inggris. Tunjukkan kepemimpinan, pengalaman di komunitas, dan rencana kembali ke Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan skor TOEFL ITP/iBT, IELTS, atau Duolingo",
+                    "needs": "Minimal ITP 550, iBT 80, IELTS 6,5, atau Duolingo 125. Batas bisa lebih tinggi untuk bidang tertentu (cek tabel AMINEF). Skor harus kurang dari 2 tahun saat mendaftar.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/tests/minimum-english-test-score-guidelines/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi berkas oleh AMINEF",
+                    "needs": "Perekomendasi masih bisa mengirim surat sampai 2 minggu setelah tenggat.",
+                    "example": null,
+                    "timing": "Maret-Mei",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara (hanya yang masuk shortlist)",
+                    "needs": "Hanya pendaftar shortlist yang dihubungi dan diwawancarai.",
+                    "example": null,
+                    "timing": "Juni-Juli",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Pengumuman shortlist kandidat",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Juli-Agustus",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes TOEFL iBT dan GRE/GMAT resmi",
+                    "needs": "Untuk kandidat: TOEFL iBT resmi, plus GRE (semua bidang kecuali hukum dan bisnis) atau GMAT (administrasi bisnis, keuangan, akuntansi). Biaya tes ditanggung Program Support.",
+                    "example": null,
+                    "timing": "Agustus-Juni",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman: penempatan kampus AS dan persiapan berangkat",
+                    "needs": "AMINEF mengurus pendaftaran ke kampus AS dan orientasi pra-keberangkatan.",
+                    "example": null,
+                    "timing": "Mulai kuliah Fall tahun berikutnya (Fall 2028 untuk tenggat Feb 2027)",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi online (bahasa Inggris)",
+                    "detail": "Termasuk study objective 1 halaman, personal statement 1 halaman, dan academic writing sample.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "source_quote": "Completed application form, including a one-page study objective, a one-page personal statement, and an academic writing sample"
+                },
+                {
+                    "name": "Skor TOEFL ITP/iBT, IELTS, atau Duolingo (maks 2 tahun)",
+                    "detail": "Minimal ITP 550, iBT 80, IELTS 6,5, atau Duolingo 125.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "source_quote": "Copy of the most recent (less than two years old) English proficiency test score from TOEFL ITP, TOEFL iBT, IELTS, or Duolingo English Test"
+                },
+                {
+                    "name": "3 surat rekomendasi (atasan atau dosen)",
+                    "detail": "Diisi perekomendasi lewat sistem AMINEF setelah kamu klik Submit.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "source_quote": "Three letters of reference from an employer or university lecturer"
+                },
+                {
+                    "name": "Transkrip dan ijazah S1 terlegalisir + terjemahan Inggris",
+                    "detail": "Versi bahasa asli dan terjemahan bahasa Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "source_quote": "Copy of legalized academic transcript and diploma (in the original language and English translation)"
+                },
+                {
+                    "name": "KTP atau paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "source_quote": "Copy of a valid identity document (KTP or passport)"
+                },
+                {
+                    "name": "CV",
+                    "detail": "Bahasa Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "source_quote": "Curriculum vitae"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "AMINEF: Fulbright Master's Degree Scholarship",
+                    "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+                    "note": "Syarat, dana, berkas, tenggat 15 Feb 2027, dan timeline (diperbarui 2 Nov 2026)."
+                },
+                {
+                    "label": "AMINEF: Minimum English Test Score Guidelines by Field of Study",
+                    "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/tests/minimum-english-test-score-guidelines/",
+                    "note": "Skor bahasa per bidang."
+                },
+                {
+                    "label": "AMINEF: Deadlines",
+                    "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/deadlines/",
+                    "note": "Tenggat tahunan 15 Februari."
+                }
+            ],
+            "dates": {
+                "opening_date": null,
+                "closing_date": "2027-02-15"
+            },
+            "qc": "Sumber resmi siklus ini (halaman AMINEF diperbarui 2 Nov 2026). Tanggal buka tidak ditulis AMINEF; tenggat 15 Feb 2027 dan cara daftar online sudah tayang, jadi dianggap sedang buka. Portal stu.aminef.or.id tidak bisa dibuka dari jaringan riset. Tidak menerima pendaftar yang sedang kuliah/bekerja di luar Indonesia, sedang menempuh gelar lain, atau sedang menerima beasiswa lain; kedokteran klinis tidak didanai. Tabel per bidang memberi Duolingo 120-125; dipasang 125 sesuai syarat utama. QC 5 fakta (IPK 3,0; grant USD 52.000/tahun; tenggat 15 Feb 2027 23.59 WIB; 3 surat rekomendasi; wawancara Juni-Juli) cocok dengan sumber."
+        },
+        {
+            "slug": "fulbright-doktor",
+            "names": [
+                "Fulbright Doctoral Degree (PhD) Scholarship",
+                "Fulbright Doctoral Degree Scholarship",
+                "Fulbright PhD Scholarship",
+                "Beasiswa Fulbright S3",
+                "Beasiswa Fulbright Doktor",
+                "Beasiswa Fulbright PhD",
+                "Beasiswa Fulbright",
+                "Fulbright",
+                "Fulbright Scholarship",
+                "Fulbright Scholarship Program",
+                "Beasiswa Fulbright (AMINEF)",
+                "Beasiswa Fulbright AMINEF"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "Fulbright Doctoral Degree (PhD) Scholarship",
+                "location": "Amerika Serikat",
+                "link": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/"
+            },
+            "distinct": [
+                "FLTA",
+                "Foreign Language Teaching",
+                "Teaching Assistant",
+                "Visiting Scholar",
+                "Humphrey",
+                "Hays",
+                "Distinguished Awards",
+                "DAI",
+                "Kennedy Center",
+                "Heritage Science",
+                "Community College",
+                "Global Undergraduate",
+                "Senior Research",
+                "Non-Degree",
+                "Non Degree",
+                "US-ASEAN",
+                "ASEAN",
+                "Research Award",
+                "Specialist"
+            ],
+            "fields": {
+                "institution": "AMINEF (Fulbright Indonesia)",
+                "link": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                "minimum_value": 3.0,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Grant maks USD 50.000/tahun (tuition. biaya hidup. asuransi) + tiket. visa J-1. biaya tes. 3 tahun.",
+                "key_benefits": [
+                    "Grant maksimal USD 50.000 per tahun untuk tuition dan biaya hidup bulanan",
+                    "Asuransi kesehatan Fulbright (ASPE) dan asuransi kampus",
+                    "Tiket domestik dan internasional, visa J-1, tunjangan settling-in dan pulang",
+                    "Biaya tes TOEFL iBT, GRE/GMAT, dan pendaftaran kampus AS",
+                    "Program Gateway/pra-akademik sebelum kuliah"
+                ],
+                "requirement_tags": [
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "ielts",
+                    "duolingo",
+                    "gre",
+                    "gmat",
+                    "esai",
+                    "wawancara",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "language_minimums": {
+                    "toefl_itp": 575,
+                    "toefl_ibt": 90,
+                    "ielts": 7.0,
+                    "duolingo": 135
+                },
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per tahun selama studi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Grant (maksimal)",
+                        "amount": 50000,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "USD",
+                        "note": "Untuk tuition, biaya hidup bulanan, asuransi ASPE, dan asuransi kampus.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Program Support",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": "Tiket domestik dan internasional, visa J-1/J-2, tunjangan settling-in dan pulang, program Gateway, biaya tes TOEFL iBT/GRE/GMAT, dan biaya pendaftaran kampus.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Keluarga",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": "Boleh dibawa ke AS, tetapi tidak dibiayai.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Buat akun dan isi aplikasi online AMINEF",
+                    "needs": "Daftar di stu.aminef.or.id/grantee, unduh panduan pengisian (tombol Download Guide), lalu isi aplikasi dalam bahasa Inggris. Tulis email 3 perekomendasi dengan benar: link surat rekomendasi baru terkirim setelah kamu klik Submit, dan aplikasi yang sudah dikirim tidak bisa diubah.",
+                    "example": null,
+                    "timing": "Tutup 15 Feb 2027, 23.59 WIB",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis study objective, personal statement, dan academic writing",
+                    "needs": "Study objective 1 halaman, personal statement 1 halaman, dan satu contoh tulisan akademik, semuanya dalam bahasa Inggris. Tunjukkan kepemimpinan, pengalaman di komunitas, dan rencana kembali ke Indonesia. Jelaskan rencanamu mengajar atau meneliti di kampus/lembaga riset Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan skor TOEFL ITP/iBT, IELTS, atau Duolingo",
+                    "needs": "Minimal ITP 575, iBT 90, IELTS 7,0, atau Duolingo 135. Batas bisa lebih tinggi untuk bidang tertentu (cek tabel AMINEF). Skor harus kurang dari 2 tahun saat mendaftar.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/tests/minimum-english-test-score-guidelines/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi berkas oleh AMINEF",
+                    "needs": "Perekomendasi masih bisa mengirim surat sampai 2 minggu setelah tenggat.",
+                    "example": null,
+                    "timing": "Maret-Mei",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara (hanya yang masuk shortlist)",
+                    "needs": "Hanya pendaftar shortlist yang dihubungi dan diwawancarai.",
+                    "example": null,
+                    "timing": "Juni-Juli",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Pengumuman shortlist kandidat",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Juli-Agustus",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes TOEFL iBT dan GRE/GMAT resmi",
+                    "needs": "Untuk kandidat: TOEFL iBT resmi, plus GRE (semua bidang kecuali hukum dan bisnis) atau GMAT (administrasi bisnis, keuangan, akuntansi). Biaya tes ditanggung Program Support.",
+                    "example": null,
+                    "timing": "Agustus-Juni",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman: penempatan kampus AS dan persiapan berangkat",
+                    "needs": "AMINEF mengurus pendaftaran ke kampus AS dan orientasi pra-keberangkatan.",
+                    "example": null,
+                    "timing": "Mulai kuliah Fall tahun berikutnya (Fall 2028 untuk tenggat Feb 2027)",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi online (bahasa Inggris)",
+                    "detail": "Termasuk study objective 1 halaman, personal statement 1 halaman, dan academic writing sample.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "source_quote": "Completed application form, including a one-page study objective, a one-page personal statement, and an academic writing sample"
+                },
+                {
+                    "name": "Skor TOEFL ITP/iBT, IELTS, atau Duolingo (maks 2 tahun)",
+                    "detail": "Minimal ITP 575, iBT 90, IELTS 7,0, atau Duolingo 135.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "source_quote": "Copy of the most recent (less than two years old) English proficiency test score from TOEFL ITP, TOEFL iBT, IELTS, or Duolingo English Test"
+                },
+                {
+                    "name": "3 surat rekomendasi (atasan atau dosen)",
+                    "detail": "Diisi perekomendasi lewat sistem AMINEF setelah kamu klik Submit.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "source_quote": "Three letters of reference from an employer or university lecturer"
+                },
+                {
+                    "name": "Transkrip dan ijazah S2 terlegalisir + terjemahan Inggris",
+                    "detail": "Versi bahasa asli dan terjemahan bahasa Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "source_quote": "Copies of legalized academic transcript and diploma (in the original language and English translation)"
+                },
+                {
+                    "name": "KTP atau paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "source_quote": "Copy of a valid identity document (KTP or passport)"
+                },
+                {
+                    "name": "CV",
+                    "detail": "Bahasa Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "source_quote": "Curriculum vitae"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "AMINEF: Fulbright Doctoral Degree (PhD) Scholarship",
+                    "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+                    "note": "Syarat, dana, berkas, tenggat 15 Feb 2027, dan timeline (diperbarui 2 Nov 2026)."
+                },
+                {
+                    "label": "AMINEF: Minimum English Test Score Guidelines by Field of Study",
+                    "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/tests/minimum-english-test-score-guidelines/",
+                    "note": "Skor bahasa per bidang."
+                },
+                {
+                    "label": "AMINEF: Deadlines",
+                    "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/deadlines/",
+                    "note": "Tenggat tahunan 15 Februari."
+                }
+            ],
+            "dates": {
+                "opening_date": null,
+                "closing_date": "2027-02-15"
+            },
+            "qc": "Sumber resmi siklus ini (halaman AMINEF diperbarui 2 Nov 2026). Tanggal buka tidak ditulis AMINEF; tenggat 15 Feb 2027 dan cara daftar online sudah tayang, jadi dianggap sedang buka. Portal stu.aminef.or.id tidak bisa dibuka dari jaringan riset. Tidak menerima pendaftar yang sedang kuliah/bekerja di luar Indonesia, sedang menempuh gelar lain, atau sedang menerima beasiswa lain; kedokteran klinis tidak didanai. S3: dukungan 3 tahun, diutamakan calon dosen/peneliti. QC 5 fakta (IPK 3,0; grant USD 50.000/tahun; tenggat 15 Feb 2027 23.59 WIB; 3 surat rekomendasi; wawancara Juni-Juli) cocok dengan sumber."
+        },
+        {
+            "slug": "lpdp-magister",
+            "names": [
+                "Beasiswa LPDP",
+                "LPDP",
+                "Beasiswa LPDP Reguler",
+                "LPDP Reguler",
+                "Beasiswa Reguler LPDP",
+                "Beasiswa LPDP Kemenkeu",
+                "Beasiswa LPDP S2",
+                "Beasiswa LPDP Magister",
+                "LPDP S2"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "sedang",
+            "create": {
+                "name": "Beasiswa LPDP",
+                "location": "Dalam dan luar negeri",
+                "link": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/"
+            },
+            "distinct": [
+                "Afirmasi",
+                "Targeted",
+                "Kemitraan",
+                "Co-Funding",
+                "Co Funding",
+                "Cofunding",
+                "Kerjasama",
+                "Kerja Sama",
+                "Dokter Spesialis",
+                "Spesialis",
+                "RSPPU",
+                "Fellowship",
+                "Non-Degree",
+                "Non Degree",
+                "Double Degree",
+                "Joint Degree",
+                "Australia Awards",
+                "AAS",
+                "BIB",
+                "Kemenag",
+                "Indonesia Bangkit",
+                "Indonesia Maju",
+                "Talenta",
+                "Keolahragaan",
+                "Kader Ulama",
+                "Akselerasi",
+                "PTUD",
+                "Garuda",
+                "UIII",
+                "Pendidikan Indonesia",
+                "BPI",
+                "Chevening",
+                "Fulbright"
+            ],
+            "related": [
+                "STEM Industri Strategis",
+                "SHARE"
+            ],
+            "fields": {
+                "institution": "LPDP (Kementerian Keuangan)",
+                "link": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/",
+                "minimum_value": 3.0,
+                "maximum_age": 35,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Dana pendidikan (SPP/tuition, buku, riset) + dana pendukung (hidup bulanan, transport, visa, asuransi), maks 24 bulan.",
+                "key_benefits": [
+                    "SPP/tuition, dana pendaftaran, dan tunjangan buku",
+                    "Dana penelitian tesis, seminar, dan publikasi internasional",
+                    "Dana hidup bulanan, transportasi, visa, asuransi kesehatan, dan kedatangan",
+                    "Pendanaan studi maksimal 24 bulan"
+                ],
+                "requirement_tags": [
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "ielts",
+                    "duolingo",
+                    "esai",
+                    "wawancara"
+                ],
+                "language_minimums": {
+                    "toefl_itp": 500,
+                    "toefl_ibt": 61,
+                    "ielts": 6.0,
+                    "duolingo": 105
+                },
+                "usual_open_month": 1
+            },
+            "funding": {
+                "basis": "selama studi, maks 24 bulan",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dana pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Pendaftaran, SPP/tuition/UKT, tunjangan buku, penelitian tesis, seminar internasional, publikasi jurnal internasional.",
+                        "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana pendukung",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Transportasi, visa, asuransi kesehatan, kedatangan, hidup bulanan, lomba internasional, darurat (bila perlu).",
+                        "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Skema parsial (pilihan)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Kriteria Umum dan CPNS/PNS/TNI/POLRI boleh memilih LPDP menanggung dana pendidikan saja atau dana pendukung saja.",
+                        "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan isi aplikasi di portal Beasiswa LPDP Terintegrasi",
+                    "needs": "Buat akun di beasiswalpdp-terintegrasi.kemenkeu.go.id. Pilih skema (STEM Industri Strategis atau SHARE) dan kriteria (Umum, CPNS/PNS/TNI/POLRI, atau Afirmasi), pilih maksimal 3 prodi/kampus tujuan bila belum punya LoA, unggah berkas, lalu submit untuk mendapat kode registrasi.",
+                    "example": null,
+                    "timing": "2026: Tahap 1 22 Jan-23 Feb, Tahap 2 30 Jun-31 Jul. Jadwal 2027 belum terbit",
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis profil diri, komitmen kembali, dan rencana kontribusi",
+                    "needs": "Diisi di aplikasi: profil diri (termasuk studi yang tidak selesai), komitmen kembali ke Indonesia, rencana pasca studi, dan rencana kontribusi, diutamakan untuk industri strategis (kesehatan, pangan, digital/AI, energi, maritim, dan lain-lain).",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan sertifikat bahasa Inggris (TOEFL, IELTS, PTE, Duolingo, TOEP)",
+                    "needs": "Dalam negeri: ITP 500 / iBT 61 / IELTS 6,0 / Duolingo 105 / PTE 50 / TOEP 500. Luar negeri: iBT 80 / IELTS 6,5 / Duolingo 120 / PTE 58. Berlaku 2 tahun sampai pengumuman sanggah. TOEFL ITP harus dari lembaga resmi di Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi Administrasi",
+                    "needs": "Bila tidak lolos, kamu bisa mengajukan sanggah (klarifikasi, bukan menambah berkas).",
+                    "example": null,
+                    "timing": "2026 Tahap 2: 3-27 Agu, hasil 28 Agu, sanggah 29 Agu-1 Sep",
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Seleksi Bakat Skolastik (SBS)",
+                    "needs": "Wajib ikut simulasi SBS dulu. Pemilik LoA Unconditional dan pendaftar Afirmasi disabilitas langsung ke Seleksi Substansi.",
+                    "example": null,
+                    "timing": "2026: simulasi 27-28 Sep, tes 29 Sep-4 Okt, hasil 9 Okt",
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi Substansi (wawancara)",
+                    "needs": "Wawancara oleh reviewer LPDP: kemampuan akademik, integritas, kesiapan mental, dan komitmen kontribusi untuk Indonesia.",
+                    "example": null,
+                    "timing": "2026: 14 Okt-20 Nov",
+                    "source_url": "https://lpdp.kemenkeu.go.id/informasi/berita/lpdp-kumpulkan-814-pewawancara-untuk-coaching-dan-perkuat-kualitas-seleksi",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman akhir Seleksi Substansi",
+                    "needs": "Lolos = calon penerima, lalu persiapan keberangkatan dan kuliah.",
+                    "example": null,
+                    "timing": "2026: paling cepat 30 Nov; kuliah mulai Januari 2027",
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Transkrip nilai S1 (asli atau legalisir)",
+                    "detail": "IPK minimal 3,00 (skala 4,00).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Pendaftar jenjang Magister wajib memiliki IPK pada jenjang studi sebelumnya sekurang-kurangnya 3,00 pada skala 4,00 atau yang setara dibuktikan dengan transkrip nilai asli atau telah dilegalisir."
+                },
+                {
+                    "name": "Sertifikat bahasa Inggris (maks 2 tahun)",
+                    "detail": "Dalam negeri: ITP 500 / iBT 61 / IELTS 6,0 / Duolingo 105 / PTE 50 / TOEP 500. Luar negeri: iBT 80 / IELTS 6,5 / Duolingo 120 / PTE 58. Punya LoA Unconditional = tidak wajib.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Mengunggah dokumen sertifikat kemampuan Bahasa Inggris yang berlaku paling lambat pada 2 (dua) tahun terakhir"
+                },
+                {
+                    "name": "Surat rekomendasi (opsional)",
+                    "detail": "Ditandatangani paling lama 1 tahun sebelumnya; bisa lewat form online atau unggahan.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Pendaftar dapat melampirkan surat rekomendasi yang ditandatangani/disetujui paling lama 1 (satu) tahun di bulan yang sama dengan waktu pendaftaran beasiswa."
+                },
+                {
+                    "name": "LoA Unconditional (bila sudah punya)",
+                    "detail": "Pemilik LoA Unconditional tidak wajib sertifikat bahasa dan langsung ke Seleksi Substansi.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Pendaftar beasiswa tujuan dalam negeri atau luar negeri yang telah memiliki LoA Unconditional sesuai ketentuan LPDP, tidak wajib mengunggah sertifikat kemampuan Bahasa Inggris."
+                },
+                {
+                    "name": "Surat usulan instansi (khusus CPNS/PNS)",
+                    "detail": "Ditandatangani minimal pejabat eselon II bidang SDM.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Bagi pendaftar berstatus CPNS/PNS, wajib melampirkan surat usulan pada saat mendaftar."
+                },
+                {
+                    "name": "Penyetaraan ijazah dan konversi IPK (lulusan kampus luar negeri)",
+                    "detail": "Dari Kemdiktisaintek (piln.kemdiktisaintek.go.id) atau Kemenag.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Bagi pendaftar lulusan perguruan tinggi luar negeri pada jenjang pendidikan sebelumnya, wajib melampirkan:"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Buku Panduan Beasiswa STEM Industri Strategis 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "kind": "booklet"
+                },
+                {
+                    "title": "Buku Panduan Beasiswa SHARE 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954564.pdf",
+                    "kind": "booklet"
+                },
+                {
+                    "title": "User Manual Pendaftaran Beasiswa LPDP 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1769417076.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "LPDP: Kebijakan Umum (booklet 2026)",
+                    "url": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/",
+                    "note": "Booklet STEM Industri Strategis dan SHARE, terbit 30 Juni 2026."
+                },
+                {
+                    "label": "Booklet Beasiswa STEM Industri Strategis 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "note": "Syarat, dana, berkas, dan jadwal Tahap 2 2026."
+                },
+                {
+                    "label": "Booklet Beasiswa SHARE 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954564.pdf",
+                    "note": "Syarat usia, IPK, dan bahasa sama dengan STEM."
+                },
+                {
+                    "label": "LPDP: Beasiswa LPDP 2026 dibuka (26 Jan 2026)",
+                    "url": "https://lpdp.kemenkeu.go.id/informasi/berita/beasiswa-lpdp-2026-dibuka-skema-baru-untuk-pembangunan-sdm-unggul-indonesia",
+                    "note": "Tahap 1 22 Jan-23 Feb 2026; skema STEM dan SHARE."
+                },
+                {
+                    "label": "LPDP: 814 pewawancara (18 Apr 2026)",
+                    "url": "https://lpdp.kemenkeu.go.id/informasi/berita/lpdp-kumpulkan-814-pewawancara-untuk-coaching-dan-perkuat-kualitas-seleksi",
+                    "note": "Seleksi substansi berupa wawancara reviewer."
+                }
+            ],
+            "dates": null,
+            "qc": "Data siklus 2026 (booklet STEM/SHARE terbit 30 Jun 2026, Tahap 2); jadwal 2027 belum terbit, jadi tanpa tanggal. Tahap 1 dibuka Januari pada 2023, 2024, dan 2026 (berita resmi LPDP) -> usual_open_month 1. Skor bahasa yang dipasang = tujuan dalam negeri (lebih rendah); luar negeri: iBT 80 / IELTS 6,5 / Duolingo 120 / PTE 58. Dosen tetap NIDN/NUPTK: batas usia 42; kriteria CPNS/PNS dan Afirmasi punya syarat sendiri. Kelas eksekutif/karyawan/jarak jauh tidak didanai. Seleksi Substansi = wawancara reviewer (berita LPDP 18 Apr 2026). STEM Industri Strategis dan SHARE adalah dua skema 2026 dari beasiswa umum ini (related, tidak ditimpa). QC 5 fakta (IPK 3,00; maks 24 bulan; Tahap 2 30 Jun-31 Jul 2026; sertifikat bahasa 2 tahun; SBS 29 Sep-4 Okt 2026) cocok dengan booklet."
+        },
+        {
+            "slug": "lpdp-doktor",
+            "names": [
+                "Beasiswa LPDP",
+                "LPDP",
+                "Beasiswa LPDP Reguler",
+                "LPDP Reguler",
+                "Beasiswa Reguler LPDP",
+                "Beasiswa LPDP Kemenkeu",
+                "Beasiswa LPDP S3",
+                "Beasiswa LPDP Doktor",
+                "Beasiswa LPDP Doktoral",
+                "LPDP S3"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "only_levels": true,
+            "confidence": "sedang",
+            "create": {
+                "name": "Beasiswa LPDP",
+                "location": "Dalam dan luar negeri",
+                "link": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/"
+            },
+            "distinct": [
+                "Afirmasi",
+                "Targeted",
+                "Kemitraan",
+                "Co-Funding",
+                "Co Funding",
+                "Cofunding",
+                "Kerjasama",
+                "Kerja Sama",
+                "Dokter Spesialis",
+                "Spesialis",
+                "RSPPU",
+                "Fellowship",
+                "Non-Degree",
+                "Non Degree",
+                "Double Degree",
+                "Joint Degree",
+                "Australia Awards",
+                "AAS",
+                "BIB",
+                "Kemenag",
+                "Indonesia Bangkit",
+                "Indonesia Maju",
+                "Talenta",
+                "Keolahragaan",
+                "Kader Ulama",
+                "Akselerasi",
+                "PTUD",
+                "Garuda",
+                "UIII",
+                "Pendidikan Indonesia",
+                "BPI",
+                "Chevening",
+                "Fulbright"
+            ],
+            "related": [
+                "STEM Industri Strategis",
+                "SHARE"
+            ],
+            "fields": {
+                "institution": "LPDP (Kementerian Keuangan)",
+                "link": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/",
+                "minimum_value": 3.25,
+                "maximum_age": 40,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Dana pendidikan (SPP/tuition, buku, riset) + dana pendukung (hidup bulanan, transport, visa, asuransi), maks 48 bulan.",
+                "key_benefits": [
+                    "SPP/tuition, dana pendaftaran, dan tunjangan buku",
+                    "Dana penelitian disertasi, seminar, dan publikasi internasional",
+                    "Dana hidup bulanan, transportasi, visa, asuransi kesehatan, dan kedatangan",
+                    "Tunjangan keluarga (khusus doktor)",
+                    "Pendanaan studi maksimal 48 bulan"
+                ],
+                "requirement_tags": [
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "ielts",
+                    "duolingo",
+                    "esai",
+                    "wawancara",
+                    "proposal"
+                ],
+                "language_minimums": {
+                    "toefl_itp": 530,
+                    "toefl_ibt": 70,
+                    "ielts": 6.0,
+                    "duolingo": 110
+                },
+                "usual_open_month": 1
+            },
+            "funding": {
+                "basis": "selama studi, maks 48 bulan",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dana pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Pendaftaran, SPP/tuition/UKT, tunjangan buku, penelitian disertasi, seminar internasional, publikasi jurnal internasional.",
+                        "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Dana pendukung",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Transportasi, visa, asuransi kesehatan, kedatangan, hidup bulanan, lomba internasional, tunjangan keluarga, darurat (bila perlu).",
+                        "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Skema parsial (pilihan)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Kriteria Umum dan CPNS/PNS/TNI/POLRI boleh memilih LPDP menanggung dana pendidikan saja atau dana pendukung saja.",
+                        "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan isi aplikasi di portal Beasiswa LPDP Terintegrasi",
+                    "needs": "Buat akun di beasiswalpdp-terintegrasi.kemenkeu.go.id. Pilih skema (STEM Industri Strategis atau SHARE) dan kriteria (Umum, CPNS/PNS/TNI/POLRI, atau Afirmasi), pilih maksimal 3 prodi/kampus tujuan bila belum punya LoA, unggah berkas, lalu submit untuk mendapat kode registrasi.",
+                    "example": null,
+                    "timing": "2026: Tahap 1 22 Jan-23 Feb, Tahap 2 30 Jun-31 Jul. Jadwal 2027 belum terbit",
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis profil diri, komitmen kembali, dan rencana kontribusi + proposal riset",
+                    "needs": "Diisi di aplikasi: profil diri (termasuk studi yang tidak selesai), komitmen kembali ke Indonesia, rencana pasca studi, dan rencana kontribusi, diutamakan untuk industri strategis (kesehatan, pangan, digital/AI, energi, maritim, dan lain-lain). Proposal penelitian mengikuti kerangka dari LPDP.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan sertifikat bahasa Inggris (TOEFL, IELTS, PTE, Duolingo, TOEP)",
+                    "needs": "Dalam negeri: ITP 530 / iBT 70 / IELTS 6,0 / Duolingo 110 / PTE 50 / TOEP 530. Luar negeri: iBT 94 / IELTS 7,0 / Duolingo 130 / PTE 65. Berlaku 2 tahun sampai pengumuman sanggah. TOEFL ITP harus dari lembaga resmi di Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi Administrasi",
+                    "needs": "Bila tidak lolos, kamu bisa mengajukan sanggah (klarifikasi, bukan menambah berkas).",
+                    "example": null,
+                    "timing": "2026 Tahap 2: 3-27 Agu, hasil 28 Agu, sanggah 29 Agu-1 Sep",
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Seleksi Bakat Skolastik (SBS)",
+                    "needs": "Wajib ikut simulasi SBS dulu. Pemilik LoA Unconditional dan pendaftar Afirmasi disabilitas langsung ke Seleksi Substansi.",
+                    "example": null,
+                    "timing": "2026: simulasi 27-28 Sep, tes 29 Sep-4 Okt, hasil 9 Okt",
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi Substansi (wawancara)",
+                    "needs": "Wawancara oleh reviewer LPDP: kemampuan akademik, integritas, kesiapan mental, dan komitmen kontribusi untuk Indonesia.",
+                    "example": null,
+                    "timing": "2026: 14 Okt-20 Nov",
+                    "source_url": "https://lpdp.kemenkeu.go.id/informasi/berita/lpdp-kumpulkan-814-pewawancara-untuk-coaching-dan-perkuat-kualitas-seleksi",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman akhir Seleksi Substansi",
+                    "needs": "Lolos = calon penerima, lalu persiapan keberangkatan dan kuliah.",
+                    "example": null,
+                    "timing": "2026: paling cepat 30 Nov; kuliah mulai Januari 2027",
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Transkrip nilai S2 (asli atau legalisir)",
+                    "detail": "IPK minimal 3,25 (skala 4,00).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Pendaftar jenjang Doktor wajib memiliki IPK pada jenjang studi sebelumnya sekurang-kurangnya 3,25 pada skala 4,00 atau yang setara dibuktikan dengan transkrip nilai asli atau telah dilegalisir."
+                },
+                {
+                    "name": "Proposal penelitian",
+                    "detail": "Ikuti contoh kerangka proposal dari LPDP (lampiran booklet).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Menulis Proposal Penelitian bagi pendaftar program pendidikan doktor dengan mengacu pada contoh format kerangka proposal penelitian terlampir."
+                },
+                {
+                    "name": "Sertifikat bahasa Inggris (maks 2 tahun)",
+                    "detail": "Dalam negeri: ITP 530 / iBT 70 / IELTS 6,0 / Duolingo 110 / PTE 50 / TOEP 530. Luar negeri: iBT 94 / IELTS 7,0 / Duolingo 130 / PTE 65. Punya LoA Unconditional = tidak wajib.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Mengunggah dokumen sertifikat kemampuan Bahasa Inggris yang berlaku paling lambat pada 2 (dua) tahun terakhir"
+                },
+                {
+                    "name": "Surat rekomendasi (opsional)",
+                    "detail": "Ditandatangani paling lama 1 tahun sebelumnya; bisa lewat form online atau unggahan.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Pendaftar dapat melampirkan surat rekomendasi yang ditandatangani/disetujui paling lama 1 (satu) tahun di bulan yang sama dengan waktu pendaftaran beasiswa."
+                },
+                {
+                    "name": "LoA Unconditional (bila sudah punya)",
+                    "detail": "Pemilik LoA Unconditional tidak wajib sertifikat bahasa dan langsung ke Seleksi Substansi.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Pendaftar beasiswa tujuan dalam negeri atau luar negeri yang telah memiliki LoA Unconditional sesuai ketentuan LPDP, tidak wajib mengunggah sertifikat kemampuan Bahasa Inggris."
+                },
+                {
+                    "name": "Surat usulan instansi (khusus CPNS/PNS)",
+                    "detail": "Ditandatangani minimal pejabat eselon II bidang SDM.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Bagi pendaftar berstatus CPNS/PNS, wajib melampirkan surat usulan pada saat mendaftar."
+                },
+                {
+                    "name": "Penyetaraan ijazah dan konversi IPK (lulusan kampus luar negeri)",
+                    "detail": "Dari Kemdiktisaintek (piln.kemdiktisaintek.go.id) atau Kemenag.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "Bagi pendaftar lulusan perguruan tinggi luar negeri pada jenjang pendidikan sebelumnya, wajib melampirkan:"
+                },
+                {
+                    "name": "Surat pernyataan promotor (diutamakan)",
+                    "detail": "Terutama untuk doktor luar negeri: persetujuan co-promotor dari kampus dalam negeri.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "source_quote": "surat pernyataan promotor yang menyatakan persetujuan co-promotor dari perguruan tinggi dalam negeri, khususnya pendaftar jenjang doktor luar negeri"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Buku Panduan Beasiswa STEM Industri Strategis 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "kind": "booklet"
+                },
+                {
+                    "title": "Buku Panduan Beasiswa SHARE 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954564.pdf",
+                    "kind": "booklet"
+                },
+                {
+                    "title": "User Manual Pendaftaran Beasiswa LPDP 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1769417076.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "LPDP: Kebijakan Umum (booklet 2026)",
+                    "url": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/",
+                    "note": "Booklet STEM Industri Strategis dan SHARE, terbit 30 Juni 2026."
+                },
+                {
+                    "label": "Booklet Beasiswa STEM Industri Strategis 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954575.pdf",
+                    "note": "Syarat, dana, berkas, dan jadwal Tahap 2 2026."
+                },
+                {
+                    "label": "Booklet Beasiswa SHARE 2026",
+                    "url": "https://lpdp.kemenkeu.go.id/storage/beasiswa/kebijakan-umum/file/public_policy_file_1782954564.pdf",
+                    "note": "Syarat usia, IPK, dan bahasa sama dengan STEM."
+                },
+                {
+                    "label": "LPDP: Beasiswa LPDP 2026 dibuka (26 Jan 2026)",
+                    "url": "https://lpdp.kemenkeu.go.id/informasi/berita/beasiswa-lpdp-2026-dibuka-skema-baru-untuk-pembangunan-sdm-unggul-indonesia",
+                    "note": "Tahap 1 22 Jan-23 Feb 2026; skema STEM dan SHARE."
+                },
+                {
+                    "label": "LPDP: 814 pewawancara (18 Apr 2026)",
+                    "url": "https://lpdp.kemenkeu.go.id/informasi/berita/lpdp-kumpulkan-814-pewawancara-untuk-coaching-dan-perkuat-kualitas-seleksi",
+                    "note": "Seleksi substansi berupa wawancara reviewer."
+                }
+            ],
+            "dates": null,
+            "qc": "Data siklus 2026 (booklet STEM/SHARE terbit 30 Jun 2026, Tahap 2); jadwal 2027 belum terbit, jadi tanpa tanggal. Tahap 1 dibuka Januari pada 2023, 2024, dan 2026 (berita resmi LPDP) -> usual_open_month 1. Skor bahasa yang dipasang = tujuan dalam negeri (lebih rendah); luar negeri: iBT 94 / IELTS 7,0 / Duolingo 130 / PTE 65. Dosen tetap NIDN/NUPTK: batas usia 47; kriteria CPNS/PNS dan Afirmasi punya syarat sendiri. Kelas eksekutif/karyawan/jarak jauh tidak didanai. Seleksi Substansi = wawancara reviewer (berita LPDP 18 Apr 2026). STEM Industri Strategis dan SHARE adalah dua skema 2026 dari beasiswa umum ini (related, tidak ditimpa). QC 5 fakta (IPK 3,25; maks 48 bulan; Tahap 2 30 Jun-31 Jul 2026; sertifikat bahasa 2 tahun; SBS 29 Sep-4 Okt 2026) cocok dengan booklet."
+        },
+        {
+            "slug": "australia-awards-master",
+            "names": [
+                "Australia Awards Scholarships",
+                "Australia Awards Scholarship",
+                "Australia Awards",
+                "Australia Awards Indonesia",
+                "Beasiswa Australia Awards",
+                "Beasiswa Australia Awards Scholarship",
+                "Beasiswa Australia Awards Scholarships",
+                "Australia Awards Scholarships (AAS)",
+                "Beasiswa Australia Awards Scholarships (AAS)",
+                "AAS",
+                "Beasiswa AAS",
+                "Australian Awards Scholarship",
+                "Australia Award Scholarship",
+                "Beasiswa Australia Award",
+                "Australia Awards Scholarships S2",
+                "Beasiswa AAS S2",
+                "Beasiswa Australia Awards S2",
+                "Australia Awards Masters"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "Australia Awards Scholarships",
+                "location": "Australia",
+                "link": "https://www.australiaawardsindonesia.org/content/35/12/how-to-apply"
+            },
+            "distinct": [
+                "LPDP",
+                "Garuda",
+                "Short Course",
+                "Short Courses",
+                "Split-Site",
+                "Split Site",
+                "Destination Australia",
+                "Research Training",
+                "RTP",
+                "Endeavour",
+                "Alumni Grant",
+                "Alumni Grants"
+            ],
+            "fields": {
+                "institution": "Pemerintah Australia (Australia Awards in Indonesia)",
+                "link": "https://www.australiaawardsindonesia.org/content/35/12/how-to-apply",
+                "minimum_value": 2.9,
+                "requires_essay": false,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Tuition penuh + tunjangan hidup (CLE) + tiket, OSHC, establishment allowance, dan pelatihan bahasa EAP.",
+                "key_benefits": [
+                    "Tuition fees penuh",
+                    "Contribution to Living Expenses (CLE) tiap dua minggu",
+                    "Tiket pesawat pergi-pulang dan establishment allowance",
+                    "Asuransi kesehatan pelajar (OSHC)",
+                    "Pelatihan bahasa EAP di Indonesia sebelum berangkat"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "wawancara",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "language_minimums": {
+                    "ielts": 6.0,
+                    "toefl_itp": 552,
+                    "toefl_ibt": 80
+                },
+                "usual_open_month": 2,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "selama studi",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Tuition fees",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "Biaya kuliah Masters/PhD penuh.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Contribution to Living Expenses (CLE)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "Dibayar tiap dua minggu di Australia.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Establishment allowance",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "Tunjangan awal saat tiba.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket dan asuransi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "Tiket domestik dan internasional, OSHC (penerima saja), reunion airfare untuk penerima lajang.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Pelatihan sebelum berangkat",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "EAP/PDT penuh waktu di Indonesia dengan stipend selama pelatihan.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir online dan unggah semua berkas wajib",
+                    "needs": "Satu formulir online (Cognito) di situs Australia Awards Indonesia. Kalau satu saja berkas wajib tidak ada, aplikasi otomatis ditolak. Pilih jurusan yang masuk bidang prioritas.",
+                    "example": null,
+                    "timing": "1 Feb-28 Apr 2027 (tutup 11.00 WIB)",
+                    "source_url": "https://www.australiaawardsindonesia.org/content/35/12/how-to-apply",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan skor IELTS, TOEFL, atau PTE",
+                    "needs": "Umum dan PNS: IELTS 6,0 / TOEFL ITP 552 / iBT 80 / PTE 56; kelompok ETG: IELTS 4,5 / ITP 425 / iBT 33 / PTE 32. Skor harus berlaku pada 1 Januari 2028. Tes prediksi tidak diterima.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/158/12/general-requirements",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Cek kelayakan dan shortlist",
+                    "needs": "Hanya kandidat shortlist yang dihubungi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/36/12/selection-process",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": "Dinilai: kemampuan akademik, potensi kontribusi untuk pembangunan Indonesia, dan kepemimpinan termasuk pengalaman kerja.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/36/12/selection-process",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": "Penerima ikut pelatihan bahasa EAP penuh waktu di Indonesia (6 minggu-12 bulan), lalu mulai kuliah 2028.",
+                    "example": null,
+                    "timing": "Paling lambat akhir Agustus 2027",
+                    "source_url": "https://www.australiaawardsindonesia.org/content/36/12/selection-process"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Ijazah S1 (salinan dilegalisir)",
+                    "detail": "Dilegalisir bagian akademik kampus penerbit atau notaris. Lulusan D4/S1 ekstensi juga lampirkan ijazah D3.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Post-secondary and tertiary certificates/degrees"
+                },
+                {
+                    "name": "Transkrip nilai (salinan dilegalisir)",
+                    "detail": "IPK minimal 2,9 (ETG 2,75) skala 4.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Post-secondary and tertiary transcripts of results"
+                },
+                {
+                    "name": "Akta kelahiran",
+                    "detail": "Pindaian dokumen asli.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Birth certificate"
+                },
+                {
+                    "name": "KTP",
+                    "detail": "Pindaian dokumen asli.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Kartu Tanda Penduduk (KTP)"
+                },
+                {
+                    "name": "CV terbaru (bahasa Inggris)",
+                    "detail": "Ada template CV dari Australia Awards.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Current Curriculum Vitae"
+                },
+                {
+                    "name": "Hasil tes IELTS, TOEFL, atau PTE",
+                    "detail": "Umum dan PNS: IELTS 6,0 / TOEFL ITP 552 / iBT 80 / PTE 56; kelompok ETG: IELTS 4,5 / ITP 425 / iBT 33 / PTE 32. Tes prediksi tidak diterima.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "The IELTS, TOEFL, or PTE result must be valid on 1 January 2028."
+                },
+                {
+                    "name": "Academic referee report",
+                    "detail": "1 untuk Masters by Coursework, 2 untuk Masters by Research. Pakai template Australia Awards.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Masters by Research or PhD applicants should provide two academic referee reports. Masters by Coursework should provide one academic referee report."
+                },
+                {
+                    "name": "Other referee report (Masters by Coursework)",
+                    "detail": "Mis. dari atasan kerja atau organisasi.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Masters by Coursework should provide at least one other referee report (e.g. a work/organisation supervisor)."
+                },
+                {
+                    "name": "Nominating Agency Declaration + SK PNS (khusus PNS)",
+                    "detail": "Formulir dari Australia Awards, ditandatangani instansi.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Nominating Agency Declaration"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Australia Awards Indonesia: Important Dates",
+                    "url": "https://www.australiaawardsindonesia.org/content/31/12/important-dates",
+                    "note": "Intake 2028: buka 1 Feb 2027, tutup 28 Apr 2027 11.00 WIB."
+                },
+                {
+                    "label": "Australia Awards Indonesia: General Requirements",
+                    "url": "https://www.australiaawardsindonesia.org/content/158/12/general-requirements",
+                    "note": "IPK dan skor bahasa per kategori."
+                },
+                {
+                    "label": "Australia Awards Indonesia: Supporting Documents",
+                    "url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "note": "Berkas wajib; kurang satu = ditolak otomatis."
+                },
+                {
+                    "label": "Australia Awards Indonesia: Scholarships Entitlement",
+                    "url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                    "note": "Komponen dana (tanpa nominal)."
+                },
+                {
+                    "label": "Australia Awards Indonesia: Selection Process",
+                    "url": "https://www.australiaawardsindonesia.org/content/36/12/selection-process",
+                    "note": "Shortlist, wawancara, pengumuman akhir Agustus 2027."
+                }
+            ],
+            "dates": {
+                "opening_date": "2027-02-01",
+                "closing_date": "2027-04-28"
+            },
+            "qc": "Sumber resmi siklus ini (intake 2028). Nominal dana tidak dipublikasikan, hanya komponennya. IPK/skor yang dipasang untuk kategori umum dan PNS; kelompok ETG (Equity Target Groups) lebih rendah, PhD non-targeted IELTS 6,5. Duolingo tidak diterima. Tidak boleh pernah menerima AAS jangka panjang dalam 4 tahun terakhir, bukan anggota militer aktif. Bulan buka Februari (intake 2028); intake 2027 juga dibuka Februari 2026 menurut petunjuk awal (belum dicek di arsip resmi). QC 5 fakta (IPK 2,9; komponen CLE; tutup 28 Apr 2027 11.00 WIB; akta kelahiran wajib; wawancara) cocok dengan sumber."
+        },
+        {
+            "slug": "australia-awards-doktor",
+            "names": [
+                "Australia Awards Scholarships",
+                "Australia Awards Scholarship",
+                "Australia Awards",
+                "Australia Awards Indonesia",
+                "Beasiswa Australia Awards",
+                "Beasiswa Australia Awards Scholarship",
+                "Beasiswa Australia Awards Scholarships",
+                "Australia Awards Scholarships (AAS)",
+                "Beasiswa Australia Awards Scholarships (AAS)",
+                "AAS",
+                "Beasiswa AAS",
+                "Australian Awards Scholarship",
+                "Australia Award Scholarship",
+                "Beasiswa Australia Award",
+                "Australia Awards Scholarships S3",
+                "Beasiswa AAS S3",
+                "Beasiswa Australia Awards S3",
+                "Australia Awards PhD"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "Australia Awards Scholarships",
+                "location": "Australia",
+                "link": "https://www.australiaawardsindonesia.org/content/35/12/how-to-apply"
+            },
+            "distinct": [
+                "LPDP",
+                "Garuda",
+                "Short Course",
+                "Short Courses",
+                "Split-Site",
+                "Split Site",
+                "Destination Australia",
+                "Research Training",
+                "RTP",
+                "Endeavour",
+                "Alumni Grant",
+                "Alumni Grants"
+            ],
+            "fields": {
+                "institution": "Pemerintah Australia (Australia Awards in Indonesia)",
+                "link": "https://www.australiaawardsindonesia.org/content/35/12/how-to-apply",
+                "minimum_value": 3.0,
+                "requires_essay": false,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Tuition penuh + tunjangan hidup (CLE) + tiket, OSHC, establishment allowance, dan pelatihan bahasa EAP.",
+                "key_benefits": [
+                    "Tuition fees penuh",
+                    "Contribution to Living Expenses (CLE) tiap dua minggu",
+                    "Tiket pesawat pergi-pulang dan establishment allowance",
+                    "Asuransi kesehatan pelajar (OSHC)",
+                    "Pelatihan bahasa EAP di Indonesia sebelum berangkat"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "wawancara",
+                    "rekomendasi",
+                    "cv"
+                ],
+                "language_minimums": {
+                    "ielts": 6.0,
+                    "toefl_itp": 552,
+                    "toefl_ibt": 80
+                },
+                "usual_open_month": 2,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "selama studi",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Tuition fees",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "Biaya kuliah Masters/PhD penuh.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Contribution to Living Expenses (CLE)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "Dibayar tiap dua minggu di Australia.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Establishment allowance",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "Tunjangan awal saat tiba.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket dan asuransi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "Tiket domestik dan internasional, OSHC (penerima saja), reunion airfare untuk penerima lajang.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Pelatihan sebelum berangkat",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "AUD",
+                        "note": "EAP/PDT penuh waktu di Indonesia dengan stipend selama pelatihan.",
+                        "source_url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir online dan unggah semua berkas wajib",
+                    "needs": "Satu formulir online (Cognito) di situs Australia Awards Indonesia. Kalau satu saja berkas wajib tidak ada, aplikasi otomatis ditolak. Pilih jurusan yang masuk bidang prioritas. PhD khusus staf kampus, lembaga riset, pembuat kebijakan kunci, dan kandidat target instansi terkait DFAT.",
+                    "example": null,
+                    "timing": "1 Feb-28 Apr 2027 (tutup 11.00 WIB)",
+                    "source_url": "https://www.australiaawardsindonesia.org/content/35/12/how-to-apply",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan skor IELTS, TOEFL, atau PTE",
+                    "needs": "PhD (PNS dan ETG): IELTS 6,0 / TOEFL ITP 552 / iBT 80 / PTE 56; PhD non-targeted: IELTS 6,5 / ITP 570 / iBT 88 / PTE 61. Skor harus berlaku pada 1 Januari 2028. Tes prediksi tidak diterima.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/158/12/general-requirements",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Cek kelayakan dan shortlist",
+                    "needs": "Hanya kandidat shortlist yang dihubungi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/36/12/selection-process",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": "Dinilai: kemampuan akademik, potensi kontribusi untuk pembangunan Indonesia, dan kepemimpinan termasuk pengalaman kerja.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/36/12/selection-process",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": "Penerima ikut pelatihan bahasa EAP penuh waktu di Indonesia (6 minggu-12 bulan), lalu mulai kuliah 2028.",
+                    "example": null,
+                    "timing": "Paling lambat akhir Agustus 2027",
+                    "source_url": "https://www.australiaawardsindonesia.org/content/36/12/selection-process"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Ijazah S1 dan S2 (salinan dilegalisir)",
+                    "detail": "Dilegalisir bagian akademik kampus penerbit atau notaris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Applicants for the PhD Awards must attach certified S1 and S2 certificates/transcripts."
+                },
+                {
+                    "name": "Transkrip nilai (salinan dilegalisir)",
+                    "detail": "IPK minimal 3,0 skala 4.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Post-secondary and tertiary transcripts of results"
+                },
+                {
+                    "name": "Akta kelahiran",
+                    "detail": "Pindaian dokumen asli.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Birth certificate"
+                },
+                {
+                    "name": "KTP",
+                    "detail": "Pindaian dokumen asli.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Kartu Tanda Penduduk (KTP)"
+                },
+                {
+                    "name": "CV terbaru (bahasa Inggris)",
+                    "detail": "Ada template CV dari Australia Awards.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Current Curriculum Vitae"
+                },
+                {
+                    "name": "Hasil tes IELTS, TOEFL, atau PTE",
+                    "detail": "PhD (PNS dan ETG): IELTS 6,0 / TOEFL ITP 552 / iBT 80 / PTE 56; PhD non-targeted: IELTS 6,5 / ITP 570 / iBT 88 / PTE 61. Tes prediksi tidak diterima.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "The IELTS, TOEFL, or PTE result must be valid on 1 January 2028."
+                },
+                {
+                    "name": "Academic referee report",
+                    "detail": "2 laporan (PhD). Pakai template Australia Awards.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Masters by Research or PhD applicants should provide two academic referee reports. Masters by Coursework should provide one academic referee report."
+                },
+                {
+                    "name": "Surat dukungan dari kampus Australia (sangat dianjurkan)",
+                    "detail": "Untuk bidang studi yang kamu ajukan.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "It is highly desirable for the applicants of PhD Awards to have a letter of support from an Australian university for their proposed field of study."
+                },
+                {
+                    "name": "Nominating Agency Declaration + SK PNS (khusus PNS)",
+                    "detail": "Formulir dari Australia Awards, ditandatangani instansi.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "source_quote": "Nominating Agency Declaration"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Australia Awards Indonesia: Important Dates",
+                    "url": "https://www.australiaawardsindonesia.org/content/31/12/important-dates",
+                    "note": "Intake 2028: buka 1 Feb 2027, tutup 28 Apr 2027 11.00 WIB."
+                },
+                {
+                    "label": "Australia Awards Indonesia: General Requirements",
+                    "url": "https://www.australiaawardsindonesia.org/content/158/12/general-requirements",
+                    "note": "IPK dan skor bahasa per kategori."
+                },
+                {
+                    "label": "Australia Awards Indonesia: Supporting Documents",
+                    "url": "https://www.australiaawardsindonesia.org/content/34/12/supporting-documents",
+                    "note": "Berkas wajib; kurang satu = ditolak otomatis."
+                },
+                {
+                    "label": "Australia Awards Indonesia: Scholarships Entitlement",
+                    "url": "https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement",
+                    "note": "Komponen dana (tanpa nominal)."
+                },
+                {
+                    "label": "Australia Awards Indonesia: Selection Process",
+                    "url": "https://www.australiaawardsindonesia.org/content/36/12/selection-process",
+                    "note": "Shortlist, wawancara, pengumuman akhir Agustus 2027."
+                }
+            ],
+            "dates": {
+                "opening_date": "2027-02-01",
+                "closing_date": "2027-04-28"
+            },
+            "qc": "Sumber resmi siklus ini (intake 2028). Nominal dana tidak dipublikasikan, hanya komponennya. IPK/skor yang dipasang untuk kategori umum dan PNS; kelompok ETG (Equity Target Groups) lebih rendah, PhD non-targeted IELTS 6,5. Duolingo tidak diterima. Tidak boleh pernah menerima AAS jangka panjang dalam 4 tahun terakhir, bukan anggota militer aktif. Bulan buka Februari (intake 2028); intake 2027 juga dibuka Februari 2026 menurut petunjuk awal (belum dicek di arsip resmi). QC 5 fakta (IPK 3,0; komponen CLE; tutup 28 Apr 2027 11.00 WIB; akta kelahiran wajib; wawancara) cocok dengan sumber."
+        },
+        {
+            "slug": "gks-graduate-master",
+            "names": [
+                "Global Korea Scholarship (GKS) for Graduate Degrees",
+                "Global Korea Scholarship for Graduate Degrees",
+                "Global Korea Scholarship",
+                "Global Korea Scholarship (GKS)",
+                "Beasiswa Global Korea Scholarship",
+                "Beasiswa Global Korea Scholarship (GKS)",
+                "GKS",
+                "Beasiswa GKS",
+                "GKS Graduate",
+                "GKS-G",
+                "Global Korea Scholarship Graduate",
+                "Korean Government Scholarship Program",
+                "KGSP",
+                "Beasiswa KGSP",
+                "Beasiswa Pemerintah Korea",
+                "Beasiswa Pemerintah Korea Selatan",
+                "Beasiswa GKS S2",
+                "GKS S2",
+                "Global Korea Scholarship S2",
+                "Beasiswa GKS Master",
+                "Beasiswa GKS Magister"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "sedang",
+            "create": {
+                "name": "Global Korea Scholarship (GKS) for Graduate Degrees",
+                "location": "Korea Selatan",
+                "link": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1"
+            },
+            "distinct": [
+                "Undergraduate",
+                "Sarjana",
+                "Japan",
+                "Jepang",
+                "Exchange",
+                "Pertukaran",
+                "KAIST",
+                "Postdoc",
+                "Post-Doc",
+                "Research Program",
+                "ADB",
+                "World Bank",
+                "UNHCR",
+                "Fellowship",
+                "Short-Term",
+                "Short Term"
+            ],
+            "fields": {
+                "institution": "NIIED, Pemerintah Korea Selatan",
+                "link": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                "minimum_value": 2.64,
+                "maximum_age": 39,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Tiket, tuition maks KRW 5 juta/semester, kursus bahasa Korea 1 tahun, tunjangan KRW 16,56 juta/tahun.",
+                "key_benefits": [
+                    "Tiket pesawat kelas ekonomi (biaya nyata)",
+                    "Tuition maksimal KRW 5 juta per semester",
+                    "Kursus bahasa Korea 1 tahun (KRW 5,2 juta)",
+                    "Tunjangan bulanan KRW 16.560.000 per tahun saat kuliah"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "rekomendasi"
+                ],
+                "usual_open_month": 2,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per tahun selama program",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tiket pesawat",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "KRW",
+                        "note": "Kelas ekonomi, sesuai biaya nyata.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tuition (maksimal)",
+                        "amount": 5000000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "KRW",
+                        "note": "Biaya masuk ditanggung kampus.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Kursus bahasa Korea",
+                        "amount": 5200000,
+                        "amount_max": null,
+                        "unit": "total",
+                        "currency": "KRW",
+                        "note": "Empat kuartal (1 tahun); dibebaskan bila TOPIK level 5-6.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan bulanan (program gelar)",
+                        "amount": 16560000,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "KRW",
+                        "note": "Sekitar KRW 1,38 juta per bulan; saat kursus bahasa KRW 14.400.000 per tahun. Tergantung anggaran.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online jalur Kedutaan di Study in Korea",
+                    "needs": "Pilih maksimal 3 kampus (minimal satu kampus Tipe B), isi formulir di sistem, dan unggah dokumen. Jalur kampus (University Track): daftar ke satu kampus dan satu jurusan, tenggat diatur tiap kampus. Kuota Indonesia 2026: 33 lewat Kedutaan, 71 lewat kampus.",
+                    "example": null,
+                    "timing": "2026: 12-25 Feb (KST). Panduan 2027 belum terbit, biasanya Februari",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis Personal Statement dan Study Plan",
+                    "needs": "Form 2 dan Form 3 GKS, diisi di sistem.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi tahap 1 oleh Kedutaan (berkas dan wawancara)",
+                    "needs": "Panitia menilai berkas dan kompetensimu lewat pemeriksaan dokumen dan wawancara. Yang lolos mengirim berkas asli.",
+                    "example": null,
+                    "timing": "2026: hasil 17 Mar (KST)",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi tahap 2 oleh NIIED",
+                    "needs": "Seleksi berkas, tanpa wawancara.",
+                    "example": null,
+                    "timing": "2026: awal Mei",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi tahap 3 oleh kampus",
+                    "needs": "Dinilai 3 kampus pilihanmu; yang lolos memilih satu kampus di Study in Korea.",
+                    "example": null,
+                    "timing": "2026: hasil sampai 6 Jun; pilih kampus sampai 12 Jun",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman akhir GKS",
+                    "needs": "Mulai dengan kursus bahasa Korea 1 tahun, lalu kuliah S2 2 tahun.",
+                    "example": null,
+                    "timing": "2026: akhir Juni",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Form 1 Application Form",
+                    "detail": "Diisi di sistem Study in Korea; yang lolos tahap 1 mencetak dan menandatanganinya.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 1) Application Form"
+                },
+                {
+                    "name": "Form 2 Personal Statement",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 2) Personal Statement"
+                },
+                {
+                    "name": "Form 3 Study Plan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 3) Study Plan"
+                },
+                {
+                    "name": "Form 5 surat rekomendasi (satu)",
+                    "detail": "Pindaian diunggah; yang lolos tahap 1 menyerahkan aslinya.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 5) ONE Letter of Recommendation"
+                },
+                {
+                    "name": "Form 8 GKS Applicant Agreement",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 8) GKS Applicant Agreement"
+                },
+                {
+                    "name": "Form 9 Personal Medical Assessment",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 9) Personal Medical Assessment"
+                },
+                {
+                    "name": "Form 10 persetujuan penggunaan data pribadi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 10) Consent to Collect and Use Personal Information"
+                },
+                {
+                    "name": "Bukti kewarganegaraan dan hubungan keluarga (kamu + orang tua)",
+                    "detail": "Mis. akta lahir/KK; wajib apostille.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Applicant's/Parent(s)' Proof of Citizenship and family relationship Document"
+                },
+                {
+                    "name": "Ijazah S1 (apostille)",
+                    "detail": "Dokumen ijazah dan transkrip wajib apostille atau legalisasi konsuler.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Bachelor's Graduation Certificate (or Diploma)"
+                },
+                {
+                    "name": "Transkrip S1 (apostille)",
+                    "detail": "IPK minimal 2,64/4,0 (atau nilai 80%, atau 20% teratas).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Bachelor's Degree Transcript"
+                },
+                {
+                    "name": "Skor TOPIK atau tes bahasa Inggris (opsional)",
+                    "detail": "Menambah nilai: TOPIK level 3+ dapat poin tambahan 10%.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Score report of valid TOPIK/TOPIK IBT (Original) or English Proficiency Test (copy)"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Study in Korea: 2026 GKS for Graduate Degrees (pengumuman + panduan)",
+                    "url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "note": "Panduan NIIED 2026 (terbit 2 Feb 2026, revisi 20 Feb): syarat, berkas, dana, kuota, jadwal."
+                },
+                {
+                    "label": "Study in Korea: GKS",
+                    "url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                    "note": "Ringkasan program: panduan terbit Februari, pendaftaran Feb-Mar, hasil Juni."
+                }
+            ],
+            "dates": null,
+            "qc": "Data siklus 2026 (panduan GKS-G NIIED 2026); panduan 2027 belum terbit, jadi tanpa tanggal. Usia di bawah 40 (lahir setelah 1 Sep 1986; dosen negara ODA di bawah 45). Nilai: 80% atau 20% teratas atau 2,64/4,0. Tidak ada skor bahasa minimum; TOPIK 3+ +10%, keturunan veteran Perang Korea +10%, sains/teknik +5%. Lulusan SMA/kampus Korea dan mantan penerima beasiswa pemerintah Korea tidak boleh daftar. Mundur dalam 3 bulan = kembalikan semua dana. Kuota Indonesia 2026 di stage, bukan estimated_quota (S2 dan S3 berbagi kuota). QC 5 fakta (umur <40; tuition maks KRW 5 juta/semester; 12-25 Feb 2026 KST; satu surat rekomendasi; NIIED tanpa wawancara) cocok dengan panduan."
+        },
+        {
+            "slug": "gks-graduate-doktor",
+            "names": [
+                "Global Korea Scholarship (GKS) for Graduate Degrees",
+                "Global Korea Scholarship for Graduate Degrees",
+                "Global Korea Scholarship",
+                "Global Korea Scholarship (GKS)",
+                "Beasiswa Global Korea Scholarship",
+                "Beasiswa Global Korea Scholarship (GKS)",
+                "GKS",
+                "Beasiswa GKS",
+                "GKS Graduate",
+                "GKS-G",
+                "Global Korea Scholarship Graduate",
+                "Korean Government Scholarship Program",
+                "KGSP",
+                "Beasiswa KGSP",
+                "Beasiswa Pemerintah Korea",
+                "Beasiswa Pemerintah Korea Selatan",
+                "Beasiswa GKS S3",
+                "GKS S3",
+                "Global Korea Scholarship S3",
+                "Beasiswa GKS Doktor"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "sedang",
+            "create": {
+                "name": "Global Korea Scholarship (GKS) for Graduate Degrees",
+                "location": "Korea Selatan",
+                "link": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1"
+            },
+            "distinct": [
+                "Undergraduate",
+                "Sarjana",
+                "Japan",
+                "Jepang",
+                "Exchange",
+                "Pertukaran",
+                "KAIST",
+                "Postdoc",
+                "Post-Doc",
+                "Research Program",
+                "ADB",
+                "World Bank",
+                "UNHCR",
+                "Fellowship",
+                "Short-Term",
+                "Short Term"
+            ],
+            "fields": {
+                "institution": "NIIED, Pemerintah Korea Selatan",
+                "link": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                "minimum_value": 2.64,
+                "maximum_age": 39,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Tiket, tuition maks KRW 5 juta/semester, kursus bahasa Korea 1 tahun, tunjangan KRW 16,56 juta/tahun.",
+                "key_benefits": [
+                    "Tiket pesawat kelas ekonomi (biaya nyata)",
+                    "Tuition maksimal KRW 5 juta per semester",
+                    "Kursus bahasa Korea 1 tahun (KRW 5,2 juta)",
+                    "Tunjangan bulanan KRW 16.560.000 per tahun saat kuliah"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "rekomendasi"
+                ],
+                "usual_open_month": 2,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per tahun selama program",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tiket pesawat",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "KRW",
+                        "note": "Kelas ekonomi, sesuai biaya nyata.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tuition (maksimal)",
+                        "amount": 5000000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "KRW",
+                        "note": "Biaya masuk ditanggung kampus.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Kursus bahasa Korea",
+                        "amount": 5200000,
+                        "amount_max": null,
+                        "unit": "total",
+                        "currency": "KRW",
+                        "note": "Empat kuartal (1 tahun); dibebaskan bila TOPIK level 5-6.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan bulanan (program gelar)",
+                        "amount": 16560000,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "KRW",
+                        "note": "Sekitar KRW 1,38 juta per bulan; saat kursus bahasa KRW 14.400.000 per tahun. Tergantung anggaran.",
+                        "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online jalur Kedutaan di Study in Korea",
+                    "needs": "Pilih maksimal 3 kampus (minimal satu kampus Tipe B), isi formulir di sistem, dan unggah dokumen. Jalur kampus (University Track): daftar ke satu kampus dan satu jurusan, tenggat diatur tiap kampus. Kuota Indonesia 2026: 33 lewat Kedutaan, 71 lewat kampus.",
+                    "example": null,
+                    "timing": "2026: 12-25 Feb (KST). Panduan 2027 belum terbit, biasanya Februari",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis Personal Statement dan Study Plan",
+                    "needs": "Form 2 dan Form 3 GKS, diisi di sistem.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi tahap 1 oleh Kedutaan (berkas dan wawancara)",
+                    "needs": "Panitia menilai berkas dan kompetensimu lewat pemeriksaan dokumen dan wawancara. Yang lolos mengirim berkas asli.",
+                    "example": null,
+                    "timing": "2026: hasil 17 Mar (KST)",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi tahap 2 oleh NIIED",
+                    "needs": "Seleksi berkas, tanpa wawancara.",
+                    "example": null,
+                    "timing": "2026: awal Mei",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi tahap 3 oleh kampus",
+                    "needs": "Dinilai 3 kampus pilihanmu; yang lolos memilih satu kampus di Study in Korea.",
+                    "example": null,
+                    "timing": "2026: hasil sampai 6 Jun; pilih kampus sampai 12 Jun",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman akhir GKS",
+                    "needs": "Mulai dengan kursus bahasa Korea 1 tahun, lalu kuliah S3 3 tahun.",
+                    "example": null,
+                    "timing": "2026: akhir Juni",
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Form 1 Application Form",
+                    "detail": "Diisi di sistem Study in Korea; yang lolos tahap 1 mencetak dan menandatanganinya.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 1) Application Form"
+                },
+                {
+                    "name": "Form 2 Personal Statement",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 2) Personal Statement"
+                },
+                {
+                    "name": "Form 3 Study Plan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 3) Study Plan"
+                },
+                {
+                    "name": "Form 5 surat rekomendasi (satu)",
+                    "detail": "Pindaian diunggah; yang lolos tahap 1 menyerahkan aslinya.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 5) ONE Letter of Recommendation"
+                },
+                {
+                    "name": "Form 8 GKS Applicant Agreement",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 8) GKS Applicant Agreement"
+                },
+                {
+                    "name": "Form 9 Personal Medical Assessment",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 9) Personal Medical Assessment"
+                },
+                {
+                    "name": "Form 10 persetujuan penggunaan data pribadi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "(Form 10) Consent to Collect and Use Personal Information"
+                },
+                {
+                    "name": "Bukti kewarganegaraan dan hubungan keluarga (kamu + orang tua)",
+                    "detail": "Mis. akta lahir/KK; wajib apostille.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Applicant's/Parent(s)' Proof of Citizenship and family relationship Document"
+                },
+                {
+                    "name": "Ijazah S1 (apostille)",
+                    "detail": "Dokumen ijazah dan transkrip wajib apostille atau legalisasi konsuler.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Bachelor's Graduation Certificate (or Diploma)"
+                },
+                {
+                    "name": "Transkrip S1 (apostille)",
+                    "detail": "Wajib apostille atau legalisasi konsuler.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Bachelor's Degree Transcript"
+                },
+                {
+                    "name": "Ijazah S2 (apostille)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Master's Graduation Certificate (or Diploma)"
+                },
+                {
+                    "name": "Transkrip S2 (apostille)",
+                    "detail": "IPK S2 minimal 2,64/4,0 (atau nilai 80%, atau 20% teratas).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Master's Degree Transcript"
+                },
+                {
+                    "name": "Skor TOPIK atau tes bahasa Inggris (opsional)",
+                    "detail": "Menambah nilai: TOPIK level 3+ dapat poin tambahan 10%.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "source_quote": "Score report of valid TOPIK/TOPIK IBT (Original) or English Proficiency Test (copy)"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Study in Korea: 2026 GKS for Graduate Degrees (pengumuman + panduan)",
+                    "url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420",
+                    "note": "Panduan NIIED 2026 (terbit 2 Feb 2026, revisi 20 Feb): syarat, berkas, dana, kuota, jadwal."
+                },
+                {
+                    "label": "Study in Korea: GKS",
+                    "url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1",
+                    "note": "Ringkasan program: panduan terbit Februari, pendaftaran Feb-Mar, hasil Juni."
+                }
+            ],
+            "dates": null,
+            "qc": "Data siklus 2026 (panduan GKS-G NIIED 2026); panduan 2027 belum terbit, jadi tanpa tanggal. Usia di bawah 40 (lahir setelah 1 Sep 1986; dosen negara ODA di bawah 45). Nilai: 80% atau 20% teratas atau 2,64/4,0. Tidak ada skor bahasa minimum; TOPIK 3+ +10%, keturunan veteran Perang Korea +10%, sains/teknik +5%. Lulusan SMA/kampus Korea dan mantan penerima beasiswa pemerintah Korea tidak boleh daftar. Mundur dalam 3 bulan = kembalikan semua dana. Kuota Indonesia 2026 di stage, bukan estimated_quota (S2 dan S3 berbagi kuota). QC 5 fakta (umur <40; tuition maks KRW 5 juta/semester; 12-25 Feb 2026 KST; satu surat rekomendasi; NIIED tanpa wawancara) cocok dengan panduan."
+        },
+        {
+            "slug": "kip-kuliah",
+            "names": [
+                "KIP Kuliah",
+                "KIP-Kuliah",
+                "Kartu Indonesia Pintar Kuliah",
+                "KIP Kuliah Merdeka",
+                "Beasiswa KIP Kuliah",
+                "Beasiswa KIP-Kuliah",
+                "Bantuan KIP Kuliah",
+                "Program KIP Kuliah",
+                "Beasiswa Kartu Indonesia Pintar Kuliah",
+                "Kartu Indonesia Pintar (KIP) Kuliah",
+                "KIP Kuliah 2026",
+                "KIP Kuliah 2027"
+            ],
+            "exact_names": [
+                "KIP-K",
+                "KIP K",
+                "Beasiswa KIP-K",
+                "Beasiswa KIP K"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "only_levels": true,
+            "confidence": "sedang",
+            "create": {
+                "name": "KIP Kuliah",
+                "location": "Indonesia",
+                "link": "https://kip-kuliah.kemdiktisaintek.go.id/"
+            },
+            "distinct": [
+                "Program Indonesia Pintar",
+                "PIP"
+            ],
+            "related": [
+                "Bidikmisi"
+            ],
+            "fields": {
+                "institution": "Kemdiktisaintek",
+                "link": "https://kip-kuliah.kemdiktisaintek.go.id/",
+                "school_grades": [
+                    12
+                ],
+                "max_graduate_years": 2,
+                "sktm_require": false,
+                "requires_essay": false,
+                "requires_interview": false,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Bebas biaya pendaftaran dan biaya kuliah + biaya hidup Rp800 ribu-1,4 juta/bulan sesuai wilayah.",
+                "key_benefits": [
+                    "Pendaftaran KIP Kuliah gratis",
+                    "Bebas biaya pendidikan yang dibayarkan ke kampus",
+                    "Biaya hidup Rp800.000-1.400.000 per bulan, sesuai wilayah"
+                ],
+                "requirement_tags": [
+                    "sktm"
+                ],
+                "usual_open_month": 2,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama kuliah",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Dibayarkan langsung ke kampus.",
+                        "source_url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya hidup",
+                        "amount": 800000,
+                        "amount_max": 1400000,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Disesuaikan dengan biaya hidup di tiap wilayah.",
+                        "source_url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar akun KIP Kuliah dan lengkapi data",
+                    "needs": "Daftar di kip-kuliah.kemdiktisaintek.go.id dengan NISN, NPSN, dan NIK yang valid di Dapodik serta email aktif. Lengkapi data ekonomi keluarga dan unggah buktinya (KIP, desil DTSEN, panti, atau SKTM).",
+                    "example": null,
+                    "timing": "2026: akun 3 Feb-1 Nov. Jadwal 2027 belum terbit",
+                    "source_url": "https://kip-kuliah.kemdiktisaintek.go.id/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Pilih jalur seleksi di Menu Seleksi SIM KIP Kuliah",
+                    "needs": "SNBP, UTBK-SNBT, Mandiri PTN, atau Mandiri PTS. Pilih jalurnya sebelum tenggat tiap jalur.",
+                    "example": null,
+                    "timing": "2026: SNBP 10-18 Feb, UTBK-SNBT 25 Mar-7 Apr, Mandiri 15 Jun-1 Nov",
+                    "source_url": "https://kip-kuliah.kemdiktisaintek.go.id/",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Ikut seleksi masuk kampus (SNBP, UTBK-SNBT, atau Mandiri)",
+                    "needs": "KIP Kuliah hanya untuk yang lulus seleksi dan diterima di prodi akreditasi A/Unggul atau B/Baik Sekali (C/Baik dengan pertimbangan tertentu).",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Daftar ulang, verifikasi kampus, dan pengumuman penerima",
+                    "needs": "Setelah lulus seleksi, daftar ulang di kampus. Pendaftar KIP Kuliah yang sesuai prosedur bebas biaya daftar ulang, lalu kampus memverifikasi kelayakanmu.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Bukti keterbatasan ekonomi",
+                    "detail": "Salah satu: KIP, terdata DTSEN maksimal desil 4, dari panti sosial/asuhan, atau SKTM bila penghasilan orang tua di bawah UMP.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan",
+                    "source_quote": "memiliki potensi akademik baik tetapi memiliki keterbatasan ekonomi yang didukung bukti dokumen yang sah;"
+                },
+                {
+                    "name": "SKTM (bila tidak punya KIP, DTSEN, atau dari panti)",
+                    "detail": "Untuk pendaftar dengan penghasilan kotor gabungan orang tua/wali di bawah UMP.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan",
+                    "source_quote": "Calon penerima pada kriteria ini wajib mengunggah Surat Keterangan Tidak Mampu (SKTM)."
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "KIP Kuliah: beranda dan jadwal 2026",
+                    "url": "https://kip-kuliah.kemdiktisaintek.go.id/",
+                    "note": "Jadwal akun, SNBP, UTBK-SNBT, Mandiri 2026; data NISN/NPSN/NIK."
+                },
+                {
+                    "label": "KIP Kuliah: panduan dan FAQ",
+                    "url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan",
+                    "note": "Syarat 2026, bukti ekonomi, manfaat, pengumuman."
+                }
+            ],
+            "dates": null,
+            "qc": "Data siklus 2026 dari laman resmi; jadwal 2027 belum terbit (akun 2026 dibuka 3 Feb) -> usual_open_month 2. Bantuan biaya pendidikan untuk siswa kurang mampu, bukan beasiswa prestasi; mahasiswa aktif tidak bisa daftar; penerima tidak boleh daftar lagi atau pindah prodi. SKTM hanya wajib untuk kriteria penghasilan di bawah UMP, jadi sktm_require false. Bidikmisi (nama lama) = related. QC 5 fakta (lulusan tahun berjalan/2 tahun sebelumnya; Rp800.000-1.400.000/bulan; akun 3 Feb-1 Nov 2026; SKTM untuk kriteria UMP; akreditasi A/B) cocok dengan laman resmi."
+        },
+        {
+            "slug": "kse",
+            "names": [
+                "Beasiswa Karya Salemba Empat (KSE)",
+                "Beasiswa Karya Salemba Empat",
+                "Beasiswa KSE",
+                "Karya Salemba Empat",
+                "KSE",
+                "Beasiswa Reguler KSE",
+                "Beasiswa KSE Reguler",
+                "Yayasan Karya Salemba Empat",
+                "Beasiswa Yayasan Karya Salemba Empat",
+                "Beasiswa Karya Salemba Empat KSE"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "create": {
+                "name": "Beasiswa Karya Salemba Empat (KSE)",
+                "location": "Indonesia",
+                "link": "https://kse.or.id/beasiswa/"
+            },
+            "distinct": [
+                "Unggulan"
+            ],
+            "fields": {
+                "institution": "Yayasan Karya Salemba Empat",
+                "link": "https://kse.or.id/beasiswa/",
+                "min_semester": 2,
+                "requires_essay": false,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": "tunjangan",
+                "funding_summary": "Tunjangan biaya hidup bulanan + pelatihan, kamp kepemimpinan, dan jaringan alumni KSE.",
+                "key_benefits": [
+                    "Tunjangan biaya hidup bulanan",
+                    "Pelatihan, kamp kepemimpinan, dan workshop",
+                    "Jaringan alumni dan mitra KSE"
+                ],
+                "requirement_tags": [
+                    "wawancara",
+                    "rekomendasi"
+                ],
+                "scope": "dalam_negeri",
+                "campuses": [
+                    "Institut Pertanian Bogor",
+                    "Institut Teknologi Bandung",
+                    "Institut Teknologi Sepuluh Nopember",
+                    "Politeknik Negeri Lampung",
+                    "Politeknik Negeri Sriwijaya",
+                    "Universitas Airlangga",
+                    "Universitas Andalas",
+                    "Universitas Brawijaya",
+                    "Universitas Cenderawasih",
+                    "Universitas Diponegoro",
+                    "Universitas Gadjah Mada",
+                    "Universitas Hasanuddin",
+                    "Universitas Indonesia",
+                    "Universitas Islam Negeri Sumatera Utara",
+                    "Universitas Islam Negeri Syarif Hidayatullah",
+                    "Universitas Jambi",
+                    "Universitas Lambung Mangkurat",
+                    "Universitas Lampung",
+                    "Universitas Mulawarman",
+                    "Universitas Negeri Jakarta",
+                    "Universitas Negeri Medan",
+                    "Universitas Nusa Cendana",
+                    "Universitas Padjadjaran",
+                    "Universitas Palangka Raya",
+                    "Universitas Pattimura",
+                    "Universitas Pendidikan Indonesia",
+                    "Universitas Riau",
+                    "Universitas Sam Ratulangi",
+                    "Universitas Sebelas Maret",
+                    "Universitas Sriwijaya",
+                    "Universitas Sultan Ageng Tirtayasa",
+                    "Universitas Sumatera Utara",
+                    "Universitas Syiah Kuala",
+                    "Universitas Tadulako",
+                    "Universitas Udayana"
+                ]
+            },
+            "funding": {
+                "basis": "per bulan selama periode beasiswa",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan biaya hidup bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Nominal tidak dipublikasikan di situs resmi.",
+                        "source_url": "https://kse.or.id/beasiswa/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Registrasi online dan lengkapi data",
+                    "needs": "Buat akun dan lengkapi data dirimu dengan akurat. Minta rekomendasi beasiswa dari fakultas/kampusmu.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://kse.or.id/beasiswa/",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": "KSE memeriksa kelengkapan dokumen dan kriteria akademik serta administrasi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://kse.or.id/beasiswa/",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara dan verifikasi",
+                    "needs": "Diwawancarai alumni atau paguyuban KSE untuk menilai potensi dan motivasi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://kse.or.id/beasiswa/",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Validasi universitas",
+                    "needs": "KSE mengecek status akademikmu ke kampus dan memastikan kamu tidak menerima beasiswa ganda.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://kse.or.id/beasiswa/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman akhir dan pembekalan",
+                    "needs": "Diumumkan di situs resmi KSE, lalu diundang ke sesi pembekalan.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://kse.or.id/beasiswa/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Rekomendasi beasiswa dari fakultas/kampus",
+                    "detail": "Syarat lain: belum menikah dan bersedia aktif di program pengembangan diri KSE.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://kse.or.id/beasiswa/",
+                    "source_quote": "Mendapatkan Rekomendasi Beasiswa dari Fakultas/Kampus, belum menikah, dan bersedia aktif mengikuti program pengembangan diri KSE, seperti pelatihan, pengabdian, dll."
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "KSE: Beasiswa (Reguler dan Unggulan)",
+                    "url": "https://kse.or.id/beasiswa/",
+                    "note": "Syarat Beasiswa Reguler, manfaat, dan proses pendaftaran."
+                },
+                {
+                    "label": "KSE: Mitra Universitas",
+                    "url": "https://kse.or.id/",
+                    "note": "35 kampus mitra."
+                }
+            ],
+            "dates": null,
+            "qc": "Situs resmi kse.or.id (Beasiswa Reguler). Untuk mahasiswa S1 aktif minimal semester 2, diprioritaskan keluarga prasejahtera; \"tidak untuk S2, S3, atau Diploma (D3)\" (D4 tidak disebut; dua mitra politeknik), jadi hanya S1. Kampus mitra 35 dari halaman Mitra Universitas; situs tidak menulis \"hanya kampus mitra\", jadi kampus lain hanya peringatan. Jadwal dan nominal tunjangan tidak ada di situs resmi -> tanpa bulan buka dan tanpa angka. Beasiswa Unggulan KSE (semester 7-8, IPK 3,50, bantuan sekali) program terpisah. QC 5 fakta (min. semester 2; tunjangan bulanan; rekomendasi fakultas; wawancara alumni/paguyuban; validasi universitas) cocok; tanggal tidak tersedia."
+        },
+        {
+            "slug": "kaist-undergraduate",
+            "names": [
+                "KAIST Undergraduate Scholarship",
+                "KAIST Scholarship",
+                "Beasiswa KAIST",
+                "KAIST International Undergraduate Scholarship",
+                "Beasiswa S1 KAIST",
+                "Beasiswa KAIST Korea",
+                "Beasiswa KAIST Korea Selatan",
+                "KAIST International Undergraduate Admission"
+            ],
+            "levels": [
+                "SMA"
+            ],
+            "only_levels": true,
+            "confidence": "tinggi",
+            "create": {
+                "name": "KAIST Undergraduate Scholarship",
+                "location": "Korea Selatan",
+                "link": "https://admission.kaist.ac.kr/intl-undergraduate/"
+            },
+            "distinct": [
+                "Graduate",
+                "Master",
+                "Masters",
+                "PhD",
+                "Doctoral",
+                "Global Korea",
+                "GKS",
+                "Exchange"
+            ],
+            "fields": {
+                "institution": "KAIST (Korea Advanced Institute of Science and Technology)",
+                "link": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": true,
+                "funding_type": "parsial",
+                "funding_summary": "Bebas tuition 8 semester + KRW 350.000/bulan + asuransi kesehatan. Otomatis bila diterima.",
+                "key_benefits": [
+                    "Bebas tuition 8 semester",
+                    "Biaya hidup KRW 350.000 per bulan",
+                    "Asuransi kesehatan nasional (NHI)",
+                    "Tanpa pendaftaran terpisah: otomatis untuk yang diterima"
+                ],
+                "requirement_tags": [
+                    "sat",
+                    "toefl_ibt",
+                    "ielts",
+                    "toeic",
+                    "esai"
+                ],
+                "scope": "luar_negeri",
+                "study_fields": [
+                    "sains",
+                    "teknologi",
+                    "teknik"
+                ]
+            },
+            "funding": {
+                "basis": "per semester selama 4 tahun",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Tuition",
+                        "amount": 3433000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "KRW",
+                        "note": "Dibebaskan penuh selama 8 semester.",
+                        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/coa",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya hidup",
+                        "amount": 350000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "KRW",
+                        "note": "Sisa biaya hidup (asrama, makan) sekitar KRW 280 ribu per bulan menurut perkiraan KAIST.",
+                        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/coa",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan (NHI)",
+                        "amount": 76390,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "KRW",
+                        "note": null,
+                        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/coa",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di portal admisi KAIST dan bayar biaya pendaftaran",
+                    "needs": "Isi aplikasi di univapply.kaist.ac.kr/interapply dan centang \"KAIST scholarship\" di bagian Statement of Financial Resources. Biaya pendaftaran USD 80 (pembebasan hanya untuk negara LDC). Setelah membayar, email permintaan rekomendasi terkirim ke perekomendasimu. Kirim paling lambat seminggu sebelum tenggat.",
+                    "example": null,
+                    "timing": "Jalur Reguler: 10 Nov 2026-14 Jan 2027, 18.00 KST",
+                    "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis esai di formulir aplikasi",
+                    "needs": "Jawab pertanyaan esai di formulir online KAIST.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Siapkan skor tes standar (SAT/IB/A-Level) dan bahasa Inggris",
+                    "needs": "Skor bahasa yang disarankan: TOEFL iBT 83 (4,5 untuk tes sejak 21 Jan 2026), IELTS 6,5, TOEIC 720, TEPS 326. TOEFL ITP, Duolingo, dan tes versi rumah tidak diterima. Jalur Reguler: tes sejak 4 Feb 2025. Ujian nasional kelulusan juga bisa jadi skor tes standar, dengan ringkasan 1 halaman.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Surat rekomendasi (opsional, sangat dianjurkan)",
+                    "needs": "Maksimal dua, dikirim langsung oleh perekomendasi lewat portal KAIST.",
+                    "example": null,
+                    "timing": "Tenggat 21 Jan 2027, 18.00 KST",
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara online (bila diminta)",
+                    "needs": "Hanya pendaftar yang dihubungi lewat email.",
+                    "example": null,
+                    "timing": "3 Mar 2027",
+                    "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil admisi",
+                    "needs": "Yang diterima otomatis mendapat KAIST Scholarship. Kuliah mulai Fall 2027 (akhir Agustus).",
+                    "example": null,
+                    "timing": "25 Mar 2027, 10.00 KST",
+                    "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi online",
+                    "detail": "Termasuk esai.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "source_quote": "Application Form"
+                },
+                {
+                    "name": "Transkrip SMA (dan kuliah, bila ada)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "source_quote": "High School and University Transcripts"
+                },
+                {
+                    "name": "Paspor atau KTP",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "source_quote": "Copy of Passport or National ID"
+                },
+                {
+                    "name": "Skor tes standar (SAT/ACT/AP/IB/A-Level atau ujian nasional)",
+                    "detail": "Ujian nasional kelulusan/masuk kampus juga diterima, dengan ringkasan 1 halaman.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "source_quote": "Standardized Test Score Reports"
+                },
+                {
+                    "name": "Skor TOEFL iBT, IELTS, TOEIC, atau TEPS",
+                    "detail": "Disarankan iBT 83/4,5, IELTS 6,5, TOEIC 720, TEPS 326. Bukan ITP, Duolingo, atau tes versi rumah.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "source_quote": "English Proficiency Test (EPT) Score Reports"
+                },
+                {
+                    "name": "Surat rekomendasi (maks 2)",
+                    "detail": "Opsional, sangat dianjurkan; dari guru/wali kelas/konselor.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "source_quote": "Letters of Recommendation*(Highly recommended, Up to Two)"
+                },
+                {
+                    "name": "Penghargaan dan sertifikat",
+                    "detail": "Opsional.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "source_quote": "Honors and Awards"
+                }
+            ],
+            "files": [
+                {
+                    "title": "KAIST Admissions Guide for 2027 Admission (International Undergraduate)",
+                    "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "KAIST: Application Timeline",
+                    "url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+                    "note": "Jalur Reguler 10 Nov 2026-14 Jan 2027, hasil 25 Mar 2027."
+                },
+                {
+                    "label": "KAIST Admissions Guide 2027",
+                    "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+                    "note": "Syarat, berkas, skor bahasa, biaya pendaftaran."
+                },
+                {
+                    "label": "KAIST: KAIST Scholarship",
+                    "url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+                    "note": "Tuition 8 semester, KRW 350.000/bulan, otomatis bila diterima."
+                },
+                {
+                    "label": "KAIST: Cost of Attendance",
+                    "url": "https://admission.kaist.ac.kr/intl-undergraduate/support/coa",
+                    "note": "Tuition KRW 3.433.000/semester; perkiraan sisa biaya."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-11-10",
+                "closing_date": "2027-01-14"
+            },
+            "qc": "Sumber resmi siklus ini (admisi Fall 2027). Beasiswa otomatis untuk yang diterima, tanpa pendaftaran terpisah. Biaya pendaftaran USD 80 adalah biaya admisi kampus (bukan pungutan beasiswa). Untuk lulusan SMA (atau yang lulus paling lambat 31 Agu 2027), WNA tanpa kewarganegaraan Korea; mahasiswa yang sudah kuliah boleh daftar sebagai mahasiswa baru (bukan transfer), jadi school_grades sengaja tidak diisi. Skor bahasa hanya \"disarankan\", jadi language_minimums tidak diisi. Jalur Early (22 Sep-22 Okt 2026) sudah tutup. funding_type parsial: KAIST sendiri memperkirakan sisa biaya sekitar KRW 280 ribu/bulan. Harus menjaga IPK di atas 2,7/4,3 setelah tahun pertama. study_fields sains/teknologi/teknik karena KAIST kampus sains dan teknik (perlu dicek bila ada jurusan bisnis/humaniora S1). QC 5 fakta (tuition 8 semester; KRW 350.000/bulan; tutup 14 Jan 2027 18.00 KST; skor tes standar wajib; wawancara 3 Mar bila diminta) cocok."
         }
     ]
 }
