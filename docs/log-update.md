@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.27.2 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 3: 11 program baru dari sumber resmi (BIB Kemenag-LPDP Unggulan Keagamaan S2/S3, ADik, MEXT S1, Gates Cambridge S2/S3, Schwarzman Scholars, ADB-Japan Scholarship Program, VLIRUOS ICP Connect, Hong Kong PhD Fellowship Scheme, IsDB Merit Scholarship S3), lengkap dengan syarat, skor bahasa, tahapan, berkas berkutipan, dan dana
+  - Goal/Value: moat data; makin banyak program dalam dan luar negeri yang langkah Daftarnya benar
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
 ## V2.27.1 (2026-12-10)
 - [Insting Farhan] Gelombang 2 batch 2: 13 program baru dari sumber resmi (Chevening, GKS S1, Tanoto TELADAN, Djarum Beasiswa Plus, SI Scholarship Swedia, Erasmus Mundus, Eiffel S2/S3, Swiss Government Excellence S3, MEXT Research Student S2/S3, NL Scholarship, Malaysia International Scholarship S2/S3), lengkap dengan tahapan, berkas berkutipan, dana, dan jadwal
   - Goal/Value: moat data; pilihan luar negeri populer langsung punya langkah Daftar yang benar
