@@ -191,6 +191,7 @@ Route::middleware($under_construction_middleware)->group(function () {
             Route::post('game/arena/earn', [ArenaWalletController::class, 'earn'])->name('game.arena.earn');
             Route::post('game/arena/spend', [ArenaWalletController::class, 'spend'])->name('game.arena.spend');
             Route::post('game/arena/match', [ArenaWalletController::class, 'match'])->name('game.arena.match');
+            Route::get('game/arena/leaderboard', [ArenaWalletController::class, 'leaderboard'])->name('game.arena.leaderboard');
             // Save game per account (revisi 2026-12-10): heroes and skins follow the mentee, not the browser.
             Route::get('game/{game}/save', [GameSaveController::class, 'show'])->name('game.save.show');
             Route::post('game/{game}/save', [GameSaveController::class, 'store'])->name('game.save.store');

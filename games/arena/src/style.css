@@ -807,3 +807,11 @@ body.amove,body.amove canvas{cursor:crosshair!important}
   .rs-tip{font-size:calc(var(--s)*2);padding:3px 6px 3px 10px}
   #result .play{padding:calc(var(--s)*1) calc(var(--s)*6)}
 }
+/* Peringkat minggu ini (revisi 2026-12-10) */
+.lb-list{display:flex;flex-direction:column;gap:5px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:#0b1428;border:1px solid #2e4677;font-size:var(--f2,14px)}
+.lb-row i{font-style:normal;min-width:2.2em;text-align:center;color:#ffd76a;font-weight:800}
+.lb-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row span{color:#ffd76a;font-variant-numeric:tabular-nums}
+.lb-row.me{border-color:#ffd34a;box-shadow:0 0 8px rgba(255,211,74,.45)}
+.lb-row.sep{margin-top:6px}

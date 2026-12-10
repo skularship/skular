@@ -12,7 +12,7 @@
 
     @if ($locked)
         <div data-test="study-locked">
-            <x-premium.cloud-lock :title="__('Mode Pelajari soal tersedia untuk paket Pro')" :text="__('Pelajari semua soal dan pembahasan dengan Pro.')" :cta="__('Lihat paket Pro')">
+            <x-premium.cloud-lock type="info" :title="__('Mode Pelajari soal tersedia untuk paket Pro')" :text="__('Pelajari semua soal dan pembahasan dengan Pro.')" :cta="__('Lihat paket Pro')">
                 @include('livewire.tryout.partials.sample-review')
             </x-premium.cloud-lock>
         </div>

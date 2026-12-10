@@ -116,6 +116,7 @@
             <livewire:mentor.live-chat />
             {{-- Revisi 2026-12-06: Diamond top-up sheet, opens when a Diamond payment fails for lack of balance. --}}
             <livewire:wallet.top-up-sheet />
+            <livewire:premium.quick-checkout />
         @endauth
     </body>
 </html>

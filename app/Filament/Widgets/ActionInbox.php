@@ -6,10 +6,12 @@ use App\Contracts\SiteSettingServiceInterface;
 use App\Enums\ReportStatus;
 use App\Enums\SupportTicketStatus;
 use App\Filament\Resources\DiamondRedemptions\DiamondRedemptionResource;
+use App\Filament\Resources\ReferralPayouts\ReferralPayoutResource;
 use App\Filament\Resources\ScholarshipInfoReports\ScholarshipInfoReportResource;
 use App\Filament\Resources\SiteSettingChanges\SiteSettingChangeResource;
 use App\Filament\Resources\SupportTickets\SupportTicketResource;
 use App\Models\DiamondRedemption;
+use App\Models\ReferralPayout;
 use App\Models\ScholarshipInfoReport;
 use App\Models\SupportTicket;
 use Filament\Widgets\StatsOverviewWidget;
@@ -36,7 +38,8 @@ class ActionInbox extends StatsOverviewWidget
         return SiteSettingChangeResource::canViewAny()
             || ScholarshipInfoReportResource::canViewAny()
             || SupportTicketResource::canViewAny()
-            || DiamondRedemptionResource::canViewAny();
+            || DiamondRedemptionResource::canViewAny()
+            || ReferralPayoutResource::canViewAny();
     }
 
     /**
@@ -66,6 +69,11 @@ class ActionInbox extends StatsOverviewWidget
         if (DiamondRedemptionResource::canViewAny()) {
             $redemptions = DiamondRedemption::query()->where('status', DiamondRedemption::STATUS_PENDING)->count();
             $stats[] = $this->card('Tukar Diamond', $redemptions, 'Coaching dan event privat yang perlu dijadwalkan', 'heroicon-m-sparkles', DiamondRedemptionResource::getUrl('index'));
+        }
+
+        if (ReferralPayoutResource::canViewAny()) {
+            $payouts = ReferralPayout::query()->where('status', ReferralPayout::STATUS_PENDING)->count();
+            $stats[] = $this->card('Pencairan referral', $payouts, 'Komisi referral yang perlu ditransfer', 'heroicon-m-banknotes', ReferralPayoutResource::getUrl('index'));
         }
 
         return $stats;

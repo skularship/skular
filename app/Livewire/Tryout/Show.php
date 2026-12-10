@@ -4,8 +4,10 @@ namespace App\Livewire\Tryout;
 
 use App\Contracts\CoinServiceInterface;
 use App\Contracts\EntitlementServiceInterface;
+use App\Contracts\LeaderboardServiceInterface;
 use App\Contracts\TryoutAttemptServiceInterface;
 use App\Contracts\TryoutCatalogServiceInterface;
+use App\Contracts\TryoutResultServiceInterface;
 use App\Enums\TryoutMode;
 use App\Exceptions\TryoutNotAvailableException;
 use App\Models\Tryout;
@@ -121,6 +123,7 @@ class Show extends Component
             'can_buy_retake' => $catalog->canBuyRetake($user, $this->tryout),
             'retake_cost' => $catalog->retakePriceFor($user),
             'diamond_balance' => $coins->balance($user),
+            'leaderboard' => app(LeaderboardServiceInterface::class)->tryoutBoard($this->tryout, $user, app(TryoutResultServiceInterface::class)->canSeeResult($user)),
         ]);
     }
 

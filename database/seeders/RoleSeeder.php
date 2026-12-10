@@ -78,6 +78,8 @@ class RoleSeeder extends Seeder
             'ShopStock' => self::WRITE,
             'StepVideo' => self::WRITE,
             'DiamondRedemption' => self::REVIEW,
+            // Revisi 2026-12-10: referral commission payouts (transfer by hand, then mark paid or rejected).
+            'ReferralPayout' => self::REVIEW,
             'Order' => self::READ,
             'Subscription' => self::WRITE,
             'PaymentEvent' => self::REVIEW,

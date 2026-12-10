@@ -941,6 +941,42 @@
     }
 }
 
+/* Papan peringkat (revisi 2026-12-10): the podium blocks rise from the floor (2, 3, then 1) and the crown pops. */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-podium__col {
+        animation: sk-podium-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+    }
+
+    .sk-podium__block {
+        transform-origin: 50% 100%;
+        animation: sk-podium-rise 0.65s cubic-bezier(0.3, 1.3, 0.5, 1) var(--d, 0s) both;
+    }
+
+    .sk-podium__crown {
+        animation: sk-podium-crown 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d, 0s) + 0.45s) both;
+    }
+}
+
+@keyframes sk-podium-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+    }
+}
+
+@keyframes sk-podium-rise {
+    from {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes sk-podium-crown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px) scale(0.3) rotate(-30deg);
+    }
+}
+
 /* Profiling ulang (revisi 2026-12-10): the arrows turn twice when the panel appears, like a fresh start. */
 .sk-redo-spin svg {
     animation: sk-redo-spin 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s 1 both;
@@ -4987,6 +5023,67 @@ html[data-lite] :is(.sk-cta-shine, .sk-diamond[data-gleam])::after {
     }
 }
 
+/* Kunci "Sistem" (revisi 2026-12-10 malam): lighter clouds, more of the sample structure shows. */
+.sk-prolock--system:not(.sk-prolock--compact) .sk-prolock__body {
+    padding-bottom: 14rem;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 12rem), rgb(0 0 0 / 0.45) calc(100% - 7rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 12rem), rgb(0 0 0 / 0.45) calc(100% - 7rem), transparent 100%);
+}
+
+.sk-prolock--system .sk-veil {
+    opacity: 0.88;
+}
+
+/* Kunci "Info": only the top teases; thick fog drifts over the rest so the key info never shows. */
+.sk-prolock--info .sk-prolock__body {
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 22%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.18) 62%, transparent 82%);
+    mask-image: linear-gradient(to bottom, black 0%, black 22%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.18) 62%, transparent 82%);
+}
+
+.sk-prolock--info .sk-veil {
+    height: 72%;
+    min-height: 15.5rem;
+}
+
+.sk-prolock__fog {
+    position: absolute;
+    inset: 22% 0 auto;
+    height: 46%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sk-prolock__fog > span {
+    position: absolute;
+    top: 10%;
+    width: 55%;
+    height: 80%;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), color-mix(in oklab, var(--color-brand-teal-soft) 70%, transparent) 60%, transparent);
+}
+
+.sk-prolock__fog > span:nth-child(1) { left: -10%; }
+.sk-prolock__fog > span:nth-child(2) { left: 25%; top: 25%; width: 50%; }
+.sk-prolock__fog > span:nth-child(3) { left: 58%; top: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-prolock__fog > span {
+        animation: sk-prolock-fog 9s ease-in-out infinite alternate;
+    }
+
+    .sk-prolock__fog > span:nth-child(2) { animation-duration: 11s; animation-delay: -3s; }
+    .sk-prolock__fog > span:nth-child(3) { animation-duration: 13s; animation-delay: -6s; }
+}
+
+html[data-lite] .sk-prolock__fog > span {
+    animation: none;
+}
+
+@keyframes sk-prolock-fog {
+    from { transform: translateX(-6%) scale(1); }
+    to { transform: translateX(6%) scale(1.06); }
+}
+
 @keyframes sk-prolock-float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-4px); }
@@ -5002,4 +5099,93 @@ html[data-lite] :is(.sk-cta-shine, .sk-diamond[data-gleam])::after {
 @keyframes sk-prolock-glint {
     0%, 60%, 100% { opacity: 0.3; }
     70% { opacity: 1; }
+}
+
+/* Harga dicoret (revisi 2026-12-10 malam): the strike line draws itself like the Toko discount, used in the
+   Pro checkout pop-up. */
+.sk-strike {
+    position: relative;
+    text-decoration: none;
+}
+
+.sk-strike::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: 52%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-coral);
+    transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-strike::after {
+        animation: sk-strike-draw 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    .sk-discount-chip {
+        animation: sk-stack-slot-pop 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+    }
+
+    .sk-discount-chip + .sk-discount-chip {
+        animation-delay: 0.12s;
+    }
+}
+
+@keyframes sk-strike-draw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* Daftar desktop (revisi 2026-12-10 malam, Farhan: "jangan flat, fun, cute, elegan, ringan"). Doodles float beside
+   the lane, a soft glow sits behind it, and nodes wiggle under a mouse. Transform/opacity only; off on phones,
+   lite devices and reduced motion. */
+@media (min-width: 64rem) {
+    .sk-lane::before {
+        content: '';
+        position: absolute;
+        inset: 40px -120px 0;
+        z-index: -1;
+        border-radius: 48px;
+        background:
+            radial-gradient(60% 30% at 20% 18%, color-mix(in oklab, var(--color-brand-amber) 16%, transparent), transparent 70%),
+            radial-gradient(50% 26% at 82% 46%, color-mix(in oklab, var(--color-brand-teal-light) 16%, transparent), transparent 70%),
+            radial-gradient(55% 24% at 26% 78%, color-mix(in oklab, var(--color-coral) 10%, transparent), transparent 70%);
+        pointer-events: none;
+    }
+}
+
+.sk-doodle {
+    opacity: 0.9;
+    filter: drop-shadow(0 6px 10px rgb(27 27 24 / 0.08));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-doodle {
+        animation: sk-doodle-float 5.4s ease-in-out var(--doodle-delay, 0s) infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .sk-lane-node:hover {
+            animation: sk-node-wiggle 0.5s ease-in-out;
+        }
+    }
+}
+
+html[data-lite] .sk-doodle {
+    animation: none;
+    filter: none;
+}
+
+@keyframes sk-doodle-float {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes sk-node-wiggle {
+    0%, 100% { transform: translateY(-2px) rotate(0); }
+    25% { transform: translateY(-3px) rotate(-6deg); }
+    60% { transform: translateY(-3px) rotate(5deg); }
 }

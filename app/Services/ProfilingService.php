@@ -183,12 +183,8 @@ class ProfilingService implements ProfilingServiceInterface
      */
     public static function clusterFor(StudyField $field): ?int
     {
-        $name = self::FIELD_CLUSTERS[$field->value] ?? null;
-
-        if ($name === null) {
-            return null;
-        }
-
+        // Every StudyField case has an entry (PHPStan checks the map against the enum).
+        $name = self::FIELD_CLUSTERS[$field->value];
         $id = Cluster::query()->where('name', $name)->where('is_active', true)->value('id');
 
         return $id === null ? null : (int) $id;

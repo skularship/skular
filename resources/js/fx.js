@@ -9,6 +9,7 @@
  *   logo, and shrinks back when it leaves (teleported to <body>, so nothing clips it). Touch: press and hold.
  * - `skHoldPreview`: press and hold a scholarship name (calendar) to see a small preview sheet; a tap still opens it.
  * - `skUnlock`: the padlock on a Pro feature that just opened; a tap breaks it and shows "Congrats" once per feature.
+ * - `window.skularShatter(el)`: the Toko discount "pecah kaca" shards over any element (Pro padlock, payment).
  * - `skThinking`: rotating slang lines for long waits.
  * - `skSendFiles`: the "Mengirim berkas" counter and one send SFX per flying file in the matching animation.
  * - `skBillboard`: the in-app notice board that slides through the notices on its own.
@@ -176,6 +177,75 @@ const unlockedKeys = () => {
         return [];
     }
 };
+
+/** Shard outlines shared with the Toko discount card (premium/index). @type {Array<object>} */
+const SHARDS = [
+    { clip: 'polygon(0 0, 34% 0, 26% 48%, 0 42%)', sx: '-64px', sy: '-42px', sz: '60px', rx: '35deg', ry: '-45deg', rz: '-24deg', d: '0ms' },
+    { clip: 'polygon(34% 0, 68% 0, 60% 44%, 26% 48%)', sx: '-6px', sy: '-58px', sz: '80px', rx: '48deg', ry: '18deg', rz: '14deg', d: '20ms' },
+    { clip: 'polygon(68% 0, 100% 0, 100% 46%, 60% 44%)', sx: '68px', sy: '-40px', sz: '65px', rx: '30deg', ry: '52deg', rz: '28deg', d: '35ms' },
+    { clip: 'polygon(0 42%, 26% 48%, 22% 100%, 0 100%)', sx: '-72px', sy: '46px', sz: '50px', rx: '-36deg', ry: '-40deg', rz: '-32deg', d: '15ms' },
+    { clip: 'polygon(26% 48%, 60% 44%, 66% 100%, 22% 100%)', sx: '4px', sy: '60px', sz: '75px', rx: '-44deg', ry: '12deg', rz: '-10deg', d: '40ms' },
+    { clip: 'polygon(60% 44%, 100% 46%, 100% 100%, 66% 100%)', sx: '76px', sy: '48px', sz: '58px', rx: '-32deg', ry: '44deg', rz: '26deg', d: '25ms' },
+];
+
+/**
+ * Break an element like the Toko discount card (revisi 2026-12-10 malam, Farhan: reuse the voucher animation for
+ * payments and Pro padlocks): six glassy shards fly off a fixed overlay at the element's place, with the shatter SFX
+ * and a small particle burst. Nothing happens under reduced motion or on lite devices.
+ *
+ * @param {Element|null} element
+ * @param {{ sfx?: boolean, radius?: string }} options
+ * @returns {void}
+ */
+const shatter = (element, options = {}) => {
+    if (! element || prefersReducedMotion() || document.documentElement.hasAttribute('data-lite')) {
+        return;
+    }
+
+    const rect = element.getBoundingClientRect();
+
+    if (rect.width === 0 || rect.height === 0) {
+        return;
+    }
+
+    const stage = document.createElement('div');
+    stage.className = 'sk-shatter-stage pointer-events-none';
+    stage.setAttribute('aria-hidden', 'true');
+    Object.assign(stage.style, { position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, zIndex: '120' });
+
+    const radius = options.radius ?? window.getComputedStyle(element).borderRadius;
+    const flash = document.createElement('div');
+    flash.className = 'sk-shatter-flash absolute inset-0 bg-white';
+    flash.style.borderRadius = radius;
+    stage.appendChild(flash);
+
+    SHARDS.forEach((shard) => {
+        const piece = document.createElement('span');
+        piece.className = 'sk-shard absolute inset-0';
+        piece.style.cssText = `clip-path:${shard.clip};--sx:${shard.sx};--sy:${shard.sy};--sz:${shard.sz};--srx:${shard.rx};--sry:${shard.ry};--srz:${shard.rz};animation-delay:${shard.d};border-radius:${radius}`;
+        stage.appendChild(piece);
+    });
+
+    document.body.appendChild(stage);
+
+    if (options.sfx !== false) {
+        window.skularSfx?.play?.('shatter');
+    }
+
+    window.skularParticles?.burst?.({
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+        count: 18,
+        speed: 360,
+        life: 1.2,
+        colors: ['--color-brand-amber', '--color-brand-teal-light', '#fff'],
+        shapes: ['diamond', 'rect'],
+    });
+
+    window.setTimeout(() => stage.remove(), 900);
+};
+
+window.skularShatter = shatter;
 
 document.addEventListener('alpine:init', () => {
     const Alpine = window.Alpine;
@@ -447,6 +517,7 @@ document.addEventListener('alpine:init', () => {
 
             this.$refs.lock?.classList.add('is-broken');
             window.skularSfx?.play?.('unlock');
+            shatter(this.$refs.lock, { sfx: false, radius: '9999px' });
 
             try {
                 window.localStorage.setItem(UNLOCK_KEY, JSON.stringify([...unlockedKeys(), key].slice(-80)));

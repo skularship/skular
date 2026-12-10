@@ -36,7 +36,7 @@
 @endphp
 
 <section
-    class="relative mx-auto max-w-full"
+    class="sk-lane relative mx-auto max-w-full"
     style="width: {{ $column_width }}px; height: {{ $path_height }}px"
     aria-label="{{ __('Langkah persiapanmu') }}"
     data-tour="lane"
@@ -104,6 +104,9 @@
             @endphp
 
 
+            {{-- Wide screens only: a little doodle on the empty side of the node (revisi 2026-12-10 malam). --}}
+            <x-journey.lane-doodle :kind="$index" :style="'top: '.($point['y'] - 22).'px; left: '.($label_right ? $point['x'] - $node_size / 2 - 96 : $point['x'] + $node_size / 2 + 40).'px; --doodle-delay: '.($index * -0.9).'s'" />
+
             <li id="langkah-{{ $leg['key'] }}" class="sk-node-in absolute scroll-mt-24" style="left: {{ $point['x'] - $node_size / 2 }}px; top: {{ $point['y'] - $node_size / 2 }}px; width: {{ $node_size }}px; height: {{ $node_size }}px; animation-delay: {{ $index * 70 }}ms" data-test="langkah-{{ $leg['key'] }}" data-state="{{ $leg['state'] }}">
                 @if ($leg['state'] === 'current')
                     <span class="sk-bubble absolute -top-11 left-1/2 -translate-x-1/2 rounded-xl border-2 border-brand-line bg-white px-3 py-1 font-display text-xs font-black whitespace-nowrap text-brand-orange uppercase shadow-[0_3px_0_var(--color-brand-line)]">
@@ -116,7 +119,7 @@
                     x-on:click="sheet = '{{ $leg['key'] }}'"
                     data-sfx="next"
                     @class([
-                        'relative grid size-full place-items-center rounded-full transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-1 active:shadow-none',
+                        'sk-lane-node relative grid size-full place-items-center rounded-full transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-1 active:shadow-none',
                         $node_class[$leg['state']],
                     ])
                     aria-haspopup="dialog"

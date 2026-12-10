@@ -693,6 +693,15 @@ window.SkularArcade = (function () {
                     </div>
                 `).join('');
             }
+            // Own place this week, shown under the Top 10 when the mentee is not in it.
+            const me = state.leaderboard_me;
+            if (me && !rows.some((r) => r.is_me)) {
+                list.innerHTML += `
+                    <div class="arc-lb-row me" style="margin-top:8px;border-top:1px dashed rgba(255,255,255,.25)">
+                        <span>Posisimu #${Number(me.rank).toLocaleString('id-ID')}</span>
+                        <span style="color:#ffd166;font-variant-numeric:tabular-nums">${Number(me.score).toLocaleString('id-ID')}</span>
+                    </div>`;
+            }
             document.getElementById('arc-lb-modal').classList.remove('hidden');
         }
 

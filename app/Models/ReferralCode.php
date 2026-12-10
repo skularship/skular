@@ -13,11 +13,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id
  * @property int $user_id
  * @property string $code
+ * @property int $changes_used
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user
  */
-#[Fillable(['user_id', 'code'])]
+#[Fillable(['user_id', 'code', 'changes_used'])]
 class ReferralCode extends Model
 {
     /**

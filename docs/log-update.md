@@ -27,10 +27,33 @@ dengan goal Skular**.
 
 ---
 
-## V2.27.5 (2026-12-10)
+## V2.28.1 (2026-12-10)
 - [Insting Farhan] Gelombang 2 batch 6: 4 program baru dari sumber resmi (KJMU dan Beasiswa Jakarta Unggul S2 dari portal Dinas Pendidikan DKI Jakarta, Yenching Academy Peking University, Jardine Foundation Oxford & Cambridge S2/S3), lengkap dengan jadwal, berkas berkutipan, dan dana
   - Goal/Value: moat data; mentee Jakarta langsung punya langkah KJMU dan S2 daerah yang benar, plus dua pilihan luar negeri bergengsi
   - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
+## V2.28.0 (2026-12-10)
+- [Insting Farhan] Papan peringkat: podium 1-2-3 di Daftar (langkah selesai, hari aktif, "Orang Paling Have" Diamond; 4-10 terlipat + posisimu), Top 10 di tiap Try Out, peringkat minggu ini di beranda Arena dan game arcade, nama bisa disembunyikan di Pengaturan
+  - Goal/Value: retensi (alasan kembali tiap hari) dan bukti sosial yang jujur; akun tim tidak ikut, skor Try Out sendiri tetap terkunci bagi non-Pro
+  - Ukur dengan: kunjungan Daftar per mentee per minggu, persen mentee yang menyembunyikan nama
+- [Insting Farhan] Referral pribadi: kode lucu dari nama (bisa diganti 3 kali selama belum dipakai), teman hemat 10%, pemilik kode Pro dapat 5% dari pembayaran teman, pencairan mulai Rp100.000 lewat form (tim diberi tahu email + menu Pencairan referral)
+  - Goal/Value: uang (akuisisi lewat mentee Pro), biaya komisi hanya saat ada penjualan
+  - Ukur dengan: pesanan berkode referral per minggu, komisi dicairkan vs pendapatan
+- [Insting Farhan] Dua jenis kunci Pro: *Info Pro* (hasil/pembahasan Try Out, teori, Tes IQ) awannya tebal dan bikin penasaran, *Sistem Pro* (esai, berkas, Setoran Berkas) awannya ringan dengan catatan "hanya contoh"; tombolnya membuka checkout Pro pop-up di halaman itu, tanpa ke Toko
+  - Goal/Value: uang (jarak dari rasa penasaran ke bayar lebih pendek)
+  - Ukur dengan: klik tombol kunci -> pesanan dibuat -> dibayar
+- [Insting Farhan] Animasi pecah kaca diskon dipakai ulang saat gembok Pro dipecah, tombol kunci ditekan, dan pembayaran berhasil; Daftar di desktop lebih hidup (doodle mengambang, cahaya lembut, node bergoyang), tetap ringan
+  - Goal/Value: mudah dipakai, rasa senang di momen penting
+  - Ukur dengan: lama sesi Daftar di desktop
+- [Insting Farhan] Profiling: pilihan semester/kelas/tahun lulus/provinsi pakai roda geser bergaya kipas, auto-lanjut, teks lebih sedikit, rumpun jurusan tidak ditanya dua kali (ikut bidang studi), jadi 8 pertanyaan
+  - Goal/Value: mudah dipakai (profiling lebih cepat selesai)
+  - Ukur dengan: persen pendaftar yang menyelesaikan profiling, lama profiling
+- [Bug] Hadiah profiling 30 Diamond kini bisa diklaim dari daftar *Cara dapat Diamond* (sebelumnya hanya diberikan di profiling pertama)
+- [Insting Farhan] Musik ambience tiga pilihan (hanya di langkah, mati, seluruh situs), awan bergerak halus, kartu Daftar menampilkan benefit dulu, login tetap tersimpan, dan mentee yang sudah login dari landing langsung ke Daftar
+- [Insting Farhan] Live Mentor bisa ditanya pakai suara (pengenalan suara browser, gratis, tanpa unggah audio)
+- [Bug] Game di HP tidak gepeng lagi saat layar berputar, bantuan keyboard disembunyikan di layar sentuh, pengaturan game dibuka di tab Dasar
+- [Insting Farhan] Dasbor admin: widget Latihan & Game (minat per halaman, siapa yang main, skor Try Out terbaru bernama, skor arcade, semua papan peringkat bernama lengkap termasuk waktu di situs)
+- Legal: Kebijakan Privasi 1.14 (nama di papan peringkat, data pencairan komisi) dan Syarat & Ketentuan 1.5 (komisi referral); mentee menyetujui ulang sekali
 
 ## V2.27.4 (2026-12-10)
 - [Insting Farhan] Gelombang 2 batch 5: 4 program baru dari sumber resmi (DAAD EPOS S2, DAAD Research Grants doktor di Jerman, Manaaki New Zealand Scholarship S2/S3), lengkap dengan syarat, tahapan, berkas berkutipan, dan dana

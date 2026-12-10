@@ -19,7 +19,7 @@
 
     @if ($locked)
         <div data-test="review-locked">
-            <x-premium.cloud-lock :title="__('Pembahasan tersedia untuk paket Pro')" :text="__('Kunci dan pembahasan khusus Pro.')" :cta="__('Lihat paket Pro')">
+            <x-premium.cloud-lock type="info" :title="__('Pembahasan tersedia untuk paket Pro')" :text="__('Kunci dan pembahasan khusus Pro.')" :cta="__('Lihat paket Pro')">
                 @include('livewire.tryout.partials.sample-review')
             </x-premium.cloud-lock>
         </div>

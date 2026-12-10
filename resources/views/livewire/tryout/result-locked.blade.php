@@ -20,7 +20,7 @@
 
     {{-- Revisi 2026-12-10: the whole result page is shown as a SAMPLE (fixed example rows, never this attempt's score,
          band or key) under the Pro cloud; the system that scores and explains is what Pro opens. --}}
-    <x-premium.cloud-lock :title="__('Hasil dan pembahasan khusus Pro')" :text="__('Jawabanmu aman. Buka dengan Pro, atau buka hasil ini saja pakai Diamond.')" :cta="__('Lihat paket Pro')">
+    <x-premium.cloud-lock type="info" :title="__('Hasil dan pembahasan khusus Pro')" :text="__('Jawabanmu aman. Buka dengan Pro, atau buka hasil ini saja pakai Diamond.')" :cta="__('Lihat paket Pro')">
         <div class="flex flex-col gap-4 text-start">
             <div class="flex items-center justify-between gap-2">
                 <p class="font-display text-sm font-black text-brand-ink">{{ __('Hasil per subtes') }}</p>
