@@ -92,7 +92,16 @@ final class SettingRegistry
      */
     private static function daftar(): array
     {
+        $videos = [new D('journey.videos.placeholders_enabled', 'daftar', 'Video langkah', 'Tampilkan bingkai "video segera tayang"', D::TYPE_BOOLEAN, help: 'Muncul di langkah yang belum punya video aktif (Filament: Video langkah & Kelas).')];
+
+        // Revisi 2026-12-10: one placeholder class title per step, changed without code.
+        foreach (array_keys((array) config('journey.videos.placeholders', [])) as $key) {
+            $step = (string) config('journey.path.'.$key.'.title', $key);
+            $videos[] = new D("journey.videos.placeholders.{$key}", 'daftar', 'Video langkah', "Judul video: {$step}", D::TYPE_TEXT, help: 'Isi - (strip) untuk menyembunyikan bingkai di langkah ini.', max_length: 120);
+        }
+
         $out = [
+            ...$videos,
             new D('journey.min_experiences', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Minimal pengalaman sebelum lanjut', D::TYPE_INTEGER, min: 1, max: 20),
             new D('journey.jagoan_min', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Minimal pengalaman jagoan', D::TYPE_INTEGER, help: 'Tidak boleh lebih besar dari maksimal jagoan.', min: 1, max: 10),
             new D('journey.jagoan_max', 'daftar', 'Langkah 1: Ceritain Pengalaman', 'Maksimal pengalaman jagoan', D::TYPE_INTEGER, min: 1, max: 12),
@@ -143,7 +152,7 @@ final class SettingRegistry
 
         // Revisi 2026-12-10: official test links in Daftar (Tes Bahasa) and /latihan, changed by the team without code.
         foreach (PracticeLinks::LABELS as $key => $label) {
-            $official[] = new D("practice.official_urls|{$key}", 'latihan', 'Tautan tes resmi', "Situs resmi {$label}", D::TYPE_TEXT, help: 'Alamat lengkap diawali https://. Kosongkan untuk menyembunyikan tautan.', max_length: 300);
+            $official[] = new D("practice.official_urls|{$key}", 'latihan', 'Tautan tes resmi', "Situs resmi {$label}", D::TYPE_TEXT, help: 'Alamat lengkap diawali https://. Isi - (strip) untuk menyembunyikan tautan.', max_length: 300);
         }
 
         return [

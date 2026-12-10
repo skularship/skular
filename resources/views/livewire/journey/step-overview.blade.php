@@ -115,6 +115,7 @@
 
     @if ($path_step !== null)
         <x-journey.why :step="$path_step" class="mt-5" />
+        @include('partials.step-videos', ['step_key' => $path_step])
     @endif
 
     <x-ui.cta-bar>

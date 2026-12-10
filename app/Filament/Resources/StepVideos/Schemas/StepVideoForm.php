@@ -82,7 +82,7 @@ class StepVideoForm
      */
     private static function stepOptions(): array
     {
-        $keys = ['syarat', 'berkas', 'esai', 'tes', 'wawancara', 'lainnya', 'export', 'kirim', 'hasil'];
+        $keys = ['cerita', 'nyambung', 'mimpi', 'syarat', 'berkas', 'esai', 'tes', 'wawancara', 'lainnya', 'export', 'kirim', 'hasil'];
 
         return collect($keys)
             ->filter(fn (string $key): bool => is_array(config('journey.path.'.$key)))

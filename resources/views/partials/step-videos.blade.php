@@ -1,10 +1,26 @@
 {{-- Learning videos and classes of one Daftar step (keputusan Farhan 2026-12-09, Filament "Video langkah & Kelas").
      Folded by default; each video is a click-to-play YouTube/Drive player like event recordings. A Pro video shows
      only its title with a lock and a link to Toko for non-Pro mentees (no link reaches the page).
+     Revisi 2026-12-10: a step without a video shows one "segera tayang" class frame (config journey.videos).
      Expects $step_key. --}}
 @php
-    $video_groups = auth()->check() ? app(\App\Contracts\StepVideoServiceInterface::class)->forStep(auth()->user(), $step_key) : [];
+    $video_service = app(\App\Contracts\StepVideoServiceInterface::class);
+    $video_groups = auth()->check() ? $video_service->forStep(auth()->user(), $step_key) : [];
+    $video_placeholder = $video_groups === [] ? $video_service->placeholderFor($step_key) : null;
 @endphp
+
+@if ($video_placeholder)
+    {{-- Revisi 2026-12-10: a class frame for a step without a video yet, so every step has its lesson slot. --}}
+    <div class="mt-4 flex items-center gap-3 rounded-2xl border border-brand-teal/15 bg-white p-2.5" data-test="step-video-placeholder-{{ $step_key }}">
+        <span class="relative grid aspect-video w-28 shrink-0 place-items-center overflow-hidden rounded-xl sk-grad-ocean text-white sm:w-36" aria-hidden="true">
+            <span class="grid size-9 place-items-center rounded-full bg-white/25 ring-2 ring-white/60"><x-icons.app-icon name="play" variant="s" class="size-4" /></span>
+        </span>
+        <span class="flex min-w-0 flex-col gap-0.5">
+            <span class="font-display text-[11px] font-black text-brand-teal-deep">{{ __('Video kelas · segera tayang') }}</span>
+            <span class="font-display text-sm leading-snug font-bold text-brand-ink">{{ $video_placeholder }}</span>
+        </span>
+    </div>
+@endif
 
 @foreach ($video_groups as $group)
     <x-ui.fold :title="$group['series'] ?? __('Video pembelajaran')" icon="play-circle" tone="ocean" class="mt-4" data-test="step-videos-{{ $step_key }}">
