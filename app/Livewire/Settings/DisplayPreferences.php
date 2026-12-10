@@ -32,6 +32,11 @@ class DisplayPreferences extends Component
     public bool $promo_banner_enabled = true;
 
     /**
+     * Whether the name shows on the leaderboards (revisi 2026-12-10).
+     */
+    public bool $leaderboard_visible = true;
+
+    /**
      * Load the stored preferences.
      */
     public function mount(): void
@@ -41,6 +46,7 @@ class DisplayPreferences extends Component
         $this->density = UiDensity::forUser($user);
         $this->tours_enabled = $user->tours_enabled !== false;
         $this->promo_banner_enabled = $user->promo_banner_enabled !== false;
+        $this->leaderboard_visible = $user->leaderboard_visible !== false;
     }
 
     /**
@@ -75,6 +81,16 @@ class DisplayPreferences extends Component
     {
         $preferences->setPromoBannerEnabled($this->user(), $value);
         $this->dispatch('promo-banner-toggled', enabled: $value);
+    }
+
+    /**
+     * Save the leaderboard name switch (off = "Pejuang anonim" on every board).
+     *
+     * @param  bool  $value  Posted switch value.
+     */
+    public function updatedLeaderboardVisible(bool $value): void
+    {
+        $this->user()->forceFill(['leaderboard_visible' => $value])->save();
     }
 
     /**

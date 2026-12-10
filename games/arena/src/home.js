@@ -143,7 +143,20 @@ function renderPrep() {
   const on = R.querySelector('.pr-h.on'); if (on && prepTab === 'hero') on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 function pickHero(h) { if (!ownsHero(h)) { hToast(`${HEROES[h].n} belum dimiliki. Buka Toko untuk membeli.`); setShopTab('hero'); openPanel('toko'); return; } PR.hero = h; saveProfile(); refreshHome(); }
+// ---------- peringkat (server) ----------
+const BOARD = { state: 'idle', rows: [], me: null, at: 0 };
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function loadBoard() {
+  if (BOARD.state === 'off' || Date.now() - BOARD.at < 60000) return;
+  BOARD.at = Date.now(); if (!BOARD.rows.length) BOARD.state = 'load';
+  try {
+    const r = await fetch('/game/arena/leaderboard', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+    if (!r.ok) { BOARD.state = 'off'; return; }
+    const j = await r.json(); BOARD.rows = j.rows || []; BOARD.me = j.me || null; BOARD.state = 'ok';
+  } catch (e) { BOARD.state = 'off'; }
+}
 export function refreshHome() {
+  if (BOARD.state === 'idle') loadBoard().then(() => { if ($('#hmToday')) refreshHome(); });
   if (!HIDS.includes(PR.hero)) PR.hero = 'sentra';
   if (eventOn() && PR.evSeen !== ARENA_EVENT.id) {
     PR.evSeen = ARENA_EVENT.id; PR.mode = ARENA_EVENT.mode; saveProfile();
@@ -174,7 +187,8 @@ export function refreshHome() {
       <button class="td ${ready ? 'hot' : ''}" data-go="misi"><i class="ti q">✔</i><span><b>Misi harian ${done}/${all.length}</b><u><i style="width:${done / all.length * 100}%"></i></u></span>${ready ? `<em>${ready}</em>` : ''}</button>
       <button class="td ${L.ready ? 'hot' : ''}" data-go="event"><i class="ti g">🎁</i><span><b>${L.ready ? 'Hadiah harian siap' : 'Hadiah harian diambil'}</b><small>Hari ${Math.min(L.day + (L.ready ? 1 : 0), 7)} dari 7</small></span>${L.ready ? '<em>!</em>' : ''}</button>
       <button class="td" data-go="mode"><i class="ti c">◆</i><span><b>Peti Battle</b><small>${chest} match lagi</small></span></button>
-      <button class="td" data-go="mode"><i class="ti a">✦</i><span><b>Arcade: ${A.n}</b><small>Berganti besok</small></span></button>`; }
+      <button class="td" data-go="mode"><i class="ti a">✦</i><span><b>Arcade: ${A.n}</b><small>Berganti besok</small></span></button>
+      <button class="td" data-go="peringkat"><i class="ti q">🏆</i><span><b>Peringkat minggu ini</b><small>${BOARD.me ? 'Posisimu #' + BOARD.me.rank : 'Top 10 pejuang Arena'}</small></span></button>`; }
   setShowHero(PR.hero, equippedSkin(PR.hero).v);
 }
 
@@ -182,7 +196,7 @@ export function refreshHome() {
 function openPanel(p) { panel = p; $('#hmPanel').classList.add('on'); renderPanel(); }
 function closePanel() { panel = null; $('#hmPanel').classList.remove('on'); quizState = null; refreshHome(); }
 let shopTab = 'hero', quizState = null;
-const TITLES = { toko: 'TOKO', misi: 'MISI', event: 'EVENT · HADIAH · PASS', stat: 'STATISTIK', persiapan: 'PERSIAPAN', hero: 'HERO', koleksi: 'KOLEKSI', inventori: 'INVENTORI', mode: 'PILIH MODE', nama: 'PROFIL' };
+const TITLES = { peringkat: 'PERINGKAT MINGGU INI', toko: 'TOKO', misi: 'MISI', event: 'EVENT · HADIAH · PASS', stat: 'STATISTIK', persiapan: 'PERSIAPAN', hero: 'HERO', koleksi: 'KOLEKSI', inventori: 'INVENTORI', mode: 'PILIH MODE', nama: 'PROFIL' };
 const price = it => it.have || ownsHero(it.id) || ownsSkin(it.id) ? '<span class="own">Dimiliki</span>'
   : `${it.koin ? `<span>${IC.koin}${fmtN(it.koin)}</span>` : ''}<span>${IC.ber}${fmtN(it.ber)}</span>`;
 function card(it, img) {
@@ -208,6 +222,16 @@ function renderPanel() {
     if (quizState) renderMiniQuiz($('#msQ'));
   } else if (panel === 'event') {
     renderEvent(B, IC, redraw, hToast);
+  } else if (panel === 'peringkat') {
+    // Papan peringkat Arena (revisi 2026-12-10): jumlah battle minggu ini dari server Skular, bukan dari perangkat.
+    const draw = () => {
+      const R = BOARD.rows || [], M = ['👑', '🥈', '🥉'];
+      B.innerHTML = BOARD.state === 'off' ? '<p class="hm-empty">Peringkat hanya tersedia saat kamu masuk ke akun Skular.</p>'
+        : !R.length ? `<p class="hm-empty">${BOARD.state === 'load' ? 'Memuat peringkat…' : 'Belum ada battle minggu ini. Jadilah #1 pertama!'}</p>`
+        : `<div class="lb-list">${R.map(r => `<div class="lb-row ${r.is_me ? 'me' : ''}"><i>${M[r.rank - 1] || '#' + r.rank}</i><b>${esc(r.name)}${r.is_me ? ' (Kamu)' : ''}</b><span>${esc(r.label)}</span></div>`).join('')}
+          ${BOARD.me && !R.some(r => r.is_me) ? `<div class="lb-row me sep"><i>#${BOARD.me.rank}</i><b>Posisimu</b><span>${esc(BOARD.me.label)}</span></div>` : ''}</div><p class="hm-note">Dihitung dari battle yang selesai sejak Senin. Nama bisa disembunyikan di Pengaturan Skular.</p>`;
+    };
+    draw(); loadBoard().then(() => { if (panel === 'peringkat') draw(); });
   } else if (panel === 'stat') {
     const s = PR.stats, wr = s.matches ? Math.round(s.wins / s.matches * 100) : 0;
     B.innerHTML = `<div class="st-grid"><div><b>${s.matches}</b><small>Battle</small></div><div><b>${wr}%</b><small>Menang</small></div><div><b>${s.mvp}</b><small>MVP</small></div><div><b>${PR.lv}</b><small>Level akun</small></div><div><b>${PR.learn.correct}</b><small>Soal benar</small></div><div><b>${fmtN(PR.daily.koin)}/${fmtN(DAILY_KOIN_CAP)}</b><small>Emas hari ini</small></div></div>`;

@@ -57,7 +57,8 @@ return [
             // 1.13 (2026-12-10): Live Mentor keeps each question's topic and masked text (knowledge, cleared later);
             // the conversation lasts while the mentee stays on one page; Skular Arena progress (game_saves) is
             // stored per account.
-            'version' => '1.13',
+            // 1.14 (2026-12-10): leaderboards show first name + initial (can be hidden in Pengaturan).
+            'version' => '1.14',
             'effective_at' => '2026-12-10',
         ],
         'terms' => [

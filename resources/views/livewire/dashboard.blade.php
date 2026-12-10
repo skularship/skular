@@ -256,6 +256,10 @@
         @endif
 
         @include($daftar_view === 'simpel' ? 'partials.daftar-list' : 'partials.daftar-lane')
+
+        {{-- Papan peringkat (revisi 2026-12-10, Farhan): right after the last step and, on phones, just before
+             "Beasiswa pilihanmu" (the side column follows). Lazy, so the steps load first. --}}
+        <livewire:leaderboard.board />
     </div>
 
     {{-- Side column: small, glanceable cards only. --}}

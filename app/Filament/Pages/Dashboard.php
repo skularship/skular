@@ -17,6 +17,7 @@ use App\Filament\Widgets\MenteeVoice;
 use App\Filament\Widgets\ModuleFeedbackSummary;
 use App\Filament\Widgets\MoneyClosing;
 use App\Filament\Widgets\PaymentStats;
+use App\Filament\Widgets\PracticeGameInsights;
 use App\Filament\Widgets\ProfileInsight;
 use App\Filament\Widgets\QcQueue;
 use App\Filament\Widgets\ScholarshipDataHealth;
@@ -110,10 +111,10 @@ class Dashboard extends BaseDashboard
             // Objektif 3 (keputusan Farhan 2026-12-08): "Perlu diperbaiki hari ini" opens every view.
             'teknis' => [FixToday::class, AiHealth::class, TechHealth::class, PaymentStats::class],
             // Keputusan Farhan 2026-12-10: "Suara mentee" sums up the short feedback and what mentees ask the mentor.
-            'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, MenteeVoice::class, ScholarshipStepCompletion::class, ScholarshipDataHealth::class],
+            'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, MenteeVoice::class, PracticeGameInsights::class, ScholarshipStepCompletion::class, ScholarshipDataHealth::class],
             default => $this->full
-                ? [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, MenteeVoice::class, ScholarshipStepCompletion::class, ScholarshipInterest::class, ProfileInsight::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class]
-                : [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, MenteeVoice::class, ScholarshipInterest::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
+                ? [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, MenteeVoice::class, ScholarshipStepCompletion::class, ScholarshipInterest::class, ProfileInsight::class, MenteeBehavior::class, PracticeGameInsights::class, IssueBoard::class, ActionInbox::class]
+                : [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, MenteeVoice::class, ScholarshipInterest::class, MenteeBehavior::class, PracticeGameInsights::class, IssueBoard::class, ActionInbox::class],
         };
     }
 
