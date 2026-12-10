@@ -8,7 +8,9 @@ use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\AiHealth;
 use App\Filament\Widgets\IssueBoard;
 use App\Filament\Widgets\MenteeBehavior;
+use App\Filament\Widgets\ProfileInsight;
 use App\Filament\Widgets\QcQueue;
+use App\Filament\Widgets\ScholarshipStepCompletion;
 use App\Filament\Widgets\StepHealth;
 use App\Filament\Widgets\WeeklyInsight;
 use App\Models\LiveMentorMessage;
@@ -130,10 +132,12 @@ test('Admin Product keeps the menu its permissions give, without the Super Admin
 test('the CEO view starts simple and opens the full analysis on request', function () {
     $this->actingAs(roleAdmin(AdminRole::SuperAdmin));
 
+    // Revisi 2026-12-10: Perilaku and Keluhan & kebutuhan stay on the short view too; the full one adds the rest.
     $page = Livewire::test(Dashboard::class);
-    expect($page->instance()->getWidgets())->not->toContain(MenteeBehavior::class, IssueBoard::class);
+    expect($page->instance()->getWidgets())->toContain(MenteeBehavior::class, IssueBoard::class)
+        ->not->toContain(ScholarshipStepCompletion::class, ProfileInsight::class);
     $page->assertSeeHtml('data-test="dashboard-toggle-full"')->assertSeeHtml('data-test="dashboard-open-scholarships"');
 
     $page->set('full', true);
-    expect($page->instance()->getWidgets())->toContain(MenteeBehavior::class, IssueBoard::class, WeeklyInsight::class);
+    expect($page->instance()->getWidgets())->toContain(ScholarshipStepCompletion::class, ProfileInsight::class, WeeklyInsight::class);
 });

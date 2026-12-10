@@ -17,6 +17,8 @@
         .sksi-name { font-weight: 600; color: #18181b; }
         .sksi-lvl { font-size: .7rem; color: #71717a; }
         .sksi-meter { display: block; height: 4px; margin-top: 4px; border-radius: 9999px; background: #2f8f6b; }
+        .sksi-more { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+        .sksi-more button { font-size: .78rem; font-weight: 600; padding: .35rem .8rem; border: 1px solid #e4e4e7; border-radius: 9999px; background: #fff; color: #2f6fde; cursor: pointer; }
         .sksi-search { font-size: .8rem; padding: .3rem .7rem; border: 1px solid #e4e4e7; border-radius: 9999px; min-width: 12rem; }
     </style>
 
@@ -25,11 +27,13 @@
             rows: @js($rows),
             sort: 'checked',
             q: '',
+            shown: 10,
             get list() {
                 const q = this.q.toLowerCase();
                 return this.rows.filter((r) => ! q || r.name.toLowerCase().includes(q))
                     .sort((a, b) => (b[this.sort] ?? -1) - (a[this.sort] ?? -1));
             },
+            get visible() { return this.list.slice(0, this.shown); },
             get top() { return Math.max(1, ...this.rows.map((r) => r.checked)); },
             fmt(n) { return n === null ? '—' : Number(n).toLocaleString('id-ID'); },
         }">
@@ -39,7 +43,7 @@
                         <button type="button" wire:click="setDays({{ $value }})" aria-pressed="{{ $days === $value ? 'true' : 'false' }}">{{ $label }}</button>
                     @endforeach
                 </div>
-                <input type="search" x-model="q" placeholder="Cari beasiswa" class="sksi-search">
+                <input type="search" x-model="q" x-on:input="shown = 10" placeholder="Cari beasiswa" class="sksi-search">
             </div>
 
             <div class="sksi-wrap">
@@ -55,7 +59,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <template x-for="row in list" :key="row.id">
+                        <template x-for="row in visible" :key="row.id">
                             <tr>
                                 <td>
                                     <a class="sksi-name" x-bind:href="row.url" x-text="row.name"></a>
@@ -72,6 +76,11 @@
                         <tr x-show="list.length === 0"><td colspan="6" style="text-align:center;color:#71717a">Belum ada data.</td></tr>
                     </tbody>
                 </table>
+            </div>
+            {{-- Revisi 2026-12-10 (Farhan): top 10 first, the rest opens 50 at a time. --}}
+            <div class="sksi-more" x-show="list.length > 10">
+                <button type="button" x-show="shown < list.length" x-on:click="shown += 50" data-test="interest-more" x-text="'Tampilkan ' + Math.min(50, list.length - shown) + ' berikutnya (sisa ' + (list.length - shown) + ')'"></button>
+                <button type="button" x-show="shown > 10" x-on:click="shown = 10">Ringkas lagi ke 10 teratas</button>
             </div>
         </div>
     </x-filament::section>

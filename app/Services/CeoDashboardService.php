@@ -85,10 +85,13 @@ class CeoDashboardService implements CeoDashboardServiceInterface
                     }
                 }, 5000);
 
+            // Revisi 2026-12-10 (Farhan): "pengguna aktif" = unique mentees, not the ones who signed up that same day.
+            $joined = $this->joinedDates(array_merge(...array_map(fn (array $day): array => array_keys($day['users']), array_values($days))));
             $rows = [];
 
             foreach ($days as $date => $day) {
-                $rows[] = ['date' => (string) $date, 'signups' => $day['signups'], 'dau' => count($day['users']), 'purchases' => $day['purchases'], 'visits' => count($day['visits'])];
+                $returning = array_filter(array_keys($day['users']), fn (int $id): bool => ($joined[$id] ?? null) !== $date);
+                $rows[] = ['date' => (string) $date, 'signups' => $day['signups'], 'dau' => count($returning), 'purchases' => $day['purchases'], 'visits' => count($day['visits'])];
             }
 
             return $rows;
@@ -120,6 +123,111 @@ class CeoDashboardService implements CeoDashboardServiceInterface
                 'hours' => $scan['hours'],
             ];
         });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function activeUnique(string $from, string $to): int
+    {
+        [$from, $to] = $this->range($from, $to, 29);
+
+        return (int) Cache::remember("dashboard:ceo:active-unique:{$from}:{$to}", self::CACHE_SECONDS, function () use ($from, $to): int {
+            $seen = [];
+
+            $this->views($this->startOf($from), $this->endOf($to))->whereNotNull('user_id')->select(['id', 'user_id', 'viewed_at'])
+                ->each(function (object $row) use (&$seen): void {
+                    $seen[(int) $row->user_id][$this->wib($row->viewed_at)->toDateString()] = true;
+                }, 5000);
+
+            $joined = $this->joinedDates(array_keys($seen));
+
+            return count(array_filter($seen, fn (array $dates, int $id): bool => array_diff(array_keys($dates), [$joined[$id] ?? '']) !== [], ARRAY_FILTER_USE_BOTH));
+        });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function activeHours(?string $from, ?string $to): array
+    {
+        $all_time = $this->validDate($from) === null && $this->validDate($to) === null;
+        [$from, $to] = $all_time ? [null, CarbonImmutable::now(self::TIMEZONE)->toDateString()] : $this->range($from, $to, 29);
+        $key = 'dashboard:ceo:active-hours:'.($from ?? 'all').':'.$to.':'.CarbonImmutable::now(self::TIMEZONE)->format('Y-m-d-H');
+
+        return Cache::remember($key, self::CACHE_SECONDS, function () use ($from, $to): array {
+            $hours = array_fill(0, 24, 0);
+            $weekdays = array_fill(0, 7, array_fill(0, 24, 0));
+            $visits = 0;
+            $start = $from === null ? CarbonImmutable::create(2000, 1, 1, 0, 0, 0, 'UTC') : $this->startOf($from);
+            $start = $start ?? CarbonImmutable::now()->subYears(30);
+
+            // One row per visit (its first page view), so a long visit counts once, like the rest of "Perilaku".
+            foreach ($this->views($start, $this->endOf($to))->reorder()->selectRaw('visit_key, min(viewed_at) as first_at')->groupBy('visit_key')->cursor() as $row) {
+                $moment = $this->wibStamp($row->first_at ?? null);
+                $hour = (int) gmdate('G', $moment);
+                $hours[$hour]++;
+                $weekdays[(int) gmdate('N', $moment) - 1][$hour]++;
+                $visits++;
+            }
+
+            return ['from' => $from, 'to' => $to, 'visits' => $visits, 'hours' => array_values($hours), 'weekdays' => array_values(array_map(array_values(...), $weekdays))];
+        });
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function metricDay(string $metric, string $date, bool $with_money): array
+    {
+        [$date] = $this->range($date, $date, 0);
+        $metric = in_array($metric, ['signups', 'active', 'purchases'], true) ? $metric : 'signups';
+
+        if ($metric === 'purchases' && ! $with_money) {
+            $metric = 'signups';
+        }
+
+        $start = $this->startOf($date);
+        $end = $this->endOf($date);
+        $hours = array_fill(0, 24, 0);
+        $users = [];
+
+        if ($metric === 'signups') {
+            foreach ($this->mentees()->whereBetween('created_at', [$start, $end])->orderBy('created_at')->get(['id', 'name', 'email', 'created_at', 'acquisition_source', 'profile_completed_at']) as $user) {
+                $at = $this->wib($user->created_at);
+                $hours[(int) $at->format('G')]++;
+                $users[] = ['id' => $user->id, 'name' => $user->name, 'email' => $user->email, 'at' => $at->format('H.i'), 'note' => ($user->acquisition_source ?: 'langsung').($user->profile_completed_at !== null ? ' · sudah profiling' : ' · belum profiling')];
+            }
+        } elseif ($metric === 'purchases') {
+            foreach (Order::query()->where('status', OrderStatus::Paid)->whereBetween('paid_at', [$start, $end])->with(['user:id,name,email', 'product:id,name'])->orderBy('paid_at')->get() as $order) {
+                $at = $this->wib($order->paid_at);
+                $hours[(int) $at->format('G')]++;
+                $users[] = ['id' => $order->user_id, 'name' => $order->user->name ?? '—', 'email' => $order->user->email ?? '', 'at' => $at->format('H.i'), 'note' => ($order->product->name ?? 'Produk').' · Rp'.number_format($order->amount, 0, ',', '.')];
+            }
+        } else {
+            $per_user = [];
+
+            $this->views($start, $end)->whereNotNull('user_id')->select(['id', 'user_id', 'viewed_at', 'duration_seconds'])
+                ->each(function (object $row) use (&$per_user): void {
+                    $id = (int) $row->user_id;
+                    $per_user[$id] ??= ['first' => $this->wib($row->viewed_at), 'pages' => 0, 'seconds' => 0];
+                    $per_user[$id]['pages']++;
+                    $per_user[$id]['seconds'] += (int) ($row->duration_seconds ?? 0);
+                }, 5000);
+
+            $joined = $this->joinedDates(array_keys($per_user));
+            $per_user = array_filter($per_user, fn (array $row, int $id): bool => ($joined[$id] ?? null) !== $date, ARRAY_FILTER_USE_BOTH);
+            $names = User::query()->whereIn('id', array_keys($per_user))->get(['id', 'name', 'email'])->keyBy('id');
+
+            uasort($per_user, fn (array $a, array $b): int => $a['first'] <=> $b['first']);
+
+            foreach ($per_user as $id => $row) {
+                $hours[(int) $row['first']->format('G')]++;
+                $users[] = ['id' => $id, 'name' => $names[$id]->name ?? '—', 'email' => $names[$id]->email ?? '', 'at' => $row['first']->format('H.i'), 'note' => $row['pages'].' halaman · '.(int) round($row['seconds'] / 60).' menit'];
+            }
+        }
+
+        return ['metric' => $metric, 'date' => $date, 'total' => count($users), 'hours' => $hours, 'users' => array_slice($users, 0, 300)];
     }
 
     /**
@@ -263,23 +371,33 @@ class CeoDashboardService implements CeoDashboardServiceInterface
      */
     private function scan(CarbonImmutable $start, CarbonImmutable $end): array
     {
-        /** @var array<string, list<object{id: int, user_id: int|null, visit_key: string, path: string, source: string|null, device: string|null, duration_seconds: int|null, viewed_at: string}>> $visits */
+        // Bug 2026-12-10 (Farhan: "perilaku pengguna tidak bisa saya buka"): keeping every row object of a busy month
+        // in memory broke the lazy widget on staging. Each visit now keeps only compact tuples: page index + seconds.
+        /** @var array<string, array{first: int, source: string, views: list<array{0: int, 1: int|null}>}> $visits */
         $visits = [];
+        /** @var array<string, int> $page_ids */
+        $page_ids = [];
         $user_days = [];
         $pageviews = 0;
         $mobile = 0;
 
         $this->views($start, $end)->select(['id', 'user_id', 'visit_key', 'path', 'source', 'device', 'duration_seconds', 'viewed_at'])
-            ->each(function (object $row) use (&$visits, &$user_days, &$pageviews, &$mobile): void {
-                $visits[(string) $row->visit_key][] = $row;
+            ->each(function (object $row) use (&$visits, &$page_ids, &$user_days, &$pageviews, &$mobile): void {
+                $moment = $this->wibStamp($row->viewed_at);
+                $key = (string) $row->visit_key;
+                $page = SkularDashboardReports::normalisePath((string) $row->path);
+                $page_ids[$page] ??= count($page_ids);
+                $visits[$key] ??= ['first' => $moment, 'source' => (string) ($row->source ?? ''), 'views' => []];
+                $visits[$key]['views'][] = [$page_ids[$page], $row->duration_seconds === null ? null : (int) $row->duration_seconds];
                 $pageviews++;
                 $mobile += $row->device === 'mobile' ? 1 : 0;
 
                 if ($row->user_id !== null) {
-                    $user_days[$row->user_id.'|'.$this->wib($row->viewed_at)->toDateString()] = true;
+                    $user_days[$row->user_id.'|'.gmdate('Y-m-d', $moment)] = true;
                 }
             }, 5000);
 
+        $page_names = array_flip($page_ids);
         $hours = array_fill(0, 24, 0);
         $weekdays = array_fill(0, 7, array_fill(0, 24, 0));
         /** @var array<string, array{views: int, visits: array<string, true>, seconds: int, timed: int, entries: int, exits: int}> $pages */
@@ -288,26 +406,27 @@ class CeoDashboardService implements CeoDashboardServiceInterface
         $sources = [];
         $seconds = 0;
 
-        foreach ($visits as $key => $views) {
-            $first = $this->wib($views[0]->viewed_at);
-            $hours[(int) $first->format('G')]++;
-            $weekdays[(int) $first->format('N') - 1][(int) $first->format('G')]++;
-            $source = (string) ($views[0]->source ?? '') ?: 'langsung';
+        foreach ($visits as $key => $visit) {
+            $hour = (int) gmdate('G', $visit['first']);
+            $hours[$hour]++;
+            $weekdays[(int) gmdate('N', $visit['first']) - 1][$hour]++;
+            $source = $visit['source'] !== '' ? $visit['source'] : 'langsung';
             $sources[$source] = ($sources[$source] ?? 0) + 1;
             $previous = null;
+            $last = count($visit['views']) - 1;
 
-            foreach ($views as $index => $view) {
-                $page = SkularDashboardReports::normalisePath((string) $view->path);
+            foreach ($visit['views'] as $index => [$page_id, $duration]) {
+                $page = $page_names[$page_id];
                 $pages[$page] ??= ['views' => 0, 'visits' => [], 'seconds' => 0, 'timed' => 0, 'entries' => 0, 'exits' => 0];
                 $pages[$page]['views']++;
                 $pages[$page]['visits'][$key] = true;
                 $pages[$page]['entries'] += $index === 0 ? 1 : 0;
-                $pages[$page]['exits'] += $index === count($views) - 1 ? 1 : 0;
+                $pages[$page]['exits'] += $index === $last ? 1 : 0;
 
-                if ($view->duration_seconds !== null) {
-                    $pages[$page]['seconds'] += (int) $view->duration_seconds;
+                if ($duration !== null) {
+                    $pages[$page]['seconds'] += $duration;
                     $pages[$page]['timed']++;
-                    $seconds += (int) $view->duration_seconds;
+                    $seconds += $duration;
                 }
 
                 if ($previous !== null && $previous !== $page) {
@@ -364,8 +483,8 @@ class CeoDashboardService implements CeoDashboardServiceInterface
             'user_days' => count($user_days),
             'mobile' => $mobile,
             'seconds' => $seconds,
-            'hours' => $hours,
-            'weekdays' => $weekdays,
+            'hours' => array_values($hours),
+            'weekdays' => array_values(array_map(array_values(...), $weekdays)),
             'pages' => $page_rows,
             'flows' => $flow_rows,
             'exits' => $exit_rows,
@@ -434,11 +553,42 @@ class CeoDashboardService implements CeoDashboardServiceInterface
     }
 
     /**
+     * A stored UTC timestamp as a "WIB epoch": read it with gmdate() to get the WIB wall clock. Much faster than Carbon
+     * for the hundred thousand rows of a busy month.
+     */
+    private function wibStamp(mixed $moment): int
+    {
+        $stamp = strtotime((string) $moment.' UTC');
+
+        return ($stamp === false ? 0 : $stamp) + 7 * 3600;
+    }
+
+    /**
      * A stored UTC timestamp as WIB.
      */
     private function wib(mixed $moment): CarbonImmutable
     {
         return CarbonImmutable::parse((string) $moment, 'UTC')->setTimezone(self::TIMEZONE);
+    }
+
+    /**
+     * WIB sign-up date per user id.
+     *
+     * @param  list<int>  $ids
+     * @return array<int, string>
+     */
+    private function joinedDates(array $ids): array
+    {
+        $joined = [];
+
+        foreach (array_chunk(array_values(array_unique($ids)), 1000) as $chunk) {
+            User::query()->whereIn('id', $chunk)->toBase()->select(['id', 'created_at'])->get()
+                ->each(function (object $row) use (&$joined): void {
+                    $joined[(int) $row->id] = $row->created_at === null ? '' : $this->wib($row->created_at)->toDateString();
+                });
+        }
+
+        return $joined;
     }
 
     /**

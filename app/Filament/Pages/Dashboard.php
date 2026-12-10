@@ -111,7 +111,7 @@ class Dashboard extends BaseDashboard
             'konten' => [FixToday::class, ActionInbox::class, QcQueue::class, StepHealth::class, ScholarshipStepCompletion::class, ScholarshipDataHealth::class],
             default => $this->full
                 ? [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, ScholarshipStepCompletion::class, ScholarshipInterest::class, ProfileInsight::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class]
-                : [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, ScholarshipInterest::class, ActionInbox::class],
+                : [FixToday::class, WeeklyInsight::class, MoneyClosing::class, UserTrend::class, StepHealth::class, ScholarshipInterest::class, MenteeBehavior::class, IssueBoard::class, ActionInbox::class],
         };
     }
 
