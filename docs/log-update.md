@@ -27,6 +27,14 @@ dengan goal Skular**.
 
 ---
 
+## V2.23.1 (2026-12-10)
+- [QC Farhan, cek staging] **Siswa sekolah tidak lagi melihat beasiswa mahasiswa sebagai Sangat Cocok**: siswa SMP/SMA/SMK (dan lulusan yang belum kuliah) dihitung mulai semester 1, jadi beasiswa untuk semester 2 ke atas (mis. Gudang Garam, Bank Indonesia, Astra) jadi *Kurang Cocok* dengan alasan "Kamu belum kuliah".
+  - Goal/Value: objektif 2 (lebih tepat): COCOK = syarat terpenuhi.
+  - Ukur dengan: rating "Seberapa cocok sama dirimu?" dari mentee jenjang sekolah.
+- [QC Farhan] **Alasan di luar jangkauan yang jujur**: detail beasiswa dan lembar Cek Syarat menyebut alasan sebenarnya (jenjang lain, tujuan kuliah dalam/luar negeri berbeda, atau tidak aktif), bukan selalu "Di luar jenjangmu".
+- [QC Farhan] **Tujuan kuliah di data kurasi**: 38 beasiswa terkurasi kini punya tujuan dalam/luar negeri (program yang bisa dua-duanya dibiarkan kosong), dipasang migration `2026_12_26_100200`.
+- [QC Farhan] **Rapi kecil**: catatan Rekomendasi diperbarui, XP dan level tidak lagi tampil di Daftar (sama seperti header), dan di HP pilihan kelas/semester otomatis digulir ke layar setelah memilih jenjang.
+
 ## V2.23.0 (2026-12-10)
 - [Insting Farhan] **Profiling ulang untuk semua mentee**: karena struktur data beasiswa berubah, setiap mentee yang profilnya dibuat sebelum versi profiling 2 diarahkan sekali ke *Profiling ulang* (jawaban lama sudah terisi, tinggal cek) lalu kembali ke halaman yang tadi dibuka. Profil Diri sekarang terasa seperti profiling ulang: panel *Profiling ulang* dengan chip langkah (Target, Jenjang, Nilai, ... Telepon) dan setiap kotak ringkasan langsung membuka langkahnya. Langkah Nilai punya kolom opsional *Skor tes bahasa* (mis. IELTS 6.5) yang langsung dipakai pencocokan syarat bahasa.
   - Goal/Value: objektif 2 (lebih tepat): data profil sesuai filter dan syarat beasiswa terbaru, rekomendasi tidak bentrok dengan data lama.
