@@ -330,3 +330,32 @@ window.addEventListener('unhandledrejection', (event) => rememberError(event.rea
 ['gesturestart', 'gesturechange'].forEach((name) => {
     document.addEventListener(name, (event) => event.preventDefault(), { passive: false });
 });
+
+/**
+ * Leaving a game leaves full screen (revisi 2026-12-10, Farhan): full screen and the landscape lock belong to the
+ * game pages only ([data-game-root]). "Keluar", the back button, or any wire:navigate away from a game used to keep
+ * the browser in full screen, so the next page opened edge to edge without browser bars.
+ *
+ * @returns {void}
+ */
+const leaveGameFullscreen = () => {
+    if (document.querySelector('[data-game-root]') !== null) {
+        return;
+    }
+
+    delete document.documentElement.dataset.forceLandscape;
+    delete document.documentElement.dataset.gameMenu;
+
+    try {
+        window.screen?.orientation?.unlock?.();
+    } catch (error) {
+        // Orientation unlock is optional (iOS has none).
+    }
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+    }
+};
+
+document.addEventListener('livewire:navigated', leaveGameFullscreen);
+window.addEventListener('pageshow', leaveGameFullscreen);

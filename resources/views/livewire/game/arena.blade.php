@@ -46,7 +46,7 @@
         </button>
 
         <div x-show="open" x-transition.opacity.scale.origin.top.left class="sk-glass-dark pointer-events-auto flex flex-wrap items-center gap-2 rounded-[18px] p-1.5 pe-2 shadow-lg">
-            <a href="{{ route('game.index') }}" wire:navigate data-sfx="back" class="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 font-display text-xs font-black text-white hover:bg-white/20">
+            <a href="{{ route('game.index') }}" wire:navigate x-on:click="document.fullscreenElement && document.exitFullscreen?.().catch(() => {})" data-sfx="back" class="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 font-display text-xs font-black text-white hover:bg-white/20">
                 <x-icons.app-icon name="arrow-left" class="size-4" /> {{ __('Keluar') }}
             </a>
             <span class="inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-display text-xs font-black" data-test="arena-coins">
