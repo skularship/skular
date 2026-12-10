@@ -1038,7 +1038,8 @@
                 ],
                 "requirement_tags": [
                     "esai",
-                    "wawancara"
+                    "wawancara",
+                    "rekomendasi"
                 ],
                 "usual_open_month": 8,
                 "scope": "dalam_negeri"
@@ -1107,6 +1108,20 @@
                 }
             ],
             "documents": [],
+            "document_rules": {
+                "remove": [
+                    "\\bcv\\b",
+                    "curriculum vitae",
+                    "daftar riwayat hidup"
+                ],
+                "add": [
+                    {
+                        "name": "Surat rekomendasi",
+                        "detail": "Wajib. Minta dari guru, dosen, atau tokoh yang mengenal prestasimu, sesuai format di pedoman BU.",
+                        "required": true
+                    }
+                ]
+            },
             "files": [],
             "sources": [
                 {
@@ -1125,7 +1140,7 @@
                     "note": "Syarat S1-S3 dan jalur seleksi."
                 }
             ],
-            "qc": "Nominal biaya hidup tidak dipublikasikan untuk 2026 (angka Rp1,4 jt/bulan adalah data 2020, tidak dipakai)."
+            "qc": "Nominal biaya hidup tidak dipublikasikan untuk 2026 (angka Rp1,4 jt/bulan adalah data 2020, tidak dipakai). Keputusan Farhan 2026-12-10: BU tidak meminta CV, surat rekomendasi wajib."
         },
         {
             "slug": "bsi-pelajar",

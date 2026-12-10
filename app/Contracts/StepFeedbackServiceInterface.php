@@ -44,4 +44,13 @@ interface StepFeedbackServiceInterface
      * @return list<array{step: string, title: string, confused: int, clear: int, last_at: string|null}>
      */
     public function confusingSteps(int $days = 14): array;
+
+    /**
+     * Every step answered in the last days with its Jelas/Bingung counts, most confusing share first (admin summary,
+     * keputusan Farhan 2026-12-10). Aggregate only, no mentee names.
+     *
+     * @param  int  $days  Window in days.
+     * @return list<array{step: string, title: string, confused: int, clear: int, confused_percent: int}>
+     */
+    public function summary(int $days = 30): array;
 }

@@ -35,3 +35,13 @@ menyentuh Diamond/XP di server.
 - Skill tanpa file suara sendiri memakai `skillSfx()` (suara terdekat menurut bentuk skill), bukan bunyi sintetis.
   Hero/skill baru: tambahkan `sfx: '...'` di `config.js` atau entri `sk_{hero}{i}` di `public/games/arena/sfx/manifest.json`.
 - Preview video galeri ada di `public/games/previews/arena.mp4`; rekam ulang bila tampilan game berubah banyak.
+
+## Save game, cangkang Skular, dan event (revisi 2026-12-10)
+- Profil `PR` disimpan juga di server per akun lewat `src/cloud.js` (`/game/arena/save`); `saveProfile()` memanggil hook
+  cloud (debounce 2,5 dtk + saat tab ditutup). Field baru di `PR` otomatis ikut; hero/skin/efek selalu digabung.
+- Di dalam iframe Skular `html.embed`: kiri atas dipakai tombol menu Skular (beri ruang ~52px untuk elemen baru di sana);
+  game mengirim `skular:game-gesture` (sentuhan pertama) dan `skular:game-ready` ke induk.
+- Event terbatas: `ARENA_EVENT` di `src/config.js`. Kepemilikan selama event lewat `ownsHero/ownsSkin/ownsFx`
+  (`keepsHero/keepsSkin` = koleksi tetap, dipakai peti dan toko). Jangan menulis `PR.owned.includes` langsung.
+- Kelancaran nomor satu: `adaptQuality()` menurunkan resolusi sampai 0,6x bila berat; `W.perf` dipakai saran grafik HD.
+

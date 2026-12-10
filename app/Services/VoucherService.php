@@ -407,6 +407,7 @@ class VoucherService implements VoucherServiceInterface
             // Feedback rewards are thanks, not preparation effort.
             ->where('reference', 'not like', 'effort:mentor_feedback:%')
             ->where('reference', 'not like', 'effort:match_feedback:%')
+            ->where('reference', 'not like', 'effort:step_feedback:%')
             ->count();
     }
 

@@ -275,6 +275,21 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
             ['label' => self::SOURCE_LABEL, 'url' => null, 'note' => 'Disusun dari situs resmi, booklet, dan pengumuman kampus/media, lalu angka dan tanggalnya dicocokkan antar sumber.'],
         ];
 
+        // Revisi 2026-12-10 (keputusan Farhan, Beasiswa Unggulan tanpa CV + surat rekomendasi wajib): rules that fix one
+        // berkas on any checklist, also one the AI found, without writing a whole checklist.
+        if (! $write_documents && is_array($entry['document_rules'] ?? null)) {
+            $patched = $this->patchDocuments((array) ($scholarship->research_documents ?? []), $entry['document_rules']);
+
+            if ($patched !== null) {
+                $updates['research_documents'] = $patched;
+                $updates['researched_at'] = $scholarship->researched_at ?? $now;
+
+                if (collect($patched)->every(fn (array $document): bool => (bool) ($document['verified'] ?? false))) {
+                    $updates['research_status'] = ScholarshipResearchServiceInterface::STATUS_ADMIN;
+                }
+            }
+        }
+
         if ($write_documents) {
             $updates += [
                 'research_documents' => $documents,
@@ -428,6 +443,41 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
             'closing_date' => $closing->toDateString(),
             'opening_date' => $opening?->toDateString(),
         ]);
+    }
+
+    /**
+     * Applies `document_rules` to a checklist: rows whose name matches a `remove` pattern go, every `add` row is put in
+     * (verified, replacing a row with the same name). Null when nothing changes.
+     *
+     * @param  array<int, mixed>  $documents
+     * @param  array<string, mixed>  $rules  {remove?: list<string> regex bodies, add?: list<array{name: string, detail?: string, required?: bool}>}
+     * @return list<array<string, mixed>>|null
+     */
+    private function patchDocuments(array $documents, array $rules): ?array
+    {
+        $remove = array_values(array_filter((array) ($rules['remove'] ?? []), 'is_string'));
+        $add = $this->documents((array) ($rules['add'] ?? []));
+        $add_names = array_map(fn (array $document): string => mb_strtolower($document['name']), $add);
+
+        $kept = array_values(array_filter($documents, function (mixed $document) use ($remove, $add_names): bool {
+            $name = is_array($document) ? (string) ($document['name'] ?? '') : '';
+
+            if ($name === '' || in_array(mb_strtolower(trim($name)), $add_names, true)) {
+                return false;
+            }
+
+            foreach ($remove as $pattern) {
+                if (preg_match('/'.str_replace('/', '\\/', $pattern).'/iu', $name) === 1) {
+                    return false;
+                }
+            }
+
+            return true;
+        }));
+
+        $patched = [...$kept, ...$add];
+
+        return $patched === array_values($documents) ? null : $patched;
     }
 
     /**

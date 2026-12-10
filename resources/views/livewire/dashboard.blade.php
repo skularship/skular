@@ -42,14 +42,9 @@
 
 <div class="mx-auto grid w-full max-w-5xl grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
     <div class="min-w-0">
-        {{-- Phones: the stats sit on top, like Duolingo's top bar. --}}
-        <div class="mb-4 flex flex-wrap items-center gap-2 lg:hidden" data-test="daftar-stats-mobile">
-            @include('partials.daftar-stats', ['journey' => $journey])
-        </div>
-
-        {{-- "Cara daftar pakai Skular" (revisi 2026-12-06 malam): a small pill brings it back after folding (per browser).
-             "Kamu di sini" follows the primary scholarship. Minimize by default (keputusan Farhan 2026-12-08): closed
-             until the mentee opens it, so it never pops up again after switching cards. --}}
+        {{-- Revisi 2026-12-10 (Farhan, "efisiensi & fokus"): one slim top row. On phones the streak sits here, and
+             "Cara daftar pakai Skular" joins it as a small pill (minimize by default: closed until opened, per browser).
+             "Kamu di sini" follows the primary scholarship. --}}
         @php
             $how_step = match (true) {
                 $primary === null => 1,
@@ -59,17 +54,21 @@
                 default => 3,
             };
         @endphp
-        {{-- Minimize by default (keputusan Farhan 2026-12-08): closed until the mentee opens it; "Langkah hari ini" leads. --}}
         <div x-data="{ open: localStorage.getItem('skular.how.open') === '1' }" class="mb-4" data-test="how-panel">
-            <section x-show="open" x-cloak x-transition.opacity class="sk-card relative border-2 border-brand-line bg-white p-5 sm:p-6">
-                <button type="button" x-on:click="open = false; localStorage.setItem('skular.how.folded', '1'); localStorage.removeItem('skular.how.open')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="contents lg:hidden" data-test="daftar-stats-mobile">
+                    @include('partials.daftar-stats', ['journey' => $journey])
+                </div>
+                <button type="button" x-show="! open" x-on:click="open = true; localStorage.setItem('skular.how.open', '1')" class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-display text-sm font-extrabold text-brand-teal-deep ring-1 ring-brand-line transition hover:ring-brand-teal/50" data-sfx="select" data-test="how-open">
+                    <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar') }}
+                </button>
+            </div>
+            <section x-show="open" x-cloak x-transition.opacity class="sk-card relative mt-3 border-2 border-brand-line bg-white p-5 sm:p-6">
+                <button type="button" x-on:click="open = false; localStorage.removeItem('skular.how.open')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
                     <x-icons.app-icon name="chevron-up" class="size-5" />
                 </button>
                 <x-guide.how-it-works :current="$how_step" :application="$primary" />
             </section>
-            <button type="button" x-show="! open" x-cloak x-on:click="open = true; localStorage.removeItem('skular.how.folded'); localStorage.setItem('skular.how.open', '1')" class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-brand-teal-deep hover:border-brand-teal/50" data-sfx="select" data-test="how-open">
-                <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar pakai Skular') }}
-            </button>
         </div>
 
         @if (! $user->hasCompletedProfile() || $queue->isEmpty())
@@ -161,49 +160,44 @@
                 >
                     <span class="absolute -top-14 -right-10 size-44 rounded-full bg-white/10" aria-hidden="true"></span>
 
-                    <div class="relative flex items-start gap-3 px-5 pt-5 sm:px-6">
+                    {{-- Revisi 2026-12-10 (Farhan): a slim card. Name first; the benefit stays folded behind the gift
+                         button (minimize by default); no eyebrow, pick count, community line or step count. --}}
+                    <div class="relative flex items-start gap-3 px-5 pt-4 sm:px-6" x-data="{ benefit: false }">
                         <div class="min-w-0 flex-1">
-                            <p class="font-display text-[0.8125rem] font-bold text-white/80">
-                                <x-edit.text key="ui:daftar.switcher.eyebrow" :default="__('Lagi kamu kejar')" :label="__('Daftar: label kartu ganti beasiswa')" />
-                                @if ($stack_count > 1)
-                                    <span class="num ms-1 rounded-full bg-white/15 px-2 py-0.5 text-xs" data-test="stack-count">{{ __(':count pilihanmu', ['count' => $stack_count]) }}</span>
+                            <div class="flex items-start gap-2">
+                                <h1 class="min-w-0 text-xl leading-tight font-black text-balance sm:text-[1.375rem]">{{ $scholarship?->scholarship_name }}</h1>
+                                @if ($benefit)
+                                    <button type="button" x-on:click="benefit = ! benefit" x-bind:aria-expanded="benefit" class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-white/15 text-brand-gold ring-1 ring-white/25 transition hover:bg-white/25" aria-label="{{ __('Lihat benefit') }}" data-sfx="select" data-test="stack-benefit-toggle">
+                                        <x-icons.app-icon name="gift" class="size-4" />
+                                    </button>
                                 @endif
-                            </p>
-                            <h1 class="mt-1 text-[1.375rem] leading-tight font-black text-balance sm:text-2xl">{{ $scholarship?->scholarship_name }}</h1>
+                            </div>
                             @if ($benefit)
-                                <p class="mt-1 flex items-center gap-1.5 font-display text-sm font-bold text-brand-gold" data-test="stack-benefit">
-                                    <x-icons.app-icon name="gift" class="size-4" />{{ $benefit }}
-                                </p>
-                            @endif
-                            @if (($community['preparing'] ?? null) !== null)
-                                <p class="mt-1 flex items-center gap-1.5 text-xs text-white/85" data-test="community-preparing">
-                                    <x-icons.app-icon name="user-group" class="size-4" />{{ __(':count mentee lain lagi menyiapkan ini juga', ['count' => $community['preparing']]) }}
-                                </p>
+                                <p x-show="benefit" x-cloak x-transition.opacity class="mt-1.5 rounded-xl bg-white/10 px-3 py-2 text-[0.8125rem] leading-snug text-white/90" data-test="stack-benefit">{{ $benefit }}</p>
                             @endif
                         </div>
 
                         @if ($stack_count > 1)
-                            {{-- Revisi 2026-12-05: bigger, labelled controls so it is clear there are more picks. --}}
-                            <div class="flex shrink-0 flex-col items-center gap-1 rounded-2xl bg-white/12 p-1 ring-1 ring-white/25">
-                                <button type="button" x-on:click="flip(-1)" data-sfx="none" class="sk-deck-btn grid size-11 place-items-center rounded-xl bg-white/20 transition hover:bg-white/35 active:scale-90" aria-label="{{ __('Beasiswa sebelumnya') }}" data-test="stack-up">
-                                    <x-icons.app-icon name="chevron-up" class="size-6" />
+                            <div class="flex shrink-0 items-center gap-1 rounded-full bg-white/12 p-1 ring-1 ring-white/25">
+                                <button type="button" x-on:click="flip(-1)" data-sfx="none" class="sk-deck-btn grid size-8 place-items-center rounded-full bg-white/15 transition hover:bg-white/30 active:scale-90" aria-label="{{ __('Beasiswa sebelumnya') }}" data-test="stack-up">
+                                    <x-icons.app-icon name="chevron-up" class="size-4" />
                                 </button>
-                                <span class="num font-display text-[0.6875rem] font-black text-white/90">{{ $stack_index + 1 }}/{{ $stack_count }}</span>
-                                <button type="button" x-on:click="flip(1)" data-sfx="none" class="sk-deck-btn grid size-11 place-items-center rounded-xl bg-white text-brand-teal-deep shadow-[0_3px_0_var(--color-brand-teal-deep)] transition hover:bg-white/90 active:scale-90" aria-label="{{ __('Beasiswa berikutnya') }}" data-test="stack-down">
-                                    <x-icons.app-icon name="chevron-down" class="size-6" />
+                                <span class="num px-0.5 font-display text-[0.6875rem] font-black text-white/90">{{ $stack_index + 1 }}/{{ $stack_count }}</span>
+                                <button type="button" x-on:click="flip(1)" data-sfx="none" class="sk-deck-btn grid size-8 place-items-center rounded-full bg-white text-brand-teal-deep transition hover:bg-white/90 active:scale-90" aria-label="{{ __('Beasiswa berikutnya') }}" data-test="stack-down">
+                                    <x-icons.app-icon name="chevron-down" class="size-4" />
                                 </button>
                             </div>
                         @endif
                     </div>
 
-                    <div class="relative px-5 pt-4 sm:px-6">
+                    <div class="relative px-5 pt-3 sm:px-6">
                         <x-ui.cute-progress :value="$path['percent']" tone="sunrise" on-dark :label="__('Progres jalan beasiswa ini')" />
                     </div>
 
                     @if ($today_leg)
-                        <div class="relative px-5 pt-4 sm:px-6">
-                            <button type="button" x-on:click="$dispatch('open-step', @js($today_leg['key']))" class="flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left text-brand-ink shadow-[0_4px_0_var(--color-brand-teal-deep)] transition hover:-translate-y-0.5 active:translate-y-0.5" data-sfx="next" data-test="today-step">
-                                <span class="sk-grad-sunrise grid size-10 shrink-0 place-items-center rounded-xl"><x-icons.app-icon :name="$today_leg['icon']" class="size-5" /></span>
+                        <div class="relative px-5 pt-3 sm:px-6">
+                            <button type="button" x-on:click="$dispatch('open-step', @js($today_leg['key']))" class="flex w-full items-center gap-3 rounded-2xl bg-white px-3.5 py-2.5 text-left text-brand-ink shadow-[0_4px_0_var(--color-brand-teal-deep)] transition hover:-translate-y-0.5 active:translate-y-0.5" data-sfx="next" data-test="today-step">
+                                <span class="sk-grad-sunrise grid size-9 shrink-0 place-items-center rounded-xl"><x-icons.app-icon :name="$today_leg['icon']" class="size-5" /></span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-display text-xs font-bold text-zinc-500">{{ __('Langkah hari ini') }}</span>
                                     <span class="block truncate font-display text-[0.9375rem] font-extrabold">{{ $leg_title($today_leg) }}</span>
@@ -213,17 +207,23 @@
                         </div>
                     @endif
 
-                    <div class="relative mt-3 flex flex-wrap items-center justify-between gap-3 px-5 pb-5 sm:px-6">
-                        <p class="num text-sm text-white/85">
-                            {{ __(':done/:total langkah', ['done' => $path['done'], 'total' => $path['total']]) }}@if ($waits_next_cycle) · {{ __('belum dibuka lagi') }}@elseif ($days_left !== null) · {{ $days_left > 0 ? __('tutup :count hari lagi', ['count' => $days_left]) : __('tutup hari ini') }}@endif
-                        </p>
-                        <div class="flex items-center gap-2">
+                    {{-- Revisi 2026-12-10: the deadline as a small chip, the actions as two light round buttons. --}}
+                    <div class="relative mt-3 flex items-center justify-between gap-2 px-5 pb-4 sm:px-6">
+                        @if ($waits_next_cycle || $days_left !== null)
+                            <span class="inline-flex min-w-0 items-center gap-1 truncate rounded-full bg-white/12 px-2.5 py-1 font-display text-xs font-bold text-white/90" data-test="stack-deadline">
+                                <x-icons.app-icon name="clock" class="size-3.5 shrink-0" />
+                                <span class="num truncate">{{ $waits_next_cycle ? __('belum dibuka lagi') : ($days_left > 0 ? __('tutup :count hari lagi', ['count' => $days_left]) : __('tutup hari ini')) }}</span>
+                            </span>
+                        @else
+                            <span></span>
+                        @endif
+                        <div class="flex shrink-0 items-center gap-1.5">
                             @if ($selected_count < $max_selections)
-                                <a href="{{ route('scholarships.index') }}" wire:navigate class="grid size-10 place-items-center rounded-xl border-2 border-dashed border-white/40 transition hover:bg-white/10" aria-label="{{ __('Tambah beasiswa') }}" data-test="switch-add">
-                                    <x-icons.app-icon name="plus" class="size-5" />
+                                <a href="{{ route('scholarships.index') }}" wire:navigate class="grid size-9 place-items-center rounded-full bg-white/12 ring-1 ring-white/30 transition hover:bg-white/25" aria-label="{{ __('Tambah beasiswa') }}" title="{{ __('Tambah beasiswa') }}" data-test="switch-add">
+                                    <x-icons.app-icon name="plus" class="size-4" />
                                 </a>
                             @endif
-                            <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="flex items-center gap-2 rounded-xl border-2 border-white/40 px-3.5 py-2 font-display text-sm font-extrabold transition hover:bg-white/10 active:scale-[0.97]" data-test="daftar-info">
+                            <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/12 px-3 font-display text-xs font-extrabold ring-1 ring-white/30 transition hover:bg-white/25 active:scale-[0.97]" data-test="daftar-info">
                                 <x-icons.app-icon name="information-circle" class="size-4" />
                                 {{ __('Info beasiswa') }}
                             </a>
@@ -236,8 +236,8 @@
         {{-- Keputusan Farhan 2026-12-08: two views of the same steps, "Jalan" (Duolingo, default) and "Simpel"
              (dropdowns). The pick is saved per mentee; every Daftar visit records which view it used. --}}
         @if ($primary !== null)
-            <div class="mt-5 mb-3 flex items-center justify-between gap-3" data-test="view-toggle">
-                <p class="font-display text-sm font-extrabold text-brand-ink">{{ __('Langkahmu') }}</p>
+            {{-- Revisi 2026-12-10: no "Langkahmu" heading, the toggle alone. --}}
+            <div class="mt-4 mb-2 flex items-center justify-end" data-test="view-toggle">
                 <div class="inline-flex rounded-full border-2 border-brand-line bg-white p-1" role="group" aria-label="{{ __('Pilih tampilan') }}">
                     @foreach (['jalan' => ['icon' => 'map', 'label' => __('Jalan')], 'simpel' => ['icon' => 'list-bullet', 'label' => __('Simpel')]] as $view_key => $view_option)
                         <button

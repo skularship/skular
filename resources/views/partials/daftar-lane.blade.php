@@ -12,9 +12,10 @@
     $cloud_gap = 132;
     $offsets = [-70, 70, -70, 70, -70, 70, -70, 70, -70, 70, -70, 70];
     $first_after = collect($legs)->search(fn (array $leg): bool => ($leg['phase'] ?? null) === 'after');
-    // The scholarship's own stages start at berkas: a small "Tahapan seleksi" pill sits in a wider gap above it.
+    // The scholarship's own stages start at berkas. Revisi 2026-12-10 (Farhan): the "Tahapan seleksi" label is a cloud
+    // band too, like "Setelah kamu kirim", in a wider gap above it.
     $first_stage = $scholarship !== null ? collect($legs)->search(fn (array $leg): bool => $leg['key'] === 'berkas') : false;
-    $stages_gap = 52;
+    $stages_gap = 104;
     $points = [];
 
     foreach ($legs as $index => $leg) {
@@ -28,6 +29,8 @@
 
     $cloud_band = $row_height + $cloud_gap - $node_size - 60;
     $cloud_top = $first_after !== false ? $points[$first_after]['y'] - $node_size / 2 - 30 - $cloud_band : null;
+    $stages_band = $row_height + $stages_gap - $node_size - 44;
+    $stages_top = $first_stage !== false ? $points[$first_stage]['y'] - $node_size / 2 - 18 - $stages_band : null;
     $waiting_height = 260;
     $path_height = ($points === [] ? $top_gap : end($points)['y'] + $node_size / 2) + ($analysis_pending ? $waiting_height : 40);
 @endphp
@@ -75,6 +78,11 @@
         <x-journey.cloud-divider :label="__('Setelah kamu kirim')" class="absolute left-1/2 w-[min(560px,100%)] -translate-x-1/2" style="top: {{ $cloud_top }}px; height: {{ $cloud_band }}px" data-test="after-submit-label" />
     @endif
 
+    @if ($stages_top !== null)
+        {{-- This scholarship's selection stages follow, starting with the administrative one (berkas), in their real order. --}}
+        <x-journey.cloud-divider :label="__('Tahapan seleksi :name', ['name' => $scholarship->scholarship_name])" class="absolute left-1/2 w-[min(560px,100%)] -translate-x-1/2" style="top: {{ $stages_top }}px; height: {{ $stages_band }}px" data-test="stages-label" />
+    @endif
+
     @if ($analysis_pending)
         {{-- The AI is studying this "Hanya informasi" scholarship: its own stages appear when it is done. --}}
         <div class="absolute inset-x-0 mx-auto w-[min(340px,100%)]" style="top: {{ ($points === [] ? $top_gap : end($points)['y'] + $node_size / 2) + 24 }}px" wire:init="analyzeScholarship" wire:poll.8s.keep-alive data-test="analysis-waiting">
@@ -95,14 +103,6 @@
                 };
             @endphp
 
-            @if ($index === $first_stage)
-                {{-- This scholarship's selection stages follow, starting with the administrative one (berkas), in their real order. --}}
-                <li class="absolute inset-x-0 flex justify-center" style="top: {{ $point['y'] - $node_size / 2 - 80 }}px">
-                    <p class="flex max-w-full items-center gap-1.5 truncate rounded-full bg-brand-orange/10 px-3 py-1 font-display text-xs font-extrabold text-brand-orange" data-test="stages-label">
-                        <x-icons.app-icon name="map" class="size-4 shrink-0" />{{ __('Tahapan seleksi :name', ['name' => $scholarship->scholarship_name]) }}
-                    </p>
-                </li>
-            @endif
 
             <li id="langkah-{{ $leg['key'] }}" class="sk-node-in absolute scroll-mt-24" style="left: {{ $point['x'] - $node_size / 2 }}px; top: {{ $point['y'] - $node_size / 2 }}px; width: {{ $node_size }}px; height: {{ $node_size }}px; animation-delay: {{ $index * 70 }}ms" data-test="langkah-{{ $leg['key'] }}" data-state="{{ $leg['state'] }}">
                 @if ($leg['state'] === 'current')

@@ -8,8 +8,9 @@
     data-game-root
     x-effect="open ? (document.documentElement.dataset.gameMenu = '1') : delete document.documentElement.dataset.gameMenu"
     data-test="arena-page"
+    x-on:skular-game-menu.window="open = true"
     x-data="{
-        open: true,
+        open: false,
         full: false,
         toggleFull() {
             const el = document.documentElement;
@@ -18,7 +19,7 @@
         {{-- The game has its own music: the site ambient music pauses here and comes back on leaving. --}}
         destroy() { window.dispatchEvent(new CustomEvent('skular-audio-resume', { detail: { reason: 'arena' } })); },
     }"
-    x-init="window.dispatchEvent(new CustomEvent('skular-audio-suspend', { detail: { reason: 'arena' } })); setTimeout(() => open = false, 6000); document.addEventListener('fullscreenchange', () => full = !! document.fullscreenElement)"
+    x-init="window.dispatchEvent(new CustomEvent('skular-audio-suspend', { detail: { reason: 'arena' } })); document.addEventListener('fullscreenchange', () => full = !! document.fullscreenElement)"
 >
     <iframe
         src="{{ asset('games/arena/index.html') }}"
@@ -29,6 +30,8 @@
         data-test="arena-frame"
         x-on:load="$el.focus()"
     ></iframe>
+
+    @include('partials.game-fullscreen', ['title' => __('Skular Arena')])
 
     @include('partials.game-landscape')
 

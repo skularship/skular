@@ -778,3 +778,32 @@ body.amove,body.amove canvas{cursor:crosshair!important}
 .rsm-btns button { border: 0; border-radius: 14px; padding: 12px; font: inherit; font-weight: 900; font-size: 15px; cursor: pointer; }
 .rsm-yes { background: linear-gradient(180deg, #ffd34a, #f59e0b); color: #16242f; box-shadow: 0 4px 0 #b4690e; }
 .rsm-no { background: rgba(255, 255, 255, .1); color: #fff; border: 1.5px solid rgba(255, 255, 255, .18) !important; }
+
+/* Di dalam Skular (iframe, html.embed): kiri atas dipakai tombol menu Skular, jadi tombol kembali, profil,
+   dan minimap digeser supaya tidak bertabrakan. */
+.embed .hm-top{padding-left:calc(var(--s)*2.4 + 52px)}
+.embed .hm-box>.hd{padding-left:calc(var(--g)*2 + 48px)}
+.embed .pr-top{padding-left:62px}
+.embed #mm{top:52px;border-radius:0 8px 8px 0;border-top-width:2px}
+/* Event terbatas: tanda mode yang disarankan dan baris event di Hari Ini. */
+.mc-tag{position:absolute;top:6px;right:6px;z-index:2;font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:#ffc23a;color:#2a1800}
+.ti.e{background:linear-gradient(160deg,#ffe38a,#ff7ad8);color:#2a1000}
+.td.ev{background:linear-gradient(90deg,rgba(255,122,216,.22),rgba(255,194,58,.12) 60%,transparent)}
+/* Saran setelah battle (naik tingkat bot, grafik lebih HD) */
+.rs-tips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:min(860px,96vw)}
+.rs-tip{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;border-radius:99px;background:rgba(58,160,255,.14);border:1px solid rgba(58,160,255,.45);color:#dbe9ff;font-size:calc(var(--s)*2.4);font-weight:700;text-align:left}
+.rs-tip b{flex:none;padding:3px 12px;border-radius:99px;background:#3aa0ff;color:#fff;font-weight:900}
+.rs-tip.done{opacity:.7}.rs-tip.done b{background:#2f8f6b}
+/* HP (layar pendek): hasil battle muat satu layar tanpa scroll. Rincian per baris disembunyikan, total tetap. */
+@media (max-height:500px){
+  #result{justify-content:flex-start;padding:6px 10px;gap:5px;overflow:hidden}
+  .rs-hd .big{font-size:calc(var(--s)*6)!important;line-height:1}.rs-hd .sub{font-size:calc(var(--s)*2.1)}
+  .rs-tabs button{padding:3px 12px;font-size:calc(var(--s)*2.2)}
+  .rs-body{gap:8px;min-height:0;flex:1 1 auto;max-height:calc(100dvh - 150px);overflow:auto}
+  .rs-me{width:calc(var(--s)*28);padding:6px;gap:0}.rs-me img{width:calc(var(--s)*9);height:calc(var(--s)*9)}.rs-me .rate{font-size:calc(var(--s)*5.5)}.rs-me .stars{display:none}
+  .rs-gain{padding:6px 10px;font-size:calc(var(--s)*2.2)}
+  .rs-gain .ln:not(.tot):not(.exp):not(.ber):not(.dim){display:none}
+  .rs-loop{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;margin:4px 0}.rs-loop .lp small{display:none}
+  .rs-tip{font-size:calc(var(--s)*2);padding:3px 6px 3px 10px}
+  #result .play{padding:calc(var(--s)*1) calc(var(--s)*6)}
+}

@@ -27,6 +27,25 @@ dengan goal Skular**.
 
 ---
 
+## V2.26.0 (2026-12-10)
+- [Insting Farhan] **Daftar lebih ramping**: kartu beasiswa tanpa label pilihan, hitungan mentee lain, dan hitungan langkah; benefit tertutup di balik tombol hadiah; tenggat jadi chip; *Cara daftar* jadi pil kecil di baris streak. Label *Tahapan seleksi* di Jalan memakai pita awan yang lebih tebal dan tegas, sama seperti pembatas *Setelah kamu kirim*.
+  - Goal/Value: mudah dipakai: layar pertama hanya yang penting.
+  - Ukur dengan: klik *Langkah hari ini* per kunjungan Daftar.
+- [Insting Farhan] **Tampilan Kecil benar-benar kecil**: di HP 13px dan seluruh tampilan (kartu, tombol, ikon, teks berpiksel tetap) ikut skala, bukan hanya teks.
+- [Bug] **Beasiswa Unggulan**: CV dibuang dari berkas, *Surat rekomendasi* wajib ditambahkan (data kurasi + checklist mentee yang belum disentuh).
+- [Insting Farhan] **Live Mentor ingat konteks** selama di halaman yang sama (pindah halaman = mulai bersih, tombol *Mulai ulang*); saat Mentor bertanya balik, ada pilihan A/B/C yang bisa diketuk + *Tulis sendiri*. Setiap pertanyaan menyimpan topik + teks yang disamarkan: topik favorit mentee membuat jawaban Mentor-nya makin personal, tim melihat ringkasan tanpa nama.
+  - Goal/Value: moat data (apa yang paling ditanyakan mentee) + AI sesuai ekspektasi.
+  - Lolos tes ChatGPT? Ya: Mentor tahu halaman, langkah, dan topik yang sering ditanyakan mentee itu.
+  - Ukur dengan: persen jawaban Mentor yang dilanjutkan lewat pilihan, topik teratas per minggu.
+- [Insting Farhan] **Masukan singkat lebih didorong**: baris *Langkah ini jelas?* dan *Seberapa cocok* menyala bila mentee sudah lama/sering di bagian itu; jawaban pertama per langkah +1 Diamond. Dasbor admin punya widget **Suara mentee** (persen Bingung per langkah, rata-rata kecocokan, rating + topik Mentor, pertanyaan terbaru tersamar).
+  - Ukur dengan: jumlah jawaban Jelas/Bingung per 100 kunjungan langkah.
+- [Insting Farhan] **Economic moat Kenali Diri**: Esai dan Wawancara menampilkan tiga pintu *Sangat dianjurkan* (Pengalaman, Benang merah/Ikigai, Masa depan); menemukan benang merah +15 Diamond.
+  - Ukur dengan: persen mentee esai/wawancara yang membuka pintu cerita.
+- [Bug] **Save game per akun**: hero yang dibeli di Skular Arena hilang setelah logout/login karena hanya tersimpan di browser. Kini progres Arena tersimpan di server per akun dan pembelian selalu digabung.
+- [Insting Farhan] **Game lebih mulus di HP**: layar penuh otomatis dan kembali normal saat keluar; layar muat hanya muncul bila lama; gestur kembali pertama membuka menu game; joystick tidak lagi macet setelah kembali cepat; tombol menu Skular tidak lagi menabrak tombol kembali game; tiap game punya tombol **Beranda** setelah sesi; hasil battle Arena muat satu layar HP. Kelancaran nomor satu: bila berat, resolusi Arena turun otomatis sampai 0,6x; bila match stabil 60fps, Arena menyarankan grafik lebih HD.
+- [Insting Farhan] **Event Skular Arena "Semua Terbuka"** sampai 31 Des 2026 WIB: semua hero, skin, emblem, dan efek terbuka (koleksi tetap tidak diubah), skin terbaik (Premium 3D) dipakai bawaan, mode Fun disarankan. Bot kini mundur saat ditembak turret.
+  - Ukur dengan: match per mentee selama event, persen match mode Fun.
+
 ## V2.25.0 (2026-12-10)
 - [Insting Farhan] **Rating data beasiswa di admin** (tabel Beasiswa, kolom *Rating data*, tombol *Beri rating data* di tiap baris dan di halaman edit): bintang 1-5 per beasiswa. 42 beasiswa terkurasi langsung dapat rating otomatis dari tingkat keyakinan kurasi (tinggi 4, sedang 3, rendah 2); **rating 5 hanya diberikan Admin Product** setelah QC sendiri. Beasiswa lama yang belum dirating tampil *Belum dirating, perlu disusun dari sumber resmi* (antrean Tugas 2 Rancangan Proyek Database Beasiswa Gelombang 2).
   - Goal/Value: moat data: tim tahu beasiswa mana yang sudah bisa dipercaya dan mana yang harus dicek dulu.

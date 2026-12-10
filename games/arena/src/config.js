@@ -337,6 +337,13 @@ export const EMBLEM_OF = { FIGHTER: 'pejuang', TANK: 'pejuang', SUPPORT: 'penyih
 export const HERO_IDS = ['arka', 'nyala', 'sentra', 'kelam', 'bayu', 'sekar', 'rangga', 'retak', 'obsidi', 'wanara', 'ratri', 'kirana', 'gardu', 'gempar', 'baskara', 'tirta', 'lintang', 'pelita'];
 // v0.13: hero yang punya model 3D (TRELLIS). Model 3D = skin Premium 3D, wujud bawaan tetap model kode.
 export const HERO_3D = ['arka', 'gempar', 'wanara'];
+// Event terbatas: selama jendela ini semua hero, skin, emblem (level maks), dan efek terbuka.
+// Koleksi tetap pemain tidak diubah, jadi semuanya kembali seperti semula begitu event selesai.
+export const ARENA_EVENT = {
+  id: 'semua-terbuka-2026-12', n: 'Semua Terbuka',
+  from: Date.parse('2026-12-10T00:00:00+07:00'), until: Date.parse('2026-12-31T23:59:59+07:00'),
+  mode: 'komando',
+};
 export const FREE_HEROES = ['arka', 'nyala', 'sentra', 'kelam', 'bayu', 'sekar', 'rangga'];
 // Palet varian untuk hero duplikat.
 export const VARIANTS = {

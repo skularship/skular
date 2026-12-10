@@ -94,4 +94,23 @@ interface LiveMentorServiceInterface
      * Whether the session has answers and no feedback yet.
      */
     public function needsFeedback(User $user, string $session_uuid): bool;
+
+    /**
+     * Topic key of a question (config('live_mentor.topics') cue words, no AI); "lainnya" when none fits.
+     */
+    public function topicOf(string $question): string;
+
+    /**
+     * Labels of the topics this mentee asked about most lately (personal knowledge for the prompt).
+     *
+     * @return list<string>
+     */
+    public function interests(User $user): array;
+
+    /**
+     * Admin aggregate of what mentees ask: questions per topic and the latest masked questions (no names or ids).
+     *
+     * @return array{topics: list<array{topic: string, label: string, total: int, mentees: int}>, questions: list<array{topic: string, page: string, text: string, at: string}>}
+     */
+    public function topicInsights(int $days, int $recent = 8): array;
 }

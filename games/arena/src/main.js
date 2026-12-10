@@ -14,22 +14,32 @@ import { buildHome, showResult } from './home.js';
 import { matchSetup, randomHero } from './modes.js';
 import { PR } from './profile.js';
 import { initWallet } from './wallet.js';
+import { initCloud } from './cloud.js';
 import { equippedSkin, emblemMul, effectOn } from './economy.js';
 import { HEROES, EMBLEM_OF } from './config.js';
 import { initShowcase, renderShowcase } from './showcase.js';
 import { setListener, initAudio, SFX, ambient, announce } from './audio.js';
 import { trackMatch, pendingMatch, restoreMatch, askResume, clearMatch } from './resume.js';
 
+// Di dalam halaman Skular (iframe): beri ruang untuk tombol menu Skular di kiri atas, dan beri tahu halaman induk
+// sentuhan pertama pemain supaya induk bisa meminta layar penuh (izin browser butuh gestur pengguna).
+if (window.self !== window.top) {
+  document.documentElement.classList.add('embed');
+  const gesture = () => { try { window.parent.postMessage({ type: 'skular:game-gesture' }, location.origin); } catch { /* induk beda origin */ } };
+  window.addEventListener('pointerdown', gesture, { once: true, capture: true });
+  window.addEventListener('keydown', gesture, { once: true, capture: true });
+}
 buildNav();
 W.onQuality = q => { setFxScale(q === 'tinggi' ? 1.5 : q === 'ringan' ? 0.4 : q === 'hemat' ? 0.7 : 1); setLightK(q === 'tinggi' ? 1.35 : 1); W.fxLow = false; };
 initWorld(document.getElementById('cv'), S.quality === 'ringan'); applyQuality(S.quality);
 initFx(); initRender(); initIndicators();
 // Model Meshy/Mixamo dimuat dulu (kalau ada), baru potret dan menu dibuat.
 const bootEl = document.getElementById('boot');
-await Promise.all([loadAssets(), initWallet(PR)]);
+await Promise.all([loadAssets(), initCloud().then(() => initWallet(PR))]);
 const PORT = makePortraits(W.renderer); setPortraits(PORT);
 buildHud(); setupInput();
 if (bootEl) bootEl.remove();
+try { if (window.self !== window.top) window.parent.postMessage({ type: 'skular:game-ready' }, location.origin); } catch { /* induk beda origin */ }
 
 let running = false, acc = 0, last = performance.now(), frames = [], ended = false;
 const STEP = 1 / 60;
@@ -37,6 +47,7 @@ function start(hid) {
   initAudio(); SFX('click'); clearMatch();
   const ms = matchSetup(PR.mode, S.diff); if (ms.rules.randomHero) hid = randomHero();
   const sk = equippedSkin(hid), em = PR.emblem || EMBLEM_OF[HEROES[hid].role] || 'pejuang';
+  W.perf = { good: 0, all: 0, drops: 0 };
   newMatch(hid, sk.v, ms.diff, PR.emblem, { skinBonus: sk.bonus, emMul: emblemMul(em), rules: ms.rules, spell: PR.spell });
   G.player.recallCol = effectOn('recall')?.col; G.player.elimCol = effectOn('elim')?.col;
   showLoading(() => {
@@ -51,6 +62,7 @@ function resumeMatch(data) {
   initAudio(); SFX('click');
   const quizOk = Number(data.g?.quizOk) || 0;
   if (!restoreMatch(data)) { clearMatch(); return; }
+  W.perf = { good: 0, all: 0, drops: 0 };
   showLoading(() => {
     show('none'); setupMatchHud(); G.quizOk = quizOk; resetJoy(); warmFx(); running = true; ended = false; acc = 0; last = performance.now();
     updateCamera(G.player.x, G.player.z, 0, true);

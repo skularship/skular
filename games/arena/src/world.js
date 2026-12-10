@@ -11,7 +11,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { wallDist, segDist } from './nav.js';
 import { S as SET } from './settings.js';
 
-export const W = { cam: { free: false, hold: false, x: 0, z: 0, zoom: 1 }, renderer: null, scene: null, camera: null, camT: new THREE.Vector3(), shake: 0, bushMeshes: [], water: null, quality: 1, dprCap: 2, composer: null, bloom: null, sun: null, post: false, dpr: 1, pxBudget: 2.4e6 };
+export const W = { cam: { free: false, hold: false, x: 0, z: 0, zoom: 1 }, renderer: null, scene: null, camera: null, camT: new THREE.Vector3(), shake: 0, bushMeshes: [], water: null, quality: 1, dprCap: 2, composer: null, bloom: null, sun: null, post: false, dpr: 1, pxBudget: 2.4e6, dprMin: 1, perf: { good: 0, all: 0, drops: 0 } };
 export const RAMP = toonRamp();
 
 export function initWorld(canvas, light = false) {
@@ -57,7 +57,7 @@ export function applyQuality(q) {
   const light = q === 'ringan';
   const shadows = q !== 'hemat' && !light;
   W.pxBudget = light ? 0.55e6 : q === 'hemat' ? 1.1e6 : q === 'tinggi' ? 2.8e6 : 2.4e6;
-  W.dprCap = light ? 1 : q === 'hemat' ? 1.25 : 2;
+  W.dprCap = light ? 1 : q === 'hemat' ? 1.25 : 2; W.dprMin = 1;
   W.fxHigh = q === 'tinggi'; W.onQuality && W.onQuality(q);
   if (W.scene) { W.scene.environmentIntensity = light ? 0 : 0.32; }
   const ms = q === 'tinggi' ? 2048 : 1024; if (W.sun && W.sun.shadow.mapSize.x !== ms) { W.sun.shadow.mapSize.set(ms, ms); if (W.sun.shadow.map) { W.sun.shadow.map.dispose(); W.sun.shadow.map = null; } }
@@ -65,16 +65,21 @@ export function applyQuality(q) {
   setPost(false); resize();
 }
 // Resolusi: batasi jumlah piksel (layar besar tidak perlu DPR 2 penuh), lalu turunkan otomatis kalau frame berat.
-function targetDpr() { const w = innerWidth, h = innerHeight; return Math.max(1, Math.min(devicePixelRatio || 1, W.dprCap, Math.sqrt(W.pxBudget / (w * h)))); }
+function targetDpr() { const w = innerWidth, h = innerHeight; return Math.max(W.dprMin, Math.min(devicePixelRatio || 1, W.dprCap, Math.sqrt(W.pxBudget / (w * h)))); }
 let slowAcc = 0, slowN = 0, cool = 0;
 export function adaptQuality(dt) {
   cool -= dt; slowAcc += dt; slowN++;
   if (slowAcc < 1) return;
   const avg = slowAcc / slowN; slowAcc = 0; slowN = 0;
+  // catatan kelancaran per detik: dipakai untuk menyarankan grafik lebih HD bila HP-nya kuat
+  W.perf.all++; if (avg <= 0.0178) W.perf.good++;
   if (avg > 0.0185 && cool <= 0) {
+    W.perf.drops++;
     if (W.dpr > 1.01) { W.dprCap = Math.max(1, W.dpr - 0.25); resize(); cool = 2; }
     else if (!W.fxLow && avg > 0.021) { W.fxLow = true; W.onFxLow && W.onFxLow(); cool = 2; }
     else if (W.renderer.shadowMap.enabled && avg > 0.022) { W.renderer.shadowMap.enabled = false; W.sun.castShadow = false; W.scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); cool = 3; }
+    // HP paling lemah: kelancaran nomor satu, jadi resolusi boleh turun di bawah 1x (sampai 0,6x)
+    else if (W.dprMin > 0.6) { W.dprMin = Math.max(0.6, W.dprMin - 0.1); W.dprCap = Math.min(W.dprCap, W.dprMin); resize(); cool = 2; }
   }
 }
 export function resize() {

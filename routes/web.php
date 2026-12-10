@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\ChangeUnverifiedEmailController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\BehaviorDurationController;
 use App\Http\Controllers\EventCalendarController;
+use App\Http\Controllers\GameSaveController;
 use App\Http\Controllers\HealthCheckController;
 use App\Http\Controllers\IqMaterialPdfController;
 use App\Http\Controllers\OfficialLinkController;
@@ -188,6 +189,9 @@ Route::middleware($under_construction_middleware)->group(function () {
             Route::post('game/arena/earn', [ArenaWalletController::class, 'earn'])->name('game.arena.earn');
             Route::post('game/arena/spend', [ArenaWalletController::class, 'spend'])->name('game.arena.spend');
             Route::post('game/arena/match', [ArenaWalletController::class, 'match'])->name('game.arena.match');
+            // Save game per account (revisi 2026-12-10): heroes and skins follow the mentee, not the browser.
+            Route::get('game/{game}/save', [GameSaveController::class, 'show'])->name('game.save.show');
+            Route::post('game/{game}/save', [GameSaveController::class, 'store'])->name('game.save.store');
         });
         // Skular Arcade (Skular Bird, Skular Run, Skular vs Zombie): shared Diamond economy, upgrades, & weekly leaderboards.
         Route::livewire('game/bird', GamePlay::class)->defaults('game', 'skular-bird')->name('game.bird');
