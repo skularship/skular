@@ -37,7 +37,7 @@
             <label class="flex flex-col gap-1">
                 <span class="text-sm">{{ __('Nama beasiswa') }}</span>
                 <input type="text" x-ref="name" wire:model="name" maxlength="200" required class="sk-field h-11 w-full rounded-2xl px-4" placeholder="{{ __('Mis. Beasiswa Unggulan') }}" data-test="missing-request-name" />
-                @error('name') <span class="text-xs font-semibold text-brand-coral">{{ $message }}</span> @enderror
+                @error('name') <span class="text-xs font-semibold text-coral-ink">{{ $message }}</span> @enderror
             </label>
 
             <div class="grid gap-3 sm:grid-cols-[9rem_1fr]">
@@ -53,7 +53,7 @@
                 <label class="flex flex-col gap-1">
                     <span class="text-sm">{{ __('Tautan (kalau ada)') }}</span>
                     <input type="url" wire:model="link" maxlength="500" class="sk-field h-11 w-full rounded-2xl px-4" placeholder="https://" />
-                    @error('link') <span class="text-xs font-semibold text-brand-coral">{{ $message }}</span> @enderror
+                    @error('link') <span class="text-xs font-semibold text-coral-ink">{{ $message }}</span> @enderror
                 </label>
             </div>
 
