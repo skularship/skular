@@ -160,20 +160,20 @@
                 >
                     <span class="absolute -top-14 -right-10 size-44 rounded-full bg-white/10" aria-hidden="true"></span>
 
-                    {{-- Revisi 2026-12-10 (Farhan): a slim card. Name first; the benefit stays folded behind the gift
-                         button (minimize by default); no eyebrow, pick count, community line or step count. --}}
-                    <div class="relative flex items-start gap-3 px-5 pt-4 sm:px-6" x-data="{ benefit: false }">
+                    {{-- Revisi 2026-12-10 (Farhan): a slim card. Name first; the benefit shows by default and folds away
+                         with the gift button; no eyebrow, pick count, community line or step count. --}}
+                    <div class="relative flex items-start gap-3 px-5 pt-4 sm:px-6" x-data="{ benefit: true }">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-start gap-2">
                                 <h1 class="min-w-0 text-xl leading-tight font-black text-balance sm:text-[1.375rem]">{{ $scholarship?->scholarship_name }}</h1>
                                 @if ($benefit)
-                                    <button type="button" x-on:click="benefit = ! benefit" x-bind:aria-expanded="benefit" class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-white/15 text-brand-gold ring-1 ring-white/25 transition hover:bg-white/25" aria-label="{{ __('Lihat benefit') }}" data-sfx="select" data-test="stack-benefit-toggle">
+                                    <button type="button" x-on:click="benefit = ! benefit" x-bind:aria-expanded="benefit" class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-white/15 text-brand-gold ring-1 ring-white/25 transition hover:bg-white/25" aria-label="{{ __('Tampilkan atau sembunyikan benefit') }}" data-sfx="select" data-test="stack-benefit-toggle">
                                         <x-icons.app-icon name="gift" class="size-4" />
                                     </button>
                                 @endif
                             </div>
                             @if ($benefit)
-                                <p x-show="benefit" x-cloak x-transition.opacity class="mt-1.5 rounded-xl bg-white/10 px-3 py-2 text-[0.8125rem] leading-snug text-white/90" data-test="stack-benefit">{{ $benefit }}</p>
+                                <p x-show="benefit" x-transition.opacity class="mt-1.5 rounded-xl bg-white/10 px-3 py-2 text-[0.8125rem] leading-snug text-white/90" data-test="stack-benefit">{{ $benefit }}</p>
                             @endif
                         </div>
 
