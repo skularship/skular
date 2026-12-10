@@ -27,6 +27,20 @@ dengan goal Skular**.
 
 ---
 
+## V2.24.0 (2026-12-10)
+- [Insting Farhan] Dasbor `/admin` bisa diklik makin dalam: titik grafik (pendaftar, pengguna aktif, pembelian) membuka pop-up hari itu dengan grafik per jam + siapa saja user-nya, tarik dari satu titik ke titik lain untuk membaca rentang, kotak angka ikut hilang saat metriknya tidak dicentang.
+  - Goal/Value: moat data + keputusan cepat; CEO tidak perlu buka tabel untuk tahu "siapa" di balik angka.
+  - Ukur dengan: seberapa sering pop-up/rentang dibuka di `page_views` admin (tidak dihitung) → cukup dari pemakaian Farhan.
+- [Insting Farhan] **Pengguna aktif (unik)** tidak lagi menghitung orang yang baru daftar di hari yang sama (DAU di grafik, rentang, dan pop-up).
+- [Insting Farhan] **Jejak mentee** (`/admin/users/{id}/jejak`, tombol *Jejak* di tabel Pengguna, hanya Super Admin): profil & preferensi, beasiswa dipilih + langkah yang sudah dan "Bingung di", perilaku (jam, sumber, halaman), 60 jejak terakhir, pembelian, Diamond, laporan.
+- [Insting Farhan] Ringkasan atas jadi **2 kalimat utuh** (apa yang terjadi + kesimpulan), temuan penting diberi titik merah kecil.
+- [Bug] Bagian **Perilaku & retensi** tidak bisa dibuka di staging (widget memuat semua kunjungan sebulan ke memori); sekarang hemat memori, terbuka di tampilan ringkas, dan **Jam aktif** default *Semua waktu* + pilih rentang tanggal.
+- [Insting Farhan] **Keluhan & kebutuhan** bisa ditelusuri sampai titik macet: tiap baris membuka kalimat bottleneck, fakta, perjalanan (merah = paling banyak berhenti), pecahan yang bisa diklik untuk menyaring, jejak pelapor sebelum melapor, dan daftar mentee yang tertaut ke Jejak-nya. Tampil juga di tampilan ringkas.
+- [Insting Farhan] Peminat beasiswa: 10 teratas dulu, sisanya dibuka 50 per klik. Hadiah massal Pro/Diamond kini memungut email dari tempelan Google Form apa adanya (judul kolom, nama, waktu diabaikan).
+- [Feedback user] Panel **Urutkan** di halaman Beasiswa tidak terpotong lagi di HP (muncul dari bawah layar).
+
+---
+
 ## V2.23.1 (2026-12-10)
 - [QC Farhan, cek staging] **Siswa sekolah tidak lagi melihat beasiswa mahasiswa sebagai Sangat Cocok**: siswa SMP/SMA/SMK (dan lulusan yang belum kuliah) dihitung mulai semester 1, jadi beasiswa untuk semester 2 ke atas (mis. Gudang Garam, Bank Indonesia, Astra) jadi *Kurang Cocok* dengan alasan "Kamu belum kuliah".
   - Goal/Value: objektif 2 (lebih tepat): COCOK = syarat terpenuhi.
