@@ -105,6 +105,6 @@
     </div>
 
     @unless ($mobile)
-        <x-legal.links class="mt-2 gap-x-3 gap-y-1 px-2 text-[0.6875rem]" link-class="text-zinc-500 hover:text-brand-teal" />
+        <x-legal.links dropdown class="mt-1 text-[0.8125rem]" />
     @endunless
 </div>

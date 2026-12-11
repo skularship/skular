@@ -100,7 +100,7 @@
                     {{ $slot }}
 
                     {{-- The desktop sidebar carries these links; phones get them under the page. --}}
-                    <x-legal.links class="mt-10 justify-center gap-x-3 gap-y-1 text-xs lg:hidden" link-class="text-zinc-500 hover:text-brand-teal" />
+                    <x-legal.links dropdown class="mx-auto mt-10 max-w-60 text-xs lg:hidden" />
                 </main>
             </div>
         </div>
