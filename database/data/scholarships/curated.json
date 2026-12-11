@@ -4039,42 +4039,37 @@
         {
             "slug": "danish-government",
             "names": [
-                "Danish Government Scholarship"
+                "Danish Government Scholarship",
+                "Danish Government Scholarships"
             ],
             "levels": [
-                "S1"
+                "S2"
             ],
             "confidence": "sedang",
             "fields": {
-                "institution": "Universitas di Denmark",
+                "institution": "Kementerian Sains, Pendidikan Tinggi, dan Digital Denmark (lewat kampus)",
+                "link": "https://studyindenmark.dk/study-options/scholarships",
                 "funding_type": "parsial",
-                "funding_summary": "Bebas tuition penuh atau sebagian; sebagian kampus menambah tunjangan hidup. Otomatis saat daftar kuliah.",
+                "funding_summary": "Bebas biaya kuliah penuh/sebagian dan/atau tunjangan hidup, dipilih langsung oleh kampus Denmark.",
                 "key_benefits": [
-                    "Bebas tuition penuh atau sebagian",
-                    "Tunjangan hidup (sebagian kampus)"
+                    "Pembebasan biaya kuliah penuh atau sebagian",
+                    "Bisa ditambah tunjangan biaya hidup",
+                    "Diberikan kampus untuk mahasiswa full degree non-EU"
                 ],
                 "scope": "luar_negeri"
             },
             "funding": {
+                "basis": "ditentukan kampus",
+                "year": 2026,
                 "items": [
                     {
-                        "label": "Tuition",
+                        "label": "Pembebasan biaya kuliah dan/atau tunjangan hidup",
                         "amount": null,
                         "amount_max": null,
                         "unit": null,
-                        "currency": "IDR",
-                        "note": "Bebas penuh atau sebagian, tergantung kampus.",
+                        "currency": "DKK",
+                        "note": "Besaran ditentukan tiap kampus.",
                         "source_url": "https://studyindenmark.dk/study-options/scholarships",
-                        "confirmations": 1
-                    },
-                    {
-                        "label": "Tunjangan hidup",
-                        "amount": null,
-                        "amount_max": null,
-                        "unit": null,
-                        "currency": "IDR",
-                        "note": "Hanya di sebagian kampus; visa tetap butuh bukti dana sendiri.",
-                        "source_url": "https://www.sdu.dk/en/uddannelse/bachelor/bachelor-admission/scholarships-grants",
                         "confirmations": 1
                     }
                 ]
@@ -4082,26 +4077,32 @@
             "stages": [
                 {
                     "kind": "berkas",
-                    "title": "Daftar kuliah ke universitas Denmark",
-                    "needs": "Untuk S1 hanya program tertentu; dipertimbangkan otomatis tanpa formulir terpisah.",
-                    "timing": null
+                    "title": "Daftar program full degree di kampus Denmark",
+                    "needs": "Ikuti jalur beasiswa di laman admisi kampus pilihan; kampus seni (Artistic HEI) tidak termasuk.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://studyindenmark.dk/study-options/scholarships",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dari kampus",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://studyindenmark.dk/study-options/scholarships"
                 }
             ],
             "documents": [],
             "files": [],
             "sources": [
                 {
-                    "label": "Study in Denmark: scholarships",
+                    "label": "Study in Denmark: Scholarships",
                     "url": "https://studyindenmark.dk/study-options/scholarships",
-                    "note": "Aturan umum."
-                },
-                {
-                    "label": "SDU: scholarships S1",
-                    "url": "https://www.sdu.dk/en/uddannelse/bachelor/bachelor-admission/scholarships-grants",
-                    "note": "Contoh kampus."
+                    "note": "Danish government scholarships for highly qualified non-EU/EEA students."
                 }
             ],
-            "qc": "Besaran beda tiap kampus."
+            "qc": "Dicek dari Study in Denmark (Kementerian Denmark): untuk warga non-EU/EEA di program full degree, dikelola dan dipilih tiap kampus, bisa berupa bebas biaya kuliah penuh/sebagian dan/atau tunjangan hidup. Syarat dan jadwal mengikuti kampus."
         },
         {
             "slug": "pemuda-tangguh-surabaya",
@@ -21107,6 +21108,1149 @@
                 }
             ],
             "qc": "Dicek dari laman BeSMART dan pengumuman resmi Pemkot Surabaya periode Agustus 2026: warga Surabaya desil 1-5/miskin, usia 16-29,5 tahun, kampus mitra, IPK PTN 3,00, daftar 3-14 Agu, hasil 4 Sep 2026. Baris staging menautkan ke BeSMART; nama program resminya \"Bantuan Biaya Perkuliahan/Pendidikan\"."
+        },
+        {
+            "slug": "latvia-state-s1",
+            "names": [
+                "Latvian State Scholarships (VIAA)",
+                "Latvian State Scholarships"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "State Education Development Agency (VIAA), Latvia",
+                "link": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+                "funding_type": "tunjangan",
+                "funding_summary": "Beasiswa 1 tahun akademik (S1/S2 10 bulan, S3 11 bulan) untuk biaya kuliah atau tempat tinggal di Latvia.",
+                "key_benefits": [
+                    "Beasiswa bulanan selama 1 tahun akademik",
+                    "Bisa dipakai untuk biaya kuliah atau akomodasi dan makan",
+                    "Bisa daftar ulang untuk 1 tahun lagi"
+                ],
+                "requirement_tags": [
+                    "cv"
+                ],
+                "usual_open_month": 2,
+                "scope": "luar_negeri",
+                "min_semester": 3
+            },
+            "funding": {
+                "basis": "per tahun akademik (maks 10 bulan; S3 11 bulan)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Beasiswa bulanan VIAA",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": "Tidak cukup menutup semua biaya hidup di Latvia.",
+                        "source_url": "https://www.viaa.gov.lv/en/studies",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Minta confirmation letter dari kampus Latvia",
+                    "needs": "Dibuat contact person kampus memakai template resmi. Pelamar S1 sudah menyelesaikan minimal 1 tahun kuliah.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir online dan unggah berkas",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 1 Februari - 1 April",
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan lewat email",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: Juni",
+                    "source_url": "https://www.viaa.gov.lv/en/studies"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Confirmation letter kampus Latvia",
+                    "detail": "Template resmi, dibuat contact person kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "Only confirmation letter prepared by the contact person of the HEI using a unified template letter will be considered as valid"
+                },
+                {
+                    "name": "CV format Europass",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "CV Europass template"
+                },
+                {
+                    "name": "Study plan",
+                    "detail": "Pakai formulir study plan dari VIAA.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "Please use this study plan form"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Unified template letter (confirmation letter)",
+                    "url": "https://www.viaa.gov.lv/en/media/17868/download?attachment",
+                    "kind": "formulir"
+                },
+                {
+                    "title": "Study plan form",
+                    "url": "https://www.viaa.gov.lv/en/media/17874/download?attachment",
+                    "kind": "formulir"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "VIAA: Latvian state scholarships 2027/2028",
+                    "url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+                    "note": "Indonesia termasuk negara yang boleh mendaftar (kelompok II)."
+                },
+                {
+                    "label": "VIAA: Scholarships for studies",
+                    "url": "https://www.viaa.gov.lv/en/studies",
+                    "note": "Syarat, durasi, berkas, jadwal siklus 2026."
+                }
+            ],
+            "qc": "Dicek dari laman resmi VIAA: Indonesia ada di daftar negara 2027/2028 (kelompok II), beasiswa 1 tahun akademik, S1 minimal sudah 1 tahun kuliah, siklus 2026 dibuka 1 Feb - 1 Apr dan diputus Juni. Besaran per bulan ada di tabel yang tidak terbaca; jadwal 2027 belum diumumkan."
+        },
+        {
+            "slug": "latvia-state-s2",
+            "names": [
+                "Latvian State Scholarships (VIAA)",
+                "Latvian State Scholarships"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "State Education Development Agency (VIAA), Latvia",
+                "link": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+                "funding_type": "tunjangan",
+                "funding_summary": "Beasiswa 1 tahun akademik (S1/S2 10 bulan, S3 11 bulan) untuk biaya kuliah atau tempat tinggal di Latvia.",
+                "key_benefits": [
+                    "Beasiswa bulanan selama 1 tahun akademik",
+                    "Bisa dipakai untuk biaya kuliah atau akomodasi dan makan",
+                    "Bisa daftar ulang untuk 1 tahun lagi"
+                ],
+                "requirement_tags": [
+                    "cv"
+                ],
+                "usual_open_month": 2,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per tahun akademik (maks 10 bulan; S3 11 bulan)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Beasiswa bulanan VIAA",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": "Tidak cukup menutup semua biaya hidup di Latvia.",
+                        "source_url": "https://www.viaa.gov.lv/en/studies",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Minta confirmation letter dari kampus Latvia",
+                    "needs": "Dibuat contact person kampus memakai template resmi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir online dan unggah berkas",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 1 Februari - 1 April",
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan lewat email",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: Juni",
+                    "source_url": "https://www.viaa.gov.lv/en/studies"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Confirmation letter kampus Latvia",
+                    "detail": "Template resmi, dibuat contact person kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "Only confirmation letter prepared by the contact person of the HEI using a unified template letter will be considered as valid"
+                },
+                {
+                    "name": "CV format Europass",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "CV Europass template"
+                },
+                {
+                    "name": "Study plan",
+                    "detail": "Pakai formulir study plan dari VIAA.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "Please use this study plan form"
+                },
+                {
+                    "name": "Ijazah S1 dan lampirannya",
+                    "detail": "Untuk mahasiswa S2 tahun pertama.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "First year Master's students must provide their bachelor diploma copy and its supplement"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Unified template letter (confirmation letter)",
+                    "url": "https://www.viaa.gov.lv/en/media/17868/download?attachment",
+                    "kind": "formulir"
+                },
+                {
+                    "title": "Study plan form",
+                    "url": "https://www.viaa.gov.lv/en/media/17874/download?attachment",
+                    "kind": "formulir"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "VIAA: Latvian state scholarships 2027/2028",
+                    "url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+                    "note": "Indonesia termasuk negara yang boleh mendaftar (kelompok II)."
+                },
+                {
+                    "label": "VIAA: Scholarships for studies",
+                    "url": "https://www.viaa.gov.lv/en/studies",
+                    "note": "Syarat, durasi, berkas, jadwal siklus 2026."
+                }
+            ],
+            "qc": "Dicek dari laman resmi VIAA: Indonesia ada di daftar negara 2027/2028 (kelompok II), beasiswa 1 tahun akademik, S1 minimal sudah 1 tahun kuliah, siklus 2026 dibuka 1 Feb - 1 Apr dan diputus Juni. Besaran per bulan ada di tabel yang tidak terbaca; jadwal 2027 belum diumumkan."
+        },
+        {
+            "slug": "latvia-state-s3",
+            "names": [
+                "Latvian State Scholarships (VIAA)",
+                "Latvian State Scholarships"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "State Education Development Agency (VIAA), Latvia",
+                "link": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+                "funding_type": "tunjangan",
+                "funding_summary": "Beasiswa 1 tahun akademik (S1/S2 10 bulan, S3 11 bulan) untuk biaya kuliah atau tempat tinggal di Latvia.",
+                "key_benefits": [
+                    "Beasiswa bulanan selama 1 tahun akademik",
+                    "Bisa dipakai untuk biaya kuliah atau akomodasi dan makan",
+                    "Bisa daftar ulang untuk 1 tahun lagi"
+                ],
+                "requirement_tags": [
+                    "cv"
+                ],
+                "usual_open_month": 2,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per tahun akademik (maks 10 bulan; S3 11 bulan)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Beasiswa bulanan VIAA",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": "Tidak cukup menutup semua biaya hidup di Latvia.",
+                        "source_url": "https://www.viaa.gov.lv/en/studies",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Minta confirmation letter dari kampus Latvia",
+                    "needs": "Dibuat contact person kampus memakai template resmi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir online dan unggah berkas",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 1 Februari - 1 April",
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman keputusan lewat email",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: Juni",
+                    "source_url": "https://www.viaa.gov.lv/en/studies"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Confirmation letter kampus Latvia",
+                    "detail": "Template resmi, dibuat contact person kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "Only confirmation letter prepared by the contact person of the HEI using a unified template letter will be considered as valid"
+                },
+                {
+                    "name": "CV format Europass",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "CV Europass template"
+                },
+                {
+                    "name": "Study plan",
+                    "detail": "Pakai formulir study plan dari VIAA.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.viaa.gov.lv/en/studies",
+                    "source_quote": "Please use this study plan form"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Unified template letter (confirmation letter)",
+                    "url": "https://www.viaa.gov.lv/en/media/17868/download?attachment",
+                    "kind": "formulir"
+                },
+                {
+                    "title": "Study plan form",
+                    "url": "https://www.viaa.gov.lv/en/media/17874/download?attachment",
+                    "kind": "formulir"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "VIAA: Latvian state scholarships 2027/2028",
+                    "url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+                    "note": "Indonesia termasuk negara yang boleh mendaftar (kelompok II)."
+                },
+                {
+                    "label": "VIAA: Scholarships for studies",
+                    "url": "https://www.viaa.gov.lv/en/studies",
+                    "note": "Syarat, durasi, berkas, jadwal siklus 2026."
+                }
+            ],
+            "qc": "Dicek dari laman resmi VIAA: Indonesia ada di daftar negara 2027/2028 (kelompok II), beasiswa 1 tahun akademik, S1 minimal sudah 1 tahun kuliah, siklus 2026 dibuka 1 Feb - 1 Apr dan diputus Juni. Besaran per bulan ada di tabel yang tidak terbaca; jadwal 2027 belum diumumkan."
+        },
+        {
+            "slug": "tipp-tica",
+            "names": [
+                "Thailand International Postgraduate Programme (TIPP, TICA)",
+                "Thailand International Postgraduate Programme (TIPP)",
+                "TIPP"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Thailand International Cooperation Agency (TICA), Kemlu Thailand",
+                "link": "https://tica-thaigov.mfa.go.th/en/content/tipp-2027",
+                "maximum_age": 45,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "S2 di Thailand: kuliah, tiket PP, visa, tunjangan hidup 7.000 baht + akomodasi 7.000-9.000 baht/bulan, asuransi.",
+                "key_benefits": [
+                    "Biaya kuliah dan asuransi",
+                    "Tunjangan hidup 7.000 baht + akomodasi 7.000-9.000 baht per bulan",
+                    "Tiket pesawat PP dan biaya visa (Indonesia penerima dukungan penuh)"
+                ],
+                "requirement_tags": [
+                    "rekomendasi",
+                    "surat_sehat"
+                ],
+                "usual_open_month": 11,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama studi (1-2 tahun)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": 7000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "THB",
+                        "note": null,
+                        "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan akomodasi",
+                        "amount": 7000,
+                        "amount_max": 9000,
+                        "unit": "bulan",
+                        "currency": "THB",
+                        "note": "7.000 atau 9.000 baht per bulan.",
+                        "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Settlement allowance",
+                        "amount": 6000,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "THB",
+                        "note": null,
+                        "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya kuliah, asuransi, tiket PP, visa",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "THB",
+                        "note": null,
+                        "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir online TIPP dan siapkan berkas",
+                    "needs": "Pilih program S2 dari daftar kursus TIPP; S1 relevan, bahasa Inggris baik, usia maks 45. Diutamakan pegawai pemerintah atau bidang terkait.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Nominasi lewat National Focal Point (Kemlu/instansi pusat)",
+                    "needs": "Berkas asli + 2 salinan dikirim lewat Kedutaan Besar Thailand.",
+                    "example": null,
+                    "timing": "2026: paling lambat 23 Februari",
+                    "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima (Approved Candidates)",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://tica-thaigov.mfa.go.th/en/content/tipp-2027"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi TIPP",
+                    "detail": "Ditandatangani atasan dan National Focal Point.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "source_quote": "TIPP application form"
+                },
+                {
+                    "name": "Medical report formulir TICA",
+                    "detail": "Surat sehat format lain tidak diterima.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "source_quote": "Medical report"
+                },
+                {
+                    "name": "Transkrip S1",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "source_quote": "Transcript of Bachelor's degree"
+                },
+                {
+                    "name": "Ijazah S1",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "source_quote": "Certificate of Bachelor's degree"
+                },
+                {
+                    "name": "3 surat rekomendasi",
+                    "detail": "Satu orang per surat: dosen, atasan, atau pemberi kerja.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "source_quote": "Recommendation Letter from at least 3 person"
+                },
+                {
+                    "name": "Skor tes bahasa Inggris",
+                    "detail": "TOEFL/IELTS sesuai syarat kampus, maks 2 tahun.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "source_quote": "English test score (e.g. TOEFL, IELTS)"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Guidelines for TIPP 2026",
+                    "url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "kind": "panduan"
+                },
+                {
+                    "title": "Daftar negara penerima dukungan penuh TIPP/AITC 2026",
+                    "url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/List_of_countries-territories_eligible_for_Full-support_scholarship_1_1.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "TICA: Guidelines for TIPP 2026",
+                    "url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/Guidelines_for_TIPP_2026_2.pdf",
+                    "note": "Syarat, 6 berkas wajib, tenggat 23 Feb 2026, tunjangan."
+                },
+                {
+                    "label": "TICA: daftar negara dukungan penuh 2026",
+                    "url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/เอกสาร/List_of_countries-territories_eligible_for_Full-support_scholarship_1_1.pdf",
+                    "note": "Indonesia termasuk penerima dukungan penuh."
+                }
+            ],
+            "qc": "Dicek dari panduan resmi TIPP 2026 dan daftar negara TICA: Indonesia penerima dukungan penuh, usia maks 45, wajib nominasi National Focal Point, 6 berkas wajib, tenggat kedutaan 23 Feb 2026, tunjangan 7.000 + 7.000-9.000 baht/bulan."
+        },
+        {
+            "slug": "pembangunan-jaya-ipb",
+            "names": [
+                "Beasiswa Pembangunan Jaya"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Pembangunan Jaya, lewat Direktorat Kemahasiswaan IPB University",
+                "link": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                "minimum_value": 3.0,
+                "min_semester": 5,
+                "max_semester": 7,
+                "campuses": [
+                    "Institut Pertanian Bogor"
+                ],
+                "funding_type": "parsial",
+                "funding_summary": "Beasiswa untuk mahasiswa S1 IPB semester 5 (lanjut semester 7). IPK 3,50, atau 3,00 bila tidak mampu.",
+                "key_benefits": [
+                    "Bantuan beasiswa tahun akademik 2026-2027",
+                    "Bisa berlanjut di semester 7 bagi penerima semester 5"
+                ],
+                "usual_open_month": 9,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "tahun akademik 2026-2027",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan beasiswa",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Besaran tidak tertulis di laman.",
+                        "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan unggah berkas di studentportal.ipb.ac.id",
+                    "needs": "Semester 5 (atau semester 7 penerima sebelumnya), tidak cuti, tidak menerima beasiswa lain; IPK 3,50, atau 3,00 dengan surat penghasilan orang tua.",
+                    "example": null,
+                    "timing": "2026: tenggat 24 September",
+                    "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Kartu Tanda Mahasiswa (KTM)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                    "source_quote": "Kartu Tanda Mahasiswa (KTM)"
+                },
+                {
+                    "name": "KTP",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                    "source_quote": "Kartu Tanda Penduduk (KTP)"
+                },
+                {
+                    "name": "Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                    "source_quote": "Kartu Keluarga (KK)"
+                },
+                {
+                    "name": "Transkrip nilai terakhir",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                    "source_quote": "Transkrip nilai terakhir"
+                },
+                {
+                    "name": "Slip gaji / surat penghasilan orang tua / SKTM",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                    "source_quote": "Fotocopy slip gaji orangtua / surat keterangan penghasilan orangtua / SKTM"
+                },
+                {
+                    "name": "Rencana studi/pekerjaan setelah lulus S1",
+                    "detail": "Kertas A4, format bebas.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                    "source_quote": "Membuat rencana studi / pekerjaan dibidang yang diminati oleh mahasiswa setelah lulus S1"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Kemahasiswaan IPB: Pembukaan Beasiswa Pembangunan Jaya",
+                    "url": "https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya",
+                    "note": "Syarat, 6 berkas, tenggat 24 Sep 2026."
+                }
+            ],
+            "qc": "Dicek dari laman Direktorat Kemahasiswaan IPB: mahasiswa S1 IPB semester 5 (atau 7 penerima lanjutan), IPK 3,50 atau 3,00 bagi yang tidak mampu, tidak menerima beasiswa lain, tenggat 24 Sep 2026. Baris D4 tidak diisi (sumber hanya S1)."
+        },
+        {
+            "slug": "kartu-sarjana-jepara",
+            "names": [
+                "Kartu Sarjana Jepara",
+                "Program Kartu Sarjana Jepara"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Pemerintah Kabupaten Jepara (Disdikpora)",
+                "link": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                "maximum_age": 23,
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan Rp1,5 juta per semester sampai semester 8 untuk mahasiswa asal Jepara (prasejahtera, prestasi, tahfidz).",
+                "key_benefits": [
+                    "Rp1.500.000 per semester hingga semester 8",
+                    "Tiga jalur: prasejahtera, prestasi, tahfidz minimal 10 juz"
+                ],
+                "usual_open_month": 6,
+                "provinces": [
+                    "Jawa Tengah"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "per semester sampai semester 8",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya kuliah",
+                        "amount": 1500000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "Hingga semester delapan.",
+                        "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online sesuai jalur",
+                    "needs": "Mahasiswa asal Jepara (KTP Jepara), usia maks 23, tidak menerima beasiswa lain. Jalur prestasi: sertifikat min. kabupaten; tahfidz: min. 10 juz.",
+                    "example": null,
+                    "timing": "2026: 1-30 Juni",
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Verifikasi administrasi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: Juli",
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penetapan penerima",
+                    "needs": "Penyaluran bantuan Agustus.",
+                    "example": null,
+                    "timing": "2026: Juli",
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP Jepara",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "source_quote": "KTP Jepara"
+                },
+                {
+                    "name": "Kartu keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "source_quote": "kartu keluarga"
+                },
+                {
+                    "name": "Surat aktif kuliah",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "source_quote": "surat aktif kuliah"
+                },
+                {
+                    "name": "Kartu hasil studi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "source_quote": "kartu hasil studi"
+                },
+                {
+                    "name": "Pas foto",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "source_quote": "pas foto"
+                },
+                {
+                    "name": "Rekening aktif Bank Jateng",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "source_quote": "rekening aktif Bank Jateng"
+                },
+                {
+                    "name": "Sertifikat kejuaraan min. tingkat kabupaten",
+                    "detail": "Khusus jalur prestasi.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "source_quote": "sertifikat kejuaraan minimal tingkat kabupaten"
+                },
+                {
+                    "name": "Sertifikat hafalan min. 10 juz",
+                    "detail": "Khusus jalur tahfidz.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "source_quote": "sertifikat hafalan minimal 10 juz"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Kabar Jepara (Diskominfo Pemkab Jepara), 29 Mei 2026",
+                    "url": "https://berita.jepara.go.id/pemkab-jepara-beri-bantuan-pendidikan-mahasiswa-rp15-juta-per-semester/",
+                    "note": "Besaran, syarat, berkas, jadwal 2026."
+                }
+            ],
+            "qc": "Dicek dari portal berita resmi Pemkab Jepara: Rp1,5 juta/semester sampai semester 8, usia maks 23, tiga jalur, daftar 1-30 Juni 2026, verifikasi dan penetapan Juli, penyaluran Agustus 2026."
+        },
+        {
+            "slug": "grabscholar-kuliah",
+            "names": [
+                "Beasiswa Grab Kuliah",
+                "GrabScholar",
+                "Beasiswa GrabScholar"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "rendah",
+            "fields": {
+                "institution": "Grab Indonesia bersama BenihBaik.com",
+                "link": "https://www.benihbaik.com/beasiswa-grab",
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan biaya pendidikan (tunai, sekali, cair bertahap), biaya hidup, pengembangan diri, dan peluang magang di Grab.",
+                "key_benefits": [
+                    "Bantuan biaya pendidikan dan biaya hidup",
+                    "Pengembangan diri dan peluang magang di Grab",
+                    "Terbuka untuk keluarga Mitra Grab dan masyarakat umum"
+                ],
+                "usual_open_month": 6,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "sekali, dicairkan bertahap",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya pendidikan tunai",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "IDR",
+                        "note": "Besaran tidak tertulis di laman.",
+                        "source_url": "https://www.benihbaik.com/beasiswa-grab",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Registrasi lewat BenihBaik.com",
+                    "needs": "Mahasiswa S1 di kampus mitra; keluarga Mitra Grab atau umum.",
+                    "example": null,
+                    "timing": "2026: 17 Juni - 31 Juli",
+                    "source_url": "https://www.benihbaik.com/beasiswa-grab",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 1 Agustus - 6 November",
+                    "source_url": "https://www.benihbaik.com/beasiswa-grab",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima beasiswa",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 1 Desember",
+                    "source_url": "https://www.benihbaik.com/beasiswa-grab"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "BenihBaik.com: GrabScholar 2026",
+                    "url": "https://www.benihbaik.com/beasiswa-grab",
+                    "note": "Manfaat dan alur 2026; syarat S1 rinci tidak terbaca."
+                }
+            ],
+            "qc": "Dicek dari laman resmi GrabScholar 2026 (BenihBaik.com): terbuka untuk S1, alur 17 Jun - 31 Jul, seleksi sampai 6 Nov, pengumuman 1 Des 2026. Syarat khusus S1 tidak terbaca, jadi keyakinan rendah. Baris D4 tidak diisi."
+        },
+        {
+            "slug": "semesta-sevima",
+            "names": [
+                "Beasiswa SEMESTA SEVIMA",
+                "SEMESTA - Tech Career Academy by SEVIMA",
+                "Beasiswa SEMESTA"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "PT Sentra Vidya Utama (SEVIMA)",
+                "link": "https://maukuliah.id/beasiswa-semesta",
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah S1 IT dibiayai penuh sampai lulus sambil bekerja di SEVIMA dengan gaji setara UMR + tunjangan.",
+                "key_benefits": [
+                    "Biaya kuliah S1 penuh hingga lulus",
+                    "Bekerja di SEVIMA sejak hari pertama, gaji setara UMR",
+                    "Mentor praktisi IT"
+                ],
+                "requirement_tags": [
+                    "wawancara"
+                ],
+                "estimated_quota": 10,
+                "study_fields": [
+                    "teknologi"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "sampai lulus S1",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah S1 penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://maukuliah.id/beasiswa-semesta",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Gaji setara UMR + tunjangan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://maukuliah.id/beasiswa-semesta",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir pendaftaran",
+                    "needs": "WNI, kelas 12 atau lulusan SMA/SMK, tidak terikat beasiswa lain, minat kuat programming.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://maukuliah.id/beasiswa-semesta",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "CBT",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://maukuliah.id/beasiswa-semesta",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Hackathon",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://maukuliah.id/beasiswa-semesta",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://maukuliah.id/beasiswa-semesta",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dan penganugerahan",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Batch 8: 28 Oktober 2026",
+                    "source_url": "https://maukuliah.id/beasiswa-semesta"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "maukuliah.id: Beasiswa SEMESTA",
+                    "url": "https://maukuliah.id/beasiswa-semesta",
+                    "note": "Benefit, syarat, seleksi, Batch 8 (10 awardee)."
+                }
+            ],
+            "qc": "Dicek dari laman resmi SEMESTA (SEVIMA): S1 Sistem Informasi/Ilmu Komputer, kuliah penuh + kerja bergaji UMR, syarat kelas 12/lulusan SMA/SMK, seleksi CBT-hackathon-wawancara, Batch 8 menerima 10 awardee (28 Okt 2026)."
+        },
+        {
+            "slug": "ernst-mach-asea-uninet",
+            "names": [
+                "Ernst Mach Grant ASEA-UNINET",
+                "Ernst Mach Grant - ASEA-UNINET"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "OeAD (Agency for Education and Internationalisation), Austria",
+                "link": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                "maximum_age": 35,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "funding_type": "tunjangan",
+                "funding_summary": "Full PhD Grant di kampus mitra ASEA-UNINET Austria, maks 36 bulan, untuk WNI usia maks 35.",
+                "key_benefits": [
+                    "Beasiswa bulanan untuk S3 penuh maks 36 bulan",
+                    "Kampus mitra ASEA-UNINET di Austria"
+                ],
+                "requirement_tags": [
+                    "rekomendasi",
+                    "proposal",
+                    "wawancara"
+                ],
+                "usual_open_month": 1,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan, maks 36 bulan",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Beasiswa bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "EUR",
+                        "note": "Tarif tetap, tidak bisa dinaikkan.",
+                        "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Dapatkan konfirmasi supervisi profesor Austria",
+                    "needs": "Dari profesor penuh/associate di kampus mitra ASEA-UNINET Austria; maks 6 bulan saat mendaftar.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online: proposal riset, rekomendasi, bukti bahasa Inggris B2/C1",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2027: tenggat 1 Maret",
+                    "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Evaluasi ahli dan wawancara ASEA-UNINET",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman lewat email",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Surat konfirmasi supervisi (Letter of Invitation)",
+                    "detail": "Kop, tanggal, tanda tangan, maks 6 bulan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                    "source_quote": "consent letter of supervision"
+                },
+                {
+                    "name": "Surat rekomendasi",
+                    "detail": "Satu dari kampus anggota ASEA-UNINET di Indonesia; bukan dari supervisor Austria.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                    "source_quote": "Letters of Recommendation"
+                },
+                {
+                    "name": "Bukti bahasa Inggris B2/C1",
+                    "detail": "Maks 1 tahun.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                    "source_quote": "proof of very good English language proficiency"
+                },
+                {
+                    "name": "Research proposal",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                    "source_quote": "Research Proposal"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "OeAD: FAQ Ernst Mach Grant ASEA-UNINET 2027/2028",
+                    "url": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-asea-uninet",
+                    "note": "Eligibilitas, usia, berkas, seleksi."
+                }
+            ],
+            "qc": "Dicek dari FAQ resmi OeAD untuk tahun akademik 2027/2028 dan daftar program OeAD: WNI termasuk, Full PhD maks 36 bulan, usia maks 35, kampus mitra ASEA-UNINET, tenggat 1 Maret 2027. Besaran bulanan tidak tertulis di FAQ."
         }
     ]
 }

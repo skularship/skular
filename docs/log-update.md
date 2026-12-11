@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.8 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch H: 10 baris lama lagi berisi data dari sumber resmi: Latvian State Scholarships S1/S2/S3 (VIAA; Indonesia termasuk negara penerima 2027/2028, beasiswa 1 tahun akademik, siklus 1 Feb-1 Apr), Danish Government Scholarship S2 (dipilih kampus, bebas kuliah dan/atau tunjangan), TIPP Thailand S2 (Indonesia dukungan penuh, usia maks 45, 6 berkas, tunjangan 7.000 + 7.000-9.000 baht/bulan), Beasiswa Pembangunan Jaya S1 IPB (semester 5, IPK 3,50 atau 3,00 tidak mampu, tenggat 24 Sep 2026), Kartu Sarjana Jepara (Rp1,5 juta/semester, usia maks 23, daftar 1-30 Juni), GrabScholar S1 (alur 2026, keyakinan rendah), SEMESTA SEVIMA (S1 IT penuh + kerja bergaji UMR, CBT-hackathon-wawancara), dan Ernst Mach Grant ASEA-UNINET S3 (usia maks 35, maks 36 bulan, tenggat 1 Mar 2027). Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.7 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch G: 16 baris lama lagi berisi data dari sumber resmi: Beasiswa Bakti BCA S1 (S1 PTN semester 3, usia maks 21, tiga kategori, daftar 3 Agu 2026, pengumuman 25 Nov 2026), Amartha STEAM Fellowship D4/S1 (mahasiswi semester 4, IPK 3,00, hingga Rp22 juta/tahun), Arryman Scholarship S2/S3 (jalur S2 lanjut S3 ekonomi SOAS, usia maks 35, IELTS 6.5, tenggat 31 Jan 2027), MTCP Scholarship S2 Malaysia (usia maks 45, 7 berkas, daftar 4 Mei-12 Jun 2026), SCG Sharing the Dream D4/S1 (jalur Sarjana untuk alumni penerima SMA dan anak pekerja bangunan), BeSMART Surabaya D3/D4/S1 (warga Surabaya desil 1-5, 8 berkas, daftar 3-14 Agu 2026), Cendekia BAZNAS D4/S1 (subsidi UKT 4 semester, keyakinan rendah), dan NL Scholarship baris S1. Tidak ada baris baru
   - Goal/Value: moat data
