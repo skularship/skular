@@ -56,7 +56,7 @@
                         <p class="text-sm text-zinc-600">{{ collect($type->requiredSkills())->map(fn ($skill) => $skill->labelFor($type))->implode(' · ') }}</p>
                         <div class="flex flex-wrap gap-1.5" data-test="exam-tiers-{{ $type->value }}">
                             @foreach (\App\Enums\TryoutDifficulty::cases() as $tier)
-                                @php($has = in_array($tier, $exam['tiers'], true))
+                                @php $has = in_array($tier, $exam['tiers'], true); @endphp
                                 <span @class([
                                     'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-display text-[11px] font-bold',
                                     'bg-brand-teal-soft text-brand-teal-deep' => $has,
@@ -157,9 +157,9 @@
                                 </div>
 
                                 @if ($can_result && $completed?->overall_band !== null)
-                                    @php($attempt = $completed)
+                                    @php $attempt = $completed; @endphp
                                     <p class="rounded-2xl bg-brand-mint-soft px-4 py-3 text-sm text-emerald-800">
-                                        @php($scorer = app(\App\Contracts\TryoutScoringServiceInterface::class)->strategyFor($tryout->exam_type))
+                                        @php $scorer = app(\App\Contracts\TryoutScoringServiceInterface::class)->strategyFor($tryout->exam_type); @endphp
                                         {{ __('Hasil terakhirmu: :name', ['name' => $tryout->exam_type->scoreName()]) }} <strong class="text-base">{{ $scorer->overallDisplay((float) $attempt->overall_band, $attempt->sections->pluck('band')->filter()->map(fn ($value) => (float) $value)->values()->all()) }}</strong>
                                         <span class="text-emerald-700/80">({{ __('estimasi latihan') }})</span>
                                     </p>
