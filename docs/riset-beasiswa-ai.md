@@ -116,3 +116,30 @@ Setiap beasiswa punya rating 1-5 (`scholarships.quality_rating`, `quality_source
 - **Tanda (!)**: laporan *Info beasiswa salah* (bukan Ditolak) dan tiket *Tanya / lapor* yang `evidence.scholarship_id`-nya beasiswa itu (kategori Info beasiswa/Bingung atau triase `info_beasiswa`/`bingung`, bukan Ditutup) yang dikirim setelah rating. Tanpa rating admin, laporan yang masih terbuka ikut dihitung. Rating ulang (nilai sama pun boleh) menghapus tanda.
 - **Data kurasi**: `scholarships:apply-curated --apply` memberi rating otomatis setiap kali memasang; `--rate-only` hanya menulis rating (dipakai migration `2026_12_27_100100`).
 
+## 12. Gelombang 2: menambah beasiswa dari sumber resmi (revisi 2026-12-10)
+
+Program baru masuk lewat `curated.json` dan `php artisan scholarships:apply-curated --create --only=SLUG` (migration per
+batch, dilewati saat tes). Satu entri = satu program di satu jenjang; fakta hanya dari sumber resmi siklus terbaru
+(situs penyelenggara, booklet, panduan), tiap berkas dengan kutipan, dan catatan `qc` mencatat 5 fakta yang dicek
+(syarat, angka dana, tanggal, berkas, tahap). Agregator tidak pernah jadi sumber.
+
+Penjaga duplikat (`CuratedScholarshipService::plan()`):
+
+| Kunci | Arti |
+|---|---|
+| `names` | Nama yang dianggap program yang sama (beda kata jenjang/huruf kecil tidak masalah) |
+| `exact_names` | Alias pendek yang hanya cocok persis (mis. `KIP-K`) |
+| `distinct` | Program lain yang namanya/halamannya mirip, tidak pernah ditulis (mis. LPDP Afirmasi) |
+| `related` | Skema atau nama lama yang selalu dilaporkan sebagai mirip (mis. Bidikmisi) |
+| `only_levels` | Program ini hanya ada di jenjangnya; baris yang sama di jenjang lain menahan pembuatan |
+
+Baris yang namanya sama persis dilengkapi; yang beda hanya kata jenis (luar negeri, awards, reguler) dilaporkan
+"mirip" dan tidak disentuh, lalu tim memasang manual dengan `--only=SLUG --target=ID` atau menambah `distinct`.
+Baris yang sudah dirating admin (`quality_source = admin`) tidak pernah diubah.
+
+**Antrean Tugas 2** (revisi 2026-12-11): tombol *Unduh antrean Tugas 2* di daftar Beasiswa admin mengunduh CSV semua
+baris non-duplikat, paling banyak dipilih dulu, dengan rating, tautan resmi, dan kolom `kurasi`: *Sudah dikurasi*
+(entri menulis baris itu), *Mirip data kurasi, cek manual* (entri hanya mirip; tambah namanya ke `names` atau tandai
+`distinct`), *Belum (Tugas 2)* (perlu disusun dari sumber resmi). Sumbernya
+`CuratedScholarshipServiceInterface::reviewQueue()`, memakai `plan()` yang sama dengan pemasang, hanya membaca.
+

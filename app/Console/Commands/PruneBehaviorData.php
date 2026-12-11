@@ -2,13 +2,15 @@
 
 namespace App\Console\Commands;
 
+use App\Models\LiveMentorMessage;
 use App\Models\PageView;
 use App\Models\StepEvent;
 use Illuminate\Console\Command;
 
 /**
  * Removes page views and step events older than config('behavior.retention_days') (revisi 2026-12-05), as stated in the
- * Kebijakan Privasi. Runs daily from routes/console.php.
+ * Kebijakan Privasi, and clears the masked Live Mentor question text older than live_mentor.knowledge.retention_days
+ * (revisi 2026-12-10; the topic stays for the aggregate). Runs daily from routes/console.php.
  */
 class PruneBehaviorData extends Command
 {
@@ -41,7 +43,12 @@ class PruneBehaviorData extends Command
             $deleted += $batch;
         } while ($batch > 0);
 
-        $this->info("{$deleted} catatan kunjungan dihapus.");
+        $cleared = LiveMentorMessage::query()
+            ->whereNotNull('question_text')
+            ->where('created_at', '<', now()->subDays(max(30, (int) config('live_mentor.knowledge.retention_days', 180))))
+            ->update(['question_text' => null]);
+
+        $this->info("{$deleted} catatan kunjungan dihapus, {$cleared} teks pertanyaan mentor dikosongkan.");
 
         return self::SUCCESS;
     }

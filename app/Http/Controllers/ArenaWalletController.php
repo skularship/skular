@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Contracts\ArenaServiceInterface;
+use App\Contracts\LeaderboardServiceInterface;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -69,6 +70,14 @@ class ArenaWalletController extends Controller
         $xp = $this->arena->finishMatch($user, (string) $data['match_id']);
 
         return response()->json([...$this->arena->state($user), 'xp_added' => $xp]);
+    }
+
+    /**
+     * This week's Arena board (battles played) with the mentee's own place, for the game's home screen.
+     */
+    public function leaderboard(Request $request, LeaderboardServiceInterface $leaderboards): JsonResponse
+    {
+        return response()->json($leaderboards->arenaBoard($this->user($request)));
     }
 
     /**

@@ -6,6 +6,7 @@
     data-game-root
     x-effect="open ? (document.documentElement.dataset.gameMenu = '1') : delete document.documentElement.dataset.gameMenu"
     data-test="arcade-page-{{ $slug }}"
+    x-on:skular-game-menu.window="open = true"
     x-data="{
         open: false,
         full: false,
@@ -36,6 +37,8 @@
         data-test="arcade-frame"
         x-on:load="$el.focus()"
     ></iframe>
+
+    @include('partials.game-fullscreen', ['title' => $title])
 
     @include('partials.game-landscape', ['force_landscape' => $landscape])
 

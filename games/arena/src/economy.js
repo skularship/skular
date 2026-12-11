@@ -1,7 +1,7 @@
 // Ekonomi Emas (mata uang main), Diamond Skular (mata uang premium, saldo di server lewat wallet.js), dan Serpihan.
 // Semua angka di sini. Isi Diamond hanya lewat Toko Skular (Midtrans); webhook server yang menambah saldo.
 import { openTopUp, walletOnline } from './wallet.js';
-import { HEROES, HERO_IDS, FREE_HEROES, EMBLEMS, HERO_3D } from './config.js';
+import { HEROES, HERO_IDS, FREE_HEROES, EMBLEMS, HERO_3D, ARENA_EVENT } from './config.js';
 import { PR, saveProfile } from './profile.js';
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -20,15 +20,34 @@ export const SKINS = HERO_IDS.flatMap(h => [
 export const TIERS = { biasa: { n: 'Biasa' }, elit: { n: 'Elite' }, spesial: { n: 'Spesial' }, premium: { n: 'Premium 3D' } };
 export const skinBadge = (tier = 'biasa', big) => `<i class="sbg sbg-${tier}${big ? ' big' : ''}" title="Skin ${TIERS[tier].n}"><svg viewBox="0 0 24 24"><path d="${tier === 'premium' ? 'M12 1l3 6 6 1-4.5 4.3 1 6.7L12 16l-5.5 3 1-6.7L3 8l6-1z' : tier === 'spesial' ? 'M12 2l9 8-9 12-9-12z' : tier === 'elit' ? 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z' : 'M12 3a9 9 0 100 18 9 9 0 000-18z'}"/></svg><b>${tier === 'premium' ? '3D' : TIERS[tier].n}</b></i>`;
 export const skinOf = id => SKINS.find(s => s.id === id);
-export const ownsHero = h => PR.owned.includes(h);
-export const ownsSkin = id => PR.skins.includes(id);
-// Skin terpasang untuk hero h: { v, bonus }
-export function equippedSkin(h) { const s = skinOf((PR.skinOn || {})[h]); return s && ownsSkin(s.id) ? { v: s.v, bonus: s.bonus } : { v: 0, bonus: 0 }; }
-export function equipSkin(h, id) { PR.skinOn = PR.skinOn || {}; PR.skinOn[h] = id; saveProfile(); }
+// ---------- Event terbatas "Semua Terbuka" ----------
+export const eventOn = () => { const n = Date.now(); return n >= ARENA_EVENT.from && n <= ARENA_EVENT.until; };
+export const eventDaysLeft = () => Math.max(0, Math.ceil((ARENA_EVENT.until - Date.now()) / 864e5));
+// Koleksi tetap (dibeli, peti, hadiah). Dipakai peti dan toko agar barang yang didapat tetap jadi milik selamanya.
+export const keepsHero = h => PR.owned.includes(h);
+export const keepsSkin = id => PR.skins.includes(id);
+export const ownsHero = h => eventOn() || keepsHero(h);
+export const ownsSkin = id => eventOn() || keepsSkin(id);
+export const ownsFx = id => eventOn() || (PR.fx || []).includes(id);
+export const ownedHeroes = () => eventOn() ? [...HERO_IDS] : PR.owned.filter(h => HERO_IDS.includes(h));
+// Skin terbaik hero h: Premium 3D bila ada, lalu Spesial, lalu Elit.
+export const bestSkin = h => SKINS.filter(s => s.hero === h).sort((a, b) => b.v - a.v)[0] || null;
+// Skin terpasang untuk hero h: { v, bonus }. Selama event, hero yang belum dipilihkan skin memakai skin terbaiknya.
+export function equippedSkin(h) {
+  let s = skinOf((PR.skinOn || {})[h]);
+  if (eventOn() && (PR.evSkin || {})[h] !== ARENA_EVENT.id) s = bestSkin(h);
+  return s && ownsSkin(s.id) ? { v: s.v, bonus: s.bonus } : { v: 0, bonus: 0 };
+}
+export const equippedSkinId = h => { if (eventOn() && (PR.evSkin || {})[h] !== ARENA_EVENT.id) return bestSkin(h)?.id || ''; return (PR.skinOn || {})[h] || ''; };
+export function equipSkin(h, id) {
+  PR.skinOn = PR.skinOn || {}; PR.skinOn[h] = id;
+  if (eventOn()) PR.evSkin = { ...(PR.evSkin || {}), [h]: ARENA_EVENT.id };
+  saveProfile();
+}
 
 // ---------- Emblem naik level (Emas) ----------
 export const EMBLEM_MAX = 10;
-export const emblemLv = k => (PR.emblemLv || {})[k] || 1;
+export const emblemLv = k => eventOn() ? EMBLEM_MAX : (PR.emblemLv || {})[k] || 1;
 export const emblemCost = lv => 400 + lv * 350;
 export const emblemMul = k => 1 + 0.08 * (emblemLv(k) - 1);
 export function upgradeEmblem(k) {
@@ -48,7 +67,7 @@ export const EFFECTS = [
   { id: 'fr-permata', kind: 'frame', n: 'Bingkai Permata', col: '#5fb8ff', ber: 199 },
   { id: 'fr-mitos', kind: 'frame', n: 'Bingkai Mitos', col: '#c57bff', req: 'Selesaikan Tantangan Mitos' },
 ];
-export const effectOn = kind => { const id = (PR.fxOn || {})[kind], E = EFFECTS.find(e => e.id === id); return E && (PR.fx || []).includes(id) ? E : null; };
+export const effectOn = kind => { const id = (PR.fxOn || {})[kind], E = EFFECTS.find(e => e.id === id); return E && ownsFx(id) ? E : null; };
 export function equipEffect(id) { const E = EFFECTS.find(e => e.id === id); PR.fxOn = { ...(PR.fxOn || {}), [E.kind]: id }; saveProfile(); }
 
 // ---------- Beli langsung ----------
@@ -90,11 +109,11 @@ function rollOne(C) {
   if (kind === 'serpihan') { const v = C.ber ? ri(15, 40) : ri(5, 15); PR.serpihan = (PR.serpihan || 0) + v; return { t: `+${v} Serpihan`, kind }; }
   if (kind === 'hero') {
     const h = rnd(HERO_IDS.filter(x => !FREE_HEROES.includes(x)));
-    if (ownsHero(h)) { PR.serpihan = (PR.serpihan || 0) + DUP.hero; return { t: `${HEROES[h].n} (duplikat) → +${DUP.hero} Serpihan`, kind, hero: h }; }
+    if (keepsHero(h)) { PR.serpihan = (PR.serpihan || 0) + DUP.hero; return { t: `${HEROES[h].n} (duplikat) → +${DUP.hero} Serpihan`, kind, hero: h }; }
     grantItem('hero', h); return { t: `HERO BARU: ${HEROES[h].n}!`, kind, hero: h, big: 1 };
   }
   const s = rnd(SKINS.filter(x => x.tier === kind));
-  if (ownsSkin(s.id)) { PR.serpihan = (PR.serpihan || 0) + DUP[kind]; return { t: `${s.n} (duplikat) → +${DUP[kind]} Serpihan`, kind, skin: s.id }; }
+  if (keepsSkin(s.id)) { PR.serpihan = (PR.serpihan || 0) + DUP[kind]; return { t: `${s.n} (duplikat) → +${DUP[kind]} Serpihan`, kind, skin: s.id }; }
   grantItem('skin', s.id); return { t: `SKIN: ${s.n}!`, kind, skin: s.id, big: 1 };
 }
 export function openChest(id, n = 1) {

@@ -33,6 +33,9 @@ import './journey';
 // "Curhat pakai suara": browser speech-to-text for answer boxes (Alpine "voiceDictation"), see resources/js/voice-dictation.js.
 import './voice-dictation';
 
+// Swipeable fan picker for ordered choices (profiling), see resources/js/wheel-picker.js.
+import './wheel-picker';
+
 // Live Mentor AI: which marked question/step is on screen (window.skularMentorFocus), see resources/js/mentor-focus.js.
 import './mentor-focus';
 

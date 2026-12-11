@@ -27,6 +27,14 @@ interface EffortRewardServiceInterface
     public function rewardMilestone(User $user, string $key, ?string $scope = null): int;
 
     /**
+     * Claim a one-time milestone the mentee already reached but was never paid for (revisi 2026-12-10, Farhan:
+     * "profiling 30 Diamond kok ga bisa claim?"). Only keys whose condition the server can check (CLAIMABLE).
+     *
+     * @return int Diamond added now (0 when not reached or already paid).
+     */
+    public function claimMilestone(User $user, string $key): int;
+
+    /**
      * The quality level of a story: "great", "good" or "none".
      */
     public function experienceLevel(JourneyExperience $experience): string;
@@ -34,7 +42,9 @@ interface EffortRewardServiceInterface
     /**
      * Ways to earn Diamond for the mentee, biggest first, with how many story rewards are left.
      *
-     * @return list<array{title: string, reward: int, note: string|null, url: string|null, action: string|null}>
+     * state: open (still to do), claimable (reached, tap Klaim) or done (already paid, listed last).
+     *
+     * @return list<array{key: string, title: string, reward: int, note: string|null, url: string|null, action: string|null, state: string}>
      */
     public function ways(?User $user = null): array;
 }

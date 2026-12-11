@@ -50,6 +50,10 @@
                     $wire.askTemplate(key, this.focus, document.title);
                     this.showLoader();
                 },
+                choose(index) {
+                    this.refreshFocus();
+                    $wire.choose(index, this.focus, document.title);
+                },
             }"
             x-on:live-mentor-open.window="openPanel()"
             x-on:live-mentor-close.window="panel = false"
@@ -98,6 +102,12 @@
                             {{ __('Lagi bahas:') }} <span class="font-semibold text-brand-teal-deep" x-text="label || @js(__('halaman ini'))"></span>
                         </p>
                     </div>
+                    {{-- Keputusan Farhan 2026-12-10: the conversation belongs to this page; "Mulai ulang" starts a fresh one. --}}
+                    @if ($opened && $screen === 'chat' && $messages !== [])
+                        <button type="button" wire:click="newSession" data-sfx="back" class="inline-flex h-9 items-center gap-1 rounded-full px-2.5 font-display text-xs font-extrabold text-brand-teal-deep hover:bg-brand-teal-soft" title="{{ __('Mulai obrolan baru') }}" data-test="live-mentor-new">
+                            <x-icons.app-icon name="arrow-path" class="size-4" />{{ __('Mulai ulang') }}
+                        </button>
+                    @endif
                     <button type="button" x-on:click="closePanel()" data-sfx="back" class="grid size-9 place-items-center rounded-full text-zinc-500 hover:bg-zinc-100" aria-label="{{ __('Tutup') }}" data-test="live-mentor-close">
                         <x-icons.app-icon name="x-mark" class="size-5" />
                     </button>
@@ -152,6 +162,7 @@
                         @if ($messages === [])
                             <div class="rounded-2xl bg-brand-cream/70 p-3 text-sm text-zinc-700">
                                 <p class="font-display font-extrabold text-brand-ink">{{ __('Tanya apa aja soal halaman ini.') }}</p>
+                                <p class="mt-0.5 text-xs text-zinc-500">{{ __('Obrolan ini nyambung selama kamu di halaman ini.') }}</p>
                             </div>
                         @endif
 
@@ -172,6 +183,21 @@
                                         </p>
                                     @endif
                                 </div>
+                                {{-- Keputusan Farhan 2026-12-10 ("kayak Claude"): the mentor's question back comes with simple
+                                     choices to tap, plus "Tulis sendiri" for a free answer. Only under the last answer. --}}
+                                @if ($loop->last && ($message['choices'] ?? []) !== [])
+                                    <div class="me-6 flex flex-col gap-1.5" data-test="live-mentor-choices">
+                                        @foreach ($message['choices'] as $choice_index => $choice)
+                                            <button type="button" x-on:click="choose({{ $choice_index }})" wire:loading.attr="disabled" data-sfx="select" class="flex items-center gap-2 rounded-2xl border-2 border-brand-teal/30 bg-white px-3 py-2 text-left text-sm font-semibold text-brand-ink transition hover:border-brand-teal hover:bg-brand-teal-soft active:scale-[0.98]" data-test="live-mentor-choice-{{ $choice_index }}">
+                                                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-teal-soft font-display text-xs font-black text-brand-teal-deep">{{ chr(65 + $choice_index) }}</span>
+                                                <span class="min-w-0 flex-1">{{ $choice }}</span>
+                                            </button>
+                                        @endforeach
+                                        <button type="button" x-on:click="$refs.input?.focus()" data-sfx="select" class="flex items-center gap-2 rounded-2xl border-2 border-dashed border-brand-line px-3 py-2 text-left text-sm font-semibold text-zinc-500 hover:border-brand-teal/50 hover:text-brand-ink" data-test="live-mentor-choice-own">
+                                            <x-icons.app-icon name="pencil-square" class="size-5 shrink-0" />{{ __('Tulis sendiri') }}
+                                        </button>
+                                    </div>
+                                @endif
                             @endif
                         @endforeach
 
@@ -182,7 +208,7 @@
                             </div>
                         @endif
 
-                        <div wire:loading.flex wire:target="send, askTemplate, setMode" class="me-6 items-center gap-2 rounded-2xl bg-zinc-100 px-3 py-2 text-sm text-zinc-500">
+                        <div wire:loading.flex wire:target="send, askTemplate, setMode, choose" class="me-6 items-center gap-2 rounded-2xl bg-zinc-100 px-3 py-2 text-sm text-zinc-500">
                             <x-loading.ai />
                         </div>
                     </div>
@@ -239,7 +265,28 @@
                                 class="sk-field max-h-28 min-h-11 flex-1 resize-none text-sm"
                                 data-test="live-mentor-input"
                             ></textarea>
-                            <button type="submit" wire:loading.attr="disabled" wire:target="send, askTemplate" data-sfx="ai" class="sk-btn-3d sk-btn--primary grid size-11 shrink-0 place-items-center rounded-2xl disabled:opacity-50" aria-label="{{ __('Kirim') }}" data-test="live-mentor-send">
+                            {{-- Revisi 2026-12-10: tanya pakai suara. Browser speech-to-text, gratis, tanpa unggah audio. --}}
+                            <div
+                                x-data="voiceDictation({ lang: 'id-ID' })"
+                                x-on:voice-text="$wire.question = (($wire.question || '').trim() + ' ' + $event.detail).trim(); $nextTick(() => $refs.input?.focus())"
+                                class="relative shrink-0"
+                            >
+                                <button
+                                    type="button"
+                                    x-on:click="toggle()"
+                                    data-sfx="none"
+                                    x-bind:aria-pressed="listening ? 'true' : 'false'"
+                                    x-bind:class="listening ? 'sk-grad-coral text-white' : 'bg-coral-soft text-coral-ink hover:bg-coral-soft/70'"
+                                    class="relative grid size-11 place-items-center rounded-2xl transition-colors"
+                                    aria-label="{{ __('Tanya pakai suara') }}"
+                                    data-test="live-mentor-voice"
+                                >
+                                    <span x-show="listening" x-cloak class="absolute inset-1.5 animate-ping rounded-xl bg-white/40 motion-reduce:animate-none" aria-hidden="true"></span>
+                                    <x-icons.app-icon name="microphone" variant="s" class="relative size-5" />
+                                </button>
+                                <p x-show="(listening && interim !== '') || error !== ''" x-cloak class="absolute right-0 bottom-full mb-2 w-60 rounded-xl bg-coral-soft px-3 py-2 text-[12px] text-coral-ink shadow-sm" x-bind:class="error !== '' ? 'font-semibold' : 'italic'" x-text="error !== '' ? error : interim" aria-live="polite"></p>
+                            </div>
+                            <button type="submit" wire:loading.attr="disabled" wire:target="send, askTemplate, choose" data-sfx="ai" class="sk-btn-3d sk-btn--primary grid size-11 shrink-0 place-items-center rounded-2xl disabled:opacity-50" aria-label="{{ __('Kirim') }}" data-test="live-mentor-send">
                                 <x-icons.app-icon name="paper-airplane" variant="s" class="size-5" />
                             </button>
                         </div>
@@ -254,9 +301,6 @@
                             <span class="inline-flex items-center gap-2">
                                 <span class="num inline-flex items-center gap-0.5"><x-icons.diamond class="size-3.5" :glint="false" />{{ number_format($balance, 0, ',', '.') }}</span>
                                 <button type="button" wire:click="editPreferences" class="font-bold text-brand-teal-deep hover:underline" data-test="live-mentor-edit-prefs">{{ __('Atur gaya') }}</button>
-                                @if ($messages !== [])
-                                    <button type="button" wire:click="newSession" class="font-bold text-brand-teal-deep hover:underline" data-test="live-mentor-new">{{ __('Obrolan baru') }}</button>
-                                @endif
                             </span>
                         </div>
                         {{-- Revisi 2026-12-06: free Diamond events placed here (Event Diamond gratis) and the earning ways the team switched on, folded. --}}

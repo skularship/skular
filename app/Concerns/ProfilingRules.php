@@ -56,8 +56,10 @@ trait ProfilingRules
                 'required',
                 Rule::enum(LocationScope::class)->only(LocationScope::studyDestinations()),
             ],
+            // Revisi 2026-12-10 (Farhan "rumpun jangan ditanya dua kali"): the bidang is derived from the rumpun
+            // jurusan (ProfilingService::clusterFor()); an older client may still send it.
             'cluster' => [
-                'required',
+                'nullable',
                 'integer',
                 Rule::exists(Cluster::class, 'id')->where('is_active', true),
             ],

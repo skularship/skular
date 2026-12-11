@@ -67,6 +67,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property bool $tours_enabled Whether page tours open by themselves (default true).
  * @property Carbon|null $support_reply_unread_at When a Tanya / lapor answer arrived that the mentee has not opened yet.
  * @property bool $promo_banner_enabled Whether promo banners and the Pro offer pop-up show (default true, revisi 2026-12-05).
+ * @property bool $leaderboard_visible Whether the name shows on the leaderboards (default true, revisi 2026-12-10).
+ * @property Carbon|null $site_settings_seen_at When this admin last opened Pengaturan Situs (dots for newer changes).
  * @property string|null $daftar_view Daftar view the mentee picked: jalan (Duolingo, default) | simpel (dropdowns); null = not picked.
  * @property int $daftar_view_switches How often the mentee switched the Daftar view.
  * @property string|null $acquisition_source First-touch traffic source before sign-up (BehaviorTracker), e.g. instagram, google.
@@ -268,6 +270,8 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'ui_density_chosen_at' => 'datetime',
             'support_reply_unread_at' => 'datetime',
             'promo_banner_enabled' => 'boolean',
+            'leaderboard_visible' => 'boolean',
+            'site_settings_seen_at' => 'datetime',
             'daftar_view_switches' => 'integer',
             'coin_balance' => 'integer',
             'tags' => 'array',

@@ -7,7 +7,7 @@ import { G } from './game.js';
 
 const $ = s => document.querySelector(s);
 const TABS = [['dasar', 'Dasar'], ['kontrol', 'Kontrol'], ['interface', 'Interface'], ['gameplay', 'Gameplay'], ['suara', 'Suara']];
-let tab = 'kontrol', bindAct = null;
+let tab = 'dasar', bindAct = null;
 const open = new Set();
 
 const seg = (k, n, o, h) => ({ t: 'seg', k, n, o, h });
@@ -26,14 +26,17 @@ function rows() {
   if (tab === 'kontrol') return [
     head('Mode kontrol'),
     seg('ctrlMode', 'Mode kontrol', [['ml', 'Mode ML'], ['dota', 'Mode Dota 2']], 'Mode ML: joystick atau WASD, tombol serang, skill dibidik dan keluar cepat. Mode Dota 2: klik kanan untuk gerak dan serang, A + klik kiri = serang-gerak, Shift + klik = antre perintah, S berhenti, H tahan posisi, skill Q W E R (klik kiri untuk mengeluarkan), panah atau tepi layar menggeser kamera, Spasi kembali ke hero, Ctrl + F1-F3 simpan kamera grup. Di HP: ketuk tanah untuk berjalan, ketuk musuh untuk menyerang, seret untuk menggeser kamera.'),
-    head('Laptop: preset tombol'),
-    { t: 'preset', n: 'Preset', h: 'A. WASD: tangan kiri gerak, tangan kanan skill (J K L) dan serang (Spasi). B. Klik kanan: gerak dan serang pakai mouse seperti Dota 2, skill Q W E.' },
-    head('Laptop: cara cast (gaya Dota 2)'),
-    ...[0, 1, 2, 3].map(i => ({ t: 'cast', i, n: skillName(i), h: 'Cepat: tekan tombol, skill langsung keluar. Saat dilepas: tahan untuk melihat indikator, lepas untuk keluar. Normal: tekan tombol, lalu klik kiri (atau tekan tombol yang sama) untuk keluar; klik kanan atau Esc untuk batal.' })),
-    seg('kbAim', 'Arah skill Cast Cepat', [['auto', 'Otomatis (ML)'], ['cursor', 'Ke kursor']], 'Otomatis: skill membidik musuh terdekat seperti di HP, cocok untuk main WASD tanpa mouse. Ke kursor: skill keluar ke arah kursor mouse.'),
-    tog('mouseMove', 'Gerak klik kanan', 'Klik kanan tanah untuk berjalan ke titik itu, klik kanan atau klik kiri musuh untuk menyerangnya. Tahan klik kanan untuk terus berjalan mengikuti kursor.'),
-    head('Laptop: atur tombol'),
-    { t: 'keys' },
+    // Revisi 2026-12-10 (Farhan): keyboard help never shows on phones.
+    ...(isTouch() ? [] : [
+      head('Laptop: preset tombol'),
+      { t: 'preset', n: 'Preset', h: 'A. WASD: tangan kiri gerak, tangan kanan skill (J K L) dan serang (Spasi). B. Klik kanan: gerak dan serang pakai mouse seperti Dota 2, skill Q W E.' },
+      head('Laptop: cara cast (gaya Dota 2)'),
+      ...[0, 1, 2, 3].map(i => ({ t: 'cast', i, n: skillName(i), h: 'Cepat: tekan tombol, skill langsung keluar. Saat dilepas: tahan untuk melihat indikator, lepas untuk keluar. Normal: tekan tombol, lalu klik kiri (atau tekan tombol yang sama) untuk keluar; klik kanan atau Esc untuk batal.' })),
+      seg('kbAim', 'Arah skill Cast Cepat', [['auto', 'Otomatis (ML)'], ['cursor', 'Ke kursor']], 'Otomatis: skill membidik musuh terdekat seperti di HP, cocok untuk main WASD tanpa mouse. Ke kursor: skill keluar ke arah kursor mouse.'),
+      tog('mouseMove', 'Gerak klik kanan', 'Klik kanan tanah untuk berjalan ke titik itu, klik kanan atau klik kiri musuh untuk menyerangnya. Tahan klik kanan untuk terus berjalan mengikuti kursor.'),
+      head('Laptop: atur tombol'),
+      { t: 'keys' },
+    ]),
     head('Layar sentuh (HP)'),
     seg('joyMode', 'Posisi joystick', [['ikut', 'Ikut jari'], ['tetap', 'Tetap']], 'Ikut jari: joystick muncul di tempat jari menyentuh. Tetap: joystick selalu di pojok kiri bawah.'),
     rng('dragDead', 'Proteksi geser skill', 6, 40, 2, v => v + ' px', 'Jarak geser minimal sebelum bidikan manual aktif. Lebih besar = ketukan cepat tidak sengaja jadi bidikan manual.'),
@@ -44,7 +47,7 @@ function rows() {
     tog('tgtLock', 'Kunci target hero', 'Aktif: tetap menyerang hero yang sama selama masih dalam jangkauan, walau ada hero lain dengan HP lebih rendah.'),
   ];
   if (tab === 'interface') return [
-    seg('keyHints', 'Bantuan tombol', [['tampil', 'Tampilkan'], ['bersih', 'Bersih']], 'Tampilkan: huruf tombol kecil dan samar di pojok tiap tombol HUD, menyala sebentar saat ditekan. Bersih: tanpa huruf. Di HP selalu disembunyikan.'),
+    ...(isTouch() ? [] : [seg('keyHints', 'Bantuan tombol', [['tampil', 'Tampilkan'], ['bersih', 'Bersih']], 'Tampilkan: huruf tombol kecil dan samar di pojok tiap tombol HUD, menyala sebentar saat ditekan. Bersih: tanpa huruf. Di HP selalu disembunyikan.')]),
     rng('hudScale', 'Ukuran HUD', 0.8, 1.2, 0.05, pct, 'Ukuran semua elemen HUD saat main.'),
     rng('btnOpacity', 'Transparansi tombol', 0.4, 1, 0.05, pct, 'Tombol lebih transparan supaya area main lebih terlihat.'),
     seg('dmgNums', 'Angka damage', [['tampil', 'Tampilkan'], ['mati', 'Mati']], 'Angka damage melayang di atas unit.'),
@@ -52,7 +55,7 @@ function rows() {
     head('Kamera'),
     seg('camDist', 'Jarak kamera', [[0.85, 'Dekat'], [1, 'Normal'], [1.25, 'Luas'], [1.5, 'Sangat luas']], 'Makin luas, makin banyak situasi terlihat, tapi hero tampak lebih kecil dan HP lama bisa sedikit lebih berat. Di laptop bisa diganti dengan roda mouse.'),
     tog('camReturn', 'Kamera kembali saat bergerak', 'Kamera yang sedang digeser kembali ke hero saat hero digerakkan. Nonaktif: kamera tetap di tempat sampai tombol Kamera ditekan (laptop: C).'),
-    tog('edgePan', 'Geser kamera di tepi layar (laptop)', 'Kursor mouse di tepi layar menggeser kamera, seperti Dota 2. Cara lain: seret dengan tombol tengah mouse, atau tahan minimap. Di HP: seret satu jari di area kosong atau tahan minimap.'),
+    ...(isTouch() ? [] : [tog('edgePan', 'Geser kamera di tepi layar (laptop)', 'Kursor mouse di tepi layar menggeser kamera, seperti Dota 2. Cara lain: seret dengan tombol tengah mouse, atau tahan minimap. Di HP: seret satu jari di area kosong atau tahan minimap.')]),
   ];
   if (tab === 'gameplay') return [
     tog('autoAtk', 'Serang otomatis', 'Sekali tekan serang, hero terus menyerang musuh atau minion terdekat dalam jangkauan. Jeda saat bergerak, lanjut saat diam, berhenti kalau 2,5 detik tidak ada target.'),
@@ -105,7 +108,7 @@ function render() {
   $('#setTabs').innerHTML = TABS.map(([k, n]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('');
   const top = box.scrollTop;
   box.innerHTML = rows().map(rowHtml).join('') + (tab === 'dasar' ? `<div class="krow"><small>Semua pengaturan disimpan di perangkat ini.</small><button class="rst" data-reset="all">Reset semua</button></div>` : '')
-    + (tab === 'kontrol' && isTouch() ? '<small class="note">Perangkat ini layar sentuh: bagian Laptop berlaku saat main di laptop.</small>' : '');
+    + '';
   box.scrollTop = top;
 }
 export function buildSettings() {
@@ -140,5 +143,5 @@ export function buildSettings() {
     bindAct = null; render();
   }, true);
 }
-export function openSettings() { H.setOpen = true; bindAct = null; $('#set').classList.add('on'); render(); SFX('click'); }
+export function openSettings() { H.setOpen = true; bindAct = null; tab = 'dasar'; $('#set').classList.add('on'); render(); SFX('click'); }
 export function closeSettings() { H.setOpen = false; bindAct = null; $('#set').classList.remove('on'); }

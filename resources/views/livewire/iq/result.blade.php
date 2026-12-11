@@ -18,7 +18,7 @@
             </p>
 
             {{-- Revisi 2026-12-10: SAMPLE result layout (fixed rows, no score of this attempt, never an IQ number). --}}
-            <x-premium.cloud-lock class="w-full max-w-xl" compact :title="__('Lihat skor dan pembahasan dengan membuka akses')" :cta="__('Buka akses')">
+            <x-premium.cloud-lock type="info" class="w-full max-w-xl" compact :title="__('Lihat skor dan pembahasan dengan membuka akses')" :cta="__('Buka akses')">
                 @include('livewire.iq.partials.sample-material', ['result_sample' => true])
             </x-premium.cloud-lock>
             @if (! $premium_enabled)

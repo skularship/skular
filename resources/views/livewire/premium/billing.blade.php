@@ -30,11 +30,7 @@
         <x-premium.testimonial-rotator :items="$testimonials" />
     @endunless
 
-    <x-ui.card class="flex flex-col gap-2" data-test="billing-referral">
-        <h2 class="font-bold text-zinc-900">{{ __('Kode referralmu') }}</h2>
-        <p class="text-2xl font-extrabold text-brand-teal">{{ $referral_code }}</p>
-        <p class="text-sm text-zinc-600">{{ __('Teman dapat diskon 10% Pro 12 bulan.') }}</p>
-    </x-ui.card>
+    <livewire:premium.referral />
 
     <x-ui.card padding="none" class="overflow-hidden" data-test="billing-history">
         <h2 class="border-b border-zinc-100 px-5 py-4 text-sm font-bold text-zinc-500">{{ __('Riwayat Transaksi') }}</h2>

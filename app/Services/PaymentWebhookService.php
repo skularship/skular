@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Contracts\CoinServiceInterface;
 use App\Contracts\PaymentGatewayInterface;
 use App\Contracts\PaymentWebhookServiceInterface;
+use App\Contracts\ReferralServiceInterface;
 use App\Contracts\SubscriptionServiceInterface;
 use App\Contracts\VoucherServiceInterface;
 use App\Enums\OrderStatus;
@@ -281,6 +282,8 @@ class PaymentWebhookService implements PaymentWebhookServiceInterface
             }
 
             app(VoucherServiceInterface::class)->markUsed($order);
+            // Revisi 2026-12-10: a Pro referrer earns their share of this closing, once per order.
+            app(ReferralServiceInterface::class)->recordCommission($order);
 
             return;
         }

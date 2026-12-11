@@ -16,6 +16,16 @@ use App\Support\DiamondEarned;
 class EffortRewardService implements EffortRewardServiceInterface
 {
     /**
+     * Milestones paid once per account without a scope (shown as done once paid).
+     */
+    private const array ONE_TIME = ['profiling', 'jagoan', 'step_l2', 'step_l3a', 'step_l3b', 'profile'];
+
+    /**
+     * Milestones a mentee can claim later when reached before the reward existed.
+     */
+    private const array CLAIMABLE = ['profiling'];
+
+    /**
      * Ledger reason of an effort reward.
      */
     public const REASON = 'effort';
@@ -80,6 +90,18 @@ class EffortRewardService implements EffortRewardServiceInterface
     /**
      * {@inheritDoc}
      */
+    public function claimMilestone(User $user, string $key): int
+    {
+        if (! in_array($key, self::CLAIMABLE, true) || ! $this->reached($user, $key)) {
+            return 0;
+        }
+
+        return $this->rewardMilestone($user, $key);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public function experienceLevel(JourneyExperience $experience): string
     {
         $config = (array) config('coins.effort.experience', []);
@@ -112,8 +134,14 @@ class EffortRewardService implements EffortRewardServiceInterface
         $max = (int) ($config['max_experiences'] ?? 7);
         $left = $user instanceof User ? max(0, $max - $this->paidStories($user)) : $max;
 
+        $paid = $user instanceof User
+            ? CoinTransaction::query()->where('user_id', $user->id)->where('reference', 'like', 'effort:%')->pluck('reference')->all()
+            : [];
+
         // Revisi 2026-12-09 (Farhan): every way is clickable and leads straight to where it is earned.
         $ways = [[
+            'key' => 'experience',
+            'state' => 'open',
             'title' => (string) __('Cerita pengalaman lengkap dan detail'),
             'reward' => (int) ($config['good'] ?? 0) + (int) ($config['great'] ?? 0),
             'note' => (string) __('Semua bagian terisi, pakai angka/hasil nyata, kata-katamu sendiri. Sisa :n cerita berhadiah.', ['n' => $left]),
@@ -124,6 +152,14 @@ class EffortRewardService implements EffortRewardServiceInterface
         foreach ((array) config('coins.effort.milestones', []) as $key => $milestone) {
             if (is_array($milestone) && (int) ($milestone['diamond'] ?? 0) > 0) {
                 $ways[] = [
+                    'key' => (string) $key,
+                    // Revisi 2026-12-10: one-time milestones show as paid, or as claimable when already reached.
+                    'state' => match (true) {
+                        ! in_array($key, self::ONE_TIME, true) => 'open',
+                        in_array('effort:'.$key, $paid, true) => 'done',
+                        $user instanceof User && in_array($key, self::CLAIMABLE, true) && $this->reached($user, (string) $key) => 'claimable',
+                        default => 'open',
+                    },
                     'title' => (string) __((string) ($milestone['title'] ?? '')),
                     'reward' => (int) $milestone['diamond'],
                     'note' => null,
@@ -134,9 +170,20 @@ class EffortRewardService implements EffortRewardServiceInterface
             }
         }
 
-        usort($ways, fn (array $a, array $b): int => $b['reward'] <=> $a['reward']);
+        usort($ways, fn (array $a, array $b): int => [$a['state'] === 'done', $b['reward']] <=> [$b['state'] === 'done', $a['reward']]);
 
         return $ways;
+    }
+
+    /**
+     * Whether the mentee already reached a claimable milestone.
+     */
+    private function reached(User $user, string $key): bool
+    {
+        return match ($key) {
+            'profiling' => $user->hasCompletedProfile(),
+            default => false,
+        };
     }
 
     /**

@@ -15,9 +15,8 @@
 @php
     $first_name = \Illuminate\Support\Str::before($user->name, ' ');
     $scholarship = $primary?->scholarship;
-    // Keputusan Farhan 2026-12-09: a closed cycle reads "belum dibuka lagi" (prepared for the next one), not a countdown.
-    $waits_next_cycle = $scholarship?->hasClosedThisCycle() ?? false;
-    $days_left = $waits_next_cycle ? null : $scholarship?->daysRemaining();
+    // Revisi 2026-12-11 (Farhan): open vs not open, registration dates only (Scholarship::registrationTiming()).
+    $timing = $scholarship?->registrationTiming();
 
     // 2 halaman (keputusan Farhan 2026-12-08): every step of this scholarship, in its real timeline. While the AI
     // studies a "Hanya informasi" scholarship, its own stages become the waiting card.
@@ -42,14 +41,9 @@
 
 <div class="mx-auto grid w-full max-w-5xl grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
     <div class="min-w-0">
-        {{-- Phones: the stats sit on top, like Duolingo's top bar. --}}
-        <div class="mb-4 flex flex-wrap items-center gap-2 lg:hidden" data-test="daftar-stats-mobile">
-            @include('partials.daftar-stats', ['journey' => $journey])
-        </div>
-
-        {{-- "Cara daftar pakai Skular" (revisi 2026-12-06 malam): a small pill brings it back after folding (per browser).
-             "Kamu di sini" follows the primary scholarship. Minimize by default (keputusan Farhan 2026-12-08): closed
-             until the mentee opens it, so it never pops up again after switching cards. --}}
+        {{-- Revisi 2026-12-10 (Farhan, "efisiensi & fokus"): one slim top row. On phones the streak sits here, and
+             "Cara daftar pakai Skular" joins it as a small pill (minimize by default: closed until opened, per browser).
+             "Kamu di sini" follows the primary scholarship. --}}
         @php
             $how_step = match (true) {
                 $primary === null => 1,
@@ -59,17 +53,21 @@
                 default => 3,
             };
         @endphp
-        {{-- Minimize by default (keputusan Farhan 2026-12-08): closed until the mentee opens it; "Langkah hari ini" leads. --}}
         <div x-data="{ open: localStorage.getItem('skular.how.open') === '1' }" class="mb-4" data-test="how-panel">
-            <section x-show="open" x-cloak x-transition.opacity class="sk-card relative border-2 border-brand-line bg-white p-5 sm:p-6">
-                <button type="button" x-on:click="open = false; localStorage.setItem('skular.how.folded', '1'); localStorage.removeItem('skular.how.open')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="contents lg:hidden" data-test="daftar-stats-mobile">
+                    @include('partials.daftar-stats', ['journey' => $journey])
+                </div>
+                <button type="button" x-show="! open" x-on:click="open = true; localStorage.setItem('skular.how.open', '1')" class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-display text-sm font-extrabold text-brand-teal-deep ring-1 ring-brand-line transition hover:ring-brand-teal/50" data-sfx="select" data-test="how-open">
+                    <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar') }}
+                </button>
+            </div>
+            <section x-show="open" x-cloak x-transition.opacity class="sk-card relative mt-3 border-2 border-brand-line bg-white p-5 sm:p-6">
+                <button type="button" x-on:click="open = false; localStorage.removeItem('skular.how.open')" class="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-zinc-400 hover:bg-brand-cream hover:text-brand-ink" aria-label="{{ __('Lipat') }}" data-sfx="back" data-test="how-fold">
                     <x-icons.app-icon name="chevron-up" class="size-5" />
                 </button>
                 <x-guide.how-it-works :current="$how_step" :application="$primary" />
             </section>
-            <button type="button" x-show="! open" x-cloak x-on:click="open = true; localStorage.removeItem('skular.how.folded'); localStorage.setItem('skular.how.open', '1')" class="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-line bg-white px-3 py-1.5 font-display text-xs font-extrabold text-brand-teal-deep hover:border-brand-teal/50" data-sfx="select" data-test="how-open">
-                <x-icons.app-icon name="map" class="size-4" />{{ __('Cara daftar pakai Skular') }}
-            </button>
         </div>
 
         @if (! $user->hasCompletedProfile() || $queue->isEmpty())
@@ -83,7 +81,7 @@
                         @if (! $user->hasCompletedProfile())
                             <p class="font-display text-[0.8125rem] font-bold text-white/80"><x-edit.text key="ui:daftar.banner.profile.eyebrow" :default="__('Mulai dari sini')" :label="__('Daftar: label banner (belum profiling)')" /></p>
                             <h1 class="mt-1 text-[1.375rem] leading-tight font-black sm:text-2xl"><x-edit.text key="ui:daftar.banner.profile.title" :default="__('Kenalan dulu, biar beasiswanya pas')" :label="__('Daftar: judul banner (belum profiling)')" /></h1>
-                            <p class="mt-1 max-w-md text-sm text-white/85"><x-edit.text key="ui:daftar.banner.profile.text" :default="__('Jawab 9 pertanyaan santai, Skular langsung carikan beasiswa yang cocok buatmu.')" :label="__('Daftar: teks banner (belum profiling)')" /></p>
+                            <p class="mt-1 max-w-md text-sm text-white/85"><x-edit.text key="ui:daftar.banner.profile.text" :default="__('Jawab 8 pertanyaan santai, Skular langsung carikan beasiswa yang cocok buatmu.')" :label="__('Daftar: teks banner (belum profiling)')" /></p>
                         @else
                             <p class="font-display text-[0.8125rem] font-bold text-white/80"><x-edit.text key="ui:daftar.banner.pick.eyebrow" :default="__('Satu langkah lagi')" :label="__('Daftar: label banner (belum pilih beasiswa)')" /></p>
                             <h1 class="mt-1 text-[1.375rem] leading-tight font-black sm:text-2xl"><x-edit.text key="ui:daftar.banner.pick.title" :default="__('Pilih beasiswa targetmu')" :label="__('Daftar: judul banner (belum pilih beasiswa)')" /></h1>
@@ -161,49 +159,44 @@
                 >
                     <span class="absolute -top-14 -right-10 size-44 rounded-full bg-white/10" aria-hidden="true"></span>
 
-                    <div class="relative flex items-start gap-3 px-5 pt-5 sm:px-6">
+                    {{-- Revisi 2026-12-10 (Farhan): a slim card. Name first; the benefit shows by default and folds away
+                         with the gift button; no eyebrow, pick count, community line or step count. --}}
+                    <div class="relative flex items-start gap-3 px-5 pt-4 sm:px-6" x-data="{ benefit: true }">
                         <div class="min-w-0 flex-1">
-                            <p class="font-display text-[0.8125rem] font-bold text-white/80">
-                                <x-edit.text key="ui:daftar.switcher.eyebrow" :default="__('Lagi kamu kejar')" :label="__('Daftar: label kartu ganti beasiswa')" />
-                                @if ($stack_count > 1)
-                                    <span class="num ms-1 rounded-full bg-white/15 px-2 py-0.5 text-xs" data-test="stack-count">{{ __(':count pilihanmu', ['count' => $stack_count]) }}</span>
+                            <div class="flex items-start gap-2">
+                                <h1 class="min-w-0 text-xl leading-tight font-black text-balance sm:text-[1.375rem]">{{ $scholarship?->scholarship_name }}</h1>
+                                @if ($benefit)
+                                    <button type="button" x-on:click="benefit = ! benefit" x-bind:aria-expanded="benefit" class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-white/15 text-brand-gold ring-1 ring-white/25 transition hover:bg-white/25" aria-label="{{ __('Tampilkan atau sembunyikan benefit') }}" data-sfx="select" data-test="stack-benefit-toggle">
+                                        <x-icons.app-icon name="gift" class="size-4" />
+                                    </button>
                                 @endif
-                            </p>
-                            <h1 class="mt-1 text-[1.375rem] leading-tight font-black text-balance sm:text-2xl">{{ $scholarship?->scholarship_name }}</h1>
+                            </div>
                             @if ($benefit)
-                                <p class="mt-1 flex items-center gap-1.5 font-display text-sm font-bold text-brand-gold" data-test="stack-benefit">
-                                    <x-icons.app-icon name="gift" class="size-4" />{{ $benefit }}
-                                </p>
-                            @endif
-                            @if (($community['preparing'] ?? null) !== null)
-                                <p class="mt-1 flex items-center gap-1.5 text-xs text-white/85" data-test="community-preparing">
-                                    <x-icons.app-icon name="user-group" class="size-4" />{{ __(':count mentee lain lagi menyiapkan ini juga', ['count' => $community['preparing']]) }}
-                                </p>
+                                <p x-show="benefit" x-transition.opacity class="mt-1.5 rounded-xl bg-white/10 px-3 py-2 text-[0.8125rem] leading-snug text-white/90" data-test="stack-benefit">{{ $benefit }}</p>
                             @endif
                         </div>
 
                         @if ($stack_count > 1)
-                            {{-- Revisi 2026-12-05: bigger, labelled controls so it is clear there are more picks. --}}
-                            <div class="flex shrink-0 flex-col items-center gap-1 rounded-2xl bg-white/12 p-1 ring-1 ring-white/25">
-                                <button type="button" x-on:click="flip(-1)" data-sfx="none" class="sk-deck-btn grid size-11 place-items-center rounded-xl bg-white/20 transition hover:bg-white/35 active:scale-90" aria-label="{{ __('Beasiswa sebelumnya') }}" data-test="stack-up">
-                                    <x-icons.app-icon name="chevron-up" class="size-6" />
+                            <div class="flex shrink-0 items-center gap-1 rounded-full bg-white/12 p-1 ring-1 ring-white/25">
+                                <button type="button" x-on:click="flip(-1)" data-sfx="none" class="sk-deck-btn grid size-8 place-items-center rounded-full bg-white/15 transition hover:bg-white/30 active:scale-90" aria-label="{{ __('Beasiswa sebelumnya') }}" data-test="stack-up">
+                                    <x-icons.app-icon name="chevron-up" class="size-4" />
                                 </button>
-                                <span class="num font-display text-[0.6875rem] font-black text-white/90">{{ $stack_index + 1 }}/{{ $stack_count }}</span>
-                                <button type="button" x-on:click="flip(1)" data-sfx="none" class="sk-deck-btn grid size-11 place-items-center rounded-xl bg-white text-brand-teal-deep shadow-[0_3px_0_var(--color-brand-teal-deep)] transition hover:bg-white/90 active:scale-90" aria-label="{{ __('Beasiswa berikutnya') }}" data-test="stack-down">
-                                    <x-icons.app-icon name="chevron-down" class="size-6" />
+                                <span class="num px-0.5 font-display text-[0.6875rem] font-black text-white/90">{{ $stack_index + 1 }}/{{ $stack_count }}</span>
+                                <button type="button" x-on:click="flip(1)" data-sfx="none" class="sk-deck-btn grid size-8 place-items-center rounded-full bg-white text-brand-teal-deep transition hover:bg-white/90 active:scale-90" aria-label="{{ __('Beasiswa berikutnya') }}" data-test="stack-down">
+                                    <x-icons.app-icon name="chevron-down" class="size-4" />
                                 </button>
                             </div>
                         @endif
                     </div>
 
-                    <div class="relative px-5 pt-4 sm:px-6">
+                    <div class="relative px-5 pt-3 sm:px-6">
                         <x-ui.cute-progress :value="$path['percent']" tone="sunrise" on-dark :label="__('Progres jalan beasiswa ini')" />
                     </div>
 
                     @if ($today_leg)
-                        <div class="relative px-5 pt-4 sm:px-6">
-                            <button type="button" x-on:click="$dispatch('open-step', @js($today_leg['key']))" class="flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left text-brand-ink shadow-[0_4px_0_var(--color-brand-teal-deep)] transition hover:-translate-y-0.5 active:translate-y-0.5" data-sfx="next" data-test="today-step">
-                                <span class="sk-grad-sunrise grid size-10 shrink-0 place-items-center rounded-xl"><x-icons.app-icon :name="$today_leg['icon']" class="size-5" /></span>
+                        <div class="relative px-5 pt-3 sm:px-6">
+                            <button type="button" x-on:click="$dispatch('open-step', @js($today_leg['key']))" class="flex w-full items-center gap-3 rounded-2xl bg-white px-3.5 py-2.5 text-left text-brand-ink shadow-[0_4px_0_var(--color-brand-teal-deep)] transition hover:-translate-y-0.5 active:translate-y-0.5" data-sfx="next" data-test="today-step">
+                                <span class="sk-grad-sunrise grid size-9 shrink-0 place-items-center rounded-xl"><x-icons.app-icon :name="$today_leg['icon']" class="size-5" /></span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-display text-xs font-bold text-zinc-500">{{ __('Langkah hari ini') }}</span>
                                     <span class="block truncate font-display text-[0.9375rem] font-extrabold">{{ $leg_title($today_leg) }}</span>
@@ -213,17 +206,25 @@
                         </div>
                     @endif
 
-                    <div class="relative mt-3 flex flex-wrap items-center justify-between gap-3 px-5 pb-5 sm:px-6">
-                        <p class="num text-sm text-white/85">
-                            {{ __(':done/:total langkah', ['done' => $path['done'], 'total' => $path['total']]) }}@if ($waits_next_cycle) · {{ __('belum dibuka lagi') }}@elseif ($days_left !== null) · {{ $days_left > 0 ? __('tutup :count hari lagi', ['count' => $days_left]) : __('tutup hari ini') }}@endif
-                        </p>
-                        <div class="flex items-center gap-2">
+                    {{-- Revisi 2026-12-10: the deadline as a small chip, the actions as two light round buttons. --}}
+                    <div class="relative mt-3 flex items-center justify-between gap-2 px-5 pb-4 sm:px-6">
+                        @if ($timing !== null)
+                            <span class="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full bg-white/12 px-2.5 py-1 font-display text-xs font-bold text-white/90" data-test="stack-deadline" data-state="{{ $timing['state'] }}">
+                                <span @class(['size-2 shrink-0 rounded-full', 'sk-live-dot bg-brand-mint-soft' => $timing['open'], 'bg-white/50' => ! $timing['open']]) aria-hidden="true"></span>
+                                <span class="shrink-0 font-extrabold text-white">{{ $timing['open'] ? __('Sedang buka') : __('Belum buka') }}</span>
+                                <span class="text-white/50" aria-hidden="true">&middot;</span>
+                                <span class="num truncate">{{ $timing['text'] }}</span>
+                            </span>
+                        @else
+                            <span></span>
+                        @endif
+                        <div class="flex shrink-0 items-center gap-1.5">
                             @if ($selected_count < $max_selections)
-                                <a href="{{ route('scholarships.index') }}" wire:navigate class="grid size-10 place-items-center rounded-xl border-2 border-dashed border-white/40 transition hover:bg-white/10" aria-label="{{ __('Tambah beasiswa') }}" data-test="switch-add">
-                                    <x-icons.app-icon name="plus" class="size-5" />
+                                <a href="{{ route('scholarships.index') }}" wire:navigate class="grid size-9 place-items-center rounded-full bg-white/12 ring-1 ring-white/30 transition hover:bg-white/25" aria-label="{{ __('Tambah beasiswa') }}" title="{{ __('Tambah beasiswa') }}" data-test="switch-add">
+                                    <x-icons.app-icon name="plus" class="size-4" />
                                 </a>
                             @endif
-                            <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="flex items-center gap-2 rounded-xl border-2 border-white/40 px-3.5 py-2 font-display text-sm font-extrabold transition hover:bg-white/10 active:scale-[0.97]" data-test="daftar-info">
+                            <a href="{{ route('scholarships.show', $scholarship) }}" wire:navigate class="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/12 px-3 font-display text-xs font-extrabold ring-1 ring-white/30 transition hover:bg-white/25 active:scale-[0.97]" data-test="daftar-info">
                                 <x-icons.app-icon name="information-circle" class="size-4" />
                                 {{ __('Info beasiswa') }}
                             </a>
@@ -236,8 +237,8 @@
         {{-- Keputusan Farhan 2026-12-08: two views of the same steps, "Jalan" (Duolingo, default) and "Simpel"
              (dropdowns). The pick is saved per mentee; every Daftar visit records which view it used. --}}
         @if ($primary !== null)
-            <div class="mt-5 mb-3 flex items-center justify-between gap-3" data-test="view-toggle">
-                <p class="font-display text-sm font-extrabold text-brand-ink">{{ __('Langkahmu') }}</p>
+            {{-- Revisi 2026-12-10: no "Langkahmu" heading, the toggle alone. --}}
+            <div class="mt-4 mb-2 flex items-center justify-end" data-test="view-toggle">
                 <div class="inline-flex rounded-full border-2 border-brand-line bg-white p-1" role="group" aria-label="{{ __('Pilih tampilan') }}">
                     @foreach (['jalan' => ['icon' => 'map', 'label' => __('Jalan')], 'simpel' => ['icon' => 'list-bullet', 'label' => __('Simpel')]] as $view_key => $view_option)
                         <button
@@ -256,6 +257,10 @@
         @endif
 
         @include($daftar_view === 'simpel' ? 'partials.daftar-list' : 'partials.daftar-lane')
+
+        {{-- Papan peringkat (revisi 2026-12-10, Farhan): right after the last step and, on phones, just before
+             "Beasiswa pilihanmu" (the side column follows). Lazy, so the steps load first. --}}
+        <livewire:leaderboard.board />
     </div>
 
     {{-- Side column: small, glanceable cards only. --}}
@@ -282,7 +287,7 @@
                             $pick_path = $paths[$pick->id] ?? null;
                             $pick_legs = $pick_path === null ? collect() : collect([...$pick_path['intro'], ...$pick_path['shared'], ...$pick_path['special']]);
                             $pick_next = $pick_legs->firstWhere('state', 'current');
-                            $pick_days = ($pick->scholarship?->hasClosedThisCycle() ?? false) ? null : $pick->scholarship?->daysRemaining();
+                            $pick_timing = $pick->scholarship?->registrationTiming();
                             $is_shown = $pick->id === $primary?->id;
                         @endphp
                         <li wire:key="pick-{{ $pick->id }}">
@@ -300,9 +305,9 @@
                             >
                                 <span class="flex items-start justify-between gap-2">
                                     <span class="min-w-0 truncate font-display text-sm font-extrabold text-brand-ink">{{ $pick->scholarship?->scholarship_name }}</span>
-                                    @if ($pick_days !== null)
-                                        <span @class(['num shrink-0 rounded-full px-2 py-0.5 font-display text-[0.6875rem] font-black', 'bg-coral-soft text-coral-ink' => $pick_days <= 7, 'bg-brand-cream text-zinc-600' => $pick_days > 7])>
-                                            {{ $pick_days > 0 ? __(':count hari', ['count' => $pick_days]) : __('hari ini') }}
+                                    @if ($pick_timing !== null && $pick_timing['short'] !== null)
+                                        <span @class(['num shrink-0 rounded-full px-2 py-0.5 font-display text-[0.6875rem] font-black', 'bg-coral-soft text-coral-ink' => $pick_timing['open'] && $pick_timing['days'] !== null && $pick_timing['days'] <= 7, 'bg-leaf-soft text-leaf-ink' => $pick_timing['open'] && ($pick_timing['days'] === null || $pick_timing['days'] > 7), 'bg-brand-cream text-zinc-500' => ! $pick_timing['open']]) data-test="pick-timing-{{ $pick->id }}">
+                                            {{ $pick_timing['short'] }}
                                         </span>
                                     @endif
                                 </span>
@@ -354,6 +359,12 @@
                         </p>
                     @endif
                     <x-actions.link-button :href="route('premium')" wire:navigate variant="outline" size="sm" class="mt-3 w-full justify-center">{{ __('Perpanjang') }}</x-actions.link-button>
+                    {{-- Revisi 2026-12-10: Pro earns a commission when a friend pays with their code. --}}
+                    <a href="{{ route('payment.index') }}#kode-referral" wire:navigate class="mt-3 flex items-center gap-2 rounded-2xl bg-leaf-soft px-3 py-2 text-xs text-leaf-ink hover:bg-leaf-soft/70" data-test="dashboard-referral-nudge">
+                        <x-icons.app-icon name="gift" variant="s" class="size-4" />
+                        <span class="flex-1">{{ __('Ajak teman: dia hemat 10%, kamu dapat :p%.', ['p' => (int) config('referral.commission_percent', 5)]) }}</span>
+                        <x-icons.app-icon name="chevron-right" class="size-3.5" />
+                    </a>
                 @else
                     <p class="font-display text-base font-extrabold text-brand-ink">{{ __('Paket Gratis') }}</p>
                     <p class="mt-1 text-sm text-zinc-600">

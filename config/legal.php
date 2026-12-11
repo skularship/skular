@@ -54,7 +54,12 @@ return [
             // 1.11 (2026-12-08): anonymous community numbers (sinyal komunitas) may show to other mentees.
             // 1.12 (2026-12-10): optional gender, school grade and graduation year in profiling; the language score
             // written in Tes Bahasa is also used for matching.
-            'version' => '1.12',
+            // 1.13 (2026-12-10): Live Mentor keeps each question's topic and masked text (knowledge, cleared later);
+            // the conversation lasts while the mentee stays on one page; Skular Arena progress (game_saves) is
+            // stored per account.
+            // 1.14 (2026-12-10): leaderboards show first name + initial (can be hidden in Pengaturan); referral
+            // commissions and payout requests (destination, account name and number).
+            'version' => '1.14',
             'effective_at' => '2026-12-10',
         ],
         'terms' => [
@@ -62,8 +67,9 @@ return [
             // 1.2 (2026-12-05): referral no longer needs launching pricing and stacks with voucher and Lucky Draw.
             // 1.3 (2026-12-05): scholarship logos are shown for identification only; organisers can ask for removal.
             // 1.4 (2026-12-08): after Pro ends, new Setoran Berkas documents follow the Gratis free slots.
-            'version' => '1.4',
-            'effective_at' => '2026-12-08',
+            // 1.5 (2026-12-10): referral code renames, commission for Pro code owners, and payouts.
+            'version' => '1.5',
+            'effective_at' => '2026-12-10',
         ],
         'cookies' => [
             'version' => '1.1',

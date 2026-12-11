@@ -7,6 +7,29 @@
  *   "Sedang" or "Tinggi" from the HUD button; stored per device (localStorage skular.arcade.gfx).
  */
 window.SkularArcade = (function () {
+    // Inside Skular (iframe): tell the parent page about the first tap so it can ask for full screen
+    // (browsers only allow that after a user gesture), and that the game has loaded.
+    if (window.self !== window.top) {
+        const post = (type) => { try { window.parent.postMessage({ type }, window.location.origin); } catch {} };
+        const gesture = () => post('skular:game-gesture');
+        window.addEventListener('pointerdown', gesture, { once: true, capture: true });
+        window.addEventListener('keydown', gesture, { once: true, capture: true });
+        if (document.readyState === 'complete') { post('skular:game-ready'); } else { window.addEventListener('load', () => post('skular:game-ready'), { once: true }); }
+    }
+
+    // Anti squash (revisi 2026-12-10): some phones fire resize before full screen or rotation settles, so the
+    // size is re-checked a few times a second and a fresh resize event goes out when it changed.
+    (function watchSize() {
+        let w = window.innerWidth, h = window.innerHeight;
+        window.addEventListener('resize', () => { w = window.innerWidth; h = window.innerHeight; });
+        setInterval(() => {
+            if (window.innerWidth !== w || window.innerHeight !== h) {
+                w = window.innerWidth; h = window.innerHeight;
+                window.dispatchEvent(new Event('resize'));
+            }
+        }, 300);
+    })();
+
     const GFX_LEVELS = ['ringan', 'sedang', 'tinggi'];
     const GFX_LABELS = { ringan: 'Ringan', sedang: 'Sedang', tinggi: 'Tinggi' };
     const GFX_DPR = { ringan: 1, sedang: 1.5, tinggi: 2 };
@@ -669,6 +692,15 @@ window.SkularArcade = (function () {
                         <span style="color:#ffd166;font-variant-numeric:tabular-nums">${Number(r.score).toLocaleString('id-ID')}</span>
                     </div>
                 `).join('');
+            }
+            // Own place this week, shown under the Top 10 when the mentee is not in it.
+            const me = state.leaderboard_me;
+            if (me && !rows.some((r) => r.is_me)) {
+                list.innerHTML += `
+                    <div class="arc-lb-row me" style="margin-top:8px;border-top:1px dashed rgba(255,255,255,.25)">
+                        <span>Posisimu #${Number(me.rank).toLocaleString('id-ID')}</span>
+                        <span style="color:#ffd166;font-variant-numeric:tabular-nums">${Number(me.score).toLocaleString('id-ID')}</span>
+                    </div>`;
             }
             document.getElementById('arc-lb-modal').classList.remove('hidden');
         }

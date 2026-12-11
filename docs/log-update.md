@@ -27,6 +27,131 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.4 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch D: 5 baris lama lagi berisi data dari sumber resmi: Beasiswa OSC Medcom.id S2 (bebas uang pangkal + uang semester 4 semester di PTS mitra, IPK S1 3,0, 6 berkas Final Test, siklus 2025), YBM BRILiaN Bright Scholarship S1 PTN (biaya kuliah, uang saku, asrama; TPA, psikotes, 2 wawancara; daftar 13-31 Juli 2026), dan Bantuan Dana Pendidikan BAZNAS dan PP Muhammadiyah S1 Rp5 juta, S2 Rp10 juta, S3 Rp15 juta (sekali, siklus 2025). Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
+## V2.30.3 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch C: 9 baris lama lagi berisi data dari sumber resmi: Beasiswa Riset BAZNAS D4/S1 Rp4 juta, S2 Rp7 juta, S3 Rp10 juta (daftar 3-11 November), Hubert H. Humphrey Fellowship (AMINEF, non-gelar 10 bulan, 6 berkas, skor bahasa minimal), Banach NAWA Polandia S2 (PLN2.500/bulan + bebas kuliah, call 2026), dan JASSO Honors S1/S2/S3 (¥48.000/bulan untuk mahasiswa biaya sendiri di Jepang). Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
+## V2.30.2 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch B dari antrean CSV admin: 17 baris lama yang belum punya data kurasi kini berisi data dari sumber resmi: Van Deventer-Maas Indonesia D3/D4/S1 (Rp800.000/bulan, daftar 10 Feb-10 Mar, usia maks 27, IPK 3,00, 9 berkas), Beasiswa Unggulan S2 dan S3 (pedoman 2026: UKBI Unggul, esai 1.500-2.000 kata, rencana studi/proposal disertasi, hanya kampus dalam negeri), Beasiswa Perintis SMA (Learning Camp gratis + UKT dan uang saku PLP), ORBIT Hasri Ainun Habibie SMA/S1, NRC Fellowship 2027 S1/S2 (daftar 10 Des 2026-28 Feb 2027, nama yang benar ditambahkan), MOE Taiwan S2/S3 (NTD40.000/semester + NTD20.000/bulan), Indofood Riset Nugraha S1, dan MEXT Embassy Research Student S2/S3. Tidak ada baris baru
+  - Goal/Value: moat data (mentee melihat syarat, berkas, tahapan, dan dana yang benar dari sumber resmi)
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
+## V2.30.1 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch A dari antrean CSV admin: 21 baris lama yang programnya sudah dikurasi di jenjang lain kini memakai data yang sama (Bank Indonesia D4, Pertamina Sobat Bumi D4, MDJ D3, Meratus D3/D4, Pemerintah Rusia S2/S3, Indonesia Maju S2, BCA Peduli D4, CIMB Niaga D4, Rumah Kepemimpinan D4, Guru RPL D4, BPI/BPI Kemendikbud D4/S1, Glow & Lovely S1/D4), hanya bila sumber entri itu menyebut jenjangnya. Lima baris bernama sedikit beda dikenali sebagai program yang sama (Türkiye Burslari S2, HKPFS 2027/28, Fulbright S3, LPDP (BIB) S1, BPI Kemendikbud). Tidak ada baris baru
+  - Goal/Value: moat data (mentee di jenjang D3/D4/S2/S3 melihat berkas, tahapan, dan dana yang sudah dicek)
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
+## V2.30.0 (2026-12-11)
+- [Insting Farhan] Panel admin punya tombol **Cari cepat** di bar atas (juga Ctrl/Cmd + K): ketik kata kunci untuk langsung menemukan menu admin, pengaturan di Pengaturan Situs (langsung membuka tab dan menyorot kolomnya), atau beasiswa (membuka form edit). Hanya yang boleh dibuka admin itu yang muncul
+  - Goal/Value: mudah dipakai (tim tidak lagi menelusuri grup menu terlipat untuk satu pengaturan)
+  - Ukur dengan: waktu tim menemukan pengaturan, keluhan "pengaturannya di mana"
+- [Insting Farhan] Pengaturan yang baru diubah diberi titik: merah bila diubah admin lain sejak kunjunganmu terakhir, oranye bila diubah 7 hari terakhir. Titik tampil di kolom pengaturannya (dengan "Diubah tanggal oleh siapa"), judul bagian, angka di tab, angka merah di menu Pengaturan Situs, dan hasil Cari cepat
+  - Goal/Value: uang dan keamanan (perubahan harga/kuota/teks tidak terlewat oleh admin lain)
+  - Ukur dengan: perubahan yang ditanyakan ulang di grup tim
+
+## V2.29.1 (2026-12-11)
+- [Insting Farhan] Gelombang 2 batch 7: jenjang S2 dan S3 untuk tiga program yang sudah ada di S1, semua dari sumber resmi: Chinese Government Scholarship (China-Indonesia, pengumuman Kedubes RRT 2027/2028, tenggat 14 Februari 2027), Türkiye Bursları (YTB, 10 Januari-20 Februari), dan Stipendium Hungaricum (berkas 2027/2028, tenggat 15 Januari 2027). Baris barunya bernama sama dengan baris S1, jadi tampil sebagai badge jenjang di kartu yang sama, bukan kartu baru. Sub-jalur BIB (Santri Sarjana, Double Degree) sengaja tidak ditambah karena BIB sudah ada.
+  - Goal/Value: moat data (mentee S1/S2 yang mau lanjut studi melihat syarat dan berkas yang benar)
+  - Ukur dengan: pilihan beasiswa jenjang S2/S3 untuk tiga program ini
+
+## V2.29.0 (2026-12-11)
+- [Insting Farhan] Kartu beasiswa di Daftar membedakan yang *Sedang buka* (titik hijau + "tutup N hari lagi") dan *Belum buka* ("buka N hari lagi" bila tanggal buka sudah jelas, atau rentang daftar biasanya dari siklus lalu / bulan biasanya); kolom samping memakai label pendek yang sama. Hanya tanggal pendaftaran, tidak menebak tahap lain
+  - Goal/Value: jalur utama (mentee tahu harus bergerak sekarang atau bersiap)
+  - Ukur dengan: klik *Langkah hari ini* pada beasiswa yang sedang buka vs belum buka
+- [Insting Farhan] Bank cerita punya halaman sendiri (`/bank-cerita`, dari Rumah Data): urutan langkah seperti Beranda lama (pengalaman + jagoan, benang merah, arah, kontribusi) dengan status, isi singkat dari tulisan mentee, dan ekspor *Profil Diri ala Skular* (satu halaman A4, simpan PDF lewat cetak browser)
+  - Goal/Value: moat data (cerita yang sudah ditulis terasa berharga dan dipakai ulang), retensi
+  - Lolos tes ChatGPT? Isinya hanya cerita mentee sendiri yang sudah dikumpulkan bertahap di Skular; ChatGPT tidak menyimpannya dan tidak menyusunnya jadi profil
+  - Ukur dengan: kunjungan `/bank-cerita`, klik *Simpan PDF*
+- [Insting Farhan] Papan peringkat dibuka di tab *Orang Paling Have*, podium dengan cincin medali emas/perak/perunggu, kilau di juara 1, bar tipis untuk peringkat 4-10, dan "Kurang N lagi buat masuk 10 besar" di posisimu
+- [Bug] Cahaya latar Daftar desktop dan pita awan tidak lagi terpotong bergaris; tepinya memudar halus
+
+## V2.28.2 (2026-12-11)
+- [Insting Farhan] Admin Beasiswa punya tombol *Unduh antrean Tugas 2*: CSV semua beasiswa lama (paling banyak dipilih dulu) dengan status kurasinya (sudah dikurasi, mirip data kurasi, atau belum), jadi beasiswa lama di luar kurasi bisa disusun ulang dari sumber resmi tanpa membuat kartu ganda.
+  - Goal/Value: moat data (info beasiswa akurat untuk semua kartu, bukan hanya 50 teratas)
+  - Ukur dengan: jumlah baris *Belum (Tugas 2)* turun tiap batch
+
+## V2.28.1 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 6: 4 program baru dari sumber resmi (KJMU dan Beasiswa Jakarta Unggul S2 dari portal Dinas Pendidikan DKI Jakarta, Yenching Academy Peking University, Jardine Foundation Oxford & Cambridge S2/S3), lengkap dengan jadwal, berkas berkutipan, dan dana
+  - Goal/Value: moat data; mentee Jakarta langsung punya langkah KJMU dan S2 daerah yang benar, plus dua pilihan luar negeri bergengsi
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
+## V2.28.0 (2026-12-10)
+- [Insting Farhan] Papan peringkat: podium 1-2-3 di Daftar (langkah selesai, hari aktif, "Orang Paling Have" Diamond; 4-10 terlipat + posisimu), Top 10 di tiap Try Out, peringkat minggu ini di beranda Arena dan game arcade, nama bisa disembunyikan di Pengaturan
+  - Goal/Value: retensi (alasan kembali tiap hari) dan bukti sosial yang jujur; akun tim tidak ikut, skor Try Out sendiri tetap terkunci bagi non-Pro
+  - Ukur dengan: kunjungan Daftar per mentee per minggu, persen mentee yang menyembunyikan nama
+- [Insting Farhan] Referral pribadi: kode lucu dari nama (bisa diganti 3 kali selama belum dipakai), teman hemat 10%, pemilik kode Pro dapat 5% dari pembayaran teman, pencairan mulai Rp100.000 lewat form (tim diberi tahu email + menu Pencairan referral)
+  - Goal/Value: uang (akuisisi lewat mentee Pro), biaya komisi hanya saat ada penjualan
+  - Ukur dengan: pesanan berkode referral per minggu, komisi dicairkan vs pendapatan
+- [Insting Farhan] Dua jenis kunci Pro: *Info Pro* (hasil/pembahasan Try Out, teori, Tes IQ) awannya tebal dan bikin penasaran, *Sistem Pro* (esai, berkas, Setoran Berkas) awannya ringan dengan catatan "hanya contoh"; tombolnya membuka checkout Pro pop-up di halaman itu, tanpa ke Toko
+  - Goal/Value: uang (jarak dari rasa penasaran ke bayar lebih pendek)
+  - Ukur dengan: klik tombol kunci -> pesanan dibuat -> dibayar
+- [Insting Farhan] Animasi pecah kaca diskon dipakai ulang saat gembok Pro dipecah, tombol kunci ditekan, dan pembayaran berhasil; Daftar di desktop lebih hidup (doodle mengambang, cahaya lembut, node bergoyang), tetap ringan
+  - Goal/Value: mudah dipakai, rasa senang di momen penting
+  - Ukur dengan: lama sesi Daftar di desktop
+- [Insting Farhan] Profiling: pilihan semester/kelas/tahun lulus/provinsi pakai roda geser bergaya kipas, auto-lanjut, teks lebih sedikit, rumpun jurusan tidak ditanya dua kali (ikut bidang studi), jadi 8 pertanyaan
+  - Goal/Value: mudah dipakai (profiling lebih cepat selesai)
+  - Ukur dengan: persen pendaftar yang menyelesaikan profiling, lama profiling
+- [Bug] Hadiah profiling 30 Diamond kini bisa diklaim dari daftar *Cara dapat Diamond* (sebelumnya hanya diberikan di profiling pertama)
+- [Insting Farhan] Musik ambience tiga pilihan (hanya di langkah, mati, seluruh situs), awan bergerak halus, kartu Daftar menampilkan benefit dulu, login tetap tersimpan, dan mentee yang sudah login dari landing langsung ke Daftar
+- [Insting Farhan] Live Mentor bisa ditanya pakai suara (pengenalan suara browser, gratis, tanpa unggah audio)
+- [Bug] Game di HP tidak gepeng lagi saat layar berputar, bantuan keyboard disembunyikan di layar sentuh, pengaturan game dibuka di tab Dasar
+- [Insting Farhan] Dasbor admin: widget Latihan & Game (minat per halaman, siapa yang main, skor Try Out terbaru bernama, skor arcade, semua papan peringkat bernama lengkap termasuk waktu di situs)
+- Legal: Kebijakan Privasi 1.14 (nama di papan peringkat, data pencairan komisi) dan Syarat & Ketentuan 1.5 (komisi referral); mentee menyetujui ulang sekali
+
+## V2.27.4 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 5: 4 program baru dari sumber resmi (DAAD EPOS S2, DAAD Research Grants doktor di Jerman, Manaaki New Zealand Scholarship S2/S3), lengkap dengan syarat, tahapan, berkas berkutipan, dan dana
+  - Goal/Value: moat data; pilihan Jerman dan Selandia Baru langsung punya langkah Daftar yang benar
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
+## V2.27.3 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 4: 4 program baru dari sumber resmi (TaiwanICDF Higher Education Scholarship S2/S3, Knight-Hennessy Scholars S2/S3), lengkap dengan syarat, tahapan, berkas berkutipan, dana, dan jadwal siklus ini
+  - Goal/Value: moat data; makin banyak program luar negeri yang langkah Daftarnya benar
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
+## V2.27.2 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 3: 11 program baru dari sumber resmi (BIB Kemenag-LPDP Unggulan Keagamaan S2/S3, ADik, MEXT S1, Gates Cambridge S2/S3, Schwarzman Scholars, ADB-Japan Scholarship Program, VLIRUOS ICP Connect, Hong Kong PhD Fellowship Scheme, IsDB Merit Scholarship S3), lengkap dengan syarat, skor bahasa, tahapan, berkas berkutipan, dan dana
+  - Goal/Value: moat data; makin banyak program dalam dan luar negeri yang langkah Daftarnya benar
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
+## V2.27.1 (2026-12-10)
+- [Insting Farhan] Gelombang 2 batch 2: 13 program baru dari sumber resmi (Chevening, GKS S1, Tanoto TELADAN, Djarum Beasiswa Plus, SI Scholarship Swedia, Erasmus Mundus, Eiffel S2/S3, Swiss Government Excellence S3, MEXT Research Student S2/S3, NL Scholarship, Malaysia International Scholarship S2/S3), lengkap dengan tahapan, berkas berkutipan, dana, dan jadwal
+  - Goal/Value: moat data; pilihan luar negeri populer langsung punya langkah Daftar yang benar
+  - Ukur dengan: pilihan beasiswa per program, laporan *Info beasiswa salah*
+
+## V2.27.0 (2026-12-10)
+- [Insting Farhan] Database Beasiswa Gelombang 2 batch 1: Fulbright S2/S3, LPDP S2/S3, Australia Awards S2/S3, GKS Graduate S2/S3, KIP Kuliah, KSE, dan KAIST S1 kini punya data lengkap dari sumber resmi (syarat, skor bahasa, besaran dana, tahapan dengan waktu, berkas dengan kutipan sumber)
+  - Goal/Value: moat data; beasiswa paling dicari mentee langsung punya langkah Daftar yang benar
+  - Lolos tes ChatGPT? Ya: tiap angka dan berkas dicek ke halaman resmi siklus ini (QC 5 fakta per program), bukan ringkasan umum
+  - Ukur dengan: laporan *Info beasiswa salah* untuk 11 program ini, pilihan beasiswa per program
+- [Teknis Rafi] Penjaga duplikat pemasang data lebih ketat: nama yang hanya mirip (KIP vs KIP Kuliah, beda "luar negeri") dilaporkan, tidak ditimpa; program lain di halaman yang sama (`distinct`), skema/nama lama (`related`), alias pendek (`exact_names`), dan program yang tercatat di jenjang lain (`only_levels`) tidak pernah dibuat dobel
+  - Goal/Value: aturan Farhan "jangan menambah beasiswa yang sudah ada"
+  - Ukur dengan: pesan "mirip" di log migration, jumlah duplikat di `scholarships:dedupe`
+
+## V2.26.0 (2026-12-10)
+- [Insting Farhan] **Daftar lebih ramping**: kartu beasiswa tanpa label pilihan, hitungan mentee lain, dan hitungan langkah; benefit tertutup di balik tombol hadiah; tenggat jadi chip; *Cara daftar* jadi pil kecil di baris streak. Label *Tahapan seleksi* di Jalan memakai pita awan yang lebih tebal dan tegas, sama seperti pembatas *Setelah kamu kirim*.
+  - Goal/Value: mudah dipakai: layar pertama hanya yang penting.
+  - Ukur dengan: klik *Langkah hari ini* per kunjungan Daftar.
+- [Insting Farhan] **Tampilan Kecil benar-benar kecil**: di HP 13px dan seluruh tampilan (kartu, tombol, ikon, teks berpiksel tetap) ikut skala, bukan hanya teks.
+- [Bug] **Beasiswa Unggulan**: CV dibuang dari berkas, *Surat rekomendasi* wajib ditambahkan (data kurasi + checklist mentee yang belum disentuh).
+- [Insting Farhan] **Live Mentor ingat konteks** selama di halaman yang sama (pindah halaman = mulai bersih, tombol *Mulai ulang*); saat Mentor bertanya balik, ada pilihan A/B/C yang bisa diketuk + *Tulis sendiri*. Setiap pertanyaan menyimpan topik + teks yang disamarkan: topik favorit mentee membuat jawaban Mentor-nya makin personal, tim melihat ringkasan tanpa nama.
+  - Goal/Value: moat data (apa yang paling ditanyakan mentee) + AI sesuai ekspektasi.
+  - Lolos tes ChatGPT? Ya: Mentor tahu halaman, langkah, dan topik yang sering ditanyakan mentee itu.
+  - Ukur dengan: persen jawaban Mentor yang dilanjutkan lewat pilihan, topik teratas per minggu.
+- [Insting Farhan] **Masukan singkat lebih didorong**: baris *Langkah ini jelas?* dan *Seberapa cocok* menyala bila mentee sudah lama/sering di bagian itu; jawaban pertama per langkah +1 Diamond. Dasbor admin punya widget **Suara mentee** (persen Bingung per langkah, rata-rata kecocokan, rating + topik Mentor, pertanyaan terbaru tersamar).
+  - Ukur dengan: jumlah jawaban Jelas/Bingung per 100 kunjungan langkah.
+- [Insting Farhan] **Economic moat Kenali Diri**: Esai dan Wawancara menampilkan tiga pintu *Sangat dianjurkan* (Pengalaman, Benang merah/Ikigai, Masa depan); menemukan benang merah +15 Diamond.
+  - Ukur dengan: persen mentee esai/wawancara yang membuka pintu cerita.
+- [Bug] **Save game per akun**: hero yang dibeli di Skular Arena hilang setelah logout/login karena hanya tersimpan di browser. Kini progres Arena tersimpan di server per akun dan pembelian selalu digabung.
+- [Insting Farhan] **Game lebih mulus di HP**: layar penuh otomatis dan kembali normal saat keluar; layar muat hanya muncul bila lama; gestur kembali pertama membuka menu game; joystick tidak lagi macet setelah kembali cepat; tombol menu Skular tidak lagi menabrak tombol kembali game; tiap game punya tombol **Beranda** setelah sesi; hasil battle Arena muat satu layar HP. Kelancaran nomor satu: bila berat, resolusi Arena turun otomatis sampai 0,6x; bila match stabil 60fps, Arena menyarankan grafik lebih HD.
+- [Insting Farhan] **Event Skular Arena "Semua Terbuka"** sampai 31 Des 2026 WIB: semua hero, skin, emblem, dan efek terbuka (koleksi tetap tidak diubah), skin terbaik (Premium 3D) dipakai bawaan, mode Fun disarankan. Bot kini mundur saat ditembak turret.
+  - Ukur dengan: match per mentee selama event, persen match mode Fun.
+
 ## V2.25.0 (2026-12-10)
 - [Insting Farhan] **Rating data beasiswa di admin** (tabel Beasiswa, kolom *Rating data*, tombol *Beri rating data* di tiap baris dan di halaman edit): bintang 1-5 per beasiswa. 42 beasiswa terkurasi langsung dapat rating otomatis dari tingkat keyakinan kurasi (tinggi 4, sedang 3, rendah 2); **rating 5 hanya diberikan Admin Product** setelah QC sendiri. Beasiswa lama yang belum dirating tampil *Belum dirating, perlu disusun dari sumber resmi* (antrean Tugas 2 Rancangan Proyek Database Beasiswa Gelombang 2).
   - Goal/Value: moat data: tim tahu beasiswa mana yang sudah bisa dipercaya dan mana yang harus dicek dulu.

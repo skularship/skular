@@ -7,7 +7,9 @@ use App\Http\Controllers\Auth\ChangeUnverifiedEmailController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\BehaviorDurationController;
 use App\Http\Controllers\EventCalendarController;
+use App\Http\Controllers\GameSaveController;
 use App\Http\Controllers\HealthCheckController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IqMaterialPdfController;
 use App\Http\Controllers\OfficialLinkController;
 use App\Http\Controllers\ScholarshipFileController;
@@ -38,6 +40,8 @@ use App\Livewire\Journey\PetaDiri as JourneyPetaDiri;
 use App\Livewire\Journey\ProfilDiri as JourneyProfilDiri;
 use App\Livewire\Journey\Question as JourneyQuestion;
 use App\Livewire\Journey\StepOverview as JourneyStepOverview;
+use App\Livewire\Journey\StoryBank as JourneyStoryBank;
+use App\Livewire\Journey\StoryBankDocument as JourneyStoryBankDocument;
 use App\Livewire\Learning\FeedbackCommitment;
 use App\Livewire\Learning\ModulePlayer;
 use App\Livewire\Legal\Consent as LegalConsent;
@@ -103,7 +107,8 @@ Route::post('email/verify/ganti-email', ChangeUnverifiedEmailController::class)
 
 // Public and mentee pages: show the under construction page while the switch is on.
 Route::middleware($under_construction_middleware)->group(function () {
-    Route::view('/', 'welcome')->name('home');
+    // Revisi 2026-12-10 (Farhan): signed-in visitors go straight to Daftar.
+    Route::get('/', HomeController::class)->name('home');
 
     // Only pages reachable without authenticating are listed. Scholarship and
     // module pages sit behind auth + verified, so crawlers would only see a login
@@ -138,6 +143,9 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('kenali-diri/langkah/{step}', JourneyStepOverview::class)->where('step', 'l2|l3a|l3b|l5')->name('journey.step');
         Route::livewire('kenali-diri/tanya/{key}', JourneyQuestion::class)->where('key', '[a-z_.]+')->name('journey.question');
         Route::livewire('profil-diri', JourneyProfilDiri::class)->name('profile.self');
+        // Bank cerita (revisi 2026-12-11): the story steps at a glance and the printable "Profil Diri ala Skular".
+        Route::livewire('bank-cerita', JourneyStoryBank::class)->name('story-bank');
+        Route::livewire('bank-cerita/profil', JourneyStoryBankDocument::class)->name('story-bank.document');
         // Rumah Data (Langkah v2): everything filled once and reused by every chosen scholarship.
         Route::livewire('data-saya', DataHome::class)->name('data.home');
 
@@ -188,6 +196,10 @@ Route::middleware($under_construction_middleware)->group(function () {
             Route::post('game/arena/earn', [ArenaWalletController::class, 'earn'])->name('game.arena.earn');
             Route::post('game/arena/spend', [ArenaWalletController::class, 'spend'])->name('game.arena.spend');
             Route::post('game/arena/match', [ArenaWalletController::class, 'match'])->name('game.arena.match');
+            Route::get('game/arena/leaderboard', [ArenaWalletController::class, 'leaderboard'])->name('game.arena.leaderboard');
+            // Save game per account (revisi 2026-12-10): heroes and skins follow the mentee, not the browser.
+            Route::get('game/{game}/save', [GameSaveController::class, 'show'])->name('game.save.show');
+            Route::post('game/{game}/save', [GameSaveController::class, 'store'])->name('game.save.store');
         });
         // Skular Arcade (Skular Bird, Skular Run, Skular vs Zombie): shared Diamond economy, upgrades, & weekly leaderboards.
         Route::livewire('game/bird', GamePlay::class)->defaults('game', 'skular-bird')->name('game.bird');

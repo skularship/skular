@@ -79,3 +79,27 @@ it('takes "Info beasiswa salah" from the Tanya / lapor sheet', function (): void
 
     expect(SupportTicket::query()->sole()->category)->toBe(SupportTicketCategory::Scholarship);
 });
+
+it('thanks the first answer of a step with 1 Diamond once and nudges unanswered rows', function (): void {
+    // Keputusan Farhan 2026-12-10: feedback is encouraged (nudge + 1 Diamond once per step), never paid twice.
+    $user = User::factory()->profiled()->create();
+    $application = ScholarshipApplication::factory()->for($user)->create(['is_primary' => true]);
+
+    Livewire::actingAs($user)->test(Dashboard::class)
+        ->assertSeeHtml('data-test="feedback-nudge"')
+        ->call('rateStep', $application->id, 'berkas', 'clear')
+        ->call('rateStep', $application->id, 'berkas', 'confused');
+
+    expect($user->fresh()->coin_balance)->toBe((int) config('coins.effort.milestones.step_feedback.diamond'));
+});
+
+it('sums up every answered step for the admin, most confusing share first', function (): void {
+    $service = app(StepFeedbackServiceInterface::class);
+    $berkas = ScholarshipApplication::factory()->create();
+    $syarat = ScholarshipApplication::factory()->create();
+
+    $service->record($berkas->user, $berkas, 'berkas', 'confused');
+    $service->record($syarat->user, $syarat, 'syarat', 'clear');
+
+    expect(array_column($service->summary(30), 'confused_percent', 'step'))->toBe(['berkas' => 100, 'syarat' => 0]);
+});

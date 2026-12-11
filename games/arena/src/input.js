@@ -112,7 +112,10 @@ export function setupInput() {
   setupCamera();
   const J = $('#joy');
   J.addEventListener('pointerdown', e => {
-    initAudio(); if (joy.id !== null) return; e.preventDefault();
+    initAudio();
+    // Sentuhan lama yang hilang (tab disembunyikan, gestur kembali, pindah halaman cepat) tidak boleh mengunci joystick.
+    if (joy.id !== null && joy.id !== e.pointerId && !J.hasPointerCapture?.(joy.id)) resetJoy();
+    if (joy.id !== null) return; e.preventDefault();
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     joy.id = e.pointerId; try { J.setPointerCapture(e.pointerId); } catch (_) {}
     const r = J.getBoundingClientRect();
@@ -236,7 +239,9 @@ export function setupInput() {
   });
   // jendela kehilangan fokus: lepas semua tombol, batalkan bidikan, supaya tidak ada yang tertahan
   addEventListener('blur', () => { for (const k in keys) keys[k] = 0; attackRelease(); clearAim(); rmb = false; if (joy.id !== null) { resetJoy(); setMove(0, 0); } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) dispatchEvent(new Event('blur')); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) dispatchEvent(new Event('blur')); else { resetJoy(); setMove(0, 0); } });
+  // Kembali dari halaman lain (bfcache): mulai dari joystick yang bersih.
+  addEventListener('pageshow', () => { resetJoy(); setMove(0, 0); });
   resetJoy();
   addEventListener('resize', () => { if (joy.id === null) resetJoy(); });
 }

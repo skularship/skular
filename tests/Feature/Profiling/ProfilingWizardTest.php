@@ -13,28 +13,6 @@ use App\Models\Scholarship;
 use App\Models\User;
 use Livewire\Livewire;
 
-/**
- * A complete, valid profiling batch as the browser sends it.
- *
- * @return array<string, string>
- */
-function validProfilingAnswers(int $cluster_id): array
-{
-    return [
-        'level' => 'S1',
-        'age' => '21',
-        'gpa' => '3.75',
-        'has_sktm' => '1',
-        'desired_level' => 'S2',
-        'desired_location' => 'luar_negeri',
-        'cluster' => (string) $cluster_id,
-        'study_field' => 'sains',
-        'campus_type' => 'negeri',
-        'province' => 'Jawa Barat',
-        'phone' => '081234567890',
-    ];
-}
-
 test('a guest is redirected to login before profiling', function () {
     $this->get(route('profiling'))->assertRedirect(route('login'));
 });
@@ -79,7 +57,7 @@ test('the location step only offers domestic and international study destination
 });
 
 test('a funding category cannot be submitted as a location preference', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
@@ -92,7 +70,7 @@ test('a funding category cannot be submitted as a location preference', function
 });
 
 test('finishing the wizard shows matching scholarships on the recommendation page', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     $domestic = Scholarship::factory()->forLevel(EducationLevel::S1)->withoutRequirements()->create([
@@ -129,7 +107,7 @@ test('finishing the wizard shows matching scholarships on the recommendation pag
 });
 
 test('every single choice question renders one radio group bound to frontend state', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     $this->actingAs($user)
@@ -139,9 +117,7 @@ test('every single choice question renders one radio group bound to frontend sta
         ->assertSee('name="answers.level"', false)
         ->assertSee('x-model="answers.desired_location"', false)
         ->assertSee('x-model="answers.has_sktm"', false)
-        ->assertSee('x-model="answers.cluster"', false)
         ->assertSee('type="radio"', false)
-        ->assertSee('data-test="option-cluster-'.$cluster->id.'"', false)
         ->assertDontSee('wire:model="level"', false);
 
     // The wizard itself never writes per answer (the page layout's Live Mentor may use $wire.set on its own).
@@ -159,7 +135,7 @@ test('answering a question does not write anything to the profile', function () 
 });
 
 test('finishing the wizard persists the whole batch and opens the recommendations', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
@@ -197,7 +173,7 @@ test('an incomplete batch is rejected and points at the first missing question',
 });
 
 test('the age question enforces the allowed range on the final batch', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
@@ -217,7 +193,7 @@ test('the age question enforces the allowed range on the final batch', function 
 });
 
 test('the gpa question rejects values outside the four point scale', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
@@ -228,7 +204,7 @@ test('the gpa question rejects values outside the four point scale', function ()
 });
 
 test('a school or first semester student answers the report average instead of an IPK', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $student = User::factory()->create();
 
     Livewire::actingAs($student)
@@ -257,28 +233,28 @@ test('a school or first semester student answers the report average instead of a
 });
 
 test('the province is required for region specific scholarships', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
 
     Livewire::actingAs(User::factory()->create())
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'province' => null])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 8)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 7)
         ->assertHasErrors(['province']);
 });
 
 test('the phone question only accepts digits, plus, dash and spaces', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'phone' => 'nomor saya 0812'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 9)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 8)
         ->assertHasErrors(['phone']);
 });
 
 test('an option that is not offered by the backend is rejected', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
@@ -290,19 +266,21 @@ test('an option that is not offered by the backend is rejected', function () {
     expect($user->refresh()->profile_completed_at)->toBeNull();
 });
 
-test('an inactive cluster cannot be selected', function () {
-    $cluster = Cluster::factory()->inactive()->create();
+test('the bidang follows the rumpun jurusan, so it is never asked twice', function () {
+    $engineering = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
         ->test(Wizard::class)
-        ->call('submit', validProfilingAnswers($cluster->id))
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 7)
-        ->assertHasErrors(['cluster']);
+        ->assertDontSeeHtml('data-step="cluster"')
+        ->call('submit', [...validProfilingAnswers(0), 'cluster' => null, 'study_field' => 'teknik'])
+        ->assertHasNoErrors();
+
+    expect($user->refresh()->cluster_id)->toBe($engineering->id);
 });
 
 test('the sktm answer maps the card value onto the stored boolean', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
@@ -314,8 +292,8 @@ test('the sktm answer maps the card value onto the stored boolean', function () 
 });
 
 test('extra keys in the batch are ignored and cannot overwrite the profile', function () {
-    $cluster = Cluster::factory()->create();
-    $other = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
+    $other = Cluster::factory()->create(['name' => 'bisnis']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
@@ -334,7 +312,7 @@ test('extra keys in the batch are ignored and cannot overwrite the profile', fun
 });
 
 test('submitting the same batch twice does not create duplicate data', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
     $answers = validProfilingAnswers($cluster->id);
 
@@ -349,7 +327,7 @@ test('submitting the same batch twice does not create duplicate data', function 
 });
 
 test('a returning mentee sees their stored answers pre-filled', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->profiled()->create([
         'level' => 'S1',
         'age' => 22,
@@ -359,12 +337,11 @@ test('a returning mentee sees their stored answers pre-filled', function () {
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->assertSet('answers.level', 'S1')
-        ->assertSet('answers.age', 22)
-        ->assertSet('answers.cluster', (string) $cluster->id);
+        ->assertSet('answers.age', 22);
 });
 
 test('a rejected batch writes nothing and can be retried without losing the profile', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     $component = Livewire::actingAs($user)->test(Wizard::class);
@@ -413,7 +390,7 @@ test('the unified profil diri page exposes both profile and cv tabs and updates 
 });
 
 test('finishing the wizard the first time gives the 30 Diamond gift once and stores the semester', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
     $answers = [...validProfilingAnswers($cluster->id), 'level' => EducationLevel::S1->value, 'semester' => '5'];
 
@@ -447,19 +424,19 @@ test('a mentee without a profile sees the focused onboarding header instead of t
 });
 
 test('the campus step stores the campus, study field, major and province, and points back to itself when incomplete', function () {
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'campus_type' => null])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 8)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 7)
         ->assertHasErrors(['campus_type']);
 
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'province' => 'Atlantis'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 8);
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 7);
 
     Livewire::actingAs($user)
         ->test(Wizard::class)
@@ -493,7 +470,7 @@ test('a mentee profiled before the campus step starts from a study field guessed
 
 test('the gender answer is optional and kept when given', function () {
     // Revisi 2026-12-09: asked with the age for scholarships limited to one gender.
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
 
     Livewire::actingAs($user)->test(Wizard::class)
@@ -516,7 +493,7 @@ test('the gender answer is optional and kept when given', function () {
 
 test('a school student can say their grade and a graduate their graduation year', function () {
     // Revisi 2026-12-10: both optional, asked on the level step; values that do not fit the level are dropped.
-    $cluster = Cluster::factory()->create();
+    $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
     $school = [...validProfilingAnswers($cluster->id), 'level' => 'SMA', 'gpa' => null, 'report_average' => '88'];
 

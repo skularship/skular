@@ -31,7 +31,7 @@ interface JourneyServiceInterface
      *
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  ScholarshipApplication|null  $application  The scholarship the path is for, or null.
-     * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
+     * @return array{needs_story: bool, story: array{percent: int, done: bool, url: string, parts: list<array{key: string, label: string, hint: string, done: bool, url: string, icon: string}>}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}
      */
     public function path(JourneySnapshot $snapshot, ?ScholarshipApplication $application): array;
 
@@ -41,7 +41,7 @@ interface JourneyServiceInterface
      * @param  User  $user  The mentee.
      * @param  JourneySnapshot  $snapshot  The mentee's state.
      * @param  Collection<int, ScholarshipApplication>  $applications  The mentee's applications with scholarship.
-     * @return array<int, array{needs_story: bool, story: array{percent: int, done: bool, url: string}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}> Application id => path.
+     * @return array<int, array{needs_story: bool, story: array{percent: int, done: bool, url: string, parts: list<array{key: string, label: string, hint: string, done: bool, url: string, icon: string}>}, intro: array<int, array<string, mixed>>, shared: array<int, array<string, mixed>>, special: array<int, array<string, mixed>>, done: int, total: int, percent: int, current: string|null}> Application id => path.
      */
     public function paths(User $user, JourneySnapshot $snapshot, Collection $applications): array;
 

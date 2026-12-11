@@ -116,4 +116,14 @@ return [
         ],
     ],
 
+    /*
+    | Save game (revisi 2026-12-10): progress per mentee per game on the server (GameSaveServiceInterface), so
+    | heroes and skins bought follow the account after logout/login or on another device. Only games listed here
+    | can save; the arcade games already keep their inventory on the server (ArcadeController).
+    */
+    'saves' => [
+        'games' => ['arena'],
+        'max_kb' => (int) env('GAME_SAVE_MAX_KB', 256),
+    ],
+
 ];

@@ -132,4 +132,19 @@ final readonly class JourneySnapshot
 
         return $parts;
     }
+
+    /**
+     * The three story doors shown in the essay and interview pages (keputusan Farhan 2026-12-10, economic moat):
+     * Pengalaman (masa lalu + sekarang), Benang merah (Ikigai) and Masa depan, each done or not with its page.
+     *
+     * @return list<array{key: string, label: string, hint: string, done: bool, url: string, icon: string}>
+     */
+    public function storyDoors(): array
+    {
+        return [
+            ['key' => 'pengalaman', 'label' => __('Pengalaman'), 'hint' => __('Masa lalu & sekarang'), 'done' => $this->l1_done, 'url' => route('journey.index'), 'icon' => 'clock'],
+            ['key' => 'benang_merah', 'label' => __('Benang merah'), 'hint' => __('Ikigai-mu'), 'done' => $this->l2_done, 'url' => route('journey.step', ['step' => 'l2']), 'icon' => 'link'],
+            ['key' => 'masa_depan', 'label' => __('Masa depan'), 'hint' => __('Mau jadi apa'), 'done' => $this->l3a_done, 'url' => route('journey.step', ['step' => 'l3a']), 'icon' => 'rocket-launch'],
+        ];
+    }
 }

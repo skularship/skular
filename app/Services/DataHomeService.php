@@ -74,7 +74,7 @@ class DataHomeService implements DataHomeServiceInterface
                     default => 'kosong',
                 },
                 'used_by' => $needs_story->count(),
-                'url' => route('journey.index'),
+                'url' => route('story-bank'),
                 'icon' => 'book-open',
                 'grad' => 'sk-grad-coral',
             ],

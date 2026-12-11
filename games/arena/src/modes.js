@@ -1,6 +1,7 @@
 // v0.9: mode battlefield + loop harian (rank musim, misi, streak, peti battle, mastery hero).
 import { DIFFS, HERO_IDS } from './config.js';
 import { PR, saveProfile } from './profile.js';
+import { ownedHeroes } from './economy.js';
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
@@ -112,4 +113,4 @@ export function afterMatch({ win, mode, hid, k, a, mvp, quiz, towers }) {
   saveProfile();
   return { done, streak: PR.wstreak, streakKoin, chest, chestLeft: 3 - PR.bchest, mast: { p: M[hid], lv: lv1, up: lv1 > lv0, t: MASTERY_T[lv1 - 1], next: MASTERY[lv1] } };
 }
-export const randomHero = () => { const own = PR.owned.filter(h => HERO_IDS.includes(h)); return own[Math.floor(Math.random() * own.length)]; };
+export const randomHero = () => { const own = ownedHeroes(); return own[Math.floor(Math.random() * own.length)]; };

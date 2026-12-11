@@ -1,4 +1,5 @@
-{{-- Pengaturan > Suara & musik (revisi 2026-12-08): SFX on/off + volume, calm ambient music on/off + volume + mood,
+{{-- Pengaturan > Suara & musik (revisi 2026-12-08): SFX on/off + volume, calm ambient music (where it plays:
+     langkah persiapan / seluruh website / mati, revisi 2026-12-10) + volume + mood,
      and the mentee's own songs. Everything is stored in this browser only (resources/js/ambient.js, sfx.js); songs
      are never uploaded. Alpine: skAmbientSettings. --}}
 <section class="sk-card flex flex-col gap-4 border border-brand-line bg-white p-4" x-data="skAmbientSettings" data-test="settings-sound-music">
@@ -14,15 +15,15 @@
     </label>
 
     <div class="border-t border-brand-line pt-4">
-        <div class="flex items-center justify-between gap-3">
-            <div>
-                <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Musik ambience') }}</p>
-                <p class="text-xs text-zinc-500">{{ __('Musik tenang di langkah persiapan.') }}</p>
-            </div>
-            <button type="button" x-on:click="toggle()" role="switch" x-bind:aria-checked="on ? 'true' : 'false'" data-sfx="select"
-                class="relative h-7 w-12 shrink-0 rounded-full transition" x-bind:class="on ? 'bg-brand-teal' : 'bg-brand-sand'" aria-label="{{ __('Musik ambience') }}" data-test="ambient-toggle">
-                <span class="absolute top-1 left-1 size-5 rounded-full bg-white shadow transition-transform" x-bind:class="on && 'translate-x-5'"></span>
-            </button>
+        {{-- Revisi 2026-12-10 (Farhan): where the music plays, langkah persiapan by default. --}}
+        <p class="font-display text-[0.9375rem] font-extrabold text-brand-ink">{{ __('Musik ambience') }}</p>
+        <div class="mt-2 grid grid-cols-3 gap-1 rounded-2xl bg-brand-cream p-1" role="radiogroup" aria-label="{{ __('Musik ambience') }}" data-test="ambient-mode">
+            <template x-for="option in modes" :key="option.id">
+                <button type="button" role="radio" x-on:click="chooseMode(option.id)" x-bind:aria-checked="mode === option.id ? 'true' : 'false'" data-sfx="select"
+                    class="rounded-xl px-2 py-2 font-display text-xs font-extrabold transition sm:text-sm"
+                    x-bind:class="mode === option.id ? 'bg-white text-brand-teal-deep shadow-sm' : 'text-zinc-500 hover:text-brand-ink'"
+                    x-bind:data-test="'ambient-mode-' + option.id" x-text="option.name"></button>
+            </template>
         </div>
         <label class="mt-3 flex items-center gap-3 text-sm text-zinc-600">
             <span class="w-24 shrink-0">{{ __('Volume musik') }}</span>

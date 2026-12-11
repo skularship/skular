@@ -202,6 +202,14 @@
                 @endunless
             </a>
 
+            {{-- Revisi 2026-12-10 (Farhan): top 10 of this Try Out; the mentee's own position only when their result is open. --}}
+            <section class="sk-card border border-brand-line bg-white p-4" data-test="tryout-leaderboard">
+                <h2 class="flex items-center gap-2 font-display text-sm font-extrabold text-brand-ink">
+                    <x-icons.app-icon name="trophy" class="size-4 text-coral" />{{ __('Top 10 Try Out ini') }}
+                </h2>
+                <x-leaderboard.podium :rows="$leaderboard['rows']" :me="$leaderboard['me']" :empty="__('Belum ada skor. Jadilah yang pertama!')" />
+            </section>
+
             <x-tryout.disclaimer align="start" />
         </div>
     </aside>

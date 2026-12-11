@@ -5,7 +5,9 @@
 <div class="mx-auto flex w-full max-w-xl flex-col gap-6 py-8" @if ($is_pending) wire:poll.5s @endif>
     <x-ui.card class="flex flex-col items-center gap-4 text-center" data-test="payment-status">
         @if ($order->status === OrderStatus::Paid)
-            <x-ui.icon-badge icon="check" tone="mint" size="lg" solid />
+            <div class="relative" data-payment-lock>
+                <x-ui.icon-badge icon="check" tone="mint" size="lg" solid />
+            </div>
             <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900">{{ __('Pembayaran berhasil') }}</h1>
             <p class="text-zinc-600">
                 @if ($order->product->isCoinPack())
@@ -32,6 +34,8 @@
                         let seen = false;
                         try { seen = window.localStorage.getItem(key) === '1'; window.localStorage.setItem(key, '1'); } catch (error) {}
                         if (! seen) {
+                            // Revisi 2026-12-10 malam: the same glass break as the Toko discount, then the celebration.
+                            window.skularShatter?.(document.querySelector('[data-payment-lock]'), { radius: '9999px' });
                             window.skularCelebrate?.({
                                 eyebrow: @js(__('Pembayaran berhasil')),
                                 title: @js(__('Yeay, kamu udah Pro!')),

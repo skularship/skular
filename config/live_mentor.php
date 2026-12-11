@@ -37,11 +37,44 @@ return [
 
     // Turns (question + answer = 2) the model reads as the conversation so far (server session, not stored in the
     // database). Masukan mentee 2026-12-09: 8 felt like "tiap chat beda konteks", now the last 8 exchanges.
+    // Keputusan Farhan 2026-12-10: the conversation lives on ONE page; moving to another page (or "Mulai ulang")
+    // starts a fresh one, so the context stays sharp and the prompt stays small.
     'history_turns' => 16,
 
-    // After this many idle minutes the next question starts a new feedback session (and the feedback is asked). The
-    // conversation itself stays until the mentee taps "Obrolan baru" (masukan mentee 2026-12-09).
+    // After this many idle minutes the next question starts a new feedback session (and the feedback is asked).
     'session_idle_minutes' => 30,
+
+    // Keputusan Farhan 2026-12-10 ("kayak Claude"): when the mentor asks the mentee back, it offers simple choices the
+    // mentee can tap, plus "Tulis sendiri". The model writes them in a [[pilihan]] block that is parsed off the answer.
+    'choices' => [
+        'max' => 4,
+        'max_chars' => 60,
+    ],
+
+    // Keputusan Farhan 2026-12-10: every question becomes knowledge. The topic (keyword match, no AI) and the question
+    // with email/phone/links masked are stored; the mentee's own top topics go into their prompt ("sering bertanya
+    // soal ...") and the admin sees the aggregate. Text older than retention_days is cleared by behavior:prune.
+    'knowledge' => [
+        'store_text' => (bool) env('LIVE_MENTOR_STORE_QUESTIONS', true),
+        'window_days' => 60,
+        'top' => 3,
+        'retention_days' => 180,
+        'max_chars' => 300,
+    ],
+
+    // Topic of a question: the topic with the most cue words wins; none = "lainnya".
+    'topics' => [
+        'esai' => ['label' => 'Esai & motlet', 'cues' => ['esai', 'essay', 'motlet', 'motivation letter', 'personal statement', 'paragraf', 'hook']],
+        'wawancara' => ['label' => 'Wawancara', 'cues' => ['wawancara', 'interview', 'pewawancara', 'asesor', 'lgd', 'fgd']],
+        'kenal_diri' => ['label' => 'Pengalaman & arah diri', 'cues' => ['pengalaman', 'cerita', 'ikigai', 'benang merah', 'kontribusi', 'mimpi', 'cita-cita', 'passion', 'kekuatan', 'kelemahan', 'swot', 'starl', 'star', 'masa depan', 'jagoan']],
+        'berkas' => ['label' => 'Berkas', 'cues' => ['berkas', 'dokumen', 'sktm', 'rekomendasi', 'transkrip', 'ijazah', 'cv', 'sertifikat', 'ktp', 'kk', 'rapor', 'loa']],
+        'bahasa' => ['label' => 'Tes bahasa', 'cues' => ['ielts', 'toefl', 'duolingo', 'toeic', 'bahasa inggris', 'skor bahasa', 'speaking', 'listening', 'writing', 'reading']],
+        'syarat' => ['label' => 'Syarat & kecocokan', 'cues' => ['syarat', 'cocok', 'ipk', 'usia', 'umur', 'semester', 'jurusan', 'kriteria', 'lolos', 'peluang']],
+        'jadwal' => ['label' => 'Jadwal', 'cues' => ['deadline', 'tenggat', 'jadwal', 'kapan', 'dibuka', 'ditutup', 'timeline']],
+        'dana' => ['label' => 'Dana & benefit', 'cues' => ['dana', 'biaya', 'uang saku', 'tuition', 'ditanggung', 'benefit', 'tunjangan', 'gratis']],
+        'tes' => ['label' => 'Try Out & tes', 'cues' => ['try out', 'tryout', 'soal', 'skor', 'band', 'tes iq', 'tpa', 'psikotes', 'sat', 'tbs']],
+        'skular' => ['label' => 'Cara pakai Skular', 'cues' => ['skular', 'diamond', 'pro', 'fitur', 'halaman ini', 'tombol', 'akun', 'bayar']],
+    ],
 
     // Words that show the mentee asks about themself: the profile summary goes in directly (otherwise a tool lets
     // the model fetch it only when it decides it is needed).

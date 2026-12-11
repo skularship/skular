@@ -6,12 +6,22 @@
   <meta name="theme-color" content="#060b18" />
   <title>Skular Arena</title>
   <link rel="stylesheet" href="/src/style.css" />
+  <!-- Layar muat ringan: tidak terlihat bila Arena siap dalam 0,7 detik, animasi baru muncul kalau memuat lama. -->
+  <style>
+    html,body{margin:0;background:#060b18;overscroll-behavior:none}
+    #boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:16px;background:radial-gradient(120% 80% at 50% 40%,#132a5c,#060b18 70%);color:#cfe0ff;font:900 12px/1 system-ui,sans-serif;letter-spacing:.22em;opacity:0;animation:bootIn .35s ease .7s forwards}
+    #boot i{width:56px;height:56px;border-radius:50%;border:4px solid rgba(255,255,255,.1);border-top-color:#ffc23a;border-right-color:#3aa0ff;animation:bootSpin .9s linear infinite}
+    #boot b{display:block;width:140px;height:4px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+    #boot b::after{content:'';display:block;width:40%;height:100%;border-radius:9px;background:linear-gradient(90deg,#3aa0ff,#ffc23a);animation:bootBar 1.2s ease-in-out infinite}
+    @keyframes bootIn{to{opacity:1}}@keyframes bootSpin{to{transform:rotate(360deg)}}@keyframes bootBar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+    @media (prefers-reduced-motion:reduce){#boot i,#boot b::after{animation:none}}
+  </style>
 </head>
 <body>
   <canvas id="cv"></canvas>
   <canvas id="ov"></canvas>
   <div id="ui"></div>
-  <div id="boot">MEMUAT ARENA…</div>
+  <div id="boot" role="status"><i></i>MEMUAT ARENA…<b></b></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

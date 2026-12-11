@@ -19,5 +19,8 @@ return [
     // A money proposal needs a reason of at least this many characters.
     'reason_min_chars' => 10,
 
+    // Pengaturan Situs shows a dot on settings changed within this many days (revisi 2026-12-11).
+    'recent_days' => 7,
+
     'cache_key' => 'site_settings.overrides.v1',
 ];

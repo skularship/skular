@@ -132,3 +132,21 @@ test('a curated registration window only replaces a missing or closed period', f
     expect($closed->fresh()->closing_date->toDateString())->toBe('2027-02-14')
         ->and($kept->fresh()->closing_date->toDateString())->toBe('2027-03-01');
 });
+
+test('Beasiswa Unggulan drops the CV and requires a recommendation letter without replacing the AI checklist', function () {
+    // Keputusan Farhan 2026-12-10: BU asks for no CV and a required recommendation letter.
+    $scholarship = curatedTarget('Beasiswa Unggulan');
+    $scholarship->forceFill(['research_documents' => [
+        ['key' => 'ktp', 'name' => 'KTP', 'detail' => null, 'required' => true, 'example' => null, 'source_url' => 'https://example.org', 'source_quote' => 'KTP', 'verified' => false],
+        ['key' => 'cv', 'name' => 'CV (Curriculum Vitae)', 'detail' => null, 'required' => true, 'example' => null, 'source_url' => 'https://example.org', 'source_quote' => 'CV', 'verified' => false],
+    ]])->save();
+
+    $this->artisan('scholarships:apply-curated', ['--apply' => true, '--only' => ['beasiswa-unggulan']])->assertSuccessful();
+
+    $documents = collect($scholarship->fresh()->research_documents);
+
+    expect($documents->pluck('name')->all())->toBe(['KTP', 'Surat rekomendasi'])
+        ->and($documents->firstWhere('name', 'Surat rekomendasi')['required'])->toBeTrue()
+        ->and($documents->firstWhere('name', 'Surat rekomendasi')['verified'])->toBeTrue()
+        ->and($scholarship->fresh()->requirement_tags)->toContain('rekomendasi');
+});

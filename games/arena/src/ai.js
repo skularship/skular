@@ -25,6 +25,20 @@ const enemyHeroesNear = (u, R) => G.heroes.filter(e => e.team !== u.team && !e.d
 const allyHeroesNear = (u, R) => G.heroes.filter(e => e.team === u.team && !e.dead && e !== u && dist(u, e) < R);
 const enemyStructs = u => G.ents.filter(e => (e.kind === 'tower' || e.kind === 'crystal') && e.team !== u.team && !e.dead);
 
+// Bot yang sedang ditembak turret musuh mundur keluar jangkauan (+ jarak aman) sekitar 1,5 detik.
+// Satu pengecualian: lawan di dekatnya hampir mati dan HP bot masih aman, jadi bot boleh menghabisinya dulu.
+function underTower(u, b, hpR, dt) {
+  const T = enemyStructs(u).find(t => t.tgt === u && dist(t, u) < t.range + t.r + 1);
+  if (T) b.towerT = G.t + 1.5; else if (!(b.towerT > G.t)) return false;
+  const tw = T || b.towerFrom; if (!tw || tw.dead) { b.towerT = 0; return false; }
+  b.towerFrom = tw;
+  if (T && hpR > 0.5 && enemyHeroesNear(u, 3).some(e => e.hp / e.maxHp < 0.12)) return false;
+  const dx = u.x - tw.x, dz = u.z - tw.z, d = Math.hypot(dx, dz) || 1, safe = tw.range + tw.r + 3;
+  if (d >= safe) { b.towerT = 0; return false; }
+  u.recallT = 0; navTo(u, tw.x + dx / d * safe, tw.z + dz / d * safe, dt, 0.5);
+  return true;
+}
+
 // Titik garis depan lane untuk tim u.
 function laneFront(u, lane) {
   const path = lanePath(lane, u.team);
@@ -117,6 +131,8 @@ export function botThink(u, dt) {
   }
   // --- menghindari skill-shot dan telegraph ---
   if (dodge(u, dt)) return;
+  // --- kena tembak turret: keluar dari jangkauannya dulu (perilaku bawaan semua tingkat) ---
+  if (underTower(u, b, hpR, dt)) return;
   // --- bertahan saat crystal/menara inti diserang ---
   if (defend(u, dt)) return;
   // --- perintah quick chat pemain ---

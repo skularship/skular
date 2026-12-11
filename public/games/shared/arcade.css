@@ -538,3 +538,11 @@ html, body {
     font-size: 13px;
     font-weight: 800;
 }
+
+/* Revisi 2026-12-10 (Farhan): keyboard help only on devices with a mouse/keyboard; phones see touch copy. */
+.kb-only { display: inline; }
+.touch-only { display: none; }
+@media (hover: none) and (pointer: coarse) {
+    .kb-only { display: none !important; }
+    .touch-only { display: inline; }
+}

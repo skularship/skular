@@ -103,7 +103,7 @@ test('the payment moments show a rotating real testimonial, never one without pe
 
     $this->actingAs($mentee)->get(route('payment.index'))->assertOk()
         ->assertSee('data-test="testimonial-rotator"', false)
-        ->assertSeeText('Teman dapat diskon 10% Pro 12 bulan.');
+        ->assertSeeText('Teman hemat 10% Pro 12 bulan.');
 });
 
 test('without permitted testimonials the payment pages show no testimonial card', function () {

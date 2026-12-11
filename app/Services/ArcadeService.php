@@ -104,6 +104,7 @@ class ArcadeService implements ArcadeServiceInterface
             'equipped' => $equipped,
             'inventory' => $inventory,
             'leaderboard' => $this->weeklyLeaderboard($user, $game),
+            'leaderboard_me' => $this->weeklyPosition($user, $game),
             'questions' => $this->questions(),
         ];
     }
@@ -459,25 +460,61 @@ class ArcadeService implements ArcadeServiceInterface
             ->get();
 
         $user_ids = $rows->pluck('user_id')->all();
-        $names = User::query()
+        $people = User::query()
             ->whereIn('id', $user_ids)
-            ->pluck('name', 'id');
+            ->get(['id', 'name', 'leaderboard_visible'])
+            ->keyBy('id');
 
         $board = [];
         $rank = 1;
         foreach ($rows as $row) {
             $uid = (int) $row->user_id;
-            $raw_name = trim((string) ($names->get($uid) ?? 'Pejuang'));
+            $person = $people->get($uid);
+            $raw_name = trim((string) ($person->name ?? 'Pejuang'));
             $first = Str::of($raw_name)->explode(' ')->first() ?: 'Pejuang';
+            // Mentees who hide their name from leaderboards (Pengaturan) still rank, anonymously.
+            $hidden = $person !== null && ! $person->leaderboard_visible && $uid !== $user->id;
             $board[] = [
                 'rank' => $rank++,
-                'name' => Str::limit($first, 14),
+                'name' => $hidden ? 'Pejuang anonim' : Str::limit($first, 14),
                 'score' => (int) $row->getAttribute('best_score'),
                 'is_me' => $uid === $user->id,
             ];
         }
 
         return $board;
+    }
+
+    /**
+     * The mentee's own place on this week's board (best score since Monday), or null before their first run this week.
+     *
+     * @return array{rank: int, score: int}|null
+     */
+    private function weeklyPosition(User $user, string $game): ?array
+    {
+        $week_start = CarbonImmutable::now()->startOfWeek();
+        $mine = GameScore::query()
+            ->where('game_slug', $game)
+            ->where('user_id', $user->id)
+            ->where('created_at', '>=', $week_start)
+            ->max('score');
+
+        if ($mine === null) {
+            return null;
+        }
+
+        $ahead = DB::query()->fromSub(
+            GameScore::query()
+                ->toBase()
+                ->where('game_slug', $game)
+                ->where('created_at', '>=', $week_start)
+                ->groupBy('user_id')
+                ->havingRaw('MAX(score) > ?', [(int) $mine])
+                ->select('user_id'),
+            'ahead',
+        )->count();
+
+        return ['rank' => $ahead + 1, 'score' => (int) $mine];
     }
 
     /**

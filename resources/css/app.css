@@ -484,9 +484,9 @@
     .sk-label {
         color: var(--color-zinc-500);
         font-family: var(--font-display);
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--sk-scale, 1));
         font-weight: 700;
-        line-height: 16px;
+        line-height: calc(16px * var(--sk-scale, 1));
     }
 
     /* Skular step mark: a small amber pill under the active step of the lane
@@ -808,6 +808,272 @@
 .sk-opt-in {
     animation: skular-opt-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
     animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+/* Wheel picker (revisi 2026-12-10, Farhan): a swipeable box for ordered choices; neighbours fan out above and below,
+   smaller and blurrier further away (resources/js/wheel-picker.js, <x-forms.wheel-picker>). */
+.sk-wheel {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+}
+
+.sk-wheel__box {
+    position: relative;
+    width: min(16rem, 100%);
+    height: 12.5rem;
+    overflow: hidden;
+    border-radius: 1.375rem;
+    background: white;
+    box-shadow:
+        0 3px 0 var(--color-brand-line),
+        inset 0 0 0 1px var(--color-brand-line);
+    perspective: 520px;
+    touch-action: none;
+    cursor: grab;
+    outline: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+}
+
+.sk-wheel__box:focus-visible {
+    box-shadow:
+        0 3px 0 var(--color-brand-line),
+        inset 0 0 0 2px var(--color-brand-teal);
+}
+
+.sk-wheel__box.is-dragging {
+    cursor: grabbing;
+}
+
+.sk-wheel__lens {
+    position: absolute;
+    inset: calc(50% - 1.375rem) 0.625rem auto;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+    background: var(--color-brand-teal-soft);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-brand-teal) 45%, transparent);
+}
+
+.sk-wheel__item {
+    position: absolute;
+    inset: calc(50% - 1.375rem) 0 auto;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    color: var(--color-zinc-500);
+    white-space: nowrap;
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+    transition:
+        transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.32s,
+        filter 0.32s,
+        color 0.2s;
+    will-change: transform;
+}
+
+.sk-wheel__item.is-on {
+    color: var(--color-brand-teal-deep);
+}
+
+.sk-wheel__box.is-dragging .sk-wheel__item {
+    transition: none;
+}
+
+.sk-wheel__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--color-zinc-500);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-wheel__hint svg {
+        animation: sk-wheel-hint 1.6s ease-in-out infinite;
+    }
+}
+
+@keyframes sk-wheel-hint {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-wheel__item {
+        transition: none;
+    }
+}
+
+/* Profiling (revisi 2026-12-10, Farhan "fun, cute, ringan di setiap slide"): the Skular avatar hops and tilts each
+   time a question shows (the animation restarts whenever the step becomes visible). */
+@keyframes sk-avatar-hop {
+    0% {
+        transform: translate3d(0, 6px, 0) scale(0.7) rotate(-12deg);
+        opacity: 0;
+    }
+    45% {
+        transform: translate3d(0, -7px, 0) scale(1.08) rotate(6deg);
+        opacity: 1;
+    }
+    70% {
+        transform: translate3d(0, 1px, 0) scale(0.97) rotate(-3deg);
+    }
+    100% {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-avatar-hop {
+        animation: sk-avatar-hop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    }
+}
+
+/* Papan peringkat (revisi 2026-12-10, upgraded 2026-12-11): a soft stage glow, medal rings around the avatars, 3D
+   coral blocks with a lighter top face, a slow shine on #1, and thin progress bars for ranks 4-10. */
+.sk-podium__stage::before {
+    content: '';
+    position: absolute;
+    inset: 0 8% -10px;
+    z-index: 0;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--color-brand-amber) 22%, transparent), transparent);
+    pointer-events: none;
+}
+
+.sk-podium__col {
+    position: relative;
+    z-index: 1;
+}
+
+.sk-podium__avatar {
+    padding: 3px;
+    background: var(--color-brand-line);
+    box-shadow: 0 4px 10px -4px color-mix(in oklab, var(--color-brand-ink) 30%, transparent);
+}
+
+.sk-podium__avatar--gold {
+    background: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-gold) 55%, var(--color-brand-orange));
+}
+
+.sk-podium__avatar--silver {
+    background: linear-gradient(135deg, var(--color-zinc-100), var(--color-zinc-300) 55%, var(--color-zinc-400));
+}
+
+.sk-podium__avatar--bronze {
+    background: linear-gradient(135deg, var(--color-brand-peach-soft), var(--color-coral) 60%, var(--color-coral-ink));
+}
+
+.sk-podium__avatar.is-me {
+    outline: 2px solid var(--color-brand-teal);
+    outline-offset: 2px;
+}
+
+.sk-podium__block {
+    background-color: var(--color-coral);
+    background-image: linear-gradient(180deg, color-mix(in oklab, var(--color-coral), white 14%) 0%, var(--color-coral) 45%, color-mix(in oklab, var(--color-coral), var(--color-coral-ink) 30%) 100%);
+    box-shadow: inset 0 3px 0 color-mix(in oklab, white 35%, transparent), inset 0 -4px 0 rgb(0 0 0 / 0.12);
+}
+
+.sk-podium__block.is-first::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, color-mix(in oklab, white 35%, transparent), transparent);
+    transform: translateX(-120%) skewX(-12deg);
+    pointer-events: none;
+}
+
+.sk-podium__floor {
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-coral) 30%, transparent) 15%, color-mix(in oklab, var(--color-coral) 30%, transparent) 85%, transparent);
+}
+
+.sk-podium__row::before {
+    content: '';
+    position: absolute;
+    inset: auto auto 0 0;
+    height: 3px;
+    width: var(--w, 0%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--color-coral) 55%, transparent), var(--color-brand-gold));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-podium__block.is-first::after {
+        animation: sk-podium-shine 4.5s ease-in-out 1.4s infinite;
+    }
+
+    .sk-podium__row::before {
+        animation: sk-podium-bar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        transform-origin: 0 50%;
+    }
+
+    .sk-podium__empty {
+        animation: sk-doodle-float 3.5s ease-in-out infinite;
+    }
+}
+
+@keyframes sk-podium-shine {
+    0%, 60% {
+        transform: translateX(-120%) skewX(-12deg);
+    }
+    100% {
+        transform: translateX(260%) skewX(-12deg);
+    }
+}
+
+@keyframes sk-podium-bar {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+/* Papan peringkat (revisi 2026-12-10): the podium blocks rise from the floor (2, 3, then 1) and the crown pops. */
+@media (prefers-reduced-motion: no-preference) {
+    .sk-podium__col {
+        animation: sk-podium-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+    }
+
+    .sk-podium__block {
+        transform-origin: 50% 100%;
+        animation: sk-podium-rise 0.65s cubic-bezier(0.3, 1.3, 0.5, 1) var(--d, 0s) both;
+    }
+
+    .sk-podium__crown {
+        animation: sk-podium-crown 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d, 0s) + 0.45s) both;
+    }
+}
+
+@keyframes sk-podium-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+    }
+}
+
+@keyframes sk-podium-rise {
+    from {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes sk-podium-crown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px) scale(0.3) rotate(-30deg);
+    }
 }
 
 /* Profiling ulang (revisi 2026-12-10): the arrows turn twice when the panel appears, like a fresh start. */
@@ -1469,7 +1735,7 @@
 }
 
 .sk-clouds__layer--back {
-    opacity: 0.85;
+    opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1499,12 +1765,49 @@
 }
 
 @keyframes sk-cloud-drift {
-    from {
-        transform: translateX(-5%);
+    0% {
+        transform: translate3d(-7%, 0, 0);
     }
-    to {
-        transform: translateX(5%);
+    50% {
+        transform: translate3d(0, -3px, 0);
     }
+    100% {
+        transform: translate3d(7%, 0, 0);
+    }
+}
+
+/* Revisi 2026-12-10 (Farhan "animasi awan bergerak elegan"): besides the layer drift, every cloud breathes on its
+   own (a slow rise and swell, staggered), so the band feels alive. Transform only; off with reduced motion and on
+   weak devices (html[data-lite]). */
+@keyframes sk-cloud-breathe {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -4px, 0) scale(1.035);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-clouds__layer > svg {
+        animation: sk-cloud-breathe 9s ease-in-out infinite;
+        transform-origin: 50% 80%;
+    }
+
+    .sk-clouds__layer > svg:nth-child(2n) {
+        animation-duration: 11s;
+        animation-delay: -3s;
+    }
+
+    .sk-clouds__layer > svg:nth-child(3n) {
+        animation-duration: 13s;
+        animation-delay: -6s;
+    }
+}
+
+html[data-lite] .sk-clouds__layer > svg {
+    animation: none;
 }
 
 @keyframes sk-node-in {
@@ -2025,12 +2328,35 @@ html[data-density='large'] {
     }
 }
 
-/* Revisi 2026-12-06: until the mentee picks a size, phones start on "Kecil" so the screen feels roomy. */
+/* Revisi 2026-12-06: until the mentee picks a size, phones start on "Kecil" so the screen feels roomy.
+   Revisi 2026-12-10 (keputusan Farhan "Kecil di HP lebih kecil lagi"): Kecil on a phone is 13px instead of 14px. */
 @media (width < 64rem) {
-    html[data-density='auto'] {
-        font-size: 87.5%;
+    html[data-density='auto'],
+    html[data-density='compact'] {
+        font-size: 81.25%;
     }
 }
+
+/* Revisi 2026-12-10 (keputusan Farhan "seluruh tampilan ikut, bukan hanya teks"): spacing, icons, and buttons already
+   follow the root size because Tailwind sizes are in rem. The few fixed-pixel text sizes (text-[13px] and friends)
+   follow the same scale here, so no part of the screen stays big. Tiny labels never go below 8.5px. */
+html { --sk-scale: 1; }
+html[data-density='compact'] { --sk-scale: 0.875; }
+html[data-density='large'] { --sk-scale: 1.15; }
+@media (width < 25rem) { html[data-density='large'] { --sk-scale: 1.03; } }
+@media (width < 64rem) { html[data-density='auto'], html[data-density='compact'] { --sk-scale: 0.8125; } }
+html[data-density] .text-\[9px\] { font-size: max(8.5px, calc(9px * var(--sk-scale))); }
+html[data-density] .text-\[10px\] { font-size: max(8.5px, calc(10px * var(--sk-scale))); }
+html[data-density] .text-\[11px\] { font-size: max(9px, calc(11px * var(--sk-scale))); }
+html[data-density] .text-\[13px\] { font-size: calc(13px * var(--sk-scale)); }
+html[data-density] .text-\[15px\] { font-size: calc(15px * var(--sk-scale)); }
+html[data-density] .text-\[17px\] { font-size: calc(17px * var(--sk-scale)); }
+html[data-density] .text-\[22px\] { font-size: calc(22px * var(--sk-scale)); }
+html[data-density] .text-\[26px\] { font-size: calc(26px * var(--sk-scale)); }
+html[data-density] .text-\[28px\] { font-size: calc(28px * var(--sk-scale)); }
+html[data-density] .text-\[30px\] { font-size: calc(30px * var(--sk-scale)); }
+html[data-density] .size-\[18px\] { width: calc(18px * var(--sk-scale)); height: calc(18px * var(--sk-scale)); }
+html[data-density] .size-\[22px\] { width: calc(22px * var(--sk-scale)); height: calc(22px * var(--sk-scale)); }
 
 /* Full-screen 3D celebration showcase (resources/js/celebrate.js + resources/js/stage-3d.js). */
 .sk-stage3d-canvas {
@@ -3721,49 +4047,31 @@ details.sk-accordion[open] > *:not(summary) {
 
 /* 9. Realistic Volumetric Multi-Layer Clouds (smooth cubic fade top, bottom, and sides). */
 .sk-clouds--volumetric {
-    -webkit-mask-image:
-        linear-gradient(
-            to bottom,
-            transparent 0%,
-            rgb(0 0 0 / 0.14) 10%,
-            rgb(0 0 0 / 0.55) 24%,
-            black 40%,
-            black 62%,
-            rgb(0 0 0 / 0.55) 78%,
-            rgb(0 0 0 / 0.14) 91%,
-            transparent 100%
-        ),
-        linear-gradient(
-            to right,
-            transparent 0%,
-            rgb(0 0 0 / 0.45) 12%,
-            black 24%,
-            black 76%,
-            rgb(0 0 0 / 0.45) 88%,
-            transparent 100%
-        );
+    /* Revisi 2026-12-11 (Farhan "garis pemisah yang ga smooth"): the flat cloud undersides used to show as a line,
+       so the band fades out earlier at the bottom and wider at the sides. */
+    --sk-cloud-fade-y: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 0.3) 9%,
+        rgb(0 0 0 / 0.8) 20%,
+        black 30%,
+        black 56%,
+        rgb(0 0 0 / 0.62) 70%,
+        rgb(0 0 0 / 0.22) 84%,
+        transparent 96%
+    );
+    --sk-cloud-fade-x: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(0 0 0 / 0.5) 12%,
+        black 26%,
+        black 74%,
+        rgb(0 0 0 / 0.5) 88%,
+        transparent 100%
+    );
+    -webkit-mask-image: var(--sk-cloud-fade-y), var(--sk-cloud-fade-x);
     -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(
-            to bottom,
-            transparent 0%,
-            rgb(0 0 0 / 0.14) 10%,
-            rgb(0 0 0 / 0.55) 24%,
-            black 40%,
-            black 62%,
-            rgb(0 0 0 / 0.55) 78%,
-            rgb(0 0 0 / 0.14) 91%,
-            transparent 100%
-        ),
-        linear-gradient(
-            to right,
-            transparent 0%,
-            rgb(0 0 0 / 0.45) 12%,
-            black 24%,
-            black 76%,
-            rgb(0 0 0 / 0.45) 88%,
-            transparent 100%
-        );
+    mask-image: var(--sk-cloud-fade-y), var(--sk-cloud-fade-x);
     mask-composite: intersect;
 }
 
@@ -3771,14 +4079,14 @@ details.sk-accordion[open] > *:not(summary) {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(70% 52% at 28% 52%, rgb(255 255 255 / 0.85), transparent 72%),
-        radial-gradient(65% 48% at 72% 48%, color-mix(in oklab, var(--color-brand-cream) 90%, white), transparent 74%),
-        linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-brand-cream) 72%, white) 48%, transparent);
+        radial-gradient(72% 56% at 28% 52%, white, transparent 74%),
+        radial-gradient(68% 52% at 72% 48%, color-mix(in oklab, var(--color-brand-cream) 82%, white), transparent 76%),
+        linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-brand-cream) 60%, white) 48%, transparent);
     pointer-events: none;
 }
 
 .sk-clouds__layer--far {
-    opacity: 0.72;
+    opacity: 0.9;
 }
 
 .sk-veil--volumetric {
@@ -4533,9 +4841,13 @@ html[data-force-landscape] [data-game-root] {
     inset: auto;
     top: 0;
     left: 0;
+    /* vh/vw first: older phone browsers without dvh/dvw would otherwise drop the size and squash the game. */
+    width: 100vh;
     width: 100dvh;
+    height: 100vw;
     height: 100dvw;
     transform-origin: top left;
+    transform: translateX(100vw) rotate(90deg);
     transform: translateX(100dvw) rotate(90deg);
 }
 html[data-force-landscape] [data-game-root] > iframe {
@@ -4553,12 +4865,10 @@ html {
     touch-action: manipulation;
 }
 
-/* Phones (QC 2026-12-06): the small legal links of the full-screen game layout sat on the game ground and caught
-   taps; they show while the game menu (top-left) is open. */
-@media (pointer: coarse) {
-    html:not([data-game-menu]) [data-game-legal] {
-        display: none;
-    }
+/* Phones (QC 2026-12-06), every screen since 2026-12-10: the small legal links of the full-screen game layout sat on
+   the game ground (and the battle skill buttons); they show while the game menu (top-left) is open. */
+html:not([data-game-menu]) [data-game-legal] {
+    display: none;
 }
 
 /* "Cara daftar pakai Skular" (components/guide/how-it-works, revisi 2026-12-06 malam): one rail behind six stops,
@@ -4679,6 +4989,38 @@ html {
     }
 }
 
+/* Feedback nudge (revisi 2026-12-10): an unanswered feedback row after a long or repeated look. */
+.sk-fb-nudge {
+    padding: 0.5rem;
+    background: color-mix(in oklab, var(--color-brand-gold) 14%, white);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-brand-gold) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-fb-nudge {
+        animation: sk-fb-nudge 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+}
+
+@keyframes sk-fb-nudge {
+    from {
+        transform: scale(0.96);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Game shell loader (partials/game-fullscreen): shown only when a game takes longer than 0.7 s to load. */
+.sk-game-spin { width: 56px; height: 56px; border-radius: 9999px; border: 4px solid rgb(255 255 255 / 0.1); border-top-color: var(--color-gold); border-right-color: var(--color-sky-soft); animation: sk-game-spin 0.9s linear infinite; }
+.sk-game-bar { display: block; width: 140px; height: 4px; border-radius: 9px; background: rgb(255 255 255 / 0.1); overflow: hidden; }
+.sk-game-bar::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 9px; background: var(--color-gold); animation: sk-game-bar 1.2s ease-in-out infinite; }
+@keyframes sk-game-spin { to { transform: rotate(360deg); } }
+@keyframes sk-game-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+/* Game pages: no swipe-to-go-back / pull-to-refresh while playing. */
+html:has([data-game-root]), html:has([data-game-root]) body { overscroll-behavior: none; }
+@media (prefers-reduced-motion: reduce) { .sk-game-spin, .sk-game-bar::after { animation: none; } }
+
 /* Mode ringan (revisi 2026-12-10, Farhan: "website sangat ringan & efisien tanpa menghilangkan animasi yang paling
    penting"): on weak devices (few CPU cores, little memory, Data Saver; html[data-lite] set by app.js) desktops get
    the same light look as phones (no live blur, no glass pseudo layers) and the looping decorations stand still.
@@ -4762,6 +5104,67 @@ html[data-lite] :is(.sk-cta-shine, .sk-diamond[data-gleam])::after {
     }
 }
 
+/* Kunci "Sistem" (revisi 2026-12-10 malam): lighter clouds, more of the sample structure shows. */
+.sk-prolock--system:not(.sk-prolock--compact) .sk-prolock__body {
+    padding-bottom: 14rem;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 12rem), rgb(0 0 0 / 0.45) calc(100% - 7rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 12rem), rgb(0 0 0 / 0.45) calc(100% - 7rem), transparent 100%);
+}
+
+.sk-prolock--system .sk-veil {
+    opacity: 0.88;
+}
+
+/* Kunci "Info": only the top teases; thick fog drifts over the rest so the key info never shows. */
+.sk-prolock--info .sk-prolock__body {
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 22%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.18) 62%, transparent 82%);
+    mask-image: linear-gradient(to bottom, black 0%, black 22%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.18) 62%, transparent 82%);
+}
+
+.sk-prolock--info .sk-veil {
+    height: 72%;
+    min-height: 15.5rem;
+}
+
+.sk-prolock__fog {
+    position: absolute;
+    inset: 22% 0 auto;
+    height: 46%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sk-prolock__fog > span {
+    position: absolute;
+    top: 10%;
+    width: 55%;
+    height: 80%;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), color-mix(in oklab, var(--color-brand-teal-soft) 70%, transparent) 60%, transparent);
+}
+
+.sk-prolock__fog > span:nth-child(1) { left: -10%; }
+.sk-prolock__fog > span:nth-child(2) { left: 25%; top: 25%; width: 50%; }
+.sk-prolock__fog > span:nth-child(3) { left: 58%; top: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-prolock__fog > span {
+        animation: sk-prolock-fog 9s ease-in-out infinite alternate;
+    }
+
+    .sk-prolock__fog > span:nth-child(2) { animation-duration: 11s; animation-delay: -3s; }
+    .sk-prolock__fog > span:nth-child(3) { animation-duration: 13s; animation-delay: -6s; }
+}
+
+html[data-lite] .sk-prolock__fog > span {
+    animation: none;
+}
+
+@keyframes sk-prolock-fog {
+    from { transform: translateX(-6%) scale(1); }
+    to { transform: translateX(6%) scale(1.06); }
+}
+
 @keyframes sk-prolock-float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-4px); }
@@ -4777,4 +5180,173 @@ html[data-lite] :is(.sk-cta-shine, .sk-diamond[data-gleam])::after {
 @keyframes sk-prolock-glint {
     0%, 60%, 100% { opacity: 0.3; }
     70% { opacity: 1; }
+}
+
+/* Harga dicoret (revisi 2026-12-10 malam): the strike line draws itself like the Toko discount, used in the
+   Pro checkout pop-up. */
+.sk-strike {
+    position: relative;
+    text-decoration: none;
+}
+
+.sk-strike::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: 52%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-coral);
+    transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-strike::after {
+        animation: sk-strike-draw 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    .sk-discount-chip {
+        animation: sk-stack-slot-pop 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+    }
+
+    .sk-discount-chip + .sk-discount-chip {
+        animation-delay: 0.12s;
+    }
+}
+
+@keyframes sk-strike-draw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* Daftar desktop (revisi 2026-12-10 malam, Farhan: "jangan flat, fun, cute, elegan, ringan"). Doodles float beside
+   the lane, a soft glow sits behind it, and nodes wiggle under a mouse. Transform/opacity only; off on phones,
+   lite devices and reduced motion. */
+@media (min-width: 64rem) {
+    .sk-lane::before {
+        content: '';
+        position: absolute;
+        /* Revisi 2026-12-11 (Farhan "kepotong, ada garis pemisah"): the glow box had visible edges because the
+           ellipses were still tinted where the box ends. Every edge now fades out through a mask, and the ellipses
+           sit well inside, so the glow melts into the page. */
+        inset: 0 -160px;
+        z-index: -1;
+        background:
+            radial-gradient(34% 22% at 34% 20%, color-mix(in oklab, var(--color-brand-amber) 18%, transparent), transparent),
+            radial-gradient(30% 20% at 68% 47%, color-mix(in oklab, var(--color-brand-teal-light) 16%, transparent), transparent),
+            radial-gradient(32% 20% at 36% 78%, color-mix(in oklab, var(--color-coral) 11%, transparent), transparent);
+        -webkit-mask-image:
+            linear-gradient(to bottom, transparent, black 10%, black 90%, transparent),
+            linear-gradient(to right, transparent, black 22%, black 78%, transparent);
+        -webkit-mask-composite: source-in;
+        mask-image:
+            linear-gradient(to bottom, transparent, black 10%, black 90%, transparent),
+            linear-gradient(to right, transparent, black 22%, black 78%, transparent);
+        mask-composite: intersect;
+        pointer-events: none;
+    }
+}
+
+.sk-doodle {
+    opacity: 0.9;
+    filter: drop-shadow(0 6px 10px rgb(27 27 24 / 0.08));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-doodle {
+        animation: sk-doodle-float 5.4s ease-in-out var(--doodle-delay, 0s) infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .sk-lane-node:hover {
+            animation: sk-node-wiggle 0.5s ease-in-out;
+        }
+    }
+}
+
+html[data-lite] .sk-doodle {
+    animation: none;
+    filter: none;
+}
+
+@keyframes sk-doodle-float {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes sk-node-wiggle {
+    0%, 100% { transform: translateY(-2px) rotate(0); }
+    25% { transform: translateY(-3px) rotate(-6deg); }
+    60% { transform: translateY(-3px) rotate(5deg); }
+}
+
+/* Daftar card (revisi 2026-12-11): a breathing dot marks a scholarship whose registration is open now. Transform and
+   opacity only. */
+.sk-live-dot {
+    position: relative;
+}
+
+.sk-live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-live-dot::after {
+        animation: sk-live-dot 1.8s ease-out infinite;
+    }
+}
+
+html[data-lite] .sk-live-dot::after {
+    animation: none;
+}
+
+@keyframes sk-live-dot {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2.8);
+    }
+}
+
+/* Profil Diri ala Skular (revisi 2026-12-11): one A4 sheet; colours print as on screen, cards never split. */
+.sk-doc {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+@media print {
+    /* A named page, so other printable pages (Paket Daftar, Profil diri) keep their own margins. */
+    @page sk-doc {
+        size: A4;
+        margin: 12mm 0 14mm;
+    }
+
+    @page sk-doc:first {
+        margin-top: 0;
+    }
+
+    .sk-doc-wrap {
+        page: sk-doc;
+    }
+
+    .sk-doc-avoid {
+        break-inside: avoid;
+    }
+
+    .sk-doc h2 {
+        break-after: avoid;
+    }
+}
+
+.sk-profile-thumb {
+    box-shadow: 8px 10px 0 -2px var(--color-brand-amber-soft), 0 10px 24px -12px rgb(27 27 24 / 0.3);
 }

@@ -567,6 +567,75 @@ class Scholarship extends Model
     }
 
     /**
+     * Registration timing for the Daftar card (revisi 2026-12-11, Farhan: tell open and not-open scholarships apart,
+     * registration dates only): open with a known closing date = days until it closes; opening date ahead = days
+     * until it opens; otherwise the usual registration range from the last cycle or the usual month.
+     *
+     * @return array{state: 'open'|'soon'|'usual'|'unknown', open: bool, days: int|null, text: string, short: string|null}
+     */
+    public function registrationTiming(?CarbonImmutable $today = null): array
+    {
+        $today = ($today ?? CarbonImmutable::today())->startOfDay();
+        $open = $this->opening_date?->startOfDay();
+        $close = $this->closing_date?->startOfDay();
+
+        if ($open !== null && $open->greaterThan($today)) {
+            $days = (int) $today->diffInDays($open);
+
+            return [
+                'state' => 'soon', 'open' => false, 'days' => $days,
+                'text' => $days === 1 ? __('buka besok') : __('buka :count hari lagi', ['count' => $days]),
+                'short' => __('Buka :count hari', ['count' => $days]),
+            ];
+        }
+
+        if ($close !== null && ! $close->lessThan($today)) {
+            $days = (int) $today->diffInDays($close);
+
+            return [
+                'state' => 'open', 'open' => true, 'days' => $days,
+                'text' => $days === 0 ? __('tutup hari ini') : __('tutup :count hari lagi', ['count' => $days]),
+                'short' => $days === 0 ? __('Tutup hari ini') : __('Tutup :count hari', ['count' => $days]),
+            ];
+        }
+
+        if ($open !== null && $close === null) {
+            return ['state' => 'open', 'open' => true, 'days' => null, 'text' => __('tanggal tutup belum ada kabar'), 'short' => null];
+        }
+
+        $usual = $this->nextOpenMonth();
+
+        // Both dates are known here (an open date without a close date returned above): last cycle's range.
+        if ($open !== null) {
+            return [
+                'state' => 'usual', 'open' => false, 'days' => null,
+                'text' => __('biasanya :from - :to', ['from' => self::indonesianDate($open, 'j M'), 'to' => self::indonesianDate($close, 'j M')]),
+                'short' => self::indonesianDate($open, 'M') === self::indonesianDate($close, 'M')
+                    ? __('Biasanya :month', ['month' => self::indonesianDate($open, 'M')])
+                    : __('Biasanya :from-:to', ['from' => self::indonesianDate($open, 'M'), 'to' => self::indonesianDate($close, 'M')]),
+            ];
+        }
+
+        if ($usual !== null) {
+            $month = CarbonImmutable::create(2000, $usual, 1);
+
+            return [
+                'state' => 'usual', 'open' => false, 'days' => null,
+                'text' => $close !== null
+                    ? __('biasanya buka :month, tutup :date', ['month' => self::indonesianDate($month, 'M'), 'date' => self::indonesianDate($close, 'j M')])
+                    : __('biasanya buka :month', ['month' => self::indonesianDate($month, 'F')]),
+                'short' => __('Biasanya :month', ['month' => self::indonesianDate($month, 'M')]),
+            ];
+        }
+
+        if ($close !== null) {
+            return ['state' => 'usual', 'open' => false, 'days' => null, 'text' => __('terakhir tutup :date', ['date' => self::indonesianDate($close, 'j M')]), 'short' => null];
+        }
+
+        return ['state' => 'unknown', 'open' => false, 'days' => null, 'text' => __('jadwal daftar belum ada kabar'), 'short' => null];
+    }
+
+    /**
      * A date written in Indonesian ("Februari", "31 Mar 2027"), or an empty string without a date.
      */
     private static function indonesianDate(?CarbonImmutable $date, string $format): string
