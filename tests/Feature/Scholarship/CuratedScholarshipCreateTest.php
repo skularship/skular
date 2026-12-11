@@ -3,11 +3,17 @@
 use App\Contracts\CuratedScholarshipServiceInterface;
 use App\Contracts\ScholarshipDuplicateServiceInterface;
 use App\Contracts\ScholarshipQualityServiceInterface;
+use App\Enums\AdminRole;
 use App\Enums\EducationLevel;
 use App\Enums\ScholarshipKnowledge;
 use App\Enums\ScholarshipStatus;
+use App\Filament\Resources\Scholarships\Pages\ListScholarships;
 use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
+use App\Models\User;
 use App\Services\CuratedScholarshipService;
+use Database\Seeders\RoleSeeder;
+use Livewire\Livewire;
 
 /**
  * Gelombang 2 (2026-12-10, keputusan Farhan "jangan menambah beasiswa yang sudah ada"): `scholarships:apply-curated
@@ -200,4 +206,32 @@ test('a dry run plans without writing, and --target puts the entry on the row th
 
     expect($picked->fresh()->institution)->toBe('Yayasan Contoh')
         ->and(Scholarship::query()->count())->toBe(1);
+});
+
+test('the Tugas 2 queue tells which old rows the curated data covers, most chosen first', function () {
+    $similar = Scholarship::factory()->infoOnly()->create(['scholarship_name' => 'Beasiswa Contoh Nusantara Afirmasi', 'level' => EducationLevel::S2]);
+    $uncovered = Scholarship::factory()->infoOnly()->create(['scholarship_name' => 'Beasiswa Pelita Desa', 'level' => EducationLevel::S1]);
+    $hidden = Scholarship::factory()->infoOnly()->create(['scholarship_name' => 'Beasiswa Pelita Desa ', 'level' => EducationLevel::S1, 'duplicate_of_id' => $uncovered->id]);
+    ScholarshipApplication::factory()->count(2)->create(['scholarship_id' => $uncovered->id]);
+
+    $queue = app(CuratedScholarshipServiceInterface::class)->reviewQueue();
+
+    expect(array_column($queue, 'id'))->toBe([$uncovered->id, $similar->id])
+        ->and($queue[0])->toMatchArray(['chosen' => 2, 'coverage' => null, 'slugs' => []])
+        ->and($queue[1])->toMatchArray(['coverage' => 'similar', 'slugs' => ['contoh-nusantara']])
+        ->and(array_column($queue, 'id'))->not->toContain($hidden->id);
+});
+
+test('an admin downloads the Tugas 2 queue from the Beasiswa list', function () {
+    (new RoleSeeder)->run();
+    $admin = User::factory()->create(['email_verified_at' => now()]);
+    $admin->assignRole(AdminRole::AdminProduct->value);
+    Scholarship::factory()->infoOnly()->create(['scholarship_name' => 'Beasiswa Contoh Nusantara', 'level' => EducationLevel::S2]);
+    $this->freezeTime();
+
+    Livewire::actingAs($admin)->test(ListScholarships::class)
+        ->callAction('reviewQueue')
+        ->assertFileDownloaded('antrean-tugas-2-beasiswa-'.now()->format('Ymd-His').'.csv');
+
+    expect(app(CuratedScholarshipServiceInterface::class)->reviewQueue()[0])->toMatchArray(['coverage' => 'curated', 'slugs' => ['contoh-nusantara']]);
 });

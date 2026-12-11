@@ -76,4 +76,15 @@ interface CuratedScholarshipServiceInterface
      * @return array{steps: bool, documents: bool, locked: bool} Whether the special steps and the berkas were written, and whether an admin rating kept the row as it is.
      */
     public function apply(Scholarship $scholarship, array $entry, bool $force = false): array;
+
+    /**
+     * The Tugas 2 queue (keputusan Farhan 2026-12-10, "beasiswa lama di luar kurasi perlu disusun dari sumber resmi"):
+     * every scholarship row that is not a hidden duplicate, most chosen first, with how the curated data covers it.
+     * `curated` = an entry writes it (same name, alias, meaning or official page), `similar` = an entry only resembles
+     * it so the installer left it for a person (add the row's name to the entry, or mark it `distinct`), null = no
+     * entry covers it yet and it needs Tugas 2. Read only.
+     *
+     * @return list<array{id: int, name: string, level: string, status: string, chosen: int, quality: int|null, quality_source: string|null, link: string|null, coverage: string|null, slugs: list<string>}>
+     */
+    public function reviewQueue(): array;
 }

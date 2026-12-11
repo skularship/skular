@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.28.2 (2026-12-11)
+- [Insting Farhan] Admin Beasiswa punya tombol *Unduh antrean Tugas 2*: CSV semua beasiswa lama (paling banyak dipilih dulu) dengan status kurasinya (sudah dikurasi, mirip data kurasi, atau belum), jadi beasiswa lama di luar kurasi bisa disusun ulang dari sumber resmi tanpa membuat kartu ganda.
+  - Goal/Value: moat data (info beasiswa akurat untuk semua kartu, bukan hanya 50 teratas)
+  - Ukur dengan: jumlah baris *Belum (Tugas 2)* turun tiap batch
+
 ## V2.28.1 (2026-12-10)
 - [Insting Farhan] Gelombang 2 batch 6: 4 program baru dari sumber resmi (KJMU dan Beasiswa Jakarta Unggul S2 dari portal Dinas Pendidikan DKI Jakarta, Yenching Academy Peking University, Jardine Foundation Oxford & Cambridge S2/S3), lengkap dengan jadwal, berkas berkutipan, dan dana
   - Goal/Value: moat data; mentee Jakarta langsung punya langkah KJMU dan S2 daerah yang benar, plus dua pilihan luar negeri bergengsi

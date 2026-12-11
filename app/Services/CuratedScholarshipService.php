@@ -190,6 +190,55 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
     /**
      * {@inheritDoc}
      */
+    public function reviewQueue(): array
+    {
+        /** @var array<int, array{curated: list<string>, similar: list<string>}> $cover */
+        $cover = [];
+
+        foreach ($this->entries() as $entry) {
+            $slug = (string) ($entry['slug'] ?? '');
+
+            foreach ($this->plan($entry) as $step) {
+                $kind = $step['action'] === 'update' ? 'curated' : 'similar';
+
+                foreach ($step['rows'] as $row) {
+                    $cover[$row->id] ??= ['curated' => [], 'similar' => []];
+                    $cover[$row->id][$kind][] = $slug;
+                }
+            }
+        }
+
+        $rows = Scholarship::query()
+            ->whereNull('duplicate_of_id')
+            ->withCount('applications')
+            ->orderByDesc('applications_count')
+            ->orderBy('id')
+            ->get()
+            ->map(function (Scholarship $row) use ($cover): array {
+                $found = $cover[$row->id] ?? ['curated' => [], 'similar' => []];
+                $coverage = $found['curated'] !== [] ? 'curated' : ($found['similar'] !== [] ? 'similar' : null);
+
+                return [
+                    'id' => $row->id,
+                    'name' => $row->scholarship_name,
+                    'level' => $row->level->value,
+                    'status' => $row->status->value,
+                    'chosen' => (int) $row->getAttribute('applications_count'),
+                    'quality' => $row->quality_rating,
+                    'quality_source' => $row->quality_source,
+                    'link' => $row->link,
+                    'coverage' => $coverage,
+                    'slugs' => array_values(array_unique($coverage === 'similar' ? $found['similar'] : $found['curated'])),
+                ];
+            })
+            ->all();
+
+        return array_values($rows);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public function create(array $entry, EducationLevel $level): Scholarship
     {
         $create = (array) ($entry['create'] ?? []);

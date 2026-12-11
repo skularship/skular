@@ -137,3 +137,9 @@ Baris yang namanya sama persis dilengkapi; yang beda hanya kata jenis (luar nege
 "mirip" dan tidak disentuh, lalu tim memasang manual dengan `--only=SLUG --target=ID` atau menambah `distinct`.
 Baris yang sudah dirating admin (`quality_source = admin`) tidak pernah diubah.
 
+**Antrean Tugas 2** (revisi 2026-12-11): tombol *Unduh antrean Tugas 2* di daftar Beasiswa admin mengunduh CSV semua
+baris non-duplikat, paling banyak dipilih dulu, dengan rating, tautan resmi, dan kolom `kurasi`: *Sudah dikurasi*
+(entri menulis baris itu), *Mirip data kurasi, cek manual* (entri hanya mirip; tambah namanya ke `names` atau tandai
+`distinct`), *Belum (Tugas 2)* (perlu disusun dari sumber resmi). Sumbernya
+`CuratedScholarshipServiceInterface::reviewQueue()`, memakai `plan()` yang sama dengan pemasang, hanya membaca.
+
