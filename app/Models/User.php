@@ -49,11 +49,14 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $province Domicile province (config/regions.php).
  * @property int|null $age
  * @property Gender|null $gender Optional answer in profiling (revisi 2026-12-09), null = not answered.
+ * @property bool|null $has_disability Optional, sensitive (permintaan Farhan 2026-12-11): only used to match disability lanes, null = not answered.
  * @property string|null $gpa
  * @property string|null $report_average Average report grade 0-100 for school / first semester students (2026-12-08).
  * @property bool|null $has_sktm
+ * @property bool|null $other_scholarship Optional: receiving another scholarship now (double funding check), null = not answered.
  * @property EducationLevel|null $desired_level
  * @property LocationScope|null $desired_location
+ * @property array<int, string>|null $desired_countries Optional destination countries when studying abroad (config regions.countries).
  * @property int|null $cluster_id
  * @property string|null $phone
  * @property string|null $subscription
@@ -112,11 +115,14 @@ use Spatie\Permission\Traits\HasRoles;
     'level',
     'age',
     'gender',
+    'has_disability',
     'gpa',
     'report_average',
     'has_sktm',
+    'other_scholarship',
     'desired_level',
     'desired_location',
+    'desired_countries',
     'cluster_id',
     'phone',
     'profiling_version',
@@ -261,6 +267,9 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'gpa' => 'decimal:2',
             'report_average' => 'decimal:2',
             'has_sktm' => 'boolean',
+            'other_scholarship' => 'boolean',
+            'has_disability' => 'boolean',
+            'desired_countries' => 'array',
             'age' => 'integer',
             'gender' => Gender::class,
             'profile_completed_at' => 'datetime',

@@ -69,3 +69,35 @@
         @endforeach
     </select>
 </label>
+
+{{-- Permintaan Farhan 2026-12-11: scholarships for one country, one province, or for students with a disability / that
+     may be held with another scholarship (Scholarship::applyAudienceFilters()). --}}
+<div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <label class="block">
+        <span class="sk-label">{{ __('Negara tujuan') }}</span>
+        <select wire:model.live="country" class="sk-field mt-2 block h-11 w-full font-sans font-normal" data-test="country-filter">
+            <option value="">{{ __('Semua negara') }}</option>
+            @foreach ($countries as $option)
+                <option value="{{ $option }}">{{ $option }}</option>
+            @endforeach
+        </select>
+    </label>
+    <label class="block">
+        <span class="sk-label">{{ __('Beasiswa daerah') }}</span>
+        <select wire:model.live="province" class="sk-field mt-2 block h-11 w-full font-sans font-normal" data-test="province-filter">
+            <option value="">{{ __('Semua provinsi') }}</option>
+            @foreach ($provinces as $option)
+                <option value="{{ $option }}">{{ __('Khusus warga :province', ['province' => $option]) }}</option>
+            @endforeach
+        </select>
+    </label>
+</div>
+
+<fieldset class="mt-4">
+    <legend class="sk-label">{{ __('Khusus') }}</legend>
+    <div class="mt-2 flex flex-wrap gap-2">
+        @foreach ($specials as $value => $label)
+            <button type="button" wire:click="$set('special', '{{ $special === $value ? '' : $value }}')" @class(['rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition', 'border-brand-teal bg-brand-teal text-white' => $special === $value, 'border-brand-line bg-white text-brand-ink hover:border-brand-teal/50' => $special !== $value]) data-sfx="select" data-test="special-{{ $value }}">{{ __($label) }}</button>
+        @endforeach
+    </div>
+</fieldset>

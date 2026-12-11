@@ -92,6 +92,16 @@ class Index extends Component
     #[Url(as: 'lokasi', except: '')]
     public string $location = '';
 
+    /** Permintaan Farhan 2026-12-11: destination country, regional (province) scholarships, disability / double funding. */
+    #[Url(as: 'negara', except: '')]
+    public string $country = '';
+
+    #[Url(as: 'provinsi', except: '')]
+    public string $province = '';
+
+    #[Url(as: 'khusus', except: '')]
+    public string $special = '';
+
     #[Url(as: 'ditutup', except: false)]
     public bool $include_closed = false;
 
@@ -145,6 +155,16 @@ class Index extends Component
     public bool $show_everything = false;
 
     /**
+     * Audience filters (permintaan Farhan 2026-12-11): value => label, see Scholarship::applyAudienceFilters().
+     *
+     * @var array<string, string>
+     */
+    public const SPECIALS = [
+        'disabilitas' => 'Untuk disabilitas',
+        'boleh_ganda' => 'Boleh double funding',
+    ];
+
+    /**
      * Sort options: value => label.
      *
      * @var array<string, string>
@@ -175,7 +195,7 @@ class Index extends Component
      */
     private ?array $match_ranks = null;
 
-    private const FILTERS = ['search', 'level', 'scope', 'location', 'funding', 'semester', 'lacking', 'include_closed', 'sort'];
+    private const FILTERS = ['search', 'level', 'scope', 'location', 'country', 'province', 'special', 'funding', 'semester', 'lacking', 'include_closed', 'sort'];
 
     /**
      * Record that the mentee opened the catalog and, for a profiled mentee opening it without filters, start with
@@ -398,6 +418,9 @@ class Index extends Component
         $this->level = '';
         $this->scope = '';
         $this->location = '';
+        $this->country = '';
+        $this->province = '';
+        $this->special = '';
         $this->funding = '';
         $this->semester = '';
         $this->lacking = [];
@@ -498,6 +521,9 @@ class Index extends Component
             'requirement_groups' => ScholarshipRequirement::grouped(),
             'sorts' => self::SORTS,
             'locations' => $this->locations(),
+            'countries' => (array) config('regions.countries', []),
+            'provinces' => (array) config('regions.provinces', []),
+            'specials' => self::SPECIALS,
             'selected_ids' => $selected_ids,
             // "Cara daftar" links follow the main pick; reuse the loaded picks instead of a second query.
             'primary_application' => $mine->firstWhere('is_primary', true),
@@ -650,6 +676,18 @@ class Index extends Component
             $chips[] = ['property' => 'location', 'label' => $this->location];
         }
 
+        if ($this->country !== '') {
+            $chips[] = ['property' => 'country', 'label' => __('Di :country', ['country' => $this->country])];
+        }
+
+        if ($this->province !== '') {
+            $chips[] = ['property' => 'province', 'label' => __('Khusus warga :province', ['province' => $this->province])];
+        }
+
+        if (isset(self::SPECIALS[$this->special])) {
+            $chips[] = ['property' => 'special', 'label' => __(self::SPECIALS[$this->special])];
+        }
+
         if ($this->funding !== '') {
             $chips[] = ['property' => 'funding', 'label' => FundingType::tryFrom($this->funding)?->label() ?? $this->funding];
         }
@@ -672,7 +710,7 @@ class Index extends Component
     /**
      * Remove one filter chip.
      *
-     * @param  string  $property  level | scope | location | funding | requirement:{tag} | include_closed.
+     * @param  string  $property  level | scope | location | country | province | special | funding | requirement:{tag} | include_closed.
      */
     public function clearFilter(string $property): void
     {
@@ -687,6 +725,9 @@ class Index extends Component
             'level' => $this->level = '',
             'scope' => $this->scope = '',
             'location' => $this->location = '',
+            'country' => $this->country = '',
+            'province' => $this->province = '',
+            'special' => $this->special = '',
             'funding' => $this->funding = '',
             'semester' => $this->semester = '',
             'include_closed' => $this->include_closed = false,
@@ -738,6 +779,7 @@ class Index extends Component
             ->when($this->scope !== '', fn (Builder $query) => $query->where('scope', $this->scope))
             ->when($this->location !== '', fn (Builder $query) => $query->where('location', $this->location))
             ->when($this->funding !== '', fn (Builder $query) => $query->where('funding_type', $this->funding))
+            ->tap(fn (Builder $query) => Scholarship::applyAudienceFilters($query, $this->country, $this->province, $this->special))
             ->when($this->semesterFilter() !== null, fn (Builder $query) => $query
                 ->where(fn (Builder $inner) => $inner->whereNull('min_semester')->orWhere('min_semester', '<=', $this->semesterFilter()))
                 ->where(fn (Builder $inner) => $inner->whereNull('max_semester')->orWhere('max_semester', '>=', $this->semesterFilter())))

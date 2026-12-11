@@ -198,6 +198,19 @@
         @if ($scholarship->specialGroups() !== [])
             <p class="text-sm text-zinc-600" data-test="group-requirement">{{ __('Khusus :groups', ['groups' => implode(' atau ', array_map(fn ($group) => $group->label(), $scholarship->specialGroups()))]) }}</p>
         @endif
+        {{-- Permintaan Farhan 2026-12-11: destination country, regional limit, double funding, disability lane. --}}
+        @if ($scholarship->destinationCountries() !== [])
+            <p class="text-sm text-zinc-600" data-test="country-requirement">{{ __('Kuliahnya di :countries', ['countries' => implode(', ', $scholarship->destinationCountries())]) }}</p>
+        @endif
+        @if ($scholarship->provinceList() !== [])
+            <p class="text-sm text-zinc-600" data-test="province-requirement">{{ __('Khusus warga :provinces', ['provinces' => implode(', ', $scholarship->provinceList())]) }}</p>
+        @endif
+        @if ($scholarship->double_funding !== null)
+            <p class="text-sm text-zinc-600" data-test="double-funding">{{ __($scholarship->double_funding->line()) }}</p>
+        @endif
+        @if ($scholarship->disability_lane)
+            <p class="text-sm text-zinc-600" data-test="disability-lane">{{ __('Ada jalur atau kuota khusus penyandang disabilitas.') }}</p>
+        @endif
 
         @foreach ($requirement_groups as $group => $tags)
             <div>

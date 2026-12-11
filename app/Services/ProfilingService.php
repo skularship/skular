@@ -10,6 +10,7 @@ use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use App\Models\Cluster;
+use App\Models\Scholarship;
 use App\Models\User;
 use App\Support\LanguageScore;
 use Illuminate\Support\Facades\DB;
@@ -142,8 +143,11 @@ class ProfilingService implements ProfilingServiceInterface
         $uses_report = self::usesReportGrade($level, $semester);
         [$school_grade, $graduation_year] = self::gradeAndGraduation($level, $semester, $answers);
         $language_score = self::languageScore($answers['language_score'] ?? null);
+        $location = LocationScope::from((string) $validated['desired_location']);
+        // Permintaan Farhan 2026-12-11: countries only matter abroad; an empty pick means "belum tahu".
+        $countries = $location === LocationScope::LuarNegeri ? Scholarship::knownCountries($validated['desired_countries'] ?? []) : [];
 
-        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report, $school_grade, $graduation_year, $language_score): void {
+        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report, $school_grade, $graduation_year, $language_score, $location, $countries): void {
             $user->forceFill([
                 'level' => $level,
                 // Optional (revisi 2026-12-07): only kept for a mentee who is in college now.
@@ -159,8 +163,13 @@ class ProfilingService implements ProfilingServiceInterface
                 'gpa' => $uses_report ? $user->gpa : (float) $validated['gpa'],
                 'report_average' => $uses_report ? (float) $validated['report_average'] : ($validated['report_average'] ?? $user->report_average),
                 'has_sktm' => (bool) $validated['has_sktm'],
+                // Optional answers (permintaan Farhan 2026-12-11). Unlike the gender, an empty answer is stored as
+                // empty: the disability answer is sensitive, so the mentee can always take it back.
+                'other_scholarship' => isset($validated['other_scholarship']) ? (bool) $validated['other_scholarship'] : null,
+                'has_disability' => isset($validated['has_disability']) ? (bool) $validated['has_disability'] : null,
                 'desired_level' => EducationLevel::from((string) $validated['desired_level']),
-                'desired_location' => LocationScope::from((string) $validated['desired_location']),
+                'desired_location' => $location,
+                'desired_countries' => $countries === [] ? null : $countries,
                 'cluster_id' => self::clusterFor(StudyField::from((string) $validated['study_field'])) ?? (filled($validated['cluster'] ?? null) ? (int) $validated['cluster'] : $user->cluster_id),
                 'study_field' => StudyField::from((string) $validated['study_field']),
                 'campus_type' => CampusType::from((string) $validated['campus_type']),
@@ -242,12 +251,17 @@ class ProfilingService implements ProfilingServiceInterface
      *
      * Also the optional gender answered with the age (revisi 2026-12-09).
      *
-     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null}
+     * Also the optional extras of permintaan Farhan 2026-12-11 (disability, other scholarship, destination countries).
+     *
+     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null, has_disability: bool|null, other_scholarship: bool|null, desired_countries: list<string>}
      */
     public function studyFieldParts(User $user): array
     {
         return [
             'gender' => $user->gender?->value,
+            'has_disability' => $user->has_disability,
+            'other_scholarship' => $user->other_scholarship,
+            'desired_countries' => Scholarship::knownCountries($user->desired_countries),
             'report_average' => $user->report_average === null ? null : (float) $user->report_average,
             'campus_type' => $user->campus_type?->value,
             'campus_name' => $user->campus_name,

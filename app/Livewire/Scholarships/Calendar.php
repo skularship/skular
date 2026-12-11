@@ -51,6 +51,15 @@ class Calendar extends Component
     #[Url(as: 'lokasi', except: '')]
     public string $location = '';
 
+    #[Url(as: 'negara', except: '')]
+    public string $country = '';
+
+    #[Url(as: 'provinsi', except: '')]
+    public string $province = '';
+
+    #[Url(as: 'khusus', except: '')]
+    public string $special = '';
+
     #[Url(as: 'dana', except: '')]
     public string $funding = '';
 
@@ -132,6 +141,9 @@ class Calendar extends Component
         $this->level = '';
         $this->scope = '';
         $this->location = '';
+        $this->country = '';
+        $this->province = '';
+        $this->special = '';
         $this->funding = '';
         $this->semester = '';
         $this->lacking = [];
@@ -196,11 +208,14 @@ class Calendar extends Component
             'scope' => $this->scope,
             'funding' => $this->funding,
             'location' => $this->location,
+            'country' => $this->country,
+            'province' => $this->province,
+            'special' => $this->special,
             'semester' => $semester === false ? null : $semester,
             'lacking' => array_values(ScholarshipRequirement::sanitize($this->lacking)),
             'mine' => $this->only_mine,
         ];
-        $filter_count = count(array_filter([$this->level, $this->scope, $this->funding, $this->location, $semester !== false, $this->lacking !== [], $this->only_mine]));
+        $filter_count = count(array_filter([$this->level, $this->scope, $this->funding, $this->location, $this->country, $this->province, $this->special, $semester !== false, $this->lacking !== [], $this->only_mine]));
 
         return view('livewire.scholarships.calendar', [
             'calendar' => $calendar->month($this->year, $this->month, Auth::id() === null ? null : (int) Auth::id(), $filters),
@@ -210,9 +225,13 @@ class Calendar extends Component
             'fundings' => FundingType::cases(),
             'requirement_groups' => ScholarshipRequirement::grouped(),
             'locations' => $this->locations(),
+            'countries' => (array) config('regions.countries', []),
+            'provinces' => (array) config('regions.provinces', []),
+            'specials' => Index::SPECIALS,
             // The list keeps the same filter when the mentee switches back.
             'list_url' => route('scholarships.index', array_filter([
                 'q' => $this->search, 'jenjang' => $this->level, 'cakupan' => $this->scope, 'lokasi' => $this->location,
+                'negara' => $this->country, 'provinsi' => $this->province, 'khusus' => $this->special,
                 'dana' => $this->funding, 'semester' => $this->semester, 'tanpa' => $this->lacking,
             ], fn (mixed $value): bool => $value !== '' && $value !== [])),
             'is_this_month' => $this->year === now()->year && $this->month === now()->month,

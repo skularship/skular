@@ -7,6 +7,7 @@ use App\Enums\EducationLevel;
 use App\Enums\Gender;
 use App\Enums\LocationScope;
 use App\Enums\StudyField;
+use App\Models\Scholarship;
 use App\Models\User;
 use App\Support\LanguageScore;
 use Spatie\LaravelData\Data;
@@ -35,6 +36,9 @@ class UserProfileData extends Data
      * @param  int|null  $school_grade  School grade 7-12 (revisi 2026-12-10), null = not at school or not answered.
      * @param  int|null  $graduation_year  Year the current level was finished, null = still studying or not answered.
      * @param  array<string, float>  $language_scores  Best language score per test the mentee wrote in Tes Bahasa.
+     * @param  list<string>  $desired_countries  Optional destination countries abroad (permintaan Farhan 2026-12-11), [] = any.
+     * @param  bool|null  $other_scholarship  Receiving another scholarship now, null = not answered.
+     * @param  bool|null  $has_disability  Optional and sensitive, only for disability lanes; null = not answered.
      */
     public function __construct(
         public EducationLevel $level,
@@ -55,6 +59,9 @@ class UserProfileData extends Data
         public ?int $school_grade = null,
         public ?int $graduation_year = null,
         public array $language_scores = [],
+        public array $desired_countries = [],
+        public ?bool $other_scholarship = null,
+        public ?bool $has_disability = null,
     ) {}
 
     /**
@@ -81,6 +88,9 @@ class UserProfileData extends Data
             school_grade: $user->school_grade,
             graduation_year: $user->graduation_year,
             language_scores: self::languageScoresOf($user),
+            desired_countries: Scholarship::knownCountries($user->desired_countries),
+            other_scholarship: $user->other_scholarship,
+            has_disability: $user->has_disability,
         );
     }
 

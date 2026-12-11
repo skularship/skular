@@ -6,6 +6,7 @@ use App\Contracts\ScholarshipImageServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\CampusType;
+use App\Enums\DoubleFunding;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\Gender;
@@ -59,6 +60,9 @@ use Illuminate\Support\Facades\Storage;
  * @property array<int, string>|null $campus_types CampusType values accepted (null/empty = every kind).
  * @property array<int, string>|null $campuses Only these campuses (names, null/empty = any campus).
  * @property array<int, string>|null $provinces Only mentees from these provinces (config/regions.php, null/empty = all).
+ * @property array<int, string>|null $destination_countries Countries the study takes place in (config regions.countries, null/empty = any or in Indonesia).
+ * @property DoubleFunding|null $double_funding Whether it may be held with another scholarship (null = the source does not say).
+ * @property bool $disability_lane Has a lane/quota for students with a disability next to the general lane.
  * @property string|null $eligibility_source Who checked the eligibility limits: ai | admin (admin is never overwritten by the AI).
  * @property CarbonImmutable|null $eligibility_checked_at When the eligibility limits were last checked (null = never: matching never calls it "Sangat Cocok").
  * @property CarbonImmutable|null $opening_date
@@ -147,6 +151,9 @@ use Illuminate\Support\Facades\Storage;
     'campus_types',
     'campuses',
     'provinces',
+    'destination_countries',
+    'double_funding',
+    'disability_lane',
     'eligibility_source',
     'eligibility_checked_at',
     'opening_date',
@@ -250,7 +257,7 @@ class Scholarship extends Model
 
             // Data beasiswa 2026-12-08: limits the team marks as checked (or edits while marked) are stamped checked
             // now; clearing the mark means "not checked" again, so matching stops calling it "Sangat Cocok".
-            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'minimum_report', 'maximum_age', 'gender', 'sktm_require', 'min_semester', 'max_semester', 'school_grades', 'max_graduate_years', 'language_minimums', 'special_groups'])) {
+            if ($scholarship->eligibility_source === 'admin' && $scholarship->isDirty(['eligibility_source', 'study_fields', 'campus_types', 'campuses', 'provinces', 'minimum_value', 'minimum_report', 'maximum_age', 'gender', 'sktm_require', 'min_semester', 'max_semester', 'school_grades', 'max_graduate_years', 'language_minimums', 'special_groups', 'destination_countries', 'double_funding', 'disability_lane'])) {
                 $scholarship->eligibility_checked_at = CarbonImmutable::now();
             } elseif ($scholarship->eligibility_source === null && $scholarship->isDirty('eligibility_source')) {
                 $scholarship->eligibility_checked_at = null;
@@ -370,6 +377,9 @@ class Scholarship extends Model
             'campus_types' => 'array',
             'campuses' => 'array',
             'provinces' => 'array',
+            'destination_countries' => 'array',
+            'double_funding' => DoubleFunding::class,
+            'disability_lane' => 'boolean',
             'eligibility_checked_at' => 'immutable_datetime',
             'estimated_quota' => 'integer',
             'opening_date' => 'date',
@@ -1339,6 +1349,68 @@ class Scholarship extends Model
         $known = (array) config('regions.provinces', []);
 
         return array_values(array_unique(array_filter($this->provinces ?? [], fn (string $name): bool => in_array($name, $known, true))));
+    }
+
+    /**
+     * Countries the study takes place in (permintaan Farhan 2026-12-11), empty = any country or not abroad.
+     *
+     * @return list<string>
+     */
+    public function destinationCountries(): array
+    {
+        return self::knownCountries($this->destination_countries);
+    }
+
+    /**
+     * Keep only the countries of config regions.countries, without duplicates.
+     *
+     * @param  iterable<int, mixed>|null  $values
+     * @return list<string>
+     */
+    public static function knownCountries(?iterable $values): array
+    {
+        $known = (array) config('regions.countries', []);
+        $countries = [];
+
+        foreach ($values ?? [] as $value) {
+            if (is_string($value) && in_array($value, $known, true) && ! in_array($value, $countries, true)) {
+                $countries[] = $value;
+            }
+        }
+
+        return $countries;
+    }
+
+    /**
+     * Whether a student with a disability has a place here: a scholarship only for them, or a lane next to the general one.
+     */
+    public function isForDisability(): bool
+    {
+        return $this->disability_lane || in_array(SpecialGroup::Disabilitas, $this->specialGroups(), true);
+    }
+
+    /**
+     * Narrow a catalog query by the audience filters shared by the Beasiswa list and the calendar (permintaan Farhan
+     * 2026-12-11). JSON lists are matched as text (values are plain ASCII), like the requirement filter.
+     *
+     * @param  Builder<self>  $query
+     * @param  string  $country  Destination country ('' = any).
+     * @param  string  $province  Only scholarships limited to this province ('' = any).
+     * @param  string  $special  'disabilitas' | 'boleh_ganda' | ''.
+     * @return Builder<self>
+     */
+    public static function applyAudienceFilters(Builder $query, string $country, string $province, string $special): Builder
+    {
+        $country = in_array($country, (array) config('regions.countries', []), true) ? $country : '';
+        $province = in_array($province, (array) config('regions.provinces', []), true) ? $province : '';
+
+        return $query
+            ->when($country !== '', fn (Builder $inner) => $inner->whereRaw('cast(destination_countries as char) like ?', ['%"'.$country.'"%']))
+            ->when($province !== '', fn (Builder $inner) => $inner->whereRaw('cast(provinces as char) like ?', ['%"'.$province.'"%']))
+            ->when($special === 'disabilitas', fn (Builder $inner) => $inner->where(fn (Builder $either) => $either
+                ->where('disability_lane', true)
+                ->orWhereRaw('cast(special_groups as char) like ?', ['%"'.SpecialGroup::Disabilitas->value.'"%'])))
+            ->when($special === 'boleh_ganda', fn (Builder $inner) => $inner->where('double_funding', DoubleFunding::Boleh->value));
     }
 
     /**

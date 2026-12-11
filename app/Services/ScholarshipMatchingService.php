@@ -8,6 +8,7 @@ use App\Data\ScholarshipData;
 use App\Data\ScholarshipMatchData;
 use App\Data\UserProfileData;
 use App\Enums\CampusType;
+use App\Enums\DoubleFunding;
 use App\Enums\LocationScope;
 use App\Enums\MatchTier;
 use App\Enums\ScholarshipStatus;
@@ -54,11 +55,25 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
     private const WEIGHT_PROVINCE = 30;
 
     /**
+     * Weight of the destination country (permintaan Farhan 2026-12-11). A preference, not a requirement: another
+     * country only caps the tier at "Cocok".
+     */
+    private const WEIGHT_COUNTRY = 20;
+
+    /**
+     * Weight of the double funding rule, only counted when the mentee answered whether they hold another scholarship.
+     */
+    private const WEIGHT_DOUBLE_FUNDING = 30;
+
+    /**
      * Bonuses applied when the scholarship also fits the mentee's preferences.
      */
     private const BONUS_CLUSTER = 10;
 
     private const BONUS_DESIRED_LEVEL = 5;
+
+    /** A disability lane for a mentee who said they have a disability. */
+    private const BONUS_DISABILITY_LANE = 5;
 
     /**
      * Penalties applied when the registration window is tight or already closed.
@@ -430,12 +445,44 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
         $groups = $scholarship->specialGroups();
 
         if ($groups !== []) {
-            $reasons[] = new MatchReasonData(
-                'Khusus',
-                sprintf('Khusus %s. Pastikan kamu termasuk ya.', implode(' atau ', array_map(fn (SpecialGroup $group): string => $group->label(), $groups))),
-                true,
-                informational: true,
-            );
+            $group_labels = implode(' atau ', array_map(fn (SpecialGroup $group): string => $group->label(), $groups));
+
+            // Permintaan Farhan 2026-12-11: disability is the one group the mentee may answer (optional, sensitive).
+            if (in_array(SpecialGroup::Disabilitas, $groups, true) && $profile_data->has_disability === true) {
+                $groups = [];
+                $reasons[] = new MatchReasonData('Khusus', sprintf('Khusus %s, dan kamu termasuk.', $group_labels), true);
+            } elseif ($groups === [SpecialGroup::Disabilitas] && $profile_data->has_disability === false) {
+                $meets_eligibility = false;
+                $reasons[] = new MatchReasonData('Khusus', 'Beasiswa ini khusus penyandang disabilitas.', false);
+            } else {
+                $reasons[] = new MatchReasonData('Khusus', sprintf('Khusus %s. Pastikan kamu termasuk ya.', $group_labels), true, informational: true);
+            }
+        }
+
+        // Double funding (permintaan Farhan 2026-12-11): only what the source states; the mentee's answer is optional.
+        if ($scholarship->double_funding === DoubleFunding::TidakBoleh) {
+            if ($profile_data->other_scholarship === null) {
+                $reasons[] = new MatchReasonData('Beasiswa lain', 'Tidak boleh sambil menerima beasiswa lain.', true, informational: true);
+            } else {
+                $available += self::WEIGHT_DOUBLE_FUNDING;
+                $single_satisfied = ! $profile_data->other_scholarship;
+
+                if ($single_satisfied) {
+                    $earned += self::WEIGHT_DOUBLE_FUNDING;
+                } else {
+                    $meets_eligibility = false;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Beasiswa lain',
+                    $single_satisfied
+                        ? 'Tidak boleh double funding, dan kamu sedang tidak menerima beasiswa lain.'
+                        : 'Tidak boleh sambil menerima beasiswa lain, sedangkan kamu sedang menerimanya. Cek aturannya di situs resmi.',
+                    $single_satisfied,
+                );
+            }
+        } elseif ($scholarship->double_funding === DoubleFunding::Boleh) {
+            $reasons[] = new MatchReasonData('Beasiswa lain', 'Boleh diterima bersamaan dengan beasiswa lain.', true, informational: true);
         }
 
         // SKTM / KHI letter.
@@ -567,6 +614,35 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
             }
         }
 
+        // Destination country (permintaan Farhan 2026-12-11): a programme in one or a few countries.
+        $countries = $scholarship->destinationCountries();
+        $other_country = false;
+
+        if ($countries !== []) {
+            $country_labels = implode(', ', $countries);
+
+            if ($profile_data->desired_countries === []) {
+                $reasons[] = new MatchReasonData('Negara', sprintf('Kuliahnya di %s.', $country_labels), true, informational: true);
+            } else {
+                $available += self::WEIGHT_COUNTRY;
+                $country_satisfied = array_intersect($countries, $profile_data->desired_countries) !== [];
+
+                if ($country_satisfied) {
+                    $earned += self::WEIGHT_COUNTRY;
+                } else {
+                    $other_country = true;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Negara',
+                    $country_satisfied
+                        ? sprintf('Kuliahnya di %s, sesuai negara tujuanmu.', $country_labels)
+                        : sprintf('Kuliahnya di %s, bukan negara tujuanmu (%s).', $country_labels, implode(', ', $profile_data->desired_countries)),
+                    $country_satisfied,
+                );
+            }
+        }
+
         // Limits nobody checked yet are not proof of a fit: such a scholarship is never called "Sangat Cocok".
         if (! $scholarship->eligibilityChecked()) {
             $needs_check = true;
@@ -584,6 +660,11 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
                 true,
                 informational: true,
             );
+        }
+
+        if ($scholarship->disability_lane && $profile_data->has_disability === true) {
+            $bonus += self::BONUS_DISABILITY_LANE;
+            $reasons[] = new MatchReasonData('Disabilitas', 'Ada jalur atau kuota khusus penyandang disabilitas.', true, informational: true);
         }
 
         if ($scholarship->level === $profile_data->desired_level) {
@@ -647,7 +728,7 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
 
         $tier = match (true) {
             ! $meets_eligibility => MatchTier::Low,
-            $deadline_urgent, $needs_check, $gender_unknown, $language_short, $groups !== [] => MatchTier::Good,
+            $deadline_urgent, $needs_check, $gender_unknown, $language_short, $groups !== [], $other_country => MatchTier::Good,
             default => MatchTier::VeryGood,
         };
 

@@ -187,7 +187,7 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
      * "Pilihanku only". Same rules as Scholarships\Index::query().
      *
      * @param  Builder<Scholarship>  $query
-     * @param  array{search?: string, level?: string, scope?: string, funding?: string, location?: string, semester?: int|null, lacking?: list<string>, mine?: bool}  $filters
+     * @param  array{search?: string, level?: string, scope?: string, funding?: string, location?: string, country?: string, province?: string, special?: string, semester?: int|null, lacking?: list<string>, mine?: bool}  $filters
      * @param  array<int, mixed>  $mine  Ids of the mentee's own scholarships.
      * @return Builder<Scholarship>
      */
@@ -210,6 +210,7 @@ class ScholarshipCalendarService implements ScholarshipCalendarServiceInterface
             ->when($scope !== '', fn (Builder $query) => $query->where('scope', $scope))
             ->when($funding !== '', fn (Builder $query) => $query->where('funding_type', $funding))
             ->when($location !== '', fn (Builder $query) => $query->where('location', $location))
+            ->tap(fn (Builder $query) => Scholarship::applyAudienceFilters($query, (string) ($filters['country'] ?? ''), (string) ($filters['province'] ?? ''), (string) ($filters['special'] ?? '')))
             ->when($semester !== null, fn (Builder $query) => $query
                 ->where(fn (Builder $inner) => $inner->whereNull('min_semester')->orWhere('min_semester', '<=', $semester))
                 ->where(fn (Builder $inner) => $inner->whereNull('max_semester')->orWhere('max_semester', '>=', $semester)))

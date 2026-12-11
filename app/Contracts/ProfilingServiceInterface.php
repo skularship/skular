@@ -47,7 +47,9 @@ interface ProfilingServiceInterface
      *
      * Also carries the average report grade of the "Nilai" step (keputusan Farhan 2026-12-08).
      *
-     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null}
+     * And the optional gender, disability, other-scholarship and destination-country answers.
+     *
+     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null, has_disability: bool|null, other_scholarship: bool|null, desired_countries: list<string>}
      */
     public function studyFieldParts(User $user): array;
 }

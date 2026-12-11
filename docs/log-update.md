@@ -27,6 +27,12 @@ dengan goal Skular**.
 
 ---
 
+## V2.31.0 (2026-12-11)
+- [Insting Farhan] Negara tujuan, double funding, dan disabilitas: profiling kini bertanya (semua opsional) negara tujuan saat memilih luar negeri (maks 5), "sedang menerima beasiswa lain?" di langkah SKTM, dan "penyandang disabilitas?" di layar usia. Pencocokan memakai ketiganya: negara lain = maksimal *Cocok*, beasiswa yang melarang double funding = *Kurang Cocok* bagi yang sedang menerima beasiswa lain, beasiswa khusus disabilitas cocok penuh bagi yang menjawab ya (dan *Kurang Cocok* bagi yang menjawab tidak), jalur afirmasi disabilitas ditunjukkan. Halaman Beasiswa dan kalender punya filter *Negara tujuan*, *Beasiswa daerah* (khusus warga provinsi), dan *Khusus* (Untuk disabilitas, Boleh double funding); detail beasiswa menampilkan negara, provinsi, aturan double funding, dan jalur disabilitas. Admin mengisinya di form Beasiswa. Data kurasi terisi: 67 program dengan negara tujuan, 20 yang tertulis tidak boleh double funding, 7 dengan jalur disabilitas (LPDP, BU, ADik, Jakarta Unggul S2); hanya dari sumber yang tertulis, nama persis untuk aturan. Kebijakan Privasi 1.15 (persetujuan ulang)
+  - Goal/Value: jalur utama (rekomendasi lebih tepat) + moat data
+  - Lolos tes ChatGPT? Ya: pencocokan memakai data beasiswa yang sudah dicek tim + profil mentee, bukan jawaban umum
+  - Ukur dengan: rating "Seberapa cocok sama dirimu?" di rekomendasi luar negeri, pemakaian filter Negara/Khusus
+
 ## V2.30.11 (2026-12-11)
 - [Insting Farhan] Serah terima Database Beasiswa: log `docs/database-beasiswa-handoff.md` (Tugas 1 dan 2, yang berhasil, bottleneck, sisa 176 baris + saran admin, resep lanjut, pengetahuan per sumber) dan alat riset di `database/data/scholarships/tools/` agar sesi berikutnya bisa melanjutkan
   - Goal/Value: moat data

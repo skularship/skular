@@ -6,6 +6,7 @@ use App\Contracts\ScholarshipImageServiceInterface;
 use App\Contracts\ScholarshipLogoServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\CampusType;
+use App\Enums\DoubleFunding;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\Gender;
@@ -308,6 +309,21 @@ class ScholarshipForm
                                                     ->options(array_combine((array) config('regions.provinces'), (array) config('regions.provinces')))
                                                     ->searchable()
                                                     ->helperText('Untuk beasiswa pemda. Kosongkan bila terbuka untuk semua provinsi.'),
+                                                // Permintaan Farhan 2026-12-11: destination country, double funding, disability lane.
+                                                Select::make('destination_countries')
+                                                    ->label('Negara tujuan kuliah')
+                                                    ->multiple()
+                                                    ->options(array_combine((array) config('regions.countries'), (array) config('regions.countries')))
+                                                    ->searchable()
+                                                    ->helperText('Hanya bila programnya di negara tertentu. Kosongkan untuk dalam negeri atau banyak negara (mis. LPDP).'),
+                                                Select::make('double_funding')
+                                                    ->label('Double funding')
+                                                    ->options(DoubleFunding::options())
+                                                    ->placeholder('Sumber tidak menyebut')
+                                                    ->helperText('Isi hanya bila tertulis di sumber resmi.'),
+                                                Toggle::make('disability_lane')
+                                                    ->label('Ada jalur/kuota disabilitas')
+                                                    ->helperText('Jalur afirmasi di samping jalur umum. Bila KHUSUS disabilitas, centang di "Khusus kelompok".'),
                                                 // Revisi 2026-12-10: school grade / graduates, language minimums, exclusive groups.
                                                 CheckboxList::make('school_grades')
                                                     ->label('Hanya untuk kelas (belum lulus)')

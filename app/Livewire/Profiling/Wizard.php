@@ -161,6 +161,13 @@ class Wizard extends Component
         $payload['gender'] = $this->normaliseValue('gender', $answers['gender'] ?? null);
         // Revisi 2026-12-10: optional language score (kept by the service only when it names a known test).
         $payload['language_score'] = $this->normaliseValue('language_score', $answers['language_score'] ?? null);
+        // Permintaan Farhan 2026-12-11: optional other scholarship (SKTM step), disability (age step) and destination
+        // countries (location step, abroad only).
+        $payload['other_scholarship'] = $this->normaliseValue('other_scholarship', $answers['other_scholarship'] ?? null);
+        $payload['has_disability'] = $this->normaliseValue('has_disability', $answers['has_disability'] ?? null);
+        $payload['desired_countries'] = is_array($answers['desired_countries'] ?? null)
+            ? array_values(array_filter($answers['desired_countries'], 'is_string'))
+            : [];
 
         $validator = $this->withScoreCheck(
             Validator::make($payload, $this->profilingRules(), [], $this->profilingAttributes()),
@@ -315,6 +322,17 @@ class Wizard extends Component
     }
 
     /**
+     * Destination countries abroad (permintaan Farhan 2026-12-11), optional, at most five.
+     *
+     * @return list<string>
+     */
+    #[Computed]
+    public function countryOptions(): array
+    {
+        return array_values((array) config('regions.countries', []));
+    }
+
+    /**
      * Indonesian provinces for the domicile answer.
      *
      * @return list<string>
@@ -343,6 +361,13 @@ class Wizard extends Component
                 default => $value === null || $value === '' ? null : (string) $value,
             };
         }
+
+        foreach (['other_scholarship', 'has_disability'] as $part) {
+            $value = $this->answers[$part] ?? null;
+            $answers[$part] = $value === true ? '1' : ($value === false ? '0' : null);
+        }
+
+        $answers['desired_countries'] = array_values((array) ($this->answers['desired_countries'] ?? []));
 
         foreach (['semester', 'school_grade', 'graduation_year', 'language_score'] as $part) {
             $value = $this->answers[$part] ?? null;
@@ -449,7 +474,9 @@ class Wizard extends Component
             $step = explode('.', (string) $key)[0];
             $step = in_array($step, self::STUDY_FIELD_PARTS, true) ? 'study_field' : $step;
             $step = in_array($step, self::SCORE_PARTS, true) ? 'gpa' : $step;
-            $step = $step === 'gender' ? 'age' : $step;
+            $step = in_array($step, ['gender', 'has_disability'], true) ? 'age' : $step;
+            $step = $step === 'other_scholarship' ? 'has_sktm' : $step;
+            $step = $step === 'desired_countries' ? 'desired_location' : $step;
             $step = $step === 'semester' ? 'level' : $step;
             $index = array_search($step, $steps, true);
 
@@ -466,7 +493,7 @@ class Wizard extends Component
      */
     private function normaliseValue(string $step, mixed $value): mixed
     {
-        if ($step === 'has_sktm') {
+        if (in_array($step, ['has_sktm', 'other_scholarship', 'has_disability'], true)) {
             return match (true) {
                 $value === true, $value === '1', $value === 1 => true,
                 $value === false, $value === '0', $value === 0 => false,

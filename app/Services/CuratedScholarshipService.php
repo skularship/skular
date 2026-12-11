@@ -7,6 +7,7 @@ use App\Contracts\ScholarshipDuplicateServiceInterface;
 use App\Contracts\ScholarshipQualityServiceInterface;
 use App\Contracts\ScholarshipResearchServiceInterface;
 use App\Enums\CampusType;
+use App\Enums\DoubleFunding;
 use App\Enums\EducationLevel;
 use App\Enums\FundingType;
 use App\Enums\Gender;
@@ -24,6 +25,7 @@ use App\Support\LanguageScore;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 
 /**
@@ -48,14 +50,21 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
         'scope',
         // Gelombang 2 (2026-12-10): field, campus kind, partner campuses, provinces and the official page.
         'study_fields', 'campus_types', 'campuses', 'provinces', 'link',
+        // Permintaan Farhan 2026-12-11: destination country, double funding rule, disability lane.
+        'destination_countries', 'double_funding', 'disability_lane',
     ];
+
+    /**
+     * Columns added after the first curated migrations (2026-12-11), written only once they exist.
+     */
+    private const LATE_COLUMNS = ['destination_countries', 'double_funding', 'disability_lane'];
 
     /**
      * Fields that make the eligibility "checked by the team" when an entry sets them.
      */
     private const ELIGIBILITY_FIELDS = [
         'min_semester', 'max_semester', 'minimum_value', 'minimum_report', 'maximum_age', 'sktm_require',
-        'study_fields', 'campus_types', 'campuses', 'provinces',
+        'study_fields', 'campus_types', 'campuses', 'provinces', 'double_funding',
     ];
 
     /**
@@ -303,8 +312,19 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
                 'campuses' => array_values(array_filter(array_map(fn (mixed $name): string => is_string($name) ? trim($name) : '', is_array($value) ? $value : []))) ?: null,
                 'provinces' => array_values(array_intersect(is_array($value) ? $value : [], (array) config('regions.provinces', []))) ?: null,
                 'link' => $this->url($value),
+                'destination_countries' => Scholarship::knownCountries(is_array($value) ? $value : []) ?: null,
+                'double_funding' => $value === null ? null : DoubleFunding::from((string) $value),
+                'disability_lane' => $value === true,
                 default => $value,
             };
+        }
+
+        // An older data migration may run before the columns of permintaan Farhan 2026-12-11 exist (fresh server or a
+        // deploy that catches up): those fields wait for the migration that fills them.
+        foreach (self::LATE_COLUMNS as $column) {
+            if (array_key_exists($column, $updates) && ! $this->hasColumn($column)) {
+                unset($updates[$column]);
+            }
         }
 
         if (array_intersect(array_keys($fields), self::ELIGIBILITY_FIELDS) !== []) {
@@ -803,5 +823,15 @@ class CuratedScholarshipService implements CuratedScholarshipServiceInterface
     private function text(mixed $value): ?string
     {
         return is_string($value) && trim($value) !== '' ? trim($value) : null;
+    }
+
+    /**
+     * Whether the scholarships table has the column yet (asked once per request).
+     */
+    private function hasColumn(string $column): bool
+    {
+        $columns = once(fn (): array => Schema::getColumnListing('scholarships'));
+
+        return in_array($column, $columns, true);
     }
 }

@@ -103,6 +103,9 @@
                             [__('Tujuan studi'), $profile->desired_location?->label(), 'desired_location'],
                             [__('Kampus & jurusan'), collect([$profile->campus_name, $profile->major])->filter()->implode(' · ') ?: $profile->study_field?->getLabel(), 'study_field'],
                             [__('SKTM / KIS'), $profile->has_sktm === null ? null : ($profile->has_sktm ? __('Punya') : __('Belum ada')), 'has_sktm'],
+                            [__('Negara tujuan'), $profile->desired_location === \App\Enums\LocationScope::LuarNegeri ? implode(', ', \App\Models\Scholarship::knownCountries($profile->desired_countries)) : null, 'desired_location'],
+                            [__('Beasiswa lain'), $profile->other_scholarship === null ? null : ($profile->other_scholarship ? __('Sedang menerima') : __('Tidak ada')), 'has_sktm'],
+                            [__('Disabilitas'), $profile->has_disability === null ? null : ($profile->has_disability ? __('Ya') : __('Tidak')), 'age'],
                             [__('Nomor telepon'), $profile->phone, 'phone'],
                         ] as [$label, $value, $step_key])
                             @if (filled($value))
@@ -403,6 +406,22 @@
                         return;
                     }
 
+                    {{-- Permintaan Farhan 2026-12-11: the optional follow-up on the same step (other scholarship, destination
+                         countries abroad) comes into view instead of skipping ahead. --}}
+                    const follow_id = this.currentKey === 'has_sktm' && this.isEmpty(this.answers.other_scholarship)
+                        ? 'input-other-scholarship'
+                        : (this.currentKey === 'desired_location' && this.answers.desired_location === 'luar_negeri' ? 'input-desired-countries' : null);
+
+                    if (follow_id) {
+                        this.$nextTick(() => {
+                            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                            document.getElementById(follow_id)?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+                        });
+
+                        return;
+                    }
+
                     const from = this.step;
 
                     clearTimeout(this.advanceTimer);
@@ -486,6 +505,16 @@
                     ['campus_type', 'campus_name', 'major', 'province', 'gender'].forEach((part) => {
                         data[part] = this.answers[part] || null;
                     });
+
+                    ['other_scholarship', 'has_disability'].forEach((part) => {
+                        const value = this.answers[part];
+
+                        data[part] = value === '1' || value === true ? true : ((value === '0' || value === false) ? false : null);
+                    });
+
+                    data.desired_countries = this.answers.desired_location === 'luar_negeri' && Array.isArray(this.answers.desired_countries)
+                        ? this.answers.desired_countries
+                        : [];
 
                     const sktm = this.answers.has_sktm;
 
@@ -845,6 +874,24 @@
                         <span class="text-xs text-zinc-500">{{ __('opsional') }}</span>
                     </div>
 
+                    {{-- Permintaan Farhan 2026-12-11: optional and sensitive, only to show disability lanes (tap again to clear). --}}
+                    <div class="mt-3 flex flex-wrap items-center justify-center gap-2" role="radiogroup" aria-label="{{ __('Penyandang disabilitas (opsional)') }}" data-test="input-disability">
+                        <span class="font-display text-sm font-bold text-zinc-600">{{ __('Penyandang disabilitas?') }}</span>
+                        @foreach (['1' => __('Ya'), '0' => __('Tidak')] as $value => $label)
+                            <button
+                                type="button"
+                                role="radio"
+                                x-on:click="answers.has_disability = answers.has_disability === @js($value) ? null : @js($value)"
+                                x-bind:aria-checked="answers.has_disability === @js($value) ? 'true' : 'false'"
+                                x-bind:class="answers.has_disability === @js($value) ? 'border-brand-teal bg-brand-teal-soft text-brand-teal-deep' : 'border-brand-line bg-white text-brand-ink'"
+                                class="rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition"
+                                data-sfx="select"
+                                data-test="option-disability-{{ $value }}"
+                            >{{ $label }}</button>
+                        @endforeach
+                        <x-ui.hint>{{ __('Opsional. Hanya dipakai untuk menampilkan beasiswa dan jalur khusus disabilitas, tidak dibagikan ke siapa pun. Bisa kamu hapus kapan saja.') }}</x-ui.hint>
+                    </div>
+
                     <p id="error-age" class="{{ $errorClass }} justify-center" role="alert" x-show="hasError('age')" x-cloak>
                         <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
                         <span x-text="fieldErrors.age"></span>
@@ -989,6 +1036,24 @@
                         />
                     </div>
 
+                    {{-- Permintaan Farhan 2026-12-11: optional, for scholarships that forbid double funding (tap again to clear). --}}
+                    <div id="input-other-scholarship" class="mt-4 flex flex-wrap items-center gap-2" role="radiogroup" aria-label="{{ __('Sedang menerima beasiswa lain (opsional)') }}" data-test="input-other-scholarship">
+                        <span class="font-display text-sm font-bold text-zinc-600">{{ __('Sekarang lagi menerima beasiswa lain?') }}</span>
+                        @foreach (['1' => __('Ya'), '0' => __('Tidak')] as $value => $label)
+                            <button
+                                type="button"
+                                role="radio"
+                                x-on:click="answers.other_scholarship = answers.other_scholarship === @js($value) ? null : @js($value)"
+                                x-bind:aria-checked="answers.other_scholarship === @js($value) ? 'true' : 'false'"
+                                x-bind:class="answers.other_scholarship === @js($value) ? 'border-brand-teal bg-brand-teal-soft text-brand-teal-deep' : 'border-brand-line bg-white text-brand-ink'"
+                                class="rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-bold transition"
+                                data-sfx="select"
+                                data-test="option-other-scholarship-{{ $value }}"
+                            >{{ $label }}</button>
+                        @endforeach
+                        <x-ui.hint>{{ __('Opsional. Ada beasiswa yang tidak boleh diterima bersamaan dengan beasiswa lain (double funding).') }}</x-ui.hint>
+                    </div>
+
                     <p id="error-has_sktm" class="{{ $errorClass }}" role="alert" x-show="hasError('has_sktm')" x-cloak>
                         <x-icons.app-icon name="exclamation-circle" class="mt-0.5 size-4 shrink-0" />
                         <span x-text="fieldErrors.has_sktm"></span>
@@ -1042,6 +1107,30 @@
                                 data-test="option-desired-location-{{ $value }}"
                             />
                         @endforeach
+                    </div>
+
+                    {{-- Permintaan Farhan 2026-12-11: optional destination countries, at most five; none = belum tahu. --}}
+                    <div id="input-desired-countries" class="mt-4" x-show="answers.desired_location === 'luar_negeri'" x-cloak data-test="input-desired-countries">
+                        <p class="font-display text-sm font-bold text-zinc-600">{{ __('Negara tujuanmu?') }} <span class="text-xs font-normal text-zinc-500">{{ __('opsional, maks. 5, kosongkan kalau belum tahu') }}</span></p>
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                            @foreach ($this->countryOptions as $country)
+                                <button
+                                    type="button"
+                                    role="checkbox"
+                                    x-on:click="
+                                        const list = Array.isArray(answers.desired_countries) ? [...answers.desired_countries] : [];
+                                        const at = list.indexOf(@js($country));
+                                        if (at >= 0) { list.splice(at, 1); } else if (list.length < 5) { list.push(@js($country)); }
+                                        answers.desired_countries = list;
+                                    "
+                                    x-bind:aria-checked="(answers.desired_countries || []).includes(@js($country)) ? 'true' : 'false'"
+                                    x-bind:class="(answers.desired_countries || []).includes(@js($country)) ? 'border-brand-teal bg-brand-teal-soft text-brand-teal-deep' : 'border-brand-line bg-white text-brand-ink'"
+                                    class="rounded-full border-2 px-3 py-1 font-display text-[0.8125rem] font-bold transition"
+                                    data-sfx="select"
+                                    data-test="option-country-{{ \Illuminate\Support\Str::slug($country) }}"
+                                >{{ $country }}</button>
+                            @endforeach
+                        </div>
                     </div>
 
                     <p id="error-desired_location" class="{{ $errorClass }}" role="alert" x-show="hasError('desired_location')" x-cloak>

@@ -59,8 +59,10 @@ return [
             // stored per account.
             // 1.14 (2026-12-10): leaderboards show first name + initial (can be hidden in Pengaturan); referral
             // commissions and payout requests (destination, account name and number).
-            'version' => '1.14',
-            'effective_at' => '2026-12-10',
+            // 1.15 (2026-12-11): optional destination countries, other scholarship (double funding) and disability
+            // status in profiling, used only for matching.
+            'version' => '1.15',
+            'effective_at' => '2026-12-11',
         ],
         'terms' => [
             // 1.1 (2026-12-06): the scholarship cap now follows the plan (Gratis 2, Pro 7).

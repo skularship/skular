@@ -3,6 +3,10 @@
 /**
  * Indonesian provinces (data beasiswa 2026-12-08): the mentee's domicile (`users.province`) and the provinces a
  * regional scholarship is limited to (`scholarships.provinces`, empty = every province). Names are stored as-is.
+ *
+ * `countries` (permintaan Farhan 2026-12-11): study destinations abroad, for `scholarships.destination_countries`
+ * (empty = any country, e.g. LPDP or Erasmus Mundus) and the mentee's optional `users.desired_countries`. Plain ASCII
+ * names on purpose: the catalog filter matches them as text inside the stored JSON list.
  */
 return [
     'provinces' => [
@@ -44,5 +48,49 @@ return [
         'Papua Tengah',
         'Papua Pegunungan',
         'Papua Selatan',
+    ],
+    'countries' => [
+        'Amerika Serikat',
+        'Arab Saudi',
+        'Australia',
+        'Austria',
+        'Belanda',
+        'Belgia',
+        'Brunei Darussalam',
+        'Ceko',
+        'Denmark',
+        'Filipina',
+        'Finlandia',
+        'Hong Kong',
+        'Hungaria',
+        'India',
+        'Inggris',
+        'Irlandia',
+        'Italia',
+        'Jepang',
+        'Jerman',
+        'Kanada',
+        'Korea Selatan',
+        'Latvia',
+        'Malaysia',
+        'Maroko',
+        'Mesir',
+        'Norwegia',
+        'Polandia',
+        'Portugal',
+        'Prancis',
+        'Qatar',
+        'Rusia',
+        'Selandia Baru',
+        'Singapura',
+        'Spanyol',
+        'Swedia',
+        'Swiss',
+        'Taiwan',
+        'Thailand',
+        'Tiongkok',
+        'Turki',
+        'Uni Emirat Arab',
+        'Yordania',
     ],
 ];

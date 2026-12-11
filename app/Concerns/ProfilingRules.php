@@ -51,6 +51,11 @@ trait ProfilingRules
             'gpa' => ['nullable', 'numeric', 'min:0', 'max:4'],
             'report_average' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'has_sktm' => ['required', 'boolean'],
+            // Permintaan Farhan 2026-12-11: optional extras for double funding, disability lanes and destination countries.
+            'other_scholarship' => ['nullable', 'boolean'],
+            'has_disability' => ['nullable', 'boolean'],
+            'desired_countries' => ['nullable', 'array', 'max:5'],
+            'desired_countries.*' => ['string', Rule::in((array) config('regions.countries', []))],
             'desired_level' => ['required', Rule::enum(EducationLevel::class)],
             'desired_location' => [
                 'required',
@@ -82,7 +87,15 @@ trait ProfilingRules
         }
 
         if ($step === 'age') {
-            return array_intersect_key($rules, array_flip(['age', 'gender']));
+            return array_intersect_key($rules, array_flip(['age', 'gender', 'has_disability']));
+        }
+
+        if ($step === 'has_sktm') {
+            return array_intersect_key($rules, array_flip(['has_sktm', 'other_scholarship']));
+        }
+
+        if ($step === 'desired_location') {
+            return array_intersect_key($rules, array_flip(['desired_location', 'desired_countries', 'desired_countries.*']));
         }
 
         if ($step === 'gpa') {
@@ -143,6 +156,10 @@ trait ProfilingRules
             'level' => 'jenjang pendidikan',
             'age' => 'usia',
             'gender' => 'jenis kelamin',
+            'has_disability' => 'status disabilitas',
+            'other_scholarship' => 'beasiswa lain',
+            'desired_countries' => 'negara tujuan',
+            'desired_countries.*' => 'negara tujuan',
             'gpa' => 'IPK',
             'report_average' => 'rata-rata nilai rapor',
             'has_sktm' => 'status SKTM/KHI',

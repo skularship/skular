@@ -36,7 +36,8 @@
                     "cv"
                 ],
                 "usual_open_month": 2,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "total_min": 6120000,
@@ -188,7 +189,8 @@
                     "wawancara"
                 ],
                 "usual_open_month": 3,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "maksimal 4 semester",
@@ -710,7 +712,8 @@
                     "wawancara"
                 ],
                 "usual_open_month": 8,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "total_min": 18000000,
@@ -1048,7 +1051,8 @@
                     "rekomendasi"
                 ],
                 "usual_open_month": 8,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "disability_lane": true
             },
             "funding": {
                 "basis": "sampai 8 semester",
@@ -1543,7 +1547,8 @@
                     "Peluang magang"
                 ],
                 "usual_open_month": 6,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "year": 2026,
@@ -2534,7 +2539,8 @@
                     "Skema RPL (pengalaman mengajar diakui)"
                 ],
                 "usual_open_month": 8,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "total_min": 12000000,
@@ -2617,7 +2623,8 @@
                     "Rp3,5 juta per semester (tunai)"
                 ],
                 "usual_open_month": 5,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "per semester",
@@ -2846,7 +2853,10 @@
                     "Asuransi kesehatan"
                 ],
                 "usual_open_month": 11,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Hungaria"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi",
@@ -3019,7 +3029,8 @@
                     "sktm"
                 ],
                 "usual_open_month": 11,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "year": 2027,
@@ -3128,7 +3139,10 @@
                     "portofolio"
                 ],
                 "usual_open_month": 11,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Rusia"
+                ]
             },
             "funding": {
                 "year": 2026,
@@ -3296,7 +3310,10 @@
                     "Akomodasi S$3.000 per tahun",
                     "Laptop S$1.750 sekali"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Singapura"
+                ]
             },
             "funding": {
                 "total_min": 110000000,
@@ -3488,7 +3505,10 @@
                     "wawancara"
                 ],
                 "usual_open_month": 1,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Turki"
+                ]
             },
             "funding": {
                 "basis": "selama studi",
@@ -4057,7 +4077,10 @@
                     "Bisa ditambah tunjangan biaya hidup",
                     "Diberikan kampus untuk mahasiswa full degree non-EU"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Denmark"
+                ]
             },
             "funding": {
                 "basis": "ditentukan kampus",
@@ -4217,7 +4240,10 @@
                     "Asuransi kesehatan",
                     "Stipend RMB 2.500 per bulan (S1)"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Tiongkok"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi",
@@ -4441,7 +4467,11 @@
                     "ielts": 6.5,
                     "duolingo": 125
                 },
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Amerika Serikat"
+                ],
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "per tahun selama studi",
@@ -4707,7 +4737,11 @@
                     "ielts": 7.0,
                     "duolingo": 135
                 },
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Amerika Serikat"
+                ],
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "per tahun selama studi",
@@ -4987,7 +5021,8 @@
                     "ielts": 6.0,
                     "duolingo": 105
                 },
-                "usual_open_month": 1
+                "usual_open_month": 1,
+                "disability_lane": true
             },
             "funding": {
                 "basis": "selama studi, maks 24 bulan",
@@ -5281,7 +5316,8 @@
                     "ielts": 6.0,
                     "duolingo": 110
                 },
-                "usual_open_month": 1
+                "usual_open_month": 1,
+                "disability_lane": true
             },
             "funding": {
                 "basis": "selama studi, maks 48 bulan",
@@ -5572,7 +5608,10 @@
                     "toefl_ibt": 80
                 },
                 "usual_open_month": 2,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Australia"
+                ]
             },
             "funding": {
                 "basis": "selama studi",
@@ -5860,7 +5899,10 @@
                     "toefl_ibt": 80
                 },
                 "usual_open_month": 2,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Australia"
+                ]
             },
             "funding": {
                 "basis": "selama studi",
@@ -6146,7 +6188,10 @@
                     "rekomendasi"
                 ],
                 "usual_open_month": 2,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Korea Selatan"
+                ]
             },
             "funding": {
                 "basis": "per tahun selama program",
@@ -6428,7 +6473,10 @@
                     "rekomendasi"
                 ],
                 "usual_open_month": 2,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Korea Selatan"
+                ]
             },
             "funding": {
                 "basis": "per tahun selama program",
@@ -6897,7 +6945,8 @@
                     "Universitas Syiah Kuala",
                     "Universitas Tadulako",
                     "Universitas Udayana"
-                ]
+                ],
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "per bulan selama periode beasiswa",
@@ -7046,6 +7095,9 @@
                     "sains",
                     "teknologi",
                     "teknik"
+                ],
+                "destination_countries": [
+                    "Korea Selatan"
                 ]
             },
             "funding": {
@@ -7283,7 +7335,10 @@
                     "loa_unconditional"
                 ],
                 "usual_open_month": 8,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Inggris"
+                ]
             },
             "funding": {
                 "basis": "master satu tahun",
@@ -7480,7 +7535,10 @@
                     "Tunjangan bulanan"
                 ],
                 "usual_open_month": 9,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Korea Selatan"
+                ]
             },
             "funding": {
                 "basis": "selama program",
@@ -7716,7 +7774,8 @@
                     "wawancara"
                 ],
                 "usual_open_month": 4,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "selama periode beasiswa",
@@ -7891,7 +7950,10 @@
                     "rekomendasi",
                     "cv"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Swedia"
+                ]
             },
             "funding": {
                 "basis": "selama master 1-2 tahun",
@@ -8219,7 +8281,10 @@
                     "Kegiatan budaya dan jaringan alumni Eiffel"
                 ],
                 "usual_open_month": 10,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Prancis"
+                ]
             },
             "funding": {
                 "basis": "12-36 bulan sesuai tahun masuk master",
@@ -8356,7 +8421,10 @@
                     "Kegiatan budaya dan jaringan alumni Eiffel"
                 ],
                 "usual_open_month": 10,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Prancis"
+                ]
             },
             "funding": {
                 "basis": "12, 18, atau 36 bulan",
@@ -8497,7 +8565,10 @@
                     "rekomendasi"
                 ],
                 "usual_open_month": 8,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Swiss"
+                ]
             },
             "funding": {
                 "basis": "12 bulan, bisa diperpanjang 2x sampai 36 bulan",
@@ -8705,7 +8776,10 @@
                     "proposal"
                 ],
                 "usual_open_month": 4,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Jepang"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi",
@@ -8953,7 +9027,10 @@
                     "€5.000 di tahun pertama studi",
                     "Untuk S1 atau S2 penuh waktu di kampus Belanda peserta"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Belanda"
+                ]
             },
             "funding": {
                 "basis": "sekali, tahun pertama",
@@ -9051,7 +9128,10 @@
                 "language_minimums": {
                     "ielts": 6.0
                 },
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Malaysia"
+                ]
             },
             "funding": {
                 "basis": "selama masa beasiswa",
@@ -9237,7 +9317,10 @@
                 "language_minimums": {
                     "ielts": 6.0
                 },
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Malaysia"
+                ]
             },
             "funding": {
                 "basis": "selama masa beasiswa",
@@ -9924,7 +10007,8 @@
                 ],
                 "requirement_tags": [],
                 "usual_open_month": 2,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "disability_lane": true
             },
             "funding": {
                 "basis": "kuliah S1/D3/D4 di kampus yang ditetapkan",
@@ -10089,7 +10173,10 @@
                     "surat_sehat"
                 ],
                 "usual_open_month": 4,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Jepang"
+                ]
             },
             "funding": {
                 "basis": "S1 di Jepang termasuk 1 tahun persiapan",
@@ -10287,7 +10374,10 @@
                     "rekomendasi"
                 ],
                 "usual_open_month": 9,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Inggris"
+                ]
             },
             "funding": {
                 "basis": "master satu tahun (pro rata)",
@@ -10478,7 +10568,10 @@
                     "proposal"
                 ],
                 "usual_open_month": 9,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Inggris"
+                ]
             },
             "funding": {
                 "basis": "PhD sampai 4 tahun",
@@ -10692,7 +10785,10 @@
                     "duolingo": 130
                 },
                 "usual_open_month": 4,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Tiongkok"
+                ]
             },
             "funding": {
                 "basis": "master satu tahun di Tsinghua University",
@@ -11070,7 +11166,10 @@
                 "requirement_tags": [
                     "esai"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Belgia"
+                ]
             },
             "funding": {
                 "basis": "seluruh durasi program (12/24/36 bulan)",
@@ -11187,7 +11286,10 @@
                 ],
                 "requirement_tags": [],
                 "usual_open_month": 9,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Hong Kong"
+                ]
             },
             "funding": {
                 "basis": "per tahun, sampai 3 tahun",
@@ -11503,7 +11605,10 @@
                     "esai"
                 ],
                 "usual_open_month": 12,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Taiwan"
+                ]
             },
             "funding": {
                 "basis": "master berbahasa Inggris di kampus Taiwan",
@@ -11713,7 +11818,10 @@
                     "esai"
                 ],
                 "usual_open_month": 12,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Taiwan"
+                ]
             },
             "funding": {
                 "basis": "doktor berbahasa Inggris di kampus Taiwan",
@@ -11914,7 +12022,10 @@
                     "cv"
                 ],
                 "usual_open_month": 6,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Amerika Serikat"
+                ]
             },
             "funding": {
                 "basis": "tiap tahun, sampai 3 tahun studi pascasarjana di Stanford",
@@ -12073,7 +12184,10 @@
                     "cv"
                 ],
                 "usual_open_month": 6,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Amerika Serikat"
+                ]
             },
             "funding": {
                 "basis": "tiap tahun, sampai 3 tahun studi pascasarjana di Stanford",
@@ -12245,7 +12359,10 @@
                     "ielts",
                     "toefl_ibt"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Jerman"
+                ]
             },
             "funding": {
                 "basis": "12-42 bulan, sesuai lama program studi",
@@ -12496,7 +12613,10 @@
                     "cv"
                 ],
                 "usual_open_month": 6,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Jerman"
+                ]
             },
             "funding": {
                 "basis": "doktor di Jerman, awalnya maks 3 tahun, bisa diperpanjang ke 4",
@@ -12760,7 +12880,10 @@
                     "toefl_ibt": 90
                 },
                 "usual_open_month": 3,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Selandia Baru"
+                ]
             },
             "funding": {
                 "basis": "penuh selama studi master (1-2 tahun) di Selandia Baru",
@@ -13024,7 +13147,10 @@
                     "toefl_ibt": 90
                 },
                 "usual_open_month": 3,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Selandia Baru"
+                ]
             },
             "funding": {
                 "basis": "penuh selama studi doktor (3,5 tahun) di Selandia Baru",
@@ -13458,7 +13584,8 @@
                     "wawancara"
                 ],
                 "usual_open_month": 11,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "disability_lane": true
             },
             "funding": {
                 "basis": "S2 dalam negeri, ikatan pengabdian minimal 2 kali masa studi",
@@ -13683,7 +13810,10 @@
                     "ielts": 7.0
                 },
                 "usual_open_month": 9,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Tiongkok"
+                ]
             },
             "funding": {
                 "basis": "master China Studies 2 tahun di Peking University",
@@ -13928,7 +14058,10 @@
                     "loa_conditional"
                 ],
                 "usual_open_month": 2,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Inggris"
+                ]
             },
             "funding": {
                 "basis": "pascasarjana penuh waktu di Oxford/Cambridge, sampai 4 tahun",
@@ -14088,7 +14221,10 @@
                     "surat_sehat"
                 ],
                 "usual_open_month": 10,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Tiongkok"
+                ]
             },
             "funding": {
                 "basis": "beasiswa penuh selama studi S2",
@@ -14297,7 +14433,10 @@
                     "surat_sehat"
                 ],
                 "usual_open_month": 10,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Tiongkok"
+                ]
             },
             "funding": {
                 "basis": "beasiswa penuh selama studi S3",
@@ -14514,7 +14653,10 @@
                     "seni_desain"
                 ],
                 "usual_open_month": 1,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Turki"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi S2",
@@ -14742,7 +14884,10 @@
                     "seni_desain"
                 ],
                 "usual_open_month": 1,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Turki"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi S3",
@@ -14960,7 +15105,10 @@
                     "surat_sehat"
                 ],
                 "usual_open_month": 11,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Hungaria"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi S2",
@@ -15173,7 +15321,10 @@
                     "rekomendasi"
                 ],
                 "usual_open_month": 11,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Hungaria"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi S3",
@@ -15417,7 +15568,8 @@
                     "sktm"
                 ],
                 "usual_open_month": 2,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "per bulan, S1/D4 semester 2-6, D3 semester 2-4",
@@ -15615,7 +15767,8 @@
                     "loa_unconditional"
                 ],
                 "usual_open_month": 8,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "disability_lane": true
             },
             "funding": {
                 "basis": "Magister, maksimal 4 semester",
@@ -15869,7 +16022,8 @@
                     "proposal"
                 ],
                 "usual_open_month": 8,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "disability_lane": true
             },
             "funding": {
                 "basis": "Doktor, maksimal 6 semester",
@@ -16309,7 +16463,10 @@
                     "wawancara",
                     "surat_sehat"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Taiwan"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi (S1 4 th, S2 2 th, S3 4 th)",
@@ -16865,7 +17022,10 @@
                     "duolingo": 115
                 },
                 "usual_open_month": 5,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Amerika Serikat"
+                ]
             },
             "funding": {
                 "basis": "program non-gelar 10 bulan (Agustus-Juni)",
@@ -17026,7 +17186,10 @@
                     "loa_conditional"
                 ],
                 "usual_open_month": 4,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Polandia"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama masa studi S2 (maks 12 bulan/tahun)",
@@ -17198,7 +17361,10 @@
                     "Untuk mahasiswa asing biaya sendiri yang sudah kuliah di Jepang",
                     "Lulusan SMA bisa dapat reservasi lewat nilai EJU"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Jepang"
+                ]
             },
             "funding": {
                 "basis": "per bulan, biasanya April-Maret (atau Oktober-Maret)",
@@ -17831,7 +17997,10 @@
                 ],
                 "usual_open_month": 7,
                 "estimated_quota": 10,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Jepang"
+                ]
             },
             "funding": {
                 "basis": "S1 sampai lulus (maks ¥4,5 juta per tahun)",
@@ -17984,7 +18153,10 @@
                 "study_fields": [
                     "ekonomi_bisnis"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Jepang"
+                ]
             },
             "funding": {
                 "basis": "S2 di Jepang",
@@ -18150,7 +18322,10 @@
                 "study_fields": [
                     "ekonomi_bisnis"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Jepang"
+                ]
             },
             "funding": {
                 "basis": "S3 di Jepang",
@@ -18493,7 +18668,8 @@
                     "wawancara"
                 ],
                 "usual_open_month": 7,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "bantuan biaya kuliah",
@@ -18609,7 +18785,10 @@
                     "ielts"
                 ],
                 "usual_open_month": 1,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Prancis"
+                ]
             },
             "funding": {
                 "basis": "S2 di Prancis",
@@ -18698,7 +18877,10 @@
                     "loa_unconditional"
                 ],
                 "usual_open_month": 4,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Prancis"
+                ]
             },
             "funding": {
                 "basis": "S3 di Prancis",
@@ -18797,7 +18979,10 @@
                     "toefl_ibt"
                 ],
                 "usual_open_month": 1,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Tiongkok"
+                ]
             },
             "funding": {
                 "basis": "S2/S3 di Tiongkok",
@@ -18881,7 +19066,8 @@
                 "provinces": [
                     "Sulawesi Tengah"
                 ],
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "per semester",
@@ -19201,7 +19387,10 @@
                     "Studi doktor di Austria",
                     "Pendanaan bersama Indonesia-Austria"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Austria"
+                ]
             },
             "funding": {
                 "basis": "studi S3 di Austria",
@@ -19264,7 +19453,10 @@
                     "proposal"
                 ],
                 "usual_open_month": 1,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Tiongkok"
+                ]
             },
             "funding": {
                 "basis": "S2 maks 3 tahun, S3 maks 4 tahun",
@@ -19449,7 +19641,10 @@
                     "proposal"
                 ],
                 "usual_open_month": 1,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Tiongkok"
+                ]
             },
             "funding": {
                 "basis": "S2 maks 3 tahun, S3 maks 4 tahun",
@@ -19853,7 +20048,8 @@
                     "wawancara"
                 ],
                 "usual_open_month": 6,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "S1/D4 maksimal 8 semester",
@@ -20159,7 +20355,8 @@
                 "campuses": [
                     "Politeknik Astra"
                 ],
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "kuliah D3/D4 di Politeknik Astra",
@@ -20388,7 +20585,8 @@
                     "wawancara"
                 ],
                 "usual_open_month": 8,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "1 tahun (Januari-Desember, semester 4 dan 5)",
@@ -20607,7 +20805,10 @@
                 "study_fields": [
                     "ekonomi_bisnis"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Inggris"
+                ]
             },
             "funding": {
                 "basis": "S2 sampai selesai S3 di SOAS",
@@ -20729,7 +20930,10 @@
                     "loa_unconditional"
                 ],
                 "usual_open_month": 5,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Malaysia"
+                ]
             },
             "funding": {
                 "basis": "S2 24-36 bulan",
@@ -21143,7 +21347,10 @@
                 ],
                 "usual_open_month": 2,
                 "scope": "luar_negeri",
-                "min_semester": 3
+                "min_semester": 3,
+                "destination_countries": [
+                    "Latvia"
+                ]
             },
             "funding": {
                 "basis": "per tahun akademik (maks 10 bulan; S3 11 bulan)",
@@ -21265,7 +21472,10 @@
                     "cv"
                 ],
                 "usual_open_month": 2,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Latvia"
+                ]
             },
             "funding": {
                 "basis": "per tahun akademik (maks 10 bulan; S3 11 bulan)",
@@ -21395,7 +21605,10 @@
                     "cv"
                 ],
                 "usual_open_month": 2,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Latvia"
+                ]
             },
             "funding": {
                 "basis": "per tahun akademik (maks 10 bulan; S3 11 bulan)",
@@ -21521,7 +21734,10 @@
                     "surat_sehat"
                 ],
                 "usual_open_month": 11,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Thailand"
+                ]
             },
             "funding": {
                 "basis": "per bulan selama studi (1-2 tahun)",
@@ -21698,7 +21914,8 @@
                     "Bisa berlanjut di semester 7 bagi penerima semester 5"
                 ],
                 "usual_open_month": 9,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "tahun akademik 2026-2027",
@@ -21819,7 +22036,8 @@
                 "provinces": [
                     "Jawa Tengah"
                 ],
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "per semester sampai semester 8",
@@ -22049,7 +22267,8 @@
                 "study_fields": [
                     "teknologi"
                 ],
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "double_funding": "tidak_boleh"
             },
             "funding": {
                 "basis": "sampai lulus S1",
@@ -22162,7 +22381,10 @@
                     "wawancara"
                 ],
                 "usual_open_month": 1,
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Austria"
+                ]
             },
             "funding": {
                 "basis": "per bulan, maks 36 bulan",
@@ -22299,7 +22521,10 @@
                     "teknologi",
                     "teknik"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Korea Selatan"
+                ]
             },
             "funding": {
                 "basis": "4 semester reguler",
@@ -22400,7 +22625,10 @@
                     "teknologi",
                     "teknik"
                 ],
-                "scope": "luar_negeri"
+                "scope": "luar_negeri",
+                "destination_countries": [
+                    "Korea Selatan"
+                ]
             },
             "funding": {
                 "basis": "8 semester reguler",

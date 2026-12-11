@@ -108,3 +108,16 @@ Alur per batch:
 - IPB Kemahasiswaan: info beasiswa mitra per pembukaan (Pembangunan Jaya).
 - Pemkab Jepara: berita resmi `berita.jepara.go.id` dipakai sebagai sumber (Diskominfo).
 - GrabScholar: halaman Next.js; tab kriteria S1 tidak ada di HTML.
+
+## 7. Negara tujuan, double funding, disabilitas (V2.31.0, 2026-12-11)
+
+- Kolom baru di `curated.json` `fields`: `destination_countries` (nama dari `config('regions.countries')`, ASCII,
+  hanya bila program jelas di satu/beberapa negara; kosong untuk LPDP, Erasmus, Garuda LN, ADB, IsDB, SEARCA, CIMB),
+  `double_funding` (`tidak_boleh`/`boleh`, hanya bila sumber menulisnya, mis. berkas "surat pernyataan tidak menerima
+  beasiswa lain"), `disability_lane` (`true` bila ada jalur/kuota afirmasi disabilitas di samping jalur umum; bila
+  KHUSUS disabilitas pakai `special_groups: ["disabilitas"]`).
+- Aturan sebagian (mis. "kecuali KIP Kuliah" di Tanoto, "APBN/APBD lain" di KJMU/ADik, "bukan beasiswa pemerintah
+  Tiongkok lain" di ACYLS) sengaja TIDAK diisi `tidak_boleh` karena pencocokan akan salah menolak; tulis di catatan.
+- Migration `2026_12_30_100100` hanya menulis tiga kolom ini (bukan pasang ulang seluruh entri). Aturan double
+  funding dan jalur disabilitas hanya ke baris bernama persis (`candidates()`), negara juga ke baris yang sama artinya.
+- Saat menambah batch baru: isi tiga kolom ini sekalian bila sumbernya menyebut.
