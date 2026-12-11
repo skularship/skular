@@ -17221,6 +17221,555 @@
                 }
             ],
             "qc": "Hanya untuk mahasiswa biaya sendiri yang sudah di Jepang (atau reservasi lewat EJU); bukan beasiswa penuh. Jadwal mengikuti kampus."
+        },
+        {
+            "slug": "osc-medcom-s2",
+            "names": [
+                "Beasiswa OSC Medcom.id",
+                "Beasiswa OSC S2",
+                "Beasiswa OSC Pascasarjana",
+                "OSC Pascasarjana S2"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Surya Edukasi Bangsa Foundation dan Medcom.id, bersama PTS penyedia beasiswa",
+                "link": "https://osc.medcom.id/beasiswa/universitas-s2",
+                "minimum_value": 3.0,
+                "funding_type": "penuh",
+                "funding_summary": "Bebas uang pangkal 100% + uang semester 4 semester di PTS pilihan (S&K tiap kampus).",
+                "key_benefits": [
+                    "Bebas uang pangkal 100%",
+                    "Beasiswa uang semester selama 4 semester",
+                    "Sertifikat pemenang dan finalis"
+                ],
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "uang pangkal + uang semester 4 semester di PTS mitra",
+                "year": 2025,
+                "items": [
+                    {
+                        "label": "Uang pangkal",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Bebas 100%, sesuai kebijakan kampus pilihan.",
+                        "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang semester",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "Selama 4 semester. Biaya lain ditanggung awardee.",
+                        "source_url": "https://osc.medcom.id/beasiswa/faq",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan pilih kampus + 2 prodi",
+                    "needs": "Lengkapi profil di osc.medcom.id dan bayar pendaftaran Rp150.000. Hanya 1 universitas dan 2 prodi, pilihan tidak bisa diubah.",
+                    "example": null,
+                    "timing": "2025: 21 Agustus - 12 November",
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tryout wajib",
+                    "needs": "Memakai voucher tryout gratis yang sudah termasuk pendaftaran.",
+                    "example": null,
+                    "timing": "2025: 7-8 November",
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Seleksi I: Online Test",
+                    "needs": "Soal pilihan ganda 120 menit, pakai laptop/komputer, kamera aktif.",
+                    "example": null,
+                    "timing": "2025: 15 November",
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi II: Final Test (berkas dan wawancara)",
+                    "needs": "Tanggal ditentukan kampus tujuan. Bila offline, bawa hard copy berkas.",
+                    "example": null,
+                    "timing": "2025: 21 November - 5 Desember",
+                    "source_url": "https://osc.medcom.id/beasiswa/faq",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman pemenang (OSC Awards)",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2025: 19 Desember",
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Form data diri beasiswa OSC S2",
+                    "detail": "Unduh di laman profil kampus tujuan; dikirim saat lolos ke Final Test.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "source_quote": "Form data diri beasiswa OSC S2 (download di laman profil kampus tujuan)"
+                },
+                {
+                    "name": "Pas foto 4x6",
+                    "detail": "Warna latar sesuai tahun lahir.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "source_quote": "Pas foto ukuran 4x6 dengan warna latar belakang sesuai tahun lahir"
+                },
+                {
+                    "name": "Scan ijazah atau SKL",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "source_quote": "Scan Ijazah atau SKL"
+                },
+                {
+                    "name": "Scan transkrip nilai S1",
+                    "detail": "IPK S1 minimal 3.0.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "source_quote": "Scan transkrip nilai S1"
+                },
+                {
+                    "name": "Sertifikat/piagam penghargaan",
+                    "detail": "Akademik dan non akademik, bila ada.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "source_quote": "Scan sertifikat / piagam penghargaan akademik dan non akademik (bila ada)"
+                },
+                {
+                    "name": "Portofolio karya",
+                    "detail": "Karya tulis, foto, desain, dan lain-lain, bila ada.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "source_quote": "Portofolio karya berupa karya tulis / foto / design / dll (bila ada)"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "OSC Medcom: Beasiswa OSC S2",
+                    "url": "https://osc.medcom.id/beasiswa/universitas-s2",
+                    "note": "Syarat, berkas Final Test, kampus 2025, timeline 2025."
+                },
+                {
+                    "label": "OSC Medcom: FAQ",
+                    "url": "https://osc.medcom.id/beasiswa/faq",
+                    "note": "Cakupan 4 semester S2, tahapan Online Test dan Final Test."
+                }
+            ],
+            "qc": "Dicek dari laman resmi OSC S2 (siklus 2025, belum ada siklus S2 2026 di laman): IPK S1 minimal 3.0, tanpa batas usia, biaya daftar Rp150.000, 5 PTS mitra, berkas Final Test, timeline 21 Agt - 19 Des 2025."
+        },
+        {
+            "slug": "ybm-brilian-bright",
+            "names": [
+                "Beasiswa YBM BRI Bright Scholarship",
+                "Bright Scholarship YBM BRILiaN",
+                "Bright Scholarship YBM BRI",
+                "Beasiswa Bright Scholarship",
+                "Bright Scholarship"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "distinct": [
+                "Smart Scholarship"
+            ],
+            "fields": {
+                "institution": "YBM BRILiaN (dulu YBM BRI)",
+                "link": "https://brilianscholarship.id/artikel/1",
+                "funding_type": "penuh",
+                "funding_summary": "Biaya kuliah per semester, uang saku bulanan, asrama, dan pembinaan untuk mahasiswa S1 PTN terpilih.",
+                "key_benefits": [
+                    "Tunjangan biaya semester selama aktif kuliah",
+                    "Uang saku bulanan",
+                    "Tunjangan tempat tinggal asrama"
+                ],
+                "requires_interview": true,
+                "usual_open_month": 7,
+                "scope": "dalam_negeri",
+                "campus_types": [
+                    "negeri"
+                ]
+            },
+            "funding": {
+                "basis": "biaya kuliah + uang saku + asrama selama aktif",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tuition fee",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "Tunjangan biaya semesteran selama aktif menjadi mahasiswa.",
+                        "source_url": "https://brilianscholarship.id/artikel/1",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Living allowance",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Uang saku bulanan.",
+                        "source_url": "https://brilianscholarship.id/artikel/1",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Fasilitas asrama",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Tunjangan tempat tinggal asrama.",
+                        "source_url": "https://brilianscholarship.id/artikel/1",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan unggah berkas",
+                    "needs": "Buat akun di brilianscholarship.id lalu isi pendaftaran.",
+                    "example": null,
+                    "timing": "2026: 13-31 Juli",
+                    "source_url": "https://brilianscholarship.id/detail/1",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Seleksi administrasi",
+                    "needs": "Verifikasi dan validasi berkas.",
+                    "example": null,
+                    "timing": "2026: 14 Juli - 5 Agustus",
+                    "source_url": "https://brilianscholarship.id/detail/1",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Tes Potensi Akademik (TPA)",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 15-16 Agustus",
+                    "source_url": "https://brilianscholarship.id/detail/1",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Psikotes",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 26-27 Agustus",
+                    "source_url": "https://brilianscholarship.id/detail/1",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara psikologi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 4-12 September",
+                    "source_url": "https://brilianscholarship.id/detail/1",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara akhir",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 19-26 September",
+                    "source_url": "https://brilianscholarship.id/detail/1",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman awardee terpilih",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 30 September",
+                    "source_url": "https://brilianscholarship.id/detail/1"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "YBM BRILiaN: Bright Scholarship",
+                    "url": "https://brilianscholarship.id/artikel/1",
+                    "note": "Sasaran mahasiswa S1 PTN terpilih dan benefit."
+                },
+                {
+                    "label": "YBM BRILiaN: Timeline Bright Scholarship",
+                    "url": "https://brilianscholarship.id/detail/1",
+                    "note": "Jadwal 13 Juli - 30 September 2026."
+                }
+            ],
+            "qc": "Dicek dari situs resmi brilianscholarship.id: untuk mahasiswa S1 di PTN terpilih, benefit tuition fee, living allowance, asrama; timeline 2026 dari pendaftaran 13-31 Juli sampai pengumuman 30 September. Besaran rupiah dan daftar berkas tidak tertulis di situs."
+        },
+        {
+            "slug": "baznas-ppm-sarjana",
+            "names": [
+                "Bantuan Dana Pendidikan BAZNAS dan PP Muhammadiyah",
+                "Bantuan Dana Pendidikan BAZNAS & PP Muhammadiyah",
+                "Beasiswa BAZNAS dan PP Muhammadiyah"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "BAZNAS dan PP Muhammadiyah, dikelola Muhammadiyah Scholarship Agency (MSA)",
+                "link": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan dana pendidikan sekali Rp5.000.000, cair 2 kali (50%-50%).",
+                "key_benefits": [
+                    "Bantuan dana pendidikan Rp5.000.000 (sekali)",
+                    "Pembekalan AIK"
+                ],
+                "usual_open_month": 9,
+                "estimated_quota": 200,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "bantuan dana pendidikan satu kali",
+                "year": 2025,
+                "items": [
+                    {
+                        "label": "Bantuan dana pendidikan",
+                        "amount": 5000000,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "IDR",
+                        "note": "Disalurkan 2 kali (50%, 50%) ke rekening penerima.",
+                        "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir pendaftaran",
+                    "needs": "Untuk mahasiswa aktif di PTMA maupun non-PTMA. Panduan dan formulir lewat tautan di laman MSA.",
+                    "example": null,
+                    "timing": "2025: 25 September - 15 Oktober",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Seleksi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2025: 16 Oktober - 14 November",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2025: 15 November",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "MSA: Bantuan Dana Pendidikan BAZNAS & PP Muhammadiyah 2025",
+                    "url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "note": "Sasaran, besaran per jenjang, kuota, timeline 2025."
+                }
+            ],
+            "qc": "Dicek dari laman resmi MSA: S1 Rp5.000.000 sekali untuk 200 mahasiswa, mahasiswa aktif PTMA dan non-PTMA, pendaftaran 25 Sep - 15 Okt 2025 (ditutup). Panduan lewat s.id yang belum terbaca."
+        },
+        {
+            "slug": "baznas-ppm-magister",
+            "names": [
+                "Bantuan Dana Pendidikan BAZNAS dan PP Muhammadiyah",
+                "Bantuan Dana Pendidikan BAZNAS & PP Muhammadiyah",
+                "Beasiswa BAZNAS dan PP Muhammadiyah"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "BAZNAS dan PP Muhammadiyah, dikelola Muhammadiyah Scholarship Agency (MSA)",
+                "link": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan dana pendidikan sekali Rp10.000.000, cair 2 kali (50%-50%).",
+                "key_benefits": [
+                    "Bantuan dana pendidikan Rp10.000.000 (sekali)",
+                    "Pembekalan AIK"
+                ],
+                "usual_open_month": 9,
+                "estimated_quota": 100,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "bantuan dana pendidikan satu kali",
+                "year": 2025,
+                "items": [
+                    {
+                        "label": "Bantuan dana pendidikan",
+                        "amount": 10000000,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "IDR",
+                        "note": "Disalurkan 2 kali (50%, 50%) ke rekening penerima.",
+                        "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir pendaftaran",
+                    "needs": "Untuk mahasiswa aktif di PTMA maupun non-PTMA. Panduan dan formulir lewat tautan di laman MSA.",
+                    "example": null,
+                    "timing": "2025: 25 September - 15 Oktober",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Seleksi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2025: 16 Oktober - 14 November",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2025: 15 November",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "MSA: Bantuan Dana Pendidikan BAZNAS & PP Muhammadiyah 2025",
+                    "url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "note": "Sasaran, besaran per jenjang, kuota, timeline 2025."
+                }
+            ],
+            "qc": "Dicek dari laman resmi MSA: S2 Rp10.000.000 sekali untuk 100 mahasiswa, mahasiswa aktif PTMA dan non-PTMA, pendaftaran 25 Sep - 15 Okt 2025 (ditutup). Panduan lewat s.id yang belum terbaca."
+        },
+        {
+            "slug": "baznas-ppm-doktor",
+            "names": [
+                "Bantuan Dana Pendidikan BAZNAS dan PP Muhammadiyah",
+                "Bantuan Dana Pendidikan BAZNAS & PP Muhammadiyah",
+                "Beasiswa BAZNAS dan PP Muhammadiyah"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "BAZNAS dan PP Muhammadiyah, dikelola Muhammadiyah Scholarship Agency (MSA)",
+                "link": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan dana pendidikan sekali Rp15.000.000, cair 2 kali (50%-50%).",
+                "key_benefits": [
+                    "Bantuan dana pendidikan Rp15.000.000 (sekali)",
+                    "Pembekalan AIK"
+                ],
+                "usual_open_month": 9,
+                "estimated_quota": 200,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "bantuan dana pendidikan satu kali",
+                "year": 2025,
+                "items": [
+                    {
+                        "label": "Bantuan dana pendidikan",
+                        "amount": 15000000,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "IDR",
+                        "note": "Disalurkan 2 kali (50%, 50%) ke rekening penerima.",
+                        "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir pendaftaran",
+                    "needs": "Untuk mahasiswa aktif di PTMA maupun non-PTMA. Panduan dan formulir lewat tautan di laman MSA.",
+                    "example": null,
+                    "timing": "2025: 25 September - 15 Oktober",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Seleksi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2025: 16 Oktober - 14 November",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2025: 15 November",
+                    "source_url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "MSA: Bantuan Dana Pendidikan BAZNAS & PP Muhammadiyah 2025",
+                    "url": "https://scholarship.muhammadiyah.or.id/program/bantuan-dana-pendidikan-baznas-pp-muhammadiyah-2025/",
+                    "note": "Sasaran, besaran per jenjang, kuota, timeline 2025."
+                }
+            ],
+            "qc": "Dicek dari laman resmi MSA: S3 Rp15.000.000 sekali untuk 200 mahasiswa, mahasiswa aktif PTMA dan non-PTMA, pendaftaran 25 Sep - 15 Okt 2025 (ditutup). Panduan lewat s.id yang belum terbaca."
         }
     ]
 }

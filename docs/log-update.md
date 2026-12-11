@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.4 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch D: 5 baris lama lagi berisi data dari sumber resmi: Beasiswa OSC Medcom.id S2 (bebas uang pangkal + uang semester 4 semester di PTS mitra, IPK S1 3,0, 6 berkas Final Test, siklus 2025), YBM BRILiaN Bright Scholarship S1 PTN (biaya kuliah, uang saku, asrama; TPA, psikotes, 2 wawancara; daftar 13-31 Juli 2026), dan Bantuan Dana Pendidikan BAZNAS dan PP Muhammadiyah S1 Rp5 juta, S2 Rp10 juta, S3 Rp15 juta (sekali, siklus 2025). Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.3 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch C: 9 baris lama lagi berisi data dari sumber resmi: Beasiswa Riset BAZNAS D4/S1 Rp4 juta, S2 Rp7 juta, S3 Rp10 juta (daftar 3-11 November), Hubert H. Humphrey Fellowship (AMINEF, non-gelar 10 bulan, 6 berkas, skor bahasa minimal), Banach NAWA Polandia S2 (PLN2.500/bulan + bebas kuliah, call 2026), dan JASSO Honors S1/S2/S3 (¥48.000/bulan untuk mahasiswa biaya sendiri di Jepang). Tidak ada baris baru
   - Goal/Value: moat data
