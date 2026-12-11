@@ -1803,17 +1803,21 @@
  "media": {
   "units": {
    "IEP-L1": {
-    "audio": "ielts-pro1-listening-1.mp3"
+    "audio": "ielts-pro1-listening-1.mp3",
+    "duration": 109
    },
    "IEP-L2": {
     "audio": "ielts-pro1-listening-2.mp3",
-    "image": "ielts-pro1-map.png"
+    "image": "ielts-pro1-map.png",
+    "duration": 98
    },
    "IEP-L3": {
-    "audio": "ielts-pro1-listening-3.mp3"
+    "audio": "ielts-pro1-listening-3.mp3",
+    "duration": 95
    },
    "IEP-L4": {
-    "audio": "ielts-pro1-listening-4.mp3"
+    "audio": "ielts-pro1-listening-4.mp3",
+    "duration": 130
    }
   },
   "questions": {

@@ -1032,13 +1032,16 @@
     "audio": "toefl-easy1-listening-1.mp3"
    },
    "TFE-L2": {
-    "audio": "toefl-easy1-listening-2.mp3"
+    "audio": "toefl-easy1-listening-2.mp3",
+    "duration": 31
    },
    "TFE-L3": {
-    "audio": "toefl-easy1-listening-3.mp3"
+    "audio": "toefl-easy1-listening-3.mp3",
+    "duration": 18
    },
    "TFE-L4": {
-    "audio": "toefl-easy1-listening-4.mp3"
+    "audio": "toefl-easy1-listening-4.mp3",
+    "duration": 40
    }
   },
   "questions": {}

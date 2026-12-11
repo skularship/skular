@@ -1783,17 +1783,21 @@
  "media": {
   "units": {
    "IEE-L1": {
-    "audio": "ielts-easy1-listening-1.mp3"
+    "audio": "ielts-easy1-listening-1.mp3",
+    "duration": 87
    },
    "IEE-L2": {
     "audio": "ielts-easy1-listening-2.mp3",
-    "image": "ielts-easy1-map.png"
+    "image": "ielts-easy1-map.png",
+    "duration": 88
    },
    "IEE-L3": {
-    "audio": "ielts-easy1-listening-3.mp3"
+    "audio": "ielts-easy1-listening-3.mp3",
+    "duration": 89
    },
    "IEE-L4": {
-    "audio": "ielts-easy1-listening-4.mp3"
+    "audio": "ielts-easy1-listening-4.mp3",
+    "duration": 655
    }
   },
   "questions": {
