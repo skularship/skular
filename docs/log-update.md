@@ -27,6 +27,14 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.0 (2026-12-11)
+- [Insting Farhan] Panel admin punya tombol **Cari cepat** di bar atas (juga Ctrl/Cmd + K): ketik kata kunci untuk langsung menemukan menu admin, pengaturan di Pengaturan Situs (langsung membuka tab dan menyorot kolomnya), atau beasiswa (membuka form edit). Hanya yang boleh dibuka admin itu yang muncul
+  - Goal/Value: mudah dipakai (tim tidak lagi menelusuri grup menu terlipat untuk satu pengaturan)
+  - Ukur dengan: waktu tim menemukan pengaturan, keluhan "pengaturannya di mana"
+- [Insting Farhan] Pengaturan yang baru diubah diberi titik: merah bila diubah admin lain sejak kunjunganmu terakhir, oranye bila diubah 7 hari terakhir. Titik tampil di kolom pengaturannya (dengan "Diubah tanggal oleh siapa"), judul bagian, angka di tab, angka merah di menu Pengaturan Situs, dan hasil Cari cepat
+  - Goal/Value: uang dan keamanan (perubahan harga/kuota/teks tidak terlewat oleh admin lain)
+  - Ukur dengan: perubahan yang ditanyakan ulang di grup tim
+
 ## V2.29.1 (2026-12-11)
 - [Insting Farhan] Gelombang 2 batch 7: jenjang S2 dan S3 untuk tiga program yang sudah ada di S1, semua dari sumber resmi: Chinese Government Scholarship (China-Indonesia, pengumuman Kedubes RRT 2027/2028, tenggat 14 Februari 2027), Türkiye Bursları (YTB, 10 Januari-20 Februari), dan Stipendium Hungaricum (berkas 2027/2028, tenggat 15 Januari 2027). Baris barunya bernama sama dengan baris S1, jadi tampil sebagai badge jenjang di kartu yang sama, bukan kartu baru. Sub-jalur BIB (Santri Sarjana, Double Degree) sengaja tidak ditambah karena BIB sudah ada.
   - Goal/Value: moat data (mentee S1/S2 yang mau lanjut studi melihat syarat dan berkas yang benar)

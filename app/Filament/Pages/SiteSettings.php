@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Support\SiteSettings\SettingDefinition;
 use App\Support\SiteSettings\SettingRegistry;
 use BackedEnum;
+use Carbon\CarbonImmutable;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Field;
@@ -31,6 +32,9 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\HtmlString;
+use Livewire\Attributes\Locked;
+use Livewire\Attributes\Url;
 use UnitEnum;
 
 /**
@@ -77,6 +81,20 @@ class SiteSettings extends Page
     public ?array $data = [];
 
     /**
+     * Settings changed by someone else since this admin's previous visit (red dot, revisi 2026-12-11).
+     *
+     * @var list<string>
+     */
+    #[Locked]
+    public array $unseen_keys = [];
+
+    /**
+     * Setting key opened from Cari cepat; its field gets an outline (revisi 2026-12-11).
+     */
+    #[Url]
+    public ?string $cari = null;
+
+    /**
      * Only admins with the "View:SiteSetting" permission (Admin Product, Co-Admin, Super Admin).
      */
     public static function canAccess(): bool
@@ -101,7 +119,60 @@ class SiteSettings extends Page
      */
     public function mount(): void
     {
+        $user = Auth::user();
+
+        if ($user instanceof User) {
+            $service = app(SiteSettingServiceInterface::class);
+            $this->unseen_keys = $service->unseenKeys($user);
+            $service->markSeen($user);
+        }
+
         $this->fillFromCurrent();
+    }
+
+    /**
+     * Menu badge: settings changed by someone else since this admin last opened the page.
+     */
+    public static function getNavigationBadge(): ?string
+    {
+        $user = Auth::user();
+
+        if (! $user instanceof User || ! static::canAccess()) {
+            return null;
+        }
+
+        $count = count(app(SiteSettingServiceInterface::class)->unseenKeys($user));
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    /**
+     * Unseen changes are a notification, so the badge is red.
+     */
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
+    }
+
+    /**
+     * Tooltip of the menu badge.
+     */
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'Pengaturan yang baru diubah admin lain sejak kunjunganmu terakhir';
+    }
+
+    /**
+     * Small round dot shown next to a changed setting, section, or search result.
+     *
+     * @param  bool  $unseen  Red when the admin has not seen the change yet, amber when it is only recent.
+     */
+    public static function dot(bool $unseen): string
+    {
+        $color = $unseen ? '#ef4444' : '#f59e0b';
+        $title = $unseen ? 'Baru diubah, belum kamu lihat' : 'Diubah beberapa hari terakhir';
+
+        return '<span data-test="setting-dot" title="'.$title.'" style="display:inline-block;width:.5rem;height:.5rem;border-radius:9999px;background:'.$color.';margin-left:.4rem;vertical-align:middle"></span>';
     }
 
     /**
@@ -114,17 +185,27 @@ class SiteSettings extends Page
     {
         $service = app(SiteSettingServiceInterface::class);
         $pending = SiteSettingChange::query()->where('status', SiteSettingChange::STATUS_PENDING)->pluck('key')->flip()->all();
+        $recent = $service->recentChanges();
+        $unseen = array_flip($this->unseen_keys);
         $tabs = [];
 
         foreach (SettingRegistry::GROUPS as $group => $title) {
             $sections = [];
+            $changed_sections = [];
+            $changed_in_tab = 0;
 
             foreach ($service->definitions() as $definition) {
                 if ($definition->group !== $group) {
                     continue;
                 }
 
-                $sections[$definition->section][] = $this->field($definition, array_key_exists($definition->key, $pending));
+                $change = $recent[$definition->key] ?? null;
+                $sections[$definition->section][] = $this->field($definition, array_key_exists($definition->key, $pending), $change, isset($unseen[$definition->key]));
+
+                if ($change !== null) {
+                    $changed_in_tab++;
+                    $changed_sections[$definition->section] = ($changed_sections[$definition->section] ?? false) || isset($unseen[$definition->key]);
+                }
             }
 
             if ($sections === []) {
@@ -146,10 +227,17 @@ class SiteSettings extends Page
             ];
 
             foreach ($sections as $section => $fields) {
-                $components[] = Section::make($section)->schema($fields)->columns(2)->collapsible();
+                $heading = array_key_exists($section, $changed_sections) ? new HtmlString(e($section).self::dot($changed_sections[$section])) : $section;
+                $components[] = Section::make($heading)->schema($fields)->columns(2)->collapsible();
             }
 
-            $tabs[] = Tab::make($title)->id($group)->schema($components);
+            $tab = Tab::make($title)->id($group)->schema($components);
+
+            if ($changed_in_tab > 0) {
+                $tab->badge($changed_in_tab)->badgeColor('danger')->badgeTooltip('Pengaturan yang baru diubah');
+            }
+
+            $tabs[] = $tab;
         }
 
         return $schema
@@ -246,8 +334,11 @@ class SiteSettings extends Page
 
     /**
      * Build the form field of one setting.
+     *
+     * @param  array{at: CarbonImmutable, by: string|null, pending: bool}|null  $change  Its recent change, if any.
+     * @param  bool  $is_unseen  Whether the change is new for this admin.
      */
-    private function field(SettingDefinition $definition, bool $is_pending): Field
+    private function field(SettingDefinition $definition, bool $is_pending, ?array $change = null, bool $is_unseen = false): Field
     {
         $service = app(SiteSettingServiceInterface::class);
         $name = $definition->field();
@@ -275,11 +366,17 @@ class SiteSettings extends Page
         $help = array_filter([
             $definition->help,
             $definition->type === SettingDefinition::TYPE_LIST ? 'Satu baris = satu kalimat.' : null,
-            $service->isOverridden($definition->key) ? 'Bawaan kode: '.$service->display($service->default($definition->key)) : null,
+            $service->isOverridden($definition->key) ? 'Bawaan kode: '.$service->display($service->default($definition->key)).'.' : null,
             $definition->cost !== null ? "Cek biaya: {$definition->cost}" : null,
+            $change !== null && ! $change['pending'] ? 'Diubah '.$change['at']->timezone('Asia/Jakarta')->translatedFormat('j M H:i').($change['by'] !== null ? " oleh {$change['by']}" : '').'.' : null,
         ]);
 
-        $field->label($definition->label)->helperText($help === [] ? null : implode(' ', $help));
+        $label = $change !== null ? new HtmlString(e($definition->label).self::dot($is_unseen)) : $definition->label;
+        $field->label($label)->helperText($help === [] ? null : implode(' ', $help))
+            ->extraFieldWrapperAttributes([
+                'id' => 'setting-'.$name,
+                'style' => $this->cari === $definition->key ? 'outline:2px solid #f2994a;outline-offset:6px;border-radius:.5rem;scroll-margin-top:6rem' : 'scroll-margin-top:6rem',
+            ]);
 
         if ($is_pending) {
             return $field->disabled()->hint('Menunggu persetujuan')->hintColor('warning')->hintIcon(Heroicon::OutlinedClock);

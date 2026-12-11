@@ -62,6 +62,8 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('filament.partials.display-size-head')->render())
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('filament.partials.dashboard-scripts')->render())
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => view('filament.partials.display-size-switch')->render())
+            // Cari cepat (revisi 2026-12-11, Farhan): menus, Pengaturan Situs keys, and scholarships; Ctrl/Cmd + K.
+            ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE, fn (): string => Blade::render('@livewire(\'admin.quick-search\')'))
             ->colors([
                 // Skular amber-to-orange primary palette.
                 'primary' => [

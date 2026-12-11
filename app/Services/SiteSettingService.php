@@ -467,6 +467,66 @@ class SiteSettingService implements SiteSettingServiceInterface
     /**
      * {@inheritDoc}
      */
+    public function recentChanges(): array
+    {
+        $since = CarbonImmutable::now()->subDays(max(1, (int) config('site_settings.recent_days', 7)));
+        $changes = SiteSettingChange::query()
+            ->with('proposer:id,name')
+            ->where(fn (Builder $query): Builder => $query
+                ->where('status', SiteSettingChange::STATUS_PENDING)
+                ->orWhere(fn (Builder $applied): Builder => $applied->where('status', SiteSettingChange::STATUS_APPLIED)->where('created_at', '>=', $since)))
+            ->orderByDesc('id')
+            ->get(['id', 'key', 'status', 'proposed_by', 'created_at', 'applied_at']);
+        $recent = [];
+
+        foreach ($changes as $change) {
+            if (isset($recent[$change->key])) {
+                continue;
+            }
+
+            $recent[$change->key] = [
+                'at' => CarbonImmutable::parse($change->applied_at ?? $change->created_at ?? 'now'),
+                'by' => $change->proposer?->name,
+                'pending' => $change->status === SiteSettingChange::STATUS_PENDING,
+            ];
+        }
+
+        return $recent;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function unseenKeys(User $user): array
+    {
+        $since = CarbonImmutable::now()->subDays(max(1, (int) config('site_settings.recent_days', 7)));
+
+        if ($user->site_settings_seen_at !== null && $user->site_settings_seen_at->greaterThan($since)) {
+            $since = CarbonImmutable::parse($user->site_settings_seen_at);
+        }
+
+        return array_values(SiteSettingChange::query()
+            ->whereIn('status', [SiteSettingChange::STATUS_APPLIED, SiteSettingChange::STATUS_PENDING])
+            ->where('created_at', '>', $since)
+            ->where(fn (Builder $query): Builder => $query->whereNull('proposed_by')->orWhere('proposed_by', '!=', $user->id))
+            ->distinct()
+            ->pluck('key')
+            ->map(fn (mixed $key): string => (string) $key)
+            ->unique()
+            ->all());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function markSeen(User $user): void
+    {
+        $user->forceFill(['site_settings_seen_at' => now()])->saveQuietly();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public function display(mixed $value): string
     {
         return match (true) {

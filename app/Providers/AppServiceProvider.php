@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\AdaptiveQuestionSelectorInterface;
 use App\Contracts\AdminGrantServiceInterface;
+use App\Contracts\AdminSearchServiceInterface;
 use App\Contracts\AiEvalServiceInterface;
 use App\Contracts\AiFeedbackServiceInterface;
 use App\Contracts\AnswerCheckerInterface;
@@ -127,6 +128,7 @@ use App\Models\User;
 use App\Services\ActivityTracker;
 use App\Services\AdaptiveQuestionSelector;
 use App\Services\AdminGrantService;
+use App\Services\AdminSearchService;
 use App\Services\AiEvalService;
 use App\Services\AiFeedbackService;
 use App\Services\AnswerChecker;
@@ -551,6 +553,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(MissionServiceInterface::class, MissionService::class);
         // Singleton: it remembers the values from code that the overrides replaced.
         $this->app->singleton(SiteSettingServiceInterface::class, SiteSettingService::class);
+        $this->app->bind(AdminSearchServiceInterface::class, AdminSearchService::class);
         $this->app->bind(DiamondShopServiceInterface::class, DiamondShopService::class);
         // Scoped: one read of every active video per request, shared by all step bodies of Daftar.
         $this->app->scoped(StepVideoServiceInterface::class, StepVideoService::class);

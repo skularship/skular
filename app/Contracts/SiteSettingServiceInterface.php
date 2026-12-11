@@ -6,6 +6,7 @@ use App\Exceptions\SiteSettingException;
 use App\Models\SiteSettingChange;
 use App\Models\User;
 use App\Support\SiteSettings\SettingDefinition;
+use Carbon\CarbonImmutable;
 
 /**
  * Pengaturan Situs (revisi 2026-12-05): settings Admin Product changes without code. Normal settings take effect at
@@ -140,6 +141,29 @@ interface SiteSettingServiceInterface
      * Number of money proposals waiting for approval.
      */
     public function pendingCount(): int;
+
+    /**
+     * Settings that changed recently: applied within `site_settings.recent_days` days, or a proposal still waiting.
+     * Used for the dots on Pengaturan Situs and in the admin quick search (revisi 2026-12-11).
+     *
+     * @return array<string, array{at: CarbonImmutable, by: string|null, pending: bool}> Keyed by setting key, newest change.
+     */
+    public function recentChanges(): array;
+
+    /**
+     * Setting keys changed by someone else since the admin last opened Pengaturan Situs (within the recent window).
+     *
+     * @param  User  $user  The admin.
+     * @return list<string>
+     */
+    public function unseenKeys(User $user): array;
+
+    /**
+     * Remember that the admin has seen every change up to now.
+     *
+     * @param  User  $user  The admin.
+     */
+    public function markSeen(User $user): void;
 
     /**
      * A value as short readable text for tables and previews.
