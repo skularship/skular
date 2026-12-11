@@ -851,7 +851,8 @@
                 "Beasiswa u-Go (Asia Foundation)"
             ],
             "levels": [
-                "SMA"
+                "SMA",
+                "S1"
             ],
             "confidence": "sedang",
             "fields": {
@@ -864,7 +865,11 @@
                     "Khusus perempuan, gap year maksimal 2 tahun"
                 ],
                 "usual_open_month": 5,
-                "scope": "dalam_negeri"
+                "scope": "dalam_negeri",
+                "school_grades": [
+                    12
+                ],
+                "max_graduate_years": 2
             },
             "funding": {
                 "year": 2026,
@@ -6669,7 +6674,10 @@
                 "Beasiswa KIP K"
             ],
             "levels": [
-                "SMA"
+                "SMA",
+                "D3",
+                "D4",
+                "S1"
             ],
             "only_levels": true,
             "confidence": "sedang",
@@ -7425,10 +7433,12 @@
                 "Beasiswa Pemerintah Korea",
                 "Beasiswa Pemerintah Korea Selatan",
                 "KGSP",
-                "Korean Government Scholarship Program"
+                "Korean Government Scholarship Program",
+                "GKS-U Korea (S1)"
             ],
             "levels": [
-                "SMA"
+                "SMA",
+                "S1"
             ],
             "confidence": "sedang",
             "create": {
@@ -9862,7 +9872,9 @@
                 "ADik"
             ],
             "levels": [
-                "SMA"
+                "SMA",
+                "D4",
+                "S1"
             ],
             "only_levels": true,
             "confidence": "sedang",
@@ -16065,7 +16077,8 @@
             ],
             "levels": [
                 "SMA",
-                "SMK"
+                "SMK",
+                "S1"
             ],
             "confidence": "sedang",
             "fields": {
@@ -19795,6 +19808,472 @@
                 }
             ],
             "qc": "Dicek dari laman resmi SEARCA: usia maks 40 (S2)/45 (S3), bidang pertanian, lewat kementerian 1 Sep - 31 Okt 2026, wawancara Jan-Apr 2027, hasil mulai 31 Mei 2027. "
+        },
+        {
+            "slug": "mahaghora",
+            "names": [
+                "Beasiswa Mahaghora",
+                "Organisasi Beasiswa Mahaghora"
+            ],
+            "levels": [
+                "D4",
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "PT Mahaghora (Organisasi Beasiswa Mahaghora)",
+                "link": "https://beasiswamahaghora.com",
+                "school_grades": [
+                    12
+                ],
+                "max_graduate_years": 1,
+                "sktm_require": true,
+                "requires_interview": true,
+                "funding_type": "parsial",
+                "funding_summary": "Biaya pendaftaran + kuliah maks 8 semester di kampus akreditasi A di Surabaya, plus organisasi dan mentoring.",
+                "key_benefits": [
+                    "Biaya pendaftaran kuliah",
+                    "Biaya kuliah maksimal 8 semester",
+                    "Pengembangan diri, mentor, dan kesempatan magang di grup PT Mahaghora"
+                ],
+                "requirement_tags": [
+                    "sktm",
+                    "cv",
+                    "wawancara"
+                ],
+                "usual_open_month": 6,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "S1/D4 maksimal 8 semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya pendaftaran kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "Maksimal 8 semester. Tidak termasuk akomodasi, biaya hidup, praktikum, dan wisuda.",
+                        "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Submission di website",
+                    "needs": "Buat akun, isi biodata, unggah semua berkas, dan unggah twibbon. Kampus pilihan: akreditasi A di Surabaya (PTN lewat SNBP/SNBT atau PTS).",
+                    "example": null,
+                    "timing": "2026: 20 Juni - 31 Juli",
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Psychological Test (online)",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 22-23 Agustus",
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Interview (online, sekitar 60 menit)",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 2-13 September",
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Connect and Case (online)",
+                    "needs": "Wajib ikut Technical Meeting sebelumnya.",
+                    "example": null,
+                    "timing": "2026: 21 September - 2 Oktober",
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Commitment and Integrity Signing",
+                    "needs": "Didampingi orang tua/wali di Zoom. Tanda tangan basah + materai Rp10.000 di GSL, CoC, dan MoU; kumpulkan SKTM.",
+                    "example": null,
+                    "timing": "2026: 5 Oktober",
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Semifinal (offline di Surabaya)",
+                    "needs": "Tempat tinggal dan konsumsi disediakan; tiket transportasi diganti 75% sesuai batas guidebook.",
+                    "example": null,
+                    "timing": "2026: 12-16 November",
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Final di hadapan Direksi (Surabaya)",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 17 November",
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman awardee dan Welcoming & Inauguration",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 18 November",
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Rapor",
+                    "detail": "Semester 1-4 untuk siswa kelas XII; semester 1-6 untuk lulusan 2025/2026.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Softcopy Rapor semester 1-4 bagi siswa/i SMA/SMK sederajat yang berada di kelas XII pada tahun ajaran 2026/2027."
+                },
+                {
+                    "name": "Ijazah",
+                    "detail": "Untuk yang sudah lulus.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Softcopy Ijazah bagi siswa/i yang sudah lulus SMA/SMK sederajat."
+                },
+                {
+                    "name": "Bukti prestasi dan organisasi",
+                    "detail": "Pengalaman organisasi wajib dibuktikan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Sertifikat/surat keterangan/bukti dokumentasi prestasi dan organisasi."
+                },
+                {
+                    "name": "KTP/Kartu Pelajar",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Softcopy KTP/Kartu Pelajar."
+                },
+                {
+                    "name": "Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Softcopy Kartu Keluarga."
+                },
+                {
+                    "name": "BPJS/asuransi kesehatan",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Softcopy BPJS/asuransi kesehatan."
+                },
+                {
+                    "name": "Surat keterangan dokter",
+                    "detail": "Bila punya riwayat penyakit.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Surat keterangan dokter apabila memiliki riwayat penyakit."
+                },
+                {
+                    "name": "SKTM",
+                    "detail": "Tingkat kecamatan/kelurahan, atau bukti lain status ekonomi.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "SKTM (Surat Keterangan Tidak Mampu) tingkat Kecamatan/Kelurahan"
+                },
+                {
+                    "name": "Data desil keluarga (DTKS/DTSEN)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Dokumen Data desil keluarga berdasarkan Data Terpadu Kesejahteraan Sosial"
+                },
+                {
+                    "name": "Surat tanda penghasilan orang tua",
+                    "detail": "Bila tidak ada, pakai template surat keterangan di contoh.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Surat tanda penghasilan orang tua."
+                },
+                {
+                    "name": "Dokumentasi pekerjaan orang tua",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Dokumentasi pekerjaan orang tua."
+                },
+                {
+                    "name": "Foto rumah",
+                    "detail": "Tampak dari Google Maps dan foto asli.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Foto rumah (tampak dari Google Maps dan asli)."
+                },
+                {
+                    "name": "Video keliling rumah",
+                    "detail": "Dari halaman sampai belakang rumah.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Video keliling rumah dari halaman hingga belakang rumah."
+                },
+                {
+                    "name": "Foto kendaraan + STNK",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Foto kendaraan beserta STNK yang dimiliki."
+                },
+                {
+                    "name": "Bukti hutang",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Surat keterangan/bukti lain atas hutang yang dimiliki (opsional)"
+                },
+                {
+                    "name": "Slip air dan listrik 1 bulan terakhir",
+                    "detail": "Scan PDF.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Slip pembayaran listrik selama 1 bulan terakhir."
+                },
+                {
+                    "name": "CV",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Softcopy CV"
+                },
+                {
+                    "name": "PPT Profil Diri",
+                    "detail": "PDF maksimal 8 slide, maksimal 3 MB: keluarga, kesibukan, passion, jurusan, rencana.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "source_quote": "Softcopy PPT Profil Diri."
+                }
+            ],
+            "files": [
+                {
+                    "title": "Guidebook Recruitment Beasiswa Mahaghora Batch 16",
+                    "url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Beasiswa Mahaghora: Guidebook Batch 16",
+                    "url": "https://beasiswamahaghora.com/assets/guidebook.pdf",
+                    "note": "Syarat, berkas, benefit, 7 tahap, jadwal 2026."
+                },
+                {
+                    "label": "Beasiswa Mahaghora: beranda",
+                    "url": "https://beasiswamahaghora.com",
+                    "note": "Organisasi, beasiswa, 8 semester."
+                }
+            ],
+            "qc": "Dicek dari Guidebook Batch 16 resmi: siswa kelas XII 2026/2027 atau lulusan 2025/2026 yang belum kuliah, tidak menerima beasiswa lain/KIP-K, kampus akreditasi A di Surabaya, biaya kuliah maks 8 semester (tanpa biaya hidup), daftar 20 Jun - 31 Jul 2026, final 17 Nov 2026."
+        },
+        {
+            "slug": "astra-politeknik",
+            "names": [
+                "Beasiswa Astra Politeknik Astra",
+                "Beasiswa Astra (Politeknik Astra)",
+                "Beasiswa Politeknik Astra"
+            ],
+            "levels": [
+                "D3",
+                "D4"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Politeknik Astra (ASTRAtech)",
+                "link": "https://pmb.polytechnic.astra.ac.id/Page_FAQ.aspx?section=Beasiswa",
+                "maximum_age": 19,
+                "school_grades": [
+                    12
+                ],
+                "max_graduate_years": 1,
+                "requires_essay": true,
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Beasiswa penuh kuliah D3/D4 di Politeknik Astra; wajib tinggal di asrama 1 semester.",
+                "key_benefits": [
+                    "Beasiswa penuh (Full Scholarship) di Politeknik Astra",
+                    "Prodi teknik, otomotif, alat berat, logistik, dan IT"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "cv",
+                    "wawancara",
+                    "surat_sehat"
+                ],
+                "usual_open_month": 10,
+                "campuses": [
+                    "Politeknik Astra"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "kuliah D3/D4 di Politeknik Astra",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Beasiswa penuh (Full Scholarship)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Rincian cakupan tidak tertulis di halaman PMB.",
+                        "source_url": "https://pmb.polytechnic.astra.ac.id/Page_FAQ.aspx?section=Beasiswa",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar PMB jalur Beasiswa Astra",
+                    "needs": "Tinggi minimal 165 cm khusus prodi Teknologi Rekayasa Pemeliharaan Alat Berat.",
+                    "example": null,
+                    "timing": "Batch 1: 28 Oktober - 30 November 2026; Batch 2: 1-31 Desember 2026",
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_Jadwal_Seleksi.aspx",
+                    "after": false
+                },
+                {
+                    "kind": "tes",
+                    "title": "Competency-Based Test (TPA + psikotes)",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Batch 1: 5 Desember 2026; Batch 2: 9 Januari 2027",
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_Jadwal_Seleksi.aspx",
+                    "after": true
+                },
+                {
+                    "kind": "esai",
+                    "title": "Motivational Letter dan CV",
+                    "needs": "Motlet: alasan ikut Beasiswa Astra, motivasi kuliah di Politeknik Astra, tujuan, dan komitmen.",
+                    "example": null,
+                    "timing": "Batch 1: 7-10 Desember 2026; Batch 2: 11-14 Januari 2027",
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_Jadwal_Seleksi.aspx",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara Beasiswa Astra",
+                    "needs": "Bawa slip gaji terbaru orang tua/wali.",
+                    "example": null,
+                    "timing": "Batch 1: 18-22 Januari 2027; Batch 2: 25-29 Januari 2027",
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_Jadwal_Seleksi.aspx",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Tes kesehatan + buta warna Ishihara",
+                    "needs": "Hasil dilengkapi surat keterangan RS/klinik.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_FAQ.aspx?section=Beasiswa",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman Beasiswa Astra",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Batch 1: 29 Januari 2027; Batch 2: 5 Februari 2027",
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_Jadwal_Seleksi.aspx"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Motivational Letter",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_FAQ.aspx?section=Beasiswa",
+                    "source_quote": "Motivational Letter: Tulisan yang berisi alasan mengikuti program Beasiswa Astra"
+                },
+                {
+                    "name": "Curriculum Vitae (CV)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_FAQ.aspx?section=Beasiswa",
+                    "source_quote": "Curriculum Vitae (CV): Daftar riwayat hidup"
+                },
+                {
+                    "name": "Slip gaji terbaru orang tua/wali",
+                    "detail": "Dibawa saat wawancara.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_Pendaftaran_Persyaratan_Pendaftaran.aspx",
+                    "source_quote": "Melampirkan slip gaji terbaru orang tua/wali pada saat wawancara."
+                },
+                {
+                    "name": "Surat keterangan kesehatan dari RS/klinik",
+                    "detail": "Termasuk tidak buta warna.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://pmb.polytechnic.astra.ac.id/Page_Pendaftaran_Persyaratan_Pendaftaran.aspx",
+                    "source_quote": "Dokumen hasil tes kesehatan harus dilengkapi dengan surat keterangan dari RS/Klinik."
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "PMB Politeknik Astra: FAQ Beasiswa",
+                    "url": "https://pmb.polytechnic.astra.ac.id/Page_FAQ.aspx?section=Beasiswa",
+                    "note": "Syarat dan 4 tahap seleksi Beasiswa Astra."
+                },
+                {
+                    "label": "PMB Politeknik Astra: Persyaratan Pendaftaran",
+                    "url": "https://pmb.polytechnic.astra.ac.id/Page_Pendaftaran_Persyaratan_Pendaftaran.aspx",
+                    "note": "Diperbarui 27 November 2026."
+                },
+                {
+                    "label": "PMB Politeknik Astra: Jadwal Seleksi",
+                    "url": "https://pmb.polytechnic.astra.ac.id/Page_Jadwal_Seleksi.aspx",
+                    "note": "Batch 1 dan 2, TA 2027/2028."
+                }
+            ],
+            "qc": "Dicek dari laman PMB resmi Politeknik Astra (diperbarui 27 Nov 2026): WNI usia maks 19, kelas XII lulus 2027 atau lulusan 2026 gap year maks 1 tahun, tidak menerima beasiswa lain, asrama 1 semester, tidak buta warna; Batch 1 daftar 28 Okt - 30 Nov 2026, pengumuman 29 Jan 2027. Besaran cakupan tidak tertulis."
         }
     ]
 }
