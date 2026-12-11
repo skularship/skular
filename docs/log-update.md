@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.2 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch B dari antrean CSV admin: 17 baris lama yang belum punya data kurasi kini berisi data dari sumber resmi: Van Deventer-Maas Indonesia D3/D4/S1 (Rp800.000/bulan, daftar 10 Feb-10 Mar, usia maks 27, IPK 3,00, 9 berkas), Beasiswa Unggulan S2 dan S3 (pedoman 2026: UKBI Unggul, esai 1.500-2.000 kata, rencana studi/proposal disertasi, hanya kampus dalam negeri), Beasiswa Perintis SMA (Learning Camp gratis + UKT dan uang saku PLP), ORBIT Hasri Ainun Habibie SMA/S1, NRC Fellowship 2027 S1/S2 (daftar 10 Des 2026-28 Feb 2027, nama yang benar ditambahkan), MOE Taiwan S2/S3 (NTD40.000/semester + NTD20.000/bulan), Indofood Riset Nugraha S1, dan MEXT Embassy Research Student S2/S3. Tidak ada baris baru
+  - Goal/Value: moat data (mentee melihat syarat, berkas, tahapan, dan dana yang benar dari sumber resmi)
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.1 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch A dari antrean CSV admin: 21 baris lama yang programnya sudah dikurasi di jenjang lain kini memakai data yang sama (Bank Indonesia D4, Pertamina Sobat Bumi D4, MDJ D3, Meratus D3/D4, Pemerintah Rusia S2/S3, Indonesia Maju S2, BCA Peduli D4, CIMB Niaga D4, Rumah Kepemimpinan D4, Guru RPL D4, BPI/BPI Kemendikbud D4/S1, Glow & Lovely S1/D4), hanya bila sumber entri itu menyebut jenjangnya. Lima baris bernama sedikit beda dikenali sebagai program yang sama (Türkiye Burslari S2, HKPFS 2027/28, Fulbright S3, LPDP (BIB) S1, BPI Kemendikbud). Tidak ada baris baru
   - Goal/Value: moat data (mentee di jenjang D3/D4/S2/S3 melihat berkas, tahapan, dan dana yang sudah dicek)

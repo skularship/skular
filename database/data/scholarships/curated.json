@@ -1853,38 +1853,50 @@
         {
             "slug": "nrc-fellowship",
             "names": [
-                "Beasiswa Nutriood Research Center Fellowship"
+                "Beasiswa Nutrifood Research Center Fellowship",
+                "Beasiswa Nutriood Research Center Fellowship",
+                "Nutrifood Research Center Fellowship",
+                "NRC Fellowship",
+                "NRC Fellowship Nutrifood"
             ],
             "levels": [
-                "S1"
+                "S1",
+                "S2"
             ],
-            "confidence": "sedang",
+            "confidence": "tinggi",
             "fields": {
                 "institution": "Nutrifood Research Center",
+                "link": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/",
+                "requires_essay": true,
                 "requires_interview": true,
                 "funding_type": "parsial",
-                "funding_summary": "Dana riset gizi & kesehatan sampai Rp50 juta per proyek + pelatihan. Bukan biaya hidup.",
+                "funding_summary": "Dana riset maksimal Rp50 juta per proposal terpilih + mentoring 1-on-1 juri sampai publikasi. Bukan biaya hidup.",
                 "key_benefits": [
-                    "Dana riset sampai Rp50 juta",
-                    "Pelatihan riset",
-                    "Mentor dari juri",
-                    "Bisa jadi skripsi"
+                    "Dana penelitian maksimal Rp50 juta per proposal",
+                    "Mentoring 1-on-1 oleh juri sampai publikasi",
+                    "Boleh dijadikan skripsi atau tesis"
                 ],
-                "usual_open_month": 1,
+                "requirement_tags": [
+                    "esai",
+                    "cv",
+                    "proposal",
+                    "wawancara"
+                ],
+                "usual_open_month": 12,
                 "scope": "dalam_negeri"
             },
             "funding": {
-                "basis": "dana riset maksimal per proyek",
-                "year": 2026,
+                "basis": "dana riset maksimal per proposal terpilih",
+                "year": 2027,
                 "items": [
                     {
-                        "label": "Dana riset (maksimal)",
+                        "label": "Dana penelitian (maksimal)",
                         "amount": 50000000,
                         "amount_max": null,
                         "unit": "total",
                         "currency": "IDR",
-                        "note": null,
-                        "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/",
+                        "note": "Untuk bahan penelitian termasuk publikasi; tidak untuk pembelian alat/aset dan honor peneliti.",
+                        "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/",
                         "confirmations": 1
                     }
                 ]
@@ -1892,45 +1904,96 @@
             "stages": [
                 {
                     "kind": "berkas",
-                    "title": "Kirim proposal riset online",
-                    "needs": "Untuk mahasiswa aktif S1/S2 bidang gizi dan kesehatan.",
-                    "timing": "2026: sampai 28 Februari"
+                    "title": "Pilih satu dari 4 tema riset dan bentuk tim",
+                    "needs": "Untuk mahasiswa S1/S2 kampus di Indonesia, didampingi minimal satu dosen pembimbing. Jumlah anggota tim tidak dibatasi. Judul harus sesuai salah satu dari 4 tema kajian NRC Fellowship 2027.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis esai \"What makes your team uniquely qualified to address this topic?\"",
+                    "needs": "Alasan memilih tema dan alasan timmu pantas dipilih (pengalaman uji serupa, keahlian dosen, fasilitas kampus).",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Unggah CV, esai, dan desain metode (1 PDF, maks 5 halaman)",
+                    "needs": "Desain metode: judul, jenis desain, subjek, perlakuan, parameter, timeline, dan alokasi dana.",
+                    "example": null,
+                    "timing": "Pendaftaran 10 Desember 2026 - 28 Februari 2027 pukul 23.59",
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/",
+                    "after": false
                 },
                 {
                     "kind": "lainnya",
-                    "title": "Seleksi proposal",
-                    "needs": null,
-                    "timing": "Akhir Maret"
+                    "title": "Pengumuman seleksi awal (screening)",
+                    "needs": "Yang lolos mendapat feedback untuk mengembangkan proposal.",
+                    "example": null,
+                    "timing": "Paling lambat akhir Maret 2027",
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/"
                 },
                 {
                     "kind": "wawancara",
-                    "title": "Presentasi dan wawancara",
+                    "title": "Presentasi dan interview",
                     "needs": null,
-                    "timing": null
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/"
                 },
                 {
-                    "kind": "lainnya",
-                    "title": "Pelatihan lalu riset bersama mentor",
-                    "needs": null,
-                    "timing": "Selesai November 2026"
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima dana dan perjanjian penelitian",
+                    "needs": "Penelitian wajib selesai paling lambat November 2028.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/"
                 }
             ],
             "documents": [
                 {
-                    "name": "Proposal riset",
-                    "detail": "Topik gizi dan kesehatan.",
-                    "required": true
+                    "name": "CV ketua tim dan dosen pembimbing utama",
+                    "detail": "Hanya CV ketua tim dan dosen pembimbing utama.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/",
+                    "source_quote": "CV yang dikumpulkan hanya berisi CV ketua tim dan dosen pembimbing utama"
+                },
+                {
+                    "name": "Esai tim",
+                    "detail": "Judul \"What makes your team uniquely qualified to address this topic?\".",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/",
+                    "source_quote": "Buat esai dengan judul “What makes your team uniquely qualified to address this topic?”"
+                },
+                {
+                    "name": "Rencana desain metode",
+                    "detail": "Judul, desain, subjek, perlakuan, parameter, timeline, alokasi dana (tanpa alat dan honor).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/",
+                    "source_quote": "Buat rencana desain metode yang memuat poin berikut"
                 }
             ],
             "files": [],
             "sources": [
                 {
-                    "label": "Nutrifood: NRC Fellowship",
+                    "label": "Nutrifood: FAQ NRC Fellowship 2027",
+                    "url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/faq/",
+                    "note": "Syarat, jadwal, berkas, dana."
+                },
+                {
+                    "label": "Nutrifood: NRC Fellowship 2027",
                     "url": "https://www.nutrifood.co.id/our-events/nutrifood-research-center-fellowship/",
-                    "note": "Halaman penyelenggara."
+                    "note": "4 tema riset 2027."
                 }
             ],
-            "qc": "Ini dana riset, bukan beasiswa biaya hidup."
+            "qc": "Diperbarui ke siklus 2027 dari FAQ resmi: daftar 10 Des 2026-28 Feb 2027, S1/S2 + dosen pembimbing, maks Rp50 juta, 3 dokumen dalam 1 PDF maks 5 halaman. Ini dana riset, bukan beasiswa biaya hidup."
         },
         {
             "slug": "sdm-sawit",
@@ -8830,7 +8893,10 @@
                 }
             ],
             "dates": null,
-            "qc": "Panduan resmi MEXT Research Students 2027 (Study in Japan/JASSO). Situs Kedutaan Jepang di Indonesia menolak akses otomatis, jadi tanggal pasti Indonesia belum dicek; rekrutmen April-Mei -> bulan buka April. Usia: lahir 2 Apr 1992 atau sesudahnya (maximum_age 34 untuk siklus ini). Tunjangan S2 ¥144.000, S3 ¥145.000, research student ¥143.000. QC 5 fakta (lahir >= 2 Apr 1992; ¥144.000/bulan; rekrutmen April-Mei; 7 berkas wajib; ujian bahasa + wawancara) cocok."
+            "qc": "Panduan resmi MEXT Research Students 2027 (Study in Japan/JASSO). Situs Kedutaan Jepang di Indonesia menolak akses otomatis, jadi tanggal pasti Indonesia belum dicek; rekrutmen April-Mei -> bulan buka April. Usia: lahir 2 Apr 1992 atau sesudahnya (maximum_age 34 untuk siklus ini). Tunjangan S2 ¥144.000, S3 ¥145.000, research student ¥143.000. QC 5 fakta (lahir >= 2 Apr 1992; ¥144.000/bulan; rekrutmen April-Mei; 7 berkas wajib; ujian bahasa + wawancara) cocok.",
+            "exact_names": [
+                "MEXT Embassy: Research Student (S2/S3)"
+            ]
         },
         {
             "slug": "nl-scholarship",
@@ -15289,6 +15355,1171 @@
                 "closing_date": "2027-01-15"
             },
             "qc": "Dicek dari situs resmi SH: daftar berkas 2027/2028 (S3), tenggat 15 Jan 2027, besaran stipend di halaman About, Indonesia membuka S2/S3 semua bidang. Tanggal buka 2027/2028 belum diumumkan (berita 26 Nov 2026: \"opening soon\"); tahap setelah tenggat memakai pola 2026."
+        },
+        {
+            "slug": "van-deventer-maas",
+            "names": [
+                "Beasiswa Van Deventer Maas Indonesia Tribe (VDMI)",
+                "Beasiswa Van Deventer-Maas Indonesia",
+                "Beasiswa Van Deventer Maas Indonesia",
+                "Beasiswa Van Deventer Maas",
+                "Beasiswa VDMI",
+                "Beasiswa VDMS",
+                "Van Deventer-Maas Scholarship"
+            ],
+            "levels": [
+                "D3",
+                "D4",
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Yayasan Van Deventer-Maas Indonesia",
+                "link": "https://vandeventermaas.or.id/ers/",
+                "maximum_age": 27,
+                "minimum_value": 3.0,
+                "min_semester": 2,
+                "max_semester": 6,
+                "sktm_require": true,
+                "requires_essay": true,
+                "funding_type": "tunjangan",
+                "funding_summary": "Rp800.000 per bulan dari semester 2 sampai masa studi standar, plus bonus TOEFL dan lulus tepat waktu.",
+                "key_benefits": [
+                    "Rp800.000 per bulan langsung ke rekeningmu",
+                    "Bonus TOEFL sekali dan bonus lulus tepat waktu",
+                    "Boleh ikut Capacity Building (diseleksi)"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "sktm"
+                ],
+                "usual_open_month": 2,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "per bulan, S1/D4 semester 2-6, D3 semester 2-4",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": 800000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Dibayar langsung ke rekening penerima setiap bulan di tanggal yang sama.",
+                        "source_url": "https://vandeventermaas.or.id/ers/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Bonus TOEFL dan lulus tepat waktu",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "IDR",
+                        "note": "Bonus TOEFL sekali (bila ada) dan bonus lulus (ujian) tepat waktu.",
+                        "source_url": "https://vandeventermaas.or.id/ers/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di Online Registration System",
+                    "needs": "Untuk mahasiswa S1/D4 semester 2-6 dan D3 semester 2-4, usia maksimal 27, IPK minimal 3,00, dari keluarga kurang mampu, aktif organisasi/sosial, dan tidak menerima beasiswa lain. Kampusmu harus kampus mitra YVDMI (cek kode kampus di halaman pendaftaran). Unduh formulir checklist berkas saat mengisi.",
+                    "example": null,
+                    "timing": "2026: 10 Februari - 10 Maret",
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis esai tentang dirimu",
+                    "needs": "Minimal 1,5 halaman A4, Palatino Linotype 11, spasi 1: dirimu (keluarga, studi, kegiatan sosial), apa yang kamu tahu tentang Van Deventer-Maas Indonesia, kenapa VDMS harus memilihmu, manfaatnya bagimu, dan apa yang akan kamu lakukan untuk masyarakat.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Serahkan berkas lengkap ke PIC kampusmu",
+                    "needs": "Bila diundang ke tahap kedua, serahkan semua berkas ke Person in Charge di kampusmu. Kampus mengirimkannya ke kantor Yayasan di Yogyakarta untuk diseleksi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dan tanda tangan perjanjian",
+                    "needs": "Bila disetujui, kamu menandatangani perjanjian dengan kampus atas nama Yayasan van Deventer-Maas Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "SKTM atau surat rekomendasi kondisi ekonomi",
+                    "detail": "SKTM dari kelurahan, atau surat rekomendasi kondisi ekonomi keluarga dari kampus (Rektor/Dekan/Kaprodi).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "Surat Keterangan Tidak Mampu (SKTM) from Kelurahan or Recommendation letter"
+                },
+                {
+                    "name": "Transkrip / IPK terakhir",
+                    "detail": "IPK minimal 3,00.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "The latest academic transcript / IPK (≥ 3.00)"
+                },
+                {
+                    "name": "Slip/surat penghasilan orang tua (2 bulan terakhir)",
+                    "detail": "Untuk orang tua pegawai instansi/swasta.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "Parents’/guardian official income statement (for Institution/Private officers) at least the last 2 months."
+                },
+                {
+                    "name": "Surat pernyataan pekerjaan & penghasilan (wiraswasta)",
+                    "detail": "Bermeterai 10.000 dan dilegalisir kelurahan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "Parents’/guardian statement of work & income (for Entrepreneur) signed and sealed with meterai 10.000"
+                },
+                {
+                    "name": "Fotokopi KTM dan KTP",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "Copies of ID (KTM and KTP)."
+                },
+                {
+                    "name": "Fotokopi Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "Copy of Family Card (KK)"
+                },
+                {
+                    "name": "Rekening listrik 2 bulan terakhir",
+                    "detail": "Atau surat keterangan rekening listrik yang dilegalisir kelurahan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "Electricity bill (at least the last 2 months bill)"
+                },
+                {
+                    "name": "Esai tentang dirimu",
+                    "detail": "Minimal 1,5 halaman A4, Palatino Linotype 11, spasi 1.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "An essay about yourself"
+                },
+                {
+                    "name": "Fotokopi buku tabungan",
+                    "detail": "Hanya untuk yang terpilih.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://vandeventermaas.or.id/ers/",
+                    "source_quote": "Copy of Bank Account (the front page of your own bank book) - Only for Selected students"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Manual Online Registration System 2026 (PDF)",
+                    "url": "https://vandeventermaas.or.id/wp-content/uploads/2026/01/2026-ORS-MANUAL-USER-.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Van Deventer-Maas Indonesia: Online Registration System",
+                    "url": "https://vandeventermaas.or.id/ers/",
+                    "note": "Jadwal 2026, syarat, besaran, dan daftar berkas."
+                }
+            ],
+            "qc": "Dicek dari halaman ORS resmi: pendaftaran 10 Feb-10 Mar 2026, Rp800.000/bulan, usia maks 27, IPK >= 3,00, S1/D4 semester 2-6 dan D3 semester 2-4, hanya kampus mitra."
+        },
+        {
+            "slug": "beasiswa-unggulan-magister",
+            "names": [
+                "Beasiswa Unggulan",
+                "Beasiswa Unggulan Kemendikdasmen",
+                "Beasiswa Unggulan Masyarakat Berprestasi",
+                "BU Kemendikdasmen",
+                "Beasiswa Unggulan Magister",
+                "Beasiswa Unggulan S2"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "distinct": [
+                "Pegawai",
+                "Disabilitas",
+                "BSI",
+                "YHC",
+                "Hasnur",
+                "GIBS",
+                "Bank"
+            ],
+            "fields": {
+                "institution": "Kemendikdasmen (Puslapdik)",
+                "link": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+                "maximum_age": 32,
+                "minimum_value": 3.0,
+                "requires_essay": true,
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Biaya pendidikan, biaya hidup, dan biaya buku, maksimal 4 semester. Besaran diatur di perjanjian.",
+                "key_benefits": [
+                    "Biaya pendidikan, biaya hidup, dan biaya buku",
+                    "Jangka waktu maksimal 4 semester",
+                    "Kampus dalam negeri terakreditasi minimal B/Baik Sekali"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "rekomendasi",
+                    "loa_unconditional"
+                ],
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "Magister, maksimal 4 semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Disalurkan ke kampus. Besaran ditetapkan dalam perjanjian kerja sama beasiswa.",
+                        "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Besaran ditetapkan dalam perjanjian kerja sama beasiswa.",
+                        "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya buku",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan unggah berkas di laman Beasiswa Unggulan",
+                    "needs": "Jalur Masyarakat Berprestasi. Usia belum 32 tahun (33 bila sudah kuliah) per 31 Desember, IPK S1 minimal 3,00, punya LoA unconditional atau surat aktif kuliah, sertifikat UKBI minimal Unggul, dan pengalaman organisasi. Tidak untuk guru, dosen, atau pelaku budaya.",
+                    "example": null,
+                    "timing": "2026: 20-24 Agustus",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis esai \"Pengembangan SDM Menuju Indonesia Emas 2045\"",
+                    "needs": "Esai bahasa Indonesia 1.500-2.000 kata, ditulis di kolom esai sistem. Unggah juga rencana studi.",
+                    "example": null,
+                    "timing": "2026: 20-24 Agustus",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Jadwal diumumkan di laman Beasiswa Unggulan",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi wawancara",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Jadwal diumumkan di laman Beasiswa Unggulan",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman, pembekalan, dan tanda tangan kontrak",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Jadwal diumumkan di laman Beasiswa Unggulan",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP atau Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "Kartu Tanda Penduduk (KTP) atau Kartu Keluarga"
+                },
+                {
+                    "name": "NPWP",
+                    "detail": "Bila punya.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "Nomor Pokok Wajib Pajak (NPWP) bagi yang memiliki"
+                },
+                {
+                    "name": "LoA unconditional atau surat aktif kuliah",
+                    "detail": "LoA untuk mahasiswa baru; surat keterangan aktif kuliah + KTM + KHS/KRS genap 2025/2026 untuk yang sudah kuliah.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "surat penerimaan/keterangan lulus/LoA unconditional dari perguruan tinggi (khusus mahasiswa baru)"
+                },
+                {
+                    "name": "Bukti pembayaran UKT/SPP",
+                    "detail": "Nilai UKT/SPP harus terbaca jelas.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "pembayaran UKT/SPP"
+                },
+                {
+                    "name": "Ijazah dan transkrip terakhir",
+                    "detail": "IPK S1 minimal 3,00.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "ijazah dan transkrip nilai terakhir (untuk S2 dan S3)"
+                },
+                {
+                    "name": "Sertifikat UKBI",
+                    "detail": "Paket 1, predikat minimal Unggul (skor 578-640), dari Badan Bahasa.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "sertifikat UKBI"
+                },
+                {
+                    "name": "Esai",
+                    "detail": "1.500-2.000 kata, bahasa Indonesia.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "esai bagi program DIV/S1/S2/S3"
+                },
+                {
+                    "name": "Rencana studi",
+                    "detail": "Alasan memilih prodi, topik tesis, dan rencana studi dari awal sampai selesai.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "rencana studi bagi program magister"
+                },
+                {
+                    "name": "Surat rekomendasi",
+                    "detail": "Dari kampus asal, sesuai format Surat Rekomendasi Akademisi.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "surat rekomendasi dari sekolah asal atau"
+                },
+                {
+                    "name": "Surat pernyataan pendaftar",
+                    "detail": "Sesuai format dari laman Unduh.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "surat pernyataan pendaftar sesuasi format"
+                },
+                {
+                    "name": "Bukti prestasi akademik/nonakademik",
+                    "detail": "Bila ada; diutamakan tingkat nasional/internasional sejak 1 Agustus 2023.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "dokumen yang membuktikan prestasi akademik/"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Pedoman BU Masyarakat Berprestasi dan Penyandang Disabilitas 2026 (PDF)",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "kind": "booklet"
+                },
+                {
+                    "title": "Format Surat Rekomendasi Akademisi (PDF)",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/Format-Surat-Rekomendasi-Akademisi.pdf",
+                    "kind": "formulir"
+                },
+                {
+                    "title": "Format Surat Pernyataan Pendaftar (PDF)",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/Format-Dokumen-Surat-Pernyataan-Pendaftar-Beasiswa-Unggulan.pdf",
+                    "kind": "formulir"
+                },
+                {
+                    "title": "Format Surat Keterangan Aktif Kuliah (PDF)",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/Format-Surat-Keterangan-Aktif-Kuliah.pdf",
+                    "kind": "formulir"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Pedoman Beasiswa Unggulan 2026",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "note": "Syarat Magister, berkas, jangka waktu, komponen."
+                },
+                {
+                    "label": "Laman Beasiswa Unggulan",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+                    "note": "Jadwal 2026 (pendaftaran 20-24 Agustus)."
+                }
+            ],
+            "qc": "Dicek dari pedoman resmi 2026: usia belum 32 (on-going 33), IPK 3,00, UKBI Unggul, esai 1.500-2.000 kata, maks 4 semester, hanya kampus dalam negeri. maximum_age dipasang longgar (batas on-going dikurangi 1) agar mahasiswa on-going tidak tersaring."
+        },
+        {
+            "slug": "beasiswa-unggulan-doktor",
+            "names": [
+                "Beasiswa Unggulan",
+                "Beasiswa Unggulan Kemendikdasmen",
+                "Beasiswa Unggulan Masyarakat Berprestasi",
+                "BU Kemendikdasmen",
+                "Beasiswa Unggulan Doktor",
+                "Beasiswa Unggulan S3"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "distinct": [
+                "Pegawai",
+                "Disabilitas",
+                "BSI",
+                "YHC",
+                "Hasnur",
+                "GIBS",
+                "Bank"
+            ],
+            "fields": {
+                "institution": "Kemendikdasmen (Puslapdik)",
+                "link": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+                "maximum_age": 46,
+                "minimum_value": 3.0,
+                "requires_essay": true,
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Biaya pendidikan, biaya hidup, dan biaya buku, maksimal 6 semester. Besaran diatur di perjanjian.",
+                "key_benefits": [
+                    "Biaya pendidikan, biaya hidup, dan biaya buku",
+                    "Jangka waktu maksimal 6 semester",
+                    "Kampus dalam negeri terakreditasi minimal B/Baik Sekali"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "rekomendasi",
+                    "loa_unconditional",
+                    "proposal"
+                ],
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "Doktor, maksimal 6 semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Disalurkan ke kampus. Besaran ditetapkan dalam perjanjian kerja sama beasiswa.",
+                        "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Besaran ditetapkan dalam perjanjian kerja sama beasiswa.",
+                        "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya buku",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan unggah berkas di laman Beasiswa Unggulan",
+                    "needs": "Jalur Masyarakat Berprestasi. Usia belum 46 tahun (47 bila sudah kuliah) per 31 Desember, IPK S2 minimal 3,00, punya LoA unconditional atau surat aktif kuliah, sertifikat UKBI minimal Unggul, dan pengalaman organisasi. Tidak untuk guru, dosen, atau pelaku budaya.",
+                    "example": null,
+                    "timing": "2026: 20-24 Agustus",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+                    "after": false
+                },
+                {
+                    "kind": "esai",
+                    "title": "Tulis esai \"Pengembangan SDM Menuju Indonesia Emas 2045\"",
+                    "needs": "Esai bahasa Indonesia 1.500-2.000 kata, ditulis di kolom esai sistem. Unggah juga proposal penelitian disertasi.",
+                    "example": null,
+                    "timing": "2026: 20-24 Agustus",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Jadwal diumumkan di laman Beasiswa Unggulan",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Seleksi wawancara",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Jadwal diumumkan di laman Beasiswa Unggulan",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman, pembekalan, dan tanda tangan kontrak",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Jadwal diumumkan di laman Beasiswa Unggulan",
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP atau Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "Kartu Tanda Penduduk (KTP) atau Kartu Keluarga"
+                },
+                {
+                    "name": "NPWP",
+                    "detail": "Bila punya.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "Nomor Pokok Wajib Pajak (NPWP) bagi yang memiliki"
+                },
+                {
+                    "name": "LoA unconditional atau surat aktif kuliah",
+                    "detail": "LoA untuk mahasiswa baru; surat keterangan aktif kuliah + KTM + KHS/KRS genap 2025/2026 untuk yang sudah kuliah.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "surat penerimaan/keterangan lulus/LoA unconditional dari perguruan tinggi (khusus mahasiswa baru)"
+                },
+                {
+                    "name": "Bukti pembayaran UKT/SPP",
+                    "detail": "Nilai UKT/SPP harus terbaca jelas.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "pembayaran UKT/SPP"
+                },
+                {
+                    "name": "Ijazah dan transkrip terakhir",
+                    "detail": "IPK S2 minimal 3,00.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "ijazah dan transkrip nilai terakhir (untuk S2 dan S3)"
+                },
+                {
+                    "name": "Sertifikat UKBI",
+                    "detail": "Paket 1, predikat minimal Unggul (skor 578-640), dari Badan Bahasa.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "sertifikat UKBI"
+                },
+                {
+                    "name": "Esai",
+                    "detail": "1.500-2.000 kata, bahasa Indonesia.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "esai bagi program DIV/S1/S2/S3"
+                },
+                {
+                    "name": "Proposal penelitian disertasi",
+                    "detail": "Minimal memuat judul, latar belakang, rumusan masalah, pertanyaan penelitian, metode, manfaat, simpulan dan saran, dan daftar pustaka.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "proposal penelitian disertasi bagi program doktor"
+                },
+                {
+                    "name": "Surat rekomendasi",
+                    "detail": "Dari kampus asal, sesuai format Surat Rekomendasi Akademisi.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "surat rekomendasi dari sekolah asal atau"
+                },
+                {
+                    "name": "Surat pernyataan pendaftar",
+                    "detail": "Sesuai format dari laman Unduh.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "surat pernyataan pendaftar sesuasi format"
+                },
+                {
+                    "name": "Bukti prestasi akademik/nonakademik",
+                    "detail": "Bila ada; diutamakan tingkat nasional/internasional sejak 1 Agustus 2023.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "source_quote": "dokumen yang membuktikan prestasi akademik/"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Pedoman BU Masyarakat Berprestasi dan Penyandang Disabilitas 2026 (PDF)",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "kind": "booklet"
+                },
+                {
+                    "title": "Format Surat Rekomendasi Akademisi (PDF)",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/Format-Surat-Rekomendasi-Akademisi.pdf",
+                    "kind": "formulir"
+                },
+                {
+                    "title": "Format Surat Pernyataan Pendaftar (PDF)",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/Format-Dokumen-Surat-Pernyataan-Pendaftar-Beasiswa-Unggulan.pdf",
+                    "kind": "formulir"
+                },
+                {
+                    "title": "Format Surat Keterangan Aktif Kuliah (PDF)",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/Format-Surat-Keterangan-Aktif-Kuliah.pdf",
+                    "kind": "formulir"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Pedoman Beasiswa Unggulan 2026",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/wp-content/uploads/2026/08/PEDOMAN-BU-MAPRES-DISABILITAS_FINAL.pdf",
+                    "note": "Syarat Doktor, berkas, jangka waktu, komponen."
+                },
+                {
+                    "label": "Laman Beasiswa Unggulan",
+                    "url": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+                    "note": "Jadwal 2026 (pendaftaran 20-24 Agustus)."
+                }
+            ],
+            "qc": "Dicek dari pedoman resmi 2026: usia belum 46 (on-going 47), IPK 3,00, UKBI Unggul, esai 1.500-2.000 kata, maks 6 semester, hanya kampus dalam negeri. maximum_age dipasang longgar (batas on-going dikurangi 1) agar mahasiswa on-going tidak tersaring."
+        },
+        {
+            "slug": "beasiswa-perintis",
+            "names": [
+                "Beasiswa Perintis",
+                "Beasiswa Perintis Rumah Amal Salman",
+                "Learning Camp Beasiswa Perintis",
+                "Beasiswa Perintis Salman"
+            ],
+            "levels": [
+                "SMA",
+                "SMK"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Rumah Amal Salman",
+                "link": "https://beasiswaperintis.rumahamal.org/",
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Bimbel UTBK gratis 6 bulan; peserta terpilih dapat UKT + uang saku bulanan selama 4 tahun kuliah.",
+                "key_benefits": [
+                    "Bimbingan intensif UTBK-SNBT online, gratis 100%",
+                    "Tryout mingguan, mentor, dan jaringan alumni",
+                    "Peserta terpilih (PLP): UKT + uang saku bulanan 4 tahun"
+                ],
+                "school_grades": [
+                    12
+                ],
+                "max_graduate_years": 2,
+                "usual_open_month": 7,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "Learning Camp gratis; PLP selama 4 tahun kuliah",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Learning Camp",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Gratis tanpa biaya pendaftaran maupun biaya kegiatan.",
+                        "source_url": "https://beasiswaperintis.rumahamal.org/faq",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "UKT (PLP)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Untuk peserta Learning Camp yang lolos ke PTN pilihan Beasiswa Perintis dan seleksi akhir.",
+                        "source_url": "https://beasiswaperintis.rumahamal.org/tentang-kami/beasiswa-perintis",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang saku bulanan (PLP)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Selama 4 tahun kuliah.",
+                        "source_url": "https://beasiswaperintis.rumahamal.org/tentang-kami/beasiswa-perintis",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar Learning Camp",
+                    "needs": "Untuk siswa kelas 12 SMA/SMK/MA/pesantren/Paket C, atau alumni 2 tahun terakhir yang belum kuliah. Syarat tambahan: follow IG @beasiswaperintis dan TikTok @beasiswa.perintis, pasang twibbon, dan bagikan info ke minimal 3 grup.",
+                    "example": null,
+                    "timing": "2026: 14 Juli - 27 September",
+                    "source_url": "https://beasiswaperintis.rumahamal.org/faq",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Tahap seleksi",
+                    "needs": "Info berkas, ujian tulis, dan wawancara diumumkan panitia.",
+                    "example": null,
+                    "timing": "Oktober - Desember",
+                    "source_url": "https://beasiswaperintis.rumahamal.org/faq"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Ikut Learning Camp (bimbel UTBK online)",
+                    "needs": "Live class, tryout berkala, dan mentoring selama 6 bulan.",
+                    "example": null,
+                    "timing": "Desember - April",
+                    "source_url": "https://beasiswaperintis.rumahamal.org/faq"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman PLP setelah lolos PTN",
+                    "needs": "Peserta yang lolos ke PTN pilihan Beasiswa Perintis ikut seleksi akhir Perintis Leadership Program.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswaperintis.rumahamal.org/tentang-kami/beasiswa-perintis"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Beasiswa Perintis: FAQ Learning Camp",
+                    "url": "https://beasiswaperintis.rumahamal.org/faq",
+                    "note": "Jadwal 2026, syarat, manfaat."
+                },
+                {
+                    "label": "Beasiswa Perintis: tentang program",
+                    "url": "https://beasiswaperintis.rumahamal.org/tentang-kami/beasiswa-perintis",
+                    "note": "Learning Camp dan PLP (UKT + uang saku 4 tahun)."
+                }
+            ],
+            "qc": "Program untuk siswa kelas 12 / gap year maks 2 tahun, bukan mahasiswa; baris jenjang S1 lama tidak diisi. Daftar berkas dan nominal uang saku belum dipublikasikan."
+        },
+        {
+            "slug": "orbit-ainun-habibie",
+            "names": [
+                "Beasiswa Orbit Ainun Habibie",
+                "Beasiswa ORBIT",
+                "Beasiswa YAAB-ORBIT Hasri Ainun Habibie",
+                "Beasiswa Orbit Hasri Ainun Habibie",
+                "Yayasan Orbit Hasri Ainun Habibie"
+            ],
+            "levels": [
+                "SMA",
+                "S1"
+            ],
+            "confidence": "rendah",
+            "fields": {
+                "institution": "Yayasan Amal Abadi Beasiswa ORBIT Hasri Ainun Habibie (YAAB-ORBIT HAH)",
+                "link": "https://beasiswaorbitainunhabibie.com/",
+                "funding_type": "tunjangan",
+                "funding_summary": "Bantuan biaya pendidikan dari orang tua bimbing (Pola Akta / Dana Abadi) + pelatihan anak bimbing.",
+                "key_benefits": [
+                    "Bantuan biaya pendidikan berkelanjutan",
+                    "Pelatihan karakter, akademik, dan kepemimpinan"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "per bulan sesuai jenjang (Pola Akta)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan pendidikan (Pola Akta)",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": "Situs menulis biaya partisipasi orang tua bimbing Rp400.000/bulan (SMA) dan Rp750.000/bulan (S1); besaran yang diterima anak bimbing tidak dirinci.",
+                        "source_url": "https://beasiswaorbitainunhabibie.com/produk-dan-layanan",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir pengajuan beasiswa online",
+                    "needs": "Formulir meminta data pribadi, data keluarga (penghasilan orang tua, jumlah tanggungan), dan pendidikan.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswaorbitainunhabibie.com/pengajuan-beasiswa/scholarship-application",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dari yayasan",
+                    "needs": "Jadwal dan tahap seleksi tidak dipublikasikan; hubungi yayasan lewat halaman kontak.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswaorbitainunhabibie.com/"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "YAAB-ORBIT HAH: program beasiswa",
+                    "url": "https://beasiswaorbitainunhabibie.com/produk-dan-layanan",
+                    "note": "Skema Dana Abadi dan Pola Akta."
+                },
+                {
+                    "label": "YAAB-ORBIT HAH: formulir pengajuan",
+                    "url": "https://beasiswaorbitainunhabibie.com/pengajuan-beasiswa/scholarship-application",
+                    "note": "Data yang diminta."
+                }
+            ],
+            "qc": "Situs resmi tidak menulis syarat, jadwal, atau tahap seleksi; hanya skema dan formulir. Baris D4 lama tidak diisi (situs hanya menyebut SMA dan S-1)."
+        },
+        {
+            "slug": "moe-taiwan",
+            "names": [
+                "MOE Taiwan Scholarship",
+                "Taiwan Scholarship",
+                "MOE Taiwan Scholarship (Taiwan Scholarship Program)",
+                "Beasiswa MOE Taiwan",
+                "Beasiswa Pemerintah Taiwan (MOE)"
+            ],
+            "levels": [
+                "SMA",
+                "S2",
+                "S3"
+            ],
+            "confidence": "sedang",
+            "distinct": [
+                "ICDF",
+                "Huayu",
+                "HES",
+                "MOFA"
+            ],
+            "fields": {
+                "institution": "Kementerian Pendidikan Taiwan (MOE), lewat kantor perwakilan Taiwan",
+                "link": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+                "requires_interview": true,
+                "funding_type": "penuh",
+                "funding_summary": "Uang kuliah sampai NTD40.000/semester + tunjangan NTD15.000 (S1) atau NTD20.000 (S2/S3) per bulan.",
+                "key_benefits": [
+                    "Uang kuliah dan biaya lain dibayar sampai NTD40.000 per semester",
+                    "Tunjangan hidup NTD15.000/bulan (S1) atau NTD20.000/bulan (S2/S3)",
+                    "Durasi S1 4 tahun, S2 2 tahun, S3 4 tahun (total maks 5 tahun)"
+                ],
+                "requirement_tags": [
+                    "wawancara",
+                    "surat_sehat"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama studi (S1 4 th, S2 2 th, S3 4 th)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Uang kuliah dan biaya lain (maksimal)",
+                        "amount": 40000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "TWD",
+                        "note": "Kelebihan di atas NTD40.000 dibayar sendiri ke kampus.",
+                        "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup S1",
+                        "amount": 15000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TWD",
+                        "note": null,
+                        "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan hidup S2/S3",
+                        "amount": 20000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TWD",
+                        "note": null,
+                        "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Kirim aplikasi beasiswa ke kantor perwakilan Taiwan",
+                    "needs": "Untuk warga asing lulusan SMA atau perguruan tinggi dengan prestasi akademik baik. Program yang tidak sepenuhnya berbahasa Inggris wajib TOCFL minimal Level 3. Jadwal pendaftaran mengikuti kantor perwakilan Taiwan di Indonesia.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar terpisah ke kampus di Taiwan",
+                    "needs": "Pendaftaran kampus dilakukan sendiri, terpisah dari beasiswa.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8",
+                    "after": false
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara di kantor perwakilan",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Serahkan surat penerimaan kampus ke kantor perwakilan",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dan sertifikat beasiswa",
+                    "needs": "Yang lolos menerima sertifikat beasiswa dari kantor perwakilan sebelum berangkat.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Sertifikat TOCFL Level 3",
+                    "detail": "Wajib untuk program yang tidak sepenuhnya berbahasa Inggris.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+                    "source_quote": "A copy of the results or a certificate of TOCFL at Level 3 or above must be submitted."
+                },
+                {
+                    "name": "Surat keterangan sehat (Form B)",
+                    "detail": "Item pemeriksaan sesuai Form B dari situs Taiwan Scholarship.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+                    "source_quote": "Items Required for Health Certificate (Form B)"
+                },
+                {
+                    "name": "Surat penerimaan kampus di Taiwan",
+                    "detail": "Diserahkan ke kantor perwakilan setelah diterima kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8",
+                    "source_quote": "Provide a copy of the admission notice received from the university or college to the overseas mission."
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Taiwan Scholarship: Scholarship Guidelines",
+                    "url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+                    "note": "Tabel perbandingan (pedoman diperbarui 10 Feb 2026)."
+                },
+                {
+                    "label": "Taiwan Scholarship: Application Process",
+                    "url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8",
+                    "note": "Enam langkah pendaftaran."
+                },
+                {
+                    "label": "Taiwan Scholarship: FAQ",
+                    "url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=12",
+                    "note": "Durasi dan aturan beasiswa ganda."
+                }
+            ],
+            "qc": "Hanya MOE Scholarship (Indonesia bukan negara sekutu diplomatik, jadi MOFA tidak berlaku). Jadwal dan daftar berkas lengkap ada di pengumuman kantor perwakilan Taiwan di Jakarta yang belum bisa dibaca. Baris S1 lama (konvensi jenjang tujuan) dilaporkan."
+        },
+        {
+            "slug": "indofood-riset-nugraha",
+            "names": [
+                "Indofood Riset Nugraha",
+                "Indofood Riset Nugraha (IRN)",
+                "Beasiswa Indofood Riset Nugraha",
+                "IRN Indofood"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "rendah",
+            "fields": {
+                "institution": "PT Indofood Sukses Makmur Tbk",
+                "link": "https://www.indofoodrisetnugraha.com/",
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan dana penelitian skripsi untuk mahasiswa S1 PTN/PTS di bidang pangan. Bukan biaya hidup.",
+                "key_benefits": [
+                    "Dana penelitian untuk tugas akhir/skripsi",
+                    "Untuk mahasiswa S1 PTN dan PTS"
+                ],
+                "requirement_tags": [
+                    "proposal"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "dana penelitian skripsi per proposal lolos",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dana penelitian skripsi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Besaran tidak dipublikasikan di situs.",
+                        "source_url": "https://www.indofoodrisetnugraha.com/tentang-irn",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Kirim proposal penelitian skripsi",
+                    "needs": "Proposal mengikuti format di Buku Panduan IRN, dikirim ke Sekretariat IRN.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.indofoodrisetnugraha.com/files/download/Panduan%20IRN%20Edisi%204%20%2017%20Juni.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Evaluasi tahap I (administrasi)",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.indofoodrisetnugraha.com/files/download/Panduan%20IRN%20Edisi%204%20%2017%20Juni.pdf"
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Evaluasi tahap II (substansi oleh panelis)",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.indofoodrisetnugraha.com/files/download/Panduan%20IRN%20Edisi%204%20%2017%20Juni.pdf"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman peserta",
+                    "needs": "Pengumuman periode 2026-2027 terbit 28 September 2026.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.indofoodrisetnugraha.com/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Proposal penelitian",
+                    "detail": "Format sesuai Buku Panduan IRN.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.indofoodrisetnugraha.com/files/download/Panduan%20IRN%20Edisi%204%20%2017%20Juni.pdf",
+                    "source_quote": "Format atau sistematika proposal sesuai ketentuan dalam Buku"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Buku Panduan Indofood Riset Nugraha (Edisi 4, 2021)",
+                    "url": "https://www.indofoodrisetnugraha.com/files/download/Panduan%20IRN%20Edisi%204%20%2017%20Juni.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "IRN: Sekilas Tentang IRN",
+                    "url": "https://www.indofoodrisetnugraha.com/tentang-irn",
+                    "note": "Bentuk program."
+                },
+                {
+                    "label": "Buku Panduan IRN Edisi 4",
+                    "url": "https://www.indofoodrisetnugraha.com/files/download/Panduan%20IRN%20Edisi%204%20%2017%20Juni.pdf",
+                    "note": "Format proposal dan tahap evaluasi."
+                }
+            ],
+            "qc": "Situs resmi tidak memuat jadwal pendaftaran, besaran dana, atau syarat terbaru (halaman syarat \"Coming Soon\"); panduan terakhir 2021."
         }
     ]
 }
