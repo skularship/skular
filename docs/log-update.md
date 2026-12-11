@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.9 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch I: baris bernama "KAIST" kini berisi data KAIST yang sudah dicek (S1 dari beasiswa sarjana KAIST karena mahasiswa yang sudah kuliah boleh daftar sebagai mahasiswa baru; S2 KGPS kuliah penuh + KRW 1 juta/bulan 4 semester; S3 KPS kuliah penuh + KRW 300 ribu/bulan 8 semester; TOEFL iBT 83 / IELTS 6.5), dan data MEXT Undergraduate ikut mengisi baris S1 (MEXT Embassy: Gakubu dan Beasiswa Monbukagakusho S1; syaratnya hanya usia maks 24 dan 12 tahun sekolah). Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.8 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch H: 10 baris lama lagi berisi data dari sumber resmi: Latvian State Scholarships S1/S2/S3 (VIAA; Indonesia termasuk negara penerima 2027/2028, beasiswa 1 tahun akademik, siklus 1 Feb-1 Apr), Danish Government Scholarship S2 (dipilih kampus, bebas kuliah dan/atau tunjangan), TIPP Thailand S2 (Indonesia dukungan penuh, usia maks 45, 6 berkas, tunjangan 7.000 + 7.000-9.000 baht/bulan), Beasiswa Pembangunan Jaya S1 IPB (semester 5, IPK 3,50 atau 3,00 tidak mampu, tenggat 24 Sep 2026), Kartu Sarjana Jepara (Rp1,5 juta/semester, usia maks 23, daftar 1-30 Juni), GrabScholar S1 (alur 2026, keyakinan rendah), SEMESTA SEVIMA (S1 IT penuh + kerja bergaji UMR, CBT-hackathon-wawancara), dan Ernst Mach Grant ASEA-UNINET S3 (usia maks 35, maks 36 bulan, tenggat 1 Mar 2027). Tidak ada baris baru
   - Goal/Value: moat data

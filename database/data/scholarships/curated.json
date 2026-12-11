@@ -6999,7 +6999,8 @@
                 "KAIST International Undergraduate Admission"
             ],
             "levels": [
-                "SMA"
+                "SMA",
+                "S1"
             ],
             "only_levels": true,
             "confidence": "tinggi",
@@ -7228,7 +7229,10 @@
                 "opening_date": "2026-11-10",
                 "closing_date": "2027-01-14"
             },
-            "qc": "Sumber resmi siklus ini (admisi Fall 2027). Beasiswa otomatis untuk yang diterima, tanpa pendaftaran terpisah. Biaya pendaftaran USD 80 adalah biaya admisi kampus (bukan pungutan beasiswa). Untuk lulusan SMA (atau yang lulus paling lambat 31 Agu 2027), WNA tanpa kewarganegaraan Korea; mahasiswa yang sudah kuliah boleh daftar sebagai mahasiswa baru (bukan transfer), jadi school_grades sengaja tidak diisi. Skor bahasa hanya \"disarankan\", jadi language_minimums tidak diisi. Jalur Early (22 Sep-22 Okt 2026) sudah tutup. funding_type parsial: KAIST sendiri memperkirakan sisa biaya sekitar KRW 280 ribu/bulan. Harus menjaga IPK di atas 2,7/4,3 setelah tahun pertama. study_fields sains/teknologi/teknik karena KAIST kampus sains dan teknik (perlu dicek bila ada jurusan bisnis/humaniora S1). QC 5 fakta (tuition 8 semester; KRW 350.000/bulan; tutup 14 Jan 2027 18.00 KST; skor tes standar wajib; wawancara 3 Mar bila diminta) cocok."
+            "qc": "Sumber resmi siklus ini (admisi Fall 2027). Beasiswa otomatis untuk yang diterima, tanpa pendaftaran terpisah. Biaya pendaftaran USD 80 adalah biaya admisi kampus (bukan pungutan beasiswa). Untuk lulusan SMA (atau yang lulus paling lambat 31 Agu 2027), WNA tanpa kewarganegaraan Korea; mahasiswa yang sudah kuliah boleh daftar sebagai mahasiswa baru (bukan transfer), jadi school_grades sengaja tidak diisi. Skor bahasa hanya \"disarankan\", jadi language_minimums tidak diisi. Jalur Early (22 Sep-22 Okt 2026) sudah tutup. funding_type parsial: KAIST sendiri memperkirakan sisa biaya sekitar KRW 280 ribu/bulan. Harus menjaga IPK di atas 2,7/4,3 setelah tahun pertama. study_fields sains/teknologi/teknik karena KAIST kampus sains dan teknik (perlu dicek bila ada jurusan bisnis/humaniora S1). QC 5 fakta (tuition 8 semester; KRW 350.000/bulan; tutup 14 Jan 2027 18.00 KST; skor tes standar wajib; wawancara 3 Mar bila diminta) cocok.",
+            "exact_names": [
+                "KAIST"
+            ]
         },
         {
             "slug": "chevening",
@@ -10042,7 +10046,8 @@
                 "Beasiswa MEXT Jepang"
             ],
             "levels": [
-                "SMA"
+                "SMA",
+                "S1"
             ],
             "confidence": "tinggi",
             "create": {
@@ -10236,7 +10241,10 @@
                 }
             ],
             "dates": null,
-            "qc": "Sumber resmi studyinjapan.go.jp (pedoman 2027). Lahir pada/setelah 2 Apr 2002 = usia maks 24; 12 tahun sekolah sampai Maret 2027. Tanggal tutup Kedutaan Indonesia tidak tertulis di sumber, jadi hanya bulan buka (April). Bidang seni/musik tidak bisa. QC 5 fakta (¥117.000; kuliah dibebaskan; ujian tulis per bidang; rekomendasi guru; hasil setelah Feb 2027) cocok."
+            "qc": "Sumber resmi studyinjapan.go.jp (pedoman 2027). Lahir pada/setelah 2 Apr 2002 = usia maks 24; 12 tahun sekolah sampai Maret 2027. Tanggal tutup Kedutaan Indonesia tidak tertulis di sumber, jadi hanya bulan buka (April). Bidang seni/musik tidak bisa. QC 5 fakta (¥117.000; kuliah dibebaskan; ujian tulis per bidang; rekomendasi guru; hasil setelah Feb 2027) cocok.",
+            "exact_names": [
+                "MEXT Embassy: Gakubu (S1)"
+            ]
         },
         {
             "slug": "gates-cambridge-master",
@@ -22251,6 +22259,208 @@
                 }
             ],
             "qc": "Dicek dari FAQ resmi OeAD untuk tahun akademik 2027/2028 dan daftar program OeAD: WNI termasuk, Full PhD maks 36 bulan, usia maks 35, kampus mitra ASEA-UNINET, tenggat 1 Maret 2027. Besaran bulanan tidak tertulis di FAQ."
+        },
+        {
+            "slug": "kaist-graduate-s2",
+            "names": [
+                "KAIST Graduate Scholarship",
+                "KAIST Scholarship (Graduate)"
+            ],
+            "exact_names": [
+                "KAIST"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
+                "link": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                "requires_language_test": true,
+                "language_minimums": {
+                    "ielts": 6.5,
+                    "toefl_ibt": 83
+                },
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah penuh + asuransi + tunjangan; KAIST Global Presidential Scholarship (KGPS) KRW 1.000.000/bulan selama 4 semester.",
+                "key_benefits": [
+                    "Biaya kuliah penuh dan asuransi kesehatan nasional",
+                    "KAIST Global Presidential Scholarship (KGPS): KRW 1.000.000/bulan. 4 semester",
+                    "Otomatis dipertimbangkan, tanpa pendaftaran terpisah"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "toefl_ibt",
+                    "toeic"
+                ],
+                "study_fields": [
+                    "sains",
+                    "teknologi",
+                    "teknik"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "4 semester reguler",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "KRW",
+                        "note": null,
+                        "source_url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan bulanan KAIST Global Presidential Scholarship",
+                        "amount": 1000000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "KRW",
+                        "note": "Tunjangan riset tambahan bisa berbeda per college.",
+                        "source_url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar admisi pascasarjana KAIST dan pilih opsi KAIST scholarship",
+                    "needs": "Gelar S1 saat mulai kuliah; TOEFL iBT 83 / IELTS 6.5 / TOEIC 720. Semua departemen kecuali GDI-GTIP. Admisi Spring/Fall.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman admisi dan beasiswa",
+                    "needs": "Calon terbaik direkomendasikan kepala departemen.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "KAIST Admission: KAIST Scholarship",
+                    "url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                    "note": "Cakupan KAIST Scholarship, KGPS, KPS."
+                },
+                {
+                    "label": "KAIST Admission: Eligibility",
+                    "url": "https://admission.kaist.ac.kr/intl-graduate/Admission/Eligibility",
+                    "note": "Syarat gelar dan skor bahasa Inggris."
+                }
+            ],
+            "qc": "Dicek dari laman admisi pascasarjana KAIST: beasiswa kuliah penuh + asuransi + tunjangan untuk 94% mahasiswa internasional. KAIST Global Presidential Scholarship (KGPS) KRW 1.000.000/bulan selama 4 semester. TOEFL iBT 83 / IELTS 6.5 / TOEIC 720. Tanggal admisi tidak terbaca (halaman Timeline gagal dibuka)."
+        },
+        {
+            "slug": "kaist-graduate-s3",
+            "names": [
+                "KAIST Graduate Scholarship",
+                "KAIST Scholarship (Graduate)"
+            ],
+            "exact_names": [
+                "KAIST"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
+                "link": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                "requires_language_test": true,
+                "language_minimums": {
+                    "ielts": 6.5,
+                    "toefl_ibt": 83
+                },
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah penuh + asuransi + tunjangan; KAIST Prestige Scholarship (KPS) KRW 300.000/bulan selama 8 semester.",
+                "key_benefits": [
+                    "Biaya kuliah penuh dan asuransi kesehatan nasional",
+                    "KAIST Prestige Scholarship (KPS): KRW 300.000/bulan. 8 semester",
+                    "Otomatis dipertimbangkan, tanpa pendaftaran terpisah"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "toefl_ibt",
+                    "toeic"
+                ],
+                "study_fields": [
+                    "sains",
+                    "teknologi",
+                    "teknik"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "8 semester reguler",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "KRW",
+                        "note": null,
+                        "source_url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan bulanan KAIST Prestige Scholarship",
+                        "amount": 300000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "KRW",
+                        "note": "Tunjangan riset tambahan bisa berbeda per college.",
+                        "source_url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar admisi pascasarjana KAIST dan pilih opsi KAIST scholarship",
+                    "needs": "Gelar S2 (atau jalur integrated S2-S3) saat mulai kuliah; TOEFL iBT 83 / IELTS 6.5 / TOEIC 720. Semua departemen kecuali GDI-GTIP. Admisi Spring/Fall.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman admisi dan beasiswa",
+                    "needs": "Calon terbaik direkomendasikan kepala departemen.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "KAIST Admission: KAIST Scholarship",
+                    "url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship",
+                    "note": "Cakupan KAIST Scholarship, KGPS, KPS."
+                },
+                {
+                    "label": "KAIST Admission: Eligibility",
+                    "url": "https://admission.kaist.ac.kr/intl-graduate/Admission/Eligibility",
+                    "note": "Syarat gelar dan skor bahasa Inggris."
+                }
+            ],
+            "qc": "Dicek dari laman admisi pascasarjana KAIST: beasiswa kuliah penuh + asuransi + tunjangan untuk 94% mahasiswa internasional. KAIST Prestige Scholarship (KPS) KRW 300.000/bulan selama 8 semester. TOEFL iBT 83 / IELTS 6.5 / TOEIC 720. Tanggal admisi tidak terbaca (halaman Timeline gagal dibuka)."
         }
     ]
 }
