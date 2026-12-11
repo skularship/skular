@@ -42,8 +42,10 @@ use Spatie\Permission\Traits\HasRoles;
  * @property int|null $current_semester Current college semester from profiling (null = not in college / not answered).
  * @property int|null $school_grade School grade 7-12 from profiling (revisi 2026-12-10, null = not at school / not answered).
  * @property int|null $graduation_year Year the mentee finished their current level (null = still studying / not answered).
- * @property CampusType|null $campus_type Campus kind now, or aimed for when not in college yet (profiling, 2026-12-08).
- * @property string|null $campus_name Campus name as typed (optional).
+ * @property CampusType|null $campus_type Campus kind now, or of the campus aimed for when the scholarship is for the next level (profiling, 2026-12-08; revisi 2026-12-11: derived from the listed campus or the country).
+ * @property string|null $campus_name University now, or the one aimed for when the scholarship is for the next level (revisi 2026-12-11).
+ * @property string|null $school_name SMP/SMA/SMK now, or the one aimed for when the scholarship is for the next school level (revisi 2026-12-11).
+ * @property bool|null $campus_is_target Whether the campus/school is the aimed one (true) or the current one (false); null = answered before the place step.
  * @property StudyField|null $study_field Rumpun jurusan, current or planned.
  * @property string|null $major Major as typed (optional).
  * @property string|null $province Domicile province (config/regions.php).
@@ -269,6 +271,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
             'has_sktm' => 'boolean',
             'other_scholarship' => 'boolean',
             'has_disability' => 'boolean',
+            'campus_is_target' => 'boolean',
             'desired_countries' => 'array',
             'age' => 'integer',
             'gender' => Gender::class,

@@ -61,7 +61,9 @@ return [
             // commissions and payout requests (destination, account name and number).
             // 1.15 (2026-12-11): optional destination countries, other scholarship (double funding) and disability
             // status in profiling, used only for matching.
-            'version' => '1.15',
+            // 1.16 (2026-12-11): profiling asks the country and the school or campus (now or aimed for) instead of a
+            // study-location preference; the school name is stored too.
+            'version' => '1.16',
             'effective_at' => '2026-12-11',
         ],
         'terms' => [

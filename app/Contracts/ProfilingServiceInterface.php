@@ -49,7 +49,7 @@ interface ProfilingServiceInterface
      *
      * And the optional gender, disability, other-scholarship and destination-country answers.
      *
-     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null, has_disability: bool|null, other_scholarship: bool|null, desired_countries: list<string>}
+     * @return array{campus_type: string|null, campus_name: string|null, school_name: string|null, study_country: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null, has_disability: bool|null, other_scholarship: bool|null, desired_countries: list<string>}
      */
     public function studyFieldParts(User $user): array;
 }

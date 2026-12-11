@@ -676,6 +676,8 @@ Index: `(user_id, document, version)`
 | `desired_level` | varchar | ya |  |
 | `desired_location` | varchar | ya |  |
 | `desired_countries` | json | ya |  |
+| `school_name` | varchar(120) | ya | Nama sekolah (SMP/SMA/SMK) sekarang atau tujuan, langkah *Tempat studi* (revisi 2026-12-11) |
+| `campus_is_target` | tinyint | ya | 1 = kampus di profil adalah kampus tujuan (mentee pindah jenjang), 0 = kampus sekarang, null = profil lama (dianggap kampus sekarang) |
 | `cluster_id` | integer | ya |  |
 | `phone` | varchar | ya |  |
 | `subscription` | varchar | ya |  |

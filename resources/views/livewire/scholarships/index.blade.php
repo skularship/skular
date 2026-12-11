@@ -319,7 +319,7 @@
         <section id="rekomendasi" aria-labelledby="rekomendasi-title" data-test="recommendation-section" data-tour="list" x-show="! matching" x-transition.opacity.duration.400ms>
             {{-- Data beasiswa 2026-12-08: mentees profiled before the "Kampus & jurusan" step are asked once, in one tap. --}}
             @if (auth()->user()?->hasCompletedProfile() && (auth()->user()->campus_type === null || auth()->user()->study_field === null))
-                <a href="{{ route('profiling', ['step' => array_search('study_field', \App\Services\ProfilingService::STEPS, true) + 1]) }}" wire:navigate class="mb-3 flex items-center gap-3 rounded-2xl border-2 border-brand-line bg-white px-4 py-3 text-sm text-zinc-700 hover:border-brand-teal/50" data-test="complete-campus">
+                <a href="{{ route('profiling', ['step' => array_search(auth()->user()->campus_type === null ? 'desired_location' : 'study_field', \App\Services\ProfilingService::STEPS, true) + 1]) }}" wire:navigate class="mb-3 flex items-center gap-3 rounded-2xl border-2 border-brand-line bg-white px-4 py-3 text-sm text-zinc-700 hover:border-brand-teal/50" data-test="complete-campus">
                     <x-icons.app-icon name="academic-cap" class="size-5 shrink-0 text-brand-teal" />
                     <span class="min-w-0 flex-1"><span class="font-display font-bold text-brand-ink">{{ __('Isi kampus & jurusanmu') }}</span> {{ __('biar rekomendasinya lebih tepat.') }}</span>
                     <x-icons.app-icon name="chevron-right" class="size-4 shrink-0 text-zinc-400" />

@@ -87,6 +87,7 @@ class MenteeTrackService implements MenteeTrackServiceInterface
             'Skor bahasa' => $user->language_score,
             'Rumpun jurusan' => $user->study_field?->getLabel(),
             'Kampus' => trim(($user->campus_type?->getLabel() ?? '').' '.($user->campus_name ?? '')) ?: null,
+            'Sekolah' => $user->school_name,
             'Jurusan' => $user->major,
             'Provinsi' => $user->province,
             'Usia' => $user->age !== null ? (string) $user->age : null,

@@ -6,12 +6,11 @@ use App\Concerns\ProfilingRules;
 use App\Contracts\ActivityTrackerInterface;
 use App\Contracts\CvServiceInterface;
 use App\Contracts\EffortRewardServiceInterface;
+use App\Contracts\InstitutionDirectoryInterface;
 use App\Contracts\ProfilingServiceInterface;
 use App\Data\CvSectionData;
 use App\Enums\ActivityName;
-use App\Enums\CampusType;
 use App\Enums\EducationLevel;
-use App\Enums\LocationScope;
 use App\Enums\StudyField;
 use App\Livewire\Concerns\CelebratesSmallWins;
 use App\Models\Cluster;
@@ -21,12 +20,14 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Renderless;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
 /**
- * The eight question profiling wizard of the onboarding flow.
+ * The eight question profiling wizard of the onboarding flow: level, scholarship level, place (country + school or
+ * campus, revisi 2026-12-11), score, age, SKTM, study field and province, phone.
  *
  * Answers are collected in the browser while the mentee walks the steps and
  * are only sent to the backend once, from submit(), at the end of the wizard.
@@ -38,7 +39,6 @@ use Livewire\Component;
  * @property-read string $currentLabel
  * @property-read Collection<int, Cluster> $clusters
  * @property-read array<string, string> $levelOptions
- * @property-read array<string, string> $locationOptions
  * @property-read array<string, mixed> $initialAnswers
  * @property-read string $storageKey
  * @property-read User $profile
@@ -61,8 +61,9 @@ class Wizard extends Component
         'gpa' => 'Nilai',
         'has_sktm' => 'SKTM',
         'desired_level' => 'Target',
-        'desired_location' => 'Lokasi',
-        'study_field' => 'Kampus & daerah',
+        // Revisi 2026-12-11: the place step (country + school/campus) replaces the old location question.
+        'desired_location' => 'Tempat studi',
+        'study_field' => 'Jurusan & daerah',
         'phone' => 'Telepon',
     ];
 
@@ -149,7 +150,7 @@ class Wizard extends Component
         $steps = $profiling_service->steps();
         $payload = [];
 
-        foreach ([...$steps, ...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS] as $step) {
+        foreach ([...$steps, ...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS, ...self::PLACE_PARTS] as $step) {
             $payload[$step] = $this->normaliseValue($step, $answers[$step] ?? null);
         }
 
@@ -165,6 +166,7 @@ class Wizard extends Component
         // countries (location step, abroad only).
         $payload['other_scholarship'] = $this->normaliseValue('other_scholarship', $answers['other_scholarship'] ?? null);
         $payload['has_disability'] = $this->normaliseValue('has_disability', $answers['has_disability'] ?? null);
+        // Revisi 2026-12-11: the location and countries are derived from the place step's country by the service.
         $payload['desired_countries'] = is_array($answers['desired_countries'] ?? null)
             ? array_values(array_filter($answers['desired_countries'], 'is_string'))
             : [];
@@ -280,20 +282,6 @@ class Wizard extends Component
     }
 
     /**
-     * Get the study destination options offered while profiling.
-     *
-     * Only domestic and international study remain here; funding categories
-     * are a scholarship attribute and must never be a location answer.
-     *
-     * @return array<string, string>
-     */
-    #[Computed]
-    public function locationOptions(): array
-    {
-        return LocationScope::studyDestinationOptions();
-    }
-
-    /**
      * Rumpun jurusan options with example majors (data beasiswa 2026-12-08).
      *
      * @return array<string, array{label: string, examples: string}>
@@ -311,25 +299,55 @@ class Wizard extends Component
     }
 
     /**
-     * Campus kind options.
+     * Country answers of the place step (revisi 2026-12-11): Indonesia first, the countries abroad, and "luar negeri,
+     * belum tahu" for a destination that is not decided yet.
      *
      * @return array<string, string>
      */
     #[Computed]
-    public function campusTypeOptions(): array
+    public function countryChoices(): array
     {
-        return CampusType::options();
+        $home = (string) config('regions.home_country', 'Indonesia');
+        $choices = [$home => $home];
+
+        foreach ((array) config('regions.countries', []) as $country) {
+            $choices[(string) $country] = (string) $country;
+        }
+
+        return $choices + [self::ABROAD_UNDECIDED => __('Luar negeri, belum tahu')];
     }
 
     /**
-     * Destination countries abroad (permintaan Farhan 2026-12-11), optional, at most five.
+     * The levels each level studies alongside (EducationLevel::matchingLevels()), so the browser knows whether the
+     * scholarship the mentee looks for is for the next level (revisi 2026-12-11, place step).
      *
-     * @return list<string>
+     * @return array<string, list<string>>
      */
     #[Computed]
-    public function countryOptions(): array
+    public function levelMatches(): array
     {
-        return array_values((array) config('regions.countries', []));
+        $matches = [];
+
+        foreach (EducationLevel::cases() as $level) {
+            $matches[$level->value] = array_values(array_map(fn (EducationLevel $match): string => $match->value, $level->matchingLevels()));
+        }
+
+        return $matches;
+    }
+
+    /**
+     * Universities of a country matching what the mentee types on the place step (revisi 2026-12-11).
+     *
+     * @return list<array{name: string, short: string|null, ownership: string|null}>
+     */
+    #[Renderless]
+    public function searchInstitutions(mixed $country, mixed $query, InstitutionDirectoryInterface $directory): array
+    {
+        if (! is_string($country) || ! in_array($country, self::countryAnswers(), true) || ! is_string($query)) {
+            return [];
+        }
+
+        return $directory->search($country, mb_substr($query, 0, 80));
     }
 
     /**
@@ -374,7 +392,7 @@ class Wizard extends Component
             $answers[$part] = $value === null || $value === '' ? null : (string) $value;
         }
 
-        foreach ([...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS] as $part) {
+        foreach ([...self::STUDY_FIELD_PARTS, ...self::SCORE_PARTS, ...self::PLACE_PARTS] as $part) {
             $value = $this->answers[$part] ?? null;
             $answers[$part] = $value === null || $value === '' ? null : (string) $value;
         }
@@ -473,6 +491,7 @@ class Wizard extends Component
         foreach (array_keys($errors) as $key) {
             $step = explode('.', (string) $key)[0];
             $step = in_array($step, self::STUDY_FIELD_PARTS, true) ? 'study_field' : $step;
+            $step = in_array($step, self::PLACE_PARTS, true) ? 'desired_location' : $step;
             $step = in_array($step, self::SCORE_PARTS, true) ? 'gpa' : $step;
             $step = in_array($step, ['gender', 'has_disability'], true) ? 'age' : $step;
             $step = $step === 'other_scholarship' ? 'has_sktm' : $step;

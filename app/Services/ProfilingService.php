@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Concerns\ProfilingRules;
+use App\Contracts\InstitutionDirectoryInterface;
 use App\Contracts\ProfilingServiceInterface;
 use App\Enums\CampusType;
 use App\Enums\EducationLevel;
@@ -30,14 +31,16 @@ class ProfilingService implements ProfilingServiceInterface
      * @var array<int, string>
      */
     public const STEPS = [
-        // Keputusan Farhan 2026-12-09 ("kita mau langsung tau dia menuju ke mana"): the goal first, the scholarship
-        // jenjang the mentee aims for; then the current level (+ semester) and the score that fits it (IPK or rapor).
-        'desired_level',
+        // Revisi 2026-12-11 (permintaan Farhan, "logika profiling awal-awal"): the current level (+ semester/kelas),
+        // then the scholarship jenjang the mentee looks for, then the place: for the next level (e.g. SMA -> S1) the
+        // destination country and school/campus, otherwise the country and school/campus they study at now (this
+        // replaces the old "lokasi beasiswa" and "kuliah di mana" questions); then the score (IPK or rapor).
         'level',
+        'desired_level',
+        'desired_location',
         'gpa',
         'age',
         'has_sktm',
-        'desired_location',
         // Revisi 2026-12-10 (Farhan): the separate "Bidang" step is gone; its cluster follows the rumpun jurusan.
         'study_field',
         'phone',
@@ -143,11 +146,10 @@ class ProfilingService implements ProfilingServiceInterface
         $uses_report = self::usesReportGrade($level, $semester);
         [$school_grade, $graduation_year] = self::gradeAndGraduation($level, $semester, $answers);
         $language_score = self::languageScore($answers['language_score'] ?? null);
-        $location = LocationScope::from((string) $validated['desired_location']);
-        // Permintaan Farhan 2026-12-11: countries only matter abroad; an empty pick means "belum tahu".
-        $countries = $location === LocationScope::LuarNegeri ? Scholarship::knownCountries($validated['desired_countries'] ?? []) : [];
+        $desired_level = EducationLevel::from((string) $validated['desired_level']);
+        $place = $this->placeAnswers($validated, $level, $desired_level);
 
-        DB::transaction(function () use ($user, $validated, $level, $semester, $uses_report, $school_grade, $graduation_year, $language_score, $location, $countries): void {
+        DB::transaction(function () use ($user, $validated, $level, $desired_level, $semester, $uses_report, $school_grade, $graduation_year, $language_score, $place): void {
             $user->forceFill([
                 'level' => $level,
                 // Optional (revisi 2026-12-07): only kept for a mentee who is in college now.
@@ -167,13 +169,15 @@ class ProfilingService implements ProfilingServiceInterface
                 // empty: the disability answer is sensitive, so the mentee can always take it back.
                 'other_scholarship' => isset($validated['other_scholarship']) ? (bool) $validated['other_scholarship'] : null,
                 'has_disability' => isset($validated['has_disability']) ? (bool) $validated['has_disability'] : null,
-                'desired_level' => EducationLevel::from((string) $validated['desired_level']),
-                'desired_location' => $location,
-                'desired_countries' => $countries === [] ? null : $countries,
+                'desired_level' => $desired_level,
+                'desired_location' => $place['location'],
+                'desired_countries' => $place['countries'] === [] ? null : $place['countries'],
                 'cluster_id' => self::clusterFor(StudyField::from((string) $validated['study_field'])) ?? (filled($validated['cluster'] ?? null) ? (int) $validated['cluster'] : $user->cluster_id),
                 'study_field' => StudyField::from((string) $validated['study_field']),
-                'campus_type' => CampusType::from((string) $validated['campus_type']),
-                'campus_name' => self::cleanText($validated['campus_name'] ?? null),
+                'campus_type' => $place['campus_type'],
+                'campus_name' => $place['campus_name'],
+                'school_name' => $place['school_name'],
+                'campus_is_target' => $place['is_target'],
                 'major' => self::cleanText($validated['major'] ?? null),
                 'province' => filled($validated['province'] ?? null) ? (string) $validated['province'] : null,
                 'phone' => (string) $validated['phone'],
@@ -185,6 +189,61 @@ class ProfilingService implements ProfilingServiceInterface
         });
 
         return $user;
+    }
+
+    /**
+     * The location, countries, campus kind and school/campus name from the place step (revisi 2026-12-11).
+     *
+     * The country decides the location (Indonesia = dalam negeri, any other answer = luar negeri with that country);
+     * the campus kind follows the listed campus, the country (abroad), or for an unlisted Indonesian campus the
+     * mentee's own answer. A school (SMP/SMA/SMK) is kept apart from the campus. An older client without a country
+     * answer still sends the location, countries and campus kind itself.
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array{location: LocationScope, countries: list<string>, campus_type: CampusType, campus_name: string|null, school_name: string|null, is_target: bool|null}
+     */
+    private function placeAnswers(array $validated, EducationLevel $level, EducationLevel $desired_level): array
+    {
+        $country = is_string($validated['study_country'] ?? null) ? $validated['study_country'] : '';
+        $answered_type = CampusType::tryFrom(is_string($validated['campus_type'] ?? null) ? $validated['campus_type'] : '');
+
+        if ($country === '') {
+            $location = LocationScope::from((string) $validated['desired_location']);
+
+            return [
+                'location' => $location,
+                // Permintaan Farhan 2026-12-11: countries only matter abroad; an empty pick means "belum tahu".
+                'countries' => $location === LocationScope::LuarNegeri ? Scholarship::knownCountries($validated['desired_countries'] ?? []) : [],
+                'campus_type' => $answered_type ?? CampusType::Belum,
+                'campus_name' => self::cleanText($validated['campus_name'] ?? null),
+                'school_name' => self::cleanText($validated['school_name'] ?? null),
+                'is_target' => null,
+            ];
+        }
+
+        $home = $country === (string) config('regions.home_country', 'Indonesia');
+        $school = self::placeKind($level, $desired_level) === 'school';
+        $name = self::cleanText($validated[$school ? 'school_name' : 'campus_name'] ?? null);
+        $listed = ! $school && $name !== null ? app(InstitutionDirectoryInterface::class)->find($country, $name) : null;
+
+        $campus_type = match (true) {
+            $school => CampusType::Belum,
+            ! $home => CampusType::LuarNegeri,
+            $name === null => CampusType::Belum,
+            $listed !== null && $listed['ownership'] !== null => CampusType::from($listed['ownership']),
+            in_array($answered_type, [CampusType::Negeri, CampusType::Swasta], true) => $answered_type,
+            default => CampusType::Belum,
+        };
+
+        return [
+            'location' => $home ? LocationScope::DalamNegeri : LocationScope::LuarNegeri,
+            'countries' => $home || $country === self::ABROAD_UNDECIDED ? [] : Scholarship::knownCountries([$country]),
+            'campus_type' => $campus_type,
+            // A picked campus is stored with its listed name, so it matches the scholarship campus lists.
+            'campus_name' => $school ? null : ($listed['name'] ?? $name),
+            'school_name' => $school ? $name : null,
+            'is_target' => self::isTransition($level, $desired_level),
+        ];
     }
 
     /**
@@ -253,7 +312,7 @@ class ProfilingService implements ProfilingServiceInterface
      *
      * Also the optional extras of permintaan Farhan 2026-12-11 (disability, other scholarship, destination countries).
      *
-     * @return array{campus_type: string|null, campus_name: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null, has_disability: bool|null, other_scholarship: bool|null, desired_countries: list<string>}
+     * @return array{campus_type: string|null, campus_name: string|null, school_name: string|null, study_country: string|null, major: string|null, province: string|null, report_average: float|null, gender: string|null, has_disability: bool|null, other_scholarship: bool|null, desired_countries: list<string>}
      */
     public function studyFieldParts(User $user): array
     {
@@ -265,9 +324,24 @@ class ProfilingService implements ProfilingServiceInterface
             'report_average' => $user->report_average === null ? null : (float) $user->report_average,
             'campus_type' => $user->campus_type?->value,
             'campus_name' => $user->campus_name,
+            'school_name' => $user->school_name,
+            'study_country' => self::countryAnswer($user),
             'major' => $user->major,
             'province' => $user->province,
         ];
+    }
+
+    /**
+     * The place step's country answer for a stored profile: Indonesia, the (first) country abroad, or "luar negeri,
+     * belum tahu" (revisi 2026-12-11).
+     */
+    public static function countryAnswer(User $user): ?string
+    {
+        return match ($user->desired_location) {
+            LocationScope::DalamNegeri => (string) config('regions.home_country', 'Indonesia'),
+            LocationScope::LuarNegeri => Scholarship::knownCountries($user->desired_countries)[0] ?? self::ABROAD_UNDECIDED,
+            default => null,
+        };
     }
 
     /**

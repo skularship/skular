@@ -100,10 +100,11 @@
                             [__('Rata-rata rapor'), $profile->report_average !== null ? rtrim(rtrim(number_format((float) $profile->report_average, 2, ',', ''), '0'), ',') : null, 'gpa'],
                             [__('Skor tes bahasa'), $profile->language_score, 'gpa'],
                             [__('Target jenjang'), $profile->desired_level?->label(), 'desired_level'],
-                            [__('Tujuan studi'), $profile->desired_location?->label(), 'desired_location'],
-                            [__('Kampus & jurusan'), collect([$profile->campus_name, $profile->major])->filter()->implode(' · ') ?: $profile->study_field?->getLabel(), 'study_field'],
+                            [__('Negara'), match ($profile->desired_location) { \App\Enums\LocationScope::DalamNegeri => config('regions.home_country'), \App\Enums\LocationScope::LuarNegeri => implode(', ', \App\Models\Scholarship::knownCountries($profile->desired_countries)) ?: __('Luar negeri'), default => null }, 'desired_location'],
+                            [__('Sekolah'), $profile->school_name, 'desired_location'],
+                            [__('Kampus'), $profile->campus_name, 'desired_location'],
+                            [__('Jurusan'), $profile->major ?: $profile->study_field?->getLabel(), 'study_field'],
                             [__('SKTM / KIS'), $profile->has_sktm === null ? null : ($profile->has_sktm ? __('Punya') : __('Belum ada')), 'has_sktm'],
-                            [__('Negara tujuan'), $profile->desired_location === \App\Enums\LocationScope::LuarNegeri ? implode(', ', \App\Models\Scholarship::knownCountries($profile->desired_countries)) : null, 'desired_location'],
                             [__('Beasiswa lain'), $profile->other_scholarship === null ? null : ($profile->other_scholarship ? __('Sedang menerima') : __('Tidak ada')), 'has_sktm'],
                             [__('Disabilitas'), $profile->has_disability === null ? null : ($profile->has_disability ? __('Ya') : __('Tidak')), 'age'],
                             [__('Nomor telepon'), $profile->phone, 'phone'],
@@ -148,6 +149,11 @@
             --}}
             x-data="{
                 steps: @js($this->steps),
+                levelMatches: @js($this->levelMatches),
+                homeCountry: @js((string) config('regions.home_country', 'Indonesia')),
+                suggestions: [],
+                suggestTimer: null,
+                campusListed: false,
                 labels: @js($this->stepLabels),
                 answers: @js($this->initialAnswers),
                 step: @js($this->step),
@@ -170,6 +176,11 @@
                     }
 
                     this.syncUrl();
+
+                    if (this.currentKey === 'desired_location') {
+                        this.preparePlace();
+                    }
+
                     this.$nextTick(() => this.revealActiveStep());
                 },
                 get total() {
@@ -230,12 +241,117 @@
 
                     return ratio >= 0.875 ? 'Sangat baik' : (ratio >= 0.75 ? 'Baik' : 'Cukup');
                 },
+                {{-- Revisi 2026-12-11: the place step asks the destination when the scholarship is for the next level
+                     (mirrors ProfilingRules::isTransition()/placeKind()). --}}
+                get isTransition() {
+                    const matches = this.levelMatches[this.answers.level] || [];
+
+                    return ! this.isEmpty(this.answers.level) && ! this.isEmpty(this.answers.desired_level) && ! matches.includes(this.answers.desired_level);
+                },
+                get placeKind() {
+                    const target = this.isTransition ? this.answers.desired_level : this.answers.level;
+
+                    return ['SMP', 'SMA', 'SMK'].includes(target) ? 'school' : 'university';
+                },
+                get placeKey() {
+                    return this.placeKind === 'school' ? 'school_name' : 'campus_name';
+                },
+                get placeQuestion() {
+                    if (this.placeKind === 'school') {
+                        const level = this.isTransition ? this.answers.desired_level : this.answers.level;
+
+                        return this.isTransition ? level + ' tujuanmu?' : 'Sekarang di ' + level + ' mana?';
+                    }
+
+                    return this.isTransition ? 'Kampus tujuanmu?' : 'Sekarang kuliah di kampus mana?';
+                },
+                get placePlaceholder() {
+                    if (this.placeKind === 'school') {
+                        return 'Tulis nama sekolahnya';
+                    }
+
+                    return this.answers.study_country === this.homeCountry ? 'Ketik, mis. UGM atau Universitas Brawijaya' : 'Ketik nama kampusnya';
+                },
+                get needsOwnership() {
+                    return this.placeKind === 'university'
+                        && this.answers.study_country === this.homeCountry
+                        && ! this.isEmpty(this.answers.campus_name)
+                        && ! this.campusListed;
+                },
+                preparePlace() {
+                    if (! this.isTransition && this.isEmpty(this.answers.study_country)) {
+                        this.answers.study_country = this.homeCountry;
+                    }
+
+                    this.checkListed();
+                },
+                placeCountryChanged() {
+                    this.suggestions = [];
+                    this.checkListed();
+                    this.$nextTick(() => document.getElementById('input-place-name')?.focus({ preventScroll: true }));
+                },
+                campusTyped() {
+                    this.campusListed = false;
+                    this.revalidate();
+                    clearTimeout(this.suggestTimer);
+                    this.suggestTimer = setTimeout(() => this.suggest(), 220);
+                },
+                suggest() {
+                    const country = this.answers.study_country;
+                    const query = String(this.answers.campus_name || '').trim();
+
+                    if (this.isEmpty(country) || query.length < 2) {
+                        this.suggestions = [];
+
+                        return;
+                    }
+
+                    this.$wire.searchInstitutions(country, query).then((items) => {
+                        if (country === this.answers.study_country && query === String(this.answers.campus_name || '').trim()) {
+                            this.suggestions = Array.isArray(items) ? items : [];
+                        }
+                    }).catch(() => {
+                        this.suggestions = [];
+                    });
+                },
+                pickCampus(item) {
+                    this.answers.campus_name = item.name;
+                    this.campusListed = true;
+                    this.suggestions = [];
+
+                    if (item.ownership) {
+                        this.answers.campus_type = item.ownership;
+                    }
+
+                    this.save();
+                    this.revalidate();
+                },
+                checkListed() {
+                    const country = this.answers.study_country;
+                    const name = String(this.answers.campus_name || '').trim();
+
+                    this.campusListed = false;
+
+                    if (this.placeKind !== 'university' || this.isEmpty(country) || name === '') {
+                        return;
+                    }
+
+                    this.$wire.searchInstitutions(country, name).then((items) => {
+                        const wanted = name.toLowerCase();
+
+                        this.campusListed = (items || []).some((item) => item.name.toLowerCase() === wanted || String(item.short || '').toLowerCase() === wanted);
+                    }).catch(() => {});
+                },
                 isEmpty(value) {
                     return value === null || value === undefined || String(value).trim() === '';
                 },
                 isAnswered(key) {
                     if (key === 'study_field') {
-                        return ! this.isEmpty(this.answers.study_field) && ! this.isEmpty(this.answers.campus_type) && ! this.isEmpty(this.answers.province);
+                        return ! this.isEmpty(this.answers.study_field) && ! this.isEmpty(this.answers.province);
+                    }
+
+                    if (key === 'desired_location') {
+                        return ! this.isEmpty(this.answers.study_country) && (this.isTransition || ! this.isEmpty(this.answers[this.placeKey]));
                     }
 
                     if (key === 'gpa') {
@@ -255,8 +371,16 @@
                 validateStep(key) {
                     const value = key === 'gpa' ? this.answers[this.scoreKey] : this.answers[key];
 
-                    if (key === 'study_field' && this.isEmpty(this.answers.campus_type)) {
-                        return 'Pilih jenis kampusmu dulu ya.';
+                    if (key === 'desired_location') {
+                        if (this.isEmpty(this.answers.study_country)) {
+                            return 'Pilih negaranya dulu ya.';
+                        }
+
+                        if (! this.isTransition && this.isEmpty(this.answers[this.placeKey])) {
+                            return this.placeKind === 'school' ? 'Isi nama sekolahmu dulu ya.' : 'Isi nama kampusmu dulu ya.';
+                        }
+
+                        return '';
                     }
 
                     if (key === 'study_field' && this.isEmpty(value)) {
@@ -337,6 +461,10 @@
                     this.announcement = 'Langkah ' + number + ' dari ' + this.total + ': ' + this.currentLabel;
                     this.syncUrl();
 
+                    if (this.currentKey === 'desired_location') {
+                        this.preparePlace();
+                    }
+
                     this.$nextTick(() => {
                         this.revealActiveStep();
 
@@ -410,7 +538,7 @@
                          countries abroad) comes into view instead of skipping ahead. --}}
                     const follow_id = this.currentKey === 'has_sktm' && this.isEmpty(this.answers.other_scholarship)
                         ? 'input-other-scholarship'
-                        : (this.currentKey === 'desired_location' && this.answers.desired_location === 'luar_negeri' ? 'input-desired-countries' : null);
+                        : null;
 
                     if (follow_id) {
                         this.$nextTick(() => {
@@ -502,9 +630,16 @@
                     data.gpa = this.usesReport ? null : (this.answers.gpa ?? null);
                     data.report_average = this.usesReport ? (this.answers.report_average ?? null) : null;
 
-                    ['campus_type', 'campus_name', 'major', 'province', 'gender'].forEach((part) => {
+                    ['major', 'province', 'gender'].forEach((part) => {
                         data[part] = this.answers[part] || null;
                     });
+
+                    {{-- Revisi 2026-12-11: the service derives the location, countries and campus kind from the place step. --}}
+                    data.study_country = this.answers.study_country || null;
+                    data.campus_name = this.placeKind === 'university' ? (this.answers.campus_name || null) : null;
+                    data.school_name = this.placeKind === 'school' ? (this.answers.school_name || null) : null;
+                    data.campus_type = this.needsOwnership && ['negeri', 'swasta'].includes(this.answers.campus_type) ? this.answers.campus_type : null;
+                    data.desired_location = null;
 
                     ['other_scholarship', 'has_disability'].forEach((part) => {
                         const value = this.answers[part];
@@ -512,9 +647,7 @@
                         data[part] = value === '1' || value === true ? true : ((value === '0' || value === false) ? false : null);
                     });
 
-                    data.desired_countries = this.answers.desired_location === 'luar_negeri' && Array.isArray(this.answers.desired_countries)
-                        ? this.answers.desired_countries
-                        : [];
+                    data.desired_countries = [];
 
                     const sktm = this.answers.has_sktm;
 
@@ -1086,50 +1219,67 @@
                     </p>
                 </fieldset>
 
+                {{-- Revisi 2026-12-11 (permintaan Farhan, "logika profiling awal-awal"): the place step. When the scholarship is for
+                     the next level (e.g. SMA -> S1) it asks the destination country, then the school or campus there;
+                     otherwise it asks the country they study in now (Indonesia by default), then their school or campus.
+                     This replaces the old "lokasi beasiswa" and "kuliah di mana" questions: the service derives the
+                     location, the destination country and the campus kind (ProfilingService::placeAnswers()). --}}
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="desired_location" x-show="currentKey === 'desired_location'" {!! $stepAttributes !!} @if ($this->activeStep !== 'desired_location') x-cloak @endif>
                     <legend class="mb-5 w-full">
-                        @include('livewire.profiling.partials.question', ['key' => 'desired_location', 'question' => __('Preferensi lokasi beasiswa'), 'hint' => __('Pilih tujuan kampus impianmu: di dalam negeri atau lanjut ke luar negeri.')])
+                        <template x-if="isTransition">
+                            <div>@include('livewire.profiling.partials.question', ['key' => 'desired_location', 'question' => __('Mau lanjut ke negara mana?'), 'hint' => __('Biar yang muncul beasiswa untuk negara tujuanmu.')])</div>
+                        </template>
+                        <template x-if="! isTransition">
+                            <div>@include('livewire.profiling.partials.question', ['key' => 'desired_location', 'question' => __('Sekarang kamu sekolah atau kuliah di negara mana?'), 'hint' => __('Biar yang muncul beasiswa yang bisa kamu pakai di tempatmu sekarang.')])</div>
+                        </template>
                     </legend>
 
-                    <div role="radiogroup" aria-labelledby="step-heading-desired_location" aria-describedby="error-desired_location" class="grid gap-3" {!! $groupEvents !!}>
-                        @foreach ($this->locationOptions as $value => $label)
-                            <x-forms.selection-card
-                                grouped="single"
-                                model="answers.desired_location"
-                                :value="$value"
-                                :title="$label"
-                                :description="$value === 'dalam_negeri'
-                                    ? __('Pengen kuliah di kampus terbaik di Indonesia.')
-                                    : __('Pengen lanjut studi ke kampus luar negeri.')"
-                                :icon="$value === 'dalam_negeri' ? 'flag' : 'globe-alt'"
-                                class="sk-opt-in"
-                                style="--i: {{ $loop->index }}"
-                                data-test="option-desired-location-{{ $value }}"
-                            />
-                        @endforeach
-                    </div>
+                    <div class="grid gap-4" x-on:wheel-settled="placeCountryChanged()">
+                        <div class="grid justify-items-center gap-1.5">
+                            <span class="font-display text-sm font-bold text-ink" x-text="isTransition ? @js(__('Negara tujuan')) : @js(__('Negara'))">{{ __('Negara') }}</span>
+                            <x-forms.wheel-picker model="answers.study_country" id="input-study-country" test="input-study-country" :label="__('Negara')"
+                                :options="['' => __('Pilih negara')] + $this->countryChoices" class="w-56" />
+                        </div>
 
-                    {{-- Permintaan Farhan 2026-12-11: optional destination countries, at most five; none = belum tahu. --}}
-                    <div id="input-desired-countries" class="mt-4" x-show="answers.desired_location === 'luar_negeri'" x-cloak data-test="input-desired-countries">
-                        <p class="font-display text-sm font-bold text-zinc-600">{{ __('Negara tujuanmu?') }} <span class="text-xs font-normal text-zinc-500">{{ __('opsional, maks. 5, kosongkan kalau belum tahu') }}</span></p>
-                        <div class="mt-2 flex flex-wrap gap-1.5">
-                            @foreach ($this->countryOptions as $country)
-                                <button
-                                    type="button"
-                                    role="checkbox"
-                                    x-on:click="
-                                        const list = Array.isArray(answers.desired_countries) ? [...answers.desired_countries] : [];
-                                        const at = list.indexOf(@js($country));
-                                        if (at >= 0) { list.splice(at, 1); } else if (list.length < 5) { list.push(@js($country)); }
-                                        answers.desired_countries = list;
-                                    "
-                                    x-bind:aria-checked="(answers.desired_countries || []).includes(@js($country)) ? 'true' : 'false'"
-                                    x-bind:class="(answers.desired_countries || []).includes(@js($country)) ? 'border-brand-teal bg-brand-teal-soft text-brand-teal-deep' : 'border-brand-line bg-white text-brand-ink'"
-                                    class="rounded-full border-2 px-3 py-1 font-display text-[0.8125rem] font-bold transition"
-                                    data-sfx="select"
-                                    data-test="option-country-{{ \Illuminate\Support\Str::slug($country) }}"
-                                >{{ $country }}</button>
-                            @endforeach
+                        <div x-show="! isEmpty(answers.study_country)" x-cloak class="relative">
+                            <label for="input-place-name" class="mb-1 block font-display text-sm font-bold text-zinc-800">
+                                <span x-text="placeQuestion"></span>
+                                <span class="font-normal text-zinc-500" x-show="isTransition">{{ __('(opsional)') }}</span>
+                            </label>
+
+                            <template x-if="placeKind === 'school'">
+                                <input id="input-place-name" type="text" maxlength="120" x-model="answers.school_name" x-on:input="revalidate()" class="sk-field h-12 w-full px-4" x-bind:placeholder="placePlaceholder" autocomplete="off" data-test="input-school-name" />
+                            </template>
+
+                            <template x-if="placeKind === 'university'">
+                                <div>
+                                    <input id="input-place-name" type="text" maxlength="120" x-model="answers.campus_name" x-on:input="campusTyped()" x-on:keydown.escape="suggestions = []" class="sk-field h-12 w-full px-4" x-bind:placeholder="placePlaceholder"
+                                        autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="place-suggestions" x-bind:aria-expanded="suggestions.length > 0 ? 'true' : 'false'" data-test="input-campus-name" />
+                                    <ul id="place-suggestions" role="listbox" x-show="suggestions.length > 0" x-cloak class="mt-1 max-h-60 overflow-y-auto rounded-2xl border-2 border-brand-line bg-white p-1 shadow-card" data-test="place-suggestions">
+                                        <template x-for="item in suggestions" x-bind:key="item.name">
+                                            <li>
+                                                <button type="button" role="option" x-on:click="pickCampus(item)" class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-start text-sm text-zinc-800 hover:bg-brand-teal-soft/60" data-sfx="select">
+                                                    <span x-text="item.name"></span>
+                                                    <span class="shrink-0 text-xs text-zinc-500" x-text="item.short || ''"></span>
+                                                </button>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+
+                            {{-- An Indonesian campus that is not on the list: the mentee says whether it is negeri or swasta. --}}
+                            <div x-show="needsOwnership" x-cloak class="mt-3" data-test="input-campus-ownership">
+                                <p class="mb-1.5 font-display text-sm font-bold text-zinc-600">{{ __('Kampus negeri atau swasta?') }}</p>
+                                <div class="flex flex-wrap gap-2">
+                                    @foreach (['negeri' => __('Negeri (PTN)'), 'swasta' => __('Swasta (PTS)')] as $value => $label)
+                                        <button type="button" role="radio" x-on:click="answers.campus_type = @js($value)"
+                                            x-bind:aria-checked="answers.campus_type === @js($value) ? 'true' : 'false'"
+                                            x-bind:class="answers.campus_type === @js($value) ? 'border-brand-teal bg-brand-teal-soft text-brand-teal-deep' : 'border-brand-line bg-white text-brand-ink'"
+                                            class="rounded-full border-2 px-3 py-1 font-display text-[0.8125rem] font-bold transition" data-sfx="select" data-test="option-campus-ownership-{{ $value }}">{{ $label }}</button>
+                                    @endforeach
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1139,30 +1289,15 @@
                     </p>
                 </fieldset>
 
-                {{-- Data beasiswa 2026-12-08 (masukan mentee): many scholarships limit the study field, PTN/PTS, the campus or
-                     the province. Campus kind + rumpun + province are required (keputusan Farhan 2026-12-08: beasiswa daerah); campus name and major are optional. --}}
+                {{-- Data beasiswa 2026-12-08 (masukan mentee): many scholarships limit the study field or the province. Rumpun +
+                     province are required (keputusan Farhan 2026-12-08: beasiswa daerah); the major is optional. The campus
+                     moved to the place step (revisi 2026-12-11). --}}
                 <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0" data-step="study_field" x-show="currentKey === 'study_field'" {!! $stepAttributes !!} @if ($this->activeStep !== 'study_field') x-cloak @endif>
                     <legend class="mb-5 w-full">
-                        @include('livewire.profiling.partials.question', ['key' => 'study_field', 'question' => __('Kamu kuliah di mana, jurusan apa?'), 'hint' => __('Belum kuliah? Isi kampus dan jurusan tujuanmu.'), 'hintOpen' => true])
+                        @include('livewire.profiling.partials.question', ['key' => 'study_field', 'question' => __('Jurusan apa yang kamu ambil atau tuju?'), 'hint' => __('Belum kuliah? Isi jurusan tujuanmu.'), 'hintOpen' => true])
                     </legend>
 
                     <div class="grid gap-4">
-                        <div role="radiogroup" aria-label="{{ __('Jenis kampus') }}" class="grid grid-cols-2 gap-2">
-                            @foreach ($this->campusTypeOptions as $value => $label)
-                                <label class="flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border-2 bg-white px-3 py-2 font-display text-sm font-bold text-zinc-800 transition-colors"
-                                    x-bind:class="answers.campus_type === @js($value) ? 'border-brand-teal bg-brand-teal/5' : 'border-brand-line'"
-                                    data-test="option-campus-type-{{ $value }}">
-                                    <input type="radio" name="campus_type" value="{{ $value }}" x-model="answers.campus_type" class="size-4 accent-brand-teal" data-sfx="select" />
-                                    <span>{{ $label }}</span>
-                                </label>
-                            @endforeach
-                        </div>
-
-                        <div x-show="answers.campus_type && answers.campus_type !== 'belum'" x-cloak>
-                            <label for="input-campus-name" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Nama kampus') }} <span class="font-normal text-zinc-500">{{ __('(opsional)') }}</span></label>
-                            <input id="input-campus-name" type="text" maxlength="120" x-model="answers.campus_name" class="sk-field h-12 w-full px-4" placeholder="{{ __('mis. Universitas Brawijaya') }}" autocomplete="organization" data-test="input-campus-name" />
-                        </div>
-
                         <div>
                             <label for="input-study-field" class="mb-1 block font-display text-sm font-bold text-zinc-800">{{ __('Rumpun jurusan') }}</label>
                             <select id="input-study-field" x-model="answers.study_field" class="sk-field h-12 w-full px-3" aria-describedby="error-study_field" data-test="input-study-field">

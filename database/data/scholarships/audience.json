@@ -1,0 +1,418 @@
+{
+ "_comment": "Kolom audiens (negara tujuan, provinsi, kampus, lingkup) untuk beasiswa di luar curated.json, revisi 2026-12-11 (permintaan Farhan: cek seluruh database beasiswa terhadap kolom/filter terbaru). Hanya program yang negara/daerah/kampusnya jelas dari nama program dan situs resminya. Dipasang php artisan scholarships:apply-audience --apply: hanya mengisi kolom yang masih kosong, lingkup hanya bila kosong atau belum dicek tim, baris yang dirating admin dilewati. Program multi-negara (Rotary Peace, IsDB, BAZNAS Timur Tengah) hanya diberi lingkup luar negeri tanpa negara; SEARCA tidak diisi. Lingkup \"keduanya\" mengosongkan lingkup tunggal yang salah pada program yang mendanai kuliah di dalam dan luar negeri (lingkup kosong = cocok untuk keduanya). Setelah itu baris yang belum dicek tim dan punya negara tujuan tetapi masih dalam negeri dijadikan luar negeri.",
+ "checked_at": "2026-12-11",
+ "scholarships": [
+  {
+   "names": [
+    "Australian Government Research Training Program (RTP)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Australia"
+   ],
+   "evidence": "Program Pemerintah Australia untuk riset di universitas Australia (education.gov.au)."
+  },
+  {
+   "names": [
+    "Beasiswa France Excellence"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Prancis"
+   ],
+   "evidence": "Program Kedutaan Prancis untuk kuliah di Prancis (ifi-id.com)."
+  },
+  {
+   "names": [
+    "Beasiswa Monbukagakusho"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Jepang"
+   ],
+   "evidence": "Beasiswa Pemerintah Jepang (MEXT) lewat Kedubes Jepang (id.emb-japan.go.jp)."
+  },
+  {
+   "names": [
+    "Brunei Darussalam Government Scholarship (BDGS)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Brunei Darussalam"
+   ],
+   "evidence": "Beasiswa Pemerintah Brunei untuk kuliah di Brunei (mfa.gov.bn)."
+  },
+  {
+   "names": [
+    "DAAD EPOS (kursus pascasarjana terkait pembangunan)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Jerman"
+   ],
+   "evidence": "Program DAAD untuk kursus pascasarjana di Jerman (daad.de/epos)."
+  },
+  {
+   "names": [
+    "EGYAID (Pemerintah Mesir, di luar Al-Azhar)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Mesir"
+   ],
+   "evidence": "Beasiswa Pemerintah Mesir (study-in-egypt.gov.eg)."
+  },
+  {
+   "names": [
+    "Government of Ireland International Education Scholarship (GOI-IES)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Irlandia"
+   ],
+   "evidence": "Beasiswa Pemerintah Irlandia untuk kuliah di Irlandia (hea.ie)."
+  },
+  {
+   "names": [
+    "Government Scholarships of the Slovak Republic (beasiswa pemerintah Slovakia)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Slowakia"
+   ],
+   "evidence": "Beasiswa Pemerintah Slovakia (vladnestipendia.sk)."
+  },
+  {
+   "names": [
+    "GREAT Scholarships 2027"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Inggris"
+   ],
+   "evidence": "GREAT Scholarships British Council untuk universitas di Inggris (study-uk.britishcouncil.org)."
+  },
+  {
+   "names": [
+    "Heydar Aliyev International Education Grant"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Azerbaijan"
+   ],
+   "evidence": "Hibah pendidikan Pemerintah Azerbaijan (portal.edu.az)."
+  },
+  {
+   "names": [
+    "Italian Government Scholarships (MAECI)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Italia"
+   ],
+   "evidence": "Beasiswa Pemerintah Italia untuk kuliah di Italia (studyinitaly.esteri.it)."
+  },
+  {
+   "names": [
+    "Kazakhstan Government Scholarship for Foreigners"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Kazakhstan"
+   ],
+   "evidence": "Beasiswa Pemerintah Kazakhstan (studyin.kz)."
+  },
+  {
+   "names": [
+    "KOICA Scholarship Program (S2 dan S3, Korea Selatan)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Korea Selatan"
+   ],
+   "evidence": "Beasiswa KOICA untuk kuliah di Korea Selatan (koica.go.kr)."
+  },
+  {
+   "names": [
+    "MOE Taiwan Scholarship"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Taiwan"
+   ],
+   "evidence": "Beasiswa Kementerian Pendidikan Taiwan (taiwanscholarship.moe.gov.tw)."
+  },
+  {
+   "names": [
+    "Romanian Government Scholarships (Kemlu Rumania)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Rumania"
+   ],
+   "evidence": "Beasiswa Pemerintah Rumania (mae.ro)."
+  },
+  {
+   "names": [
+    "Study in Saudi Arabia"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Arab Saudi"
+   ],
+   "evidence": "Beasiswa kuliah di Arab Saudi (studyinsaudi.sa)."
+  },
+  {
+   "names": [
+    "UNESCO/China Great Wall Fellowship"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Tiongkok"
+   ],
+   "evidence": "Fellowship Pemerintah Tiongkok lewat UNESCO untuk studi di Tiongkok (unesco.org)."
+  },
+  {
+   "names": [
+    "VLIR-UOS ICP Connect"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Belgia"
+   ],
+   "evidence": "Program VLIR-UOS di universitas Flanders, Belgia (vliruos.be)."
+  },
+  {
+   "names": [
+    "World in Serbia (Pemerintah Serbia)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Serbia"
+   ],
+   "evidence": "Beasiswa Pemerintah Serbia (prosveta.gov.rs)."
+  },
+  {
+   "names": [
+    "Beasiswa Sejour Scientifique de Haut Niveau (SSHN)"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Prancis"
+   ],
+   "evidence": "Program SSHN Kedutaan Prancis untuk riset singkat di Prancis (ifi-id.com)."
+  },
+  {
+   "names": [
+    "Beasiswa Cendekia BAZNAS Luar Negeri - AIU Malaysia"
+   ],
+   "scope": "luar_negeri",
+   "destination_countries": [
+    "Malaysia"
+   ],
+   "campuses": [
+    "Albukhary International University"
+   ],
+   "evidence": "Nama program: kuliah di AIU (Albukhary International University), Malaysia (baznas.go.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Banyuwangi Cerdas"
+   ],
+   "scope": "dalam_negeri",
+   "provinces": [
+    "Jawa Timur"
+   ],
+   "evidence": "Program Pemkab Banyuwangi (pendidikan.banyuwangikab.go.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Berkelanjutan bagi Pemuda DIY (regional)"
+   ],
+   "scope": "dalam_negeri",
+   "provinces": [
+    "DI Yogyakarta"
+   ],
+   "evidence": "Program Pemda DIY untuk pemuda DIY (dikpora.jogjaprov.go.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Pemprov Kepri"
+   ],
+   "scope": "dalam_negeri",
+   "provinces": [
+    "Kepulauan Riau"
+   ],
+   "evidence": "Program Pemprov Kepulauan Riau (beasiswa.kepriprov.go.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Pemuda Tangguh Surabaya, kategori mahasiswa (regional)"
+   ],
+   "scope": "dalam_negeri",
+   "provinces": [
+    "Jawa Timur"
+   ],
+   "evidence": "Program Pemkot Surabaya (besmart.surabaya.go.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Riau Cerdas"
+   ],
+   "scope": "dalam_negeri",
+   "provinces": [
+    "Riau"
+   ],
+   "evidence": "Program Pemprov Riau (sobatkesra.riau.go.id)."
+  },
+  {
+   "names": [
+    "Gratispol Kaltim"
+   ],
+   "scope": "dalam_negeri",
+   "provinces": [
+    "Kalimantan Timur"
+   ],
+   "evidence": "Program Pemprov Kalimantan Timur (pendidikan.gratispol.kaltimprov.go.id)."
+  },
+  {
+   "names": [
+    "Satu Keluarga Satu Sarjana Bali"
+   ],
+   "scope": "dalam_negeri",
+   "provinces": [
+    "Bali"
+   ],
+   "evidence": "Program Pemprov Bali."
+  },
+  {
+   "names": [
+    "Beasiswa Astra Politeknik Astra"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "Politeknik Astra"
+   ],
+   "evidence": "Beasiswa untuk kuliah di Politeknik Astra (pmb.polytechnic.astra.ac.id)."
+  },
+  {
+   "names": [
+    "Beasiswa MNC University"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "MNC University"
+   ],
+   "evidence": "Beasiswa kampus MNC University (mncu.ac.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Sinarmas ITSB"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "Institut Teknologi Sains Bandung"
+   ],
+   "evidence": "Beasiswa kampus ITSB (itsb.ac.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Sinergi DDTC STH Jentera"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "Sekolah Tinggi Hukum Indonesia Jentera"
+   ],
+   "evidence": "Beasiswa kuliah di STH Indonesia Jentera (jentera.ac.id)."
+  },
+  {
+   "names": [
+    "Beasiswa UNHAN"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "Universitas Pertahanan Republik Indonesia"
+   ],
+   "evidence": "Penerimaan mahasiswa Universitas Pertahanan RI (penerimaan.idu.ac.id)."
+  },
+  {
+   "names": [
+    "DEAKIN - LANCASTER UNIERSITY INDONESIA"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "Deakin Lancaster University Indonesia"
+   ],
+   "evidence": "Beasiswa kampus Deakin Lancaster University Indonesia (dli.ac.id)."
+  },
+  {
+   "names": [
+    "Beasiswa STIM Budi Bakti"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "STIM Budi Bakti"
+   ],
+   "evidence": "Beasiswa kampus STIM Budi Bakti (stimbudibakti.ac.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Universitas Paramadina"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "Universitas Paramadina"
+   ],
+   "evidence": "Beasiswa kampus Universitas Paramadina (paramadina.ac.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Kampus Bisnis Umar Usman (KBUU)"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "Kampus Bisnis Umar Usman"
+   ],
+   "evidence": "Beasiswa kampus Kampus Bisnis Umar Usman (kampusumarusman.com)."
+  },
+  {
+   "names": [
+    "Beasiswa Unggulan YHC - Politeknik Hasnur"
+   ],
+   "scope": "dalam_negeri",
+   "campuses": [
+    "Politeknik Hasnur"
+   ],
+   "evidence": "Beasiswa kuliah di Politeknik Hasnur (pmb.polihasnur.ac.id)."
+  },
+  {
+   "names": [
+    "Beasiswa Cendekia BAZNAS Luar Negeri - Timur Tengah"
+   ],
+   "scope": "luar_negeri",
+   "evidence": "Program BAZNAS untuk kuliah di Timur Tengah (baznas.go.id/program/pendidikan-dakwah); negaranya lebih dari satu, jadi negara tidak diisi."
+  },
+  {
+   "names": [
+    "Rotary Peace Fellowship"
+   ],
+   "scope": "luar_negeri",
+   "evidence": "Fellowship di Rotary Peace Centers di beberapa universitas luar negeri (rotary.org); negaranya lebih dari satu."
+  },
+  {
+   "names": [
+    "IsDB Merit Scholarship Program for High Technology (MSP)"
+   ],
+   "scope": "luar_negeri",
+   "evidence": "Program Islamic Development Bank untuk studi di universitas unggulan di luar negeri (isdb.org); negaranya lebih dari satu."
+  },
+  {
+   "names": [
+    "Beasiswa LPDP (Beasiswa Indonesia Bangkit)",
+    "LPDP Beasiswa Reguler (STEM Industri Strategis dan SHARE)"
+   ],
+   "scope": "keduanya",
+   "evidence": "LPDP mendanai magister dan doktor di dalam negeri maupun luar negeri (lpdp.kemenkeu.go.id, kebijakan umum)."
+  }
+ ]
+}

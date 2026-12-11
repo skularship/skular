@@ -27,8 +27,9 @@ class UserProfileData extends Data
      * @param  int|null  $cluster_id  Field of study cluster.
      * @param  string|null  $cluster_name  Cluster label for match explanations.
      * @param  int|null  $current_semester  Current college semester, null when unknown or not in college.
-     * @param  CampusType|null  $campus_type  Campus kind now (or aimed for when not in college yet), null when unknown.
+     * @param  CampusType|null  $campus_type  Campus kind now, or of the campus aimed for when the mentee looks for the next level (revisi 2026-12-11), null when unknown.
      * @param  string|null  $campus_name  Campus name as typed.
+     * @param  bool|null  $campus_is_target  Whether the campus is the aimed one (true), the current one (false), or answered before the place step (null).
      * @param  StudyField|null  $study_field  Rumpun jurusan, current or planned.
      * @param  string|null  $province  Domicile province.
      * @param  float|null  $report_average  Average report grade 0-100 (school / first semester students).
@@ -52,6 +53,7 @@ class UserProfileData extends Data
         public ?int $current_semester = null,
         public ?CampusType $campus_type = null,
         public ?string $campus_name = null,
+        public ?bool $campus_is_target = null,
         public ?StudyField $study_field = null,
         public ?string $province = null,
         public ?float $report_average = null,
@@ -81,6 +83,7 @@ class UserProfileData extends Data
             current_semester: $user->current_semester,
             campus_type: $user->campus_type,
             campus_name: $user->campus_name,
+            campus_is_target: $user->campus_is_target,
             study_field: $user->study_field,
             province: $user->province,
             report_average: $user->report_average === null ? null : (float) $user->report_average,

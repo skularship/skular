@@ -7,6 +7,9 @@
  * `countries` (permintaan Farhan 2026-12-11): study destinations abroad, for `scholarships.destination_countries`
  * (empty = any country, e.g. LPDP or Erasmus Mundus) and the mentee's optional `users.desired_countries`. Plain ASCII
  * names on purpose: the catalog filter matches them as text inside the stored JSON list.
+ *
+ * `home_country` (revisi 2026-12-11): the country answer that means "di Indonesia" in the profiling place step;
+ * any other answer is a country abroad.
  */
 return [
     'provinces' => [
@@ -49,11 +52,13 @@ return [
         'Papua Pegunungan',
         'Papua Selatan',
     ],
+    'home_country' => 'Indonesia',
     'countries' => [
         'Amerika Serikat',
         'Arab Saudi',
         'Australia',
         'Austria',
+        'Azerbaijan',
         'Belanda',
         'Belgia',
         'Brunei Darussalam',
@@ -70,6 +75,7 @@ return [
         'Jepang',
         'Jerman',
         'Kanada',
+        'Kazakhstan',
         'Korea Selatan',
         'Latvia',
         'Malaysia',
@@ -80,9 +86,12 @@ return [
         'Portugal',
         'Prancis',
         'Qatar',
+        'Rumania',
         'Rusia',
         'Selandia Baru',
+        'Serbia',
         'Singapura',
+        'Slowakia',
         'Spanyol',
         'Swedia',
         'Swiss',

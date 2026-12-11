@@ -1,0 +1,1044 @@
+{
+ "_comment": "Kampus Indonesia untuk pilihan profiling (tulis tim Skular, 2026-12-11). Daftar resmi PDDikti belum bisa diunduh dari server; mentee tetap bisa mengetik kampus lain. Tambah baris di sini lalu jalankan php artisan institutions:sync.",
+ "source": "skular",
+ "institutions": [
+  {
+   "name": "Universitas Syiah Kuala",
+   "short": "USK",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Malikussaleh",
+   "short": "Unimal",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Teuku Umar",
+   "short": "UTU",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Samudra",
+   "short": "Unsam",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Sumatera Utara",
+   "short": "USU",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Medan",
+   "short": "Unimed",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Andalas",
+   "short": "Unand",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Padang",
+   "short": "UNP",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Riau",
+   "short": "Unri",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Maritim Raja Ali Haji",
+   "short": "UMRAH",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Jambi",
+   "short": "Unja",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Sriwijaya",
+   "short": "Unsri",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Bengkulu",
+   "short": "Unib",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Lampung",
+   "short": "Unila",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Teknologi Sumatera",
+   "short": "Itera",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Bangka Belitung",
+   "short": "UBB",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Sultan Ageng Tirtayasa",
+   "short": "Untirta",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Indonesia",
+   "short": "UI",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Jakarta",
+   "short": "UNJ",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Pembangunan Nasional Veteran Jakarta",
+   "short": "UPNVJ",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Teknologi Bandung",
+   "short": "ITB",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Pertanian Bogor",
+   "short": "IPB University",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Padjadjaran",
+   "short": "Unpad",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Pendidikan Indonesia",
+   "short": "UPI",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Siliwangi",
+   "short": "Unsil",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Singaperbangsa Karawang",
+   "short": "Unsika",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Diponegoro",
+   "short": "Undip",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Sebelas Maret",
+   "short": "UNS",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Jenderal Soedirman",
+   "short": "Unsoed",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Semarang",
+   "short": "Unnes",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Tidar",
+   "short": "Untidar",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Gadjah Mada",
+   "short": "UGM",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Yogyakarta",
+   "short": "UNY",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Pembangunan Nasional Veteran Yogyakarta",
+   "short": "UPNVY",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Airlangga",
+   "short": "Unair",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Teknologi Sepuluh Nopember",
+   "short": "ITS",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Brawijaya",
+   "short": "UB",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Malang",
+   "short": "UM",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Surabaya",
+   "short": "Unesa",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Jember",
+   "short": "Unej",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Trunojoyo Madura",
+   "short": "UTM",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Pembangunan Nasional Veteran Jawa Timur",
+   "short": "UPNVJT",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Udayana",
+   "short": "Unud",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Pendidikan Ganesha",
+   "short": "Undiksha",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Mataram",
+   "short": "Unram",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Nusa Cendana",
+   "short": "Undana",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Timor",
+   "short": "Unimor",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Tanjungpura",
+   "short": "Untan",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Palangka Raya",
+   "short": "UPR",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Lambung Mangkurat",
+   "short": "ULM",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Mulawarman",
+   "short": "Unmul",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Teknologi Kalimantan",
+   "short": "ITK",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Borneo Tarakan",
+   "short": "UBT",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Sam Ratulangi",
+   "short": "Unsrat",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Manado",
+   "short": "Unima",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Gorontalo",
+   "short": "UNG",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Tadulako",
+   "short": "Untad",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Sulawesi Barat",
+   "short": "Unsulbar",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Hasanuddin",
+   "short": "Unhas",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Negeri Makassar",
+   "short": "UNM",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Halu Oleo",
+   "short": "UHO",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Sembilanbelas November Kolaka",
+   "short": "USN Kolaka",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Teknologi Bacharuddin Jusuf Habibie",
+   "short": "ITH",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Pattimura",
+   "short": "Unpatti",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Khairun",
+   "short": "Unkhair",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Cenderawasih",
+   "short": "Uncen",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Musamus",
+   "short": "Unmus",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Papua",
+   "short": "Unipa",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Terbuka",
+   "short": "UT",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Seni Indonesia Yogyakarta",
+   "short": "ISI Yogyakarta",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Seni Indonesia Surakarta",
+   "short": "ISI Surakarta",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Seni Indonesia Padang Panjang",
+   "short": "ISI Padang Panjang",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Syarif Hidayatullah",
+   "short": "UIN Jakarta",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Sunan Kalijaga",
+   "short": "UIN Yogyakarta",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Sunan Gunung Djati",
+   "short": "UIN Bandung",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Sunan Ampel",
+   "short": "UIN Surabaya",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Maulana Malik Ibrahim",
+   "short": "UIN Malang",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Walisongo",
+   "short": "UIN Semarang",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Alauddin",
+   "short": "UIN Makassar",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Ar-Raniry",
+   "short": "UIN Banda Aceh",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Sumatera Utara",
+   "short": "UINSU",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Imam Bonjol",
+   "short": "UIN Padang",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Sultan Syarif Kasim",
+   "short": "UIN Suska Riau",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Raden Fatah",
+   "short": "UIN Palembang",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Raden Intan",
+   "short": "UIN Lampung",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Antasari",
+   "short": "UIN Banjarmasin",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Mataram",
+   "short": "UIN Mataram",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Sulthan Thaha Saifuddin",
+   "short": "UIN Jambi",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Sultan Maulana Hasanuddin",
+   "short": "UIN Banten",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Datokarama",
+   "short": "UIN Palu",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Salatiga",
+   "short": "UIN Salatiga",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Negeri Raden Mas Said",
+   "short": "UIN Surakarta",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Islam Internasional Indonesia",
+   "short": "UIII",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Jakarta",
+   "short": "PNJ",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Bandung",
+   "short": "Polban",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Semarang",
+   "short": "Polines",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Malang",
+   "short": "Polinema",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Bali",
+   "short": "PNB",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Padang",
+   "short": "PNP",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Medan",
+   "short": "Polmed",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Sriwijaya",
+   "short": "Polsri",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Lampung",
+   "short": "Polinela",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Ujung Pandang",
+   "short": "PNUP",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Manado",
+   "short": "Polimdo",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Pontianak",
+   "short": "Polnep",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Samarinda",
+   "short": "Polnes",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Banjarmasin",
+   "short": "Poliban",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Jember",
+   "short": "Polije",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Batam",
+   "short": "Polibatam",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Bengkalis",
+   "short": "Polbeng",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Lhokseumawe",
+   "short": "PNL",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Kupang",
+   "short": "PNK",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Negeri Ambon",
+   "short": "Polnam",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Elektronika Negeri Surabaya",
+   "short": "PENS",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Perkapalan Negeri Surabaya",
+   "short": "PPNS",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Manufaktur Negeri Bandung",
+   "short": "Polman Bandung",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Keuangan Negara STAN",
+   "short": "PKN STAN",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Institut Pemerintahan Dalam Negeri",
+   "short": "IPDN",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Politeknik Statistika STIS",
+   "short": "STIS",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "Universitas Bina Nusantara",
+   "short": "Binus",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Telkom University",
+   "short": "Tel-U",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Islam Indonesia",
+   "short": "UII",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Muhammadiyah Yogyakarta",
+   "short": "UMY",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Muhammadiyah Malang",
+   "short": "UMM",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Muhammadiyah Surakarta",
+   "short": "UMS",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Muhammadiyah Prof. Dr. Hamka",
+   "short": "Uhamka",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Muhammadiyah Jakarta",
+   "short": "UMJ",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Ahmad Dahlan",
+   "short": "UAD",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Trisakti",
+   "short": "Usakti",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Katolik Indonesia Atma Jaya",
+   "short": "Unika Atma Jaya",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Atma Jaya Yogyakarta",
+   "short": "UAJY",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Kristen Petra",
+   "short": "Petra",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Prasetiya Mulya",
+   "short": "Prasmul",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Ciputra",
+   "short": "UC",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Pelita Harapan",
+   "short": "UPH",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Tarumanagara",
+   "short": "Untar",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Gunadarma",
+   "short": "UG",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Mercu Buana",
+   "short": "UMB",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Katolik Parahyangan",
+   "short": "Unpar",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Kristen Maranatha",
+   "short": "Maranatha",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Sanata Dharma",
+   "short": "USD",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Kristen Satya Wacana",
+   "short": "UKSW",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Kristen Duta Wacana",
+   "short": "UKDW",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Islam Sultan Agung",
+   "short": "Unissula",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Pasundan",
+   "short": "Unpas",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Islam Bandung",
+   "short": "Unisba",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Esa Unggul",
+   "short": "Esa Unggul",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Pancasila",
+   "short": "UP",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Al Azhar Indonesia",
+   "short": "UAI",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Paramadina",
+   "short": "Paramadina",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Multimedia Nusantara",
+   "short": "UMN",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "President University",
+   "short": "PresUniv",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Katolik Soegijapranata",
+   "short": "Unika Soegijapranata",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Surabaya",
+   "short": "Ubaya",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Dian Nuswantoro",
+   "short": "Udinus",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Islam Malang",
+   "short": "Unisma",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Sampoerna University",
+   "short": "Universitas Sampoerna",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Amikom Yogyakarta",
+   "short": "Amikom",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Institut Teknologi Del",
+   "short": "IT Del",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Pertamina",
+   "short": "UPER",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Institut Teknologi Sains Bandung",
+   "short": "ITSB",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Darussalam Gontor",
+   "short": "Unida Gontor",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Pembangunan Jaya",
+   "short": "UPJ",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Politeknik Astra",
+   "short": "Polytechnic Astra",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Monash University Indonesia",
+   "short": "Monash Indonesia",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Deakin Lancaster University Indonesia",
+   "short": "DLI",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Sekolah Tinggi Hukum Indonesia Jentera",
+   "short": "STH Jentera",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Institut Bisnis dan Informatika Kwik Kian Gie",
+   "short": "Kwik Kian Gie",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "MNC University",
+   "short": "Universitas MNC",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Universitas Pertahanan Republik Indonesia",
+   "short": "Unhan",
+   "kind": "university",
+   "ownership": "negeri"
+  },
+  {
+   "name": "STIM Budi Bakti",
+   "short": "STIM Budi Bakti",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Kampus Bisnis Umar Usman",
+   "short": "KBUU",
+   "kind": "university",
+   "ownership": "swasta"
+  },
+  {
+   "name": "Politeknik Hasnur",
+   "short": "Polihasnur",
+   "kind": "university",
+   "ownership": "swasta"
+  }
+ ]
+}

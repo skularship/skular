@@ -540,17 +540,39 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
         }
 
         // The campus limits are about the mentee's own campus only for a scholarship at the level they study now;
-        // otherwise (e.g. aiming for S2, or still at school) they are about the campus they will choose.
-        $own_campus = ProfilingService::isCollegeLevel($profile_data->level)
+        // otherwise (e.g. aiming for S2, or still at school) they are about the campus they will choose. Revisi
+        // 2026-12-11: a mentee looking for the next level names the campus they aim for (place step), so a limit
+        // that campus misses only asks them to check (max Cocok), it never rules the scholarship out.
+        // A campus answered before the place step (campus_is_target null) keeps its old meaning: the current one.
+        $transition = $profile_data->campus_is_target === true;
+        $known_campus = $profile_data->campus_type !== null && $profile_data->campus_type !== CampusType::Belum;
+        $own_campus = ! $transition
+            && ProfilingService::isCollegeLevel($profile_data->level)
             && in_array($scholarship->level, $profile_data->level->matchingLevels(), true)
-            && $profile_data->campus_type !== null
-            && $profile_data->campus_type !== CampusType::Belum;
+            && $known_campus;
+        $target_campus = $transition
+            && $known_campus
+            && (in_array($scholarship->level, $profile_data->desired_level->matchingLevels(), true) || $profile_data->level->isSchool());
         $types = $scholarship->acceptedCampusTypes();
 
         if ($types !== []) {
             $type_labels = implode(' atau ', array_map(fn (CampusType $type): string => $type->label(), $types));
 
-            if (! $own_campus) {
+            if ($target_campus) {
+                $type_satisfied = in_array($profile_data->campus_type, $types, true);
+
+                if (! $type_satisfied) {
+                    $needs_check = true;
+                }
+
+                $reasons[] = new MatchReasonData(
+                    'Kampus',
+                    $type_satisfied
+                        ? sprintf('Kampus tujuanmu (%s) diterima beasiswa ini.', $profile_data->campus_type->label())
+                        : sprintf('Beasiswa ini hanya untuk kampus %s, kampus tujuanmu %s.', $type_labels, $profile_data->campus_type->label()),
+                    $type_satisfied,
+                );
+            } elseif (! $own_campus) {
                 $reasons[] = new MatchReasonData('Kampus', sprintf('Beasiswa ini untuk kampus %s. Pastikan kampus tujuanmu termasuk.', $type_labels), true, informational: true);
             } else {
                 $available += self::WEIGHT_CAMPUS;
@@ -577,7 +599,17 @@ class ScholarshipMatchingService implements ScholarshipMatchingServiceInterface
         if ($campuses !== []) {
             $shown = implode(', ', array_slice($campuses, 0, 5)).(count($campuses) > 5 ? sprintf(' dan %d lainnya', count($campuses) - 5) : '');
 
-            if (! $own_campus || blank($profile_data->campus_name)) {
+            if ($target_campus && filled($profile_data->campus_name)) {
+                $accepted = $scholarship->acceptsCampus($profile_data->campus_name);
+                $needs_check = $needs_check || ! $accepted;
+                $reasons[] = new MatchReasonData(
+                    'Kampus mitra',
+                    $accepted
+                        ? 'Kampus tujuanmu termasuk kampus yang diterima.'
+                        : sprintf('Kampus tujuanmu belum ada di daftar kampus yang diterima (%s).', $shown),
+                    $accepted,
+                );
+            } elseif (! $own_campus || blank($profile_data->campus_name)) {
                 $reasons[] = new MatchReasonData('Kampus mitra', sprintf('Hanya untuk kampus tertentu: %s.', $shown), true, informational: true);
             } elseif ($scholarship->acceptsCampus($profile_data->campus_name)) {
                 $reasons[] = new MatchReasonData('Kampus mitra', 'Kampusmu termasuk kampus yang diterima.', true);

@@ -121,3 +121,23 @@ Alur per batch:
 - Migration `2026_12_30_100100` hanya menulis tiga kolom ini (bukan pasang ulang seluruh entri). Aturan double
   funding dan jalur disabilitas hanya ke baris bernama persis (`candidates()`), negara juga ke baris yang sama artinya.
 - Saat menambah batch baru: isi tiga kolom ini sekalian bila sumbernya menyebut.
+
+## 8. Audit audiens seluruh database (V2.32.0, 2026-12-11)
+
+- `database/data/scholarships/audience.json`: kolom audiens (lingkup, negara tujuan, provinsi, kampus) untuk
+  beasiswa DI LUAR `curated.json`, hanya bila negara/daerah/kampus jelas dari nama program dan situs resminya
+  (`evidence` per entri). Dipasang `php artisan scholarships:apply-audience --apply` (dan sekali lewat migration
+  `2026_12_30_110100`); tanpa `--apply` hanya laporan.
+- Aturan: hanya kolom yang masih kosong; lingkup diganti hanya bila kosong atau belum dicek tim
+  (`eligibility_source` bukan `admin`); baris yang dirating admin tidak disentuh; `"scope": "keduanya"` mengosongkan
+  lingkup tunggal yang salah untuk program dalam + luar negeri (LPDP); setelah itu baris belum dicek tim yang punya
+  negara tujuan tetapi masih "dalam negeri" dijadikan luar negeri.
+- Hasil di salinan staging: 76 baris diisi dari entri, 17 lingkup diperbaiki, 0 nama tidak ketemu, 0 baris tidak
+  konsisten tersisa. Sengaja tidak diisi (perlu riset resmi): negara SEARCA; provinsi Bestari, Prima Bankaltimtara,
+  BAZNAS DIY S1, MDJ; kampus Pembangunan Jaya D4 dan YAPI IPB; lingkup BPI dan Beasiswa Indonesia Maju (sumber resmi
+  2026 belum ketemu); double funding dan jalur disabilitas di luar curated.json (tidak ada sumber tertulis).
+- CIMB ASEAN Scholarship (dicek tim) tetap "dalam negeri" walau negaranya Malaysia: perlu dicek admin.
+- Daftar kampus untuk saran profiling: `database/data/institutions/indonesia.json` (173 kampus, disusun tim karena
+  PDDikti/Kemendikdasmen tidak bisa dibuka dari lingkungan kerja) dan `world.json` (dibangun
+  `tools/build_world.py` dari Hipo university-domains-list, MIT). Sekolah SMP/SMA belum punya daftar (teks bebas).
+

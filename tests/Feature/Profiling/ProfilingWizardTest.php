@@ -42,17 +42,16 @@ test('the wizard navigates and answers on the client without step endpoints', fu
         ->and(method_exists(Wizard::class, 'finish'))->toBeFalse();
 });
 
-test('the location step only offers domestic and international study destinations', function () {
+test('the place step asks the country instead of a location preference', function () {
     $user = User::factory()->create();
 
+    // Revisi 2026-12-11: the country (Indonesia or a country abroad) replaces the old domestic/international cards.
     $this->actingAs($user)
         ->get(route('profiling'))
         ->assertOk()
-        ->assertSee('Preferensi lokasi beasiswa')
-        ->assertSee('data-test="option-desired-location-dalam_negeri"', false)
-        ->assertSee('data-test="option-desired-location-luar_negeri"', false)
-        ->assertDontSee('data-test="option-desired-location-Tunjangan saja"', false)
-        ->assertDontSee('data-test="option-desired-location-Parsial"', false)
+        ->assertSee('Sekarang kamu sekolah atau kuliah di negara mana?')
+        ->assertSee('data-test="input-study-country"', false)
+        ->assertDontSee('Preferensi lokasi beasiswa')
         ->assertDontSee('data-test="option-desired-location-Penuh"', false);
 });
 
@@ -63,7 +62,7 @@ test('a funding category cannot be submitted as a location preference', function
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'desired_location' => 'Penuh'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 6)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 3)
         ->assertHasErrors(['desired_location']);
 
     expect($user->refresh()->profile_completed_at)->toBeNull();
@@ -115,7 +114,7 @@ test('every single choice question renders one radio group bound to frontend sta
         ->assertOk()
         ->assertSee('x-model="answers.level"', false)
         ->assertSee('name="answers.level"', false)
-        ->assertSee('x-model="answers.desired_location"', false)
+        ->assertSee('x-model="answers.study_country"', false)
         ->assertSee('x-model="answers.has_sktm"', false)
         ->assertSee('type="radio"', false)
         ->assertDontSee('wire:model="level"', false);
@@ -165,7 +164,7 @@ test('an incomplete batch is rejected and points at the first missing question',
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [])
-        // Keputusan Farhan 2026-12-09: the goal (target jenjang) is the first question.
+        // Revisi 2026-12-11: the current level is the first question again, then the target jenjang.
         ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 1)
         ->assertHasErrors(['desired_level', 'level']);
 
@@ -179,7 +178,7 @@ test('the age question enforces the allowed range on the final batch', function 
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'age' => '10'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 4)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 5)
         ->assertHasErrors(['age']);
 
     $user = User::factory()->create();
@@ -199,7 +198,7 @@ test('the gpa question rejects values outside the four point scale', function ()
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'gpa' => '4.5'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 3)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 4)
         ->assertHasErrors(['gpa']);
 });
 
@@ -210,7 +209,7 @@ test('a school or first semester student answers the report average instead of a
     Livewire::actingAs($student)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'level' => 'SMP', 'age' => '14', 'gpa' => null])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 3)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 4)
         ->assertHasErrors(['report_average']);
 
     Livewire::actingAs($student)
@@ -260,7 +259,7 @@ test('an option that is not offered by the backend is rejected', function () {
     Livewire::actingAs($user)
         ->test(Wizard::class)
         ->call('submit', [...validProfilingAnswers($cluster->id), 'level' => 'sarjana'])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 2)
+        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 1)
         ->assertHasErrors(['level']);
 
     expect($user->refresh()->profile_completed_at)->toBeNull();
@@ -423,15 +422,9 @@ test('a mentee without a profile sees the focused onboarding header instead of t
         ->assertDontSeeHtml('data-test="profil-diri-tabs"');
 });
 
-test('the campus step stores the campus, study field, major and province, and points back to itself when incomplete', function () {
+test('the study field step stores the campus, study field, major and province, and points back to itself when incomplete', function () {
     $cluster = Cluster::factory()->create(['name' => 'engineering']);
     $user = User::factory()->create();
-
-    Livewire::actingAs($user)
-        ->test(Wizard::class)
-        ->call('submit', [...validProfilingAnswers($cluster->id), 'campus_type' => null])
-        ->assertReturned(fn (array $result): bool => $result['ok'] === false && $result['step'] === 7)
-        ->assertHasErrors(['campus_type']);
 
     Livewire::actingAs($user)
         ->test(Wizard::class)
