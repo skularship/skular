@@ -8922,7 +8922,8 @@
             ],
             "levels": [
                 "SMA",
-                "S2"
+                "S2",
+                "S1"
             ],
             "confidence": "tinggi",
             "create": {
@@ -20274,6 +20275,838 @@
                 }
             ],
             "qc": "Dicek dari laman PMB resmi Politeknik Astra (diperbarui 27 Nov 2026): WNI usia maks 19, kelas XII lulus 2027 atau lulusan 2026 gap year maks 1 tahun, tidak menerima beasiswa lain, asrama 1 semester, tidak buta warna; Batch 1 daftar 28 Okt - 30 Nov 2026, pengumuman 29 Jan 2027. Besaran cakupan tidak tertulis."
+        },
+        {
+            "slug": "cendekia-baznas",
+            "names": [
+                "Beasiswa Cendekia Baznas",
+                "Beasiswa Cendekia BAZNAS",
+                "Beasiswa Cendekia BAZNAS Dalam Negeri"
+            ],
+            "levels": [
+                "D4",
+                "S1"
+            ],
+            "confidence": "rendah",
+            "fields": {
+                "institution": "Badan Amil Zakat Nasional (BAZNAS)",
+                "link": "https://beasiswa.baznas.go.id",
+                "sktm_require": true,
+                "funding_type": "parsial",
+                "funding_summary": "Subsidi UKT selama 4 semester untuk mahasiswa D4/S1 dari keluarga kurang mampu.",
+                "key_benefits": [
+                    "Subsidi UKT selama 4 semester"
+                ],
+                "requirement_tags": [
+                    "sktm"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "subsidi UKT 4 semester",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Subsidi UKT",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "Selama 4 semester; besaran tidak tertulis.",
+                        "source_url": "https://baznas.go.id/program/pendidikan-dakwah",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar di portal beasiswa BAZNAS",
+                    "needs": "Untuk mahasiswa dari keluarga kurang mampu.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswa.baznas.go.id",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswa.baznas.go.id"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "BAZNAS: Pendidikan dan Dakwah",
+                    "url": "https://baznas.go.id/program/pendidikan-dakwah",
+                    "note": "Beasiswa Cendekia BAZNAS Dalam Negeri: D4/S1, subsidi UKT 4 semester."
+                }
+            ],
+            "qc": "Dicek dari laman resmi BAZNAS: Cendekia BAZNAS Dalam Negeri untuk mahasiswa D4/S1 dari keluarga kurang mampu, subsidi UKT 4 semester. Syarat rinci, jadwal, dan besaran ada di portal pendaftaran saat dibuka."
+        },
+        {
+            "slug": "bakti-bca",
+            "names": [
+                "Beasiswa Bakti BCA"
+            ],
+            "levels": [
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "PT Bank Central Asia Tbk (Bakti BCA)",
+                "link": "https://www.bca.co.id/id/tentang-bca/CSR/Bakti-BCA/bakti-pendidikan/beasiswa-bakti-bca",
+                "maximum_age": 21,
+                "min_semester": 3,
+                "max_semester": 3,
+                "campus_types": [
+                    "negeri"
+                ],
+                "requires_interview": true,
+                "funding_type": "parsial",
+                "funding_summary": "Dana pendidikan + program pengembangan Bakti Champions selama 1 tahun (semester 4-5) untuk S1 PTN.",
+                "key_benefits": [
+                    "Bantuan dana pendidikan 1 tahun",
+                    "Program pengembangan dan project-based learning",
+                    "Komunitas alumni Bakti Champions"
+                ],
+                "requirement_tags": [
+                    "wawancara"
+                ],
+                "usual_open_month": 8,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "1 tahun (Januari-Desember, semester 4 dan 5)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan dana pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Besaran tidak tertulis di laman.",
+                        "source_url": "https://www.bca.co.id/id/tentang-bca/CSR/Bakti-BCA/bakti-pendidikan/beasiswa-bakti-bca",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pendaftaran online",
+                    "needs": "S1 non-vokasi PTN, sedang semester 3, usia maks 21 per 31 Des 2026, belum menikah, tidak menerima beasiswa lain. Pilih kategori: bantuan finansial, prestasi akademis, atau prestasi non-akademis (min. provinsi, 3 tahun terakhir).",
+                    "example": null,
+                    "timing": "2026: dibuka 3 Agustus",
+                    "source_url": "https://www.bca.co.id/id/tentang-bca/CSR/Bakti-BCA/bakti-pendidikan/beasiswa-bakti-bca",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Pengumuman lolos seleksi administrasi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 13 Oktober",
+                    "source_url": "https://www.bca.co.id/id/tentang-bca/CSR/Bakti-BCA/bakti-pendidikan/beasiswa-bakti-bca",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Assessment online",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 14-18 Oktober",
+                    "source_url": "https://www.bca.co.id/id/tentang-bca/CSR/Bakti-BCA/bakti-pendidikan/beasiswa-bakti-bca",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Assessment tahap II dan interview",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 27 Oktober - 1 November",
+                    "source_url": "https://www.bca.co.id/id/tentang-bca/CSR/Bakti-BCA/bakti-pendidikan/beasiswa-bakti-bca",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima beasiswa",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 25 November",
+                    "source_url": "https://www.bca.co.id/id/tentang-bca/CSR/Bakti-BCA/bakti-pendidikan/beasiswa-bakti-bca"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Panduan pendaftaran Beasiswa Bakti BCA",
+                    "url": "https://pustaka.bca.co.id/tentang-bca/CSR/bakti-bca/beasiswa-bakti-bca/20260730-panduan-pendaftara-beasiswa-bakti-bca.pdf",
+                    "kind": "panduan"
+                },
+                {
+                    "title": "FAQ Beasiswa Bakti BCA",
+                    "url": "https://pustaka.bca.co.id/tentang-bca/CSR/bakti-bca/beasiswa-bakti-bca/20260730-faq-beasiswa-bakti-bca.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "BCA: Beasiswa Bakti BCA",
+                    "url": "https://www.bca.co.id/id/tentang-bca/CSR/Bakti-BCA/bakti-pendidikan/beasiswa-bakti-bca",
+                    "note": "Kategori, kriteria umum, periode, tahapan 2026."
+                }
+            ],
+            "qc": "Dicek dari laman resmi BCA: S1 non-vokasi PTN semester 3, usia maks 21 per 31 Des 2026, tiga kategori, manfaat Jan-Des untuk semester 4-5, daftar mulai 3 Agu 2026, pengumuman 25 Nov 2026. Nominal tidak tertulis."
+        },
+        {
+            "slug": "amartha-steam",
+            "names": [
+                "Beasiswa Amartha STEAM Fellowship",
+                "Amartha STEAM Fellowship"
+            ],
+            "levels": [
+                "D4",
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Amartha.org (Yayasan Tanggung Renteng Sejahtera)",
+                "link": "https://beasiswa.amartha.org/steam/",
+                "gender": "perempuan",
+                "minimum_value": 3.0,
+                "min_semester": 4,
+                "max_semester": 4,
+                "funding_type": "parsial",
+                "funding_summary": "Hingga Rp22 juta/tahun: UKT maks Rp5 juta/semester + uang saku Rp1 juta/bulan, untuk mahasiswi STEAM.",
+                "key_benefits": [
+                    "Dana UKT hingga Rp5.000.000 per semester",
+                    "Uang saku Rp1.000.000 per bulan",
+                    "Bootcamp, pendanaan inovasi sosial, magang"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "1 tahun program (total hingga Rp22 juta)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Dana UKT",
+                        "amount": 5000000,
+                        "amount_max": null,
+                        "unit": "semester",
+                        "currency": "IDR",
+                        "note": "Hingga Rp5 juta per semester.",
+                        "source_url": "https://beasiswa.amartha.org/steam/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang saku",
+                        "amount": 1000000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://beasiswa.amartha.org/steam/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar akun dan isi formulir",
+                    "needs": "Mahasiswi aktif semester 4, IPK minimal 3,00, prodi STEAM di kampus yang ada di daftar resmi.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswa.amartha.org/steam/",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://beasiswa.amartha.org/steam/"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Daftar program studi Amartha STEAM Fellowship",
+                    "url": "https://beasiswa.amartha.org/steam/Daftar-Program-Studi-Amartha-STEAM-Fellowship.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Amartha STEAM Fellowship",
+                    "url": "https://beasiswa.amartha.org/steam/",
+                    "note": "Fasilitas dan persyaratan."
+                }
+            ],
+            "qc": "Dicek dari laman resmi Amartha STEAM Fellowship: perempuan, mahasiswa aktif semester 4, IPK 3,00, prodi STEAM di kampus terdaftar, dana hingga Rp22 juta/tahun (UKT hingga Rp5 juta/semester + Rp1 juta/bulan). Jadwal tidak tertulis."
+        },
+        {
+            "slug": "arryman-soas",
+            "names": [
+                "Arryman Scholarship (ISRSF - SOAS)",
+                "Arryman Scholarship",
+                "SOAS Arryman Scholarship"
+            ],
+            "levels": [
+                "S2",
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Indonesian Scholarship and Research Support Foundation (ISRSF)",
+                "link": "https://isrsf.org/arryman-scholarship-page",
+                "maximum_age": 35,
+                "minimum_value": 3.0,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": true,
+                "language_minimums": {
+                    "ielts": 6.5,
+                    "toefl_ibt": 95,
+                    "duolingo": 120
+                },
+                "funding_type": "penuh",
+                "funding_summary": "Jalur S2 lanjut S3 ekonomi di SOAS London: kuliah penuh, tunjangan hidup, tiket PP, visa, asuransi.",
+                "key_benefits": [
+                    "Biaya kuliah penuh S2 sampai S3",
+                    "Tunjangan tempat tinggal dan hidup",
+                    "Peluang postdoc di IFAR setelah lulus"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "toefl_ibt",
+                    "duolingo",
+                    "esai",
+                    "rekomendasi",
+                    "wawancara"
+                ],
+                "usual_open_month": 11,
+                "study_fields": [
+                    "ekonomi_bisnis"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "S2 sampai selesai S3 di SOAS",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Biaya kuliah penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://isrsf.org/arryman-scholarship-page",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan tempat tinggal dan hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "GBP",
+                        "note": null,
+                        "source_url": "https://isrsf.org/arryman-scholarship-page",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket PP Jakarta-London",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "GBP",
+                        "note": "Ditambah biaya visa dan asuransi kesehatan.",
+                        "source_url": "https://isrsf.org/arryman-scholarship-page",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "esai",
+                    "title": "Formulir online + esai publikasi + 2 rekomendasi",
+                    "needs": "Satu jalur S2 lanjut S3 (bukan S2 atau S3 saja) di bidang ekonomi/kebijakan ekonomi/pembangunan.",
+                    "example": null,
+                    "timing": "2027: tenggat 31 Januari",
+                    "source_url": "https://isrsf.org/arryman-scholarship-page",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Seleksi administrasi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2027: Februari",
+                    "source_url": "https://isrsf.org/arryman-scholarship-page",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2027: Maret",
+                    "source_url": "https://isrsf.org/arryman-scholarship-page",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima lewat email",
+                    "needs": "Lalu wajib diterima resmi oleh Departemen Ekonomi SOAS.",
+                    "example": null,
+                    "timing": "2027: 31 Maret",
+                    "source_url": "https://isrsf.org/arryman-scholarship-page"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "ISRSF: Arryman Scholarship 2027",
+                    "url": "https://isrsf.org/arryman-scholarship-page",
+                    "note": "Cakupan, syarat, skor bahasa, jadwal."
+                }
+            ],
+            "qc": "Dicek dari laman resmi ISRSF: WNI usia maks 35, S1 IPK 3,0, IELTS 6.5 (6.0 tiap bagian)/TOEFL iBT 95/Duolingo 120, wajib kembali sebagai akademisi, tenggat 31 Jan 2027, pengumuman 31 Mar 2027."
+        },
+        {
+            "slug": "mtcp",
+            "names": [
+                "Malaysian Technical Cooperation Programme (MTCP) Scholarship",
+                "MTCP Scholarship"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "Kementerian Luar Negeri Malaysia (MTCP)",
+                "link": "https://mtcp.kln.gov.my/scholarship",
+                "maximum_age": 45,
+                "minimum_value": 3.0,
+                "requires_language_test": true,
+                "language_minimums": {
+                    "ielts": 6.0,
+                    "toefl_ibt": 60
+                },
+                "funding_type": "penuh",
+                "funding_summary": "S2 penuh waktu di Malaysia (24-36 bulan): biaya kuliah, tunjangan bulanan, tiket pesawat PP.",
+                "key_benefits": [
+                    "Biaya kuliah selama masa beasiswa",
+                    "Tunjangan bulanan",
+                    "Tiket pesawat ekonomi pergi-pulang"
+                ],
+                "requirement_tags": [
+                    "ielts",
+                    "toefl_ibt",
+                    "cv",
+                    "rekomendasi",
+                    "surat_sehat",
+                    "loa_unconditional"
+                ],
+                "usual_open_month": 5,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "S2 24-36 bulan",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "MYR",
+                        "note": "Dibayar langsung ke kampus.",
+                        "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "MYR",
+                        "note": null,
+                        "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket pesawat ekonomi PP",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "MYR",
+                        "note": null,
+                        "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Dapatkan Full Offer Letter kampus Malaysia",
+                    "needs": "Intake September/Oktober; kampus dari daftar MTCP.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan unggah berkas di sistem MTCP",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 4 Mei - 12 Juni",
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": "Status dipantau di sistem MTCP.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Paspor",
+                    "detail": "Berlaku minimal 12 bulan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "source_quote": "Copy of Passport Information Page as evidence of nationality"
+                },
+                {
+                    "name": "Transkrip akademik S1",
+                    "detail": "Plus dokumen sistem penilaian kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "source_quote": "Copy of Academic Transcript"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa Inggris",
+                    "detail": "IELTS 6 / TOEFL iBT 60, atau surat bahasa pengantar Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "source_quote": "Proof of English Language Proficiency test"
+                },
+                {
+                    "name": "Curriculum Vitae",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "source_quote": "Curriculum Vitae"
+                },
+                {
+                    "name": "Medical Report",
+                    "detail": "Formulir dari situs MTCP, berlaku 6 bulan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "source_quote": "Medical Report"
+                },
+                {
+                    "name": "Dua surat rekomendasi",
+                    "detail": "Formulir dari situs MTCP.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "source_quote": "Letter of Recommendation from two (2) referees"
+                },
+                {
+                    "name": "Full Offer Letter kampus Malaysia",
+                    "detail": "Untuk intake September/Oktober.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "source_quote": "Valid Full Offer Letter from Malaysian Universities"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Application Guidelines MTCP Scholarship 2026",
+                    "url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "MTCP Scholarship",
+                    "url": "https://mtcp.kln.gov.my/scholarship",
+                    "note": "Syarat, benefit, dokumen resmi."
+                },
+                {
+                    "label": "Guidelines MTCP Scholarship 2026",
+                    "url": "https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf",
+                    "note": "Jadwal 4 Mei-12 Jun 2026, 7 berkas, bidang prioritas."
+                }
+            ],
+            "qc": "Dicek dari laman dan panduan resmi MTCP 2026: Indonesia ada di daftar negara penerima (no. 58), usia maks 45, IPK 3,0, IELTS 6/TOEFL iBT 60, wajib Full Offer Letter, daftar 4 Mei - 12 Juni 2026."
+        },
+        {
+            "slug": "scg-sharing-the-dream",
+            "names": [
+                "SCG Sharing the Dream",
+                "Beasiswa SCG Sharing the Dream"
+            ],
+            "levels": [
+                "D4",
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "SCG bersama Ancora Foundation",
+                "link": "https://ancorafoundation.org/scgsharingthedream",
+                "minimum_value": 3.0,
+                "minimum_report": 75,
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan dana pendidikan + pengembangan diri. Tingkat Sarjana hanya untuk alumni penerima SMA atau anak pekerja bangunan.",
+                "key_benefits": [
+                    "Bantuan dana pendidikan",
+                    "Program pengembangan diri Green Active Generation"
+                ],
+                "estimated_quota": 12,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "tingkat Sarjana",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan dana pendidikan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Besaran tidak tertulis di laman.",
+                        "source_url": "https://ancorafoundation.org/scgsharingthedream",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar lewat formulir jalur Sarjana",
+                    "needs": "Jalur umum (10 kursi): pernah menerima Sharing the Dream saat SMA. Jalur anak pekerja bangunan (2 kursi): KTP Sukabumi atau Bandung. Kelas 12/lulusan rapor 75, mahasiswa aktif D4/S1 IPK 3,00.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://ancorafoundation.org/scgsharingthedream",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://ancorafoundation.org/scgsharingthedream"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "SCG Sharing the Dream Indonesia",
+                    "url": "https://ancorafoundation.org/scgsharingthedream",
+                    "note": "Persyaratan jalur Sarjana dan kuota 2026."
+                }
+            ],
+            "qc": "Dicek dari laman resmi SCG Sharing the Dream 2026: tingkat Sarjana 10 kursi jalur umum (alumni penerima SMA) dan 2 kursi anak pekerja bangunan (Sukabumi/Bandung); rapor 75 atau IPK 3,00. Nominal dan jadwal tidak tertulis."
+        },
+        {
+            "slug": "besmart-surabaya",
+            "names": [
+                "Beasiswa Pemuda Tangguh Surabaya, kategori mahasiswa (regional)",
+                "BeSMART Surabaya",
+                "Bantuan Biaya Perkuliahan/Pendidikan Kota Surabaya"
+            ],
+            "levels": [
+                "D3",
+                "D4",
+                "S1"
+            ],
+            "confidence": "sedang",
+            "fields": {
+                "institution": "Pemerintah Kota Surabaya (Disbudporapar)",
+                "link": "https://besmart.surabaya.go.id",
+                "maximum_age": 29,
+                "minimum_value": 2.5,
+                "sktm_require": true,
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan biaya kuliah dari Pemkot Surabaya untuk warga Surabaya desil 1-5/miskin di kampus mitra.",
+                "key_benefits": [
+                    "Bantuan biaya perkuliahan di PTN seluruh Indonesia atau PTS Surabaya mitra"
+                ],
+                "requirement_tags": [
+                    "sktm"
+                ],
+                "usual_open_month": 8,
+                "provinces": [
+                    "Jawa Timur"
+                ],
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "biaya perkuliahan",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan biaya perkuliahan",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "IDR",
+                        "note": "Besaran mengikuti kampus mitra.",
+                        "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Pendaftaran online di BeSMART",
+                    "needs": "Warga Kota Surabaya usia 16 - 29 tahun 6 bulan, keluarga miskin/pra miskin atau desil 1-5 DTSEN, kampus mitra; IPK PTN 3,00, PTS 2,50 (semester 1-2) / 3,00.",
+                    "example": null,
+                    "timing": "2026: 3-14 Agustus",
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Verifikasi dokumen",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 3-21 Agustus",
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Klarifikasi ke perguruan tinggi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "2026: 24 Agustus - 3 September",
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil seleksi",
+                    "needs": "Lalu daftar ulang sesuai jadwal.",
+                    "example": null,
+                    "timing": "2026: 4 September",
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "source_quote": "hasil scan atau foto berwarna Kartu Tanda Penduduk (KTP) asli"
+                },
+                {
+                    "name": "Kartu Keluarga",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "source_quote": "hasil scan atau foto berwarna Kartu Keluarga asli"
+                },
+                {
+                    "name": "Pas foto formal",
+                    "detail": "Latar polos, JPG.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "source_quote": "file pas foto formal terbaru dengan latar belakang warna polos"
+                },
+                {
+                    "name": "Surat pernyataan bermeterai",
+                    "detail": "Format dari laman BeSMART, redaksi tidak boleh diubah.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "source_quote": "surat pernyataan yang sudah ditandatangani dan dibubuhi meterai"
+                },
+                {
+                    "name": "Ijazah SMA/SMK/MA asli",
+                    "detail": "Bukan SKL.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "source_quote": "ijazah SMA/SMK/MA/MAK atau sederajat asli"
+                },
+                {
+                    "name": "KRS",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "source_quote": "Kartu Rencana Studi/ Lembar Registrasi Mata Kuliah"
+                },
+                {
+                    "name": "Transkrip nilai",
+                    "detail": "Untuk semester 2 ke atas.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "source_quote": "Transkrip Nilai/Transkrip Akademik asli"
+                },
+                {
+                    "name": "Bukti diterima di perguruan tinggi",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "source_quote": "bukti lainnya yang sah bahwa telah diterima di Perguruan Tinggi"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Pengumuman seleksi Bantuan Biaya Perkuliahan Kota Surabaya Agustus 2026",
+                    "url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "BeSMART Pemkot Surabaya",
+                    "url": "https://besmart.surabaya.go.id",
+                    "note": "Persyaratan, alur, kampus mitra."
+                },
+                {
+                    "label": "Pengumuman No. 400.5/6860/436.7.16/2026",
+                    "url": "https://besmart.surabaya.go.id/files/pengumuman.pdf",
+                    "note": "Kriteria, dokumen, jadwal periode Agustus 2026."
+                }
+            ],
+            "qc": "Dicek dari laman BeSMART dan pengumuman resmi Pemkot Surabaya periode Agustus 2026: warga Surabaya desil 1-5/miskin, usia 16-29,5 tahun, kampus mitra, IPK PTN 3,00, daftar 3-14 Agu, hasil 4 Sep 2026. Baris staging menautkan ke BeSMART; nama program resminya \"Bantuan Biaya Perkuliahan/Pendidikan\"."
         }
     ]
 }

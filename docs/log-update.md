@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.7 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch G: 16 baris lama lagi berisi data dari sumber resmi: Beasiswa Bakti BCA S1 (S1 PTN semester 3, usia maks 21, tiga kategori, daftar 3 Agu 2026, pengumuman 25 Nov 2026), Amartha STEAM Fellowship D4/S1 (mahasiswi semester 4, IPK 3,00, hingga Rp22 juta/tahun), Arryman Scholarship S2/S3 (jalur S2 lanjut S3 ekonomi SOAS, usia maks 35, IELTS 6.5, tenggat 31 Jan 2027), MTCP Scholarship S2 Malaysia (usia maks 45, 7 berkas, daftar 4 Mei-12 Jun 2026), SCG Sharing the Dream D4/S1 (jalur Sarjana untuk alumni penerima SMA dan anak pekerja bangunan), BeSMART Surabaya D3/D4/S1 (warga Surabaya desil 1-5, 8 berkas, daftar 3-14 Agu 2026), Cendekia BAZNAS D4/S1 (subsidi UKT 4 semester, keyakinan rendah), dan NL Scholarship baris S1. Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.6 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch F: program untuk siswa kelas 12 yang di staging tercatat di jenjang kuliah tujuannya kini ikut berisi data yang sudah dicek (KIP Kuliah D3/D4/S1, ADik D4/S1, Beasiswa Perintis S1, GKS-U S1, u-Go S1); batas kelas dan gap year membuat mahasiswa aktif tidak tampil Sangat Cocok. Ditambah Beasiswa Mahaghora D4/S1 (Guidebook Batch 16: biaya kuliah maks 8 semester di kampus akreditasi A Surabaya, 18 berkas, 7 tahap, daftar 20 Jun-31 Jul 2026) dan Beasiswa Astra Politeknik Astra D3/D4 (beasiswa penuh, usia maks 19, CBT, motlet + CV, wawancara, tes kesehatan; Batch 1 daftar 28 Okt-30 Nov 2026). Tidak ada baris baru
   - Goal/Value: moat data
