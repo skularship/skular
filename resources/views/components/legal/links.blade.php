@@ -61,7 +61,7 @@
             @foreach (\App\Enums\LegalDocument::cases() as $legalDocument)
                 <a
                     href="{{ route($legalDocument->routeName()) }}"
-                    class="flex min-h-9 items-center gap-2.5 rounded-xl px-2.5 text-[0.8125rem] text-zinc-600 transition-colors hover:bg-brand-teal/8 hover:text-brand-ink"
+                    class="flex min-h-9 items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[0.8125rem] leading-snug text-zinc-600 transition-colors hover:bg-brand-teal/8 hover:text-brand-ink"
                 >
                     <x-icons.app-icon :name="$legal_icons[$legalDocument->value] ?? 'document-text'" class="size-4 text-zinc-400" />
                     {{ $legalDocument->label() }}
