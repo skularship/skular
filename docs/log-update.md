@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.10 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch J: data Danish Government Scholarship ikut mengisi baris S1 (beasiswa ini untuk mahasiswa full degree di semua jenjang). Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.9 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch I: baris bernama "KAIST" kini berisi data KAIST yang sudah dicek (S1 dari beasiswa sarjana KAIST karena mahasiswa yang sudah kuliah boleh daftar sebagai mahasiswa baru; S2 KGPS kuliah penuh + KRW 1 juta/bulan 4 semester; S3 KPS kuliah penuh + KRW 300 ribu/bulan 8 semester; TOEFL iBT 83 / IELTS 6.5), dan data MEXT Undergraduate ikut mengisi baris S1 (MEXT Embassy: Gakubu dan Beasiswa Monbukagakusho S1; syaratnya hanya usia maks 24 dan 12 tahun sekolah). Tidak ada baris baru
   - Goal/Value: moat data

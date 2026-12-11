@@ -4043,6 +4043,7 @@
                 "Danish Government Scholarships"
             ],
             "levels": [
+                "S1",
                 "S2"
             ],
             "confidence": "sedang",
@@ -4102,7 +4103,7 @@
                     "note": "Danish government scholarships for highly qualified non-EU/EEA students."
                 }
             ],
-            "qc": "Dicek dari Study in Denmark (Kementerian Denmark): untuk warga non-EU/EEA di program full degree, dikelola dan dipilih tiap kampus, bisa berupa bebas biaya kuliah penuh/sebagian dan/atau tunjangan hidup. Syarat dan jadwal mengikuti kampus."
+            "qc": "Dicek dari Study in Denmark (Kementerian Denmark): untuk warga non-EU/EEA di program full degree, dikelola dan dipilih tiap kampus, bisa berupa bebas biaya kuliah penuh/sebagian dan/atau tunjangan hidup. Berlaku untuk program full degree (S1 dan S2). Syarat dan jadwal mengikuti kampus."
         },
         {
             "slug": "pemuda-tangguh-surabaya",
