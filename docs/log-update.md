@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.1 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch A dari antrean CSV admin: 21 baris lama yang programnya sudah dikurasi di jenjang lain kini memakai data yang sama (Bank Indonesia D4, Pertamina Sobat Bumi D4, MDJ D3, Meratus D3/D4, Pemerintah Rusia S2/S3, Indonesia Maju S2, BCA Peduli D4, CIMB Niaga D4, Rumah Kepemimpinan D4, Guru RPL D4, BPI/BPI Kemendikbud D4/S1, Glow & Lovely S1/D4), hanya bila sumber entri itu menyebut jenjangnya. Lima baris bernama sedikit beda dikenali sebagai program yang sama (Türkiye Burslari S2, HKPFS 2027/28, Fulbright S3, LPDP (BIB) S1, BPI Kemendikbud). Tidak ada baris baru
+  - Goal/Value: moat data (mentee di jenjang D3/D4/S2/S3 melihat berkas, tahapan, dan dana yang sudah dicek)
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.0 (2026-12-11)
 - [Insting Farhan] Panel admin punya tombol **Cari cepat** di bar atas (juga Ctrl/Cmd + K): ketik kata kunci untuk langsung menemukan menu admin, pengaturan di Pengaturan Situs (langsung membuka tab dan menyorot kolomnya), atau beasiswa (membuka form edit). Hanya yang boleh dibuka admin itu yang muncul
   - Goal/Value: mudah dipakai (tim tidak lagi menelusuri grup menu terlipat untuk satu pengaturan)

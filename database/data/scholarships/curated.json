@@ -162,6 +162,7 @@
                 "Beasiswa Bank Indonesia"
             ],
             "levels": [
+                "D4",
                 "S1"
             ],
             "fields": {
@@ -1267,6 +1268,7 @@
                 "Beasiswa Pemimpin Indonesia (Rumah Kepemimpinan)"
             ],
             "levels": [
+                "D4",
                 "S1"
             ],
             "confidence": "sedang",
@@ -1804,7 +1806,9 @@
                 "Beasiswa Meratus Mechanics"
             ],
             "levels": [
-                "SMA"
+                "SMA",
+                "D3",
+                "D4"
             ],
             "confidence": "rendah",
             "fields": {
@@ -2312,7 +2316,10 @@
                     "note": "Tahap asesmen akademik dan psikologi."
                 }
             ],
-            "qc": "Jadwal konsisten antar sumber; tanggal pengumuman 27 atau 28 Juli."
+            "qc": "Jadwal konsisten antar sumber; tanggal pengumuman 27 atau 28 Juli.",
+            "exact_names": [
+                "Beasiswa LPDP (Beasiswa Indonesia Bangkit)"
+            ]
         },
         {
             "slug": "pertamina-sobat-bumi",
@@ -2320,6 +2327,7 @@
                 "Beasiswa Pertamina Sobat Bumi"
             ],
             "levels": [
+                "D4",
                 "S1"
             ],
             "confidence": "tinggi",
@@ -2443,6 +2451,7 @@
                 "Beasiswa S1 dan D4 untuk Guru (RPL)"
             ],
             "levels": [
+                "D4",
                 "S1"
             ],
             "confidence": "tinggi",
@@ -2528,6 +2537,7 @@
                 "Beasiswa BCA Peduli"
             ],
             "levels": [
+                "D4",
                 "S1"
             ],
             "confidence": "tinggi",
@@ -2877,7 +2887,8 @@
                 "Beasiswa Indonesia Maju"
             ],
             "levels": [
-                "S1"
+                "S1",
+                "S2"
             ],
             "confidence": "rendah",
             "fields": {
@@ -2920,6 +2931,8 @@
                 "Bantuan Biaya Pendidikan Masa Depan Jakarta (MDJ)"
             ],
             "levels": [
+                "D3",
+                "D4",
                 "S1"
             ],
             "confidence": "sedang",
@@ -3028,7 +3041,9 @@
                 "Beasiswa Pemerintah Rusia (kuota)"
             ],
             "levels": [
-                "S1"
+                "S1",
+                "S2",
+                "S3"
             ],
             "confidence": "tinggi",
             "fields": {
@@ -3304,7 +3319,9 @@
                 "Beasiswa Glow and Lovely"
             ],
             "levels": [
-                "SMA"
+                "SMA",
+                "D4",
+                "S1"
             ],
             "confidence": "sedang",
             "fields": {
@@ -3559,6 +3576,7 @@
                 "Beasiswa CIMB Niaga Scholarship"
             ],
             "levels": [
+                "D4",
                 "S1"
             ],
             "confidence": "tinggi",
@@ -4216,6 +4234,7 @@
                 "Beasiswa Pendidikan Indonesia"
             ],
             "levels": [
+                "D4",
                 "S1"
             ],
             "confidence": "sedang",
@@ -4266,7 +4285,10 @@
                     "note": "Jadwal 2026."
                 }
             ],
-            "qc": "Jalur S1 umum BPI 2026 lewat Talenta Indonesia dan Indonesia Maju."
+            "qc": "Jalur S1 umum BPI 2026 lewat Talenta Indonesia dan Indonesia Maju.",
+            "exact_names": [
+                "Beasiswa BPI Kemendikbud"
+            ]
         },
         {
             "slug": "fulbright-master",
@@ -4798,7 +4820,10 @@
                 "opening_date": null,
                 "closing_date": "2027-02-15"
             },
-            "qc": "Sumber resmi siklus ini (halaman AMINEF diperbarui 2 Nov 2026). Tanggal buka tidak ditulis AMINEF; tenggat 15 Feb 2027 dan cara daftar online sudah tayang, jadi dianggap sedang buka. Portal stu.aminef.or.id tidak bisa dibuka dari jaringan riset. Tidak menerima pendaftar yang sedang kuliah/bekerja di luar Indonesia, sedang menempuh gelar lain, atau sedang menerima beasiswa lain; kedokteran klinis tidak didanai. S3: dukungan 3 tahun, diutamakan calon dosen/peneliti. QC 5 fakta (IPK 3,0; grant USD 50.000/tahun; tenggat 15 Feb 2027 23.59 WIB; 3 surat rekomendasi; wawancara Juni-Juli) cocok dengan sumber."
+            "qc": "Sumber resmi siklus ini (halaman AMINEF diperbarui 2 Nov 2026). Tanggal buka tidak ditulis AMINEF; tenggat 15 Feb 2027 dan cara daftar online sudah tayang, jadi dianggap sedang buka. Portal stu.aminef.or.id tidak bisa dibuka dari jaringan riset. Tidak menerima pendaftar yang sedang kuliah/bekerja di luar Indonesia, sedang menempuh gelar lain, atau sedang menerima beasiswa lain; kedokteran klinis tidak didanai. S3: dukungan 3 tahun, diutamakan calon dosen/peneliti. QC 5 fakta (IPK 3,0; grant USD 50.000/tahun; tenggat 15 Feb 2027 23.59 WIB; 3 surat rekomendasi; wawancara Juni-Juli) cocok dengan sumber.",
+            "exact_names": [
+                "Fulbright Master dan PhD Indonesia"
+            ]
         },
         {
             "slug": "lpdp-magister",
@@ -11158,7 +11183,10 @@
                 }
             ],
             "dates": null,
-            "qc": "Sumber resmi cerg1.ugc.edu.hk. Siklus 2027/28 tutup 1 Des 2026 (12.00 HKT), jadi hanya bulan buka September. Terbuka untuk semua kewarganegaraan. Biaya kuliah tidak disebut di halaman yang dibaca, jadi jenis dana = tunjangan. Berkas detail ikut kampus. QC 5 fakta (HK$344.400; HK$14.400; 8 kampus; 1 Sep-1 Des 2026; sampai 3 tahun) cocok."
+            "qc": "Sumber resmi cerg1.ugc.edu.hk. Siklus 2027/28 tutup 1 Des 2026 (12.00 HKT), jadi hanya bulan buka September. Terbuka untuk semua kewarganegaraan. Biaya kuliah tidak disebut di halaman yang dibaca, jadi jenis dana = tunjangan. Berkas detail ikut kampus. QC 5 fakta (HK$344.400; HK$14.400; 8 kampus; 1 Sep-1 Des 2026; sampai 3 tahun) cocok.",
+            "exact_names": [
+                "Hong Kong PhD Fellowship Scheme (HKPFS) 2027/28"
+            ]
         },
         {
             "slug": "isdb-msp",
@@ -14567,7 +14595,10 @@
                 "opening_date": "2027-01-10",
                 "closing_date": "2027-02-20"
             },
-            "qc": "Dicek dari situs resmi YTB: usia di bawah 30, nilai minimal 75%, stipend 9500 TL, tunjangan sewa 5.000/6.000 TL, kalender, tahap, berkas. Tanggal 2027 dari periode tetap \"10 Januari-20 Februari setiap tahun\" di situs resmi; pengumuman 2027 belum terbit."
+            "qc": "Dicek dari situs resmi YTB: usia di bawah 30, nilai minimal 75%, stipend 9500 TL, tunjangan sewa 5.000/6.000 TL, kalender, tahap, berkas. Tanggal 2027 dari periode tetap \"10 Januari-20 Februari setiap tahun\" di situs resmi; pengumuman 2027 belum terbit.",
+            "exact_names": [
+                "Türkiye Burslari S2"
+            ]
         },
         {
             "slug": "turkiye-burslari-doktor",
