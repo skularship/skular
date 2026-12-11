@@ -13926,6 +13926,1338 @@
             ],
             "dates": null,
             "qc": "Sumber resmi jardine-foundation.org. Skema S1 Oxbridge dihentikan mulai 2027, skema pascasarjana tetap. Berkas lewat college atau skema bersama dan tidak dirinci di halaman Jardine, jadi checklist dikosongkan; keyakinan sedang. QC 5 fakta (Indonesia di daftar negara; minimal 7 tahun; sampai 4 tahun; 8 college mitra; siklus Feb-Mei) cocok."
+        },
+        {
+            "slug": "chinese-government-master",
+            "names": [
+                "Chinese Government Scholarship (China-Indonesia)",
+                "Chinese Government Scholarship",
+                "China-Indonesia Scholarship in Higher Education Program"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Chinese Government Scholarship (China-Indonesia)",
+                "location": "Tiongkok",
+                "link": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm"
+            },
+            "distinct": [
+                "Confucius",
+                "Chinese Language",
+                "Belt and Road"
+            ],
+            "fields": {
+                "institution": "Pemerintah Tiongkok (CSC) lewat Kedubes RRT Jakarta",
+                "link": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                "maximum_age": 34,
+                "requires_essay": false,
+                "requires_interview": false,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Beasiswa penuh S2 di Tiongkok, tidak termasuk tiket pesawat internasional.",
+                "key_benefits": [
+                    "Beasiswa penuh (full scholarship)",
+                    "Tidak termasuk biaya perjalanan internasional",
+                    "20 kursi program China-Indonesia untuk S1, S2, dan S3"
+                ],
+                "requirement_tags": [
+                    "proposal",
+                    "rekomendasi",
+                    "loa_conditional",
+                    "ielts",
+                    "toefl_ibt",
+                    "surat_sehat"
+                ],
+                "usual_open_month": 10,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "beasiswa penuh selama studi S2",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Beasiswa penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "CNY",
+                        "note": "Tidak termasuk biaya perjalanan internasional.",
+                        "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Minta pre-admission dari kampus tujuan",
+                    "needs": "Hubungi kampus atau profesor di Tiongkok dan dapatkan minimal satu pre-admission notice atau invitation letter. Prioritas jurusan: kelautan, kedokteran, kesehatan, pariwisata, pendidikan.",
+                    "example": null,
+                    "timing": "Sebelum 14 Februari 2027",
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di campuschina.org",
+                    "needs": "Kode agensi Indonesia 3602. Usia di bawah 35 tahun, sudah lulus S1. Kelas berbahasa Mandarin butuh HSK 4; kelas berbahasa Inggris pakai IELTS/TOEFL sesuai syarat kampus.",
+                    "example": null,
+                    "timing": "27 Oktober 2026-14 Februari 2027",
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Kedubes meneruskan ke CSC untuk seleksi akhir",
+                    "needs": null,
+                    "example": null,
+                    "timing": "15 Februari-1 Maret 2027",
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil di sistem CSC",
+                    "needs": "Penerima mengunduh admission notice dan formulir visa JW201.",
+                    "example": null,
+                    "timing": "Juli-Agustus 2027",
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi CGS",
+                    "detail": "Bahasa Mandarin atau Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Application Form for Chinese Government Scholarship (in Chinese or English)."
+                },
+                {
+                    "name": "Paspor (halaman data)",
+                    "detail": "Masa berlaku minimal 12 bulan dari awal studi.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Applicants are required to submit a clear scanned copy of the information page of their ordinary passports."
+                },
+                {
+                    "name": "Ijazah S1 terlegalisasi notaris",
+                    "detail": "Yang belum lulus: surat keterangan status mahasiswa.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Notarized highest diploma: Prospective diploma winners must submit official proof of student status by their current school."
+                },
+                {
+                    "name": "Transkrip nilai",
+                    "detail": "Terjemahan Mandarin/Inggris tersertifikasi bila bukan dua bahasa itu.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Transcripts in languages other than Chinese or English must be attached with notarized Chinese or English translations."
+                },
+                {
+                    "name": "Sertifikat bahasa (HSK 4 atau IELTS/TOEFL)",
+                    "detail": "HSK 4 untuk kelas berbahasa Mandarin; IELTS/TOEFL sesuai syarat kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Applicants for master's, doctoral, general scholar, and senior scholar programs taught in Chinese must submit a valid HSK score report"
+                },
+                {
+                    "name": "Pre-admission notice atau invitation letter",
+                    "detail": "Minimal satu dari kampus yang kamu lamar.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "All applicants must provide a pre-admission document issued by the universities applying."
+                },
+                {
+                    "name": "Study plan atau research proposal",
+                    "detail": "Bahasa Mandarin atau Inggris, minimal 800 kata.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "A Study Plan or Research Proposal in Chinese or English."
+                },
+                {
+                    "name": "2 surat rekomendasi dari profesor",
+                    "detail": "Dari profesor atau associate professor, bahasa Mandarin atau Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Applicants for graduate programs or senior scholar programs must submit two letters of recommendation in Chinese or English from professors or associate professors."
+                },
+                {
+                    "name": "Foreigner Physical Examination Form",
+                    "detail": "Hasil berlaku 6 bulan; semua item wajib terisi dan dicap rumah sakit.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Applicants planning to stay in China for more than 6 months must submit a photocopy of the Foreigner Physical Examination Form completed in English"
+                },
+                {
+                    "name": "SKCK",
+                    "detail": "Diterbitkan kepolisian, biasanya maksimal 6 bulan sebelum mendaftar.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Non-criminal record report. The applicant shall submit a valid certificate of Non-Criminal Record issued by the local public security authority"
+                },
+                {
+                    "name": "Portofolio karya (jurusan seni/desain)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "To apply for art or design related majors, applicants could submit their own works"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Pengumuman Kedubes RRT: CGS 2027/2028 (PDF)",
+                    "url": "https://id.china-embassy.gov.cn/whjy/Study_China/202610/P020261027634896536750.pdf",
+                    "kind": "pengumuman"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Kedubes RRT di Jakarta: 2027/2028 Chinese Government Scholarship Application",
+                    "url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "note": "Kuota, syarat usia per jenjang, HSK, berkas, jadwal 2027."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-10-27",
+                "closing_date": "2027-02-14"
+            },
+            "qc": "Dicek dari pengumuman Kedubes RRT 27 Okt 2026: usia di bawah 35 (S2), HSK 4 untuk kelas Mandarin, 13 berkas, jadwal 14 Feb 2027, kuota 20 bersama S1-S3. Besaran stipend S2/S3 tidak tertulis di pengumuman, jadi tidak diisi."
+        },
+        {
+            "slug": "chinese-government-doktor",
+            "names": [
+                "Chinese Government Scholarship (China-Indonesia)",
+                "Chinese Government Scholarship",
+                "China-Indonesia Scholarship in Higher Education Program"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Chinese Government Scholarship (China-Indonesia)",
+                "location": "Tiongkok",
+                "link": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm"
+            },
+            "distinct": [
+                "Confucius",
+                "Chinese Language",
+                "Belt and Road"
+            ],
+            "fields": {
+                "institution": "Pemerintah Tiongkok (CSC) lewat Kedubes RRT Jakarta",
+                "link": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                "maximum_age": 39,
+                "requires_essay": false,
+                "requires_interview": false,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Beasiswa penuh S3 di Tiongkok, tidak termasuk tiket pesawat internasional.",
+                "key_benefits": [
+                    "Beasiswa penuh (full scholarship)",
+                    "Tidak termasuk biaya perjalanan internasional",
+                    "20 kursi program China-Indonesia untuk S1, S2, dan S3"
+                ],
+                "requirement_tags": [
+                    "proposal",
+                    "rekomendasi",
+                    "loa_conditional",
+                    "ielts",
+                    "toefl_ibt",
+                    "surat_sehat"
+                ],
+                "usual_open_month": 10,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "beasiswa penuh selama studi S3",
+                "year": 2027,
+                "items": [
+                    {
+                        "label": "Beasiswa penuh",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "CNY",
+                        "note": "Tidak termasuk biaya perjalanan internasional.",
+                        "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Minta pre-admission dari kampus tujuan",
+                    "needs": "Hubungi kampus atau profesor di Tiongkok dan dapatkan minimal satu pre-admission notice atau invitation letter. Prioritas jurusan: kelautan, kedokteran, kesehatan, pariwisata, pendidikan.",
+                    "example": null,
+                    "timing": "Sebelum 14 Februari 2027",
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di campuschina.org",
+                    "needs": "Kode agensi Indonesia 3602. Usia di bawah 40 tahun, sudah lulus S2. Kelas berbahasa Mandarin butuh HSK 4; kelas berbahasa Inggris pakai IELTS/TOEFL sesuai syarat kampus.",
+                    "example": null,
+                    "timing": "27 Oktober 2026-14 Februari 2027",
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Kedubes meneruskan ke CSC untuk seleksi akhir",
+                    "needs": null,
+                    "example": null,
+                    "timing": "15 Februari-1 Maret 2027",
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil di sistem CSC",
+                    "needs": "Penerima mengunduh admission notice dan formulir visa JW201.",
+                    "example": null,
+                    "timing": "Juli-Agustus 2027",
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi CGS",
+                    "detail": "Bahasa Mandarin atau Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Application Form for Chinese Government Scholarship (in Chinese or English)."
+                },
+                {
+                    "name": "Paspor (halaman data)",
+                    "detail": "Masa berlaku minimal 12 bulan dari awal studi.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Applicants are required to submit a clear scanned copy of the information page of their ordinary passports."
+                },
+                {
+                    "name": "Ijazah S2 terlegalisasi notaris",
+                    "detail": "Yang belum lulus: surat keterangan status mahasiswa.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Notarized highest diploma: Prospective diploma winners must submit official proof of student status by their current school."
+                },
+                {
+                    "name": "Transkrip nilai",
+                    "detail": "Terjemahan Mandarin/Inggris tersertifikasi bila bukan dua bahasa itu.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Transcripts in languages other than Chinese or English must be attached with notarized Chinese or English translations."
+                },
+                {
+                    "name": "Sertifikat bahasa (HSK 4 atau IELTS/TOEFL)",
+                    "detail": "HSK 4 untuk kelas berbahasa Mandarin; IELTS/TOEFL sesuai syarat kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Applicants for master's, doctoral, general scholar, and senior scholar programs taught in Chinese must submit a valid HSK score report"
+                },
+                {
+                    "name": "Pre-admission notice atau invitation letter",
+                    "detail": "Minimal satu dari kampus yang kamu lamar.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "All applicants must provide a pre-admission document issued by the universities applying."
+                },
+                {
+                    "name": "Study plan atau research proposal",
+                    "detail": "Bahasa Mandarin atau Inggris, minimal 800 kata.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "A Study Plan or Research Proposal in Chinese or English."
+                },
+                {
+                    "name": "2 surat rekomendasi dari profesor",
+                    "detail": "Dari profesor atau associate professor, bahasa Mandarin atau Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Applicants for graduate programs or senior scholar programs must submit two letters of recommendation in Chinese or English from professors or associate professors."
+                },
+                {
+                    "name": "Foreigner Physical Examination Form",
+                    "detail": "Hasil berlaku 6 bulan; semua item wajib terisi dan dicap rumah sakit.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Applicants planning to stay in China for more than 6 months must submit a photocopy of the Foreigner Physical Examination Form completed in English"
+                },
+                {
+                    "name": "SKCK",
+                    "detail": "Diterbitkan kepolisian, biasanya maksimal 6 bulan sebelum mendaftar.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "Non-criminal record report. The applicant shall submit a valid certificate of Non-Criminal Record issued by the local public security authority"
+                },
+                {
+                    "name": "Portofolio karya (jurusan seni/desain)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "source_quote": "To apply for art or design related majors, applicants could submit their own works"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Pengumuman Kedubes RRT: CGS 2027/2028 (PDF)",
+                    "url": "https://id.china-embassy.gov.cn/whjy/Study_China/202610/P020261027634896536750.pdf",
+                    "kind": "pengumuman"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Kedubes RRT di Jakarta: 2027/2028 Chinese Government Scholarship Application",
+                    "url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+                    "note": "Kuota, syarat usia per jenjang, HSK, berkas, jadwal 2027."
+                }
+            ],
+            "dates": {
+                "opening_date": "2026-10-27",
+                "closing_date": "2027-02-14"
+            },
+            "qc": "Dicek dari pengumuman Kedubes RRT 27 Okt 2026: usia di bawah 40 (S3), HSK 4 untuk kelas Mandarin, 13 berkas, jadwal 14 Feb 2027, kuota 20 bersama S1-S3. Besaran stipend S2/S3 tidak tertulis di pengumuman, jadi tidak diisi."
+        },
+        {
+            "slug": "turkiye-burslari-master",
+            "names": [
+                "Türkiye Bursları",
+                "Turkiye Burslari",
+                "Türkiye Scholarships",
+                "Turkiye Scholarships"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Türkiye Bursları",
+                "location": "Turki",
+                "link": "https://www.turkiyeburslari.gov.tr/fulltimeprograms"
+            },
+            "distinct": [
+                "IsDB"
+            ],
+            "fields": {
+                "institution": "Pemerintah Turki (YTB)",
+                "link": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+                "maximum_age": 29,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah gratis. akomodasi. asuransi. tiket pesawat. kursus bahasa Turki. stipend 9.500 TL/bulan.",
+                "key_benefits": [
+                    "Stipend 9.500 TL per bulan",
+                    "Uang kuliah dan asuransi kesehatan ditanggung",
+                    "Asrama tahun pertama, lalu tunjangan sewa 5.000-6.000 TL/bulan",
+                    "Tiket pesawat awal studi dan saat lulus, kursus bahasa Turki 1 tahun"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara"
+                ],
+                "study_fields": [
+                    "sains",
+                    "teknologi",
+                    "teknik",
+                    "pertanian",
+                    "ekonomi_bisnis",
+                    "sosial_hukum",
+                    "humaniora",
+                    "pendidikan",
+                    "agama",
+                    "seni_desain"
+                ],
+                "usual_open_month": 1,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama studi S2",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Stipend bulanan",
+                        "amount": 9500,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TRY",
+                        "note": null,
+                        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan sewa rumah (mulai tahun kedua)",
+                        "amount": 5000,
+                        "amount_max": 6000,
+                        "unit": "bulan",
+                        "currency": "TRY",
+                        "note": "6.000 TL untuk Istanbul dan Ankara.",
+                        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang kuliah, asuransi, tiket pesawat, kursus bahasa Turki",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TRY",
+                        "note": null,
+                        "source_url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di TBBS",
+                    "needs": "Usia di bawah 30 tahun, nilai minimal 75%. Pilih sampai 12 program; bidang kesehatan tidak dibuka untuk S2/S3. Tulis letter of intent yang menjelaskan minat dan tujuan kariermu.",
+                    "example": null,
+                    "timing": "10 Januari-20 Februari (setiap tahun)",
+                    "source_url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian awal dan evaluasi komite ahli",
+                    "needs": "Dicek nilai, usia, dan berkas, lalu dinilai dari prestasi akademik, minat, tujuan karier, letter of intent, dan kegiatan sosial.",
+                    "example": null,
+                    "timing": "Maret-April",
+                    "source_url": "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": "Sekitar 15-30 menit oleh akademisi dan ahli. Bawa semua dokumen pendidikan terakhirmu.",
+                    "example": null,
+                    "timing": "April-Juni",
+                    "source_url": "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil",
+                    "needs": "Penerima menjalani proses awal di Agustus dan berangkat ke Turki di September.",
+                    "example": null,
+                    "timing": "Awal Agustus",
+                    "source_url": "https://www.turkiyeburslari.gov.tr/calendar"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP atau paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "A valid identity document, ID card or passport"
+                },
+                {
+                    "name": "Pas foto terbaru",
+                    "detail": "Diambil maksimal 1 tahun terakhir.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "A photograph of the candidate taken within the last 1 year"
+                },
+                {
+                    "name": "Ijazah S1 atau surat keterangan lulus",
+                    "detail": "Boleh yang lulus akhir tahun ajaran ini (sebelum Agustus).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "Diploma or temporary graduation certificate"
+                },
+                {
+                    "name": "Transkrip nilai",
+                    "detail": "Nilai minimal 75%.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "Transcript"
+                },
+                {
+                    "name": "Hasil ujian nasional (bila ada)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "National exam results (if any)"
+                },
+                {
+                    "name": "Skor GRE/GMAT (bila diminta program)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "International exam results (GRE, GMAT, SAT, etc.) if required by the chosen university or program"
+                },
+                {
+                    "name": "Sertifikat bahasa (bila diminta program)",
+                    "detail": "Untuk program berbahasa Inggris atau bahasa lain.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "International language test results such as TOEFL, DELF if required by the chosen university or program"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Türkiye Scholarships: Full-Time Scholarships",
+                    "url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+                    "note": "Cakupan, stipend, periode daftar tiap tahun."
+                },
+                {
+                    "label": "Türkiye Scholarships: Criteria & Scholarship Programs",
+                    "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+                    "note": "Nilai minimal 75%, batas usia."
+                },
+                {
+                    "label": "Türkiye Scholarships: Application Calendar",
+                    "url": "https://www.turkiyeburslari.gov.tr/calendar",
+                    "note": "Kalender seleksi."
+                },
+                {
+                    "label": "Türkiye Scholarships: Evaluation and Selection Process",
+                    "url": "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+                    "note": "Tahap seleksi dan wawancara."
+                },
+                {
+                    "label": "Türkiye Scholarships: 5 Steps to Application",
+                    "url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "note": "Berkas."
+                },
+                {
+                    "label": "Türkiye Scholarships: Why Türkiye Scholarships?",
+                    "url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+                    "note": "Stipend dan tunjangan sewa."
+                }
+            ],
+            "dates": {
+                "opening_date": "2027-01-10",
+                "closing_date": "2027-02-20"
+            },
+            "qc": "Dicek dari situs resmi YTB: usia di bawah 30, nilai minimal 75%, stipend 9500 TL, tunjangan sewa 5.000/6.000 TL, kalender, tahap, berkas. Tanggal 2027 dari periode tetap \"10 Januari-20 Februari setiap tahun\" di situs resmi; pengumuman 2027 belum terbit."
+        },
+        {
+            "slug": "turkiye-burslari-doktor",
+            "names": [
+                "Türkiye Bursları",
+                "Turkiye Burslari",
+                "Türkiye Scholarships",
+                "Turkiye Scholarships"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Türkiye Bursları",
+                "location": "Turki",
+                "link": "https://www.turkiyeburslari.gov.tr/fulltimeprograms"
+            },
+            "distinct": [
+                "IsDB"
+            ],
+            "fields": {
+                "institution": "Pemerintah Turki (YTB)",
+                "link": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+                "maximum_age": 34,
+                "requires_essay": true,
+                "requires_interview": true,
+                "requires_language_test": false,
+                "funding_type": "penuh",
+                "funding_summary": "Kuliah gratis. akomodasi. asuransi. tiket pesawat. kursus bahasa Turki. stipend 13.000 TL/bulan.",
+                "key_benefits": [
+                    "Stipend 13.000 TL per bulan",
+                    "Uang kuliah dan asuransi kesehatan ditanggung",
+                    "Asrama tahun pertama, lalu tunjangan sewa 5.000-6.000 TL/bulan",
+                    "Tiket pesawat awal studi dan saat lulus, kursus bahasa Turki 1 tahun"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "wawancara",
+                    "proposal"
+                ],
+                "study_fields": [
+                    "sains",
+                    "teknologi",
+                    "teknik",
+                    "pertanian",
+                    "ekonomi_bisnis",
+                    "sosial_hukum",
+                    "humaniora",
+                    "pendidikan",
+                    "agama",
+                    "seni_desain"
+                ],
+                "usual_open_month": 1,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama studi S3",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Stipend bulanan",
+                        "amount": 13000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "TRY",
+                        "note": null,
+                        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tunjangan sewa rumah (mulai tahun kedua)",
+                        "amount": 5000,
+                        "amount_max": 6000,
+                        "unit": "bulan",
+                        "currency": "TRY",
+                        "note": "6.000 TL untuk Istanbul dan Ankara.",
+                        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang kuliah, asuransi, tiket pesawat, kursus bahasa Turki",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "TRY",
+                        "note": null,
+                        "source_url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar online di TBBS",
+                    "needs": "Usia di bawah 35 tahun, nilai minimal 75%. Pilih sampai 12 program; bidang kesehatan tidak dibuka untuk S2/S3. Tulis letter of intent yang menjelaskan minat dan tujuan kariermu.",
+                    "example": null,
+                    "timing": "10 Januari-20 Februari (setiap tahun)",
+                    "source_url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian awal dan evaluasi komite ahli",
+                    "needs": "Dicek nilai, usia, dan berkas, lalu dinilai dari prestasi akademik, minat, tujuan karier, letter of intent, dan kegiatan sosial.",
+                    "example": null,
+                    "timing": "Maret-April",
+                    "source_url": "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+                    "after": true
+                },
+                {
+                    "kind": "wawancara",
+                    "title": "Wawancara",
+                    "needs": "Sekitar 15-30 menit oleh akademisi dan ahli. Bawa semua dokumen pendidikan terakhirmu.",
+                    "example": null,
+                    "timing": "April-Juni",
+                    "source_url": "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil",
+                    "needs": "Penerima menjalani proses awal di Agustus dan berangkat ke Turki di September.",
+                    "example": null,
+                    "timing": "Awal Agustus",
+                    "source_url": "https://www.turkiyeburslari.gov.tr/calendar"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "KTP atau paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "A valid identity document, ID card or passport"
+                },
+                {
+                    "name": "Pas foto terbaru",
+                    "detail": "Diambil maksimal 1 tahun terakhir.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "A photograph of the candidate taken within the last 1 year"
+                },
+                {
+                    "name": "Ijazah S2 atau surat keterangan lulus",
+                    "detail": "Boleh yang lulus akhir tahun ajaran ini (sebelum Agustus).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "Diploma or temporary graduation certificate"
+                },
+                {
+                    "name": "Transkrip nilai",
+                    "detail": "Nilai minimal 75%.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "Transcript"
+                },
+                {
+                    "name": "Hasil ujian nasional (bila ada)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "National exam results (if any)"
+                },
+                {
+                    "name": "Skor GRE/GMAT (bila diminta program)",
+                    "detail": null,
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "International exam results (GRE, GMAT, SAT, etc.) if required by the chosen university or program"
+                },
+                {
+                    "name": "Sertifikat bahasa (bila diminta program)",
+                    "detail": "Untuk program berbahasa Inggris atau bahasa lain.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "International language test results such as TOEFL, DELF if required by the chosen university or program"
+                },
+                {
+                    "name": "Proposal riset dan contoh tulisan risetmu",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "source_quote": "A proposal for a research topic and a written example of the research you have carried out (only for PhD applications)"
+                }
+            ],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Türkiye Scholarships: Full-Time Scholarships",
+                    "url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+                    "note": "Cakupan, stipend, periode daftar tiap tahun."
+                },
+                {
+                    "label": "Türkiye Scholarships: Criteria & Scholarship Programs",
+                    "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+                    "note": "Nilai minimal 75%, batas usia."
+                },
+                {
+                    "label": "Türkiye Scholarships: Application Calendar",
+                    "url": "https://www.turkiyeburslari.gov.tr/calendar",
+                    "note": "Kalender seleksi."
+                },
+                {
+                    "label": "Türkiye Scholarships: Evaluation and Selection Process",
+                    "url": "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+                    "note": "Tahap seleksi dan wawancara."
+                },
+                {
+                    "label": "Türkiye Scholarships: 5 Steps to Application",
+                    "url": "https://www.turkiyeburslari.gov.tr/applysteps",
+                    "note": "Berkas."
+                },
+                {
+                    "label": "Türkiye Scholarships: Why Türkiye Scholarships?",
+                    "url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+                    "note": "Stipend dan tunjangan sewa."
+                }
+            ],
+            "dates": {
+                "opening_date": "2027-01-10",
+                "closing_date": "2027-02-20"
+            },
+            "qc": "Dicek dari situs resmi YTB: usia di bawah 35, nilai minimal 75%, stipend 13000 TL, tunjangan sewa 5.000/6.000 TL, kalender, tahap, berkas. Tanggal 2027 dari periode tetap \"10 Januari-20 Februari setiap tahun\" di situs resmi; pengumuman 2027 belum terbit."
+        },
+        {
+            "slug": "stipendium-hungaricum-master",
+            "names": [
+                "Stipendium Hungaricum",
+                "Stipendium Hungaricum Scholarship",
+                "Beasiswa Stipendium Hungaricum"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Stipendium Hungaricum",
+                "location": "Hongaria",
+                "link": "https://stipendiumhungaricum.hu/apply/"
+            },
+            "distinct": [
+                "Dissertation"
+            ],
+            "fields": {
+                "institution": "Pemerintah Hongaria (Tempus Public Foundation)",
+                "link": "https://stipendiumhungaricum.hu/apply/",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Bebas uang kuliah, stipend HUF 43.700/bulan, asrama atau HUF 40.000/bulan, asuransi kesehatan.",
+                "key_benefits": [
+                    "Bebas uang kuliah",
+                    "Stipend HUF 43.700 per bulan, 12 bulan setahun",
+                    "Asrama gratis atau HUF 40.000 per bulan",
+                    "Asuransi kesehatan"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "surat_sehat"
+                ],
+                "usual_open_month": 11,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama studi S2",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Stipend bulanan",
+                        "amount": 43700,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "HUF",
+                        "note": "12 bulan setahun sampai studi selesai.",
+                        "source_url": "https://stipendiumhungaricum.hu/about/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Kontribusi akomodasi",
+                        "amount": 40000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "HUF",
+                        "note": "Atau kamar asrama gratis.",
+                        "source_url": "https://stipendiumhungaricum.hu/about/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan tambahan",
+                        "amount": 65000,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "HUF",
+                        "note": "Plus layanan kesehatan sesuai hukum Hongaria.",
+                        "source_url": "https://stipendiumhungaricum.hu/about/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan unggah berkas di sistem online",
+                    "needs": "Pelamar Indonesia tidak perlu daftar terpisah ke mitra pengirim (Kemdiktisaintek); cukup lewat sistem online. Dosen tetap menambah surat izin dari kampus dan NIDN.",
+                    "example": null,
+                    "timing": "Tenggat 15 Januari 2027 pukul 14.00 CET",
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Cek teknis dan nominasi",
+                    "needs": "Hanya pelamar yang dinominasikan yang lanjut.",
+                    "example": null,
+                    "timing": "Sampai akhir Februari (pola 2026)",
+                    "source_url": "https://stipendiumhungaricum.hu/apply/",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Seleksi masuk oleh kampus tujuan",
+                    "needs": "Ujian masuk kampus berlangsung setelah tenggat.",
+                    "example": null,
+                    "timing": "Maret-Mei",
+                    "source_url": "https://stipendiumhungaricum.hu/apply/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil seleksi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Akhir Juni (pola 2026)",
+                    "source_url": "https://stipendiumhungaricum.hu/apply/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi online + foto terbaru",
+                    "detail": "Diisi dalam bahasa Inggris; foto maksimal 2 tahun terakhir.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "source_quote": "the applicants must fill out and save all requested information on the online application form in English"
+                },
+                {
+                    "name": "Motivation letter",
+                    "detail": "Minimal 1 halaman, Times New Roman 12, dalam bahasa program yang dipilih.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "source_quote": "minimum 1 page, typed in Times New Roman 12"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa",
+                    "detail": "Level minimal ditentukan kampus tujuan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "source_quote": "scanned copy of the original proof of language proficiency, with a minimum level determined by the Host Institution"
+                },
+                {
+                    "name": "Ijazah S1 dan terjemahannya",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "source_quote": "master-level programmes: scanned copy of the original bachelor’s degree certificate or equivalent AND its translation"
+                },
+                {
+                    "name": "Transkrip nilai dan terjemahannya",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "source_quote": "copy of the original transcript of records regarding all academic semesters or school years completed during previous studies"
+                },
+                {
+                    "name": "Paspor atau KTP",
+                    "detail": "Bila belum punya paspor, unggah KTP.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "source_quote": "in case the applicants do not yet have a passport, they should upload"
+                },
+                {
+                    "name": "Surat keterangan sehat (untuk penerima)",
+                    "detail": "Dibawa ke Hongaria, diterbitkan tidak sebelum 1 November 2026.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "source_quote": "the medical certificate of satisfactory health condition must be issued and signed by a physician"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Daftar berkas pelamar BA/MA 2027/2028 (PDF)",
+                    "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "kind": "panduan"
+                },
+                {
+                    "title": "Checklist berkas 2027 (PDF)",
+                    "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/Checklist_2027.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Stipendium Hungaricum: Documents for all applicants 2027/2028",
+                    "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-ba-ma-otm_27.pdf",
+                    "note": "Berkas dan tenggat 15 Januari 2027."
+                },
+                {
+                    "label": "Stipendium Hungaricum: About",
+                    "url": "https://stipendiumhungaricum.hu/about/",
+                    "note": "Besaran stipend, akomodasi, asuransi."
+                },
+                {
+                    "label": "Stipendium Hungaricum: Sending Partner Indonesia",
+                    "url": "https://stipendiumhungaricum.hu/partners/?partner=indonesia",
+                    "note": "Indonesia membuka studi penuh S2 semua bidang; tanpa pendaftaran terpisah."
+                },
+                {
+                    "label": "Stipendium Hungaricum: Apply",
+                    "url": "https://stipendiumhungaricum.hu/apply/",
+                    "note": "Linimasa seleksi (pola 2026) dan FAQ ujian masuk."
+                }
+            ],
+            "dates": {
+                "opening_date": null,
+                "closing_date": "2027-01-15"
+            },
+            "qc": "Dicek dari situs resmi SH: daftar berkas 2027/2028 (S2), tenggat 15 Jan 2027, besaran stipend di halaman About, Indonesia membuka S2/S3 semua bidang. Tanggal buka 2027/2028 belum diumumkan (berita 26 Nov 2026: \"opening soon\"); tahap setelah tenggat memakai pola 2026."
+        },
+        {
+            "slug": "stipendium-hungaricum-doktor",
+            "names": [
+                "Stipendium Hungaricum",
+                "Stipendium Hungaricum Scholarship",
+                "Beasiswa Stipendium Hungaricum"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "create": {
+                "name": "Stipendium Hungaricum",
+                "location": "Hongaria",
+                "link": "https://stipendiumhungaricum.hu/apply/"
+            },
+            "distinct": [
+                "Dissertation"
+            ],
+            "fields": {
+                "institution": "Pemerintah Hongaria (Tempus Public Foundation)",
+                "link": "https://stipendiumhungaricum.hu/apply/",
+                "requires_essay": true,
+                "requires_interview": false,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Bebas uang kuliah, stipend HUF 140.000-180.000/bulan, asrama atau HUF 40.000/bulan, asuransi.",
+                "key_benefits": [
+                    "Bebas uang kuliah",
+                    "Stipend HUF 140.000 per bulan (4 semester pertama), lalu HUF 180.000",
+                    "Asrama gratis atau HUF 40.000 per bulan",
+                    "Asuransi kesehatan"
+                ],
+                "requirement_tags": [
+                    "esai",
+                    "surat_sehat",
+                    "proposal",
+                    "rekomendasi"
+                ],
+                "usual_open_month": 11,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama studi S3",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Stipend bulanan",
+                        "amount": 140000,
+                        "amount_max": 180000,
+                        "unit": "bulan",
+                        "currency": "HUF",
+                        "note": "HUF 140.000 di fase pertama (4 semester), HUF 180.000 di fase kedua.",
+                        "source_url": "https://stipendiumhungaricum.hu/about/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Kontribusi akomodasi",
+                        "amount": 40000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "HUF",
+                        "note": "Atau kamar asrama gratis.",
+                        "source_url": "https://stipendiumhungaricum.hu/about/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Asuransi kesehatan tambahan",
+                        "amount": 65000,
+                        "amount_max": null,
+                        "unit": "tahun",
+                        "currency": "HUF",
+                        "note": "Plus layanan kesehatan sesuai hukum Hongaria.",
+                        "source_url": "https://stipendiumhungaricum.hu/about/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar dan unggah berkas di sistem online",
+                    "needs": "Pelamar Indonesia tidak perlu daftar terpisah ke mitra pengirim (Kemdiktisaintek); cukup lewat sistem online. Dosen tetap menambah surat izin dari kampus dan NIDN.",
+                    "example": null,
+                    "timing": "Tenggat 15 Januari 2027 pukul 14.00 CET",
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Unggah Statement of Supervisor (bila diminta)",
+                    "needs": "Bila belum ada saat tenggat, unggah dulu surat pernyataan akan menyusulkannya.",
+                    "example": null,
+                    "timing": "Paling lambat 15 Maret 2027",
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "after": true
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Cek teknis dan nominasi",
+                    "needs": "Hanya pelamar yang dinominasikan yang lanjut.",
+                    "example": null,
+                    "timing": "Sampai akhir Februari (pola 2026)",
+                    "source_url": "https://stipendiumhungaricum.hu/apply/",
+                    "after": true
+                },
+                {
+                    "kind": "tes",
+                    "title": "Seleksi masuk oleh kampus tujuan",
+                    "needs": "Ujian masuk kampus berlangsung setelah tenggat.",
+                    "example": null,
+                    "timing": "Maret-Mei",
+                    "source_url": "https://stipendiumhungaricum.hu/apply/",
+                    "after": true
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil seleksi",
+                    "needs": null,
+                    "example": null,
+                    "timing": "Akhir Juni (pola 2026)",
+                    "source_url": "https://stipendiumhungaricum.hu/apply/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi online + foto terbaru",
+                    "detail": "Diisi dalam bahasa Inggris; foto maksimal 2 tahun terakhir.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "the applicants must fill out and save all requested information on the online application form in English"
+                },
+                {
+                    "name": "Motivation letter",
+                    "detail": "Minimal 1 halaman, Times New Roman 12, dalam bahasa program yang dipilih.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "minimum 1 page, typed in Times New Roman 12"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa",
+                    "detail": "Level minimal ditentukan kampus tujuan.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "scanned copy of the original proof of language proficiency, with a minimum level determined by the Host Institution"
+                },
+                {
+                    "name": "Ijazah S2 dan terjemahannya",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "scanned copy of the original master degree certificate or equivalent AND its translation"
+                },
+                {
+                    "name": "Transkrip nilai dan terjemahannya",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "copy of the original transcript of records regarding all academic semesters or school years completed during previous studies"
+                },
+                {
+                    "name": "Paspor atau KTP",
+                    "detail": "Bila belum punya paspor, unggah KTP.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "in case the applicant does not yet have a passport, they should upload"
+                },
+                {
+                    "name": "Surat keterangan sehat (untuk penerima)",
+                    "detail": "Dibawa ke Hongaria, diterbitkan tidak sebelum 1 November 2026.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "the medical certificates of satisfactory health condition must be issued and signed by a physician"
+                },
+                {
+                    "name": "Research plan",
+                    "detail": "Minimal 2 halaman, dicek plagiarisme oleh kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "The work plan must indicate the resources used, the document is checked by the universities for plagiarism"
+                },
+                {
+                    "name": "Surat rekomendasi akademik",
+                    "detail": "Dari dosen pembimbing lama atau saat ini yang bergelar doktor/ilmiah.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "a signed Letter of Recommendation from the applicant’s former or current academic tutor or supervisor"
+                },
+                {
+                    "name": "Statement of the Supervisor (bila diminta)",
+                    "detail": "Pernyataan calon pembimbing di Hongaria, paling lambat 15 Maret 2027.",
+                    "required": false,
+                    "example": null,
+                    "source_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "source_quote": "a statement by the supervisor at the proposed Host Institution declaring that the supervisor undertakes to supervise"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Daftar berkas pelamar PhD 2027/2028 (PDF)",
+                    "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "kind": "panduan"
+                },
+                {
+                    "title": "Checklist berkas 2027 (PDF)",
+                    "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/Checklist_2027.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "Stipendium Hungaricum: Documents for doctoral applicants 2027/2028",
+                    "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/document-for-applicants-phd_27.pdf",
+                    "note": "Berkas dan tenggat 15 Januari 2027."
+                },
+                {
+                    "label": "Stipendium Hungaricum: About",
+                    "url": "https://stipendiumhungaricum.hu/about/",
+                    "note": "Besaran stipend, akomodasi, asuransi."
+                },
+                {
+                    "label": "Stipendium Hungaricum: Sending Partner Indonesia",
+                    "url": "https://stipendiumhungaricum.hu/partners/?partner=indonesia",
+                    "note": "Indonesia membuka studi penuh S3 semua bidang; tanpa pendaftaran terpisah."
+                },
+                {
+                    "label": "Stipendium Hungaricum: Apply",
+                    "url": "https://stipendiumhungaricum.hu/apply/",
+                    "note": "Linimasa seleksi (pola 2026) dan FAQ ujian masuk."
+                }
+            ],
+            "dates": {
+                "opening_date": null,
+                "closing_date": "2027-01-15"
+            },
+            "qc": "Dicek dari situs resmi SH: daftar berkas 2027/2028 (S3), tenggat 15 Jan 2027, besaran stipend di halaman About, Indonesia membuka S2/S3 semua bidang. Tanggal buka 2027/2028 belum diumumkan (berita 26 Nov 2026: \"opening soon\"); tahap setelah tenggat memakai pola 2026."
         }
     ]
 }

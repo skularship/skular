@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.28.3 (2026-12-11)
+- [Insting Farhan] Gelombang 2 batch 7: jenjang S2 dan S3 untuk tiga program yang sudah ada di S1, semua dari sumber resmi: Chinese Government Scholarship (China-Indonesia, pengumuman Kedubes RRT 2027/2028, tenggat 14 Februari 2027), Türkiye Bursları (YTB, 10 Januari-20 Februari), dan Stipendium Hungaricum (berkas 2027/2028, tenggat 15 Januari 2027). Baris barunya bernama sama dengan baris S1, jadi tampil sebagai badge jenjang di kartu yang sama, bukan kartu baru. Sub-jalur BIB (Santri Sarjana, Double Degree) sengaja tidak ditambah karena BIB sudah ada.
+  - Goal/Value: moat data (mentee S1/S2 yang mau lanjut studi melihat syarat dan berkas yang benar)
+  - Ukur dengan: pilihan beasiswa jenjang S2/S3 untuk tiga program ini
+
 ## V2.28.2 (2026-12-11)
 - [Insting Farhan] Admin Beasiswa punya tombol *Unduh antrean Tugas 2*: CSV semua beasiswa lama (paling banyak dipilih dulu) dengan status kurasinya (sudah dikurasi, mirip data kurasi, atau belum), jadi beasiswa lama di luar kurasi bisa disusun ulang dari sumber resmi tanpa membuat kartu ganda.
   - Goal/Value: moat data (info beasiswa akurat untuk semua kartu, bukan hanya 50 teratas)
