@@ -53,6 +53,12 @@ return [
         'enabled' => (bool) env('AI_REASONING_ENABLED', false),
         // OpenRouter routing between hosts of the same model: throughput | latency | price | '' (OpenRouter default).
         'provider_sort' => env('AI_PROVIDER_SORT', 'throughput'),
+        // Cost guard (2026-12-08): throughput routing kept picking hosts ~2.5x pricier than the cheapest
+        // equally fast one. OpenRouter skips hosts above these prices (USD per 1M tokens). Empty = no cap.
+        'max_price' => [
+            'prompt' => env('AI_MAX_PRICE_PROMPT', 0.15),
+            'completion' => env('AI_MAX_PRICE_COMPLETION', 0.70),
+        ],
     ],
 
     /*

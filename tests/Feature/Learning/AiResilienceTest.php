@@ -62,15 +62,15 @@ test('no ai agent pins its own provider or model', function (string $agent) {
     JourneyWritingAgent::class,
 ]);
 
-test('every ai agent skips the hidden reasoning and asks for the fastest host on OpenRouter', function (string $agent) {
+test('every ai agent skips the hidden reasoning and asks for the fastest affordable host on OpenRouter', function (string $agent) {
     $instance = (new ReflectionClass($agent))->newInstanceWithoutConstructor();
 
     expect($instance)->toBeInstanceOf(HasProviderOptions::class)
-        ->and($instance->providerOptions(Lab::OpenRouter))->toBe(['reasoning' => ['enabled' => false], 'provider' => ['sort' => 'throughput']])
-        ->and($instance->providerOptions('openrouter'))->toBe(['reasoning' => ['enabled' => false], 'provider' => ['sort' => 'throughput']])
+        ->and($instance->providerOptions(Lab::OpenRouter))->toBe(['reasoning' => ['enabled' => false], 'provider' => ['sort' => 'throughput', 'max_price' => ['prompt' => 0.15, 'completion' => 0.7]]])
+        ->and($instance->providerOptions('openrouter'))->toBe(['reasoning' => ['enabled' => false], 'provider' => ['sort' => 'throughput', 'max_price' => ['prompt' => 0.15, 'completion' => 0.7]]])
         ->and($instance->providerOptions(Lab::OpenAI))->toBe([]);
 
-    config(['ai.reasoning.enabled' => true, 'ai.reasoning.provider_sort' => '']);
+    config(['ai.reasoning.enabled' => true, 'ai.reasoning.provider_sort' => '', 'ai.reasoning.max_price' => ['prompt' => '', 'completion' => null]]);
 
     expect($instance->providerOptions(Lab::OpenRouter))->toBe([]);
 })->with([

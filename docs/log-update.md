@@ -27,6 +27,16 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.6 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch F: program untuk siswa kelas 12 yang di staging tercatat di jenjang kuliah tujuannya kini ikut berisi data yang sudah dicek (KIP Kuliah D3/D4/S1, ADik D4/S1, Beasiswa Perintis S1, GKS-U S1, u-Go S1); batas kelas dan gap year membuat mahasiswa aktif tidak tampil Sangat Cocok. Ditambah Beasiswa Mahaghora D4/S1 (Guidebook Batch 16: biaya kuliah maks 8 semester di kampus akreditasi A Surabaya, 18 berkas, 7 tahap, daftar 20 Jun-31 Jul 2026) dan Beasiswa Astra Politeknik Astra D3/D4 (beasiswa penuh, usia maks 19, CBT, motlet + CV, wawancara, tes kesehatan; Batch 1 daftar 28 Okt-30 Nov 2026). Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
+## V2.30.5 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch E: 24 baris lama lagi berisi data dari sumber resmi: Fast Retailing Foundation S1 Jepang (biaya kuliah + ¥144-160 ribu/bulan, usia maks 19, daftar 1 Jul-1 Sep 2026), JISPA Master's dan PhD (IMF, untuk pegawai instansi ekonomi pemerintah), BAZNAS DIY Riset S1 Rp1 juta/S2 Rp1,5 juta dan S1 BAZNAS DIY, LPDP - France Master dan Doktor (IFI, jadwal 2026), ACYLS dan China-AUN (AUN, batas usia per jenjang), SEARCA S2/S3 (bidang pertanian, lewat kementerian Sep-Okt 2026), Berani Cerdas Sulteng D3-S3 (format berkas resmi), Elemenesia, Youth Ekselensia Scholarship, Tut Wuri Handayani, dan IASP. Data tipis diberi keyakinan rendah. Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.4 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch D: 5 baris lama lagi berisi data dari sumber resmi: Beasiswa OSC Medcom.id S2 (bebas uang pangkal + uang semester 4 semester di PTS mitra, IPK S1 3,0, 6 berkas Final Test, siklus 2025), YBM BRILiaN Bright Scholarship S1 PTN (biaya kuliah, uang saku, asrama; TPA, psikotes, 2 wawancara; daftar 13-31 Juli 2026), dan Bantuan Dana Pendidikan BAZNAS dan PP Muhammadiyah S1 Rp5 juta, S2 Rp10 juta, S3 Rp15 juta (sekali, siklus 2025). Tidak ada baris baru
   - Goal/Value: moat data
