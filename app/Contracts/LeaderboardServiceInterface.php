@@ -18,7 +18,7 @@ interface LeaderboardServiceInterface
      *
      * @var list<string>
      */
-    public const array CATEGORIES = ['steps', 'login_days', 'diamond'];
+    public const array CATEGORIES = ['diamond', 'steps', 'login_days'];
 
     /**
      * Categories only the team sees on the admin dashboard.

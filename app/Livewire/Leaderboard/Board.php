@@ -19,7 +19,7 @@ class Board extends Component
     /**
      * The open category (LeaderboardServiceInterface::CATEGORIES).
      */
-    public string $category = 'steps';
+    public string $category = 'diamond';
 
     /**
      * Switch the open category.
