@@ -7,6 +7,7 @@
  */
 
 use App\Contracts\TryoutCatalogServiceInterface;
+use App\Contracts\TryoutScoringServiceInterface;
 use App\Enums\ContentStatus;
 use App\Enums\TryoutDifficulty;
 use App\Livewire\Tryout\Index;
@@ -72,4 +73,35 @@ it('shows every tier on the exam page, with Max as coming soon', function (): vo
         ->assertSee('Paket Easy Uji')
         ->assertSee('Paket Pro Uji')
         ->assertSeeHtml('data-test="tryout-pro-unlock"');
+});
+
+it('seeds TOEFL ITP Easy and Pro in the full Level 1 format, as drafts until their audio arrives', function (): void {
+    $this->seed(TryoutSetSeeder::class);
+
+    foreach (['ITP-EASY1' => [TryoutDifficulty::Easy, false, 'itp-easy1'], 'ITP-PRO1' => [TryoutDifficulty::Pro, true, 'itp-pro1']] as $code => [$tier, $pro, $media]) {
+        $itp = Tryout::query()->where('code', $code)->firstOrFail();
+        $count = fn (string $skill): int => $itp->sections()->where('skill', $skill)->firstOrFail()->poolQuestions()->count();
+        $audio_ready = collect(range(1, 6))->every(fn (int $part): bool => is_file(base_path("database/data/tryout/media/{$media}-listening-{$part}.mp3")));
+
+        expect($itp->difficulty)->toBe($tier)
+            ->and($itp->requires_pro)->toBe($pro)
+            ->and($count('listening'))->toBe(50)
+            ->and($count('structure'))->toBe(40)
+            ->and($count('reading'))->toBe(50)
+            ->and($itp->status)->toBe($audio_ready ? ContentStatus::Published : ContentStatus::Draft);
+    }
+});
+
+it('equates the raw score of Easy and Pro packages to Medium before the score table (provisional)', function (): void {
+    $scoring = app(TryoutScoringServiceInterface::class);
+
+    expect($scoring->equatedRaw(30, 40, TryoutDifficulty::Medium))->toBe(30)
+        ->and($scoring->equatedRaw(30, 40, TryoutDifficulty::Easy))->toBe(25)
+        ->and($scoring->equatedRaw(30, 40, TryoutDifficulty::Pro))->toBe(33)
+        ->and($scoring->equatedRaw(3, 40, TryoutDifficulty::Easy))->toBe(0)
+        ->and($scoring->equatedRaw(39, 40, TryoutDifficulty::Pro))->toBe(40);
+
+    config(['tryout.equating.enabled' => false]);
+
+    expect($scoring->equatedRaw(30, 40, TryoutDifficulty::Easy))->toBe(30);
 });

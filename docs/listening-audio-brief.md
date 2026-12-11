@@ -129,6 +129,18 @@ Aksen: North American English, classic TOEFL ITP style: clear, slightly slower t
 | **BELUM ADA** | `toefl-easy1-listening-2.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to a Conversation | - |
 | **BELUM ADA** | `toefl-easy1-listening-3.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to an Announcement | - |
 | **BELUM ADA** | `toefl-easy1-listening-4.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to an Academic Talk | - |
+| **BELUM ADA** | `itp-easy1-listening-1.mp3` | TOEFL ITP · Easy 1 | Easy | Part A · Short conversations (1-30) | - |
+| **BELUM ADA** | `itp-easy1-listening-2.mp3` | TOEFL ITP · Easy 1 | Easy | Part B · Conversation 1 (31-34) · Job fair | - |
+| **BELUM ADA** | `itp-easy1-listening-3.mp3` | TOEFL ITP · Easy 1 | Easy | Part B · Conversation 2 (35-38) · Library reserve | - |
+| **BELUM ADA** | `itp-easy1-listening-4.mp3` | TOEFL ITP · Easy 1 | Easy | Part C · Talk 1 (39-42) · Campus tour | - |
+| **BELUM ADA** | `itp-easy1-listening-5.mp3` | TOEFL ITP · Easy 1 | Easy | Part C · Talk 2 (43-46) · Honeybees | - |
+| **BELUM ADA** | `itp-easy1-listening-6.mp3` | TOEFL ITP · Easy 1 | Easy | Part C · Talk 3 (47-50) · History of the bicycle | - |
+| **BELUM ADA** | `itp-pro1-listening-1.mp3` | TOEFL ITP · Pro 1 | Pro | Part A · Short conversations (1-30) | - |
+| **BELUM ADA** | `itp-pro1-listening-2.mp3` | TOEFL ITP · Pro 1 | Pro | Part B · Conversation 1 (31-34) · Adding a minor | - |
+| **BELUM ADA** | `itp-pro1-listening-3.mp3` | TOEFL ITP · Pro 1 | Pro | Part B · Conversation 2 (35-38) · Survey design | - |
+| **BELUM ADA** | `itp-pro1-listening-4.mp3` | TOEFL ITP · Pro 1 | Pro | Part C · Talk 1 (39-42) · Sailing stones | - |
+| **BELUM ADA** | `itp-pro1-listening-5.mp3` | TOEFL ITP · Pro 1 | Pro | Part C · Talk 2 (43-46) · Anchoring effect | - |
+| **BELUM ADA** | `itp-pro1-listening-6.mp3` | TOEFL ITP · Pro 1 | Pro | Part C · Talk 3 (47-50) · Fresco painting | - |
 | Ada | `itp1-listening-1.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part A · Short conversations (1-30) | 405 detik |
 | Ada | `itp1-listening-2.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part B · Conversation 1 (31-34) | 152 detik |
 | Ada | `itp1-listening-3.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part B · Conversation 2 (35-38) | 131 detik |
@@ -735,6 +747,589 @@ MAN: So how do camels survive without water? Their bodies lose very little water
 - Soal 14 (What is inside a camel's hump?): Fat
 - Soal 15 (Why does a camel's hump get smaller?): It uses the fat when it has no food.
 - Soal 16 (How much water can a camel drink in about ten minutes?): More than one hundred liters
+
+### `itp-easy1-listening-1.mp3`
+
+- Set: TOEFL ITP · Easy 1 (`toefl-itp-easy1.json`), unit `ITE-LA`: Part A · Short conversations (1-30)
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part A. Directions: In Part A you will hear short conversations between two people. After each conversation, you will hear a question about the conversation. The conversations and questions will not be repeated. After you hear a question, read the four possible answers and choose the best answer.
+NARRATOR: Number 1.
+WOMAN: Are you going to the library after class?
+MAN: Yes, I need to return two books before it closes.
+NARRATOR: Why is the man going to the library?
+NARRATOR: Number 2.
+MAN: Do you know what time the movie starts?
+WOMAN: It starts at seven, so we should leave by six thirty.
+NARRATOR: What time does the movie start?
+NARRATOR: Number 3.
+WOMAN: I'm so hungry. I didn't have time for breakfast.
+MAN: There's a sandwich in my bag. You can have it.
+NARRATOR: What does the man offer the woman?
+NARRATOR: Number 4.
+MAN: How did you do on the biology quiz?
+WOMAN: I got ninety percent. I studied all weekend.
+NARRATOR: What does the woman say about the quiz?
+NARRATOR: Number 5.
+WOMAN: Is this seat taken?
+MAN: No, go ahead and sit down.
+NARRATOR: What does the man mean?
+NARRATOR: Number 6.
+MAN: It's raining really hard outside.
+WOMAN: Then let's take a taxi instead of walking.
+NARRATOR: What does the woman suggest?
+NARRATOR: Number 7.
+WOMAN: Have you met our new roommate yet?
+MAN: Yes, I met her this morning. She seems really friendly.
+NARRATOR: What does the man think of the new roommate?
+NARRATOR: Number 8.
+MAN: Can you help me move this table?
+WOMAN: Sure, but give me five minutes to finish this email.
+NARRATOR: What will the woman probably do first?
+NARRATOR: Number 9.
+WOMAN: Where did you buy that jacket?
+MAN: At the store on Main Street. It was on sale.
+NARRATOR: What does the man say about the jacket?
+NARRATOR: Number 10.
+MAN: I can't find my keys anywhere.
+WOMAN: Did you check your coat pocket?
+NARRATOR: What does the woman suggest?
+NARRATOR: Number 11.
+WOMAN: Is the cafeteria open on Sundays?
+MAN: Only for lunch, from twelve to two.
+NARRATOR: What does the man say about the cafeteria?
+NARRATOR: Number 12.
+MAN: Are you taking the bus home today?
+WOMAN: No, my brother is picking me up.
+NARRATOR: How will the woman get home?
+NARRATOR: Number 13.
+WOMAN: This box is too heavy for me.
+MAN: Let me carry it for you.
+NARRATOR: What will the man do?
+NARRATOR: Number 14.
+MAN: Did you like the soup?
+WOMAN: It was a little too salty for me.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 15.
+WOMAN: When is the history paper due?
+MAN: Next Monday, but the professor said we can hand it in on Wednesday.
+NARRATOR: What does the man say about the paper?
+NARRATOR: Number 16.
+MAN: I'm thinking about joining the swimming club.
+WOMAN: That's a great idea. You love being in the water.
+NARRATOR: What does the woman think of the man's plan?
+NARRATOR: Number 17.
+WOMAN: Do you have a pen I could borrow?
+MAN: Sorry, I only have a pencil.
+NARRATOR: What does the man mean?
+NARRATOR: Number 18.
+MAN: How long have you lived in this city?
+WOMAN: About three years. I moved here for college.
+NARRATOR: Why did the woman move to the city?
+NARRATOR: Number 19.
+WOMAN: The printer in the lab is broken again.
+MAN: You can use the one in the library. It works fine.
+NARRATOR: What does the man suggest?
+NARRATOR: Number 20.
+MAN: Are you ready for the presentation tomorrow?
+WOMAN: Almost. I just need to practice it one more time.
+NARRATOR: What does the woman need to do?
+NARRATOR: Number 21.
+WOMAN: Would you like some more tea?
+MAN: No, thanks. I've had enough.
+NARRATOR: What does the man mean?
+NARRATOR: Number 22.
+MAN: My laptop is so slow these days.
+WOMAN: Maybe it's time to get a new one.
+NARRATOR: What does the woman suggest?
+NARRATOR: Number 23.
+WOMAN: Professor Kim's office hours are on Tuesday, right?
+MAN: They were, but now they're on Thursday afternoon.
+NARRATOR: When are Professor Kim's office hours now?
+NARRATOR: Number 24.
+MAN: I'm going to the store. Do you need anything?
+WOMAN: Could you get me some milk?
+NARRATOR: What does the woman want?
+NARRATOR: Number 25.
+WOMAN: You look tired today.
+MAN: I stayed up late to finish my project.
+NARRATOR: Why is the man tired?
+NARRATOR: Number 26.
+MAN: Is it far to the train station?
+WOMAN: It's only a ten-minute walk from here.
+NARRATOR: What does the woman say about the train station?
+NARRATOR: Number 27.
+WOMAN: Did you watch the game last night?
+MAN: No, I had to work. Who won?
+NARRATOR: What does the man mean?
+NARRATOR: Number 28.
+MAN: I heard you got a part-time job.
+WOMAN: Yes, I work at the bookstore on weekends.
+NARRATOR: When does the woman work?
+NARRATOR: Number 29.
+WOMAN: This room is really cold.
+MAN: I'll turn up the heat.
+NARRATOR: What will the man do?
+NARRATOR: Number 30.
+MAN: Do you want to study together for the exam?
+WOMAN: Sure. How about at my place at three?
+NARRATOR: What does the woman suggest?
+NARRATOR: This is the end of Part A.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 1 (Question 1 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): To return some books
+- Soal 2 (Question 2 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): At seven
+- Soal 3 (Question 3 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): A sandwich
+- Soal 4 (Question 4 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She did well.
+- Soal 5 (Question 5 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The woman can sit there.
+- Soal 6 (Question 6 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Taking a taxi
+- Soal 7 (Question 7 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She is friendly.
+- Soal 8 (Question 8 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Finish her email
+- Soal 9 (Question 9 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He bought it on sale.
+- Soal 10 (Question 10 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Looking in his coat pocket
+- Soal 11 (Question 11 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It serves only lunch on Sundays.
+- Soal 12 (Question 12 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Her brother will drive her.
+- Soal 13 (Question 13 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Carry the box
+- Soal 14 (Question 14 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The soup had too much salt.
+- Soal 15 (Question 15 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Students can submit it on Wednesday.
+- Soal 16 (Question 16 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She thinks it is a good idea.
+- Soal 17 (Question 17 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He can lend her a pencil, not a pen.
+- Soal 18 (Question 18 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): To go to college
+- Soal 19 (Question 19 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Using the library printer
+- Soal 20 (Question 20 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Practice once more
+- Soal 21 (Question 21 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He does not want more tea.
+- Soal 22 (Question 22 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Buying a new laptop
+- Soal 23 (Question 23 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Thursday afternoon
+- Soal 24 (Question 24 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Milk
+- Soal 25 (Question 25 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He worked on his project late at night.
+- Soal 26 (Question 26 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It is close.
+- Soal 27 (Question 27 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He did not see the game.
+- Soal 28 (Question 28 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): On weekends
+- Soal 29 (Question 29 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Make the room warmer
+- Soal 30 (Question 30 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Studying at her place
+
+### `itp-easy1-listening-2.mp3`
+
+- Set: TOEFL ITP · Easy 1 (`toefl-itp-easy1.json`), unit `ITE-LB1`: Part B · Conversation 1 (31-34) · Job fair
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part B. Directions: In this part of the test, you will hear longer conversations. After each conversation, you will hear several questions. Questions 31 through 34. Listen to a conversation between two students.
+WOMAN: Hi Daniel. Are you going to the campus job fair on Friday?
+MAN: I didn't know there was one. Where is it?
+WOMAN: It's in the student center, from ten in the morning until three in the afternoon. More than forty companies are coming.
+MAN: That sounds useful. I'm looking for a summer job. Do I need to bring anything?
+WOMAN: Yes, you should bring copies of your résumé. The career office says to bring at least ten copies.
+MAN: Ten? I only have one copy, and it's old.
+WOMAN: The career office can help you update it. They have free appointments every afternoon this week.
+MAN: Great. I'll go there tomorrow. Do I need to wear a suit?
+WOMAN: Not a suit, but you should dress neatly. A shirt and nice trousers are fine.
+MAN: Thanks, Maria. I'll see you on Friday.
+NARRATOR: Question 31. What are the speakers mainly discussing?
+NARRATOR: Question 32. Where will the job fair take place?
+NARRATOR: Question 33. How many copies of his résumé should the man bring?
+NARRATOR: Question 34. What will the man probably do tomorrow?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 31 (Question 31 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): A campus job fair
+- Soal 32 (Question 32 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): In the student center
+- Soal 33 (Question 33 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Ten
+- Soal 34 (Question 34 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Visit the career office
+
+### `itp-easy1-listening-3.mp3`
+
+- Set: TOEFL ITP · Easy 1 (`toefl-itp-easy1.json`), unit `ITE-LB2`: Part B · Conversation 2 (35-38) · Library reserve
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Questions 35 through 38. Listen to a conversation between a student and a librarian.
+MAN: Excuse me, I'd like to borrow this book, but the computer says it's on reserve.
+WOMAN: Yes, books on reserve can't leave the library. You can read it here for up to two hours.
+MAN: Two hours isn't enough. I need it for a whole chapter.
+WOMAN: Then you could make copies of the pages you need. The copy machine is on the second floor, next to the elevator.
+MAN: How much does it cost?
+WOMAN: Ten cents a page. You can pay with your student card.
+MAN: Okay. Is there another copy of the book I can take home?
+WOMAN: Let me check. Yes, there's one more copy, but someone has it right now. It's due back next Tuesday. I can put your name on the waiting list.
+MAN: Yes, please. My name is Kevin Lee.
+WOMAN: Done. We'll send you an email when it comes back.
+NARRATOR: Question 35. What is the man's problem?
+NARRATOR: Question 36. Where is the copy machine?
+NARRATOR: Question 37. How much does a copy cost?
+NARRATOR: Question 38. How will the man know when the other copy is available?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 35 (Question 35 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He cannot take a reserve book home.
+- Soal 36 (Question 36 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): On the second floor
+- Soal 37 (Question 37 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Ten cents
+- Soal 38 (Question 38 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The library will send him an email.
+
+### `itp-easy1-listening-4.mp3`
+
+- Set: TOEFL ITP · Easy 1 (`toefl-itp-easy1.json`), unit `ITE-LC1`: Part C · Talk 1 (39-42) · Campus tour
+- Speaker: NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part C. Directions: In this part of the test, you will hear several talks. After each talk, you will hear some questions. Questions 39 through 42. Listen to an announcement at the beginning of a campus tour.
+WOMAN: Good morning, everyone, and welcome to Riverside College. My name is Anna, and I'm a second-year student here. Today's tour will last about one hour. We'll start here at the main gate and walk to the library first. The library is open twenty-four hours a day during exam weeks. After that, we'll visit the science building and the sports center. The sports center has a swimming pool that is free for all students. We will finish the tour at the student cafeteria, where you can have a free lunch with this ticket. Please stay with the group, and if you have any questions, just raise your hand. Let's begin.
+NARRATOR: Question 39. Who is the speaker?
+NARRATOR: Question 40. Where will the tour go first?
+NARRATOR: Question 41. What does the speaker say about the swimming pool?
+NARRATOR: Question 42. What can the listeners get at the end of the tour?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 39 (Question 39 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): A student
+- Soal 40 (Question 40 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The library
+- Soal 41 (Question 41 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It is free for students.
+- Soal 42 (Question 42 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): A free lunch
+
+### `itp-easy1-listening-5.mp3`
+
+- Set: TOEFL ITP · Easy 1 (`toefl-itp-easy1.json`), unit `ITE-LC2`: Part C · Talk 2 (43-46) · Honeybees
+- Speaker: MAN, NARRATOR (casting TOEFL_ITP)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Questions 43 through 46. Listen to part of a talk in a biology class.
+MAN: Today we're going to talk about honeybees. A honeybee colony usually has one queen, a few hundred male bees called drones, and thousands of female worker bees. The queen's main job is to lay eggs. She can lay up to two thousand eggs in a single day. The worker bees do almost everything else. They collect food, clean the hive, and take care of the young bees. Worker bees also communicate in an interesting way. When a bee finds flowers with a lot of food, she returns to the hive and performs a special dance. The dance tells the other bees in which direction to fly and how far away the flowers are. Next week, we will watch a short video of this dance.
+NARRATOR: Question 43. What is the talk mainly about?
+NARRATOR: Question 44. What is the queen's main job?
+NARRATOR: Question 45. According to the speaker, what do worker bees do?
+NARRATOR: Question 46. What does the bee's dance show other bees?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 43 (Question 43 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Life in a honeybee colony
+- Soal 44 (Question 44 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Laying eggs
+- Soal 45 (Question 45 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Most of the work in the hive
+- Soal 46 (Question 46 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Where to find food
+
+### `itp-easy1-listening-6.mp3`
+
+- Set: TOEFL ITP · Easy 1 (`toefl-itp-easy1.json`), unit `ITE-LC3`: Part C · Talk 3 (47-50) · History of the bicycle
+- Speaker: NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Questions 47 through 50. Listen to a talk in a history class.
+WOMAN: Many people use the bicycle every day, but the first bicycles looked very different from the ones we ride today. The earliest bicycle was built in Germany in 1817. It was made of wood and had no pedals. Riders sat on it and pushed the ground with their feet. Later, in the 1860s, pedals were added to the front wheel. In the 1870s, a type of bicycle with a very large front wheel became popular. It was fast, but it was also dangerous, because riders often fell off. Finally, in the 1880s, the safety bicycle appeared. It had two wheels of the same size and a chain, much like modern bicycles. Because it was safer, many more people, including women, started riding bicycles.
+NARRATOR: Question 47. What is the talk mainly about?
+NARRATOR: Question 48. What was unusual about the first bicycle?
+NARRATOR: Question 49. Why was the bicycle with a large front wheel dangerous?
+NARRATOR: Question 50. What happened after the safety bicycle appeared?
+NARRATOR: This is the end of the Listening Comprehension section.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 47 (Question 47 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The development of the bicycle
+- Soal 48 (Question 48 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It had no pedals.
+- Soal 49 (Question 49 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Riders often fell off.
+- Soal 50 (Question 50 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): More people started riding bicycles.
+
+### `itp-pro1-listening-1.mp3`
+
+- Set: TOEFL ITP · Pro 1 (`toefl-itp-pro1.json`), unit `ITP-LA`: Part A · Short conversations (1-30)
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part A. Directions: In Part A you will hear short conversations between two people. After each conversation, you will hear a question about the conversation. The conversations and questions will not be repeated. After you hear a question, read the four possible answers and choose the best answer.
+NARRATOR: Number 1.
+WOMAN: I thought you'd already handed in your thesis proposal.
+MAN: I would have, if my advisor hadn't asked for another round of revisions.
+NARRATOR: What does the man imply?
+NARRATOR: Number 2.
+MAN: Are you going to sign up for the advanced statistics course?
+WOMAN: I'd sooner take it next year than struggle through it now.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 3.
+WOMAN: The lab results don't match what we predicted at all.
+MAN: Well, that's hardly the end of the world. Let's go over the procedure again.
+NARRATOR: What does the man suggest?
+NARRATOR: Number 4.
+MAN: Did Professor Grant say anything about the final exam?
+WOMAN: Only that it won't be a walk in the park.
+NARRATOR: What does the woman imply about the exam?
+NARRATOR: Number 5.
+WOMAN: I can't believe Jason volunteered to organize the conference.
+MAN: Neither can I. He usually steers clear of extra responsibilities.
+NARRATOR: What does the man say about Jason?
+NARRATOR: Number 6.
+MAN: Should I bring my laptop to the workshop?
+WOMAN: It couldn't hurt.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 7.
+WOMAN: Have you finished reading the novel for our literature seminar?
+MAN: I've been meaning to, but I keep getting sidetracked.
+NARRATOR: What does the man mean?
+NARRATOR: Number 8.
+MAN: This apartment would be perfect if it weren't so far from campus.
+WOMAN: You could always get a bike.
+NARRATOR: What does the woman suggest?
+NARRATOR: Number 9.
+WOMAN: I heard the library is extending its hours during finals.
+MAN: Not that it makes much difference to me. I study better at home.
+NARRATOR: What does the man imply?
+NARRATOR: Number 10.
+MAN: Do you think Kate will accept the job offer in Chicago?
+WOMAN: I'd be surprised if she didn't.
+NARRATOR: What does the woman think?
+NARRATOR: Number 11.
+WOMAN: The bookstore was out of the chemistry manual again.
+MAN: You'd think they'd order more copies by now.
+NARRATOR: What does the man imply?
+NARRATOR: Number 12.
+MAN: Why didn't you come to the study group last night?
+WOMAN: Something came up at work at the last minute.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 13.
+WOMAN: Maybe we should ask Dr. Patel to review our survey questions.
+MAN: That's not a bad idea. She's designed dozens of surveys.
+NARRATOR: What does the man think of the woman's suggestion?
+NARRATOR: Number 14.
+MAN: I'm not sure whether to take the internship or stay for summer classes.
+WOMAN: If I were you, I'd jump at the internship.
+NARRATOR: What does the woman suggest?
+NARRATOR: Number 15.
+WOMAN: Professor Lin's lecture was really hard to follow today.
+MAN: You're telling me. I was lost after the first ten minutes.
+NARRATOR: What does the man mean?
+NARRATOR: Number 16.
+MAN: Is the shuttle to the airport still running?
+WOMAN: It was supposed to stop last month, but they've kept it going for now.
+NARRATOR: What does the woman say about the shuttle?
+NARRATOR: Number 17.
+WOMAN: Didn't Mark say he'd give us a ride to the museum?
+MAN: He did, but his car is in the shop.
+NARRATOR: What does the man imply?
+NARRATOR: Number 18.
+MAN: I don't know how you manage to work and take five courses.
+WOMAN: Neither do I, to be honest.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 19.
+WOMAN: The professor wants a ten-page report by Monday.
+MAN: Ten pages? She can't be serious.
+NARRATOR: What does the man mean?
+NARRATOR: Number 20.
+MAN: Have you decided which graduate program to apply to?
+WOMAN: I've narrowed it down to two.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 21.
+WOMAN: You must be relieved that your presentation is over.
+MAN: You can say that again.
+NARRATOR: What does the man mean?
+NARRATOR: Number 22.
+MAN: I'm thinking of dropping my French class.
+WOMAN: Before you do, why not talk to the tutor at the language center?
+NARRATOR: What does the woman suggest?
+NARRATOR: Number 23.
+WOMAN: Was the field trip worth getting up so early?
+MAN: Every minute of it.
+NARRATOR: What does the man mean?
+NARRATOR: Number 24.
+MAN: Our project data is due tomorrow, and we're missing half the measurements.
+WOMAN: Then we'd better burn the midnight oil.
+NARRATOR: What does the woman suggest?
+NARRATOR: Number 25.
+WOMAN: I wonder if the café on Elm Street is still open.
+MAN: It closed down months ago.
+NARRATOR: What does the man say about the café?
+NARRATOR: Number 26.
+MAN: Did you get the scholarship you applied for?
+WOMAN: I'm still waiting to hear back.
+NARRATOR: What does the woman mean?
+NARRATOR: Number 27.
+WOMAN: Could you look over my essay before I submit it?
+MAN: I'd be glad to, as soon as I finish grading these lab reports.
+NARRATOR: What will the man probably do first?
+NARRATOR: Number 28.
+MAN: The new parking rules are so confusing.
+WOMAN: Tell me about it. I got a ticket yesterday.
+NARRATOR: What does the woman imply?
+NARRATOR: Number 29.
+WOMAN: Isn't it Professor Moore who teaches the ecology seminar?
+MAN: Not this term. She's on leave until spring.
+NARRATOR: What does the man say about Professor Moore?
+NARRATOR: Number 30.
+MAN: That documentary about the deep ocean was fascinating.
+WOMAN: I'll say. I had no idea so much life existed down there.
+NARRATOR: What does the woman mean?
+NARRATOR: This is the end of Part A.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 1 (Question 1 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He has not submitted the proposal yet.
+- Soal 2 (Question 2 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She prefers to postpone the course.
+- Soal 3 (Question 3 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Reviewing their method
+- Soal 4 (Question 4 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It will be difficult.
+- Soal 5 (Question 5 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He normally avoids additional work.
+- Soal 6 (Question 6 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Bringing the laptop is a good idea.
+- Soal 7 (Question 7 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He has not finished the novel.
+- Soal 8 (Question 8 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Using a bicycle to solve the distance problem
+- Soal 9 (Question 9 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The change will not affect him much.
+- Soal 10 (Question 10 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Kate will probably accept the offer.
+- Soal 11 (Question 11 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The bookstore should have ordered more copies.
+- Soal 12 (Question 12 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She had an unexpected work problem.
+- Soal 13 (Question 13 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He agrees with it.
+- Soal 14 (Question 14 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Accepting the internship eagerly
+- Soal 15 (Question 15 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He also had trouble understanding the lecture.
+- Soal 16 (Question 16 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It is still operating at the moment.
+- Soal 17 (Question 17 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Mark cannot drive them.
+- Soal 18 (Question 18 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She finds her schedule very difficult too.
+- Soal 19 (Question 19 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He is surprised the report is so long.
+- Soal 20 (Question 20 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She is considering two programs.
+- Soal 21 (Question 21 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): He strongly agrees.
+- Soal 22 (Question 22 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Getting help before deciding
+- Soal 23 (Question 23 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The trip was very worthwhile.
+- Soal 24 (Question 24 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Working late into the night
+- Soal 25 (Question 25 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): It is no longer in business.
+- Soal 26 (Question 26 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She has not received an answer yet.
+- Soal 27 (Question 27 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Grade the lab reports
+- Soal 28 (Question 28 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She also finds the rules confusing.
+- Soal 29 (Question 29 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She is away until spring.
+- Soal 30 (Question 30 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): She agrees the documentary was interesting.
+
+### `itp-pro1-listening-2.mp3`
+
+- Set: TOEFL ITP · Pro 1 (`toefl-itp-pro1.json`), unit `ITP-LB1`: Part B · Conversation 1 (31-34) · Adding a minor
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part B. Directions: In this part of the test, you will hear longer conversations. After each conversation, you will hear several questions. Questions 31 through 34. Listen to a conversation between a student and her academic advisor.
+WOMAN: Thanks for seeing me, Dr. Harris. I'm hoping to add a minor in environmental policy, but I'm worried it'll delay my graduation.
+MAN: Let's look at your record. You're a junior in economics, and you've already taken two of the five courses the minor requires, because they count as economics electives too.
+WOMAN: Oh, I didn't realize those counted.
+MAN: They do. So you'd need three more. The problem is that the policy seminar is only offered in the fall, and it has a prerequisite, Introduction to Public Law.
+WOMAN: Could I take both in the fall?
+MAN: Normally, no. But if you take Public Law over the summer, online, you could take the seminar in the fall and the last course in the spring. You'd graduate on time.
+WOMAN: The summer course isn't free, though, is it?
+MAN: No, but the department offers a small grant for students who take required summer courses. The application deadline is the fifteenth of next month.
+WOMAN: Great. I'll fill it out this week.
+NARRATOR: Question 31. What is the woman's main concern?
+NARRATOR: Question 32. Why has the woman already completed two of the required courses?
+NARRATOR: Question 33. What does the advisor suggest?
+NARRATOR: Question 34. What will the woman probably do this week?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 31 (Question 31 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Whether adding a minor will delay her graduation
+- Soal 32 (Question 32 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): They also counted as economics electives.
+- Soal 33 (Question 33 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Taking Public Law online during the summer
+- Soal 34 (Question 34 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Apply for a department grant
+
+### `itp-pro1-listening-3.mp3`
+
+- Set: TOEFL ITP · Pro 1 (`toefl-itp-pro1.json`), unit `ITP-LB2`: Part B · Conversation 2 (35-38) · Survey design
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Questions 35 through 38. Listen to a conversation between two students working on a research project.
+MAN: Lena, I've finished the first draft of the survey on how students use the campus gym. I think we should send it to all eight thousand undergraduates.
+WOMAN: All of them? The ethics committee approved a sample of five hundred, not the whole student body.
+MAN: Right, I forgot. Five hundred it is. But won't that be too small?
+WOMAN: Not if the sample is random. Dr. Okafor said a random sample of five hundred is more reliable than a large group of volunteers, because people who volunteer tend to be the ones who already use the gym.
+MAN: That makes sense. What about question twelve? I asked people how often they exercise per week.
+WOMAN: The problem is that people tend to overestimate that. It might be better to ask them to record their visits for one week.
+MAN: That'll take longer, though. Our report is due in five weeks.
+WOMAN: If we send the survey out on Monday, we'll still have three weeks for the analysis. I'll ask Dr. Okafor about it after class tomorrow.
+NARRATOR: Question 35. How many students will the speakers survey?
+NARRATOR: Question 36. According to the woman, why is a random sample better than volunteers?
+NARRATOR: Question 37. What problem does the woman see with question twelve?
+NARRATOR: Question 38. What will the woman do tomorrow?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 35 (Question 35 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Five hundred
+- Soal 36 (Question 36 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Volunteers tend to be people who already use the gym.
+- Soal 37 (Question 37 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): People tend to overestimate how often they exercise.
+- Soal 38 (Question 38 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Talk to Dr. Okafor
+
+### `itp-pro1-listening-4.mp3`
+
+- Set: TOEFL ITP · Pro 1 (`toefl-itp-pro1.json`), unit `ITP-LC1`: Part C · Talk 1 (39-42) · Sailing stones
+- Speaker: MAN, NARRATOR (casting TOEFL_ITP)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part C. Directions: In this part of the test, you will hear several talks. After each talk, you will hear some questions. Questions 39 through 42. Listen to part of a lecture in a geology class.
+MAN: Today I want to talk about a phenomenon that puzzled geologists for decades: the so-called sailing stones of Racetrack Playa, a dry lakebed in Death Valley, California. Rocks there, some weighing more than three hundred kilograms, leave long trails behind them across the flat ground, yet nobody had ever seen one move. Early explanations focused on strong winds alone, but calculations showed that the wind there was far too weak to push such heavy rocks across dry mud. In 2014, a team of researchers finally solved the mystery by placing GPS devices on several rocks and setting up cameras. They discovered that the rocks move only under a rare combination of conditions. First, a shallow layer of rainwater must cover the lakebed. Then, the water must freeze overnight into thin sheets of ice. When the sun melts the ice the next day, the sheets break up, and light winds push the floating ice against the rocks, which slowly slide forward, sometimes for several minutes. So the answer was not powerful wind, but thin ice and patience.
+NARRATOR: Question 39. What is the lecture mainly about?
+NARRATOR: Question 40. Why did geologists reject the early explanation?
+NARRATOR: Question 41. How did the researchers solve the mystery?
+NARRATOR: Question 42. What is the final step that makes the rocks move?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 39 (Question 39 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): An explanation for the movement of rocks in a dry lakebed
+- Soal 40 (Question 40 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): The wind was too weak to move the rocks over dry ground.
+- Soal 41 (Question 41 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): By attaching GPS devices and using cameras
+- Soal 42 (Question 42 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Melting ice sheets pushed by light winds press against them.
+
+### `itp-pro1-listening-5.mp3`
+
+- Set: TOEFL ITP · Pro 1 (`toefl-itp-pro1.json`), unit `ITP-LC2`: Part C · Talk 2 (43-46) · Anchoring effect
+- Speaker: NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Questions 43 through 46. Listen to part of a talk in an economics class.
+WOMAN: Last week we discussed how prices are set in competitive markets. Today I'd like to introduce a concept from behavioral economics called the anchoring effect. Anchoring occurs when people rely too heavily on the first piece of information they receive when making a decision. In a well-known experiment, participants were asked to write down the last two digits of their social security number and then bid on items such as wine and computer equipment. Those with higher numbers consistently offered significantly more money, even though the numbers obviously had nothing to do with the value of the items. Retailers use anchoring constantly. A store might display a jacket with an original price of three hundred dollars crossed out and replaced by a sale price of one hundred and fifty. Whether or not anyone ever paid three hundred, the first number makes the second look like a bargain. Interestingly, research suggests that even experts, such as real estate agents, are influenced by anchors, although they tend to deny it. For Thursday, please read chapter seven, which discusses ways consumers can reduce the effect.
+NARRATOR: Question 43. What is the main topic of the talk?
+NARRATOR: Question 44. What did the experiment with social security numbers show?
+NARRATOR: Question 45. Why does the speaker mention a jacket with a crossed-out price?
+NARRATOR: Question 46. What does the speaker imply about experts?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 43 (Question 43 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): A tendency to rely too much on initial information
+- Soal 44 (Question 44 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): People with higher numbers offered more money.
+- Soal 45 (Question 45 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): To show how stores use anchoring
+- Soal 46 (Question 46 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): They are influenced but often do not admit it.
+
+### `itp-pro1-listening-6.mp3`
+
+- Set: TOEFL ITP · Pro 1 (`toefl-itp-pro1.json`), unit `ITP-LC3`: Part C · Talk 3 (47-50) · Fresco painting
+- Speaker: MAN, NARRATOR (casting TOEFL_ITP)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Questions 47 through 50. Listen to part of a lecture in an art history class.
+MAN: When we think of fresco painting, we usually think of the Italian Renaissance, but the technique is much older. A true fresco, or buon fresco, is created by applying pigment mixed with water onto wet lime plaster. As the plaster dries, a chemical reaction binds the pigment into the wall itself, which is why true frescoes can survive for centuries. The difficulty is time. An artist has only a few hours before the plaster sets, so a large wall had to be divided into sections called giornate, an Italian word meaning a day's work. Each morning, plasterers prepared only as much fresh surface as the painter could finish that day. If you look closely at Michelangelo's ceiling in the Sistine Chapel, you can still see the faint seams between these sections; experts have counted roughly four hundred and fifty of them. Mistakes were extremely difficult to correct. Usually, the plaster had to be cut away and the section painted again. Because of this, painters often used a technique called secco, painting on dry plaster, for final details, although these details tend to flake off over time.
+NARRATOR: Question 47. What makes a true fresco last for centuries?
+NARRATOR: Question 48. What does the word "giornate" refer to?
+NARRATOR: Question 49. Why does the speaker mention the Sistine Chapel ceiling?
+NARRATOR: Question 50. What is a disadvantage of the secco technique?
+NARRATOR: This is the end of the Listening Comprehension section.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 47 (Question 47 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): A chemical reaction that binds pigment into the plaster
+- Soal 48 (Question 48 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Sections painted in a single day
+- Soal 49 (Question 49 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): To show that the seams between sections can still be seen
+- Soal 50 (Question 50 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Details tend to flake off over time.
 
 ### `itp1-listening-1.mp3`
 

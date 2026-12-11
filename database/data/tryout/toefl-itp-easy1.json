@@ -1,0 +1,2986 @@
+{
+ "tryout": {
+  "code": "ITP-EASY1",
+  "exam_type": "toefl_itp",
+  "difficulty": "easy",
+  "title": "TOEFL ITP · Easy 1",
+  "slug": "toefl-itp-easy-1",
+  "description": "TOEFL ITP Level 1 tingkat Easy: percakapan jelas, grammar dasar, dan teks bacaan pendek. Pemanasan sebelum Set 1. Skor estimasi 310-677 (lihat catatan tingkat).",
+  "requires_pro": false,
+  "instructions": "Seperti ujian asli: di Listening pertanyaan dibacakan di audio dan audio tidak diulang. Siapkan headset.",
+  "ordering": 40
+ },
+ "sections": [
+  {
+   "skill": "listening",
+   "duration_seconds": 2100,
+   "question_count": 50,
+   "questions_per_unit": 30,
+   "units": [
+    "ITE-LA",
+    "ITE-LB1",
+    "ITE-LB2",
+    "ITE-LC1",
+    "ITE-LC2",
+    "ITE-LC3"
+   ],
+   "instructions": "Part A 30 percakapan pendek, Part B 2 percakapan panjang, Part C 3 talk. Pertanyaan hanya dibacakan sekali."
+  },
+  {
+   "skill": "structure",
+   "duration_seconds": 1500,
+   "question_count": 40,
+   "questions_per_unit": 25,
+   "units": [
+    "ITE-S1",
+    "ITE-S2"
+   ],
+   "instructions": "Soal 1-15 lengkapi kalimat, soal 16-40 temukan bagian yang salah."
+  },
+  {
+   "skill": "reading",
+   "duration_seconds": 3300,
+   "question_count": 50,
+   "questions_per_unit": 10,
+   "units": [
+    "ITE-R1",
+    "ITE-R2",
+    "ITE-R3",
+    "ITE-R4",
+    "ITE-R5"
+   ],
+   "instructions": "5 teks, masing-masing 10 soal."
+  }
+ ],
+ "units": [
+  {
+   "code": "ITE-LA",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part A · Short conversations (1-30)",
+   "status": "published",
+   "transcript": "NARRATOR: Part A. Directions: In Part A you will hear short conversations between two people. After each conversation, you will hear a question about the conversation. The conversations and questions will not be repeated. After you hear a question, read the four possible answers and choose the best answer.\nNARRATOR: Number 1.\nWOMAN: Are you going to the library after class?\nMAN: Yes, I need to return two books before it closes.\nNARRATOR: Why is the man going to the library?\nNARRATOR: Number 2.\nMAN: Do you know what time the movie starts?\nWOMAN: It starts at seven, so we should leave by six thirty.\nNARRATOR: What time does the movie start?\nNARRATOR: Number 3.\nWOMAN: I'm so hungry. I didn't have time for breakfast.\nMAN: There's a sandwich in my bag. You can have it.\nNARRATOR: What does the man offer the woman?\nNARRATOR: Number 4.\nMAN: How did you do on the biology quiz?\nWOMAN: I got ninety percent. I studied all weekend.\nNARRATOR: What does the woman say about the quiz?\nNARRATOR: Number 5.\nWOMAN: Is this seat taken?\nMAN: No, go ahead and sit down.\nNARRATOR: What does the man mean?\nNARRATOR: Number 6.\nMAN: It's raining really hard outside.\nWOMAN: Then let's take a taxi instead of walking.\nNARRATOR: What does the woman suggest?\nNARRATOR: Number 7.\nWOMAN: Have you met our new roommate yet?\nMAN: Yes, I met her this morning. She seems really friendly.\nNARRATOR: What does the man think of the new roommate?\nNARRATOR: Number 8.\nMAN: Can you help me move this table?\nWOMAN: Sure, but give me five minutes to finish this email.\nNARRATOR: What will the woman probably do first?\nNARRATOR: Number 9.\nWOMAN: Where did you buy that jacket?\nMAN: At the store on Main Street. It was on sale.\nNARRATOR: What does the man say about the jacket?\nNARRATOR: Number 10.\nMAN: I can't find my keys anywhere.\nWOMAN: Did you check your coat pocket?\nNARRATOR: What does the woman suggest?\nNARRATOR: Number 11.\nWOMAN: Is the cafeteria open on Sundays?\nMAN: Only for lunch, from twelve to two.\nNARRATOR: What does the man say about the cafeteria?\nNARRATOR: Number 12.\nMAN: Are you taking the bus home today?\nWOMAN: No, my brother is picking me up.\nNARRATOR: How will the woman get home?\nNARRATOR: Number 13.\nWOMAN: This box is too heavy for me.\nMAN: Let me carry it for you.\nNARRATOR: What will the man do?\nNARRATOR: Number 14.\nMAN: Did you like the soup?\nWOMAN: It was a little too salty for me.\nNARRATOR: What does the woman mean?\nNARRATOR: Number 15.\nWOMAN: When is the history paper due?\nMAN: Next Monday, but the professor said we can hand it in on Wednesday.\nNARRATOR: What does the man say about the paper?\nNARRATOR: Number 16.\nMAN: I'm thinking about joining the swimming club.\nWOMAN: That's a great idea. You love being in the water.\nNARRATOR: What does the woman think of the man's plan?\nNARRATOR: Number 17.\nWOMAN: Do you have a pen I could borrow?\nMAN: Sorry, I only have a pencil.\nNARRATOR: What does the man mean?\nNARRATOR: Number 18.\nMAN: How long have you lived in this city?\nWOMAN: About three years. I moved here for college.\nNARRATOR: Why did the woman move to the city?\nNARRATOR: Number 19.\nWOMAN: The printer in the lab is broken again.\nMAN: You can use the one in the library. It works fine.\nNARRATOR: What does the man suggest?\nNARRATOR: Number 20.\nMAN: Are you ready for the presentation tomorrow?\nWOMAN: Almost. I just need to practice it one more time.\nNARRATOR: What does the woman need to do?\nNARRATOR: Number 21.\nWOMAN: Would you like some more tea?\nMAN: No, thanks. I've had enough.\nNARRATOR: What does the man mean?\nNARRATOR: Number 22.\nMAN: My laptop is so slow these days.\nWOMAN: Maybe it's time to get a new one.\nNARRATOR: What does the woman suggest?\nNARRATOR: Number 23.\nWOMAN: Professor Kim's office hours are on Tuesday, right?\nMAN: They were, but now they're on Thursday afternoon.\nNARRATOR: When are Professor Kim's office hours now?\nNARRATOR: Number 24.\nMAN: I'm going to the store. Do you need anything?\nWOMAN: Could you get me some milk?\nNARRATOR: What does the woman want?\nNARRATOR: Number 25.\nWOMAN: You look tired today.\nMAN: I stayed up late to finish my project.\nNARRATOR: Why is the man tired?\nNARRATOR: Number 26.\nMAN: Is it far to the train station?\nWOMAN: It's only a ten-minute walk from here.\nNARRATOR: What does the woman say about the train station?\nNARRATOR: Number 27.\nWOMAN: Did you watch the game last night?\nMAN: No, I had to work. Who won?\nNARRATOR: What does the man mean?\nNARRATOR: Number 28.\nMAN: I heard you got a part-time job.\nWOMAN: Yes, I work at the bookstore on weekends.\nNARRATOR: When does the woman work?\nNARRATOR: Number 29.\nWOMAN: This room is really cold.\nMAN: I'll turn up the heat.\nNARRATOR: What will the man do?\nNARRATOR: Number 30.\nMAN: Do you want to study together for the exam?\nWOMAN: Sure. How about at my place at three?\nNARRATOR: What does the woman suggest?\nNARRATOR: This is the end of Part A."
+  },
+  {
+   "code": "ITE-LB1",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part B · Conversation 1 (31-34) · Job fair",
+   "status": "published",
+   "transcript": "NARRATOR: Part B. Directions: In this part of the test, you will hear longer conversations. After each conversation, you will hear several questions. Questions 31 through 34. Listen to a conversation between two students.\nWOMAN: Hi Daniel. Are you going to the campus job fair on Friday?\nMAN: I didn't know there was one. Where is it?\nWOMAN: It's in the student center, from ten in the morning until three in the afternoon. More than forty companies are coming.\nMAN: That sounds useful. I'm looking for a summer job. Do I need to bring anything?\nWOMAN: Yes, you should bring copies of your résumé. The career office says to bring at least ten copies.\nMAN: Ten? I only have one copy, and it's old.\nWOMAN: The career office can help you update it. They have free appointments every afternoon this week.\nMAN: Great. I'll go there tomorrow. Do I need to wear a suit?\nWOMAN: Not a suit, but you should dress neatly. A shirt and nice trousers are fine.\nMAN: Thanks, Maria. I'll see you on Friday.\nNARRATOR: Question 31. What are the speakers mainly discussing?\nNARRATOR: Question 32. Where will the job fair take place?\nNARRATOR: Question 33. How many copies of his résumé should the man bring?\nNARRATOR: Question 34. What will the man probably do tomorrow?"
+  },
+  {
+   "code": "ITE-LB2",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part B · Conversation 2 (35-38) · Library reserve",
+   "status": "published",
+   "transcript": "NARRATOR: Questions 35 through 38. Listen to a conversation between a student and a librarian.\nMAN: Excuse me, I'd like to borrow this book, but the computer says it's on reserve.\nWOMAN: Yes, books on reserve can't leave the library. You can read it here for up to two hours.\nMAN: Two hours isn't enough. I need it for a whole chapter.\nWOMAN: Then you could make copies of the pages you need. The copy machine is on the second floor, next to the elevator.\nMAN: How much does it cost?\nWOMAN: Ten cents a page. You can pay with your student card.\nMAN: Okay. Is there another copy of the book I can take home?\nWOMAN: Let me check. Yes, there's one more copy, but someone has it right now. It's due back next Tuesday. I can put your name on the waiting list.\nMAN: Yes, please. My name is Kevin Lee.\nWOMAN: Done. We'll send you an email when it comes back.\nNARRATOR: Question 35. What is the man's problem?\nNARRATOR: Question 36. Where is the copy machine?\nNARRATOR: Question 37. How much does a copy cost?\nNARRATOR: Question 38. How will the man know when the other copy is available?"
+  },
+  {
+   "code": "ITE-LC1",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part C · Talk 1 (39-42) · Campus tour",
+   "status": "published",
+   "transcript": "NARRATOR: Part C. Directions: In this part of the test, you will hear several talks. After each talk, you will hear some questions. Questions 39 through 42. Listen to an announcement at the beginning of a campus tour.\nWOMAN: Good morning, everyone, and welcome to Riverside College. My name is Anna, and I'm a second-year student here. Today's tour will last about one hour. We'll start here at the main gate and walk to the library first. The library is open twenty-four hours a day during exam weeks. After that, we'll visit the science building and the sports center. The sports center has a swimming pool that is free for all students. We will finish the tour at the student cafeteria, where you can have a free lunch with this ticket. Please stay with the group, and if you have any questions, just raise your hand. Let's begin.\nNARRATOR: Question 39. Who is the speaker?\nNARRATOR: Question 40. Where will the tour go first?\nNARRATOR: Question 41. What does the speaker say about the swimming pool?\nNARRATOR: Question 42. What can the listeners get at the end of the tour?"
+  },
+  {
+   "code": "ITE-LC2",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part C · Talk 2 (43-46) · Honeybees",
+   "status": "published",
+   "transcript": "NARRATOR: Questions 43 through 46. Listen to part of a talk in a biology class.\nMAN: Today we're going to talk about honeybees. A honeybee colony usually has one queen, a few hundred male bees called drones, and thousands of female worker bees. The queen's main job is to lay eggs. She can lay up to two thousand eggs in a single day. The worker bees do almost everything else. They collect food, clean the hive, and take care of the young bees. Worker bees also communicate in an interesting way. When a bee finds flowers with a lot of food, she returns to the hive and performs a special dance. The dance tells the other bees in which direction to fly and how far away the flowers are. Next week, we will watch a short video of this dance.\nNARRATOR: Question 43. What is the talk mainly about?\nNARRATOR: Question 44. What is the queen's main job?\nNARRATOR: Question 45. According to the speaker, what do worker bees do?\nNARRATOR: Question 46. What does the bee's dance show other bees?"
+  },
+  {
+   "code": "ITE-LC3",
+   "exam_type": "toefl_itp",
+   "skill": "listening",
+   "title": "Part C · Talk 3 (47-50) · History of the bicycle",
+   "status": "published",
+   "transcript": "NARRATOR: Questions 47 through 50. Listen to a talk in a history class.\nWOMAN: Many people use the bicycle every day, but the first bicycles looked very different from the ones we ride today. The earliest bicycle was built in Germany in 1817. It was made of wood and had no pedals. Riders sat on it and pushed the ground with their feet. Later, in the 1860s, pedals were added to the front wheel. In the 1870s, a type of bicycle with a very large front wheel became popular. It was fast, but it was also dangerous, because riders often fell off. Finally, in the 1880s, the safety bicycle appeared. It had two wheels of the same size and a chain, much like modern bicycles. Because it was safer, many more people, including women, started riding bicycles.\nNARRATOR: Question 47. What is the talk mainly about?\nNARRATOR: Question 48. What was unusual about the first bicycle?\nNARRATOR: Question 49. Why was the bicycle with a large front wheel dangerous?\nNARRATOR: Question 50. What happened after the safety bicycle appeared?\nNARRATOR: This is the end of the Listening Comprehension section."
+  },
+  {
+   "code": "ITE-S1",
+   "exam_type": "toefl_itp",
+   "skill": "structure",
+   "title": "Structure · Petunjuk",
+   "status": "published",
+   "passage": "# Structure (soal 1-15)\n\nPilih kata atau frasa yang **melengkapi kalimat** dengan benar."
+  },
+  {
+   "code": "ITE-S2",
+   "exam_type": "toefl_itp",
+   "skill": "structure",
+   "title": "Written Expression · Petunjuk",
+   "status": "published",
+   "passage": "# Written Expression (soal 16-40)\n\nSetiap kalimat punya empat bagian bertanda **[A] [B] [C] [D]**. Pilih bagian yang **SALAH** dan harus diperbaiki agar kalimat benar."
+  },
+  {
+   "code": "ITE-R1",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 1",
+   "status": "published",
+   "passage": "# Passage 1 · The giant panda\n\nThe giant panda lives in the mountains of central China. It is easy to recognize because of its black and white fur. Although the panda belongs to the bear family, its diet is very different from that of other bears. Almost all of its food is bamboo. An adult panda may eat between twelve and thirty-eight kilograms of bamboo every day.\n\nBamboo is not very nutritious, so pandas must eat for up to fourteen hours a day. They have a special bone in their wrist that works like a thumb. This helps them hold bamboo stems while they eat.\n\nFor many years, the number of wild pandas fell because people cut down the forests where they lived. In the 1980s, there were only about 1,100 pandas in the wild. The Chinese government then created many protected areas called reserves. Today, there are more than 1,800 wild pandas. In 2016, the panda was moved from the list of endangered animals to the list of vulnerable animals. This means that pandas are still at risk, but the danger is smaller than before."
+  },
+  {
+   "code": "ITE-R2",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 2",
+   "status": "published",
+   "passage": "# Passage 2 · The story of coffee\n\nMany people drink coffee every day, but few know how it was discovered. According to a popular story, a goat herder in Ethiopia named Kaldi noticed that his goats became very energetic after eating red berries from a certain bush. He tried the berries himself and also felt more awake. The story may not be true, but coffee does come from Ethiopia.\n\nBy the fifteenth century, people in Yemen were growing coffee and making a drink from roasted coffee beans. Coffee houses soon opened in cities such as Cairo and Istanbul. These coffee houses were popular places where people met to talk, listen to music, and play games.\n\nIn the seventeenth century, coffee arrived in Europe. At first, some people were suspicious of the new drink, but it quickly became popular. Coffee houses in London were sometimes called \"penny universities,\" because for the price of one cup of coffee, a person could listen to interesting conversations.\n\nToday, coffee is grown in more than seventy countries. Brazil produces the most coffee in the world, followed by Vietnam."
+  },
+  {
+   "code": "ITE-R3",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 3",
+   "status": "published",
+   "passage": "# Passage 3 · Why we need sleep\n\nSleep is important for both the body and the brain. Doctors recommend that adults sleep seven to nine hours each night, while teenagers need eight to ten hours. However, many people sleep much less than this.\n\nWhen we sleep, the body repairs muscles and other tissues. The brain also stays active. It sorts the information we learned during the day and stores important memories. For this reason, students who sleep well before an exam often remember more than students who stay up all night studying.\n\nA lack of sleep can cause many problems. People who do not sleep enough often feel tired and have trouble paying attention. They are also more likely to have accidents, especially when driving. Over a long period, too little sleep is linked to health problems such as heart disease.\n\nThere are simple ways to sleep better. Experts suggest going to bed at the same time every night, keeping the bedroom dark and quiet, and avoiding coffee in the evening. They also recommend turning off phones and computers about an hour before bed, because the light from screens can make it harder to fall asleep."
+  },
+  {
+   "code": "ITE-R4",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 4",
+   "status": "published",
+   "passage": "# Passage 4 · The Great Wall of China\n\nThe Great Wall of China is one of the most famous structures in the world. It is not a single wall but a series of walls built over many centuries. The earliest parts were built more than 2,000 years ago, but most of the wall that visitors see today was built during the Ming dynasty, between 1368 and 1644.\n\nThe main purpose of the wall was to protect China from attacks by groups from the north. Soldiers lived in towers along the wall. When they saw enemies coming, they lit fires on the towers. The smoke and light sent a message quickly from one tower to the next.\n\nThe wall was built with different materials, depending on what was available nearby. In the mountains, workers used stone. In the desert, they used earth and sand. Millions of workers, including soldiers and farmers, helped build it, and the work was very hard.\n\nToday, the Great Wall is a popular tourist attraction. However, some parts are in poor condition because of wind, rain, and visitors who take bricks home as souvenirs."
+  },
+  {
+   "code": "ITE-R5",
+   "exam_type": "toefl_itp",
+   "skill": "reading",
+   "title": "Passage 5",
+   "status": "published",
+   "passage": "# Passage 5 · Volunteering\n\nVolunteering means giving your time to help others without being paid. People volunteer in many different ways. Some help at hospitals or schools, some clean beaches and parks, and others cook meals for people who are homeless.\n\nVolunteering helps the community, but it also helps the volunteers themselves. Many volunteers say that helping others makes them feel happier. Studies have also found that people who volunteer regularly often feel less stress than people who do not.\n\nVolunteering can also help young people prepare for their careers. A student who wants to become a teacher, for example, can volunteer at a school to gain experience. Volunteers also learn skills such as teamwork and communication, which employers value. In addition, volunteering is a good way to meet new people and make friends.\n\nBefore choosing where to volunteer, experts suggest thinking about your interests and how much time you have. It is better to volunteer for two hours every week than to promise ten hours and then stop after a month."
+  }
+ ],
+ "questions": [
+  {
+   "id": "ITE-L01",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 1\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Why is the man going to the library?\" Ia berkata langsung: \"I need to return two books\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "To study for a test",
+    "To meet a friend",
+    "To return some books",
+    "To use a computer"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L02",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 2\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What time does the movie start?\" Film mulai jam tujuh. Enam tiga puluh adalah jam berangkat, bukan jam mulai.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "At six",
+    "At seven",
+    "At six thirty",
+    "At seven thirty"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L03",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 3\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man offer the woman?\" \"There's a sandwich in my bag. You can have it.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "A sandwich",
+    "Some money",
+    "A cup of coffee",
+    "A ride to the cafeteria"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L04",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 4\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman say about the quiz?\" Nilai 90 dan belajar sepanjang akhir pekan berarti hasilnya bagus.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "She forgot to study.",
+    "She did not take it.",
+    "She failed it.",
+    "She did well."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L05",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 5\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" \"Go ahead\" = silakan. Kursinya kosong dan boleh dipakai.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "The seat belongs to his friend.",
+    "The woman should stand.",
+    "The woman can sit there.",
+    "He is leaving soon."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L06",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 6\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman suggest?\" \"Let's take a taxi instead of walking\" = saran naik taksi.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Walking quickly",
+    "Taking a taxi",
+    "Waiting for the rain to stop",
+    "Staying home"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L07",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 7\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man think of the new roommate?\" \"She seems really friendly.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "She is friendly.",
+    "She is noisy.",
+    "She is shy.",
+    "She is late."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L08",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 8\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What will the woman probably do first?\" Ia mau membantu, tetapi minta lima menit untuk menyelesaikan email dulu.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Move the table",
+    "Call a friend",
+    "Leave the room",
+    "Finish her email"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L09",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 9\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man say about the jacket?\" \"It was on sale\" = dibeli saat diskon.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He made it himself.",
+    "It was a gift.",
+    "He bought it on sale.",
+    "It was very expensive."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L10",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 10\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman suggest?\" Pertanyaan \"Did you check ...?\" di sini adalah saran untuk memeriksa saku jaket.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Buying new keys",
+    "Looking in his coat pocket",
+    "Calling a locksmith",
+    "Asking a neighbor"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L11",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 11\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man say about the cafeteria?\" \"Only for lunch, from twelve to two.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "It serves only lunch on Sundays.",
+    "It is open all day on Sundays.",
+    "It is closed on Sundays.",
+    "It opens at two on Sundays."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L12",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 12\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"How will the woman get home?\" \"Pick someone up\" = menjemput. Kakak/adiknya menjemputnya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "By bus",
+    "On foot",
+    "By taxi",
+    "Her brother will drive her."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L13",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 13\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What will the man do?\" \"Let me carry it for you\" = ia akan membawakan kotaknya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Open the box",
+    "Buy a new box",
+    "Carry the box",
+    "Leave the box"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L14",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 14\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman mean?\" \"A little too salty\" = terlalu asin.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "The soup was perfect.",
+    "The soup had too much salt.",
+    "She did not eat the soup.",
+    "The soup was cold."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L15",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 15\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man say about the paper?\" Batas aslinya Senin, tetapi dosen mengizinkan dikumpulkan hari Rabu.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Students can submit it on Wednesday.",
+    "It is due today.",
+    "There is no paper this term.",
+    "It must be submitted on Friday."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L16",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 16\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman think of the man's plan?\" \"That's a great idea\" = mendukung rencananya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "She wants him to wait.",
+    "She thinks it is too expensive.",
+    "She does not like swimming.",
+    "She thinks it is a good idea."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L17",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 17\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" Ia tidak punya pulpen, hanya pensil.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He has a pen.",
+    "He has nothing to write with.",
+    "He can lend her a pencil, not a pen.",
+    "He needs a pen too."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L18",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 18\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Why did the woman move to the city?\" \"I moved here for college.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "For a job",
+    "To go to college",
+    "To be near her family",
+    "Because it is cheap"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L19",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 19\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man suggest?\" Ia menyarankan printer di perpustakaan yang berfungsi baik.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Using the library printer",
+    "Fixing the printer",
+    "Buying a printer",
+    "Writing by hand"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L20",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 20\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman need to do?\" \"I just need to practice it one more time.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Write the presentation",
+    "Cancel the presentation",
+    "Find a partner",
+    "Practice once more"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L21",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 21\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" \"No, thanks. I've had enough\" = menolak dengan sopan.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He wants more tea.",
+    "He prefers coffee.",
+    "He does not want more tea.",
+    "The tea is cold."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L22",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 22\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman suggest?\" \"Maybe it's time to get a new one\" = saran membeli yang baru.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Repairing the laptop",
+    "Buying a new laptop",
+    "Borrowing her laptop",
+    "Deleting some files"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L23",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 23\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"When are Professor Kim's office hours now?\" \"They were\" = dulu Selasa. Sekarang \"Thursday afternoon\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Thursday afternoon",
+    "Tuesday afternoon",
+    "Thursday morning",
+    "Tuesday morning"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L24",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 24\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman want?\" \"Could you get me some milk?\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Bread",
+    "Nothing",
+    "Eggs",
+    "Milk"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L25",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 25\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Why is the man tired?\" \"Stay up late\" = begadang. Ia begadang menyelesaikan proyek.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He was sick.",
+    "He went to a party.",
+    "He worked on his project late at night.",
+    "He woke up early to exercise."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L26",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 26\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman say about the train station?\" Hanya sepuluh menit jalan kaki, berarti dekat.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "It is very far.",
+    "It is close.",
+    "It is closed.",
+    "It is next door."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L27",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 27\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the man mean?\" Ia harus bekerja sehingga tidak menonton, dan bertanya siapa yang menang.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "He did not see the game.",
+    "He watched the game.",
+    "He played in the game.",
+    "He knows who won."
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L28",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 28\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"When does the woman work?\" \"I work at the bookstore on weekends.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Every evening",
+    "On weekdays",
+    "Only in summer",
+    "On weekends"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L29",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 29\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What will the man do?\" \"Turn up the heat\" = menaikkan pemanas, ruangan jadi lebih hangat.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Open a window",
+    "Leave the room",
+    "Make the room warmer",
+    "Bring a jacket"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L30",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 30\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the woman suggest?\" \"How about at my place at three?\" = belajar di tempatnya jam tiga.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Studying at the library",
+    "Studying at her place",
+    "Studying alone",
+    "Studying tomorrow morning"
+   ],
+   "unit": "ITE-LA",
+   "tipe": "Part A · Short conversation"
+  },
+  {
+   "id": "ITE-L31",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 31\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What are the speakers mainly discussing?\" Seluruh percakapan membahas bursa kerja kampus hari Jumat.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "A campus job fair",
+    "A history class",
+    "A summer vacation",
+    "A sports event"
+   ],
+   "unit": "ITE-LB1",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "ITE-L32",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 32\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Where will the job fair take place?\" \"It's in the student center\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "In the library",
+    "In the cafeteria",
+    "In the career office",
+    "In the student center"
+   ],
+   "unit": "ITE-LB1",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "ITE-L33",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 33\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"How many copies of his résumé should the man bring?\" \"Bring at least ten copies.\" Empat puluh adalah jumlah perusahaan.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "One",
+    "Three",
+    "Ten",
+    "Forty"
+   ],
+   "unit": "ITE-LB1",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "ITE-L34",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 34\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What will the man probably do tomorrow?\" \"I'll go there tomorrow\" = ke career office untuk memperbarui CV.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Buy a suit",
+    "Visit the career office",
+    "Call a company",
+    "Go to the job fair"
+   ],
+   "unit": "ITE-LB1",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "ITE-L35",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 35\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What is the man's problem?\" Buku itu \"on reserve\" sehingga tidak boleh dibawa keluar perpustakaan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "He cannot take a reserve book home.",
+    "He lost a library book.",
+    "He cannot find the library.",
+    "He forgot his student card."
+   ],
+   "unit": "ITE-LB2",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "ITE-L36",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 36\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Where is the copy machine?\" \"The copy machine is on the second floor, next to the elevator.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "On the first floor",
+    "In the basement",
+    "Next to the front desk",
+    "On the second floor"
+   ],
+   "unit": "ITE-LB2",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "ITE-L37",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 37\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"How much does a copy cost?\" \"Ten cents a page.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Five cents",
+    "Twenty cents",
+    "Ten cents",
+    "It is free."
+   ],
+   "unit": "ITE-LB2",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "ITE-L38",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 38\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"How will the man know when the other copy is available?\" \"We'll send you an email when it comes back.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "He will call the library.",
+    "The library will send him an email.",
+    "He will check the computer every day.",
+    "The librarian will visit him."
+   ],
+   "unit": "ITE-LB2",
+   "tipe": "Part B · Longer listening"
+  },
+  {
+   "id": "ITE-L39",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 39\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Who is the speaker?\" \"I'm a second-year student here.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "A student",
+    "A professor",
+    "A librarian",
+    "A coach"
+   ],
+   "unit": "ITE-LC1",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L40",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 40\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Where will the tour go first?\" \"We'll start here at the main gate and walk to the library first.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The science building",
+    "The sports center",
+    "The cafeteria",
+    "The library"
+   ],
+   "unit": "ITE-LC1",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L41",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 41,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 41\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the speaker say about the swimming pool?\" \"A swimming pool that is free for all students.\" Dua puluh empat jam adalah jam buka perpustakaan saat ujian.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "It is closed now.",
+    "It is open twenty-four hours.",
+    "It is free for students.",
+    "It is in the science building."
+   ],
+   "unit": "ITE-LC1",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L42",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 42,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 42\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What can the listeners get at the end of the tour?\" \"You can have a free lunch with this ticket.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "A map",
+    "A free lunch",
+    "A library card",
+    "A T-shirt"
+   ],
+   "unit": "ITE-LC1",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L43",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 43,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 43\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What is the talk mainly about?\" Kuliah membahas ratu, lebah jantan, lebah pekerja, dan cara mereka berkomunikasi.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Life in a honeybee colony",
+    "How to keep bees",
+    "Different kinds of flowers",
+    "How honey is sold"
+   ],
+   "unit": "ITE-LC2",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L44",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 44,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 44\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What is the queen's main job?\" \"The queen's main job is to lay eggs.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Collecting food",
+    "Cleaning the hive",
+    "Protecting the hive",
+    "Laying eggs"
+   ],
+   "unit": "ITE-LC2",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L45",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 45,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 45\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"According to the speaker, what do worker bees do?\" \"The worker bees do almost everything else\": mencari makanan, membersihkan sarang, merawat lebah muda.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Only lay eggs",
+    "Nothing important",
+    "Most of the work in the hive",
+    "Only dance"
+   ],
+   "unit": "ITE-LC2",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L46",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 46,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 46\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What does the bee's dance show other bees?\" Tarian memberi tahu arah dan jarak bunga yang banyak makanannya.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "When to sleep",
+    "Where to find food",
+    "Who the queen is",
+    "How to build the hive"
+   ],
+   "unit": "ITE-LC2",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L47",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 47,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 47\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What is the talk mainly about?\" Kuliah menelusuri sepeda dari 1817 sampai safety bicycle.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The development of the bicycle",
+    "How to ride a bicycle safely",
+    "Bicycle races in Germany",
+    "Why women ride bicycles"
+   ],
+   "unit": "ITE-LC3",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L48",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 48,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 48\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What was unusual about the first bicycle?\" \"It was made of wood and had no pedals.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "It had three wheels.",
+    "It had a chain.",
+    "It was made of metal.",
+    "It had no pedals."
+   ],
+   "unit": "ITE-LC3",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L49",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 49,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 49\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"Why was the bicycle with a large front wheel dangerous?\" \"It was dangerous, because riders often fell off.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "It was too slow.",
+    "It had no seat.",
+    "Riders often fell off.",
+    "It was very heavy."
+   ],
+   "unit": "ITE-LC3",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-L50",
+   "exam_type": "toefl_itp",
+   "subtes": "listening",
+   "nomor": 50,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Question 50\n(Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)",
+   "pembahasan": "Pertanyaan di audio: \"What happened after the safety bicycle appeared?\" \"Because it was safer, many more people, including women, started riding bicycles.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Bicycles became more expensive.",
+    "More people started riding bicycles.",
+    "People stopped using bicycles.",
+    "Bicycles lost their chains."
+   ],
+   "unit": "ITE-LC3",
+   "tipe": "Part C · Longer listening"
+  },
+  {
+   "id": "ITE-S01",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "My sister _____ to school by bus every day.",
+   "pembahasan": "Subjek tunggal orang ketiga (my sister) + kebiasaan (every day) = simple present + -s: goes.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "go",
+    "going",
+    "goes",
+    "gone"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S02",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The students _____ their homework before the class started.",
+   "pembahasan": "Kejadian yang selesai sebelum kejadian lampau lain memakai past perfect: had finished.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "finish",
+    "had finished",
+    "finishing",
+    "have finish"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S03",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "There _____ many books on the table.",
+   "pembahasan": "\"Many books\" jamak, jadi \"There are\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "are",
+    "is",
+    "be",
+    "was being"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S04",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "She is _____ than her brother.",
+   "pembahasan": "Perbandingan dua orang dengan \"than\": taller.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "tall",
+    "more tall",
+    "tallest",
+    "taller"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S05",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "_____ you like to join us for dinner?",
+   "pembahasan": "Ajakan sopan: \"Would you like to ...?\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Do",
+    "Are",
+    "Would",
+    "Have"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S06",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The museum _____ in 1950.",
+   "pembahasan": "Museum tidak membangun dirinya sendiri, jadi pasif lampau: was built.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "built",
+    "was built",
+    "is building",
+    "builds"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S07",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "I have lived in this city _____ 2019.",
+   "pembahasan": "\"Since\" + titik waktu (2019). \"For\" + lama waktu (for three years).",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "since",
+    "for",
+    "from",
+    "during"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S08",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "He was tired, _____ he went to bed early.",
+   "pembahasan": "Sebab (lelah) lalu akibat (tidur cepat): so.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "but",
+    "because",
+    "or",
+    "so"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S09",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The book _____ I borrowed from the library is very interesting.",
+   "pembahasan": "Kata ganti relatif untuk benda (the book): which (atau that). \"Who\" untuk orang.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "who",
+    "where",
+    "which",
+    "what"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S10",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If it rains tomorrow, we _____ at home.",
+   "pembahasan": "Conditional tipe 1: if + present, will + kata kerja dasar.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "stay",
+    "will stay",
+    "stayed",
+    "would stayed"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S11",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Neither Tom _____ Ann came to the meeting.",
+   "pembahasan": "Pasangan tetap: neither ... nor.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "nor",
+    "or",
+    "and",
+    "but"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S12",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "She enjoys _____ novels in her free time.",
+   "pembahasan": "Setelah \"enjoy\" kata kerja berbentuk -ing (gerund): reading.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "read",
+    "to reading",
+    "reads",
+    "reading"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S13",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The Nile is _____ river in Africa.",
+   "pembahasan": "Superlatif untuk satu yang paling di antara banyak: the longest.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "long",
+    "longer",
+    "the longest",
+    "more longer"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S14",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "_____ the weather was bad, the game continued.",
+   "pembahasan": "Dua hal berlawanan (cuaca buruk tetapi permainan lanjut): although.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Because",
+    "Although",
+    "So",
+    "Unless"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S15",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "My parents want me _____ medicine.",
+   "pembahasan": "Pola \"want + orang + to + kata kerja\": want me to study.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "to study",
+    "studying",
+    "study",
+    "studied"
+   ],
+   "unit": "ITE-S1",
+   "tipe": "Structure"
+  },
+  {
+   "id": "ITE-S16",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "My [A: brother] [B: work] in a bank [C: near] [D: our house].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Subjek tunggal \"My brother\" butuh \"works\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "brother",
+    "B": "work",
+    "C": "near",
+    "D": "our house"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S17",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: Yesterday] we [B: go] to the [C: beach] and [D: swam].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Ada \"Yesterday\" dan \"swam\" (lampau), jadi harus \"went\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Yesterday",
+    "B": "go",
+    "C": "beach",
+    "D": "swam"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S18",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "She [A: has] [B: two] [C: child] and [D: a dog].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Setelah \"two\" kata benda jamak: children.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "has",
+    "B": "two",
+    "C": "child",
+    "D": "a dog"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S19",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The [A: teacher] [B: gave] [C: we] a [D: difficult] test.\n\nBagian mana yang SALAH?",
+   "pembahasan": "Objek setelah kata kerja memakai \"us\", bukan \"we\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "teacher",
+    "B": "gave",
+    "C": "we",
+    "D": "difficult"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S20",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "He [A: is] [B: more] [C: taller] than [D: his father].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Taller\" sudah perbandingan, \"more\" harus dihapus.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "is",
+    "B": "more",
+    "C": "taller",
+    "D": "his father"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S21",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "I [A: am] [B: interesting] [C: in] learning [D: Japanese].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Perasaan orang memakai -ed: \"interested in\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "am",
+    "B": "interesting",
+    "C": "in",
+    "D": "Japanese"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S22",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: There] [B: is] many [C: students] in [D: the hall].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Many students\" jamak, jadi \"There are\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "There",
+    "B": "is",
+    "C": "students",
+    "D": "the hall"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S23",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "My friend [A: and] I [B: likes] to play [C: football] [D: on Sundays].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Subjek \"My friend and I\" jamak, jadi \"like\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "and",
+    "B": "likes",
+    "C": "football",
+    "D": "on Sundays"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S24",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "She [A: can] [B: to speak] three [C: languages] [D: fluently].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Setelah modal \"can\" kata kerja dasar tanpa \"to\": can speak.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "can",
+    "B": "to speak",
+    "C": "languages",
+    "D": "fluently"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S25",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The [A: children] [B: was] playing [C: in] the [D: park].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"The children\" jamak, jadi \"were playing\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "children",
+    "B": "was",
+    "C": "in",
+    "D": "park"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S26",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "We [A: have] [B: visited] Bali [C: last] [D: year].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Waktu lampau tertentu (last year) memakai simple past: \"We visited\". Present perfect tidak dipakai dengan \"last year\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "have",
+    "B": "visited",
+    "C": "last",
+    "D": "year"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S27",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "He [A: drinks] [B: a] [C: milk] [D: every morning].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Milk\" tidak bisa dihitung, jadi tanpa \"a\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "drinks",
+    "B": "a",
+    "C": "milk",
+    "D": "every morning"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S28",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: Each] of the [B: students] [C: have] a [D: laptop].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Each of ...\" tunggal, jadi \"has\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "Each",
+    "B": "students",
+    "C": "have",
+    "D": "laptop"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S29",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "This is [A: the] [B: most] [C: beautiful] park [D: than] in the city.\n\nBagian mana yang SALAH?",
+   "pembahasan": "Superlatif tidak memakai \"than\". Hapus \"than\": the most beautiful park in the city.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": {
+    "A": "the",
+    "B": "most",
+    "C": "beautiful",
+    "D": "than"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S30",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "I [A: did not] [B: went] to [C: class] [D: yesterday].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Setelah \"did not\" kata kerja dasar: go.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "did not",
+    "B": "went",
+    "C": "class",
+    "D": "yesterday"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S31",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "She [A: is] [B: good] [C: in] playing the [D: piano].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Ungkapan tetap: \"good at\", bukan \"good in\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "is",
+    "B": "good",
+    "C": "in",
+    "D": "piano"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S32",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "They [A: arrived] [B: to] the airport [C: two hours] [D: early].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Arrive at\" untuk tempat seperti bandara, bukan \"arrive to\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "arrived",
+    "B": "to",
+    "C": "two hours",
+    "D": "early"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S33",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: Water] [B: boil] at 100 degrees [C: Celsius] [D: at sea level].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Water\" tunggal, fakta umum: boils.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Water",
+    "B": "boil",
+    "C": "Celsius",
+    "D": "at sea level"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S34",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "My [A: mother] [B: cooks] [C: very] [D: good].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Menerangkan kata kerja \"cooks\" butuh kata keterangan: well, bukan good.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": {
+    "A": "mother",
+    "B": "cooks",
+    "C": "very",
+    "D": "good"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S35",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "He [A: has] [B: lived] here [C: since] five [D: years].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Lama waktu (five years) memakai \"for\", bukan \"since\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "has",
+    "B": "lived",
+    "C": "since",
+    "D": "years"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S36",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The [A: informations] on the website [B: is] [C: very] [D: useful].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Information\" tidak bisa dijamakkan: information.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "informations",
+    "B": "is",
+    "C": "very",
+    "D": "useful"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S37",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "She [A: asked] me [B: where] [C: was I] [D: going].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Pertanyaan tidak langsung memakai susunan kalimat biasa: where I was going.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "asked",
+    "B": "where",
+    "C": "was I",
+    "D": "going"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S38",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "We [A: need] [B: to buy] some [C: egg] for the [D: cake].\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Some\" + kata benda dapat dihitung jamak: eggs.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "need",
+    "B": "to buy",
+    "C": "egg",
+    "D": "cake"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S39",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "[A: Swimming], [B: running], and [C: to ride] a bike are [D: good exercises].\n\nBagian mana yang SALAH?",
+   "pembahasan": "Struktur paralel: swimming, running, and riding.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "Swimming",
+    "B": "running",
+    "C": "to ride",
+    "D": "good exercises"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-S40",
+   "exam_type": "toefl_itp",
+   "subtes": "structure",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The [A: man] [B: who] [C: live] next door [D: is] a doctor.\n\nBagian mana yang SALAH?",
+   "pembahasan": "\"Who\" merujuk \"the man\" (tunggal), jadi \"lives\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "man",
+    "B": "who",
+    "C": "live",
+    "D": "is"
+   },
+   "unit": "ITE-S2",
+   "tipe": "Written Expression"
+  },
+  {
+   "id": "ITE-R01",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the passage mainly about?",
+   "pembahasan": "Teks membahas makanan panda, kebiasaan makannya, dan upaya perlindungannya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The mountains of China",
+    "Different kinds of bears",
+    "How bamboo grows",
+    "The life and protection of the giant panda"
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R02",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, what do pandas mostly eat?",
+   "pembahasan": "\"Almost all of its food is bamboo.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Fish",
+    "Fruit",
+    "Bamboo",
+    "Meat"
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R03",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How much bamboo can an adult panda eat in one day?",
+   "pembahasan": "\"Between twelve and thirty-eight kilograms of bamboo every day.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Up to 14 kilograms",
+    "Between 12 and 38 kilograms",
+    "About 100 kilograms",
+    "Less than 5 kilograms"
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R04",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why do pandas eat for many hours a day?",
+   "pembahasan": "\"Bamboo is not very nutritious, so pandas must eat for up to fourteen hours a day.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Bamboo is not very nutritious.",
+    "They are always hungry.",
+    "Bamboo is hard to find.",
+    "They eat very slowly."
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R05",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"hold\" in paragraph 2 is closest in meaning to",
+   "pembahasan": "\"Hold bamboo stems\" = memegang/menggenggam batang bambu: grip.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "grow",
+    "cut",
+    "find",
+    "grip"
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R06",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What helps pandas hold bamboo?",
+   "pembahasan": "\"A special bone in their wrist that works like a thumb.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Their long teeth",
+    "Their strong tail",
+    "A special bone in their wrist",
+    "Their thick fur"
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R07",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why did the number of wild pandas fall?",
+   "pembahasan": "\"Because people cut down the forests where they lived.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "People hunted them for fur.",
+    "Forests where they lived were cut down.",
+    "There was too little rain.",
+    "Other bears attacked them."
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R08",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "About how many wild pandas are there today?",
+   "pembahasan": "\"Today, there are more than 1,800 wild pandas.\" 1.100 adalah jumlah pada 1980-an.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "More than 1,800",
+    "Fewer than 1,000",
+    "1,100",
+    "About 16,000"
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R09",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"they\" in paragraph 3 refers to",
+   "pembahasan": "\"The forests where they lived\" = hutan tempat panda tinggal.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "people",
+    "reserves",
+    "forests",
+    "pandas"
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R10",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the change in 2016 mean?",
+   "pembahasan": "\"Pandas are still at risk, but the danger is smaller than before.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Pandas are no longer at any risk.",
+    "Pandas have disappeared from the wild.",
+    "Pandas are still at risk, but less than before.",
+    "Pandas can now be hunted."
+   ],
+   "unit": "ITE-R1",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R11",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the passage mainly about?",
+   "pembahasan": "Teks menelusuri kopi dari Ethiopia, Yaman, Eropa, sampai hari ini.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "How to make coffee",
+    "The history of coffee",
+    "Coffee prices",
+    "Goats in Ethiopia"
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R12",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the story, what did Kaldi notice?",
+   "pembahasan": "\"His goats became very energetic after eating red berries\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "His goats became energetic after eating berries.",
+    "His goats would not eat the berries.",
+    "The berries made his goats sleepy.",
+    "The bush grew very quickly."
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R13",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The author says that the story of Kaldi",
+   "pembahasan": "\"The story may not be true, but coffee does come from Ethiopia.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "is definitely true",
+    "is about Brazil",
+    "was written in Yemen",
+    "may not be true"
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R14",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Where were people growing coffee by the fifteenth century?",
+   "pembahasan": "\"By the fifteenth century, people in Yemen were growing coffee\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "In Brazil",
+    "In London",
+    "In Yemen",
+    "In Vietnam"
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R15",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"popular\" in paragraph 2 is closest in meaning to",
+   "pembahasan": "Tempat yang \"popular\" = banyak disukai/didatangi orang.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "expensive",
+    "well-liked",
+    "quiet",
+    "new"
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R16",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which activity is NOT mentioned as happening in coffee houses?",
+   "pembahasan": "Teks menyebut bicara, musik, dan permainan. Membaca koran tidak disebut.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Reading newspapers",
+    "Listening to music",
+    "Playing games",
+    "Talking"
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R17",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "When did coffee arrive in Europe?",
+   "pembahasan": "\"In the seventeenth century, coffee arrived in Europe.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "In the fifteenth century",
+    "In the sixteenth century",
+    "In the nineteenth century",
+    "In the seventeenth century"
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R18",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why were London coffee houses called \"penny universities\"?",
+   "pembahasan": "Dengan harga secangkir kopi, orang bisa mendengar percakapan yang menarik.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "They taught university classes.",
+    "Students owned them.",
+    "People could hear interesting conversations for the price of a coffee.",
+    "Coffee was free."
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R19",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"suspicious\" in paragraph 3 is closest in meaning to",
+   "pembahasan": "Awalnya orang curiga pada minuman baru itu = not trusting.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "excited",
+    "not trusting",
+    "hungry",
+    "happy"
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R20",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which country produces the most coffee today?",
+   "pembahasan": "\"Brazil produces the most coffee in the world, followed by Vietnam.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Brazil",
+    "Vietnam",
+    "Yemen",
+    "Ethiopia"
+   ],
+   "unit": "ITE-R2",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R21",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the main idea of the passage?",
+   "pembahasan": "Teks membahas pentingnya tidur, akibat kurang tidur, dan tips tidur lebih baik.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Exams cause stress.",
+    "Teenagers sleep too much.",
+    "Coffee helps people stay awake.",
+    "Sleep is important, and there are ways to sleep better."
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R22",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How many hours of sleep do doctors recommend for adults?",
+   "pembahasan": "\"Adults sleep seven to nine hours\". Delapan sampai sepuluh untuk remaja.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Five to six",
+    "Eight to ten",
+    "Seven to nine",
+    "Ten to twelve"
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R23",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, what does the brain do during sleep?",
+   "pembahasan": "\"It sorts the information ... and stores important memories.\" Memperbaiki otot adalah tugas tubuh.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "It stops working.",
+    "It stores important memories.",
+    "It forgets everything.",
+    "It repairs muscles."
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R24",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why do students who sleep well often do better on exams?",
+   "pembahasan": "\"Students who sleep well before an exam often remember more\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "They remember more.",
+    "They study less.",
+    "They wake up earlier.",
+    "They drink more coffee."
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R25",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"lack\" in paragraph 3 is closest in meaning to",
+   "pembahasan": "\"A lack of sleep\" = kekurangan tidur, absence/shortage.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "time",
+    "amount",
+    "quality",
+    "absence"
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R26",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which problem is NOT mentioned as a result of too little sleep?",
+   "pembahasan": "Teks menyebut lelah, sulit fokus, kecelakaan, penyakit jantung. Berat badan turun tidak disebut.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Feeling tired",
+    "Trouble paying attention",
+    "Weight loss",
+    "Accidents"
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R27",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Too little sleep over a long period is linked to",
+   "pembahasan": "\"Linked to health problems such as heart disease.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "better memory",
+    "heart disease",
+    "stronger muscles",
+    "faster driving"
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R28",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which of the following do experts suggest?",
+   "pembahasan": "\"Going to bed at the same time every night\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Going to bed at the same time every night",
+    "Drinking coffee in the evening",
+    "Keeping the bedroom bright",
+    "Using a phone in bed"
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R29",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why should people turn off screens before bed?",
+   "pembahasan": "\"The light from screens can make it harder to fall asleep.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Screens are expensive.",
+    "It saves electricity.",
+    "Screens make noise.",
+    "The light can make it harder to fall asleep."
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R30",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"it\" in the last sentence refers to",
+   "pembahasan": "\"Make it harder to fall asleep\" = membuat tertidur lebih sulit; \"it\" menunjuk \"to fall asleep\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "the bedroom",
+    "the light",
+    "falling asleep",
+    "the phone"
+   ],
+   "unit": "ITE-R3",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R31",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the passage mainly about?",
+   "pembahasan": "Teks membahas sejarah, fungsi, bahan, dan keadaan Tembok Besar.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Tourism in China",
+    "The history and purpose of the Great Wall",
+    "The Ming emperors",
+    "Desert travel"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R32",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, the Great Wall is",
+   "pembahasan": "\"It is not a single wall but a series of walls\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "a series of walls",
+    "one single wall",
+    "less than 100 years old",
+    "made only of stone"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R33",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "When was most of the wall that visitors see today built?",
+   "pembahasan": "\"Most of the wall ... was built during the Ming dynasty\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "More than 2,000 years ago",
+    "In 1817",
+    "In the twentieth century",
+    "During the Ming dynasty"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R34",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What was the main purpose of the wall?",
+   "pembahasan": "\"To protect China from attacks by groups from the north.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "To mark a road",
+    "To keep animals inside",
+    "To protect China from attacks",
+    "To attract tourists"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R35",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How did soldiers send messages along the wall?",
+   "pembahasan": "\"They lit fires on the towers.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "By letters",
+    "By lighting fires",
+    "By ringing bells",
+    "By riding horses"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R36",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"enemies\" in paragraph 2 is closest in meaning to",
+   "pembahasan": "Musuh yang datang menyerang = attackers.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "attackers",
+    "friends",
+    "workers",
+    "visitors"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R37",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why were different materials used?",
+   "pembahasan": "\"Depending on what was available nearby.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Sand was stronger than stone.",
+    "The emperor liked variety.",
+    "Stone was too expensive everywhere.",
+    "Workers used what was available nearby."
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R38",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "In the desert, workers built the wall with",
+   "pembahasan": "\"In the desert, they used earth and sand.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "stone",
+    "wood",
+    "earth and sand",
+    "metal"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R39",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which group is mentioned as helping to build the wall?",
+   "pembahasan": "\"Millions of workers, including soldiers and farmers\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Teachers",
+    "Farmers",
+    "Tourists",
+    "Merchants"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R40",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why are some parts of the wall in poor condition?",
+   "pembahasan": "Paragraf terakhir menyebut angin, hujan, dan pengunjung yang membawa pulang bata.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Because of wind, rain, and visitors taking bricks",
+    "Because the wall was never finished",
+    "Because of earthquakes only",
+    "Because soldiers damaged it"
+   ],
+   "unit": "ITE-R4",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R41",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 41,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the passage mainly about?",
+   "pembahasan": "Teks menjelaskan manfaat menjadi relawan bagi masyarakat dan relawan itu sendiri.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Homeless people",
+    "How to find a paid job",
+    "Hospitals and schools",
+    "The benefits of volunteering"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R42",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 42,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, volunteering means",
+   "pembahasan": "\"Giving your time to help others without being paid.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "working for a high salary",
+    "studying at a university",
+    "helping others without being paid",
+    "traveling abroad"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R43",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 43,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which activity is mentioned as a type of volunteering?",
+   "pembahasan": "\"Some ... clean beaches and parks\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Selling clothes",
+    "Cleaning beaches",
+    "Driving taxis",
+    "Teaching online for money"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R44",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 44,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What have studies found about people who volunteer regularly?",
+   "pembahasan": "\"People who volunteer regularly often feel less stress\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "They often feel less stress.",
+    "They feel more stress.",
+    "They earn more money.",
+    "They sleep less."
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R45",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 45,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"regularly\" in paragraph 2 is closest in meaning to",
+   "pembahasan": "\"Regularly\" = rutin, sering dan berulang.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "alone",
+    "never",
+    "quickly",
+    "often and repeatedly"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R46",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 46,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why does the author mention a student who wants to become a teacher?",
+   "pembahasan": "Contoh itu menunjukkan relawan bisa mendapat pengalaman kerja.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "To complain about teachers",
+    "To describe a school problem",
+    "To show how volunteering can give career experience",
+    "To explain how teachers are paid"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R47",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 47,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which skills does the passage say volunteers learn?",
+   "pembahasan": "\"Volunteers also learn skills such as teamwork and communication\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Cooking and cleaning",
+    "Teamwork and communication",
+    "Driving and swimming",
+    "Math and science"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R48",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 48,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"which\" in paragraph 3 refers to",
+   "pembahasan": "\"Skills ..., which employers value\" = keterampilan yang dihargai pemberi kerja.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "skills such as teamwork and communication",
+    "employers",
+    "volunteers",
+    "friends"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R49",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 49,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What do experts suggest before choosing where to volunteer?",
+   "pembahasan": "\"Thinking about your interests and how much time you have.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Asking for a salary",
+    "Volunteering for ten hours a week",
+    "Choosing the closest place",
+    "Thinking about your interests and time"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  },
+  {
+   "id": "ITE-R50",
+   "exam_type": "toefl_itp",
+   "subtes": "reading",
+   "nomor": 50,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "It can be inferred that the author believes",
+   "pembahasan": "Kalimat terakhir: lebih baik dua jam tiap minggu daripada sepuluh jam lalu berhenti.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "volunteering is a waste of time",
+    "only students should volunteer",
+    "volunteering a little regularly is better than a lot for a short time",
+    "people should volunteer every day"
+   ],
+   "unit": "ITE-R5",
+   "tipe": "Reading Comprehension"
+  }
+ ],
+ "media": {
+  "units": {
+   "ITE-LA": {
+    "audio": "itp-easy1-listening-1.mp3"
+   },
+   "ITE-LB1": {
+    "audio": "itp-easy1-listening-2.mp3"
+   },
+   "ITE-LB2": {
+    "audio": "itp-easy1-listening-3.mp3"
+   },
+   "ITE-LC1": {
+    "audio": "itp-easy1-listening-4.mp3"
+   },
+   "ITE-LC2": {
+    "audio": "itp-easy1-listening-5.mp3"
+   },
+   "ITE-LC3": {
+    "audio": "itp-easy1-listening-6.mp3"
+   }
+  },
+  "questions": {}
+ }
+}
