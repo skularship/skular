@@ -309,3 +309,7 @@ Skala: **Hijau** = sistem jadi dan teruji; **Kuning** = sistem jadi, tergantung 
 | 6 | Dasbor per role simpel & informatif | Hijau | 3 tampilan + menu ikut tampilan + *Perlu diperbaiki hari ini* di tiap tampilan | Admin Product masih melihat halaman Operasional (pintasan menu) |
 | 7 | Economic moat dari data + perilaku | Kuning | Rumah Data (sekali isi, dipakai semua), Catat Hasil -> sinyal komunitas anonim, tracking pihak pertama | Moat baru terasa saat cukup mentee mencatat hasil (k >= 5 per angka) |
 | Uang | Duit mengikuti moat | Kuning | Monetisasi tetap jalan, tidak mengganggu langkah; Pro/Diamond muncul tepat di langkah yang butuh | Cek biaya: AI per langkah, riset malam, penyimpanan berkas Gratis; keputusan penyederhanaan produk dari data |
+
+## Serah terima Database Beasiswa (2026-12-11)
+
+Status Tugas 1/Tugas 2, bottleneck, sisa antrean, dan resep melanjutkan: `docs/database-beasiswa-handoff.md` (alat riset di `database/data/scholarships/tools/`).

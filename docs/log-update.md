@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.11 (2026-12-11)
+- [Insting Farhan] Serah terima Database Beasiswa: log `docs/database-beasiswa-handoff.md` (Tugas 1 dan 2, yang berhasil, bottleneck, sisa 176 baris + saran admin, resep lanjut, pengetahuan per sumber) dan alat riset di `database/data/scholarships/tools/` agar sesi berikutnya bisa melanjutkan
+  - Goal/Value: moat data
+  - Ukur dengan: sesi berikutnya bisa langsung lanjut batch tanpa riset ulang
+
 ## V2.30.10 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch J: data Danish Government Scholarship ikut mengisi baris S1 (beasiswa ini untuk mahasiswa full degree di semua jenjang). Tidak ada baris baru
   - Goal/Value: moat data

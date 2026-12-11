@@ -1,0 +1,121 @@
+10 | Beasiswa OSC Medcom.id | S1#17 | https://osc.medcom.id/beasiswa
+9 | Beasiswa UNHAN | S1#1 | https://penerimaan.idu.ac.id/
+9 | Beasiswa KSE | D4#5 | https://www.kse.or.id/
+8 | Beasiswa Meratus Lantern of Hope | S1#8 D3#260 D4#261 | https://bit.ly/BeasiswaMFM2026.
+6 | Beasiswa PBSB Santri Berprestasi | S1#15 S2#262 | https://pendaftaran-beasiswa.kemenag.go.id/pbsb/
+0 | Beasiswa DataPrint | D3#27 D4#28 S1#29 | https://www.beasiswadataprint.com
+0 | Beasiswa Sinergi DDTC STH Jentera | S1#30 | https://www.jentera.ac.id
+0 | Beasiswa Etos ID | S1#36 | https://greatedunesia.id/pengembangan-program/etos-id/
+0 | Beasiswa KJMU | S2#47 S3#48 | https://p4op.jakarta.go.id/kjmu
+0 | Beasiswa SDM Sawit (BPDPKS) | D3#50 D4#51 S1#52 | https://sdmperkebunan.bdpr.or.id
+0 | Beasiswa Riau Cerdas | D4#53 S1#54 S2#55 S3#56 | https://sobatkesra.riau.go.id/
+0 | Beasiswa Monbukagakusho | D3#57 D4#58 | https://www.id.emb-japan.go.jp/itpr_id/sch.html
+0 | Beasiswa Gojek Scholarship | S1#64 | https://www.gojek.com/blog/gojek/beasiswagojek
+0 | Beasiswa BPI Kemendikbud | S2#67 S3#68 | https://puslapdik.kemendikdasmen.go.id
+0 | Beasiswa Indonesia Maju | D4#69 S3#72 | https://beasiswa.kemendikbud.go.id
+0 | Beasiswa Pelindo Prestasi | S1#73 | https://linktr.ee/beasiswapelindoprestasi
+0 | Beasiswa Banyuwangi Cerdas | S1#74 | https://pendidikan.banyuwangikab.go.id
+0 | Beasiswa Paragon | D3#75 D4#76 | https://www.paragon-innovation.com
+0 | Beasiswa YBM BRI Bright Scholarship | D4#82 | https://brilianscholarship.id/
+0 | Beasiswa JAPFA untuk Anak Negeri | D3#87 D4#88 S1#89 | https://www.japfafoundation.org/
+0 | Beasiswa Grab Kuliah | D4#91 | https://www.benihbaik.com/beasiswa-grab
+0 | Beasiswa Prima Bankaltimtara | D3#93 D4#94 S1#95 | https://www.bankaltimtara.co.id/beasiswa/
+0 | Beasiswa AMgala | SMA#98 S1#99 | https://www.instagram.com/amgalavision
+0 | Beasiswa Sampoerna Foundation | S1#100 | https://www.sampoernafoundation.org
+0 | Beasiswa Bakti Nusa Dompet Dhuafa | S1#103 | https://www.baktinusa.id/
+0 | Indonesia Next Telkomsel | D3#104 D4#105 S1#106 S2#107 | https://www.telkomsel.com
+0 | Beasiswa Sinarmas ITSB | D3#108 D4#109 S1#110 | https://itsb.ac.id
+0 | Beasiswa MNC University | S1#111 | https://mncu.ac.id
+0 | BSI Scholarship | SMA#114(archived) D3#115(archived) D4#116(archived) S1#117(archived) | https://www.bsischolarship.id
+0 | Beasiswa untuk Negeri | S1#118 | https://bit.ly/BeasiswaUntukNegeri2026
+0 | Tiebymin Academy | SMA#119 D4#120 S1#121 | https://www.instagram.com/tiebyminacademy
+0 | Beasiswa FifGroup Young Leaders | S1#122 | https://fifgroup.co.id/bangun-karier-bersama-fifgroup-bergabunglah-di-program-young-leader-2024
+0 | Maudy Ayunda Foundation | S1#123 | https://bit.ly/MAFcohort4
+0 | SUPI - ISIF | S1#124 | https://isif.co.id/index.php/pendaftaran
+0 | Beasiswa Pembangunan Jaya | D4#125 | https://kemahasiswaan.ipb.ac.id/pembukaan-beasiswa-pembangunan-jaya
+0 | DEAKIN - LANCASTER UNIERSITY INDONESIA | S1#127 | https://dli.ac.id/admission/2026-scholarships
+0 | Beasiswa Aperti BUMN | D3#128 S1#129 | 
+0 | Beasiswa LPDP (Beasiswa Indonesia Bangkit) | D4#130(archived) | https://beasiswa.kemenag.go.id
+0 | Beasiswa Bayan Peduli | D4#136 S1#137 | https://bayanpeduli.bayan.com
+0 | Beasiswa Bestari | D3#138 D4#139 S1#140 S2#276 S3#277 | https://mediacenter.riau.go.id/arsip/96462
+0 | Beasiswa NamaFund | D4#141 S1#142 S2#143 S3#144 | https://namafoundation.org
+0 | Beasiswa Etos | S1#145 | https://etos-id.net
+0 | Beasiswa PPA | D3#152 D4#153 S1#154 | https://www.beasiswapascasarjana.com
+0 | Beasiswa Bantuan Belajar Mahasiswa | D3#155 D4#156 S1#157 | 
+0 | Beasiswa Bank BNI Reguler | D4#158 S1#159 | 
+0 | Beasiswa BSI Maslahat | D3#161 D4#162 S1#163 | https://www.bsischolarship.id
+0 | Beasiswa MPM Berbagi | D3#164 D4#165 S1#166 S2#167 | 
+0 | Beasiswa Cargil Global Scholarship | S1#168 | 
+0 | Beasiswa Supersemar | D3#169 S1#170 | 
+0 | Beasiswa XL Future Leader | D4#171 S1#172 | 
+0 | Beasiswa Mandala Finance | S1#173 | 
+0 | Beasiswa Bukalapak | S1#174 | 
+0 | Beasiswa Orbit Ainun Habibie | D4#176 | https://beasiswaorbitainunhabibie.com
+0 | Beasiswa BAZNAS | SMA#193 | 
+0 | PMDSU | S2#204 S3#206 | https://pmdsu.kemdiktisaintek.go.id/v2
+0 | BSI Scholarship Inspirasi | S1#209 | https://bsischolarship.id
+0 | BSI Scholarship Berdampak | S1#210 | https://bsischolarship.id
+0 | BSI Scholarship Afirmasi | D3#211 S1#212 | https://bsischolarship.id
+0 | BSI Scholarship Talenta | D4#213(archived) S1#214 | https://bsischolarship.id
+0 | Beasiswa Yayasan Salim | S1#216 | 
+0 | Beasiswa PT Adaro Indonesia | D4#218 | 
+0 | Beasiswa Charoen Pokphand Foundation | S1#219 | 
+0 | Gratispol Kaltim | D3#222 D4#223 S1#224 S2#225 S3#226 | https://pendidikan.gratispol.kaltimprov.go.id/
+0 | Beasiswa Talenta Indonesia | D4#228 | 
+0 | Beasiswa Penerbit Erlangga | S1#231 | 
+0 | BeZakat (Beasiswa Zakat Indonesia) | S1#237 | https://pendaftaran-beasiswa.kemenag.go.id/login
+0 | Beasiswa Doktoral Dosen Vokasi | S3#239 | https://kemdiktisaintek.go.id/announcement/article/pendaftaranbeasiswa-doktoral-dosen-vokasi-tahun-2026
+0 | Beasiswa Pra-Doktoral Dalam Negeri | S3#240 | https://kemdiktisaintek.go.id/announcement/article/tawaran-pendaftaran-beasiswa-pendidikan-pra-doktoral-dalam-negeri-bagi-dosen-perguruan-tinggi-daerah-afirmasi
+0 | Beasiswa Generasi Berkah | D4#243 S1#244 | https://www.megasyariah.co.id/id/artikel/berita/pengumuman/beasiswa-generasi-berkah-2026
+0 | BPDDI (Beasiswa Program Doktor untuk Dosen Indonesia) | S3#247 | https://beasiswa.kemdiktisaintek.go.id/
+0 | Satu Keluarga Satu Sarjana Bali | S1#248 D4#249 | 
+0 | Beasiswa Pemprov Kepri | D3#251 D4#252 S1#253 S2#254 | https://beasiswa.kepriprov.go.id
+0 | Beasiswa Kalla | D3#255 D4#256 S1#257 | https://form.yayasanhadjikalla.or.id/
+0 | Thiess Undergraduate Scholarship Indonesia | S1#274 | http://suppliers.thiess.co.id/eng/careers/graduates
+0 | Beasiswa Berkelanjutan bagi Pemuda DIY (regional) | S1#275 | https://dikpora.jogjaprov.go.id/web/berita/read/PENDAFTARAN-BEASISWA-BERKELANJUTAN-BAGI-PEMUDA-DAERAH-ISTIMEWA-YOGYAKARTA-TAHUN-2024-TAHAP-II
+0 | MOE Taiwan Scholarship | S1#291 | https://taiwanscholarship.moe.gov.tw
+0 | VLIR-UOS ICP Connect | S1#295 | https://www.vliruos.be/get-funded/calls/icp-connect-2027-2028
+0 | GREAT Scholarships 2027 | S2#299 | https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships
+0 | Rotary Peace Fellowship | S2#300 | https://my.rotary.org/en/peace-fellowship-application
+0 | DAAD EPOS (kursus pascasarjana terkait pembangunan) | S3#312 | https://www.daad.de/epos
+0 | Danish Government Scholarship | S1#313 | https://studyindenmark.dk
+0 | Italian Government Scholarships (MAECI) | S2#319 S3#320 | https://studyinitaly.esteri.it/ListaBandi
+0 | UNESCO/China Great Wall Fellowship | S2#321 S3#322 | https://www.unesco.org
+0 | Study in Saudi Arabia | S2#323 S3#324 | https://studyinsaudi.sa/en
+0 | Romanian Government Scholarships (Kemlu Rumania) | S1#326 S2#327 S3#328 | https://www.mae.ro
+0 | Heydar Aliyev International Education Grant | S1#329 S2#330 S3#331 | https://portal.edu.az
+0 | Brunei Darussalam Government Scholarship (BDGS) | D3#332 S1#333 S2#334 | https://www.mfa.gov.bn
+0 | World in Serbia (Pemerintah Serbia) | S1#339 S2#340 S3#341 | https://prosveta.gov.rs
+0 | EGYAID (Pemerintah Mesir, di luar Al-Azhar) | S1#344 S2#345 S3#346 | https://admission.study-in-egypt.gov.eg
+0 | Government of Ireland International Education Scholarship (GOI-IES) | S2#347 S3#348 | https://hea.ie
+0 | Kazakhstan Government Scholarship for Foreigners | S1#349 S2#350 S3#351 | https://studyin.kz
+0 | Australian Government Research Training Program (RTP) | S3#352 S2#353 | https://www.education.gov.au/research-training-program
+0 | KOICA Scholarship Program (S2 dan S3, Korea Selatan) | S2#356 S3#357 | https://www.koica.go.kr/sites/ciat/index.do
+0 | Government Scholarships of the Slovak Republic (beasiswa pemerintah Slovakia) | S1#369 S2#370 S3#371 | https://www.vladnestipendia.sk/en/
+0 | Beasiswa Cendekia BAZNAS Luar Negeri - AIU Malaysia | S1#373 | https://baznas.go.id/program/pendidikan-dakwah
+0 | Beasiswa Cendekia BAZNAS Luar Negeri - Timur Tengah | S2#375 | https://baznas.go.id/program/pendidikan-dakwah
+0 | Beasiswa Filantropi Islam BAZNAS | S2#378(draft) S3#379(draft) | https://baznas.go.id/program/pendidikan-dakwah
+0 | Beasiswa Kaderisasi Seribu Ulama BAZNAS-MUI | S3#380(draft) | https://baznas.go.id/program/pendidikan-dakwah
+0 | eTahfizh (Ekselensia Tahfizh School) | SMA#383(draft) | https://beta.etahfizh.org/
+0 | Beasiswa Kampus Bisnis Umar Usman (KBUU) | S1#384(draft) | https://kampusumarusman.com/
+0 | Beasiswa STIM Budi Bakti | D3#385(draft) S1#386(draft) | https://stimbudibakti.ac.id/
+0 | Beasiswa Mentari LAZISMU | SMA#387(draft) | https://lazismu.org/
+0 | Beasiswa Sang Surya LAZISMU | S1#388(draft) | https://lazismu.org/
+0 | Beasiswa Kader Muhammadiyah | S1#392(draft) S2#393(draft) | https://scholarship.muhammadiyah.or.id/
+0 | Beasiswa Unggulan YHC - Politeknik Hasnur | D4#394(draft) | https://pmb.polihasnur.ac.id
+0 | Beasiswa Unggulan YHC - GIBS (Global Islamic Boarding School) | SMA#395(draft) | https://web.daftar.gibs.sch.id/
+0 | Beasiswa Mahasiswa Rumah Inisiatif IZI | S1#396(draft) | https://izi.or.id/
+0 | SMK TI BAZMA Islamic Boarding School (Sekolah Gratis) | SMK#397(draft) | https://smktibazma.sch.id/
+0 | SMK Siap Kerja (SSK) BAMUIS BNI | SMK#400(draft) | https://bamuisbni.or.id/
+0 | PT Siap Berprofesi (PSB) BAMUIS BNI | S1#401(draft) | https://bamuisbni.or.id/
+0 | BISA Project (Salam Setara x Kitabisa) | SMA#402(draft) | https://www.instagram.com/bisaproject_id/
+0 | Beasiswa Universitas Paramadina | S1#403(draft) S2#404(draft) | https://www.paramadina.ac.id
+0 | Beasiswa Adzkia Islamic School (DT Peduli) | SMA#406(draft) | https://dtpeduli.org/
+0 | Bantuan Bea Studi (BBEST) LAZ RYDHA | SMA#407(draft) S1#408(draft) | https://www.lazrydha.org/
+0 | Beasiswa The Best Excellent (Mizan Amanah) | SMA#409(draft) S1#410(draft) | https://mizanamanah.org/
+0 | Beasiswa Universitas Hoshizora | S1#412(draft) | https://hoshizora.org/
+0 | Beasiswa YAPI IPB | S1#413(draft) | https://www.instagram.com/yapiipb.id/
+0 | Beasiswa Langkah Juara (Inovasi Negeri) | SMA#414(draft) S1#415(draft) | https://beasiswainovasinegeri.org/
+0 | Pena Bangsa YDSF | SMA#416(draft) | https://ydsf.org/page/program-penabangsa
+0 | Beasiswa France Excellence | S1#420(draft) | https://www.ifi-id.com/beasiswa/#/
+0 | Beasiswa Sejour Scientifique de Haut Niveau (SSHN) | S3#425 | https://www.ifi-id.com/beasiswa-sshn/#/
