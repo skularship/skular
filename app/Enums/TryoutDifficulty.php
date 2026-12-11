@@ -39,9 +39,9 @@ enum TryoutDifficulty: string implements HasLabel
     public function description(): string
     {
         return match ($this) {
-            self::Easy => 'Pemanasan. Format asli, soal lebih ramah, jadi skornya biasanya lebih tinggi dari ujian asli.',
+            self::Easy => 'Pemanasan. Format asli, soal lebih ramah. Skor disetarakan sementara ke Medium (perkiraan tim, belum dari data mentee).',
             self::Medium => 'Setara ujian asli rata-rata.',
-            self::Pro => 'Lebih sulit dari rata-rata ujian asli. Buat yang ngejar skor tinggi.',
+            self::Pro => 'Lebih sulit dari rata-rata ujian asli. Buat yang ngejar skor tinggi. Skor disetarakan sementara ke Medium.',
             self::Max => 'Level tersulit, ikut paket Max.',
         };
     }

@@ -21,6 +21,18 @@ return [
         'max_open' => (bool) env('TRYOUT_MAX_OPEN', false),
     ],
 
+    // Equating SEMENTARA antar tingkat (revisi 2026-12-11, Farhan: "kerjakan semua"). Paket Easy lebih mudah dan paket
+    // Pro lebih sulit dari Medium (Set 1), jadi jumlah benar yang sama tidak setara. Sebelum tabel skor dibaca, jumlah
+    // benar subtes objektif digeser sebesar `raw_shift` x jumlah soal (dibulatkan, dibatasi 0..jumlah soal): Easy
+    // dikurangi, Pro/Max ditambah. Raw score yang dilihat mentee tetap jumlah benar asli; hanya band/skor yang
+    // disetarakan. Angka ini PERKIRAAN tim tanpa data uji (belum ada attempt nyata per tingkat): ganti setelah minimal
+    // 30 mentee mengerjakan Medium dan tingkat lain (bandingkan persen benar rata-rata). Writing/Speaking tidak digeser
+    // karena dinilai dengan rubrik yang sama di semua tingkat. Mati = skor per tingkat dibaca langsung dari tabel.
+    'equating' => [
+        'enabled' => (bool) env('TRYOUT_EQUATING', true),
+        'raw_shift' => ['easy' => -0.12, 'medium' => 0.0, 'pro' => 0.08, 'max' => 0.08],
+    ],
+
     // D2: admins choose the number of options freely; A to D is ideal.
     'options' => ['recommended' => 4, 'min' => 2],
 

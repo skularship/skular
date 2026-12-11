@@ -129,7 +129,7 @@ In the end, homework should help students learn, not simply fill their evenings.
 SPEC = {
     'file': 'ielts-easy1.json', 'code': 'IELTS-EASY1', 'prefix': 'IEE', 'media_prefix': 'ielts-easy1', 'salt': 2, 'difficulty': 'easy', 'ordering': 10,
     'slug': 'ielts-academic-easy-1', 'title': 'IELTS Academic · Easy 1',
-    'description': 'Pemanasan IELTS Academic: format lengkap 4 skill dengan teks lebih pendek dan jawaban lebih tersurat. Skor estimasi biasanya lebih tinggi dari ujian asli.',
+    'description': 'Pemanasan IELTS Academic: format lengkap 4 skill dengan teks lebih pendek dan jawaban lebih tersurat. Skor estimasi disetarakan sementara ke tingkat Medium.',
     'listening': [
         {'title': 'Part 1 · Lakeside Sports Centre', 'context': 'Percakapan telepon tentang kelas renang.', 'transcript': L1, 'questions': [
             ('gap', 'Class: ________ (ONE WORD)', 'beginners', ['beginner', "beginners'"], 1, 'Sarah memilih "the beginners\' class" karena belum bisa berenang. Improvers adalah pilihan lain yang tidak diambil.'),

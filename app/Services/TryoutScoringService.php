@@ -6,6 +6,7 @@ use App\Contracts\TryoutScoringServiceInterface;
 use App\Contracts\TryoutScoringStrategyInterface;
 use App\Data\TryoutAssessmentData;
 use App\Enums\AiFeedbackStatus;
+use App\Enums\TryoutDifficulty;
 use App\Enums\TryoutExamType;
 use App\Enums\TryoutSectionStatus;
 use App\Enums\TryoutSkill;
@@ -30,7 +31,8 @@ class TryoutScoringService implements TryoutScoringServiceInterface
     /**
      * Score a closed Listening/Reading subtest.
      *
-     * Unanswered questions (no row, or no response) count as wrong.
+     * Unanswered questions (no row, or no response) count as wrong. The stored raw score is the real number of
+     * correct answers; the band is read from the tier-equated raw score (equatedRaw()).
      */
     public function scoreObjective(TryoutAttemptSection $attempt_section): void
     {
@@ -38,11 +40,12 @@ class TryoutScoringService implements TryoutScoringServiceInterface
         $exam_type = $section->tryout->exam_type;
         $raw = $attempt_section->answers()->where('is_correct', true)->count();
         $max = $section->question_count;
+        $equated = $this->equatedRaw($raw, $max, $section->tryout->difficulty ?? TryoutDifficulty::Medium);
 
         $attempt_section->forceFill([
             'raw_score' => $raw,
             'max_score' => $max,
-            'band' => $this->bandFromRaw($attempt_section->skill, $raw, $max, $exam_type),
+            'band' => $this->bandFromRaw($attempt_section->skill, $equated, $max, $exam_type),
             'final_level' => $attempt_section->current_level ?? $section->start_level,
             'status' => TryoutSectionStatus::Scored,
         ])->save();
@@ -89,6 +92,23 @@ class TryoutScoringService implements TryoutScoringServiceInterface
                 'status' => TryoutSectionStatus::Scored,
             ])->save();
         }
+    }
+
+    /**
+     * Medium-equivalent raw score of a tier package (provisional equating, config tryout.equating).
+     *
+     * Easy packages lose and Pro/Max packages gain raw_shift x question count, rounded and kept within 0..max, so
+     * the same band means roughly the same ability on every tier. Medium (Set 1) and a disabled setting are unchanged.
+     */
+    public function equatedRaw(int $raw, int $max, TryoutDifficulty $difficulty): int
+    {
+        if (! config('tryout.equating.enabled', true) || $max <= 0) {
+            return $raw;
+        }
+
+        $shift = (float) config("tryout.equating.raw_shift.{$difficulty->value}", 0.0);
+
+        return max(0, min($max, $raw + (int) round($shift * $max)));
     }
 
     /**

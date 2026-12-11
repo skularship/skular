@@ -2,6 +2,7 @@
 
 namespace App\Contracts;
 
+use App\Enums\TryoutDifficulty;
 use App\Enums\TryoutExamType;
 use App\Enums\TryoutSkill;
 use App\Models\TryoutAttempt;
@@ -21,6 +22,11 @@ interface TryoutScoringServiceInterface
      * Set the Writing/Speaking band once every AI assessment is complete.
      */
     public function scoreProductive(TryoutAttemptSection $attempt_section): void;
+
+    /**
+     * Medium-equivalent raw score of a tier package (provisional equating, config tryout.equating).
+     */
+    public function equatedRaw(int $raw, int $max, TryoutDifficulty $difficulty): int;
 
     /**
      * Band of an objective subtest from its raw score.
