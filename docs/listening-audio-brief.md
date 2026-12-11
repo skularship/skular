@@ -1,7 +1,26 @@
-# Brief audio Listening Try Out (untuk Gemini)
+# Brief audio Listening Try Out (untuk Antigravity + Gemini TTS)
 
 > File ini dibuat otomatis oleh `database/data/tryout/tools/export_audio_brief.py`. Jangan edit bagian naskah
 > secara manual; ubah naskah di skrip builder (`build_*.py`), jalankan builder, lalu jalankan skrip ini lagi.
+
+## 0. Konteks untuk agent audio
+
+- **Proyek:** Skular (Laravel), fitur Try Out. Set soal ada di `database/data/tryout/*.json`, dibangun skrip
+  `database/data/tryout/tools/build_*.py`. Audio Listening disimpan di `database/data/tryout/media/`.
+- **Tingkat paket (keputusan 2026-12-11):** tiap ujian punya Easy, Medium (Set 1 lama), Pro, dan Max (dikunci,
+  "Segera hadir"). Paket Easy/Pro baru **sengaja tidak memakai suara sintetis**: audionya dibuat di sini dengan
+  Gemini TTS.
+- **Selama ada file berstatus BELUM ADA, paket itu tetap draf** (tidak tampil ke mentee). Begitu semua file paketnya
+  ada dan `php artisan tryout:sync-sets` jalan di server, paket otomatis terbit. Jadi file yang hilang tidak merusak
+  apa pun, hanya menunda paketnya.
+- **Jangan mengubah** naskah, kunci jawaban, atau file JSON selain angka `duration` lewat `sync_audio.py`.
+- **Tugasmu:** buat semua file berstatus **BELUM ADA** di tabel no. 4 (urutkan per paket supaya satu paket cepat
+  lengkap), cek kualitas (no. 5), jalankan `sync_audio.py`, lalu commit ke branch `staging` (bukan `main`).
+- **Tempo per tingkat:** Easy lebih pelan dan jelas (sekitar 130 kata/menit, jeda antar giliran 0,8 detik), Medium
+  natural (sekitar 150), Pro natural cepat seperti ujian asli (sekitar 165, jeda pendek, koreksi diri terdengar
+  spontan). Tingkat tiap file tertulis di tabel no. 4 dan di atas setiap naskah.
+- **Prioritas 2 (opsional):** file Medium berstatus Ada masih suara sintetis (espeak). Setelah semua BELUM ADA
+  selesai, file itu boleh ditimpa rekaman Gemini dengan nama yang sama.
 
 ## 1. Alur singkat (5 langkah)
 
@@ -12,8 +31,9 @@
 4. Jalankan `python3 database/data/tryout/tools/sync_audio.py` (butuh ffmpeg) untuk konversi wav dan memperbarui durasi
    di file set. Bila Gemini tidak bisa menjalankan ffmpeg: unggah mp3 saja dan ubah angka `duration` (detik) di
    `database/data/tryout/{set}.json` bagian `media.units.{KODE}`.
-5. Commit + push ke `main` (pesan: `feat(tryout): rekaman Listening {set} part {n}`), lalu di server jalankan
-   `php artisan db:seed --class=TryoutSetSeeder`. File yang berubah otomatis disalin ulang; jawaban mentee aman.
+5. Commit + push ke `staging` (pesan: `feat(tryout): rekaman Listening {set} part {n}`; jangan push ke `main`),
+   lalu di server jalankan `php artisan tryout:sync-sets`. File yang berubah otomatis disalin ulang, paket draf yang
+   audionya sudah lengkap otomatis terbit, dan jawaban mentee aman.
 
 ## 2. Master prompt (tempel ke Gemini, bahasa Inggris)
 
@@ -32,8 +52,9 @@ STRICT RULES
    six"). Prices, times and dates are read naturally ("ninety-five pounds", "half past eight").
 5. Self-corrections and distractors ("the twelfth... Oh, sorry... the ninth") must sound natural and clearly audible:
    they are part of the test.
-6. Pace: natural conversational speed (about 150 words per minute), slightly slower for the NARRATOR. Natural
-   intonation, light hesitation is fine, no exaggerated acting.
+6. Pace: follow the LEVEL given with the script. Easy: slow and very clear (about 130 words per minute). Medium:
+   natural conversational speed (about 150). Pro: natural, slightly fast like the real exam (about 165). The
+   NARRATOR is always a little slower. Natural intonation, light hesitation is fine, no exaggerated acting.
 7. Pauses: about 0.5 s between turns of different speakers, 1.5 s after each NARRATOR line, 2 s after
    "Number N." in choose-a-response items. Do NOT insert long reading-time silences: the website shows the questions
    before the audio starts.
@@ -61,10 +82,21 @@ Aksen: British English (mix in one Australian voice where a second speaker of th
 
 | Tag | Karakter | Suara Gemini dipilih |
 |---|---|---|
-| NARRATOR | Calm, neutral British male, slow and formal (like an exam announcer). | `Charon` |
-| MAN | Adult British male, friendly, natural conversational pace. | `Orus` |
-| WOMAN | Adult British female, warm and clear (receptionist / coordinator / student). | `Aoede` |
+| NARRATOR | Calm, neutral British male, slow and formal (like an exam announcer). | _isi_ |
+| MAN | Adult British male, friendly, natural conversational pace. | _isi_ |
+| WOMAN | Adult British female, warm and clear (receptionist / coordinator / student). | _isi_ |
 | MAN2 | Second male voice, Australian accent. | _isi_ |
+
+### TOEFL
+
+Aksen: North American English, natural campus tone.
+
+| Tag | Karakter | Suara Gemini dipilih |
+|---|---|---|
+| NARRATOR | Neutral American male, clear instruction voice. | _isi_ |
+| MAN | American male: student in conversations, professor in academic talks (calm lecturing tone). | _isi_ |
+| WOMAN | American female: advisor / announcer / student, friendly and clear. | _isi_ |
+| MAN2 | Second American male voice. | _isi_ |
 
 ### TOEFL_ITP
 
@@ -77,35 +109,40 @@ Aksen: North American English, classic TOEFL ITP style: clear, slightly slower t
 | WOMAN | American female: student, professor, or tutor; friendly and clear. | _isi_ |
 | MAN2 | Second American male voice. | _isi_ |
 
-### TOEFL
-
-Aksen: North American English, natural campus tone.
-
-| Tag | Karakter | Suara Gemini dipilih |
-|---|---|---|
-| NARRATOR | Neutral American male, clear instruction voice. | `Iapetus` |
-| MAN | American male: student in conversations, professor in academic talks (calm lecturing tone). | `Puck` |
-| WOMAN | American female: advisor / announcer / student, friendly and clear. | `Kore` |
-| MAN2 | Second American male voice. | _isi_ |
-
 ## 4. Daftar file
 
-| File | Set | Bagian | Durasi sintetis sekarang |
-|---|---|---|---|
-| `ielts1-listening-1.mp3` | IELTS Academic · Set 1 (Full Test) | Part 1 · Riverside Community Centre | 141 detik |
-| `ielts1-listening-2.mp3` | IELTS Academic · Set 1 (Full Test) | Part 2 · Ashford Wildlife Park | 104 detik |
-| `ielts1-listening-3.mp3` | IELTS Academic · Set 1 (Full Test) | Part 3 · Project on urban gardens | 120 detik |
-| `ielts1-listening-4.mp3` | IELTS Academic · Set 1 (Full Test) | Part 4 · Lecture: the history of salt | 112 detik |
-| `itp1-listening-1.mp3` | TOEFL ITP · Set 1 (Full Test) | Part A · Short conversations (1-30) | 326 detik |
-| `itp1-listening-2.mp3` | TOEFL ITP · Set 1 (Full Test) | Part B · Conversation 1 (31-34) | 90 detik |
-| `itp1-listening-3.mp3` | TOEFL ITP · Set 1 (Full Test) | Part B · Conversation 2 (35-38) | 80 detik |
-| `itp1-listening-4.mp3` | TOEFL ITP · Set 1 (Full Test) | Part C · Talk 1 (39-42) | 93 detik |
-| `itp1-listening-5.mp3` | TOEFL ITP · Set 1 (Full Test) | Part C · Talk 2 (43-46) | 76 detik |
-| `itp1-listening-6.mp3` | TOEFL ITP · Set 1 (Full Test) | Part C · Talk 3 (47-50) | 83 detik |
-| `toefl1-listening-1.mp3` | TOEFL iBT (format 2026) · Set 1 | Listen and Choose a Response | 32 detik |
-| `toefl1-listening-2.mp3` | TOEFL iBT (format 2026) · Set 1 | Listen to a Conversation | 55 detik |
-| `toefl1-listening-3.mp3` | TOEFL iBT (format 2026) · Set 1 | Listen to an Announcement | 27 detik |
-| `toefl1-listening-4.mp3` | TOEFL iBT (format 2026) · Set 1 | Listen to an Academic Talk | 61 detik |
+| Status | File | Set | Tingkat | Bagian | Durasi |
+|---|---|---|---|---|---|
+| **BELUM ADA** | `ielts-easy1-listening-1.mp3` | IELTS Academic · Easy 1 | Easy | Part 1 · Lakeside Sports Centre | - |
+| **BELUM ADA** | `ielts-easy1-listening-2.mp3` | IELTS Academic · Easy 1 | Easy | Part 2 · Hartley Town Museum | - |
+| **BELUM ADA** | `ielts-easy1-listening-3.mp3` | IELTS Academic · Easy 1 | Easy | Part 3 · Presentation on recycling | - |
+| **BELUM ADA** | `ielts-easy1-listening-4.mp3` | IELTS Academic · Easy 1 | Easy | Part 4 · Lecture: the history of the bicycle | - |
+| **BELUM ADA** | `ielts-pro1-listening-1.mp3` | IELTS Academic · Pro 1 | Pro | Part 1 · Keystone Lettings | - |
+| **BELUM ADA** | `ielts-pro1-listening-2.mp3` | IELTS Academic · Pro 1 | Pro | Part 2 · Brookfield Community Energy | - |
+| **BELUM ADA** | `ielts-pro1-listening-3.mp3` | IELTS Academic · Pro 1 | Pro | Part 3 · Microplastics research project | - |
+| **BELUM ADA** | `ielts-pro1-listening-4.mp3` | IELTS Academic · Pro 1 | Pro | Part 4 · Lecture: urban soundscapes | - |
+| Ada | `ielts1-listening-1.mp3` | IELTS Academic · Set 1 (Full Test) | Medium | Part 1 · Riverside Community Centre | 126 detik |
+| Ada | `ielts1-listening-2.mp3` | IELTS Academic · Set 1 (Full Test) | Medium | Part 2 · Ashford Wildlife Park | 106 detik |
+| Ada | `ielts1-listening-3.mp3` | IELTS Academic · Set 1 (Full Test) | Medium | Part 3 · Project on urban gardens | 114 detik |
+| Ada | `ielts1-listening-4.mp3` | IELTS Academic · Set 1 (Full Test) | Medium | Part 4 · Lecture: the history of salt | 119 detik |
+| **BELUM ADA** | `toefl-easy1-listening-1.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen and Choose a Response | - |
+| **BELUM ADA** | `toefl-easy1-listening-2.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to a Conversation | - |
+| **BELUM ADA** | `toefl-easy1-listening-3.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to an Announcement | - |
+| **BELUM ADA** | `toefl-easy1-listening-4.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to an Academic Talk | - |
+| Ada | `itp1-listening-1.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part A · Short conversations (1-30) | 405 detik |
+| Ada | `itp1-listening-2.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part B · Conversation 1 (31-34) | 152 detik |
+| Ada | `itp1-listening-3.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part B · Conversation 2 (35-38) | 131 detik |
+| Ada | `itp1-listening-4.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part C · Talk 1 (39-42) | 83 detik |
+| Ada | `itp1-listening-5.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part C · Talk 2 (43-46) | 78 detik |
+| Ada | `itp1-listening-6.mp3` | TOEFL ITP · Set 1 (Full Test) | Medium | Part C · Talk 3 (47-50) | 86 detik |
+| **BELUM ADA** | `toefl-pro1-listening-1.mp3` | TOEFL iBT (format 2026) · Pro 1 | Pro | Listen and Choose a Response | - |
+| **BELUM ADA** | `toefl-pro1-listening-2.mp3` | TOEFL iBT (format 2026) · Pro 1 | Pro | Listen to a Conversation | - |
+| **BELUM ADA** | `toefl-pro1-listening-3.mp3` | TOEFL iBT (format 2026) · Pro 1 | Pro | Listen to an Announcement | - |
+| **BELUM ADA** | `toefl-pro1-listening-4.mp3` | TOEFL iBT (format 2026) · Pro 1 | Pro | Listen to an Academic Talk | - |
+| Ada | `toefl1-listening-1.mp3` | TOEFL iBT (format 2026) · Set 1 | Medium | Listen and Choose a Response | 51 detik |
+| Ada | `toefl1-listening-2.mp3` | TOEFL iBT (format 2026) · Set 1 | Medium | Listen to a Conversation | 50 detik |
+| Ada | `toefl1-listening-3.mp3` | TOEFL iBT (format 2026) · Set 1 | Medium | Listen to an Announcement | 26 detik |
+| Ada | `toefl1-listening-4.mp3` | TOEFL iBT (format 2026) · Set 1 | Medium | Listen to an Academic Talk | 59 detik |
 
 ## 5. Cek kualitas sebelum push (wajib)
 
@@ -119,10 +156,333 @@ Aksen: North American English, natural campus tone.
 
 ## 6. Naskah per file
 
+### `ielts-easy1-listening-1.mp3`
+
+- Set: IELTS Academic · Easy 1 (`ielts-easy1.json`), unit `IEE-L1`: Part 1 · Lakeside Sports Centre
+- Speaker: MAN, NARRATOR, WOMAN (casting IELTS)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part 1. You will hear a woman phoning a sports centre to join a swimming class. First, you have some time to look at questions 1 to 10. Now listen carefully and answer questions 1 to 10.
+MAN: Good afternoon, Lakeside Sports Centre. How can I help?
+WOMAN: Hello. I'd like to join a swimming class for adults, please.
+MAN: Of course. We have a beginners' class and an improvers' class. Which one would you like?
+WOMAN: The beginners' class, please. I can't really swim yet.
+MAN: No problem. Can I have your name?
+WOMAN: Yes, it's Sarah Penfold.
+MAN: Could you spell your surname for me?
+WOMAN: P, E, N, F, O, L, D.
+MAN: Thank you. And how old are you, Sarah?
+WOMAN: I'm thirty-four.
+MAN: And your email address?
+WOMAN: It's sarah dot penfold at mailbox dot com.
+MAN: Great. The beginners' class is on Tuesday evenings.
+WOMAN: What time does it start?
+MAN: At six thirty, and it lasts for forty-five minutes.
+WOMAN: How much does it cost?
+MAN: It's forty pounds for eight lessons.
+WOMAN: That's fine. Do I need to bring anything?
+MAN: Just a swimming costume and a towel. We give you a swimming cap.
+WOMAN: And where do I go when I arrive?
+MAN: Go to the reception desk first. The pool is downstairs.
+WOMAN: Lovely. When does the next course start?
+MAN: On the fourth of May.
+WOMAN: Perfect. Thank you very much.
+NARRATOR: That is the end of Part 1.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 1: **beginners** (juga diterima: beginner, beginners')
+- Soal 2: **Penfold**
+- Soal 3: **34** (juga diterima: thirty-four)
+- Soal 4: **Tuesday** (juga diterima: Tuesdays)
+- Soal 5: **6.30** (juga diterima: 6:30, six thirty, 630)
+- Soal 6: **40** (juga diterima: forty, 40.00)
+- Soal 7: **towel**
+- Soal 8: **reception**
+- Soal 9: **downstairs**
+- Soal 10: **4** (juga diterima: 4th, fourth, four)
+
+### `ielts-easy1-listening-2.mp3`
+
+- Set: IELTS Academic · Easy 1 (`ielts-easy1.json`), unit `IEE-L2`: Part 2 · Hartley Town Museum
+- Speaker: MAN, NARRATOR (casting IELTS)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part 2. You will hear a guide talking to visitors at the start of a tour of a town museum. First, look at questions 11 to 20.
+MAN: Good morning, everyone, and welcome to the Hartley Town Museum. My name is David, and I'll be your guide today.
+MAN: The museum building is quite old. It was built in eighteen ninety as a school, and it became a museum in nineteen sixty.
+MAN: The tour takes about one hour. Please don't touch the objects in the glass cases, but you are welcome to take photos without a flash.
+MAN: Our most famous object is a large wooden boat that was found in the river. Children usually like the toy room best, but the boat is what most visitors come to see.
+MAN: The museum is free for everyone on Wednesdays. On other days, adults pay five pounds.
+MAN: Now, please look at the plan of the ground floor. We are standing at the entrance, at the bottom of the plan.
+MAN: The ticket desk is on your right as you come in.
+MAN: The cloakroom, where you can leave your bags, is on your left.
+MAN: Walk straight ahead into the main hall. The wooden boat is in the middle of the main hall.
+MAN: At the end of the main hall, on the left, is the toy room.
+MAN: On the right at the end of the hall is the gift shop.
+MAN: And finally, the café is in the top left corner, next to the garden.
+NARRATOR: That is the end of Part 2.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 11 (The museum building was originally): a school.
+- Soal 12 (Visitors are allowed to): take photos without a flash.
+- Soal 13 (What do most visitors come to see?): the wooden boat
+- Soal 14 (The museum is free for everyone on): Wednesdays.
+- Soal 15 (Label the plan: Ticket desk): Area A
+- Soal 16 (Label the plan: Cloakroom): Area B
+- Soal 17 (Label the plan: Wooden boat): Area C
+- Soal 18 (Label the plan: Toy room): Area D
+- Soal 19 (Label the plan: Gift shop): Area E
+- Soal 20 (Label the plan: Café): Area F
+
+### `ielts-easy1-listening-3.mp3`
+
+- Set: IELTS Academic · Easy 1 (`ielts-easy1.json`), unit `IEE-L3`: Part 3 · Presentation on recycling
+- Speaker: AMY, LEO, NARRATOR (casting IELTS)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part 3. You will hear two students, Amy and Leo, talking about a presentation they have to give. First, look at questions 21 to 30.
+AMY: Hi Leo. Have you thought about our presentation on recycling?
+LEO: Yes, a little. I think we should talk about recycling at our university.
+AMY: Good idea. I found some information. The university recycles about forty percent of its rubbish.
+LEO: That's lower than I thought. What do students throw away most?
+AMY: Mostly paper. Plastic bottles are second.
+LEO: OK. How long should the presentation be?
+AMY: The teacher said ten minutes, and then five minutes for questions.
+LEO: Should we use slides?
+AMY: Yes, slides with lots of pictures. Not too many words.
+LEO: And what will we suggest at the end?
+AMY: I think we should suggest more recycling bins in the library. That's where people throw away the most paper.
+LEO: Good. Now, let's divide the work. I can find the pictures.
+AMY: Great. I'll write the introduction.
+LEO: What about the survey of students? It's a lot of work.
+AMY: Let's do it together.
+LEO: OK. And I'll make the slides, because I'm good with computers.
+AMY: Then I'll practise the timing and keep us under ten minutes.
+NARRATOR: That is the end of Part 3.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 21 (What percentage of its rubbish does the university recycle?): 40%
+- Soal 22 (What do students throw away most?): paper
+- Soal 23 (How long should the presentation be?): ten minutes
+- Soal 24 (What kind of slides will they use?): slides with lots of pictures
+- Soal 25 (What will they suggest at the end?): more bins in the library
+- Soal 26 (Who will find the pictures?): Leo
+- Soal 27 (Who will write the introduction?): Amy
+- Soal 28 (Who will do the survey of students?): both Amy and Leo
+- Soal 29 (Who will make the slides?): Leo
+- Soal 30 (Who will practise the timing?): Amy
+
+### `ielts-easy1-listening-4.mp3`
+
+- Set: IELTS Academic · Easy 1 (`ielts-easy1.json`), unit `IEE-L4`: Part 4 · Lecture: the history of the bicycle
+- Speaker: NARRATOR, WOMAN (casting IELTS)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part 4. You will hear part of a lecture about the history of the bicycle. First, look at questions 31 to 40.
+WOMAN: Today I'm going to talk about the history of the bicycle. The first machine like a bicycle was made in Germany in eighteen seventeen. It was made of wood and it had no pedals. People sat on it and pushed it along with their feet.
+WOMAN: In the eighteen sixties, pedals were added to the front wheel. These bicycles were very uncomfortable, so people called them "boneshakers".
+WOMAN: Next came the high-wheel bicycle, which had a very big front wheel. It was fast, but it was also dangerous, because riders often fell off.
+WOMAN: The safety bicycle arrived in the eighteen eighties. It had two wheels of the same size and a chain, just like bicycles today.
+WOMAN: Soon after that, air-filled tyres made riding much more comfortable.
+WOMAN: Bicycles changed people's lives. For example, they gave women more freedom, because women could travel on their own.
+WOMAN: Today, many cities are building special bicycle lanes. Cycling is cheap, it is good for your health, and it does not cause pollution.
+WOMAN: In some countries, such as the Netherlands, there are more bicycles than people.
+NARRATOR: That is the end of Part 4.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 31: **Germany**
+- Soal 32: **wood**
+- Soal 33: **front**
+- Soal 34: **uncomfortable**
+- Soal 35: **dangerous**
+- Soal 36: **chain**
+- Soal 37: **tyres** (juga diterima: tires)
+- Soal 38: **women**
+- Soal 39: **lanes**
+- Soal 40: **Netherlands** (juga diterima: the Netherlands)
+
+### `ielts-pro1-listening-1.mp3`
+
+- Set: IELTS Academic · Pro 1 (`ielts-pro1.json`), unit `IEP-L1`: Part 1 · Keystone Lettings
+- Speaker: MAN, NARRATOR, WOMAN (casting IELTS)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part 1. You will hear a man calling a letting agency about renting a flat. First, you have some time to look at questions 1 to 10. Now listen carefully and answer questions 1 to 10.
+WOMAN: Good morning, Keystone Lettings, Priya speaking.
+MAN: Hi, I'm calling about the two-bedroom flat on Albany Crescent that's advertised on your website.
+WOMAN: Ah yes, number forty-two. Well, actually, I should say the website's wrong there, it's number twenty-four. Sorry about that.
+MAN: No problem. Is it still available?
+WOMAN: It is. Can I take a few details first? Your name?
+MAN: It's Tomasz Wierzbicki. That's T, O, M, A, S, Z for the first name.
+WOMAN: And the surname?
+MAN: W, I, E, R, Z, B, I, C, K, I.
+WOMAN: Thank you. And what do you do, Tomasz?
+MAN: I'm a lab technician at the university. Well, I start there next month; at the moment I'm still at the hospital.
+WOMAN: So the university's your new employer. Fine. The rent is nine hundred and fifty pounds a month.
+MAN: The ad said nine hundred and twenty.
+WOMAN: That was last month's price, I'm afraid. The landlord raised it when the new boiler was put in.
+MAN: I see. And does that include bills?
+WOMAN: Water is included, but not electricity or internet.
+MAN: OK. What about the deposit?
+WOMAN: It's five weeks' rent, which comes to just over a thousand pounds. You'd pay that before you move in.
+MAN: And is the flat furnished?
+WOMAN: Partly. There's a sofa and beds, but no desk, which is something people often ask about.
+MAN: Right, I'd need to buy one, then. Is there parking?
+WOMAN: There's no private parking, but residents can apply for a permit from the council. It's free for the first car.
+MAN: Good. When could I see it?
+WOMAN: Thursday at five is possible, or Saturday morning.
+MAN: Saturday doesn't work for me. Thursday, please.
+WOMAN: Great. Please bring photo identification, a passport is best, and a reference from your current landlord.
+MAN: Will do. Thanks.
+NARRATOR: That is the end of Part 1.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 1: **24** (juga diterima: twenty-four)
+- Soal 2: **Wierzbicki**
+- Soal 3: **university**
+- Soal 4: **950** (juga diterima: nine hundred and fifty)
+- Soal 5: **water**
+- Soal 6: **5** (juga diterima: five)
+- Soal 7: **desk**
+- Soal 8: **council**
+- Soal 9: **Thursday**
+- Soal 10: **landlord**
+
+### `ielts-pro1-listening-2.mp3`
+
+- Set: IELTS Academic · Pro 1 (`ielts-pro1.json`), unit `IEP-L2`: Part 2 · Brookfield Community Energy
+- Speaker: NARRATOR, WOMAN (casting IELTS)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part 2. You will hear the manager of a community energy project talking to a group of volunteers. First, look at questions 11 to 20.
+WOMAN: Thanks for coming, everyone. I'm Grace, and I manage the Brookfield Community Energy site. Before you start, a little background.
+WOMAN: People sometimes assume the project was funded by the council. In fact, the council only gave us the land on a long lease. The money came from residents, who bought shares, and they now receive a small return each year.
+WOMAN: The site produces enough electricity for about four hundred homes. That's less than we originally planned, because one field turned out to flood too often to be safe for panels, so we use it for sheep instead. They keep the grass short, which saves us mowing costs.
+WOMAN: What I'd really like volunteers to help with is our school visits. Maintenance needs qualified engineers, and the admin is mostly done online, but guiding groups of children around the site is where we're always short of people.
+WOMAN: As for health and safety, the main risk on site isn't electricity, as most people think. It's actually the uneven ground, so boots are essential.
+WOMAN: Right, if you look at the plan, we're standing in the car park, at the bottom, by the main gate. The visitor centre is the building straight ahead of you, about halfway up the main track.
+WOMAN: The tool store is on your left as you enter, just inside the gate.
+WOMAN: Follow the track past the visitor centre and you reach the river. Just before the bridge, on the right, is the battery building, which stores energy for the evening.
+WOMAN: The sheep field I mentioned is on the far side of the river, in the top left-hand corner.
+WOMAN: The main solar field takes up most of the right-hand side of the site, east of the track.
+WOMAN: And the bird hide is on the riverbank, to the left of the bridge, where you can watch the herons.
+NARRATOR: That is the end of Part 2.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 11 (The project was mainly funded by): residents who bought shares.
+- Soal 12 (Why does the site produce less electricity than planned?): One field floods too often for panels.
+- Soal 13 (Volunteers are most needed for): guiding school groups.
+- Soal 14 (According to Grace, the main safety risk on site is): uneven ground.
+- Soal 15 (Label the plan: Visitor centre): Area A
+- Soal 16 (Label the plan: Tool store): Area B
+- Soal 17 (Label the plan: Battery building): Area C
+- Soal 18 (Label the plan: Sheep field): Area D
+- Soal 19 (Label the plan: Main solar field): Area E
+- Soal 20 (Label the plan: Bird hide): Area F
+
+### `ielts-pro1-listening-3.mp3`
+
+- Set: IELTS Academic · Pro 1 (`ielts-pro1.json`), unit `IEP-L3`: Part 3 · Microplastics research project
+- Speaker: HANNAH, KOFI, NARRATOR (casting IELTS)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part 3. You will hear two postgraduate students, Hannah and Kofi, discussing their research project with their supervisor, Dr. Mills. First, look at questions 21 to 30.
+DR MILLS: So, you're looking at microplastics in the river. Where have you got to?
+HANNAH: We've collected samples from six sites. We'd planned eight, but two sites were inaccessible after the flooding.
+DR MILLS: Six should be enough if they're well spread out. What surprised you so far?
+KOFI: We assumed most of the particles would be fragments from bottles and bags. But the majority are actually fibres.
+HANNAH: Probably from washing clothes. Synthetic fabrics shed fibres in washing machines.
+DR MILLS: That's consistent with recent studies. How are you identifying the particles?
+KOFI: At the moment, by looking at them under the microscope. But it's slow, and we're not always sure.
+DR MILLS: You should use the spectrometer in the chemistry department for a sample of them. It'll confirm whether your visual identification is reliable.
+HANNAH: Is it difficult to book?
+DR MILLS: Not if you go through the technician rather than the online system, which is always full.
+KOFI: Another thing: we're not sure how to present the results. Hannah wants a map.
+HANNAH: Because it shows where concentrations are highest at a glance.
+KOFI: But I think a table is more precise.
+DR MILLS: Why not both? Use the map in the main text and put the full table in an appendix.
+HANNAH: That works.
+DR MILLS: Now, about dividing the work for the next stage. Who's doing what?
+KOFI: I'll take the spectrometer work, since I've used one before.
+HANNAH: And I'll write the literature review. I've already read most of the papers.
+DR MILLS: What about the statistical analysis?
+KOFI: We thought we'd do that together, so we both understand it.
+DR MILLS: Sensible. And contacting the water company for their data?
+HANNAH: I can do that. My cousin works there, which might help.
+DR MILLS: Hmm, better to go through the official channel, but yes, you handle it. And the map?
+KOFI: That's mine. I've done mapping software courses.
+NARRATOR: That is the end of Part 3.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 21 (How many sites have the students collected samples from?): six
+- Soal 22 (What surprised the students about the particles?): Most were fibres.
+- Soal 23 (Why does Dr. Mills recommend using the spectrometer?): to check whether visual identification is reliable
+- Soal 24 (What is the best way to book the spectrometer?): through the technician
+- Soal 25 (How will the results be presented?): a map in the main text and a table in an appendix
+- Soal 26 (Who will do the spectrometer work?): Kofi
+- Soal 27 (Who will write the literature review?): Hannah
+- Soal 28 (Who will do the statistical analysis?): both Hannah and Kofi
+- Soal 29 (Who will contact the water company?): Hannah
+- Soal 30 (Who will produce the map?): Kofi
+
+### `ielts-pro1-listening-4.mp3`
+
+- Set: IELTS Academic · Pro 1 (`ielts-pro1.json`), unit `IEP-L4`: Part 4 · Lecture: urban soundscapes
+- Speaker: MAN, NARRATOR (casting IELTS)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Part 4. You will hear part of a lecture about urban soundscapes. First, look at questions 31 to 40.
+MAN: Today I want to talk about the way cities sound, and why urban planners are beginning to treat sound as something to be designed rather than merely reduced.
+MAN: Traditionally, noise policy focused on a single measurement: decibels. The aim was simply to make places quieter. But researchers studying what they call soundscapes argue that loudness alone tells us surprisingly little about how people experience a place. A busy market can be loud and yet feel lively and pleasant, while a quiet underpass can feel threatening.
+MAN: What seems to matter more is the source of the sound. In surveys across several European cities, natural sounds such as birdsong and running water were consistently rated as restorative, even when they were fairly loud. Traffic noise, by contrast, was rated negatively at almost any level.
+MAN: This has practical consequences. In one project in Sheffield, planners installed a series of water features along a busy road. The traffic was no quieter, but residents reported significantly less annoyance, because the water partly masked the engine noise.
+MAN: Another key factor is control. People tolerate noise they have chosen far better than noise imposed on them. This is why the sound of a neighbour's music is often more irritating than the same volume from your own speakers.
+MAN: Health research adds urgency. Long-term exposure to traffic noise has been linked to raised blood pressure and disturbed sleep. The effect on sleep appears to be strongest for intermittent sounds, such as passing motorbikes, rather than a constant hum.
+MAN: So what can planners do? First, they can map soundscapes as carefully as they map traffic flows. Second, they can create what some call quiet areas, not silent spaces, but places where natural sounds dominate. And third, they can involve residents directly, for instance by asking them to record the sounds they value.
+MAN: The broader lesson is that a city's acoustic environment is a resource, not just a problem to be minimised.
+NARRATOR: That is the end of Part 4.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 31: **decibels** (juga diterima: decibel)
+- Soal 32: **underpass**
+- Soal 33: **source**
+- Soal 34: **restorative**
+- Soal 35: **water**
+- Soal 36: **annoyance**
+- Soal 37: **control**
+- Soal 38: **pressure**
+- Soal 39: **intermittent**
+- Soal 40: **resource**
+
 ### `ielts1-listening-1.mp3`
 
 - Set: IELTS Academic · Set 1 (Full Test) (`ielts-set1.json`), unit `IE1-L1`: Part 1 · Riverside Community Centre
 - Speaker: MAN, NARRATOR, WOMAN (casting IELTS)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Part 1. You will hear a man phoning a community centre about an evening course. First, you have some time to look at questions 1 to 10. Now listen carefully and answer questions 1 to 10.
@@ -179,6 +539,7 @@ NARRATOR: That is the end of Part 1.
 
 - Set: IELTS Academic · Set 1 (Full Test) (`ielts-set1.json`), unit `IE1-L2`: Part 2 · Ashford Wildlife Park
 - Speaker: NARRATOR, WOMAN (casting IELTS)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Part 2. You will hear a volunteer coordinator talking to new volunteers at a wildlife park. First, look at questions 11 to 20.
@@ -212,6 +573,7 @@ NARRATOR: That is the end of Part 2.
 
 - Set: IELTS Academic · Set 1 (Full Test) (`ielts-set1.json`), unit `IE1-L3`: Part 3 · Project on urban gardens
 - Speaker: MAN, NARRATOR, WOMAN (casting IELTS)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Part 3. You will hear two students, Maya and Tom, discussing their project on urban gardens. First, look at questions 21 to 30.
@@ -254,6 +616,7 @@ NARRATOR: That is the end of Part 3.
 
 - Set: IELTS Academic · Set 1 (Full Test) (`ielts-set1.json`), unit `IE1-L4`: Part 4 · Lecture: the history of salt
 - Speaker: MAN, NARRATOR (casting IELTS)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Part 4. You will hear a lecture about the history of salt. First, look at questions 31 to 40.
@@ -283,10 +646,101 @@ NARRATOR: That is the end of Part 4. You now have time to check your answers.
 - Soal 39: **chemical**
 - Soal 40: **processed**
 
+### `toefl-easy1-listening-1.mp3`
+
+- Set: TOEFL iBT (format 2026) · Easy 1 (`toefl-easy1.json`), unit `TFE-L1`: Listen and Choose a Response
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Listen and Choose a Response. You will hear a short question or statement. Choose the best response. Number 1.
+WOMAN: What time does the bookstore close today?
+NARRATOR: Number 2.
+MAN: Thank you so much for helping me with my homework.
+NARRATOR: Number 3.
+WOMAN: Do you want to have lunch together?
+NARRATOR: Number 4.
+MAN: Where did you buy that jacket?
+NARRATOR: Number 5.
+WOMAN: I lost my pen. Can I borrow one?
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 1 (Number 1: Choose the best response.): At six o'clock.
+- Soal 2 (Number 2: Choose the best response.): You're welcome.
+- Soal 3 (Number 3: Choose the best response.): Sure, that sounds great.
+- Soal 4 (Number 4: Choose the best response.): At the mall near my house.
+- Soal 5 (Number 5: Choose the best response.): Of course. Here you are.
+
+### `toefl-easy1-listening-2.mp3`
+
+- Set: TOEFL iBT (format 2026) · Easy 1 (`toefl-easy1.json`), unit `TFE-L2`: Listen to a Conversation
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Listen to a conversation between a student and a librarian.
+MAN: Hi, I'd like to borrow this book, please.
+WOMAN: Sure. Can I see your student card?
+MAN: Here you go.
+WOMAN: Thanks. You can keep the book for two weeks. It's due back on the twentieth.
+MAN: What if I need it for longer?
+WOMAN: You can renew it online one time, for another two weeks.
+MAN: Great. And where can I print my essay?
+WOMAN: The printers are on the second floor, next to the computer room.
+MAN: Thank you. I'll go there now.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 6 (What does the student want to do first?): Borrow a book
+- Soal 7 (How long can the student keep the book at first?): Two weeks
+- Soal 8 (How many times can the book be renewed online?): Once
+- Soal 9 (Where are the printers?): On the second floor, next to the computer room
+
+### `toefl-easy1-listening-3.mp3`
+
+- Set: TOEFL iBT (format 2026) · Easy 1 (`toefl-easy1.json`), unit `TFE-L3`: Listen to an Announcement
+- Speaker: NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Listen to an announcement on a university campus.
+WOMAN: Hello, everyone. The campus bus will not run tomorrow morning because of road repairs. The bus will start again at twelve noon. Students who need to get to class in the morning can use the free bicycles in front of the main gate. Thank you.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 10 (Why will the bus not run tomorrow morning?): Because of road repairs
+- Soal 11 (When will the bus start again?): At twelve noon
+- Soal 12 (What can students use in the morning?): Free bicycles
+
+### `toefl-easy1-listening-4.mp3`
+
+- Set: TOEFL iBT (format 2026) · Easy 1 (`toefl-easy1.json`), unit `TFE-L4`: Listen to an Academic Talk
+- Speaker: MAN, NARRATOR (casting TOEFL)
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+
+```text
+NARRATOR: Listen to part of a talk in a biology class.
+MAN: Today we're going to talk about camels. Camels live in deserts, where there is very little water. Many people think camels keep water in their humps, but that is not true. The hump is full of fat.
+MAN: When there is no food, a camel can use this fat for energy. That's why a camel's hump becomes smaller when it doesn't eat for a long time.
+MAN: So how do camels survive without water? Their bodies lose very little water. They don't sweat much, even when it is very hot. And when they find water, they can drink a lot very quickly, more than one hundred liters in about ten minutes.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 13 (What is the talk mainly about?): How camels survive in deserts
+- Soal 14 (What is inside a camel's hump?): Fat
+- Soal 15 (Why does a camel's hump get smaller?): It uses the fat when it has no food.
+- Soal 16 (How much water can a camel drink in about ten minutes?): More than one hundred liters
+
 ### `itp1-listening-1.mp3`
 
 - Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LA`: Part A · Short conversations (1-30)
 - Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Part A. Directions: In Part A you will hear short conversations between two people. After each conversation, you will hear a question about the conversation. The conversations and questions will not be repeated. After you hear a question, read the four possible answers and choose the best answer.
@@ -450,6 +904,7 @@ NARRATOR: This is the end of Part A.
 
 - Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LB1`: Part B · Conversation 1 (31-34)
 - Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Part B. Directions: In this part of the test, you will hear longer conversations. After each conversation, you will hear several questions. Questions 31 through 34. Listen to a conversation between two students.
@@ -480,6 +935,7 @@ NARRATOR: Question 34. Where will the bus leave from?
 
 - Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LB2`: Part B · Conversation 2 (35-38)
 - Speaker: MAN, NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Questions 35 through 38. Listen to a conversation between a student and a professor.
@@ -510,6 +966,7 @@ NARRATOR: Question 38. What must the student do by next Wednesday?
 
 - Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LC1`: Part C · Talk 1 (39-42)
 - Speaker: MAN, NARRATOR (casting TOEFL_ITP)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Part C. Directions: In this part of the test, you will hear several talks. After each talk, you will hear some questions. Questions 39 through 42. Listen to part of a lecture in a biology class.
@@ -534,6 +991,7 @@ NARRATOR: Question 42. According to the speaker, why have monarch numbers fallen
 
 - Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LC2`: Part C · Talk 2 (43-46)
 - Speaker: NARRATOR, WOMAN (casting TOEFL_ITP)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Questions 43 through 46. Listen to a talk given at a student orientation.
@@ -558,6 +1016,7 @@ NARRATOR: Question 46. When are the workshops held?
 
 - Set: TOEFL ITP · Set 1 (Full Test) (`toefl-itp-set1.json`), unit `IT1-LC3`: Part C · Talk 3 (47-50)
 - Speaker: MAN, NARRATOR (casting TOEFL_ITP)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Questions 47 through 50. Listen to part of a lecture in an economics class.
@@ -579,10 +1038,103 @@ NARRATOR: This is the end of the Listening Comprehension section.
 - Soal 49 (Question 49 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): China
 - Soal 50 (Question 50 (Pertanyaan dibacakan di audio. Pilih jawaban terbaik.)): Rising prices
 
+### `toefl-pro1-listening-1.mp3`
+
+- Set: TOEFL iBT (format 2026) · Pro 1 (`toefl-pro1.json`), unit `TFP-L1`: Listen and Choose a Response
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Listen and Choose a Response. You will hear a short question or statement. Choose the best response. Number 1.
+MAN: You haven't seen my lab notebook anywhere, have you?
+NARRATOR: Number 2.
+WOMAN: I was hoping to get some feedback on my draft before Friday, if that's not too much trouble.
+NARRATOR: Number 3.
+MAN: Isn't the seminar supposed to start at two?
+NARRATOR: Number 4.
+WOMAN: I'm thinking of dropping statistics. It's taking up all my time.
+NARRATOR: Number 5.
+MAN: The committee still hasn't made up its mind about the funding.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 1 (Number 1: Choose the best response.): Did you check the shelf by the window?
+- Soal 2 (Number 2: Choose the best response.): Sure, send it to me by Wednesday and I'll take a look.
+- Soal 3 (Number 3: Choose the best response.): It was moved to three, didn't you get the email?
+- Soal 4 (Number 4: Choose the best response.): Have you thought about getting a tutor first?
+- Soal 5 (Number 5: Choose the best response.): So we still don't know if the project can go ahead.
+
+### `toefl-pro1-listening-2.mp3`
+
+- Set: TOEFL iBT (format 2026) · Pro 1 (`toefl-pro1.json`), unit `TFP-L2`: Listen to a Conversation
+- Speaker: MAN, NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Listen to a conversation between a student and a professor.
+WOMAN: Professor Adeyemi, do you have a minute? It's about my research proposal.
+MAN: Of course, Lina. I read it last night. The question is interesting, but I'm a little worried about the scope.
+WOMAN: You think it's too broad?
+MAN: Well, you're proposing to survey water use in every district of the city. With one semester and no assistants, that's ambitious, to say the least.
+WOMAN: I wanted the data to be representative.
+MAN: That's a good instinct. But a smaller, well-designed sample can be just as representative as a huge one, if you choose it carefully. What if you focused on three districts with very different income levels?
+WOMAN: Then I could compare them, which would actually make the analysis more interesting.
+MAN: Exactly. And you'd have time to interview residents, not just collect numbers. Your proposal mentions interviews, but there's no time for them in your current plan.
+WOMAN: That's true. I suppose I'd assumed I could squeeze them in at the end.
+MAN: People always do. Revise the timeline and send it to me by next Wednesday.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 6 (What is the professor's main concern about the proposal?): The project is too large for the time available.
+- Soal 7 (What does the professor imply about sample size?): A carefully chosen small sample can be representative.
+- Soal 8 (Why does the student think focusing on three districts is a good idea?): It would allow her to compare districts with different income levels.
+- Soal 9 (What does the professor mean when he says, "People always do"?): Many students assume they can fit extra tasks in at the end.
+
+### `toefl-pro1-listening-3.mp3`
+
+- Set: TOEFL iBT (format 2026) · Pro 1 (`toefl-pro1.json`), unit `TFP-L3`: Listen to an Announcement
+- Speaker: NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Listen to an announcement at the beginning of a lecture.
+WOMAN: Before we begin, a few changes to the course. First, the midterm will no longer be held in this room; it's moving to the Hall of Sciences, room 300, because we need more space. The date and time are unchanged. Second, several of you asked whether the practice problems count toward your grade. They don't, but the questions on the midterm will be closely modeled on them, so I'd strongly encourage you to work through them. Finally, my office hours this week are cancelled, as I'll be at a conference, but my teaching assistant will hold extra hours on Thursday afternoon instead.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 10 (What change is announced about the midterm?): Its location
+- Soal 11 (Why does the instructor encourage students to do the practice probl...): The midterm questions will be similar to them.
+- Soal 12 (What will happen on Thursday afternoon?): The teaching assistant will hold extra office hours.
+
+### `toefl-pro1-listening-4.mp3`
+
+- Set: TOEFL iBT (format 2026) · Pro 1 (`toefl-pro1.json`), unit `TFP-L4`: Listen to an Academic Talk
+- Speaker: MAN, NARRATOR (casting TOEFL)
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+
+```text
+NARRATOR: Listen to part of a lecture in an economics class.
+MAN: Let's turn to something that puzzled economists for a long time: why do some people refuse free money? There's a well-known experiment called the ultimatum game. Two players are given, say, one hundred dollars to split. The first player proposes a division, and the second player can either accept it, in which case both get paid, or reject it, in which case neither gets anything.
+MAN: Now, if people were purely rational in the narrow economic sense, the second player should accept any offer above zero. Even one dollar is better than nothing, right? But that's not what happens. In study after study, offers below about twenty or thirty percent are frequently rejected.
+MAN: So why would someone give up money? The most common explanation is fairness. People are willing to pay a cost to punish behavior they see as unfair. And interestingly, the first players seem to anticipate this; most of them offer something close to an even split.
+MAN: Now, I don't want to overstate the case. The size of the offers people accept varies quite a bit across cultures, and when the stakes are very high, people become more willing to accept low offers. So fairness matters, but it's weighed against other things.
+```
+
+**Jawaban yang harus terdengar jelas:**
+
+- Soal 13 (What is the lecture mainly about?): Why people sometimes reject offers that would benefit them
+- Soal 14 (According to the professor, what would a purely rational second pla...): Accept any offer greater than zero
+- Soal 15 (What does the professor suggest about the first players?): They seem to expect that unfair offers will be rejected.
+- Soal 16 (What is the professor's attitude toward the fairness explanation?): He accepts it but notes that other factors also matter.
+
 ### `toefl1-listening-1.mp3`
 
 - Set: TOEFL iBT (format 2026) · Set 1 (`toefl-set1.json`), unit `TF1-L1`: Listen and Choose a Response
 - Speaker: MAN, NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Listen and Choose a Response. You will hear a short question or statement. Choose the best response. Number 1.
@@ -609,6 +1161,7 @@ WOMAN: How long have you been working at the lab?
 
 - Set: TOEFL iBT (format 2026) · Set 1 (`toefl-set1.json`), unit `TF1-L2`: Listen to a Conversation
 - Speaker: MAN, NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Listen to a conversation between a student and a university advisor.
@@ -634,6 +1187,7 @@ MAN: Great, I'll talk to her after class tomorrow.
 
 - Set: TOEFL iBT (format 2026) · Set 1 (`toefl-set1.json`), unit `TF1-L3`: Listen to an Announcement
 - Speaker: NARRATOR, WOMAN (casting TOEFL)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Listen to an announcement on a university campus.
@@ -650,6 +1204,7 @@ WOMAN: Good morning, students. This is a reminder that the main library will be 
 
 - Set: TOEFL iBT (format 2026) · Set 1 (`toefl-set1.json`), unit `TF1-L4`: Listen to an Academic Talk
 - Speaker: MAN, NARRATOR (casting TOEFL)
+- Tingkat: **Medium** (sekitar 150 kata/menit, natural)
 
 ```text
 NARRATOR: Listen to part of a talk in an animal behaviour class.
@@ -667,10 +1222,11 @@ MAN: Interestingly, the part of the brain linked to spatial memory, the hippocam
 - Soal 16 (What does the professor imply about the hippocampus?): It may have grown larger because of the birds' lifestyle.
 
 
-## 7. Untuk set baru (TOEFL ITP, dll.)
+## 7. Untuk set baru
 
-- Nama file: `{kode-set}-listening-{n}.mp3` (contoh `itp1-listening-1.mp3`), didaftarkan di `media.units` pada file
-  set oleh skrip builder.
+- Nama file: `{kode-set}-listening-{n}.mp3` (contoh `ielts-easy1-listening-1.mp3`), didaftarkan di `media.units`
+  pada file set oleh skrip builder. Paket tingkat Easy/Pro memakai `common.planned_audio()`: builder tidak pernah
+  membuat suara sintetis untuknya.
 - Setelah builder set baru dijalankan, jalankan lagi `export_audio_brief.py`; brief ini otomatis memuat naskah barunya.
 - Builder tidak menimpa rekaman yang sudah ada. Untuk sengaja kembali ke suara sintetis: `SKULAR_TTS=force` lalu
   jalankan builder.

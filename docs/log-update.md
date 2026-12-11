@@ -27,6 +27,15 @@ dengan goal Skular**.
 
 ---
 
+## V2.31.0 (2026-12-11)
+- [Insting Farhan] Try Out punya tingkat paket **Easy, Medium, Pro, Max** untuk IELTS, TOEFL iBT, SAT, dan Tes Bakat Skolastik. Set 1 yang lama jadi Medium; paket baru Easy 1 (pemanasan, teks lebih pendek) dan Pro 1 (lebih sulit dari rata-rata ujian, khusus Pro) untuk keempat ujian, soal dan pembahasan baru semua. Halaman Try Out mengelompokkan paket per tingkat; tingkat yang belum ada paketnya dan Max tampil terkunci "Segera hadir" (aturan Skular: fitur yang akan datang selalu ditampilkan), kartu ujian menampilkan chip tingkat, dan mentee Gratis melihat tombol *Buka dengan Pro* di paket Pro
+  - Goal/Value: retensi (mentee punya jenjang latihan dan alasan kembali) + uang (paket Pro dan Max sebagai pemicu upgrade)
+  - Lolos tes ChatGPT? Ya: paket lengkap berformat asli dengan timer server, skor estimasi per ujian, dan pembahasan bahasa Indonesia per soal; AI biasa tidak memberi simulasi berwaktu yang dinilai
+  - Ukur dengan: jumlah attempt per tingkat, konversi klik *Buka dengan Pro* di paket Pro, mentee yang mengerjakan lebih dari satu tingkat
+- [Insting Farhan] Audio Listening paket Easy/Pro (IELTS, TOEFL iBT) dibuat di luar lewat Antigravity + Gemini TTS dari `docs/listening-audio-brief.md` (status tiap file, tempo per tingkat, naskah persis + jawaban yang harus terdengar). Paket yang audionya belum lengkap tetap draf dan terbit sendiri setelah audio masuk; paket SAT dan TBS (tanpa Listening) langsung terbit
+  - Goal/Value: kualitas latihan (suara natural, bukan robot) tanpa menahan paket lain
+  - Ukur dengan: jumlah file berstatus BELUM ADA di brief
+
 ## V2.30.6 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch F: program untuk siswa kelas 12 yang di staging tercatat di jenjang kuliah tujuannya kini ikut berisi data yang sudah dicek (KIP Kuliah D3/D4/S1, ADik D4/S1, Beasiswa Perintis S1, GKS-U S1, u-Go S1); batas kelas dan gap year membuat mahasiswa aktif tidak tampil Sangat Cocok. Ditambah Beasiswa Mahaghora D4/S1 (Guidebook Batch 16: biaya kuliah maks 8 semester di kampus akreditasi A Surabaya, 18 berkas, 7 tahap, daftar 20 Jun-31 Jul 2026) dan Beasiswa Astra Politeknik Astra D3/D4 (beasiswa penuh, usia maks 19, CBT, motlet + CV, wawancara, tes kesehatan; Batch 1 daftar 28 Okt-30 Nov 2026). Tidak ada baris baru
   - Goal/Value: moat data
