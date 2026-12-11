@@ -40,6 +40,8 @@ use App\Livewire\Journey\PetaDiri as JourneyPetaDiri;
 use App\Livewire\Journey\ProfilDiri as JourneyProfilDiri;
 use App\Livewire\Journey\Question as JourneyQuestion;
 use App\Livewire\Journey\StepOverview as JourneyStepOverview;
+use App\Livewire\Journey\StoryBank as JourneyStoryBank;
+use App\Livewire\Journey\StoryBankDocument as JourneyStoryBankDocument;
 use App\Livewire\Learning\FeedbackCommitment;
 use App\Livewire\Learning\ModulePlayer;
 use App\Livewire\Legal\Consent as LegalConsent;
@@ -141,6 +143,9 @@ Route::middleware($under_construction_middleware)->group(function () {
         Route::livewire('kenali-diri/langkah/{step}', JourneyStepOverview::class)->where('step', 'l2|l3a|l3b|l5')->name('journey.step');
         Route::livewire('kenali-diri/tanya/{key}', JourneyQuestion::class)->where('key', '[a-z_.]+')->name('journey.question');
         Route::livewire('profil-diri', JourneyProfilDiri::class)->name('profile.self');
+        // Bank cerita (revisi 2026-12-11): the story steps at a glance and the printable "Profil Diri ala Skular".
+        Route::livewire('bank-cerita', JourneyStoryBank::class)->name('story-bank');
+        Route::livewire('bank-cerita/profil', JourneyStoryBankDocument::class)->name('story-bank.document');
         // Rumah Data (Langkah v2): everything filled once and reused by every chosen scholarship.
         Route::livewire('data-saya', DataHome::class)->name('data.home');
 

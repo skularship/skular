@@ -15,9 +15,8 @@
 @php
     $first_name = \Illuminate\Support\Str::before($user->name, ' ');
     $scholarship = $primary?->scholarship;
-    // Keputusan Farhan 2026-12-09: a closed cycle reads "belum dibuka lagi" (prepared for the next one), not a countdown.
-    $waits_next_cycle = $scholarship?->hasClosedThisCycle() ?? false;
-    $days_left = $waits_next_cycle ? null : $scholarship?->daysRemaining();
+    // Revisi 2026-12-11 (Farhan): open vs not open, registration dates only (Scholarship::registrationTiming()).
+    $timing = $scholarship?->registrationTiming();
 
     // 2 halaman (keputusan Farhan 2026-12-08): every step of this scholarship, in its real timeline. While the AI
     // studies a "Hanya informasi" scholarship, its own stages become the waiting card.
@@ -209,10 +208,12 @@
 
                     {{-- Revisi 2026-12-10: the deadline as a small chip, the actions as two light round buttons. --}}
                     <div class="relative mt-3 flex items-center justify-between gap-2 px-5 pb-4 sm:px-6">
-                        @if ($waits_next_cycle || $days_left !== null)
-                            <span class="inline-flex min-w-0 items-center gap-1 truncate rounded-full bg-white/12 px-2.5 py-1 font-display text-xs font-bold text-white/90" data-test="stack-deadline">
-                                <x-icons.app-icon name="clock" class="size-3.5 shrink-0" />
-                                <span class="num truncate">{{ $waits_next_cycle ? __('belum dibuka lagi') : ($days_left > 0 ? __('tutup :count hari lagi', ['count' => $days_left]) : __('tutup hari ini')) }}</span>
+                        @if ($timing !== null)
+                            <span class="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full bg-white/12 px-2.5 py-1 font-display text-xs font-bold text-white/90" data-test="stack-deadline" data-state="{{ $timing['state'] }}">
+                                <span @class(['size-2 shrink-0 rounded-full', 'sk-live-dot bg-brand-mint-soft' => $timing['open'], 'bg-white/50' => ! $timing['open']]) aria-hidden="true"></span>
+                                <span class="shrink-0 font-extrabold text-white">{{ $timing['open'] ? __('Sedang buka') : __('Belum buka') }}</span>
+                                <span class="text-white/50" aria-hidden="true">&middot;</span>
+                                <span class="num truncate">{{ $timing['text'] }}</span>
                             </span>
                         @else
                             <span></span>
@@ -286,7 +287,7 @@
                             $pick_path = $paths[$pick->id] ?? null;
                             $pick_legs = $pick_path === null ? collect() : collect([...$pick_path['intro'], ...$pick_path['shared'], ...$pick_path['special']]);
                             $pick_next = $pick_legs->firstWhere('state', 'current');
-                            $pick_days = ($pick->scholarship?->hasClosedThisCycle() ?? false) ? null : $pick->scholarship?->daysRemaining();
+                            $pick_timing = $pick->scholarship?->registrationTiming();
                             $is_shown = $pick->id === $primary?->id;
                         @endphp
                         <li wire:key="pick-{{ $pick->id }}">
@@ -304,9 +305,9 @@
                             >
                                 <span class="flex items-start justify-between gap-2">
                                     <span class="min-w-0 truncate font-display text-sm font-extrabold text-brand-ink">{{ $pick->scholarship?->scholarship_name }}</span>
-                                    @if ($pick_days !== null)
-                                        <span @class(['num shrink-0 rounded-full px-2 py-0.5 font-display text-[0.6875rem] font-black', 'bg-coral-soft text-coral-ink' => $pick_days <= 7, 'bg-brand-cream text-zinc-600' => $pick_days > 7])>
-                                            {{ $pick_days > 0 ? __(':count hari', ['count' => $pick_days]) : __('hari ini') }}
+                                    @if ($pick_timing !== null && $pick_timing['short'] !== null)
+                                        <span @class(['num shrink-0 rounded-full px-2 py-0.5 font-display text-[0.6875rem] font-black', 'bg-coral-soft text-coral-ink' => $pick_timing['open'] && $pick_timing['days'] !== null && $pick_timing['days'] <= 7, 'bg-leaf-soft text-leaf-ink' => $pick_timing['open'] && ($pick_timing['days'] === null || $pick_timing['days'] > 7), 'bg-brand-cream text-zinc-500' => ! $pick_timing['open']]) data-test="pick-timing-{{ $pick->id }}">
+                                            {{ $pick_timing['short'] }}
                                         </span>
                                     @endif
                                 </span>

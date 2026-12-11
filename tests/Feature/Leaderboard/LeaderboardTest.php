@@ -54,7 +54,7 @@ test('mentees never see the admin-only time on site board', function () {
     expect($leaderboards->board('time_on_site', $user)['rows'])->toBe([])
         ->and($leaderboards->board('time_on_site', null, 10, admin: true)['rows'][0]['label'])->toBe('10 mnt');
 
-    Livewire::actingAs($user)->test(Board::class)->call('show', 'time_on_site')->assertSet('category', 'steps');
+    Livewire::actingAs($user)->test(Board::class)->call('show', 'time_on_site')->assertSet('category', 'diamond');
 });
 
 test('Daftar shows the podium with the Diamond tab', function () {

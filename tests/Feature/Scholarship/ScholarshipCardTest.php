@@ -12,6 +12,7 @@ use App\Livewire\Scholarships\Index;
 use App\Livewire\Scholarships\Show;
 use App\Models\Scholarship;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -155,6 +156,21 @@ test('the window chip has three plain labels', function () {
         ->and($later->opennessLabel())->toBe('Belum dibuka')
         ->and($usual->opennessLabel())->toBe('Belum dibuka')
         ->and($unknown->opennessLabel())->toBe('Belum ada kabar');
+});
+
+test('the Daftar card tells open and not-open scholarships apart with registration dates only', function () {
+    $today = CarbonImmutable::create(2026, 6, 10);
+    $open = cardScholarship(['opening_date' => '2026-06-01', 'closing_date' => '2026-06-20']);
+    $soon = cardScholarship(['opening_date' => '2026-07-10', 'closing_date' => '2026-08-31']);
+    $last_cycle = cardScholarship(['opening_date' => '2026-03-03', 'closing_date' => '2026-04-15']);
+    $usual = cardScholarship(['opening_date' => null, 'closing_date' => null, 'usual_open_month' => 3]);
+    $unknown = cardScholarship(['opening_date' => null, 'closing_date' => null, 'usual_open_month' => null]);
+
+    expect($open->registrationTiming($today))->toMatchArray(['state' => 'open', 'open' => true, 'days' => 10, 'text' => 'tutup 10 hari lagi'])
+        ->and($soon->registrationTiming($today))->toMatchArray(['state' => 'soon', 'open' => false, 'days' => 30, 'text' => 'buka 30 hari lagi'])
+        ->and($last_cycle->registrationTiming($today))->toMatchArray(['state' => 'usual', 'text' => 'biasanya 3 Mar - 15 Apr', 'short' => 'Biasanya Mar-Apr'])
+        ->and($usual->registrationTiming($today))->toMatchArray(['state' => 'usual', 'text' => 'biasanya buka Maret'])
+        ->and($unknown->registrationTiming($today))->toMatchArray(['state' => 'unknown', 'short' => null]);
 });
 
 test('only a chosen scholarship can be made primary', function () {

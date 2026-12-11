@@ -27,10 +27,21 @@ dengan goal Skular**.
 
 ---
 
-## V2.28.3 (2026-12-11)
+## V2.29.1 (2026-12-11)
 - [Insting Farhan] Gelombang 2 batch 7: jenjang S2 dan S3 untuk tiga program yang sudah ada di S1, semua dari sumber resmi: Chinese Government Scholarship (China-Indonesia, pengumuman Kedubes RRT 2027/2028, tenggat 14 Februari 2027), Türkiye Bursları (YTB, 10 Januari-20 Februari), dan Stipendium Hungaricum (berkas 2027/2028, tenggat 15 Januari 2027). Baris barunya bernama sama dengan baris S1, jadi tampil sebagai badge jenjang di kartu yang sama, bukan kartu baru. Sub-jalur BIB (Santri Sarjana, Double Degree) sengaja tidak ditambah karena BIB sudah ada.
   - Goal/Value: moat data (mentee S1/S2 yang mau lanjut studi melihat syarat dan berkas yang benar)
   - Ukur dengan: pilihan beasiswa jenjang S2/S3 untuk tiga program ini
+
+## V2.29.0 (2026-12-11)
+- [Insting Farhan] Kartu beasiswa di Daftar membedakan yang *Sedang buka* (titik hijau + "tutup N hari lagi") dan *Belum buka* ("buka N hari lagi" bila tanggal buka sudah jelas, atau rentang daftar biasanya dari siklus lalu / bulan biasanya); kolom samping memakai label pendek yang sama. Hanya tanggal pendaftaran, tidak menebak tahap lain
+  - Goal/Value: jalur utama (mentee tahu harus bergerak sekarang atau bersiap)
+  - Ukur dengan: klik *Langkah hari ini* pada beasiswa yang sedang buka vs belum buka
+- [Insting Farhan] Bank cerita punya halaman sendiri (`/bank-cerita`, dari Rumah Data): urutan langkah seperti Beranda lama (pengalaman + jagoan, benang merah, arah, kontribusi) dengan status, isi singkat dari tulisan mentee, dan ekspor *Profil Diri ala Skular* (satu halaman A4, simpan PDF lewat cetak browser)
+  - Goal/Value: moat data (cerita yang sudah ditulis terasa berharga dan dipakai ulang), retensi
+  - Lolos tes ChatGPT? Isinya hanya cerita mentee sendiri yang sudah dikumpulkan bertahap di Skular; ChatGPT tidak menyimpannya dan tidak menyusunnya jadi profil
+  - Ukur dengan: kunjungan `/bank-cerita`, klik *Simpan PDF*
+- [Insting Farhan] Papan peringkat dibuka di tab *Orang Paling Have*, podium dengan cincin medali emas/perak/perunggu, kilau di juara 1, bar tipis untuk peringkat 4-10, dan "Kurang N lagi buat masuk 10 besar" di posisimu
+- [Bug] Cahaya latar Daftar desktop dan pita awan tidak lagi terpotong bergaris; tepinya memudar halus
 
 ## V2.28.2 (2026-12-11)
 - [Insting Farhan] Admin Beasiswa punya tombol *Unduh antrean Tugas 2*: CSV semua beasiswa lama (paling banyak dipilih dulu) dengan status kurasinya (sudah dikurasi, mirip data kurasi, atau belum), jadi beasiswa lama di luar kurasi bisa disusun ulang dari sumber resmi tanpa membuat kartu ganda.
