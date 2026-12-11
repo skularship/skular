@@ -113,22 +113,22 @@ Aksen: North American English, classic TOEFL ITP style: clear, slightly slower t
 
 | Status | File | Set | Tingkat | Bagian | Durasi |
 |---|---|---|---|---|---|
-| **BELUM ADA** | `ielts-easy1-listening-1.mp3` | IELTS Academic · Easy 1 | Easy | Part 1 · Lakeside Sports Centre | - |
-| **BELUM ADA** | `ielts-easy1-listening-2.mp3` | IELTS Academic · Easy 1 | Easy | Part 2 · Hartley Town Museum | - |
-| **BELUM ADA** | `ielts-easy1-listening-3.mp3` | IELTS Academic · Easy 1 | Easy | Part 3 · Presentation on recycling | - |
+| Ada | `ielts-easy1-listening-1.mp3` | IELTS Academic · Easy 1 | Easy | Part 1 · Lakeside Sports Centre | 87 detik |
+| Ada | `ielts-easy1-listening-2.mp3` | IELTS Academic · Easy 1 | Easy | Part 2 · Hartley Town Museum | 88 detik |
+| Ada | `ielts-easy1-listening-3.mp3` | IELTS Academic · Easy 1 | Easy | Part 3 · Presentation on recycling | 89 detik |
 | **BELUM ADA** | `ielts-easy1-listening-4.mp3` | IELTS Academic · Easy 1 | Easy | Part 4 · Lecture: the history of the bicycle | - |
-| **BELUM ADA** | `ielts-pro1-listening-1.mp3` | IELTS Academic · Pro 1 | Pro | Part 1 · Keystone Lettings | - |
-| **BELUM ADA** | `ielts-pro1-listening-2.mp3` | IELTS Academic · Pro 1 | Pro | Part 2 · Brookfield Community Energy | - |
-| **BELUM ADA** | `ielts-pro1-listening-3.mp3` | IELTS Academic · Pro 1 | Pro | Part 3 · Microplastics research project | - |
-| **BELUM ADA** | `ielts-pro1-listening-4.mp3` | IELTS Academic · Pro 1 | Pro | Part 4 · Lecture: urban soundscapes | - |
+| Ada | `ielts-pro1-listening-1.mp3` | IELTS Academic · Pro 1 | Pro | Part 1 · Keystone Lettings | 109 detik |
+| Ada | `ielts-pro1-listening-2.mp3` | IELTS Academic · Pro 1 | Pro | Part 2 · Brookfield Community Energy | 98 detik |
+| Ada | `ielts-pro1-listening-3.mp3` | IELTS Academic · Pro 1 | Pro | Part 3 · Microplastics research project | 95 detik |
+| Ada | `ielts-pro1-listening-4.mp3` | IELTS Academic · Pro 1 | Pro | Part 4 · Lecture: urban soundscapes | 130 detik |
 | Ada | `ielts1-listening-1.mp3` | IELTS Academic · Set 1 (Full Test) | Medium | Part 1 · Riverside Community Centre | 126 detik |
 | Ada | `ielts1-listening-2.mp3` | IELTS Academic · Set 1 (Full Test) | Medium | Part 2 · Ashford Wildlife Park | 106 detik |
 | Ada | `ielts1-listening-3.mp3` | IELTS Academic · Set 1 (Full Test) | Medium | Part 3 · Project on urban gardens | 114 detik |
 | Ada | `ielts1-listening-4.mp3` | IELTS Academic · Set 1 (Full Test) | Medium | Part 4 · Lecture: the history of salt | 119 detik |
 | **BELUM ADA** | `toefl-easy1-listening-1.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen and Choose a Response | - |
-| **BELUM ADA** | `toefl-easy1-listening-2.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to a Conversation | - |
-| **BELUM ADA** | `toefl-easy1-listening-3.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to an Announcement | - |
-| **BELUM ADA** | `toefl-easy1-listening-4.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to an Academic Talk | - |
+| Ada | `toefl-easy1-listening-2.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to a Conversation | 31 detik |
+| Ada | `toefl-easy1-listening-3.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to an Announcement | 18 detik |
+| Ada | `toefl-easy1-listening-4.mp3` | TOEFL iBT (format 2026) · Easy 1 | Easy | Listen to an Academic Talk | 40 detik |
 | **BELUM ADA** | `itp-easy1-listening-1.mp3` | TOEFL ITP · Easy 1 | Easy | Part A · Short conversations (1-30) | - |
 | **BELUM ADA** | `itp-easy1-listening-2.mp3` | TOEFL ITP · Easy 1 | Easy | Part B · Conversation 1 (31-34) · Job fair | - |
 | **BELUM ADA** | `itp-easy1-listening-3.mp3` | TOEFL ITP · Easy 1 | Easy | Part B · Conversation 2 (35-38) · Library reserve | - |
@@ -172,7 +172,7 @@ Aksen: North American English, classic TOEFL ITP style: clear, slightly slower t
 
 - Set: IELTS Academic · Easy 1 (`ielts-easy1.json`), unit `IEE-L1`: Part 1 · Lakeside Sports Centre
 - Speaker: MAN, NARRATOR, WOMAN (casting IELTS)
-- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas)
 
 ```text
 NARRATOR: Part 1. You will hear a woman phoning a sports centre to join a swimming class. First, you have some time to look at questions 1 to 10. Now listen carefully and answer questions 1 to 10.
@@ -220,7 +220,7 @@ NARRATOR: That is the end of Part 1.
 
 - Set: IELTS Academic · Easy 1 (`ielts-easy1.json`), unit `IEE-L2`: Part 2 · Hartley Town Museum
 - Speaker: MAN, NARRATOR (casting IELTS)
-- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas)
 
 ```text
 NARRATOR: Part 2. You will hear a guide talking to visitors at the start of a tour of a town museum. First, look at questions 11 to 20.
@@ -256,7 +256,7 @@ NARRATOR: That is the end of Part 2.
 
 - Set: IELTS Academic · Easy 1 (`ielts-easy1.json`), unit `IEE-L3`: Part 3 · Presentation on recycling
 - Speaker: AMY, LEO, NARRATOR (casting IELTS)
-- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas)
 
 ```text
 NARRATOR: Part 3. You will hear two students, Amy and Leo, talking about a presentation they have to give. First, look at questions 21 to 30.
@@ -329,7 +329,7 @@ NARRATOR: That is the end of Part 4.
 
 - Set: IELTS Academic · Pro 1 (`ielts-pro1.json`), unit `IEP-L1`: Part 1 · Keystone Lettings
 - Speaker: MAN, NARRATOR, WOMAN (casting IELTS)
-- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli)
 
 ```text
 NARRATOR: Part 1. You will hear a man calling a letting agency about renting a flat. First, you have some time to look at questions 1 to 10. Now listen carefully and answer questions 1 to 10.
@@ -379,7 +379,7 @@ NARRATOR: That is the end of Part 1.
 
 - Set: IELTS Academic · Pro 1 (`ielts-pro1.json`), unit `IEP-L2`: Part 2 · Brookfield Community Energy
 - Speaker: NARRATOR, WOMAN (casting IELTS)
-- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli)
 
 ```text
 NARRATOR: Part 2. You will hear the manager of a community energy project talking to a group of volunteers. First, look at questions 11 to 20.
@@ -414,7 +414,7 @@ NARRATOR: That is the end of Part 2.
 
 - Set: IELTS Academic · Pro 1 (`ielts-pro1.json`), unit `IEP-L3`: Part 3 · Microplastics research project
 - Speaker: HANNAH, KOFI, NARRATOR (casting IELTS)
-- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli)
 
 ```text
 NARRATOR: Part 3. You will hear two postgraduate students, Hannah and Kofi, discussing their research project with their supervisor, Dr. Mills. First, look at questions 21 to 30.
@@ -462,7 +462,7 @@ NARRATOR: That is the end of Part 3.
 
 - Set: IELTS Academic · Pro 1 (`ielts-pro1.json`), unit `IEP-L4`: Part 4 · Lecture: urban soundscapes
 - Speaker: MAN, NARRATOR (casting IELTS)
-- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli) · status: **BELUM ADA**
+- Tingkat: **Pro** (sekitar 165 kata/menit, seperti ujian asli)
 
 ```text
 NARRATOR: Part 4. You will hear part of a lecture about urban soundscapes. First, look at questions 31 to 40.
@@ -689,7 +689,7 @@ WOMAN: I lost my pen. Can I borrow one?
 
 - Set: TOEFL iBT (format 2026) · Easy 1 (`toefl-easy1.json`), unit `TFE-L2`: Listen to a Conversation
 - Speaker: MAN, NARRATOR, WOMAN (casting TOEFL)
-- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas)
 
 ```text
 NARRATOR: Listen to a conversation between a student and a librarian.
@@ -715,7 +715,7 @@ MAN: Thank you. I'll go there now.
 
 - Set: TOEFL iBT (format 2026) · Easy 1 (`toefl-easy1.json`), unit `TFE-L3`: Listen to an Announcement
 - Speaker: NARRATOR, WOMAN (casting TOEFL)
-- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas)
 
 ```text
 NARRATOR: Listen to an announcement on a university campus.
@@ -732,7 +732,7 @@ WOMAN: Hello, everyone. The campus bus will not run tomorrow morning because of 
 
 - Set: TOEFL iBT (format 2026) · Easy 1 (`toefl-easy1.json`), unit `TFE-L4`: Listen to an Academic Talk
 - Speaker: MAN, NARRATOR (casting TOEFL)
-- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas) · status: **BELUM ADA**
+- Tingkat: **Easy** (sekitar 130 kata/menit, sangat jelas)
 
 ```text
 NARRATOR: Listen to part of a talk in a biology class.
