@@ -1,0 +1,1046 @@
+{
+ "tryout": {
+  "code": "TOEFL-EASY1",
+  "exam_type": "toefl",
+  "difficulty": "easy",
+  "title": "TOEFL iBT (format 2026) · Easy 1",
+  "slug": "toefl-ibt-easy-1",
+  "description": "Pemanasan TOEFL iBT format 2026: teks lebih pendek dan kosakata sehari-hari, struktur sama dengan ujian asli. Skor estimasi skala 1-6 dengan pembahasan bahasa Indonesia.",
+  "requires_pro": false,
+  "instructions": "Format mengikuti TOEFL iBT sejak Januari 2026. Siapkan headset dan mikrofon.",
+  "ordering": 20
+ },
+ "sections": [
+  {
+   "skill": "reading",
+   "duration_seconds": 1800,
+   "question_count": 26,
+   "questions_per_unit": 10,
+   "units": [
+    "TFE-R1",
+    "TFE-R2",
+    "TFE-R3",
+    "TFE-R4",
+    "TFE-R5"
+   ],
+   "instructions": "Complete the Words, Read in Daily Life, Read an Academic Passage, lalu Build a Sentence."
+  },
+  {
+   "skill": "listening",
+   "duration_seconds": 1500,
+   "question_count": 16,
+   "questions_per_unit": 7,
+   "units": [
+    "TFE-L1",
+    "TFE-L2",
+    "TFE-L3",
+    "TFE-L4"
+   ],
+   "instructions": "Choose a Response, Conversation, Announcement, Academic Talk."
+  },
+  {
+   "skill": "writing",
+   "duration_seconds": 1380,
+   "question_count": 2,
+   "units": [
+    "TFE-W"
+   ],
+   "instructions": "Write an Email (7 menit) dan Academic Discussion (10 menit, min. 100 kata)."
+  },
+  {
+   "skill": "speaking",
+   "duration_seconds": 480,
+   "question_count": 2,
+   "units": [
+    "TFE-S"
+   ],
+   "instructions": "Listen and Repeat, lalu Take an Interview."
+  }
+ ],
+ "units": [
+  {
+   "code": "TFE-R1",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Complete the Words",
+   "status": "published",
+   "passage": "# Complete the Words\n\nMany people enjoy dri(1)_____ a cup of tea in the morning. Tea was fir(2)__ grown in China thousands of years ago. Today, it is pop(3)____ all over the world. There are many dif(4)______ kinds of tea, such as green tea and black tea. All of them co(5)__ from the same plant. The difference is how the lea(6)___ are dried after they are picked. Green tea is dried qui(7)____, so it keeps a light color. Black tea is left in the air for a lon(8)___ time, so it becomes dark. Some people add milk or su(9)___ to their tea, but others like it pla(10)__.",
+   "context": "Lengkapi huruf yang hilang. Tulis kata lengkapnya."
+  },
+  {
+   "code": "TFE-R2",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read in Daily Life · Text message",
+   "status": "published",
+   "passage": "# Read in Daily Life · Text message\n\n**From:** Maya\n**To:** Ben\n\nHi Ben! The study group is meeting at **4 p.m. today**, not 3 p.m. Room 210 is busy, so we will use **Room 105** on the first floor. Please bring your chemistry notes. I will bring snacks. See you there!"
+  },
+  {
+   "code": "TFE-R3",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read in Daily Life · Notice",
+   "status": "published",
+   "passage": "# Read in Daily Life · Notice\n\n**CAMPUS CAFÉ · NEW HOURS**\n\nFrom **Monday, 3 March**, the Campus Café will open at **7 a.m.** instead of 8 a.m.\n\n- Breakfast is served until 10:30 a.m.\n- Show your student card for 10% off all drinks.\n- The café is closed on Sundays."
+  },
+  {
+   "code": "TFE-R4",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read an Academic Passage",
+   "status": "published",
+   "passage": "# Read an Academic Passage · Why we sleep\n\nEvery animal with a brain needs sleep. Humans spend about one third of their lives asleep. For a long time, scientists did not fully understand why sleep is so important, but research has given us some clear answers.\n\nFirst, sleep helps the brain store memories. During the day, we learn many new things. At night, the brain sorts this information and keeps the important parts. Students who sleep well after studying usually remember more than students who stay up all night.\n\nSecond, sleep helps the body repair itself. While we sleep, the body fixes small injuries and builds new cells. This is one reason why people who are sick often feel very tired.\n\nDoctors say that most adults need seven to nine hours of sleep each night. Teenagers need even more, about eight to ten hours. Using phones late at night can make it harder to fall asleep, because the bright screen tells the brain that it is still daytime."
+  },
+  {
+   "code": "TFE-R5",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Build a Sentence",
+   "status": "published",
+   "passage": "# Build a Sentence\n\nPilih urutan kata yang membentuk kalimat bahasa Inggris yang benar dan menjawab percakapan."
+  },
+  {
+   "code": "TFE-L1",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen and Choose a Response",
+   "status": "published",
+   "transcript": "NARRATOR: Listen and Choose a Response. You will hear a short question or statement. Choose the best response. Number 1.\nWOMAN: What time does the bookstore close today?\nNARRATOR: Number 2.\nMAN: Thank you so much for helping me with my homework.\nNARRATOR: Number 3.\nWOMAN: Do you want to have lunch together?\nNARRATOR: Number 4.\nMAN: Where did you buy that jacket?\nNARRATOR: Number 5.\nWOMAN: I lost my pen. Can I borrow one?"
+  },
+  {
+   "code": "TFE-L2",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to a Conversation",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to a conversation between a student and a librarian.\nMAN: Hi, I'd like to borrow this book, please.\nWOMAN: Sure. Can I see your student card?\nMAN: Here you go.\nWOMAN: Thanks. You can keep the book for two weeks. It's due back on the twentieth.\nMAN: What if I need it for longer?\nWOMAN: You can renew it online one time, for another two weeks.\nMAN: Great. And where can I print my essay?\nWOMAN: The printers are on the second floor, next to the computer room.\nMAN: Thank you. I'll go there now."
+  },
+  {
+   "code": "TFE-L3",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to an Announcement",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to an announcement on a university campus.\nWOMAN: Hello, everyone. The campus bus will not run tomorrow morning because of road repairs. The bus will start again at twelve noon. Students who need to get to class in the morning can use the free bicycles in front of the main gate. Thank you."
+  },
+  {
+   "code": "TFE-L4",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to an Academic Talk",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to part of a talk in a biology class.\nMAN: Today we're going to talk about camels. Camels live in deserts, where there is very little water. Many people think camels keep water in their humps, but that is not true. The hump is full of fat.\nMAN: When there is no food, a camel can use this fat for energy. That's why a camel's hump becomes smaller when it doesn't eat for a long time.\nMAN: So how do camels survive without water? Their bodies lose very little water. They don't sweat much, even when it is very hot. And when they find water, they can drink a lot very quickly, more than one hundred liters in about ten minutes."
+  },
+  {
+   "code": "TFE-W",
+   "exam_type": "toefl",
+   "skill": "writing",
+   "title": "Writing",
+   "status": "published"
+  },
+  {
+   "code": "TFE-S",
+   "exam_type": "toefl",
+   "skill": "speaking",
+   "title": "Speaking",
+   "status": "published"
+  }
+ ],
+ "questions": [
+  {
+   "id": "TFE-R01",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (1): dri_____",
+   "pembahasan": "\"enjoy\" diikuti kata kerja bentuk -ing: enjoy drinking. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "drinking",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R02",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (2): fir__",
+   "pembahasan": "\"was first grown\" = pertama kali ditanam. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "first",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R03",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (3): pop____",
+   "pembahasan": "\"is popular all over the world\" = populer di seluruh dunia. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "popular",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R04",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (4): dif______",
+   "pembahasan": "\"many different kinds\" = banyak jenis berbeda. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "different",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R05",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (5): co__",
+   "pembahasan": "\"come from the same plant\": subjek jamak \"All of them\", jadi come (tanpa -s). Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "come",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R06",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (6): lea___",
+   "pembahasan": "\"the leaves are dried\": jamak dari leaf adalah leaves. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "leaves",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R07",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (7): qui____",
+   "pembahasan": "Menerangkan kata kerja \"is dried\", jadi adverb: quickly. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "quickly",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R08",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (8): lon___",
+   "pembahasan": "\"for a longer time\" membandingkan dengan teh hijau. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "longer",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R09",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (9): su___",
+   "pembahasan": "\"milk or sugar\": dua hal yang biasa ditambahkan ke teh. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "sugar",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R10",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (10): pla__",
+   "pembahasan": "\"like it plain\" = tanpa tambahan apa pun. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "plain",
+   "unit": "TFE-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFE-R11",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What time does the study group meet today?",
+   "pembahasan": "Pesannya: \"meeting at 4 p.m. today, not 3 p.m.\" 3 p.m. adalah jam lama.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "3 p.m.",
+    "4 p.m.",
+    "10 a.m.",
+    "2 p.m."
+   ],
+   "unit": "TFE-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFE-R12",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why is the group using a different room?",
+   "pembahasan": "\"Room 210 is busy, so we will use Room 105.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Room 210 is busy.",
+    "Room 105 is bigger.",
+    "Room 210 is closed for cleaning.",
+    "Ben asked to change rooms."
+   ],
+   "unit": "TFE-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFE-R13",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What should Ben bring?",
+   "pembahasan": "\"Please bring your chemistry notes.\" Snack dibawa Maya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Snacks",
+    "His student card",
+    "A laptop",
+    "His chemistry notes"
+   ],
+   "unit": "TFE-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFE-R14",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is changing at the Campus Café?",
+   "pembahasan": "\"will open at 7 a.m. instead of 8 a.m.\" Yang berubah jam buka.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Its prices",
+    "Its location",
+    "Its opening time",
+    "Its menu"
+   ],
+   "unit": "TFE-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFE-R15",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How can students get a discount?",
+   "pembahasan": "\"Show your student card for 10% off all drinks.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "By coming before 8 a.m.",
+    "By showing their student card",
+    "By ordering breakfast",
+    "By visiting on Sunday"
+   ],
+   "unit": "TFE-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFE-R16",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "When is the café closed?",
+   "pembahasan": "\"The café is closed on Sundays.\" 10:30 hanya batas sarapan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "On Sundays",
+    "On Saturdays",
+    "On Mondays",
+    "After 10:30 a.m."
+   ],
+   "unit": "TFE-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFE-R17",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the passage mainly about?",
+   "pembahasan": "Paragraf 1 dan isi bacaan membahas alasan tidur itu penting.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "How phones are made",
+    "How to fall asleep quickly",
+    "Why animals have brains",
+    "Why sleep is important"
+   ],
+   "unit": "TFE-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFE-R18",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, what does the brain do at night?",
+   "pembahasan": "\"At night, the brain sorts this information and keeps the important parts.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "It stops working.",
+    "It forgets everything.",
+    "It sorts and stores important information.",
+    "It builds new muscles."
+   ],
+   "unit": "TFE-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFE-R19",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why do sick people often feel tired?",
+   "pembahasan": "Paragraf 3: tubuh memperbaiki diri saat tidur, \"This is one reason why people who are sick often feel very tired.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "They use their phones too much.",
+    "Their body is repairing itself during sleep.",
+    "They study too much.",
+    "They drink too much tea."
+   ],
+   "unit": "TFE-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFE-R20",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How many hours of sleep do teenagers need?",
+   "pembahasan": "\"Teenagers need even more, about eight to ten hours.\" Tujuh sampai sembilan untuk orang dewasa.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Eight to ten",
+    "Seven to nine",
+    "Six to seven",
+    "Ten to twelve"
+   ],
+   "unit": "TFE-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFE-R21",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why can phones make it harder to fall asleep?",
+   "pembahasan": "\"the bright screen tells the brain that it is still daytime.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "They are too loud.",
+    "They are too heavy.",
+    "They make people hungry.",
+    "The bright screen tells the brain it is still daytime."
+   ],
+   "unit": "TFE-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFE-R22",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Where are you going?\nB: ________ (to / am / I / going / the library)",
+   "pembahasan": "Present continuous: Subjek + am + V-ing + keterangan tempat.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Am I going to the library.",
+    "I going am to the library.",
+    "I am going to the library.",
+    "I am to going the library."
+   ],
+   "unit": "TFE-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFE-R23",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: What do you usually eat for breakfast?\nB: ________ (eat / I / usually / rice)",
+   "pembahasan": "Adverb frekuensi (usually) ditaruh sebelum kata kerja utama: I usually eat.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "I eat usually rice.",
+    "I usually eat rice.",
+    "Usually I rice eat.",
+    "I rice usually eat."
+   ],
+   "unit": "TFE-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFE-R24",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Is this your bag?\nB: ________ (mine / it / not / is)",
+   "pembahasan": "Kalimat negatif: Subjek + is + not + pelengkap.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "No, it is not mine.",
+    "No, it not is mine.",
+    "No, mine is not it.",
+    "No, is it not mine."
+   ],
+   "unit": "TFE-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFE-R25",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: When did you arrive?\nB: ________ (arrived / I / ago / two hours)",
+   "pembahasan": "\"ago\" ditaruh setelah jangka waktu: two hours ago.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "I two hours arrived ago.",
+    "I arrived ago two hours.",
+    "Ago I arrived two hours.",
+    "I arrived two hours ago."
+   ],
+   "unit": "TFE-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFE-R26",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Can you help me?\nB: ________ (what / you / do / need)?",
+   "pembahasan": "Pertanyaan langsung: Kata tanya + do + subjek + kata kerja.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "What need you do?",
+    "Do what you need?",
+    "What do you need?",
+    "What you do need?"
+   ],
+   "unit": "TFE-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFE-L01",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 1: Choose the best response.",
+   "pembahasan": "\"What time\" menanyakan jam, jadi \"At six o'clock.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "On Main Street.",
+    "At six o'clock.",
+    "Yes, I bought two books.",
+    "It was expensive."
+   ],
+   "unit": "TFE-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFE-L02",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 2: Choose the best response.",
+   "pembahasan": "Respons wajar untuk ucapan terima kasih: \"You're welcome.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "You're welcome.",
+    "Yes, it is.",
+    "I don't have homework.",
+    "At home."
+   ],
+   "unit": "TFE-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFE-L03",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 3: Choose the best response.",
+   "pembahasan": "Ajakan makan siang dijawab dengan menerima: \"Sure, that sounds great.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "No, I'm not a student.",
+    "I had it yesterday.",
+    "It's on the table.",
+    "Sure, that sounds great."
+   ],
+   "unit": "TFE-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFE-L04",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 4: Choose the best response.",
+   "pembahasan": "\"Where\" menanyakan tempat: \"At the mall near my house.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Last winter.",
+    "It's blue.",
+    "At the mall near my house.",
+    "Because it was cold."
+   ],
+   "unit": "TFE-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFE-L05",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 5: Choose the best response.",
+   "pembahasan": "Permintaan meminjam dijawab dengan memberi: \"Of course. Here you are.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "I lost it too.",
+    "Of course. Here you are.",
+    "It's a red pen.",
+    "No, I don't write."
+   ],
+   "unit": "TFE-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFE-L06",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the student want to do first?",
+   "pembahasan": "Kalimat pertamanya: \"I'd like to borrow this book.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Borrow a book",
+    "Print an essay",
+    "Return a book",
+    "Use a computer"
+   ],
+   "unit": "TFE-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TFE-L07",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How long can the student keep the book at first?",
+   "pembahasan": "\"You can keep the book for two weeks.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "One week",
+    "One month",
+    "Three weeks",
+    "Two weeks"
+   ],
+   "unit": "TFE-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TFE-L08",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How many times can the book be renewed online?",
+   "pembahasan": "\"You can renew it online one time.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Three times",
+    "Twice",
+    "Once",
+    "It cannot be renewed"
+   ],
+   "unit": "TFE-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TFE-L09",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Where are the printers?",
+   "pembahasan": "\"The printers are on the second floor, next to the computer room.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "On the first floor",
+    "On the second floor, next to the computer room",
+    "Next to the main entrance",
+    "In the computer room on the third floor"
+   ],
+   "unit": "TFE-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TFE-L10",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why will the bus not run tomorrow morning?",
+   "pembahasan": "\"because of road repairs\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Because of road repairs",
+    "Because of bad weather",
+    "Because it is a holiday",
+    "Because the driver is sick"
+   ],
+   "unit": "TFE-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TFE-L11",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "When will the bus start again?",
+   "pembahasan": "\"The bus will start again at twelve noon.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "At 8 a.m.",
+    "At 10 a.m.",
+    "The next day",
+    "At twelve noon"
+   ],
+   "unit": "TFE-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TFE-L12",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What can students use in the morning?",
+   "pembahasan": "\"can use the free bicycles in front of the main gate.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "A different bus",
+    "Taxis",
+    "Free bicycles",
+    "The train"
+   ],
+   "unit": "TFE-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TFE-L13",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the talk mainly about?",
+   "pembahasan": "Seluruh pembicaraan membahas cara unta bertahan di gurun.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Why deserts are hot",
+    "How camels survive in deserts",
+    "How to ride a camel",
+    "Where camels come from"
+   ],
+   "unit": "TFE-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TFE-L14",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is inside a camel's hump?",
+   "pembahasan": "\"The hump is full of fat.\" Air adalah anggapan keliru yang dibantah dosen.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Fat",
+    "Water",
+    "Air",
+    "Muscle"
+   ],
+   "unit": "TFE-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TFE-L15",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why does a camel's hump get smaller?",
+   "pembahasan": "\"a camel can use this fat for energy... hump becomes smaller when it doesn't eat.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "It drinks too much water.",
+    "It gets older.",
+    "It sweats a lot.",
+    "It uses the fat when it has no food."
+   ],
+   "unit": "TFE-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TFE-L16",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How much water can a camel drink in about ten minutes?",
+   "pembahasan": "\"more than one hundred liters in about ten minutes\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "About ten liters",
+    "About fifty liters",
+    "More than one hundred liters",
+    "Less than one liter"
+   ],
+   "unit": "TFE-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TFE-W1",
+   "exam_type": "toefl",
+   "subtes": "writing",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "Write an Email (about 7 minutes)\n\nYour friend Alex invited you to a birthday party this Saturday, but you have a family event on the same day.\n\nWrite an email to Alex. In your email:\n- thank Alex for the invitation\n- explain why you cannot come\n- suggest another time to meet",
+   "pembahasan": "Penilai melihat apakah ketiga poin terjawab dengan kalimat jelas dan nada ramah. Sekitar 80-120 kata sudah cukup.",
+   "status": "published",
+   "unit": "TFE-W",
+   "part": 1,
+   "minimal_kata": 80,
+   "rubrik": "writing_v1",
+   "kerangka": [
+    "Salam: \"Hi Alex,\"",
+    "Terima kasih atas undangannya.",
+    "Alasan singkat: ada acara keluarga di hari yang sama.",
+    "Usulan: \"How about having lunch together next week?\"",
+    "Penutup ramah + nama."
+   ]
+  },
+  {
+   "id": "TFE-W2",
+   "exam_type": "toefl",
+   "subtes": "writing",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "Write for an Academic Discussion (about 10 minutes)\n\nProfessor: This week we are talking about healthy habits. Should schools give students more time for sports and exercise, even if it means fewer hours for other subjects? Why or why not?\n\nRina: Yes. Exercise helps students stay healthy and focus better in class.\n\nTom: I don't think so. Students already have too little time for important subjects like math and science.\n\nWrite a response that contributes to the discussion. Write at least 100 words.",
+   "pembahasan": "Nilai tinggi didapat bila kamu menambah ide baru, bukan mengulang Rina atau Tom, dan memakai contoh spesifik.",
+   "status": "published",
+   "unit": "TFE-W",
+   "part": 2,
+   "minimal_kata": 100,
+   "rubrik": "writing_v1",
+   "kerangka": [
+    "Posisi jelas di kalimat pertama.",
+    "Satu alasan utama + contoh dari pengalamanmu.",
+    "Tanggapi Rina atau Tom: \"I understand Tom's point, but ...\"",
+    "Tambahkan ide baru (misalnya olahraga singkat di sela pelajaran).",
+    "Kalimat penutup."
+   ]
+  },
+  {
+   "id": "TFE-S1",
+   "exam_type": "toefl",
+   "subtes": "speaking",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Listen and Repeat · Ucapkan ulang setiap kalimat dengan jelas, satu per satu.",
+   "pembahasan": "Bagian ini menilai pelafalan dan ketepatan. Ucapkan setiap kata, jangan menambah atau menghilangkan kata, dan jaga intonasi alami.",
+   "status": "published",
+   "unit": "TFE-S",
+   "part": 1,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "Good morning, everyone.",
+    "The class starts at nine.",
+    "Please turn off your phones.",
+    "The cafeteria is next to the library.",
+    "You can find the schedule on the school website.",
+    "If you are late, please enter the room quietly."
+   ],
+   "waktu_bicara": 90
+  },
+  {
+   "id": "TFE-S2",
+   "exam_type": "toefl",
+   "subtes": "speaking",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Take an Interview · Jawab setiap pertanyaan sekitar 45 detik.",
+   "pembahasan": "Pola aman: jawab langsung, beri 1-2 alasan, lalu contoh dari hidupmu. Kalimat sederhana yang lancar lebih baik daripada kalimat rumit yang terputus.",
+   "status": "published",
+   "unit": "TFE-S",
+   "part": 2,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "What is your favorite food? Why do you like it?",
+    "Tell me about a friend you spend a lot of time with.",
+    "Do you like to wake up early or late? Why?",
+    "What do you usually do on weekends?"
+   ],
+   "waktu_bicara": 200
+  }
+ ],
+ "media": {
+  "units": {
+   "TFE-L1": {
+    "audio": "toefl-easy1-listening-1.mp3"
+   },
+   "TFE-L2": {
+    "audio": "toefl-easy1-listening-2.mp3"
+   },
+   "TFE-L3": {
+    "audio": "toefl-easy1-listening-3.mp3"
+   },
+   "TFE-L4": {
+    "audio": "toefl-easy1-listening-4.mp3"
+   }
+  },
+  "questions": {}
+ }
+}

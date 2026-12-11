@@ -1,0 +1,1805 @@
+{
+ "tryout": {
+  "code": "IELTS-EASY1",
+  "exam_type": "ielts",
+  "difficulty": "easy",
+  "title": "IELTS Academic · Easy 1",
+  "slug": "ielts-academic-easy-1",
+  "description": "Pemanasan IELTS Academic: format lengkap 4 skill dengan teks lebih pendek dan jawaban lebih tersurat. Skor estimasi biasanya lebih tinggi dari ujian asli.",
+  "requires_pro": false,
+  "instructions": "Kerjakan seperti ujian asli: siapkan headset, cari tempat tenang, dan jangan buka kamus.",
+  "ordering": 10
+ },
+ "sections": [
+  {
+   "skill": "listening",
+   "duration_seconds": 1800,
+   "transfer_seconds": 0,
+   "question_count": 40,
+   "questions_per_unit": 10,
+   "units": [
+    "IEE-L1",
+    "IEE-L2",
+    "IEE-L3",
+    "IEE-L4"
+   ],
+   "instructions": "4 part, masing-masing 10 soal. Baca soal sebelum audio diputar. Perhatikan batas kata."
+  },
+  {
+   "skill": "reading",
+   "duration_seconds": 3600,
+   "question_count": 40,
+   "questions_per_unit": 14,
+   "units": [
+    "IEE-R1",
+    "IEE-R2",
+    "IEE-R3"
+   ],
+   "instructions": "3 teks, 40 soal. Alokasikan sekitar 20 menit per teks."
+  },
+  {
+   "skill": "writing",
+   "duration_seconds": 3600,
+   "question_count": 2,
+   "units": [
+    "IEE-W"
+   ],
+   "instructions": "Task 1 minimal 150 kata (20 menit), Task 2 minimal 250 kata (40 menit)."
+  },
+  {
+   "skill": "speaking",
+   "duration_seconds": 840,
+   "question_count": 3,
+   "units": [
+    "IEE-S"
+   ],
+   "instructions": "Part 1 tanya jawab, Part 2 kartu topik, Part 3 diskusi."
+  }
+ ],
+ "units": [
+  {
+   "code": "IEE-L1",
+   "exam_type": "ielts",
+   "skill": "listening",
+   "title": "Part 1 · Lakeside Sports Centre",
+   "status": "published",
+   "transcript": "NARRATOR: Part 1. You will hear a woman phoning a sports centre to join a swimming class. First, you have some time to look at questions 1 to 10. Now listen carefully and answer questions 1 to 10.\nMAN: Good afternoon, Lakeside Sports Centre. How can I help?\nWOMAN: Hello. I'd like to join a swimming class for adults, please.\nMAN: Of course. We have a beginners' class and an improvers' class. Which one would you like?\nWOMAN: The beginners' class, please. I can't really swim yet.\nMAN: No problem. Can I have your name?\nWOMAN: Yes, it's Sarah Penfold.\nMAN: Could you spell your surname for me?\nWOMAN: P, E, N, F, O, L, D.\nMAN: Thank you. And how old are you, Sarah?\nWOMAN: I'm thirty-four.\nMAN: And your email address?\nWOMAN: It's sarah dot penfold at mailbox dot com.\nMAN: Great. The beginners' class is on Tuesday evenings.\nWOMAN: What time does it start?\nMAN: At six thirty, and it lasts for forty-five minutes.\nWOMAN: How much does it cost?\nMAN: It's forty pounds for eight lessons.\nWOMAN: That's fine. Do I need to bring anything?\nMAN: Just a swimming costume and a towel. We give you a swimming cap.\nWOMAN: And where do I go when I arrive?\nMAN: Go to the reception desk first. The pool is downstairs.\nWOMAN: Lovely. When does the next course start?\nMAN: On the fourth of May.\nWOMAN: Perfect. Thank you very much.\nNARRATOR: That is the end of Part 1.",
+   "context": "Percakapan telepon tentang kelas renang."
+  },
+  {
+   "code": "IEE-L2",
+   "exam_type": "ielts",
+   "skill": "listening",
+   "title": "Part 2 · Hartley Town Museum",
+   "status": "published",
+   "transcript": "NARRATOR: Part 2. You will hear a guide talking to visitors at the start of a tour of a town museum. First, look at questions 11 to 20.\nMAN: Good morning, everyone, and welcome to the Hartley Town Museum. My name is David, and I'll be your guide today.\nMAN: The museum building is quite old. It was built in eighteen ninety as a school, and it became a museum in nineteen sixty.\nMAN: The tour takes about one hour. Please don't touch the objects in the glass cases, but you are welcome to take photos without a flash.\nMAN: Our most famous object is a large wooden boat that was found in the river. Children usually like the toy room best, but the boat is what most visitors come to see.\nMAN: The museum is free for everyone on Wednesdays. On other days, adults pay five pounds.\nMAN: Now, please look at the plan of the ground floor. We are standing at the entrance, at the bottom of the plan.\nMAN: The ticket desk is on your right as you come in.\nMAN: The cloakroom, where you can leave your bags, is on your left.\nMAN: Walk straight ahead into the main hall. The wooden boat is in the middle of the main hall.\nMAN: At the end of the main hall, on the left, is the toy room.\nMAN: On the right at the end of the hall is the gift shop.\nMAN: And finally, the café is in the top left corner, next to the garden.\nNARRATOR: That is the end of Part 2.",
+   "context": "Pemandu menjelaskan museum kepada pengunjung."
+  },
+  {
+   "code": "IEE-L3",
+   "exam_type": "ielts",
+   "skill": "listening",
+   "title": "Part 3 · Presentation on recycling",
+   "status": "published",
+   "transcript": "NARRATOR: Part 3. You will hear two students, Amy and Leo, talking about a presentation they have to give. First, look at questions 21 to 30.\nAMY: Hi Leo. Have you thought about our presentation on recycling?\nLEO: Yes, a little. I think we should talk about recycling at our university.\nAMY: Good idea. I found some information. The university recycles about forty percent of its rubbish.\nLEO: That's lower than I thought. What do students throw away most?\nAMY: Mostly paper. Plastic bottles are second.\nLEO: OK. How long should the presentation be?\nAMY: The teacher said ten minutes, and then five minutes for questions.\nLEO: Should we use slides?\nAMY: Yes, slides with lots of pictures. Not too many words.\nLEO: And what will we suggest at the end?\nAMY: I think we should suggest more recycling bins in the library. That's where people throw away the most paper.\nLEO: Good. Now, let's divide the work. I can find the pictures.\nAMY: Great. I'll write the introduction.\nLEO: What about the survey of students? It's a lot of work.\nAMY: Let's do it together.\nLEO: OK. And I'll make the slides, because I'm good with computers.\nAMY: Then I'll practise the timing and keep us under ten minutes.\nNARRATOR: That is the end of Part 3.",
+   "context": "Diskusi dua mahasiswa."
+  },
+  {
+   "code": "IEE-L4",
+   "exam_type": "ielts",
+   "skill": "listening",
+   "title": "Part 4 · Lecture: the history of the bicycle",
+   "status": "published",
+   "transcript": "NARRATOR: Part 4. You will hear part of a lecture about the history of the bicycle. First, look at questions 31 to 40.\nWOMAN: Today I'm going to talk about the history of the bicycle. The first machine like a bicycle was made in Germany in eighteen seventeen. It was made of wood and it had no pedals. People sat on it and pushed it along with their feet.\nWOMAN: In the eighteen sixties, pedals were added to the front wheel. These bicycles were very uncomfortable, so people called them \"boneshakers\".\nWOMAN: Next came the high-wheel bicycle, which had a very big front wheel. It was fast, but it was also dangerous, because riders often fell off.\nWOMAN: The safety bicycle arrived in the eighteen eighties. It had two wheels of the same size and a chain, just like bicycles today.\nWOMAN: Soon after that, air-filled tyres made riding much more comfortable.\nWOMAN: Bicycles changed people's lives. For example, they gave women more freedom, because women could travel on their own.\nWOMAN: Today, many cities are building special bicycle lanes. Cycling is cheap, it is good for your health, and it does not cause pollution.\nWOMAN: In some countries, such as the Netherlands, there are more bicycles than people.\nNARRATOR: That is the end of Part 4.",
+   "context": "Kuliah singkat."
+  },
+  {
+   "code": "IEE-R1",
+   "exam_type": "ielts",
+   "skill": "reading",
+   "title": "Passage 1 · The humble potato",
+   "status": "published",
+   "passage": "# The humble potato\n\nThe potato is one of the most important foods in the world. Today, it is grown in more than 150 countries, and only rice, wheat and maize are eaten more widely. However, the potato has not always been so popular.\n\nPotatoes first came from South America. People in the Andes mountains, in what is now Peru, began growing them about 8,000 years ago. The mountains are cold and the soil is poor, but potatoes grow well there. The people of the Andes developed hundreds of different kinds of potato, in many shapes and colours.\n\nIn the sixteenth century, Spanish sailors brought potatoes back to Europe. At first, many Europeans did not trust the new food. Some people thought potatoes caused illness, and others simply did not like the taste. For many years, potatoes were mainly used to feed animals.\n\nThis slowly changed in the eighteenth century. Farmers discovered that potatoes could grow in places where wheat could not. They also produced much more food from the same area of land. In years when other crops failed, potatoes helped many families to avoid hunger. As a result, governments in several countries encouraged farmers to grow them.\n\nPotatoes are also good for our health. They contain vitamin C, which helps the body fight illness, and they are a good source of energy. Most of the vitamins are found just under the skin, so cooking potatoes with their skin on is the healthiest way to eat them. Frying potatoes in oil, however, adds a lot of fat.\n\nToday, China grows more potatoes than any other country, followed by India. Scientists are now developing new kinds of potato that can grow in hot and dry places. They hope that this will help farmers as the climate changes."
+  },
+  {
+   "code": "IEE-R2",
+   "exam_type": "ielts",
+   "skill": "reading",
+   "title": "Passage 2 · Why do we yawn?",
+   "status": "published",
+   "passage": "# Why do we yawn?\n\n**A** Everybody yawns. We yawn when we are tired, when we are bored, and sometimes for no clear reason at all. Even babies yawn before they are born. But although yawning is very common, scientists still do not fully agree on why we do it.\n\n**B** For a long time, people believed that we yawn because our bodies need more oxygen. However, experiments have not supported this idea. When people breathed air with extra oxygen, they did not yawn less. When they breathed air with less oxygen, they did not yawn more.\n\n**C** A newer idea is that yawning helps to cool the brain. When we yawn, we take in a large amount of air, and this may lower the temperature of the blood going to the head. In one study, people yawned less when they held a cold pack against their forehead.\n\n**D** Yawning is also famous for being \"catching\". If you see someone yawn, you are likely to yawn too. Even reading about yawning can make some people yawn. Some scientists think this is connected to empathy, our ability to understand other people's feelings, because people tend to \"catch\" yawns more easily from family and friends than from strangers.\n\n**E** Humans are not the only animals that yawn. Dogs, cats, fish and birds all yawn. Interestingly, dogs can catch yawns from their owners, which suggests that they pay close attention to human behaviour.\n\n**F** Although yawning is usually harmless, yawning far more than usual can sometimes be a sign of a health problem, such as a sleep disorder. Doctors therefore sometimes ask patients how often they yawn."
+  },
+  {
+   "code": "IEE-R3",
+   "exam_type": "ielts",
+   "skill": "reading",
+   "title": "Passage 3 · Should schools stop giving homework?",
+   "status": "published",
+   "passage": "# Should schools stop giving homework?\n\nIn many countries, students spend several hours every week doing homework. In recent years, however, some schools have reduced homework or stopped giving it completely, especially for younger children. Is this a good idea?\n\nSupporters of homework say that it helps students practise what they have learned in class. I agree that practice is important, particularly for subjects such as mathematics and languages. Homework can also teach students to plan their time and work on their own, skills that they will need at university and at work.\n\nHowever, I believe that too much homework can do more harm than good. Research shows that for primary school children, homework has little effect on test results. For older students, homework is useful, but only up to a point: after about two hours a night, the benefits seem to disappear. Students who spend too long on homework often feel stressed and have less time for sleep, sport and family life.\n\nAnother problem is that homework is not fair to everyone. Some children have a quiet place to study and parents who can help them. Others share a small room with brothers and sisters or have parents who work in the evenings. For these students, homework can make the gap between rich and poor families even bigger.\n\nIn my opinion, the answer is not to ban homework completely but to give less of it and make it better. Short tasks, such as reading a book or preparing questions for the next lesson, are more useful than long worksheets. Schools could also offer homework clubs, where students can study after school with a teacher.\n\nIn the end, homework should help students learn, not simply fill their evenings."
+  },
+  {
+   "code": "IEE-W",
+   "exam_type": "ielts",
+   "skill": "writing",
+   "title": "Writing",
+   "status": "published"
+  },
+  {
+   "code": "IEE-S",
+   "exam_type": "ielts",
+   "skill": "speaking",
+   "title": "Speaking",
+   "status": "published"
+  }
+ ],
+ "questions": [
+  {
+   "id": "IEE-L01",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Class: ________ (ONE WORD)",
+   "pembahasan": "Sarah memilih \"the beginners' class\" karena belum bisa berenang. Improvers adalah pilihan lain yang tidak diambil.",
+   "status": "published",
+   "kunci": "beginners",
+   "jawaban_alternatif": [
+    "beginner",
+    "beginners'"
+   ],
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L02",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Surname: Sarah ________",
+   "pembahasan": "Ejaannya disebut huruf per huruf: P-E-N-F-O-L-D.",
+   "status": "published",
+   "kunci": "Penfold",
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L03",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Age: ________",
+   "pembahasan": "\"I'm thirty-four.\"",
+   "status": "published",
+   "kunci": "34",
+   "jawaban_alternatif": [
+    "thirty-four"
+   ],
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L04",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Day of class: ________",
+   "pembahasan": "\"The beginners' class is on Tuesday evenings.\"",
+   "status": "published",
+   "kunci": "Tuesday",
+   "jawaban_alternatif": [
+    "Tuesdays"
+   ],
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L05",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Start time: ________ p.m.",
+   "pembahasan": "\"At six thirty, and it lasts for forty-five minutes.\" 45 adalah durasi, bukan jam mulai.",
+   "status": "published",
+   "kunci": "6.30",
+   "jawaban_alternatif": [
+    "6:30",
+    "six thirty",
+    "630"
+   ],
+   "unit": "IEE-L1",
+   "batas_kata": 2,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L06",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Cost for eight lessons: £ ________",
+   "pembahasan": "\"It's forty pounds for eight lessons.\"",
+   "status": "published",
+   "kunci": "40",
+   "jawaban_alternatif": [
+    "forty",
+    "40.00"
+   ],
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L07",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Bring: a swimming costume and a ________",
+   "pembahasan": "\"Just a swimming costume and a towel.\" Topi renang disediakan.",
+   "status": "published",
+   "kunci": "towel",
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L08",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "On arrival, go to the ________ desk",
+   "pembahasan": "\"Go to the reception desk first.\"",
+   "status": "published",
+   "kunci": "reception",
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L09",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The pool is ________ (ONE WORD)",
+   "pembahasan": "\"The pool is downstairs.\"",
+   "status": "published",
+   "kunci": "downstairs",
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L10",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Next course starts: ________ May (ONE NUMBER)",
+   "pembahasan": "\"On the fourth of May.\"",
+   "status": "published",
+   "kunci": "4",
+   "jawaban_alternatif": [
+    "4th",
+    "fourth",
+    "four"
+   ],
+   "unit": "IEE-L1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L11",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The museum building was originally",
+   "pembahasan": "\"It was built in 1890 as a school, and it became a museum in 1960.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "a hospital.",
+    "a school.",
+    "a library."
+   ],
+   "unit": "IEE-L2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L12",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Visitors are allowed to",
+   "pembahasan": "\"you are welcome to take photos without a flash.\" Menyentuh benda di kaca dilarang.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "touch objects in glass cases.",
+    "bring food into the museum.",
+    "take photos without a flash."
+   ],
+   "unit": "IEE-L2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L13",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What do most visitors come to see?",
+   "pembahasan": "\"Children usually like the toy room best, but the boat is what most visitors come to see.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "the wooden boat",
+    "the toy room",
+    "the garden"
+   ],
+   "unit": "IEE-L2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L14",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The museum is free for everyone on",
+   "pembahasan": "\"The museum is free for everyone on Wednesdays.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Mondays.",
+    "Wednesdays.",
+    "Saturdays."
+   ],
+   "unit": "IEE-L2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L15",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the plan: Ticket desk",
+   "pembahasan": "\"The ticket desk is on your right as you come in.\" Kanan pintu masuk = A.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IEE-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IEE-L16",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the plan: Cloakroom",
+   "pembahasan": "\"The cloakroom... is on your left.\" Kiri pintu masuk = B.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IEE-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IEE-L17",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the plan: Wooden boat",
+   "pembahasan": "\"The wooden boat is in the middle of the main hall\" = C.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IEE-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IEE-L18",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the plan: Toy room",
+   "pembahasan": "\"At the end of the main hall, on the left, is the toy room\" = D.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IEE-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IEE-L19",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the plan: Gift shop",
+   "pembahasan": "\"On the right at the end of the hall is the gift shop\" = E.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IEE-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IEE-L20",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "peta_klik",
+   "pertanyaan": "Label the plan: Café",
+   "pembahasan": "\"the café is in the top left corner, next to the garden\" = F.",
+   "status": "published",
+   "kunci": "F",
+   "pilihan": {
+    "A": "Area A",
+    "B": "Area B",
+    "C": "Area C",
+    "D": "Area D",
+    "E": "Area E",
+    "F": "Area F",
+    "G": "Area G",
+    "H": "Area H"
+   },
+   "unit": "IEE-L2",
+   "tipe": "Map labelling"
+  },
+  {
+   "id": "IEE-L21",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What percentage of its rubbish does the university recycle?",
+   "pembahasan": "\"The university recycles about forty percent of its rubbish.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "14%",
+    "50%",
+    "40%"
+   ],
+   "unit": "IEE-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L22",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What do students throw away most?",
+   "pembahasan": "\"Mostly paper. Plastic bottles are second.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "paper",
+    "plastic bottles",
+    "food"
+   ],
+   "unit": "IEE-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L23",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How long should the presentation be?",
+   "pembahasan": "\"ten minutes, and then five minutes for questions.\" Lima menit adalah sesi tanya jawab.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "five minutes",
+    "ten minutes",
+    "fifteen minutes"
+   ],
+   "unit": "IEE-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L24",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What kind of slides will they use?",
+   "pembahasan": "\"slides with lots of pictures. Not too many words.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "slides with lots of words",
+    "no slides at all",
+    "slides with lots of pictures"
+   ],
+   "unit": "IEE-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L25",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What will they suggest at the end?",
+   "pembahasan": "\"suggest more recycling bins in the library\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "more bins in the library",
+    "a new recycling centre",
+    "fewer plastic bottles"
+   ],
+   "unit": "IEE-L3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-L26",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will find the pictures?",
+   "pembahasan": "Leo: \"I can find the pictures.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Amy",
+    "B": "Leo",
+    "C": "both Amy and Leo"
+   },
+   "unit": "IEE-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-L27",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will write the introduction?",
+   "pembahasan": "Amy: \"I'll write the introduction.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "Amy",
+    "B": "Leo",
+    "C": "both Amy and Leo"
+   },
+   "unit": "IEE-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-L28",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will do the survey of students?",
+   "pembahasan": "\"Let's do it together.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "Amy",
+    "B": "Leo",
+    "C": "both Amy and Leo"
+   },
+   "unit": "IEE-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-L29",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will make the slides?",
+   "pembahasan": "Leo: \"I'll make the slides, because I'm good with computers.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "Amy",
+    "B": "Leo",
+    "C": "both Amy and Leo"
+   },
+   "unit": "IEE-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-L30",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Who will practise the timing?",
+   "pembahasan": "Amy: \"Then I'll practise the timing.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "Amy",
+    "B": "Leo",
+    "C": "both Amy and Leo"
+   },
+   "unit": "IEE-L3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-L31",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The first bicycle-like machine was made in ________ in 1817.",
+   "pembahasan": "\"was made in Germany in 1817\".",
+   "status": "published",
+   "kunci": "Germany",
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L32",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "It was made of ________ and had no pedals.",
+   "pembahasan": "\"It was made of wood and it had no pedals.\"",
+   "status": "published",
+   "kunci": "wood",
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L33",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "In the 1860s, pedals were added to the ________ wheel.",
+   "pembahasan": "\"pedals were added to the front wheel\".",
+   "status": "published",
+   "kunci": "front",
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L34",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "These bicycles were called \"boneshakers\" because they were ________.",
+   "pembahasan": "\"These bicycles were very uncomfortable, so people called them boneshakers.\"",
+   "status": "published",
+   "kunci": "uncomfortable",
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L35",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The high-wheel bicycle was fast but ________.",
+   "pembahasan": "\"It was fast, but it was also dangerous\".",
+   "status": "published",
+   "kunci": "dangerous",
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L36",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The safety bicycle had two wheels of the same size and a ________.",
+   "pembahasan": "\"two wheels of the same size and a chain\".",
+   "status": "published",
+   "kunci": "chain",
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L37",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Air-filled ________ made riding more comfortable.",
+   "pembahasan": "\"air-filled tyres made riding much more comfortable\". Ejaan Amerika \"tires\" juga diterima.",
+   "status": "published",
+   "kunci": "tyres",
+   "jawaban_alternatif": [
+    "tires"
+   ],
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L38",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Bicycles gave ________ more freedom.",
+   "pembahasan": "\"they gave women more freedom\".",
+   "status": "published",
+   "kunci": "women",
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L39",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Many cities are now building special bicycle ________.",
+   "pembahasan": "\"many cities are building special bicycle lanes\".",
+   "status": "published",
+   "kunci": "lanes",
+   "unit": "IEE-L4",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-L40",
+   "exam_type": "ielts",
+   "subtes": "listening",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "In the ________, there are more bicycles than people.",
+   "pembahasan": "\"In some countries, such as the Netherlands, there are more bicycles than people.\"",
+   "status": "published",
+   "kunci": "Netherlands",
+   "jawaban_alternatif": [
+    "the Netherlands"
+   ],
+   "unit": "IEE-L4",
+   "batas_kata": 2,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R01",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Rice, wheat and maize are eaten more widely than potatoes.",
+   "pembahasan": "\"only rice, wheat and maize are eaten more widely\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IEE-R02",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Potatoes were first grown in Mexico.",
+   "pembahasan": "Teks: potato berasal dari Andes, \"in what is now Peru\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IEE-R03",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Potatoes grow well in cold mountains with poor soil.",
+   "pembahasan": "\"The mountains are cold and the soil is poor, but potatoes grow well there.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IEE-R04",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Spanish sailors brought potatoes to Europe in the eighteenth century.",
+   "pembahasan": "Teks: \"In the sixteenth century, Spanish sailors brought potatoes back to Europe.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IEE-R05",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "At first, potatoes in Europe were mostly used as animal food.",
+   "pembahasan": "\"For many years, potatoes were mainly used to feed animals.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IEE-R06",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Potatoes were more expensive than wheat in the eighteenth century.",
+   "pembahasan": "Harga kentang dan gandum tidak dibandingkan di teks.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IEE-R07",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Frying potatoes is the healthiest way to cook them.",
+   "pembahasan": "Teks: memasak dengan kulit paling sehat, sedangkan menggoreng \"adds a lot of fat\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R1",
+   "tipe": "True / False / Not Given"
+  },
+  {
+   "id": "IEE-R08",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Farmers found that potatoes produced more food from the same area of ________.",
+   "pembahasan": "\"produced much more food from the same area of land\".",
+   "status": "published",
+   "kunci": "land",
+   "unit": "IEE-R1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R09",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Potatoes helped families avoid ________ when other crops failed.",
+   "pembahasan": "\"potatoes helped many families to avoid hunger\".",
+   "status": "published",
+   "kunci": "hunger",
+   "unit": "IEE-R1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R10",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Potatoes contain vitamin ________, which helps the body fight illness.",
+   "pembahasan": "\"They contain vitamin C\".",
+   "status": "published",
+   "kunci": "C",
+   "unit": "IEE-R1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R11",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Most vitamins are found just under the ________.",
+   "pembahasan": "\"Most of the vitamins are found just under the skin\".",
+   "status": "published",
+   "kunci": "skin",
+   "unit": "IEE-R1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R12",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "________ grows more potatoes than any other country.",
+   "pembahasan": "\"China grows more potatoes than any other country, followed by India.\"",
+   "status": "published",
+   "kunci": "China",
+   "unit": "IEE-R1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R13",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Scientists are developing potatoes that can grow in hot and ________ places.",
+   "pembahasan": "\"new kinds of potato that can grow in hot and dry places\".",
+   "status": "published",
+   "kunci": "dry",
+   "unit": "IEE-R1",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R14",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph A.",
+   "pembahasan": "Paragraf A: semua orang menguap, tetapi ilmuwan belum sepakat alasannya. Heading ii.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "i  An old idea that experiments did not support",
+    "ii  A common action with no agreed explanation",
+    "iii  How to stop yawning",
+    "iv  Yawning in other animals",
+    "v  Yawning and keeping the head cool",
+    "vi  When yawning may need a doctor's attention",
+    "vii  Why yawns spread between people",
+    "viii  The best time of day to yawn"
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IEE-R15",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph B.",
+   "pembahasan": "Paragraf B: teori oksigen tidak didukung eksperimen. Heading i.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "i  An old idea that experiments did not support",
+    "ii  A common action with no agreed explanation",
+    "iii  How to stop yawning",
+    "iv  Yawning in other animals",
+    "v  Yawning and keeping the head cool",
+    "vi  When yawning may need a doctor's attention",
+    "vii  Why yawns spread between people",
+    "viii  The best time of day to yawn"
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IEE-R16",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph C.",
+   "pembahasan": "Paragraf C: menguap mungkin mendinginkan otak. Heading v.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": [
+    "i  An old idea that experiments did not support",
+    "ii  A common action with no agreed explanation",
+    "iii  How to stop yawning",
+    "iv  Yawning in other animals",
+    "v  Yawning and keeping the head cool",
+    "vi  When yawning may need a doctor's attention",
+    "vii  Why yawns spread between people",
+    "viii  The best time of day to yawn"
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IEE-R17",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph D.",
+   "pembahasan": "Paragraf D: menguap \"menular\" dan kaitannya dengan empati. Heading vii.",
+   "status": "published",
+   "kunci": "G",
+   "pilihan": [
+    "i  An old idea that experiments did not support",
+    "ii  A common action with no agreed explanation",
+    "iii  How to stop yawning",
+    "iv  Yawning in other animals",
+    "v  Yawning and keeping the head cool",
+    "vi  When yawning may need a doctor's attention",
+    "vii  Why yawns spread between people",
+    "viii  The best time of day to yawn"
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IEE-R18",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph E.",
+   "pembahasan": "Paragraf E: hewan lain juga menguap. Heading iv.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "i  An old idea that experiments did not support",
+    "ii  A common action with no agreed explanation",
+    "iii  How to stop yawning",
+    "iv  Yawning in other animals",
+    "v  Yawning and keeping the head cool",
+    "vi  When yawning may need a doctor's attention",
+    "vii  Why yawns spread between people",
+    "viii  The best time of day to yawn"
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IEE-R19",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "dropdown_judul",
+   "pertanyaan": "Choose the correct heading for paragraph F.",
+   "pembahasan": "Paragraf F: menguap berlebihan bisa tanda masalah kesehatan. Heading vi. Heading iii dan viii tidak dipakai.",
+   "status": "published",
+   "kunci": "F",
+   "pilihan": [
+    "i  An old idea that experiments did not support",
+    "ii  A common action with no agreed explanation",
+    "iii  How to stop yawning",
+    "iv  Yawning in other animals",
+    "v  Yawning and keeping the head cool",
+    "vi  When yawning may need a doctor's attention",
+    "vii  Why yawns spread between people",
+    "viii  The best time of day to yawn"
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Matching headings"
+  },
+  {
+   "id": "IEE-R20",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What happened when people breathed air with extra oxygen?",
+   "pembahasan": "Paragraf B: \"they did not yawn less\", jadi jumlah menguap tidak berubah.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "They yawned less.",
+    "They yawned the same amount.",
+    "They yawned more.",
+    "They fell asleep."
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R21",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "In one study, people yawned less when they",
+   "pembahasan": "Paragraf C: \"people yawned less when they held a cold pack against their forehead.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "held a cold pack against their forehead.",
+    "drank cold water.",
+    "breathed more slowly.",
+    "read about yawning."
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R22",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to paragraph D, people catch yawns most easily from",
+   "pembahasan": "\"people tend to catch yawns more easily from family and friends than from strangers.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "strangers.",
+    "children.",
+    "animals.",
+    "family and friends."
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R23",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the fact that dogs catch yawns from their owners suggest?",
+   "pembahasan": "Paragraf E: \"which suggests that they pay close attention to human behaviour.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Dogs are often tired.",
+    "Dogs need more oxygen.",
+    "Dogs pay close attention to human behaviour.",
+    "Dogs yawn more than cats."
+   ],
+   "unit": "IEE-R2",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R24",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Summary: Even ________ yawn before they are born. (ONE WORD)",
+   "pembahasan": "Paragraf A: \"Even babies yawn before they are born.\"",
+   "status": "published",
+   "kunci": "babies",
+   "unit": "IEE-R2",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R25",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Summary: Catching yawns may be connected to ________, the ability to understand others' feelings. (ONE WORD)",
+   "pembahasan": "Paragraf D: \"connected to empathy\".",
+   "status": "published",
+   "kunci": "empathy",
+   "unit": "IEE-R2",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R26",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Summary: Yawning much more than usual may be a sign of a ________ disorder. (ONE WORD)",
+   "pembahasan": "Paragraf F: \"such as a sleep disorder\".",
+   "status": "published",
+   "kunci": "sleep",
+   "unit": "IEE-R2",
+   "batas_kata": 1,
+   "tipe": "Completion"
+  },
+  {
+   "id": "IEE-R27",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Practice is important for subjects such as mathematics and languages.",
+   "pembahasan": "Penulis: \"I agree that practice is important, particularly for subjects such as mathematics and languages.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IEE-R28",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Homework has a big effect on the test results of primary school children.",
+   "pembahasan": "Penulis mengutip riset: \"for primary school children, homework has little effect on test results.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IEE-R29",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Homework is unfair to students who do not have a good place to study.",
+   "pembahasan": "Paragraf 4: homework \"is not fair to everyone\" dan bisa memperlebar kesenjangan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IEE-R30",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Homework should be banned completely.",
+   "pembahasan": "Penulis: \"the answer is not to ban homework completely but to give less of it and make it better.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IEE-R31",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Teachers in homework clubs should be paid more.",
+   "pembahasan": "Penulis menyarankan homework club, tetapi tidak membahas gaji guru.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Yes / No / Not Given (pendapat penulis)"
+  },
+  {
+   "id": "IEE-R32",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the passage, what can homework teach students besides practice?",
+   "pembahasan": "Paragraf 2: \"Homework can also teach students to plan their time and work on their own.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "how to use computers",
+    "how to plan their time",
+    "how to work in groups",
+    "how to pass exams quickly"
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R33",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "After about how many hours a night do the benefits of homework seem to disappear?",
+   "pembahasan": "\"after about two hours a night, the benefits seem to disappear.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "two hours",
+    "one hour",
+    "three hours",
+    "four hours"
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R34",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Students who spend too long on homework often",
+   "pembahasan": "\"often feel stressed and have less time for sleep, sport and family life.\"",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "get higher marks.",
+    "play more sport.",
+    "sleep more.",
+    "feel stressed."
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R35",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which type of homework does the writer prefer?",
+   "pembahasan": "\"Short tasks, such as reading a book or preparing questions... are more useful than long worksheets.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "long worksheets",
+    "online tests",
+    "short tasks such as reading a book",
+    "group projects"
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R36",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the writer's main conclusion?",
+   "pembahasan": "Kalimat terakhir: \"homework should help students learn, not simply fill their evenings.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Homework should take up all evening.",
+    "Homework should help students learn.",
+    "Homework is only for older students.",
+    "Parents should do more homework with children."
+   ],
+   "unit": "IEE-R3",
+   "tipe": "Multiple choice"
+  },
+  {
+   "id": "IEE-R37",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Complete the sentence: Some schools ...",
+   "pembahasan": "Paragraf 1: \"some schools have reduced homework or stopped giving it completely\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": {
+    "A": "can make the gap between rich and poor families bigger.",
+    "B": "are skills needed at university and work.",
+    "C": "have reduced or stopped giving homework.",
+    "D": "are always quiet places to study.",
+    "E": "can help students study after school with a teacher."
+   },
+   "unit": "IEE-R3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-R38",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Complete the sentence: Planning time and working alone ...",
+   "pembahasan": "Paragraf 2: \"skills that they will need at university and at work.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": {
+    "A": "can make the gap between rich and poor families bigger.",
+    "B": "are skills needed at university and work.",
+    "C": "have reduced or stopped giving homework.",
+    "D": "are always quiet places to study.",
+    "E": "can help students study after school with a teacher."
+   },
+   "unit": "IEE-R3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-R39",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Complete the sentence: For some students, homework ...",
+   "pembahasan": "Paragraf 4: \"homework can make the gap between rich and poor families even bigger.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": {
+    "A": "can make the gap between rich and poor families bigger.",
+    "B": "are skills needed at university and work.",
+    "C": "have reduced or stopped giving homework.",
+    "D": "are always quiet places to study.",
+    "E": "can help students study after school with a teacher."
+   },
+   "unit": "IEE-R3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-R40",
+   "exam_type": "ielts",
+   "subtes": "reading",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "dropdown_pasangan",
+   "pertanyaan": "Complete the sentence: Homework clubs ...",
+   "pembahasan": "Paragraf 5: \"homework clubs, where students can study after school with a teacher.\" D tidak didukung teks.",
+   "status": "published",
+   "kunci": "E",
+   "pilihan": {
+    "A": "can make the gap between rich and poor families bigger.",
+    "B": "are skills needed at university and work.",
+    "C": "have reduced or stopped giving homework.",
+    "D": "are always quiet places to study.",
+    "E": "can help students study after school with a teacher."
+   },
+   "unit": "IEE-R3",
+   "tipe": "Matching"
+  },
+  {
+   "id": "IEE-W1",
+   "exam_type": "ielts",
+   "subtes": "writing",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "You should spend about 20 minutes on this task.\nThe bar chart shows how students at one college travelled to classes in 2015 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\nWrite at least 150 words.",
+   "pembahasan": "Task 1 dinilai dari overview yang jelas, pemilihan data penting, dan perbandingan. Pakai frasa seperti \"fell sharply\", \"tripled\", \"remained stable\".",
+   "status": "published",
+   "unit": "IEE-W",
+   "part": 1,
+   "minimal_kata": 150,
+   "rubrik": "writing_v1",
+   "prompt_table": {
+    "columns": [
+     "Way of travel",
+     "2015 (%)",
+     "2025 (%)"
+    ],
+    "rows": [
+     [
+      "Car",
+      "45",
+      "20"
+     ],
+     [
+      "Bus",
+      "30",
+      "35"
+     ],
+     [
+      "Bicycle",
+      "10",
+      "30"
+     ],
+     [
+      "Walking",
+      "15",
+      "15"
+     ]
+    ]
+   },
+   "kerangka": [
+    "Overview: mobil turun tajam, sepeda naik paling banyak, jalan kaki tetap.",
+    "Mobil: 45% ke 20%, dari paling populer menjadi kalah dari bus dan sepeda.",
+    "Sepeda: 10% ke 30%, naik tiga kali lipat.",
+    "Bus naik sedikit (30% ke 35%), jalan kaki tetap 15%.",
+    "Tanpa opini pribadi."
+   ]
+  },
+  {
+   "id": "IEE-W2",
+   "exam_type": "ielts",
+   "subtes": "writing",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "You should spend about 40 minutes on this task.\nMany people today spend a lot of time using their mobile phones.\nWhat are the advantages and disadvantages of this?\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\nWrite at least 250 words.",
+   "pembahasan": "Soal advantages/disadvantages wajib membahas kedua sisi secara seimbang. Satu paragraf untuk tiap sisi sudah cukup.",
+   "status": "published",
+   "unit": "IEE-W",
+   "part": 2,
+   "minimal_kata": 250,
+   "rubrik": "writing_v1",
+   "kerangka": [
+    "Intro: parafrase topik + sebut akan membahas kelebihan dan kekurangan.",
+    "Body 1: kelebihan (komunikasi mudah, belajar online) + contoh.",
+    "Body 2: kekurangan (kurang tidur, kurang bertemu langsung, sulit fokus) + contoh.",
+    "Kesimpulan: ringkas dan, bila ingin, beri pendapat singkat."
+   ]
+  },
+  {
+   "id": "IEE-S1",
+   "exam_type": "ielts",
+   "subtes": "speaking",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Part 1 · Let's talk about your daily routine and food.",
+   "pembahasan": "Part 1 menilai kelancaran menjawab hal sehari-hari. Jawab 2-3 kalimat: jawaban langsung + alasan + contoh singkat.",
+   "status": "published",
+   "unit": "IEE-S",
+   "part": 1,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "What time do you usually get up?",
+    "What do you usually eat for breakfast?",
+    "Do you like cooking? Why or why not?",
+    "What is a popular food in your country?"
+   ],
+   "waktu_bicara": 240
+  },
+  {
+   "id": "IEE-S2",
+   "exam_type": "ielts",
+   "subtes": "speaking",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Part 2 · Describe a park or garden you like to visit.",
+   "pembahasan": "Kamu punya 1 menit persiapan lalu bicara 1-2 menit. Ikuti urutan poin di kartu agar tidak kehabisan ide.",
+   "status": "published",
+   "unit": "IEE-S",
+   "part": 2,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "where it is",
+    "how often you go there",
+    "what you do there",
+    "and explain why you like it"
+   ],
+   "waktu_persiapan": 60,
+   "waktu_bicara": 120
+  },
+  {
+   "id": "IEE-S3",
+   "exam_type": "ielts",
+   "subtes": "speaking",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Part 3 · Let's discuss parks and free time.",
+   "pembahasan": "Part 3 menguji kemampuan memberi pendapat dengan alasan dan contoh. Bandingkan dua sisi bila bisa.",
+   "status": "published",
+   "unit": "IEE-S",
+   "part": 3,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "Why are parks important in cities?",
+    "Do people in your country spend more time indoors or outdoors? Why?",
+    "What can governments do to help people be more active?"
+   ],
+   "waktu_bicara": 300
+  }
+ ],
+ "media": {
+  "units": {
+   "IEE-L1": {
+    "audio": "ielts-easy1-listening-1.mp3"
+   },
+   "IEE-L2": {
+    "audio": "ielts-easy1-listening-2.mp3",
+    "image": "ielts-easy1-map.png"
+   },
+   "IEE-L3": {
+    "audio": "ielts-easy1-listening-3.mp3"
+   },
+   "IEE-L4": {
+    "audio": "ielts-easy1-listening-4.mp3"
+   }
+  },
+  "questions": {
+   "IEE-W1": {
+    "image": "ielts-easy1-task1-chart.png"
+   }
+  }
+ }
+}
