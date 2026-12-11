@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ContentStatus;
+use App\Enums\TryoutDifficulty;
 use App\Enums\TryoutExamType;
 use Carbon\CarbonImmutable;
 use Database\Factories\TryoutFactory;
@@ -32,6 +33,7 @@ use LogicException;
  * @property string|null $instructions General rules.
  * @property ContentStatus $status
  * @property bool $is_trial Shows the "Versi uji" label.
+ * @property TryoutDifficulty $difficulty Tier Easy / Medium / Pro / Max (revisi 2026-12-11); Max cannot start while locked.
  * @property bool $requires_pro Only Pro mentees may start it.
  * @property int|null $theory_module_id Module with is_tryout_theory = true.
  * @property string|null $materials_url Link to the paid material (PDF) shop.
@@ -58,6 +60,7 @@ use LogicException;
     'instructions',
     'status',
     'is_trial',
+    'difficulty',
     'requires_pro',
     'theory_module_id',
     'materials_url',
@@ -89,6 +92,7 @@ class Tryout extends Model
             'exam_type' => TryoutExamType::class,
             'status' => ContentStatus::class,
             'is_trial' => 'boolean',
+            'difficulty' => TryoutDifficulty::class,
             'requires_pro' => 'boolean',
             'ordering' => 'integer',
             'theory_pdf_updated_at' => 'immutable_datetime',

@@ -1,0 +1,2480 @@
+{
+ "tryout": {
+  "code": "SAT-PRO1",
+  "exam_type": "sat",
+  "difficulty": "pro",
+  "title": "SAT Digital · Pro 1",
+  "slug": "sat-digital-pro-1",
+  "description": "SAT digital level Pro: teks akademik padat, data dengan jebakan, aljabar lanjut, eksponensial, lingkaran, dan trigonometri. Buat yang ngejar skor 1400+.",
+  "requires_pro": true,
+  "instructions": "Versi linear (modul 2 tidak menyesuaikan tingkat). Siapkan kalkulator dan kertas coretan.",
+  "ordering": 32
+ },
+ "sections": [
+  {
+   "skill": "reading",
+   "duration_seconds": 3840,
+   "question_count": 54,
+   "questions_per_unit": 1,
+   "units": [
+    "SAP-RW01",
+    "SAP-RW02",
+    "SAP-RW03",
+    "SAP-RW04",
+    "SAP-RW05",
+    "SAP-RW06",
+    "SAP-RW07",
+    "SAP-RW08",
+    "SAP-RW09",
+    "SAP-RW10",
+    "SAP-RW11",
+    "SAP-RW12",
+    "SAP-RW13",
+    "SAP-RW14",
+    "SAP-RW15",
+    "SAP-RW16",
+    "SAP-RW17",
+    "SAP-RW18",
+    "SAP-RW19",
+    "SAP-RW20",
+    "SAP-RW21",
+    "SAP-RW22",
+    "SAP-RW23",
+    "SAP-RW24",
+    "SAP-RW25",
+    "SAP-RW26",
+    "SAP-RW27",
+    "SAP-RW28",
+    "SAP-RW29",
+    "SAP-RW30",
+    "SAP-RW31",
+    "SAP-RW32",
+    "SAP-RW33",
+    "SAP-RW34",
+    "SAP-RW35",
+    "SAP-RW36",
+    "SAP-RW37",
+    "SAP-RW38",
+    "SAP-RW39",
+    "SAP-RW40",
+    "SAP-RW41",
+    "SAP-RW42",
+    "SAP-RW43",
+    "SAP-RW44",
+    "SAP-RW45",
+    "SAP-RW46",
+    "SAP-RW47",
+    "SAP-RW48",
+    "SAP-RW49",
+    "SAP-RW50",
+    "SAP-RW51",
+    "SAP-RW52",
+    "SAP-RW53",
+    "SAP-RW54"
+   ],
+   "instructions": "2 modul x 27 soal. Setiap soal punya teks pendeknya sendiri."
+  },
+  {
+   "skill": "math",
+   "duration_seconds": 4200,
+   "question_count": 44,
+   "questions_per_unit": 22,
+   "units": [
+    "SAP-M1",
+    "SAP-M2"
+   ],
+   "instructions": "2 modul x 22 soal. Rumus ada di Reference sheet. Soal isian: tulis angka saja."
+  }
+ ],
+ "units": [
+  {
+   "code": "SAP-RW01",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 1",
+   "status": "published",
+   "passage": "Although critics initially dismissed the architect's glass pavilion as a passing novelty, its influence proved ______: within a decade, its open floor plan had been adopted by firms across three continents."
+  },
+  {
+   "code": "SAP-RW02",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 2",
+   "status": "published",
+   "passage": "The new data ______ the long-held assumption that the comet originated in the Kuiper Belt; its unusual chemical composition points instead to the more distant Oort Cloud."
+  },
+  {
+   "code": "SAP-RW03",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 3",
+   "status": "published",
+   "passage": "Historian Lindiwe Mabuza's account of the trade negotiations is notably ______: she presents the competing claims of each delegation without signaling which she finds more persuasive."
+  },
+  {
+   "code": "SAP-RW04",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 4",
+   "status": "published",
+   "passage": "For decades, the monk seal population declined steadily, but conservationists remain ______ about its future, noting that recent pup counts have exceeded every projection."
+  },
+  {
+   "code": "SAP-RW05",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 5",
+   "status": "published",
+   "passage": "The economist cautioned that the correlation between coffee prices and rainfall, while striking, might be ______, arising from a third factor that influences both."
+  },
+  {
+   "code": "SAP-RW06",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 6",
+   "status": "published",
+   "passage": "Rather than replacing the region's traditional irrigation channels, the engineers sought to ______ them, adding sensors that adjust water flow while leaving the centuries-old stonework intact."
+  },
+  {
+   "code": "SAP-RW07",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 7",
+   "status": "published",
+   "passage": "Biologist Rachel Carson's 1962 book Silent Spring documented the harm that the pesticide DDT caused to birds and other wildlife. The book is often credited with launching the modern environmental movement in the United States. Yet some historians caution that grassroots activists had been organizing against pesticide spraying for years before the book appeared, and that Carson herself relied heavily on their reports."
+  },
+  {
+   "code": "SAP-RW08",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 8",
+   "status": "published",
+   "passage": "Text 1\nMany linguists hold that children acquire grammar mainly by detecting statistical patterns in the speech around them; given enough exposure, the argument goes, no special innate knowledge is needed.\n\nText 2\nLinguist Mariam Odeh grants that statistical learning plays a role, but she points to children who create consistent grammatical rules that do not appear in the speech they hear. Such innovations, she argues, are difficult to explain by pattern detection alone."
+  },
+  {
+   "code": "SAP-RW09",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 9",
+   "status": "published",
+   "passage": "In the Arctic archipelago of Svalbard, reindeer have shrunk in body size over the past four decades. Researchers link the change to warmer winters, which bring more rain. The rain freezes on the ground into thick ice that locks away the lichens the reindeer eat, so more animals go hungry during pregnancy and give birth to smaller calves. Paradoxically, warmer summers have also increased the number of reindeer, because more plants grow."
+  },
+  {
+   "code": "SAP-RW10",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 10",
+   "status": "published",
+   "passage": "Some researchers have proposed that the ancient city of Cahokia, near present-day St. Louis, declined because its residents deforested the surrounding hills, causing floods. However, a recent analysis of soil layers found no evidence of the flood deposits that such deforestation would have produced during the period of decline. This finding suggests that ______"
+  },
+  {
+   "code": "SAP-RW11",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 11",
+   "status": "published",
+   "passage": "In the 1860s, economist William Stanley Jevons observed that as steam engines became more efficient at using coal, Britain's total coal consumption rose rather than fell. Cheaper, more efficient engines made coal-powered production profitable for many more industries. Some energy researchers argue that a similar effect could occur with today's energy-efficient lighting: if lighting becomes cheaper to run, ______"
+  },
+  {
+   "code": "SAP-RW12",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 12",
+   "status": "published",
+   "passage": "A team of ecologists tracked pollinator visits to sunflowers in plots with and without nearby wildflower strips. Mean visits per flower per hour: plots with strips, 7.4; plots without strips, 4.1. However, the plots with strips were also, on average, 300 meters closer to a forest edge, where many bees nest."
+  },
+  {
+   "code": "SAP-RW13",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 13",
+   "status": "published",
+   "passage": "The following text is from Willa Cather's 1913 novel O Pioneers! Alexandra, a young woman, looks out over the prairie land her family farms.\n\nFor the first time, perhaps, since that land emerged from the waters of geologic ages, a human face was set toward it with love and yearning. It seemed beautiful to her, rich and strong and glorious."
+  },
+  {
+   "code": "SAP-RW14",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 14",
+   "status": "published",
+   "passage": "A student is writing about a study on sleep and memory. Participants learned a list of word pairs, then either slept for eight hours or stayed awake for eight hours before being tested. The table shows the mean percentage of word pairs recalled.\n\nGroup | Recalled, tested immediately | Recalled after 8 hours\nSleep | 82% | 79%\nAwake | 83% | 61%"
+  },
+  {
+   "code": "SAP-RW15",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 15",
+   "status": "published",
+   "passage": "Researchers hypothesize that urban songbirds sing at higher pitches than rural songbirds of the same species because low-pitched songs are masked by traffic noise."
+  },
+  {
+   "code": "SAP-RW16",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 16",
+   "status": "published",
+   "passage": "Physicist Chien-Shiung Wu's 1956 experiment showed that a fundamental law then believed to be universal, the conservation of parity, does not hold for certain nuclear processes. Two colleagues who had proposed the idea received the Nobel Prize the following year, while Wu, who designed and carried out the experiment that confirmed it, did not."
+  },
+  {
+   "code": "SAP-RW17",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 17",
+   "status": "published",
+   "passage": "The grant committee, after weeks of deliberation and several rounds of interviews with the finalists, ______ its decision on Friday."
+  },
+  {
+   "code": "SAP-RW18",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 18",
+   "status": "published",
+   "passage": "Among the artifacts recovered from the shipwreck ______ a bronze astrolabe, a navigational instrument used to measure the angle of stars above the horizon."
+  },
+  {
+   "code": "SAP-RW19",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 19",
+   "status": "published",
+   "passage": "The novelist drafted each chapter by hand, a practice she believed slowed her thinking in productive ______ only after a full draft was complete did she begin typing."
+  },
+  {
+   "code": "SAP-RW20",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 20",
+   "status": "published",
+   "passage": "Developed in the 1940s, ______"
+  },
+  {
+   "code": "SAP-RW21",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 21",
+   "status": "published",
+   "passage": "Each of the three proposals submitted to the city council ______ a different approach to reducing traffic congestion."
+  },
+  {
+   "code": "SAP-RW22",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 22",
+   "status": "published",
+   "passage": "The coral species Acropora palmata, once ______ across the Caribbean, has declined by more than 80 percent since the 1980s."
+  },
+  {
+   "code": "SAP-RW23",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 23",
+   "status": "published",
+   "passage": "The team's measurements, which were taken at dawn, at noon, and at ______ all showed the same pattern."
+  },
+  {
+   "code": "SAP-RW24",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 24",
+   "status": "published",
+   "passage": "Wind turbines produce no emissions while operating. ______ manufacturing their steel towers and fiberglass blades does require substantial energy, much of it from fossil fuels."
+  },
+  {
+   "code": "SAP-RW25",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 25",
+   "status": "published",
+   "passage": "Early telescopes were limited by distortion from Earth's atmosphere. ______ astronomers began placing instruments on high mountains, where the air is thinner and steadier."
+  },
+  {
+   "code": "SAP-RW26",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 26",
+   "status": "published",
+   "passage": "The first sample showed high levels of lead. ______ the second sample, taken from the same pipe a week later, showed almost none, suggesting the first reading may have been contaminated."
+  },
+  {
+   "code": "SAP-RW27",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 27",
+   "status": "published",
+   "passage": "While researching a topic, a student has taken the following notes:\n\n- A 2015 study tracked 2,000 adults for five years and found that daily walking was associated with lower blood pressure.\n- A 2019 study randomly assigned 400 adults to either a walking program or no program for one year.\n- The 2019 study also found lower blood pressure in the walking group.\n- Only a randomized study can show that walking causes the change.\n\nThe student wants to emphasize a difference between the two studies. "
+  },
+  {
+   "code": "SAP-RW28",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 1",
+   "status": "published",
+   "passage": "The senator's speech was less a policy proposal than a ______ of her party's values: it listed principles at length but offered few specific measures."
+  },
+  {
+   "code": "SAP-RW29",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 2",
+   "status": "published",
+   "passage": "Though the mathematician's proof was elegant, reviewers found it ______: several key steps were asserted rather than demonstrated, leaving gaps that others had to fill."
+  },
+  {
+   "code": "SAP-RW30",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 3",
+   "status": "published",
+   "passage": "The archive's letters ______ the popular image of the inventor as a solitary genius, revealing that he depended on a large team of assistants whose contributions he rarely acknowledged."
+  },
+  {
+   "code": "SAP-RW31",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 4",
+   "status": "published",
+   "passage": "Because tardigrades can survive extreme dehydration by entering a state of suspended animation, biologists describe them as remarkably ______."
+  },
+  {
+   "code": "SAP-RW32",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 5",
+   "status": "published",
+   "passage": "The committee's report was deliberately ______, avoiding firm conclusions so that no member would feel obliged to withdraw support."
+  },
+  {
+   "code": "SAP-RW33",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 6",
+   "status": "published",
+   "passage": "Far from being a minor footnote, the discovery of the second manuscript proved ______ to the debate, forcing scholars to revise the accepted date of the poem's composition by nearly a century."
+  },
+  {
+   "code": "SAP-RW34",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 7",
+   "status": "published",
+   "passage": "The following text is adapted from Zora Neale Hurston's 1937 novel Their Eyes Were Watching God.\n\nShips at a distance have every man's wish on board. For some they come in with the tide. For others they sail forever on the horizon, never out of sight, never landing until the Watcher turns his eyes away in resignation, his dreams mocked to death by Time."
+  },
+  {
+   "code": "SAP-RW35",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 8",
+   "status": "published",
+   "passage": "Text 1\nArchaeologist Teodor Ilic argues that the large stone circles found across the plateau were built as astronomical calendars, since several stones align with the sunrise on the summer solstice.\n\nText 2\nArchaeologist Hana Sato notes that with dozens of stones in each circle, some alignment with the solstice sunrise would be expected by chance alone. She argues that the circles' purpose cannot be inferred from a few alignments unless researchers first show that they occur more often than random placement would predict."
+  },
+  {
+   "code": "SAP-RW36",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 9",
+   "status": "published",
+   "passage": "Psychologists studying decision-making have found that people often value an item more highly once they own it, a tendency known as the endowment effect. In one classic experiment, participants given a mug demanded about twice as much money to sell it as other participants were willing to pay to buy the same mug. Some researchers now argue, however, that the effect shrinks considerably when people trade goods frequently, as experienced traders at sports-card shows did in a later study."
+  },
+  {
+   "code": "SAP-RW37",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 10",
+   "status": "published",
+   "passage": "Many deep-sea fish produce light through bioluminescence. Some researchers have proposed that the lights serve mainly to attract prey. But in several species, only males produce light, and they do so mostly during the breeding season. These observations suggest that, at least in those species, bioluminescence ______"
+  },
+  {
+   "code": "SAP-RW38",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 11",
+   "status": "published",
+   "passage": "A city introduced a congestion charge for driving downtown during weekday rush hours. In the following year, downtown traffic during those hours fell by 18 percent. Traffic on weekends, when there was no charge, stayed about the same. A transportation analyst concludes that ______"
+  },
+  {
+   "code": "SAP-RW39",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 12",
+   "status": "published",
+   "passage": "An environmental scientist measured microplastic particles per liter of water at four sites along a river.\n\nSite (upstream to downstream) | Particles per liter\nSite 1 (forest) | 2\nSite 2 (farmland) | 5\nSite 3 (city center) | 31\nSite 4 (below wastewater plant) | 46\n\nThe scientist claims that urban activity contributes substantially to microplastic pollution in the river."
+  },
+  {
+   "code": "SAP-RW40",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 13",
+   "status": "published",
+   "passage": "Researchers propose that a certain species of ant chooses nest sites by sending scouts that assess each site, then recruiting others to the best site found."
+  },
+  {
+   "code": "SAP-RW41",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 14",
+   "status": "published",
+   "passage": "In a novel, a character, Mr. Okafor, is portrayed as outwardly confident but privately uncertain."
+  },
+  {
+   "code": "SAP-RW42",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 15",
+   "status": "published",
+   "passage": "Neither the original blueprints nor the later survey ______ the tunnel that workers discovered beneath the station."
+  },
+  {
+   "code": "SAP-RW43",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 16",
+   "status": "published",
+   "passage": "The data, which researchers collected from more than forty weather stations, ______ that the region's growing season has lengthened by nearly two weeks."
+  },
+  {
+   "code": "SAP-RW44",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 17",
+   "status": "published",
+   "passage": "Marine biologist Sylvia Earle, who has led more than 100 ocean ______ spent more than 7,000 hours underwater."
+  },
+  {
+   "code": "SAP-RW45",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 18",
+   "status": "published",
+   "passage": "The museum's collection includes works by artists from three ______ Mexico, Peru, and Argentina."
+  },
+  {
+   "code": "SAP-RW46",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 19",
+   "status": "published",
+   "passage": "By the time the rescue team reached the summit, the storm ______ for nearly six hours."
+  },
+  {
+   "code": "SAP-RW47",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 20",
+   "status": "published",
+   "passage": "Unlike the other candidates' proposals, ______ included a detailed plan for funding."
+  },
+  {
+   "code": "SAP-RW48",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 21",
+   "status": "published",
+   "passage": "The researchers examined not only the chemical composition of the meteorite ______ its magnetic properties."
+  },
+  {
+   "code": "SAP-RW49",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 22",
+   "status": "published",
+   "passage": "The documentary, praised for its striking footage of deep-sea creatures, ______ several awards at international film festivals last year."
+  },
+  {
+   "code": "SAP-RW50",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 23",
+   "status": "published",
+   "passage": "The bridge's original design called for steel cables. ______ engineers later chose a lighter synthetic fiber that resists corrosion better."
+  },
+  {
+   "code": "SAP-RW51",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 24",
+   "status": "published",
+   "passage": "The new vaccine produced a strong immune response in laboratory mice. ______ researchers caution that results in mice often fail to carry over to humans."
+  },
+  {
+   "code": "SAP-RW52",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 25",
+   "status": "published",
+   "passage": "Honeybee colonies regulate hive temperature with remarkable precision. When the hive overheats, workers fan their wings to circulate air. ______ when it is too cold, they cluster together and shiver their flight muscles to generate heat."
+  },
+  {
+   "code": "SAP-RW53",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 26",
+   "status": "published",
+   "passage": "While researching a topic, a student has taken the following notes:\n\n- In a 2022 study, researchers gave 120 high school students a short daily lesson on how memory works.\n- After eight weeks, these students scored, on average, 9 points higher on science tests than students who did not receive the lessons.\n- All of the students attended the same school.\n- The researchers noted that the results may not apply to schools with different teaching styles.\n\nThe student wants to present the study's finding to an audience unfamiliar with the research, while acknowledging a limitation. "
+  },
+  {
+   "code": "SAP-RW54",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 27",
+   "status": "published",
+   "passage": "While researching a topic, a student has taken the following notes:\n\n- Producing one metric ton of conventional cement releases about 900 kilograms of carbon dioxide.\n- A new cement made with volcanic ash releases about 450 kilograms of carbon dioxide per metric ton.\n- The volcanic-ash cement takes longer to harden.\n- Builders have used volcanic ash in concrete since Roman times.\n\nThe student wants to contrast the two materials' environmental impacts. "
+  },
+  {
+   "code": "SAP-M1",
+   "exam_type": "sat",
+   "skill": "math",
+   "title": "Math · Module 1",
+   "status": "published",
+   "passage": "# Reference sheet\n\n- Circle: A = πr², C = 2πr\n- Rectangle: A = lw\n- Triangle: A = ½bh\n- Pythagorean theorem: c² = a² + b²\n- Special right triangles: 30°-60°-90° sides x, x√3, 2x; 45°-45°-90° sides s, s, s√2\n- Rectangular box: V = lwh\n- Cylinder: V = πr²h\n- Sphere: V = (4/3)πr³\n- Cone: V = (1/3)πr²h\n- Pyramid: V = (1/3)lwh\n\nThe number of degrees of arc in a circle is 360. The number of radians of arc in a circle is 2π. The sum of the measures in degrees of the angles of a triangle is 180.\n\nKalkulator boleh dipakai untuk semua soal Math (di ujian asli tersedia Desmos)."
+  },
+  {
+   "code": "SAP-M2",
+   "exam_type": "sat",
+   "skill": "math",
+   "title": "Math · Module 2",
+   "status": "published",
+   "passage": "# Reference sheet\n\n- Circle: A = πr², C = 2πr\n- Rectangle: A = lw\n- Triangle: A = ½bh\n- Pythagorean theorem: c² = a² + b²\n- Special right triangles: 30°-60°-90° sides x, x√3, 2x; 45°-45°-90° sides s, s, s√2\n- Rectangular box: V = lwh\n- Cylinder: V = πr²h\n- Sphere: V = (4/3)πr³\n- Cone: V = (1/3)πr²h\n- Pyramid: V = (1/3)lwh\n\nThe number of degrees of arc in a circle is 360. The number of radians of arc in a circle is 2π. The sum of the measures in degrees of the angles of a triangle is 180.\n\nKalkulator boleh dipakai untuk semua soal Math (di ujian asli tersedia Desmos)."
+  }
+ ],
+ "questions": [
+  {
+   "id": "SAP-RW01",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Bukti setelah titik dua (diadopsi lintas benua selama satu dekade) menunjukkan pengaruh yang bertahan lama (enduring), kebalikan dari dugaan \"passing novelty\". Ephemeral = sesaat, justru dugaan kritikus.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "ephemeral",
+    "conjectural",
+    "negligible",
+    "enduring"
+   ],
+   "unit": "SAP-RW01",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW02",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "\"Points instead to\" berarti data baru melemahkan (undermined) asumsi lama. Corroborated (menguatkan) justru kebalikannya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "corroborated",
+    "popularized",
+    "undermined",
+    "anticipated"
+   ],
+   "unit": "SAP-RW02",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW03",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Menyajikan klaim semua pihak tanpa memihak = evenhanded (adil/seimbang). Partisan = memihak.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "partisan",
+    "evenhanded",
+    "cursory",
+    "sentimental"
+   ],
+   "unit": "SAP-RW03",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW04",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Jumlah anak anjing laut melampaui proyeksi menjadi alasan untuk optimis (sanguine). \"But\" mempertentangkan tren lama dengan sikap sekarang. Despondent = putus asa.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "sanguine",
+    "indifferent",
+    "despondent",
+    "incredulous"
+   ],
+   "unit": "SAP-RW04",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW05",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Korelasi yang muncul karena faktor ketiga disebut spurious (semu). Intrinsic (melekat) berlawanan dengan ide faktor luar.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "exhaustive",
+    "intrinsic",
+    "deliberate",
+    "spurious"
+   ],
+   "unit": "SAP-RW05",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW06",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Menambah sensor tanpa membongkar batu lama = memperkuat/menambah (augment). Supplant = menggantikan, justru yang dihindari (\"rather than replacing\").",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "supplant",
+    "dismantle",
+    "augment",
+    "replicate"
+   ],
+   "unit": "SAP-RW06",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW07",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best describes the function of the third sentence in the overall structure of the text?",
+   "pembahasan": "Kalimat ketiga tidak membantah, tetapi membatasi (qualify) klaim \"launching the movement\" dengan menunjukkan gerakan akar rumput yang lebih dulu ada dan menjadi sumber Carson.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "It rejects the description of Carson's findings in the first sentence.",
+    "It qualifies the claim in the second sentence by noting earlier efforts that the book drew on.",
+    "It offers an example that illustrates the claim in the second sentence.",
+    "It summarizes the effects of DDT described in the first sentence."
+   ],
+   "unit": "SAP-RW07",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW08",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Based on the texts, how would Odeh most likely respond to the linguists' view in Text 1?",
+   "pembahasan": "Odeh \"grants\" peran statistik (jadi bukan menolak total), tetapi menunjukkan bukti (aturan baru ciptaan anak) yang sulit dijelaskan oleh pola saja.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "She would argue that it cannot fully account for some evidence about how children use grammar.",
+    "She would argue that children are not exposed to enough speech to learn any patterns.",
+    "She would agree with it and add that innate knowledge is unnecessary.",
+    "She would claim that statistical learning plays no role in language acquisition."
+   ],
+   "unit": "SAP-RW08",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW09",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best states the main idea of the text?",
+   "pembahasan": "Teks menyampaikan dua efek yang tampak bertentangan (\"paradoxically\"): ukuran tubuh mengecil, jumlah populasi bertambah.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Researchers disagree about why Svalbard reindeer have become smaller.",
+    "Svalbard reindeer have become larger because warmer summers provide more food.",
+    "Rain in Svalbard has eliminated the lichens that reindeer depend on.",
+    "Climate change has affected Svalbard reindeer in complex ways, reducing their size while increasing their numbers."
+   ],
+   "unit": "SAP-RW09",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW10",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most logically completes the text?",
+   "pembahasan": "Tidak ada endapan banjir yang seharusnya muncul bila teori itu benar, jadi teori itu mungkin tidak menjelaskan kemunduran. \"Never cut down any trees\" terlalu jauh; data hanya membahas banjir.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "floods were the main cause of Cahokia's decline.",
+    "Cahokia's residents never cut down any trees.",
+    "the deforestation-flooding explanation may not account for Cahokia's decline.",
+    "soil analysis cannot reveal anything about past floods."
+   ],
+   "unit": "SAP-RW10",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW11",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most logically completes the text?",
+   "pembahasan": "Analogi Jevons: efisiensi membuat pemakaian naik. Jadi lampu hemat bisa dipakai lebih banyak dan mengurangi penghematan. \"Certainly\" dan \"full amount\" bertentangan dengan logika teks.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "total energy use will certainly fall by the full amount of the efficiency gain.",
+    "people may use more of it, offsetting some of the expected savings.",
+    "people will stop buying new lights altogether.",
+    "coal will again become the main source of energy."
+   ],
+   "unit": "SAP-RW11",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW12",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which statement is best supported by the information above?",
+   "pembahasan": "Ada variabel pengganggu (jarak ke hutan) yang ikut berbeda antar petak, jadi pengaruh strip bunga tidak bisa dipisahkan sepenuhnya. Pilihan B mengabaikan \"However\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The difference in visits may be partly due to distance from the forest edge rather than the wildflower strips alone.",
+    "Wildflower strips nearly doubled pollinator visits, regardless of other factors.",
+    "Bees do not nest near forest edges.",
+    "Sunflowers without wildflower strips received no pollinator visits."
+   ],
+   "unit": "SAP-RW12",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW13",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best describes the shift in Alexandra's relationship to the land that the text suggests?",
+   "pembahasan": "\"Set toward it with love and yearning\" dan \"beautiful... rich and strong and glorious\" menunjukkan kasih sayang dan harapan.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "She grows indifferent to the land after years of farming.",
+    "She decides to leave the land and move to the city.",
+    "She becomes fearful of the land's power.",
+    "She begins to regard the land with deep affection and hope."
+   ],
+   "unit": "SAP-RW13",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW14",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses data from the table to support the claim that sleep helps protect newly learned information?",
+   "pembahasan": "Klaim \"melindungi\" butuh perbandingan: titik awal setara (82 vs 83) lalu penurunan berbeda (79 vs 61). Pilihan lain hanya satu angka.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "The sleep group recalled 82% of word pairs when tested immediately.",
+    "The awake group recalled 83% of word pairs when tested immediately.",
+    "Both groups recalled about the same percentage at first, but after eight hours the sleep group recalled 79% while the awake group recalled only 61%.",
+    "Both groups recalled more than 60% of the word pairs after eight hours."
+   ],
+   "unit": "SAP-RW14",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW15",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which finding, if true, would most directly support the researchers' hypothesis?",
+   "pembahasan": "Bukti terkuat adalah intervensi: bising turun lalu nada turun. Ini menghubungkan bising langsung dengan nada.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Urban songbirds have longer wings than rural songbirds.",
+    "When traffic noise in a city was temporarily reduced, urban songbirds lowered the pitch of their songs.",
+    "Rural songbirds sing more often in the morning than in the evening.",
+    "Some urban songbirds eat food left by people."
+   ],
+   "unit": "SAP-RW15",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW16",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the text, what was Wu's role in the discovery?",
+   "pembahasan": "Teks menyebut Wu \"designed and carried out the experiment that confirmed it\". Yang mengusulkan ide dan menerima Nobel adalah dua koleganya.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "She designed and conducted the experiment that confirmed the idea.",
+    "She first proposed that parity might not be conserved.",
+    "She received the Nobel Prize for the discovery.",
+    "She argued that parity is conserved in all processes."
+   ],
+   "unit": "SAP-RW16",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW17",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Subjek \"the grant committee\" (tunggal) butuh predikat finite. Abaikan sisipan di antara koma. \"Announcing\"/\"having announced\" tidak bisa menjadi predikat.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "announce",
+    "having announced",
+    "announcing",
+    "announced"
+   ],
+   "unit": "SAP-RW17",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW18",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Kalimat terbalik: subjek sebenarnya \"a bronze astrolabe\" (tunggal) setelah kata kerja, jadi \"was\". \"Artifacts\" ada di frasa preposisi.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "have been",
+    "were",
+    "was",
+    "are"
+   ],
+   "unit": "SAP-RW18",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW19",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Dua klausa lengkap tanpa konjungsi dipisah titik koma. Koma saja = comma splice.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "ways,",
+    "ways;",
+    "ways",
+    "ways, and,"
+   ],
+   "unit": "SAP-RW19",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW20",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Yang dikembangkan tahun 1940-an adalah iron lung, jadi \"the iron lung\" harus langsung setelah modifier.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "the iron lung is still used by some hospitals as a backup ventilator.",
+    "many hospitals still use the iron lung as a backup ventilator.",
+    "some hospitals still use the iron lung as a backup ventilator.",
+    "using the iron lung as a backup ventilator is still common in some hospitals."
+   ],
+   "unit": "SAP-RW20",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW21",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Subjeknya \"each\" (tunggal), bukan \"proposals\" atau \"council\". Jadi \"takes\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "take",
+    "have taken",
+    "are taking",
+    "takes"
+   ],
+   "unit": "SAP-RW21",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW22",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Butuh kata sifat yang menerangkan \"Acropora palmata\" (seperti \"once [was] abundant\"), bukan adverb.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "abundance",
+    "abundantly",
+    "abundant",
+    "more abundantly"
+   ],
+   "unit": "SAP-RW22",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW23",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Klausa sisipan dibuka koma setelah \"measurements\", jadi harus ditutup koma juga sebelum \"all showed\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "dusk;",
+    "dusk,",
+    "dusk",
+    "dusk:"
+   ],
+   "unit": "SAP-RW23",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW24",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "\"Admittedly\" mengakui sisi lemah dari klaim sebelumnya tanpa membatalkannya. Ini nuansa yang tepat.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Admittedly,",
+    "Consequently,",
+    "Likewise,",
+    "In other words,"
+   ],
+   "unit": "SAP-RW24",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW25",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Kalimat kedua adalah solusi atas masalah di kalimat pertama.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "For example,",
+    "Nevertheless,",
+    "By contrast,",
+    "To address this problem,"
+   ],
+   "unit": "SAP-RW25",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW26",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Hasil kedua berlawanan secara mencolok dengan hasil pertama. Similarly/In addition salah arah, Therefore salah logika.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Therefore,",
+    "Similarly,",
+    "Strikingly,",
+    "In addition,"
+   ],
+   "unit": "SAP-RW26",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW27",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "pembahasan": "Tujuannya menekankan perbedaan yang bermakna: desain acak vs pengamatan, dan dampaknya pada klaim sebab-akibat. Pilihan C memang perbedaan, tetapi tidak menjelaskan maknanya.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Both studies found that walking was associated with lower blood pressure.",
+    "While both studies linked walking to lower blood pressure, only the 2019 study, which randomly assigned participants, could show that walking caused the change.",
+    "The 2015 study tracked 2,000 adults, and the 2019 study had 400 adults.",
+    "The 2019 study lasted one year and found lower blood pressure in the walking group."
+   ],
+   "unit": "SAP-RW27",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW28",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Mengulang prinsip panjang tanpa langkah konkret = menegaskan ulang nilai (reaffirmation). Repudiation = penolakan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "reaffirmation",
+    "repudiation",
+    "quantification",
+    "parody"
+   ],
+   "unit": "SAP-RW28",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW29",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Langkah yang hanya ditegaskan tanpa dibuktikan menyisakan celah = belum lengkap (incomplete). Rigorous justru kebalikannya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "rigorous",
+    "redundant",
+    "derivative",
+    "incomplete"
+   ],
+   "unit": "SAP-RW29",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW30",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Surat-surat menunjukkan sisi lain yang tidak sesuai citra populer, sehingga mempersulit/mengoreksi (complicate) citra itu.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "predate",
+    "confirm",
+    "complicate",
+    "commemorate"
+   ],
+   "unit": "SAP-RW30",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW31",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Bertahan dari dehidrasi ekstrem = sangat tangguh (resilient).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "fragile",
+    "resilient",
+    "gregarious",
+    "nocturnal"
+   ],
+   "unit": "SAP-RW31",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW32",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Sengaja menghindari kesimpulan tegas = equivocal (ambigu). Emphatic = tegas, kebalikannya.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "equivocal",
+    "emphatic",
+    "meticulous",
+    "inflammatory"
+   ],
+   "unit": "SAP-RW32",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW33",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "\"Far from being a minor footnote\" dan memaksa revisi besar menunjukkan peran yang sangat menentukan (pivotal). Tangential = tidak berkaitan langsung.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "premature",
+    "tangential",
+    "superfluous",
+    "pivotal"
+   ],
+   "unit": "SAP-RW33",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW34",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best states the main purpose of the text?",
+   "pembahasan": "Kapal adalah metafora harapan: ada yang tiba, ada yang terus di cakrawala. Teks merenungkan, bukan menasihati (pilihan A terlalu jauh).",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "To argue that people should stop hoping for things they cannot have",
+    "To describe the daily work of sailors on distant ships",
+    "To use an extended image to reflect on how hopes are fulfilled for some people but not for others",
+    "To explain why ships rarely reach the shore"
+   ],
+   "unit": "SAP-RW34",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW35",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Based on the texts, how would Sato most likely evaluate Ilic's argument?",
+   "pembahasan": "Sato tidak bilang Ilic pasti salah, tetapi buktinya belum cukup karena kesejajaran bisa kebetulan.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "As convincing, because solstice alignments prove an astronomical purpose",
+    "As insufficiently supported, because the alignments he cites might be coincidental",
+    "As irrelevant, because the stone circles were never aligned with anything",
+    "As incorrect, because the circles were clearly used for ceremonies"
+   ],
+   "unit": "SAP-RW35",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW36",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best states the main idea of the text?",
+   "pembahasan": "Gagasan utama punya dua bagian: efek kepemilikan ada, tetapi bisa melemah dengan pengalaman. \"Disproven\" terlalu kuat.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "People tend to overvalue what they own, though this tendency may weaken with trading experience.",
+    "Experienced traders always value items more than beginners do.",
+    "Mugs are valued more highly than sports cards.",
+    "The endowment effect has been disproven by later studies."
+   ],
+   "unit": "SAP-RW36",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW37",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most logically completes the text?",
+   "pembahasan": "Hanya jantan, hanya musim kawin: pola yang mengarah ke fungsi menarik pasangan. \"May\" dan \"at least in those species\" menjaga kesimpulan tetap terbatas.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "is equally common in males and females.",
+    "is used only to escape predators.",
+    "has no function at all.",
+    "may play a role in attracting mates."
+   ],
+   "unit": "SAP-RW37",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW38",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most logically completes the text?",
+   "pembahasan": "Weekend (tanpa tarif) berfungsi sebagai pembanding yang tidak berubah, jadi penurunan di jam sibuk kemungkinan karena tarif. Pilihan B bertentangan dengan data weekend.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "weekend drivers began paying the charge voluntarily.",
+    "the charge reduced traffic at all times of the week.",
+    "the charge likely contributed to the decrease in weekday rush-hour traffic.",
+    "the charge had no effect on traffic."
+   ],
+   "unit": "SAP-RW38",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW39",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses data from the table to support the scientist's claim?",
+   "pembahasan": "Bukti untuk \"aktivitas kota\" adalah lonjakan saat sungai masuk kota (5 ke 31). Pilihan C tidak memisahkan peran kota dari instalasi limbah.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "The forest site had 2 particles per liter.",
+    "Particle levels rose from 5 per liter at the farmland site to 31 per liter at the city center site.",
+    "The site below the wastewater plant had the most particles per liter.",
+    "The farmland site had more particles per liter than the forest site."
+   ],
+   "unit": "SAP-RW39",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW40",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which finding, if true, would most strongly support the researchers' proposal?",
+   "pembahasan": "Temuan ini menunjukkan kedua tahap proposal: pengintai menilai beberapa lokasi, lalu rekrutmen menuju lokasi terbaik.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "When colonies were offered two sites, scouts visited both, and the number of ants recruited to the better site increased until the colony moved there.",
+    "The ants are most active during warm weather.",
+    "Some ant colonies contain more than one queen.",
+    "Ant nests are often found under rocks."
+   ],
+   "unit": "SAP-RW40",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW41",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 41,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which quotation from the novel most effectively illustrates this portrayal?",
+   "pembahasan": "Kutipan pertama memuat dua sisi sekaligus: yakin di depan dewan, ragu diam-diam (menulis ulang surat pengunduran diri).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "\"His colleagues often asked him for advice.\"",
+    "\"Mr. Okafor had worked at the firm for twenty years.\"",
+    "\"He was known for wearing bright ties to every meeting.\"",
+    "\"He told the board, in his steadiest voice, that the merger could not fail; that night he rewrote his resignation letter three times.\""
+   ],
+   "unit": "SAP-RW41",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW42",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 42,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Pada \"neither... nor\", kata kerja mengikuti subjek terdekat: \"the later survey\" (tunggal) → shows.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "show",
+    "showing",
+    "shows",
+    "have shown"
+   ],
+   "unit": "SAP-RW42",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW43",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 43,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Di SAT, \"data\" diperlakukan jamak (data → indicate). Juga butuh predikat finite, jadi bukan \"indicating\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "indicates",
+    "indicate",
+    "indicating",
+    "to indicate"
+   ],
+   "unit": "SAP-RW43",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW44",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 44,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Klausa sisipan \"who has led...\" ditutup koma, lalu predikat utama \"has spent\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "expeditions, has",
+    "expeditions has",
+    "expeditions; has",
+    "expeditions, having"
+   ],
+   "unit": "SAP-RW44",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW45",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 45,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Titik dua setelah klausa lengkap untuk memperkenalkan daftar. \"which are:\" memisahkan kata kerja dari pelengkapnya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "countries, which are:",
+    "countries;",
+    "countries,",
+    "countries:"
+   ],
+   "unit": "SAP-RW45",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW46",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 46,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Aksi yang berlangsung sebelum titik waktu lampau lain (\"by the time... reached\") memakai past perfect continuous.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "raged",
+    "has been raging",
+    "had been raging",
+    "will rage"
+   ],
+   "unit": "SAP-RW46",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW47",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 47,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Perbandingan harus setara: proposal dengan proposal. \"Ramirez\" (orang) tidak sebanding dengan \"proposals\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Ramirez",
+    "Ramirez's proposal",
+    "Ramirez, who",
+    "that of Ramirez, it"
+   ],
+   "unit": "SAP-RW47",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW48",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 48,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Pasangan korelatif yang benar: \"not only... but also\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "but also",
+    "and also",
+    "as well",
+    "but"
+   ],
+   "unit": "SAP-RW48",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW49",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 49,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Subjek \"the documentary\" butuh predikat finite. Sisipan \"praised for...\" bukan predikat, jadi \"won\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "winning",
+    "to win",
+    "having won",
+    "won"
+   ],
+   "unit": "SAP-RW49",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW50",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 50,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Ada pergeseran dari rencana awal ke keputusan akhir yang berbeda: \"ultimately, however\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Accordingly,",
+    "For instance,",
+    "Ultimately, however,",
+    "Similarly,"
+   ],
+   "unit": "SAP-RW50",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW51",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 51,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "\"Even so\" menandai kehati-hatian meski hasilnya positif.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Thus,",
+    "Even so,",
+    "For example,",
+    "Specifically,"
+   ],
+   "unit": "SAP-RW51",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW52",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 52,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Situasi kebalikan (terlalu dingin vs terlalu panas) dengan respons yang berlawanan: conversely.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Conversely,",
+    "As a result,",
+    "In summary,",
+    "For this reason,"
+   ],
+   "unit": "SAP-RW52",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW53",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 53,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "pembahasan": "Tujuannya dua: menyampaikan temuan untuk pembaca awam DAN mengakui keterbatasan. Hanya pilihan D yang memuat keduanya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The researchers noted that the results may not apply to schools with different teaching styles.",
+    "In a 2022 study, 120 students who all attended the same school received short daily lessons for eight weeks.",
+    "Students who received the lessons scored 9 points higher on science tests.",
+    "A 2022 study found that students who received short daily lessons on how memory works improved their science scores by an average of 9 points, though the results, drawn from a single school, may not apply everywhere."
+   ],
+   "unit": "SAP-RW53",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-RW54",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 54,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "pembahasan": "Kontras dampak lingkungan butuh kedua angka emisi. Waktu mengeras adalah perbedaan, tetapi bukan dampak lingkungan.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Builders have used volcanic ash in concrete since Roman times.",
+    "Volcanic-ash cement takes longer to harden than conventional cement.",
+    "Volcanic-ash cement releases about 450 kilograms of carbon dioxide per metric ton, roughly half the 900 kilograms released by conventional cement.",
+    "Producing conventional cement releases about 900 kilograms of carbon dioxide per metric ton."
+   ],
+   "unit": "SAP-RW54",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAP-M01",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If 3(2x − 5) = 4x + 7, what is the value of x?",
+   "pembahasan": "6x − 15 = 4x + 7 → 2x = 22 → x = 11.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "6",
+    "1",
+    "22",
+    "11"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M02",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The function f is defined by f(x) = −2(x − 3)² + 13. What is the maximum value of f(x)?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Bentuk verteks a(x − h)² + k dengan a < 0: nilai maksimum = k = 13, tercapai saat x = 3.",
+   "status": "published",
+   "kunci": "13",
+   "jawaban_alternatif": [
+    "13.0"
+   ],
+   "unit": "SAP-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M03",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which expression is equivalent to (x² − 9)/(x + 3), for x ≠ −3?",
+   "pembahasan": "x² − 9 = (x − 3)(x + 3). Coret (x + 3), sisa x − 3.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "x + 3",
+    "x − 3",
+    "x − 9",
+    "x² − 3"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M04",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A line in the xy-plane passes through (−2, 7) and (4, −5). What is the slope of the line?",
+   "pembahasan": "(−5 − 7) ÷ (4 − (−2)) = −12 ÷ 6 = −2.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "−2",
+    "2",
+    "−1/2",
+    "1/2"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M05",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The value of a car decreases by 12% each year. Approximately what percent of its original value remains after 3 years?",
+   "pembahasan": "Sisa tiap tahun 0,88. 0,88³ ≈ 0,681 ≈ 68%. Jebakan: 100 − 3 × 12 = 64%.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "64%",
+    "88%",
+    "72%",
+    "68%"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M06",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "In the xy-plane, a circle has equation (x − 3)² + y² = 25. Which point lies on the circle?",
+   "pembahasan": "(6 − 3)² + 4² = 9 + 16 = 25. Titik (3, 0) adalah pusat, bukan pada lingkaran.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "(3, 0)",
+    "(8, 1)",
+    "(6, 4)",
+    "(0, 5)"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M07",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If 4^(x) = 8, what is the value of x?",
+   "pembahasan": "4^x = 2^(2x) dan 8 = 2³. Jadi 2x = 3, x = 3/2.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "1/2",
+    "3/2",
+    "2",
+    "3"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M08",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "For what positive value of k does the equation x² + kx + 4 = 0 have exactly one real solution?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Satu solusi bila diskriminan 0: k² − 16 = 0 → k = 4 (positif).",
+   "status": "published",
+   "kunci": "4",
+   "jawaban_alternatif": [
+    "4.0"
+   ],
+   "unit": "SAP-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M09",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If (2a)/(a − 2) = 3, what is the value of a?",
+   "pembahasan": "2a = 3(a − 2) = 3a − 6 → a = 6.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "3",
+    "2",
+    "−6",
+    "6"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M10",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A price is increased by 25% and then the new price is decreased by 20%. The final price is what percent of the original price?",
+   "pembahasan": "1,25 × 0,8 = 1,00. Harga akhir sama dengan harga awal.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "95%",
+    "105%",
+    "100%",
+    "80%"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M11",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The system 2x + 3y = 12 and 4x + ky = 20 has no solution. What is the value of k?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Tidak ada solusi bila garis sejajar: rasio koefisien x dan y sama tetapi konstanta beda. 4/2 = k/3 → k = 6, dan 20 ≠ 24.",
+   "status": "published",
+   "kunci": "6",
+   "jawaban_alternatif": [
+    "6.0"
+   ],
+   "unit": "SAP-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M12",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "In right triangle ABC, angle C is 90° and angle A is 30°. If the hypotenuse AB = 14, what is the length of BC?",
+   "pembahasan": "BC berhadapan dengan sudut 30°, panjangnya separuh hipotenusa: 7. (Segitiga 30-60-90.)",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "7",
+    "7√3",
+    "14√3",
+    "28"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M13",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The graph of y = (x − 5)(x − 13) is a parabola. What is the x-coordinate of its vertex?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Verteks berada di tengah kedua akar: (5 + 13) ÷ 2 = 9.",
+   "status": "published",
+   "kunci": "9",
+   "jawaban_alternatif": [
+    "9.0"
+   ],
+   "unit": "SAP-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M14",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A population of bacteria doubles every 3 hours. If the population starts at 500, which expression gives the population after t hours?",
+   "pembahasan": "Berlipat dua setiap 3 jam → jumlah penggandaan t/3. Jadi 500 · 2^(t/3).",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "500 · 2^(3t)",
+    "500 · 3^(t/2)",
+    "500 · 2^(t/3)",
+    "500 + 2^(t/3)"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M15",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "If x² + bx + 16 = (x − 4)² for all values of x, what is the value of b?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "(x − 4)² = x² − 8x + 16, jadi b = −8.",
+   "status": "published",
+   "kunci": "-8",
+   "jawaban_alternatif": [
+    "−8",
+    "-8.0"
+   ],
+   "unit": "SAP-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M16",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "In a class, 10 students had a mean score of 3 on a quiz and 20 students had a mean score of 6. What is the mean score of all 30 students?",
+   "pembahasan": "Rata-rata berbobot: (10 × 3 + 20 × 6) ÷ 30 = 150 ÷ 30 = 5. Jebakan: (3 + 6) ÷ 2 = 4,5.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "5",
+    "4.5",
+    "5.5",
+    "6"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M17",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which ordered pair (x, y) satisfies both 7x − 3y = 2 and y = 4?",
+   "pembahasan": "7x − 12 = 2 → 7x = 14 → x = 2.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "(1, 4)",
+    "(0, 4)",
+    "(14/7, 3)",
+    "(2, 4)"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M18",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "In a survey, 60% of respondents own a bicycle, and 50% of the bicycle owners ride to work. What percent of all respondents ride a bicycle to work?",
+   "pembahasan": "0,6 × 0,5 = 0,3 = 30%. Persen dari persen dikalikan, bukan dikurang atau dijumlah.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "50%",
+    "10%",
+    "30%",
+    "110%"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M19",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Each side of a square is increased by 50%. By what percent does the area of the square increase?",
+   "pembahasan": "Faktor luas 1,5² = 2,25. Kenaikan 2,25 − 1 = 125%. Jebakan 225% adalah luas baru, bukan kenaikannya.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "50%",
+    "125%",
+    "100%",
+    "225%"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M20",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The function g is defined by g(x) = 4x². If g(a) = 36 and a > 0, what is the value of 6/a?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "4a² = 36 → a² = 9 → a = 3. 6 ÷ 3 = 2.",
+   "status": "published",
+   "kunci": "2",
+   "jawaban_alternatif": [
+    "2.0"
+   ],
+   "unit": "SAP-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M21",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which of the following is equivalent to (3x²y)(−2xy³)?",
+   "pembahasan": "Kalikan koefisien (3 × −2 = −6), jumlahkan pangkat: x^(2+1) y^(1+3) = x³y⁴.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "x³y⁴",
+    "−6x²y³",
+    "6x³y⁴",
+    "−6x³y⁴"
+   ],
+   "unit": "SAP-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M22",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "In a jar, the probability of drawing a red marble is 0.2 and the probability of drawing a blue marble is 0.35. The rest of the marbles are green. What is the probability of drawing a green marble?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "1 − 0,2 − 0,35 = 0,45.",
+   "status": "published",
+   "kunci": "0.45",
+   "jawaban_alternatif": [
+    ".45",
+    "9/20",
+    "45%"
+   ],
+   "unit": "SAP-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M23",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The function h is defined by h(x) = 3x + 1. If h⁻¹ is the inverse of h, what is the value of h⁻¹(22)?",
+   "pembahasan": "Cari x dengan 3x + 1 = 22 → x = 7.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "67",
+    "7",
+    "23/3",
+    "21"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M24",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A circle has a radius of 6. What is the length of an arc that subtends a central angle of 60°?",
+   "pembahasan": "Panjang busur = (60/360) × 2π(6) = (1/6) × 12π = 2π.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "2π",
+    "π",
+    "6π",
+    "12π"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M25",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "What positive value of x satisfies 2x² − 3x − 20 = 0?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "(2x + 5)(x − 4) = 0 → x = −5/2 atau x = 4. Yang positif: 4.",
+   "status": "published",
+   "kunci": "4",
+   "jawaban_alternatif": [
+    "4.0"
+   ],
+   "unit": "SAP-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M26",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which expression is equivalent to √(50) + √(18)?",
+   "pembahasan": "√50 = 5√2, √18 = 3√2. Jumlah 8√2. Jebakan: √68 (akar tidak bisa dijumlahkan langsung).",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "√68",
+    "15√2",
+    "8√2",
+    "4√17"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M27",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "How many distinct real solutions does the equation 2x² + 5x + 3 = 0 have?",
+   "pembahasan": "Diskriminan 5² − 4(2)(3) = 25 − 24 = 1 > 0, jadi dua solusi real berbeda.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "0",
+    "2",
+    "1",
+    "Infinitely many"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M28",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "An investment of $250 earns 4% interest compounded annually. What is the value of the investment, in dollars, after 2 years?",
+   "pembahasan": "250 × 1,04² = 250 × 1,0816 = 270,40. Jebakan 270 adalah bunga sederhana.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "270.40",
+    "270.00",
+    "260.00",
+    "280.80"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M29",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "A right triangle has a hypotenuse of length 13 and one leg of length 12. What is the area of the triangle?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Kaki lain √(169 − 144) = 5. Luas = ½ × 12 × 5 = 30.",
+   "status": "published",
+   "kunci": "30",
+   "jawaban_alternatif": [
+    "30.0"
+   ],
+   "unit": "SAP-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M30",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A line passes through (1, 6) and (5, 18). What is the y-intercept of the line?",
+   "pembahasan": "Slope (18 − 6) ÷ (5 − 1) = 3. y = 3x + b, 6 = 3 + b → b = 3.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "6",
+    "1",
+    "3",
+    "−3"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M31",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "A cone has a radius of 3 and a height of 4. Its volume is kπ. What is the value of k?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "V = (1/3)πr²h = (1/3)π(9)(4) = 12π.",
+   "status": "published",
+   "kunci": "12",
+   "jawaban_alternatif": [
+    "12.0"
+   ],
+   "unit": "SAP-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M32",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If |2x − 7| = 3, what is the sum of all possible values of x?",
+   "pembahasan": "2x − 7 = 3 → x = 5, atau 2x − 7 = −3 → x = 2. Jumlah 7.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "7",
+    "5",
+    "2",
+    "10"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M33",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the value of 2/5 + 1/3?",
+   "pembahasan": "Samakan penyebut 15: 6/15 + 5/15 = 11/15.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "3/8",
+    "2/15",
+    "3/15",
+    "11/15"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M34",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The equation y = a(x − 2)² − 8 represents a parabola that passes through the point (4, 0). What is the value of a?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "0 = a(2)² − 8 → 4a = 8 → a = 2.",
+   "status": "published",
+   "kunci": "2",
+   "jawaban_alternatif": [
+    "2.0"
+   ],
+   "unit": "SAP-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M35",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A recipe calls for flour and sugar in the ratio 5 : 3. If 8 cups of the two ingredients are used in total, how many cups of sugar are used?",
+   "pembahasan": "Total bagian 8, sugar 3/8 × 8 = 3.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "4.8",
+    "3",
+    "5",
+    "2.4"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M36",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "For the function f(x) = x³ − 4x, how many x-intercepts does the graph of f have?",
+   "pembahasan": "x³ − 4x = x(x − 2)(x + 2). Tiga akar: −2, 0, 2.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M37",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "A data set has a mean of 10 and a standard deviation of 8. Each value in the data set is increased by 6. What is the standard deviation of the new data set?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Menambah konstanta menggeser data tanpa mengubah sebaran. Standar deviasi tetap 8. (Rata-rata menjadi 16.)",
+   "status": "published",
+   "kunci": "8",
+   "jawaban_alternatif": [
+    "8.0"
+   ],
+   "unit": "SAP-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M38",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If 3a − 2b = 10, what is the value of 6a − 4b + 5?",
+   "pembahasan": "6a − 4b = 2(3a − 2b) = 20. Ditambah 5 = 25. Tidak perlu mencari a dan b.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "15",
+    "20",
+    "25",
+    "30"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M39",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "In right triangle PQR, angle R is 90°. If cos P = 0.5, what is the measure of angle Q, in degrees?",
+   "pembahasan": "cos P = 0,5 → P = 60°. Q = 90 − 60 = 30°.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "60",
+    "30",
+    "45",
+    "90"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M40",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "A rhombus has diagonals of lengths 12 and 5. What is the area of the rhombus?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Luas belah ketupat = (d₁ × d₂) ÷ 2 = (12 × 5) ÷ 2 = 30.",
+   "status": "published",
+   "kunci": "30",
+   "jawaban_alternatif": [
+    "30.0"
+   ],
+   "unit": "SAP-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M41",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 41,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the value of 27^(2/3)?",
+   "pembahasan": "27^(1/3) = 3, lalu 3² = 9.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "18",
+    "3",
+    "6",
+    "9"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M42",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 42,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The mean of x, 2x, and 6 is 4. What is the value of x?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "(x + 2x + 6) ÷ 3 = 4 → 3x + 6 = 12 → x = 2.",
+   "status": "published",
+   "kunci": "2",
+   "jawaban_alternatif": [
+    "2.0"
+   ],
+   "unit": "SAP-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAP-M43",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 43,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which of the following functions has a graph that decreases as x increases for all real x?",
+   "pembahasan": "Eksponensial dengan basis antara 0 dan 1 selalu turun. x² turun lalu naik.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "f(x) = 2^x",
+    "f(x) = (0.5)^x",
+    "f(x) = x²",
+    "f(x) = 3x"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAP-M44",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 44,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A train travels at a constant speed of 80 kilometers per hour. How many kilometers does it travel in 45 minutes?",
+   "pembahasan": "45 menit = 0,75 jam. 80 × 0,75 = 60 km.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "60",
+    "50",
+    "64",
+    "75"
+   ],
+   "unit": "SAP-M2",
+   "tipe": "SAT Math"
+  }
+ ],
+ "media": {
+  "units": {},
+  "questions": {}
+ }
+}

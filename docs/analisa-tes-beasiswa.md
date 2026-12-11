@@ -124,3 +124,37 @@ seleksi dalam negeri dan LPDP yang volumenya paling besar, dan bentuknya 100% pi
    1 Speaking) terhadap harga Pro sebelum membuka akses gratis lebih luas.
 5. **Audio Listening** set 1 dibuat dengan suara sintetis (espeak-ng + MBROLA) supaya bisa langsung dipakai; ganti
    dengan rekaman penutur asli sebelum promosi besar agar terasa seperti ujian asli.
+
+## 5. Audit soal Try Out dan tingkat paket (2026-12-11, V2.31.0)
+
+### Temuan audit Set 1 (sekarang = tingkat Medium)
+
+| Ujian | Temuan | Dampak |
+|---|---|---|
+| Semua | Semua soal bertanda `level` 3; tidak ada konsep tingkat paket | Mentee tidak bisa pemanasan atau naik level |
+| IELTS | Teks Reading 340-360 kata (asli 800-900), naskah Listening 330-390 kata, audio sintetis espeak | Lebih mudah dari ujian asli; skor cenderung tinggi |
+| IELTS | Kunci pilihan ganda menumpuk (D hanya 2 dari 30, banyak soal 3 opsi) | Tebakan pola bisa menaikkan skor |
+| SAT | Linear, satu blok RW 64 menit (asli 2 modul x 32 menit, adaptif), Math modul 1 cukup mudah, tanpa Desmos | Waktu dan tekanan berbeda dari asli |
+| TOEFL iBT | Build a Sentence ada di Reading (asli 2026: di Writing), Writing 2 task, Speaking 2 item gabungan | Penyesuaian mesin, sudah dicatat |
+| Semua | Pembahasan rata-rata 85-98 karakter, beberapa sangat pendek (mis. IE1-L34, SA1-M01, TB1-Q02) | Pembahasan bisa diperdalam |
+| ITP, TBS | ITP teks sekitar 250 kata (sesuai), TBS solid; satu pengecoh janggal ("uang : dompet kosong") | Minor |
+
+### Tingkat paket
+
+| Tingkat | Untuk siapa | Isi | Akses |
+|---|---|---|---|
+| Easy | Pemanasan | Format asli, teks lebih pendek, jawaban lebih tersurat. Skor biasanya lebih tinggi dari ujian asli (tertulis di keterangan tingkat) | Semua |
+| Medium | Setara rata-rata ujian | Set 1 yang lama | Semua |
+| Pro | Ngejar skor tinggi | Teks lebih panjang/padat, inferensi, pengecoh dekat, aljabar lanjut | `requires_pro` |
+| Max | Paling sulit | Dikunci, tampil "Segera hadir" di semua ujian (aturan Skular: fitur yang akan datang selalu ditampilkan) | `TRYOUT_MAX_OPEN` (default mati) |
+
+Paket baru (builder `build_{ujian}_{easy|pro}.py` lewat `ielts_tiers.py`, `toefl_tiers.py`, `sat_tiers.py`,
+`tbs_tiers.py`): IELTS Easy 1/Pro 1, TOEFL iBT Easy 1/Pro 1, SAT Easy 1/Pro 1, Tes Bakat Skolastik Easy 1/Pro 1.
+TOEFL ITP Easy/Pro belum dibuat (tampil "Segera hadir"). Struktur dan rumus skor sama dengan Set 1 (skor
+proporsional), jadi hasil antar tingkat bisa dibandingkan; equating skor per tingkat belum ada (opsi ke depan).
+Kunci matematika dan teka-teki analitis dicek otomatis dengan `assert` di builder, kunci pilihan ganda disebar rata
+(`balance()`).
+
+Audio Listening paket baru **tidak** dibuat dengan suara sintetis: naskahnya ada di `docs/listening-audio-brief.md`
+untuk dibuat dengan Gemini TTS (Antigravity). Selama audionya belum ada di repo, paket itu tetap draf; sinkron
+pertama setelah semua audio masuk otomatis menerbitkannya (`TryoutSetSeeder`).

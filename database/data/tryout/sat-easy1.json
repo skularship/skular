@@ -1,0 +1,2481 @@
+{
+ "tryout": {
+  "code": "SAT-EASY1",
+  "exam_type": "sat",
+  "difficulty": "easy",
+  "title": "SAT Digital · Easy 1",
+  "slug": "sat-digital-easy-1",
+  "description": "Pemanasan SAT digital: Reading and Writing 54 soal dan Math 44 soal dengan teks lebih pendek dan hitungan dasar. Skor estimasi 400-1600 dengan pembahasan bahasa Indonesia.",
+  "requires_pro": false,
+  "instructions": "Versi linear (modul 2 tidak menyesuaikan tingkat). Siapkan kalkulator dan kertas coretan.",
+  "ordering": 30
+ },
+ "sections": [
+  {
+   "skill": "reading",
+   "duration_seconds": 3840,
+   "question_count": 54,
+   "questions_per_unit": 1,
+   "units": [
+    "SAE-RW01",
+    "SAE-RW02",
+    "SAE-RW03",
+    "SAE-RW04",
+    "SAE-RW05",
+    "SAE-RW06",
+    "SAE-RW07",
+    "SAE-RW08",
+    "SAE-RW09",
+    "SAE-RW10",
+    "SAE-RW11",
+    "SAE-RW12",
+    "SAE-RW13",
+    "SAE-RW14",
+    "SAE-RW15",
+    "SAE-RW16",
+    "SAE-RW17",
+    "SAE-RW18",
+    "SAE-RW19",
+    "SAE-RW20",
+    "SAE-RW21",
+    "SAE-RW22",
+    "SAE-RW23",
+    "SAE-RW24",
+    "SAE-RW25",
+    "SAE-RW26",
+    "SAE-RW27",
+    "SAE-RW28",
+    "SAE-RW29",
+    "SAE-RW30",
+    "SAE-RW31",
+    "SAE-RW32",
+    "SAE-RW33",
+    "SAE-RW34",
+    "SAE-RW35",
+    "SAE-RW36",
+    "SAE-RW37",
+    "SAE-RW38",
+    "SAE-RW39",
+    "SAE-RW40",
+    "SAE-RW41",
+    "SAE-RW42",
+    "SAE-RW43",
+    "SAE-RW44",
+    "SAE-RW45",
+    "SAE-RW46",
+    "SAE-RW47",
+    "SAE-RW48",
+    "SAE-RW49",
+    "SAE-RW50",
+    "SAE-RW51",
+    "SAE-RW52",
+    "SAE-RW53",
+    "SAE-RW54"
+   ],
+   "instructions": "2 modul x 27 soal. Setiap soal punya teks pendeknya sendiri."
+  },
+  {
+   "skill": "math",
+   "duration_seconds": 4200,
+   "question_count": 44,
+   "questions_per_unit": 22,
+   "units": [
+    "SAE-M1",
+    "SAE-M2"
+   ],
+   "instructions": "2 modul x 22 soal. Rumus ada di Reference sheet. Soal isian: tulis angka saja."
+  }
+ ],
+ "units": [
+  {
+   "code": "SAE-RW01",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 1",
+   "status": "published",
+   "passage": "Jamal practiced the piano every day for a whole year. His ______ effort paid off when he won first place at the school music contest."
+  },
+  {
+   "code": "SAE-RW02",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 2",
+   "status": "published",
+   "passage": "The new library is very ______: it has large windows, comfortable chairs, and plenty of space for students to study together."
+  },
+  {
+   "code": "SAE-RW03",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 3",
+   "status": "published",
+   "passage": "Because the river was ______ after weeks of heavy rain, the town closed the bridge for safety."
+  },
+  {
+   "code": "SAE-RW04",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 4",
+   "status": "published",
+   "passage": "The scientist was ______ when her experiment failed again, but she decided to try a different method the next day."
+  },
+  {
+   "code": "SAE-RW05",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 5",
+   "status": "published",
+   "passage": "Many desert plants are able to ______ water in their thick stems, which helps them survive long periods without rain."
+  },
+  {
+   "code": "SAE-RW06",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 6",
+   "status": "published",
+   "passage": "The tour guide spoke ______, so even the visitors at the back of the large group could hear every word."
+  },
+  {
+   "code": "SAE-RW07",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 7",
+   "status": "published",
+   "passage": "Honeybees perform a \"waggle dance\" when they return to the hive. The direction of the dance shows other bees which way to fly, and the length of the dance shows how far away the flowers are."
+  },
+  {
+   "code": "SAE-RW08",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 8",
+   "status": "published",
+   "passage": "Some people think that cities have no wildlife. In fact, many cities are home to foxes, hawks, and even coyotes, which have learned to find food and shelter among buildings."
+  },
+  {
+   "code": "SAE-RW09",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 9",
+   "status": "published",
+   "passage": "Text 1\nResearcher Ana Lim argues that homework helps students remember what they learn in class.\n\nText 2\nTeacher Mark Diaz agrees that some homework is useful, but he notes that too much homework can leave students tired and less interested in learning."
+  },
+  {
+   "code": "SAE-RW10",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 10",
+   "status": "published",
+   "passage": "In 2010, a small town in Spain began lending free bicycles to its residents. Within five years, car traffic in the town center dropped by almost half, and local shops reported more customers."
+  },
+  {
+   "code": "SAE-RW11",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 11",
+   "status": "published",
+   "passage": "The axolotl is a salamander from Mexico. Unlike most salamanders, it keeps its gills and lives in water for its whole life. It can also regrow lost limbs."
+  },
+  {
+   "code": "SAE-RW12",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 12",
+   "status": "published",
+   "passage": "Maria noticed that the plants on the sunny side of her garden grew much taller than the plants in the shade. All the plants received the same amount of water and the same soil. Maria concluded that ______"
+  },
+  {
+   "code": "SAE-RW13",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 13",
+   "status": "published",
+   "passage": "In a novel, the main character, Lena, is described as very curious."
+  },
+  {
+   "code": "SAE-RW14",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 14",
+   "status": "published",
+   "passage": "A student surveyed 100 classmates about their favorite way to get to school: walking (40 students), bus (35 students), car (15 students), and bicycle (10 students). The student claims that walking is the most popular way to get to school."
+  },
+  {
+   "code": "SAE-RW15",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 15",
+   "status": "published",
+   "passage": "A researcher hypothesizes that students who eat breakfast perform better on morning quizzes."
+  },
+  {
+   "code": "SAE-RW16",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 16",
+   "status": "published",
+   "passage": "Octopuses can change the color of their skin in less than a second. They often do this when a predator is nearby, blending in with rocks or sand. This suggests that one purpose of changing color is ______"
+  },
+  {
+   "code": "SAE-RW17",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 17",
+   "status": "published",
+   "passage": "Every morning, the twins ______ their dog for a long walk in the park."
+  },
+  {
+   "code": "SAE-RW18",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 18",
+   "status": "published",
+   "passage": "The museum's newest exhibit, which opened last week, ______ dozens of ancient coins."
+  },
+  {
+   "code": "SAE-RW19",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 19",
+   "status": "published",
+   "passage": "After the storm passed, the children ran outside to look for ______ new kite, which had blown into a tree."
+  },
+  {
+   "code": "SAE-RW20",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 20",
+   "status": "published",
+   "passage": "The recipe calls for three main ______ sugar, and butter."
+  },
+  {
+   "code": "SAE-RW21",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 21",
+   "status": "published",
+   "passage": "Yesterday, our science teacher ______ us how to use a microscope."
+  },
+  {
+   "code": "SAE-RW22",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 22",
+   "status": "published",
+   "passage": "The city built a new park, ______ is now the most popular place for families on weekends."
+  },
+  {
+   "code": "SAE-RW23",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 23",
+   "status": "published",
+   "passage": "Sara and ______ worked together on the history project."
+  },
+  {
+   "code": "SAE-RW24",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 24",
+   "status": "published",
+   "passage": "Ken wanted to buy a new laptop. ______ he saved part of his allowance every week for six months."
+  },
+  {
+   "code": "SAE-RW25",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 25",
+   "status": "published",
+   "passage": "Most birds can fly. ______ penguins cannot; they use their wings to swim instead."
+  },
+  {
+   "code": "SAE-RW26",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 26",
+   "status": "published",
+   "passage": "Recycling paper saves trees. ______ it uses less energy than making paper from new wood."
+  },
+  {
+   "code": "SAE-RW27",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 1 · 27",
+   "status": "published",
+   "passage": "While researching a topic, a student has taken the following notes:\n\n- The Great Wall of China is a series of walls built over many centuries.\n- Its total length is about 21,000 kilometers.\n- It was built to protect against invasions.\n\nThe student wants to emphasize the length of the Great Wall of China. "
+  },
+  {
+   "code": "SAE-RW28",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 1",
+   "status": "published",
+   "passage": "The documentary offers a ______ look at life in the Arctic, showing both the beauty of the landscape and the daily challenges people face there."
+  },
+  {
+   "code": "SAE-RW29",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 2",
+   "status": "published",
+   "passage": "Although the team's first design was simple, the engineers gradually ______ it, adding features until the robot could climb stairs."
+  },
+  {
+   "code": "SAE-RW30",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 3",
+   "status": "published",
+   "passage": "Unlike her outgoing older sister, Priya was ______ and preferred reading alone to attending large parties."
+  },
+  {
+   "code": "SAE-RW31",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 4",
+   "status": "published",
+   "passage": "The mayor's plan received ______ support: nearly every member of the city council voted in favor of it."
+  },
+  {
+   "code": "SAE-RW32",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 5",
+   "status": "published",
+   "passage": "Scientists were ______ to find fish living in the cave, since no light reaches that deep underground."
+  },
+  {
+   "code": "SAE-RW33",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 6",
+   "status": "published",
+   "passage": "Many people assume that the tomato has always been a key part of Italian cooking. However, tomatoes come from the Americas and did not become common in Italian kitchens until the 1700s, long after they arrived in Europe."
+  },
+  {
+   "code": "SAE-RW34",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 7",
+   "status": "published",
+   "passage": "Text 1\nSome historians say that the printing press spread quickly across Europe because it made books much cheaper.\n\nText 2\nHistorian Rosa Chen agrees that lower prices mattered, but she argues that growing literacy rates were just as important: cheap books are useless if few people can read them."
+  },
+  {
+   "code": "SAE-RW35",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 8",
+   "status": "published",
+   "passage": "The following text is from a story. The narrator describes her grandfather's workshop.\n\nTools hung on every wall, each in its own outlined place. Even the sawdust seemed to have been swept into neat piles."
+  },
+  {
+   "code": "SAE-RW36",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 9",
+   "status": "published",
+   "passage": "Coral reefs cover less than 1 percent of the ocean floor, yet they are home to about a quarter of all marine species. Fish use reefs for food, shelter, and as places to raise their young. When reefs are damaged, many of these species lose their homes."
+  },
+  {
+   "code": "SAE-RW37",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 10",
+   "status": "published",
+   "passage": "In a study, people were asked to remember a list of words. One group repeated the words aloud, while another group read them silently. A week later, the group that repeated the words aloud remembered more of them. The results suggest that ______"
+  },
+  {
+   "code": "SAE-RW38",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 11",
+   "status": "published",
+   "passage": "A town recorded the number of visitors to its museum: 12,000 in 2019; 4,000 in 2020; 7,000 in 2021; and 13,000 in 2022. A writer claims that the museum's visitor numbers recovered fully after a sharp drop."
+  },
+  {
+   "code": "SAE-RW39",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 12",
+   "status": "published",
+   "passage": "Researchers believe that trees in cities help reduce temperatures."
+  },
+  {
+   "code": "SAE-RW40",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 13",
+   "status": "published",
+   "passage": "Poet Joy Harjo often draws on the stories and music of her Muscogee (Creek) heritage. In 2019, she became the first Native American to serve as Poet Laureate of the United States."
+  },
+  {
+   "code": "SAE-RW41",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 14",
+   "status": "published",
+   "passage": "Lighthouses once needed keepers who lived on site to trim the lamps and wind the clockwork that turned the lights. Today, most lighthouses use electric lights that switch on automatically at dusk. As a result, ______"
+  },
+  {
+   "code": "SAE-RW42",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 15",
+   "status": "published",
+   "passage": "In a novel, the narrator describes Mr. Hale as generous."
+  },
+  {
+   "code": "SAE-RW43",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 16",
+   "status": "published",
+   "passage": "Neither the coach nor the players ______ expecting such heavy rain on the day of the final match."
+  },
+  {
+   "code": "SAE-RW44",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 17",
+   "status": "published",
+   "passage": "The students in the robotics club ______ been working on their project since September."
+  },
+  {
+   "code": "SAE-RW45",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 18",
+   "status": "published",
+   "passage": "Before the concert began, the musicians tuned ______ instruments carefully."
+  },
+  {
+   "code": "SAE-RW46",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 19",
+   "status": "published",
+   "passage": "Lena wanted to join the ______ she had to finish her essay first."
+  },
+  {
+   "code": "SAE-RW47",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 20",
+   "status": "published",
+   "passage": "The author's first novel was published in ______ her second appeared just two years later."
+  },
+  {
+   "code": "SAE-RW48",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 21",
+   "status": "published",
+   "passage": "Of all the paintings in the gallery, this one is the ______."
+  },
+  {
+   "code": "SAE-RW49",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 22",
+   "status": "published",
+   "passage": "Walking through the forest, ______"
+  },
+  {
+   "code": "SAE-RW50",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 23",
+   "status": "published",
+   "passage": "The first version of the app was slow and hard to use. ______ the developers released an improved version that loaded twice as fast."
+  },
+  {
+   "code": "SAE-RW51",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 24",
+   "status": "published",
+   "passage": "Elephants have excellent memories. ______ they can remember the locations of water sources they have not visited for years."
+  },
+  {
+   "code": "SAE-RW52",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 25",
+   "status": "published",
+   "passage": "Many people believe that bats are blind. ______ most bats can see quite well, and many also use sound to find their way."
+  },
+  {
+   "code": "SAE-RW53",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 26",
+   "status": "published",
+   "passage": "While researching a topic, a student has taken the following notes:\n\n- Frida Kahlo was a Mexican painter.\n- She is known for her self-portraits.\n- Many of her works use bright colors and images from Mexican culture.\n\nThe student wants to introduce Frida Kahlo to an audience unfamiliar with her. "
+  },
+  {
+   "code": "SAE-RW54",
+   "exam_type": "sat",
+   "skill": "reading",
+   "title": "Reading and Writing · Module 2 · 27",
+   "status": "published",
+   "passage": "While researching a topic, a student has taken the following notes:\n\n- Jupiter is the largest planet in our solar system.\n- Saturn is the second-largest planet.\n- Jupiter has at least 95 known moons.\n- Saturn has at least 146 known moons.\n\nThe student wants to compare the number of known moons of Jupiter and Saturn. "
+  },
+  {
+   "code": "SAE-M1",
+   "exam_type": "sat",
+   "skill": "math",
+   "title": "Math · Module 1",
+   "status": "published",
+   "passage": "# Reference sheet\n\n- Circle: A = πr², C = 2πr\n- Rectangle: A = lw\n- Triangle: A = ½bh\n- Pythagorean theorem: c² = a² + b²\n- Special right triangles: 30°-60°-90° sides x, x√3, 2x; 45°-45°-90° sides s, s, s√2\n- Rectangular box: V = lwh\n- Cylinder: V = πr²h\n- Sphere: V = (4/3)πr³\n- Cone: V = (1/3)πr²h\n- Pyramid: V = (1/3)lwh\n\nThe number of degrees of arc in a circle is 360. The number of radians of arc in a circle is 2π. The sum of the measures in degrees of the angles of a triangle is 180.\n\nKalkulator boleh dipakai untuk semua soal Math (di ujian asli tersedia Desmos)."
+  },
+  {
+   "code": "SAE-M2",
+   "exam_type": "sat",
+   "skill": "math",
+   "title": "Math · Module 2",
+   "status": "published",
+   "passage": "# Reference sheet\n\n- Circle: A = πr², C = 2πr\n- Rectangle: A = lw\n- Triangle: A = ½bh\n- Pythagorean theorem: c² = a² + b²\n- Special right triangles: 30°-60°-90° sides x, x√3, 2x; 45°-45°-90° sides s, s, s√2\n- Rectangular box: V = lwh\n- Cylinder: V = πr²h\n- Sphere: V = (4/3)πr³\n- Cone: V = (1/3)πr²h\n- Pyramid: V = (1/3)lwh\n\nThe number of degrees of arc in a circle is 360. The number of radians of arc in a circle is 2π. The sum of the measures in degrees of the angles of a triangle is 180.\n\nKalkulator boleh dipakai untuk semua soal Math (di ujian asli tersedia Desmos)."
+  }
+ ],
+ "questions": [
+  {
+   "id": "SAE-RW01",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Latihan setiap hari selama setahun = usaha yang konsisten (steady). Sudden (tiba-tiba) tidak cocok dengan \"every day\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "lazy",
+    "sudden",
+    "steady",
+    "careless"
+   ],
+   "unit": "SAE-RW01",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW02",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Ciri setelah titik dua (jendela besar, kursi nyaman, ruang luas) menggambarkan tempat yang mengundang untuk didatangi.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "distant",
+    "inviting",
+    "narrow",
+    "silent"
+   ],
+   "unit": "SAE-RW02",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW03",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Hujan deras berminggu-minggu membuat sungai meluap/membengkak (swollen), sehingga jembatan ditutup.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "swollen",
+    "frozen",
+    "empty",
+    "calm"
+   ],
+   "unit": "SAE-RW03",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW04",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Eksperimen gagal lagi = kecewa (disappointed). Kata \"but\" menunjukkan ia tetap mencoba meski kecewa.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "delighted",
+    "hungry",
+    "famous",
+    "disappointed"
+   ],
+   "unit": "SAE-RW04",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW05",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Bertahan lama tanpa hujan berarti tanaman menyimpan (store) air.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "freeze",
+    "waste",
+    "store",
+    "sell"
+   ],
+   "unit": "SAE-RW05",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW06",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Pengunjung paling belakang bisa mendengar setiap kata, jadi pemandu berbicara dengan jelas (clearly).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "quietly",
+    "clearly",
+    "rarely",
+    "sadly"
+   ],
+   "unit": "SAE-RW06",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW07",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best describes the function of the second sentence in the overall structure of the text?",
+   "pembahasan": "Kalimat pertama memperkenalkan tarian, kalimat kedua menjelaskan informasi yang disampaikan tarian itu (arah dan jarak).",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "It explains what information the dance gives to other bees.",
+    "It argues that bees are smarter than other insects.",
+    "It describes how hives are built.",
+    "It questions whether bees really dance."
+   ],
+   "unit": "SAE-RW07",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW08",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best describes the overall purpose of the text?",
+   "pembahasan": "\"Some people think... In fact...\" adalah pola membantah anggapan umum.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "To compare two different cities",
+    "To describe how buildings are designed",
+    "To explain why coyotes are dangerous",
+    "To challenge a common belief about cities"
+   ],
+   "unit": "SAE-RW08",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW09",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Based on the texts, how would Diaz most likely respond to Lim's claim?",
+   "pembahasan": "Diaz setuju sebagian (\"some homework is useful\") tetapi mengingatkan dampak PR yang terlalu banyak.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "He would say homework should be much longer.",
+    "He would completely reject it.",
+    "He would partly agree but warn about giving too much homework.",
+    "He would say students do not need classes."
+   ],
+   "unit": "SAE-RW09",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW10",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best states the main idea of the text?",
+   "pembahasan": "Teks menyebut dua hasil program sepeda: lalu lintas mobil turun dan toko makin ramai.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Spain produces many bicycles.",
+    "The bicycle program reduced traffic and helped local shops.",
+    "Local shops in the town closed.",
+    "Car prices in Spain rose."
+   ],
+   "unit": "SAE-RW10",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW11",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the text, what makes the axolotl different from most salamanders?",
+   "pembahasan": "\"Unlike most salamanders, it keeps its gills and lives in water for its whole life.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "It lives in water for its whole life.",
+    "It lives in deserts.",
+    "It has no gills.",
+    "It eats only plants."
+   ],
+   "unit": "SAE-RW11",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW12",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most logically completes the text?",
+   "pembahasan": "Air dan tanah sama, yang berbeda hanya cahaya matahari. Jadi kesimpulan logisnya cahaya membantu tanaman tumbuh lebih tinggi.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "plants do not need water.",
+    "the shaded plants received more water.",
+    "the soil on the sunny side was different.",
+    "sunlight likely helped the plants grow taller."
+   ],
+   "unit": "SAE-RW12",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW13",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which quotation from the novel most effectively illustrates this claim?",
+   "pembahasan": "Bertanya terus-menerus menunjukkan rasa ingin tahu. Kutipan lain tidak membahas sifat Lena.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "\"Lena's brother liked to sleep late.\"",
+    "\"Lena lived in a small house near the harbor.\"",
+    "\"Lena asked the old sailor so many questions about the sea that he finally laughed and told her to slow down.\"",
+    "\"The weather that summer was unusually warm.\""
+   ],
+   "unit": "SAE-RW13",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW14",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best describes data from the survey that support the student's claim?",
+   "pembahasan": "Klaimnya \"paling populer\", jadi bukti harus membandingkan berjalan dengan semua pilihan lain.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "The bus was chosen by 35 students.",
+    "More students chose walking (40) than any other option.",
+    "Car and bicycle together were chosen by 25 students.",
+    "100 students took part in the survey."
+   ],
+   "unit": "SAE-RW14",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW15",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which finding, if true, would most directly support the researcher's hypothesis?",
+   "pembahasan": "Bukti langsung harus membandingkan nilai kuis pagi antara yang sarapan dan yang tidak.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Students who ate breakfast scored higher on morning quizzes, on average, than students who did not.",
+    "Most students prefer cereal to bread.",
+    "The quizzes were given in the afternoon.",
+    "Many teachers eat breakfast at school."
+   ],
+   "unit": "SAE-RW15",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW16",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most logically completes the text?",
+   "pembahasan": "Berubah warna saat ada predator dan menyatu dengan batu/pasir = bersembunyi.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "to fall asleep.",
+    "to attract food.",
+    "to stay warm.",
+    "to hide from predators."
+   ],
+   "unit": "SAE-RW16",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW17",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Subjek \"the twins\" jamak, jadi kata kerjanya \"take\". \"Taking\" tidak bisa menjadi predikat sendiri.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "takes",
+    "taking",
+    "take",
+    "has taken"
+   ],
+   "unit": "SAE-RW17",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW18",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Subjeknya \"exhibit\" (tunggal), bukan \"week\". Abaikan klausa \"which opened last week\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "display",
+    "displays",
+    "displaying",
+    "to display"
+   ],
+   "unit": "SAE-RW18",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW19",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "\"Their\" = milik mereka. \"They're\" = they are, \"there\" = di sana.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "their",
+    "they're",
+    "there",
+    "theirs"
+   ],
+   "unit": "SAE-RW19",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW20",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Titik dua memperkenalkan daftar setelah kalimat lengkap. Titik koma hanya untuk memisahkan dua klausa lengkap.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "ingredients, and flour,",
+    "ingredients; flour,",
+    "ingredients flour,",
+    "ingredients: flour,"
+   ],
+   "unit": "SAE-RW20",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW21",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "\"Yesterday\" menandai masa lalu, jadi \"showed\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "shows",
+    "will show",
+    "showed",
+    "showing"
+   ],
+   "unit": "SAE-RW21",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW22",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "\"Which\" untuk benda (park). \"Who\" untuk orang, dan \"it\" membuat comma splice.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "who",
+    "which",
+    "it",
+    "and it which"
+   ],
+   "unit": "SAE-RW22",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW23",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Kata ini bagian dari subjek, jadi pakai \"I\". Tes cepat: \"I worked\", bukan \"me worked\".",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "I",
+    "me",
+    "myself",
+    "mine"
+   ],
+   "unit": "SAE-RW23",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW24",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Kalimat kedua adalah akibat dari keinginan di kalimat pertama: therefore.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "In contrast,",
+    "However,",
+    "Similarly,",
+    "Therefore,"
+   ],
+   "unit": "SAE-RW24",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW25",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Penguin berlawanan dengan \"most birds can fly\", jadi butuh penanda kontras: however.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "For instance,",
+    "Therefore,",
+    "However,",
+    "Additionally,"
+   ],
+   "unit": "SAE-RW25",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW26",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Kalimat kedua menambah manfaat lain: in addition.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "In contrast,",
+    "In addition,",
+    "For example,",
+    "Nevertheless,"
+   ],
+   "unit": "SAE-RW26",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW27",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "pembahasan": "Tujuannya menonjolkan panjang tembok, jadi pilih kalimat yang memuat angka 21.000 km.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The Great Wall of China is about 21,000 kilometers long.",
+    "The Great Wall of China was built over many centuries.",
+    "The Great Wall was built to protect against invasions.",
+    "The Great Wall is located in China."
+   ],
+   "unit": "SAE-RW27",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW28",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Menampilkan dua sisi (keindahan dan tantangan) = seimbang (balanced).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "humorous",
+    "careless",
+    "brief",
+    "balanced"
+   ],
+   "unit": "SAE-RW28",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW29",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Menambah fitur sedikit demi sedikit = menyempurnakan (refined). Abandoned (meninggalkan) bertentangan.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "abandoned",
+    "ignored",
+    "refined",
+    "copied"
+   ],
+   "unit": "SAE-RW29",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW30",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "\"Unlike her outgoing sister\" berarti Priya kebalikannya: pendiam/tertutup (reserved).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "talkative",
+    "reserved",
+    "careless",
+    "famous"
+   ],
+   "unit": "SAE-RW30",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW31",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Hampir semua anggota setuju = dukungan luas (widespread).",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "widespread",
+    "limited",
+    "uncertain",
+    "secret"
+   ],
+   "unit": "SAE-RW31",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW32",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical and precise word or phrase?",
+   "pembahasan": "Tidak ada cahaya sehingga ikan tidak diduga ada: ilmuwan terkejut (surprised).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "unwilling",
+    "required",
+    "expected",
+    "surprised"
+   ],
+   "unit": "SAE-RW32",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW33",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best describes the overall purpose of the text?",
+   "pembahasan": "Pola \"Many people assume... However...\" membantah anggapan umum tentang sejarah tomat.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "To argue that tomatoes are unhealthy",
+    "To give a recipe for an Italian dish",
+    "To correct a common assumption about the history of a food",
+    "To describe the geography of the Americas"
+   ],
+   "unit": "SAE-RW33",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW34",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Based on the texts, how would Chen most likely respond to the historians in Text 1?",
+   "pembahasan": "Chen setuju harga murah penting, tetapi menambahkan faktor lain (melek huruf) yang menurutnya sama penting.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "By saying the printing press did not spread",
+    "By saying they overlooked another important factor",
+    "By saying books became more expensive",
+    "By agreeing with them completely"
+   ],
+   "unit": "SAE-RW34",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW35",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The text mainly emphasizes that the workshop is",
+   "pembahasan": "Setiap alat punya tempatnya, bahkan serbuk gergaji ditumpuk rapi: bengkelnya sangat teratur.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "very orderly.",
+    "dark and frightening.",
+    "brand new.",
+    "crowded with visitors."
+   ],
+   "unit": "SAE-RW35",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW36",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice best states the main idea of the text?",
+   "pembahasan": "Kata \"yet\" mempertentangkan luas yang kecil (<1%) dengan peran besar (seperempat spesies laut).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Coral reefs grow very quickly.",
+    "Coral reefs cover most of the ocean floor.",
+    "Fish avoid coral reefs.",
+    "Although small in area, coral reefs support a large share of ocean life."
+   ],
+   "unit": "SAE-RW36",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW37",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most logically completes the text?",
+   "pembahasan": "Kelompok yang mengucapkan kata dengan keras mengingat lebih banyak. Kata \"may\" membuat kesimpulan tidak berlebihan.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "people forget everything after a day.",
+    "reading silently improves memory more.",
+    "saying words aloud may help people remember them.",
+    "word lists should never be used."
+   ],
+   "unit": "SAE-RW37",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW38",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses data from the text to support the writer's claim?",
+   "pembahasan": "Klaim punya dua bagian: penurunan tajam DAN pulih sepenuhnya. Hanya pilihan pertama yang memuat keduanya (13.000 > 12.000).",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "The museum had 7,000 visitors in 2021.",
+    "Visitors fell to 4,000 in 2020 but rose to 13,000 by 2022, more than in 2019.",
+    "The museum had 12,000 visitors in 2019.",
+    "There were fewer visitors in 2020 than in 2021."
+   ],
+   "unit": "SAE-RW38",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW39",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which finding, if true, would most directly support the researchers' belief?",
+   "pembahasan": "Bukti langsung membandingkan suhu jalan berpohon dengan jalan tanpa pohon.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Streets lined with trees were, on average, 3 degrees Celsius cooler than nearby streets without trees.",
+    "Trees in city parks are older than trees in forests.",
+    "Many people say they enjoy seeing trees.",
+    "Planting trees can be expensive."
+   ],
+   "unit": "SAE-RW39",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW40",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the text, what did Harjo achieve in 2019?",
+   "pembahasan": "Kalimat kedua menyebutnya langsung.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "She moved to a new country.",
+    "She published her first book.",
+    "She learned to play music.",
+    "She became the first Native American to serve as U.S. Poet Laureate."
+   ],
+   "unit": "SAE-RW40",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW41",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 41,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most logically completes the text?",
+   "pembahasan": "Tugas penjaga (merapikan lampu, memutar mekanisme) sudah otomatis, jadi penjaga penuh waktu jarang dibutuhkan. \"No longer used\" terlalu jauh.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "clockwork is more common than before.",
+    "lighthouses are no longer used.",
+    "few lighthouses still need full-time keepers.",
+    "lamps must be trimmed more often."
+   ],
+   "unit": "SAE-RW41",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW42",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 42,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which quotation from the novel most effectively illustrates this description?",
+   "pembahasan": "Membayar belanja tetangga yang kekurangan uang menunjukkan kedermawanan.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "\"Mr. Hale wore a gray coat every winter.\"",
+    "\"Mr. Hale quietly paid for the neighbors' groceries whenever he heard they were short of money.\"",
+    "\"Mr. Hale woke up at six every day.\"",
+    "\"Mr. Hale's garden was the largest on the street.\""
+   ],
+   "unit": "SAE-RW42",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW43",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 43,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Pada \"neither... nor\", kata kerja mengikuti subjek terdekat: \"players\" (jamak) → were.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "were",
+    "was",
+    "is",
+    "has been"
+   ],
+   "unit": "SAE-RW43",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW44",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 44,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Subjeknya \"students\" (jamak), bukan \"club\". Jadi \"have been working\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "has",
+    "is",
+    "having",
+    "have"
+   ],
+   "unit": "SAE-RW44",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW45",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 45,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "\"Musicians\" jamak, kata ganti kepemilikannya \"their\".",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "its",
+    "there",
+    "their",
+    "they're"
+   ],
+   "unit": "SAE-RW45",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW46",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 46,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Dua klausa lengkap digabung dengan koma + konjungsi (\", but\"). Tidak ada koma setelah \"but\".",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "trip but,",
+    "trip, but",
+    "trip; but",
+    "trip. But,"
+   ],
+   "unit": "SAE-RW46",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW47",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 47,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Dua klausa lengkap tanpa konjungsi dipisah titik koma. Koma saja = comma splice.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "2015;",
+    "2015,",
+    "2015",
+    "2015 and,"
+   ],
+   "unit": "SAE-RW47",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW48",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 48,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Membandingkan lebih dari dua benda = superlatif \"most beautiful\". Kata sifat, bukan adverb (-ly).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "more beautiful",
+    "most beautifully",
+    "beautifulest",
+    "most beautiful"
+   ],
+   "unit": "SAE-RW48",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW49",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 49,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "pembahasan": "Yang \"walking through the forest\" adalah para pendaki, jadi \"the hikers\" harus langsung setelah koma (hindari dangling modifier).",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "the trees seemed enormous to the hikers.",
+    "enormous trees surrounded the path.",
+    "the hikers noticed how enormous the trees were.",
+    "it was noticed that the trees were enormous."
+   ],
+   "unit": "SAE-RW49",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW50",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 50,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Urutan waktu: versi pertama, kemudian versi baru. \"Later\" menandai urutan.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Similarly,",
+    "Later,",
+    "For example,",
+    "Likewise,"
+   ],
+   "unit": "SAE-RW50",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW51",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 51,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "Kalimat kedua adalah contoh dari ingatan yang hebat.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "For example,",
+    "However,",
+    "Instead,",
+    "Meanwhile,"
+   ],
+   "unit": "SAE-RW51",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW52",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 52,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice completes the text with the most logical transition?",
+   "pembahasan": "\"In fact\" mengoreksi anggapan keliru di kalimat sebelumnya.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "For instance,",
+    "Similarly,",
+    "Therefore,",
+    "In fact,"
+   ],
+   "unit": "SAE-RW52",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW53",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 53,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "pembahasan": "Untuk pembaca yang belum kenal, kalimat harus menyebut siapa dia (pelukis Meksiko) dan karyanya.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "She is known for her self-portraits.",
+    "Many works use bright colors.",
+    "Frida Kahlo, a Mexican painter, is known for colorful self-portraits that include images from Mexican culture.",
+    "Kahlo painted many works."
+   ],
+   "unit": "SAE-RW53",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-RW54",
+   "exam_type": "sat",
+   "subtes": "reading",
+   "nomor": 54,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "pembahasan": "Tujuannya membandingkan jumlah bulan, jadi kalimat harus memuat kedua angka.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Jupiter is the largest planet in our solar system.",
+    "Although Jupiter is larger, Saturn has more known moons: at least 146, compared with Jupiter's 95.",
+    "Saturn is the second-largest planet.",
+    "Jupiter and Saturn are both planets."
+   ],
+   "unit": "SAE-RW54",
+   "tipe": "SAT Reading and Writing"
+  },
+  {
+   "id": "SAE-M01",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If x + 8 = 15, what is the value of x?",
+   "pembahasan": "x = 15 - 8 = 7.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "5",
+    "8",
+    "7",
+    "23"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M02",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "What is 15% of 80?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "15% = 0,15. 0,15 × 80 = 12.",
+   "status": "published",
+   "kunci": "12",
+   "jawaban_alternatif": [
+    "12.0"
+   ],
+   "unit": "SAE-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M03",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which expression is equivalent to 4(x + 3)?",
+   "pembahasan": "Kalikan 4 ke setiap suku: 4x + 12.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "4x + 12",
+    "4x + 3",
+    "x + 12",
+    "4x + 7"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M04",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A notebook costs $3. How many notebooks can be bought with $27?",
+   "pembahasan": "27 ÷ 3 = 9.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "7",
+    "8",
+    "10",
+    "9"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M05",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "If 5x = 35, what is the value of x?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "x = 35 ÷ 5 = 7.",
+   "status": "published",
+   "kunci": "7",
+   "jawaban_alternatif": [
+    "7.0"
+   ],
+   "unit": "SAE-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M06",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The perimeter of a square is 36 centimeters. What is the length of one side, in centimeters?",
+   "pembahasan": "Persegi punya 4 sisi sama panjang: 36 ÷ 4 = 9.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "6",
+    "9",
+    "12",
+    "18"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M07",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which point lies on the line y = x + 2?",
+   "pembahasan": "Substitusi x = 2: y = 2 + 2 = 4. Titik lain tidak memenuhi.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "(2, 4)",
+    "(1, 2)",
+    "(3, 4)",
+    "(0, 3)"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M08",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "What is the value of 3² + 4²?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "9 + 16 = 25.",
+   "status": "published",
+   "kunci": "25",
+   "jawaban_alternatif": [
+    "25.0"
+   ],
+   "unit": "SAE-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M09",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A recipe uses 2 cups of flour to make 12 cookies. How many cups of flour are needed to make 36 cookies?",
+   "pembahasan": "36 kue = 3 kali resep. 2 × 3 = 6 cangkir.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "4",
+    "8",
+    "6",
+    "24"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M10",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If y = 2x - 1 and x = 4, what is the value of y?",
+   "pembahasan": "y = 2(4) - 1 = 7.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M11",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the mean of 4, 6, and 11?",
+   "pembahasan": "(4 + 6 + 11) ÷ 3 = 21 ÷ 3 = 7. 21 adalah jumlahnya, bukan rata-rata.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "7",
+    "6",
+    "8",
+    "21"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M12",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which of the following is equal to 0.25?",
+   "pembahasan": "1 ÷ 4 = 0,25.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "1/5",
+    "1/2",
+    "2/5",
+    "1/4"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M13",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "A rectangle has a length of 9 and a width of 4. What is its area?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Luas = panjang × lebar = 9 × 4 = 36.",
+   "status": "published",
+   "kunci": "36",
+   "jawaban_alternatif": [
+    "36.0"
+   ],
+   "unit": "SAE-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M14",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What value of x satisfies 2x - 6 = 10?",
+   "pembahasan": "2x = 16, x = 8.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "2",
+    "8",
+    "10",
+    "16"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M15",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which expression is equivalent to x · x · x?",
+   "pembahasan": "x dikali dirinya 3 kali = x³. 3x adalah x + x + x.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "x³",
+    "3x",
+    "x + 3",
+    "3x³"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M16",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "A shirt costs $40 and is on sale for 25% off. What is the sale price, in dollars?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Diskon 25% dari 40 = 10. Harga jual 40 - 10 = 30.",
+   "status": "published",
+   "kunci": "30",
+   "jawaban_alternatif": [
+    "30.0",
+    "30.00"
+   ],
+   "unit": "SAE-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M17",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "In the xy-plane, what is the slope of the line y = 3x + 5?",
+   "pembahasan": "Bentuk y = mx + b: slope m = 3. Angka 5 adalah titik potong sumbu y.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "5",
+    "-3",
+    "3",
+    "1/3"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M18",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What value of x makes x/4 = 6 true?",
+   "pembahasan": "x = 6 × 4 = 24.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "10",
+    "24",
+    "2",
+    "1.5"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M19",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "A triangle has angles measuring 50° and 60°. What is the measure, in degrees, of the third angle?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "180 - 50 - 60 = 70.",
+   "status": "published",
+   "kunci": "70",
+   "jawaban_alternatif": [
+    "70.0"
+   ],
+   "unit": "SAE-M1",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M20",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the value of |-9| + 2?",
+   "pembahasan": "Nilai mutlak -9 adalah 9. 9 + 2 = 11.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "-7",
+    "-11",
+    "7",
+    "11"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M21",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If 3 apples cost $1.50, what is the cost, in dollars, of 7 apples at the same price?",
+   "pembahasan": "Satu apel = 0,50. Tujuh apel = 3,50.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "3.00",
+    "4.00",
+    "3.50",
+    "10.50"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M22",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which expression is equivalent to 6x - 2x + 5?",
+   "pembahasan": "Gabungkan suku sejenis: 6x - 2x = 4x. Konstanta 5 tetap.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "8x + 5",
+    "4x + 5",
+    "9x",
+    "4x - 5"
+   ],
+   "unit": "SAE-M1",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M23",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "If 2(x - 3) = 14, what is the value of x?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Bagi dua: x - 3 = 7, jadi x = 10.",
+   "status": "published",
+   "kunci": "10",
+   "jawaban_alternatif": [
+    "10.0"
+   ],
+   "unit": "SAE-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M24",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The function f is defined by f(x) = 2x + 3. What is the value of f(5)?",
+   "pembahasan": "f(5) = 2(5) + 3 = 13.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "10",
+    "8",
+    "16",
+    "13"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M25",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A car uses 1 gallon of gas to travel 30 miles. How many gallons does it need to travel 210 miles?",
+   "pembahasan": "210 ÷ 30 = 7.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "6",
+    "8",
+    "7",
+    "9"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M26",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which expression is equivalent to x² + 5x + 6?",
+   "pembahasan": "Cari dua bilangan yang jumlahnya 5 dan hasil kalinya 6: 2 dan 3.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "(x + 1)(x + 6)",
+    "(x + 2)(x + 3)",
+    "(x - 2)(x - 3)",
+    "(x + 5)(x + 1)"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M27",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 27,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "The ratio of boys to girls in a club is 3 to 4. If there are 12 boys, how many girls are there?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "12 ÷ 3 = 4 per bagian. Perempuan = 4 × 4 = 16.",
+   "status": "published",
+   "kunci": "16",
+   "jawaban_alternatif": [
+    "16.0"
+   ],
+   "unit": "SAE-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M28",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 28,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the solution (x, y) to the system x + y = 10 and x - y = 4?",
+   "pembahasan": "Jumlahkan: 2x = 14, x = 7. Lalu y = 3.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "(6, 4)",
+    "(5, 5)",
+    "(8, 2)",
+    "(7, 3)"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M29",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 29,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A circle has a radius of 5. What is its area?",
+   "pembahasan": "A = πr² = π × 25 = 25π. 10π adalah keliling.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "10π",
+    "5π",
+    "25π",
+    "50π"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M30",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 30,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "A store's sales increased from 200 items to 250 items. By what percent did sales increase?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Kenaikan 50 dari 200 = 50/200 = 25%.",
+   "status": "published",
+   "kunci": "25",
+   "jawaban_alternatif": [
+    "25%",
+    "25.0"
+   ],
+   "unit": "SAE-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M31",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 31,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which inequality is true when x = -2?",
+   "pembahasan": "-2 + 5 = 3 > 0. Kuadrat tidak pernah negatif, jadi x² < 0 salah.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "x + 5 > 0",
+    "x > 0",
+    "2x > 0",
+    "x² < 0"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M32",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 32,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "If a = 3 and b = 4, what is the value of 2a + b²?",
+   "pembahasan": "2(3) + 4² = 6 + 16 = 22.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "14",
+    "10",
+    "20",
+    "22"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M33",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 33,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Line ℓ passes through the points (0, 1) and (2, 5). What is the slope of line ℓ?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "Slope = (5 - 1) ÷ (2 - 0) = 4 ÷ 2 = 2.",
+   "status": "published",
+   "kunci": "2",
+   "jawaban_alternatif": [
+    "2.0"
+   ],
+   "unit": "SAE-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M34",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 34,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the median of the data set 3, 8, 1, 6, 9?",
+   "pembahasan": "Urutkan dulu: 1, 3, 6, 8, 9. Nilai tengahnya 6.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "5",
+    "6",
+    "8",
+    "27/5"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M35",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 35,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A cube has edges of length 3. What is its volume?",
+   "pembahasan": "V = s³ = 3³ = 27.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "27",
+    "9",
+    "18",
+    "81"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M36",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 36,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which equation represents a line parallel to y = 2x - 7?",
+   "pembahasan": "Garis sejajar punya slope sama: 2.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "y = -2x + 1",
+    "y = 7x - 2",
+    "y = (1/2)x - 7",
+    "y = 2x + 3"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M37",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 37,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "If x² = 49 and x > 0, what is the value of x?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "x = 7 atau -7, tetapi x > 0, jadi 7.",
+   "status": "published",
+   "kunci": "7",
+   "jawaban_alternatif": [
+    "7.0"
+   ],
+   "unit": "SAE-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M38",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 38,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A phone plan charges $15 per month plus $2 per gigabyte of data. If the bill for one month was $31, how many gigabytes of data were used?",
+   "pembahasan": "31 - 15 = 16 untuk data. 16 ÷ 2 = 8 GB.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "6",
+    "8",
+    "10",
+    "16"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M39",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 39,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which expression is equivalent to (2x)³?",
+   "pembahasan": "Pangkat berlaku untuk 2 dan x: 2³ × x³ = 8x³.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "8x³",
+    "2x³",
+    "6x³",
+    "8x"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M40",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 40,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A bag has 3 red marbles and 5 blue marbles. If one marble is chosen at random, what is the probability that it is red?",
+   "pembahasan": "Total 8 kelereng, merah 3: peluang 3/8.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "3/5",
+    "1/3",
+    "5/8",
+    "3/8"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M41",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 41,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "In a right triangle, the legs measure 6 and 8. What is the length of the hypotenuse?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "√(36 + 64) = √100 = 10.",
+   "status": "published",
+   "kunci": "10",
+   "jawaban_alternatif": [
+    "10.0"
+   ],
+   "unit": "SAE-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  },
+  {
+   "id": "SAE-M42",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 42,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The graph of y = x² - 9 crosses the x-axis at which x-values?",
+   "pembahasan": "y = 0: x² = 9, x = 3 atau x = -3.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "x = 9 and x = -9",
+    "x = 3 and x = -3",
+    "x = 0 only",
+    "x = 3 only"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M43",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 43,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A savings account has $500 and grows by $20 each month. Which expression gives the amount, in dollars, after m months?",
+   "pembahasan": "Awal 500, bertambah 20 per bulan: 500 + 20m.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "500 + 20m",
+    "500m + 20",
+    "20m - 500",
+    "520m"
+   ],
+   "unit": "SAE-M2",
+   "tipe": "SAT Math"
+  },
+  {
+   "id": "SAE-M44",
+   "exam_type": "sat",
+   "subtes": "math",
+   "nomor": 44,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "If 4x + 2y = 18 and y = 3, what is the value of x?\n(Isian: tulis jawabanmu sebagai angka.)",
+   "pembahasan": "4x + 6 = 18, 4x = 12, x = 3.",
+   "status": "published",
+   "kunci": "3",
+   "jawaban_alternatif": [
+    "3.0"
+   ],
+   "unit": "SAE-M2",
+   "batas_kata": 1,
+   "tipe": "SAT Math · student-produced response"
+  }
+ ],
+ "media": {
+  "units": {},
+  "questions": {}
+ }
+}

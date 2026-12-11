@@ -27,6 +27,15 @@ dengan goal Skular**.
 
 ---
 
+## V2.33.0 (2026-12-11)
+- [Insting Farhan] Try Out punya tingkat paket **Easy, Medium, Pro, Max** untuk IELTS, TOEFL iBT, SAT, dan Tes Bakat Skolastik. Set 1 yang lama jadi Medium; paket baru Easy 1 (pemanasan, teks lebih pendek) dan Pro 1 (lebih sulit dari rata-rata ujian, khusus Pro) untuk keempat ujian, soal dan pembahasan baru semua. Halaman Try Out mengelompokkan paket per tingkat; tingkat yang belum ada paketnya dan Max tampil terkunci "Segera hadir" (aturan Skular: fitur yang akan datang selalu ditampilkan), kartu ujian menampilkan chip tingkat, dan mentee Gratis melihat tombol *Buka dengan Pro* di paket Pro
+  - Goal/Value: retensi (mentee punya jenjang latihan dan alasan kembali) + uang (paket Pro dan Max sebagai pemicu upgrade)
+  - Lolos tes ChatGPT? Ya: paket lengkap berformat asli dengan timer server, skor estimasi per ujian, dan pembahasan bahasa Indonesia per soal; AI biasa tidak memberi simulasi berwaktu yang dinilai
+  - Ukur dengan: jumlah attempt per tingkat, konversi klik *Buka dengan Pro* di paket Pro, mentee yang mengerjakan lebih dari satu tingkat
+- [Insting Farhan] Audio Listening paket Easy/Pro (IELTS, TOEFL iBT) dibuat di luar lewat Antigravity + Gemini TTS dari `docs/listening-audio-brief.md` (status tiap file, tempo per tingkat, naskah persis + jawaban yang harus terdengar). Paket yang audionya belum lengkap tetap draf dan terbit sendiri setelah audio masuk; paket SAT dan TBS (tanpa Listening) langsung terbit
+  - Goal/Value: kualitas latihan (suara natural, bukan robot) tanpa menahan paket lain
+  - Ukur dengan: jumlah file berstatus BELUM ADA di brief
+
 ## V2.32.0 (2026-12-11)
 - [Insting Farhan] Profiling langsung tahu mentee menuju ke mana: setelah jenjang sekarang dan jenjang beasiswa yang dituju, langkah ketiga **Tempat studi**. Bila pindah jenjang (mis. SMA → S1), Skular bertanya negara tujuan lalu sekolah/kampus tujuan; bila jenjangnya sama, Skular bertanya negara tempat dia sekarang (otomatis Indonesia) lalu nama sekolah/kampusnya, kemudian langsung ke nilai rapor/IPK. Jawaban ini menggantikan pertanyaan preferensi lokasi beasiswa dan kampus. Nama kampus muncul sebagai saran saat mengetik (173 kampus Indonesia disusun tim, kampus 47 negara dari daftar terbuka Hipo); kampus terdaftar menentukan negeri/swasta sendiri; nama sekolah ditulis bebas. Kampus tujuan hanya dicek lunak (maksimal *Cocok*). Data beasiswa diaudit ulang terhadap kolom ini: 76 baris diisi negara tujuan/provinsi/kampus dari situs resmi (`audience.json`), 12 baris beasiswa luar negeri (9 program) yang salah tercatat "dalam negeri" (Fulbright, DAAD, GKS-G, TaiwanICDF, MEXT, Jardine, BAZNAS Timur Tengah, Rotary, IsDB) diperbaiki, dan LPDP tidak lagi hanya tampil untuk dalam negeri. Kebijakan Privasi 1.16 (persetujuan ulang)
   - Goal/Value: jalur utama (rekomendasi lebih tepat sejak menit pertama) + moat data

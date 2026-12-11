@@ -1,0 +1,1046 @@
+{
+ "tryout": {
+  "code": "TOEFL-PRO1",
+  "exam_type": "toefl",
+  "difficulty": "pro",
+  "title": "TOEFL iBT (format 2026) · Pro 1",
+  "slug": "toefl-ibt-pro-1",
+  "description": "TOEFL iBT format 2026 level Pro: kosakata akademik, inferensi, sikap pembicara, dan pengecoh yang dekat. Buat yang ngejar band 5-6.",
+  "requires_pro": true,
+  "instructions": "Format mengikuti TOEFL iBT sejak Januari 2026. Siapkan headset dan mikrofon.",
+  "ordering": 22
+ },
+ "sections": [
+  {
+   "skill": "reading",
+   "duration_seconds": 1800,
+   "question_count": 26,
+   "questions_per_unit": 10,
+   "units": [
+    "TFP-R1",
+    "TFP-R2",
+    "TFP-R3",
+    "TFP-R4",
+    "TFP-R5"
+   ],
+   "instructions": "Complete the Words, Read in Daily Life, Read an Academic Passage, lalu Build a Sentence."
+  },
+  {
+   "skill": "listening",
+   "duration_seconds": 1500,
+   "question_count": 16,
+   "questions_per_unit": 7,
+   "units": [
+    "TFP-L1",
+    "TFP-L2",
+    "TFP-L3",
+    "TFP-L4"
+   ],
+   "instructions": "Choose a Response, Conversation, Announcement, Academic Talk."
+  },
+  {
+   "skill": "writing",
+   "duration_seconds": 1380,
+   "question_count": 2,
+   "units": [
+    "TFP-W"
+   ],
+   "instructions": "Write an Email (7 menit) dan Academic Discussion (10 menit, min. 100 kata)."
+  },
+  {
+   "skill": "speaking",
+   "duration_seconds": 480,
+   "question_count": 2,
+   "units": [
+    "TFP-S"
+   ],
+   "instructions": "Listen and Repeat, lalu Take an Interview."
+  }
+ ],
+ "units": [
+  {
+   "code": "TFP-R1",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Complete the Words",
+   "status": "published",
+   "passage": "# Complete the Words\n\nCoral reefs occupy a tiny fraction of the ocean floor, yet they sup(1)____ roughly a quarter of all marine species. This rema(2)______ diversity depends on a partnership between corals and microscopic algae that li(3)__ inside their tissues. The algae prov(4)___ the coral with sugars produced through photosynthesis, while the coral off(5)___ the algae shelter and nutrients. When water temperatures rise even sli(6)_____ above normal, this relationship can bre(7)__ down. The stressed corals exp(8)__ the algae and turn white, a process known as bleaching. Although bleached corals are not imme(9)_______ dead, they become far more vul(10)_______ to disease and starvation.",
+   "context": "Lengkapi huruf yang hilang. Tulis kata lengkapnya."
+  },
+  {
+   "code": "TFP-R2",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read in Daily Life · Email",
+   "status": "published",
+   "passage": "# Read in Daily Life · Email\n\n**From:** Office of Graduate Admissions\n**To:** Applicants, Environmental Policy MA\n**Subject:** Revised funding timeline\n\nDear applicant,\n\nOwing to a delay in the approval of next year's departmental budget, decisions on **teaching assistantships** will be released on **30 April** rather than 15 April, as previously announced. Admission decisions themselves are **not affected** and will be sent on schedule.\n\nApplicants who receive an offer of admission but have not yet heard about funding may request an **extension of the acceptance deadline** (normally 15 April) by replying to this message no later than **10 April**. Extensions will be granted for up to two weeks.\n\nPlease note that external scholarships held by applicants do not need to be reported until after enrollment.\n\nOffice of Graduate Admissions"
+  },
+  {
+   "code": "TFP-R3",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read in Daily Life · Policy notice",
+   "status": "published",
+   "passage": "# Read in Daily Life · Policy notice\n\n**RESEARCH LAB · EQUIPMENT BOOKING POLICY (effective 1 September)**\n\n- Bookings for the confocal microscope must be made **at least 48 hours** in advance through the online system.\n- Each user may hold **no more than two** future bookings at a time. Additional bookings will be cancelled automatically.\n- A booking not used within **15 minutes** of its start time will be released to the waiting list.\n- Users who miss **three** bookings in one semester will lose booking privileges for the rest of that semester.\n- Training is required before a first booking; sessions are held every Monday."
+  },
+  {
+   "code": "TFP-R4",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Read an Academic Passage",
+   "status": "published",
+   "passage": "# Read an Academic Passage · The puzzle of animal migration\n\nEach autumn, the Arctic tern leaves its breeding grounds near the North Pole and flies to Antarctica, a round trip that can exceed 70,000 kilometers. How such animals navigate across featureless oceans has long puzzled biologists. Early researchers assumed that migratory birds relied primarily on visual landmarks, but this explanation could not account for birds that cross open water or fly at night.\n\nLater experiments revealed that many species draw on several sources of information. Some birds orient themselves by the position of the sun, compensating for its movement across the sky with an internal clock. Others navigate by the stars; in a classic planetarium study, young buntings raised under an artificial sky learned to treat whatever point the stars rotated around as north. Most intriguingly, a number of species appear to sense Earth's magnetic field. Although the precise mechanism remains contested, one leading hypothesis proposes that light-sensitive proteins in the birds' eyes are affected by magnetism, allowing the birds to \"see\" the field as a pattern overlaid on their vision.\n\nThe redundancy of these systems is likely no accident. Cloud cover can obscure both sun and stars, and local magnetic anomalies can distort compass readings. By cross-checking one cue against another, migrating animals reduce the risk of catastrophic errors. Nevertheless, these systems are not infallible: young birds on their first migration are far more likely to go astray than experienced adults, suggesting that learning refines what instinct provides."
+  },
+  {
+   "code": "TFP-R5",
+   "exam_type": "toefl",
+   "skill": "reading",
+   "title": "Build a Sentence",
+   "status": "published",
+   "passage": "# Build a Sentence\n\nPilih urutan kata yang membentuk kalimat bahasa Inggris yang benar dan menjawab percakapan."
+  },
+  {
+   "code": "TFP-L1",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen and Choose a Response",
+   "status": "published",
+   "transcript": "NARRATOR: Listen and Choose a Response. You will hear a short question or statement. Choose the best response. Number 1.\nMAN: You haven't seen my lab notebook anywhere, have you?\nNARRATOR: Number 2.\nWOMAN: I was hoping to get some feedback on my draft before Friday, if that's not too much trouble.\nNARRATOR: Number 3.\nMAN: Isn't the seminar supposed to start at two?\nNARRATOR: Number 4.\nWOMAN: I'm thinking of dropping statistics. It's taking up all my time.\nNARRATOR: Number 5.\nMAN: The committee still hasn't made up its mind about the funding."
+  },
+  {
+   "code": "TFP-L2",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to a Conversation",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to a conversation between a student and a professor.\nWOMAN: Professor Adeyemi, do you have a minute? It's about my research proposal.\nMAN: Of course, Lina. I read it last night. The question is interesting, but I'm a little worried about the scope.\nWOMAN: You think it's too broad?\nMAN: Well, you're proposing to survey water use in every district of the city. With one semester and no assistants, that's ambitious, to say the least.\nWOMAN: I wanted the data to be representative.\nMAN: That's a good instinct. But a smaller, well-designed sample can be just as representative as a huge one, if you choose it carefully. What if you focused on three districts with very different income levels?\nWOMAN: Then I could compare them, which would actually make the analysis more interesting.\nMAN: Exactly. And you'd have time to interview residents, not just collect numbers. Your proposal mentions interviews, but there's no time for them in your current plan.\nWOMAN: That's true. I suppose I'd assumed I could squeeze them in at the end.\nMAN: People always do. Revise the timeline and send it to me by next Wednesday."
+  },
+  {
+   "code": "TFP-L3",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to an Announcement",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to an announcement at the beginning of a lecture.\nWOMAN: Before we begin, a few changes to the course. First, the midterm will no longer be held in this room; it's moving to the Hall of Sciences, room 300, because we need more space. The date and time are unchanged. Second, several of you asked whether the practice problems count toward your grade. They don't, but the questions on the midterm will be closely modeled on them, so I'd strongly encourage you to work through them. Finally, my office hours this week are cancelled, as I'll be at a conference, but my teaching assistant will hold extra hours on Thursday afternoon instead."
+  },
+  {
+   "code": "TFP-L4",
+   "exam_type": "toefl",
+   "skill": "listening",
+   "title": "Listen to an Academic Talk",
+   "status": "published",
+   "transcript": "NARRATOR: Listen to part of a lecture in an economics class.\nMAN: Let's turn to something that puzzled economists for a long time: why do some people refuse free money? There's a well-known experiment called the ultimatum game. Two players are given, say, one hundred dollars to split. The first player proposes a division, and the second player can either accept it, in which case both get paid, or reject it, in which case neither gets anything.\nMAN: Now, if people were purely rational in the narrow economic sense, the second player should accept any offer above zero. Even one dollar is better than nothing, right? But that's not what happens. In study after study, offers below about twenty or thirty percent are frequently rejected.\nMAN: So why would someone give up money? The most common explanation is fairness. People are willing to pay a cost to punish behavior they see as unfair. And interestingly, the first players seem to anticipate this; most of them offer something close to an even split.\nMAN: Now, I don't want to overstate the case. The size of the offers people accept varies quite a bit across cultures, and when the stakes are very high, people become more willing to accept low offers. So fairness matters, but it's weighed against other things."
+  },
+  {
+   "code": "TFP-W",
+   "exam_type": "toefl",
+   "skill": "writing",
+   "title": "Writing",
+   "status": "published"
+  },
+  {
+   "code": "TFP-S",
+   "exam_type": "toefl",
+   "skill": "speaking",
+   "title": "Speaking",
+   "status": "published"
+  }
+ ],
+ "questions": [
+  {
+   "id": "TFP-R01",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (1): sup____",
+   "pembahasan": "\"they support roughly a quarter of all marine species\": subjek jamak \"they\", jadi support. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "support",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R02",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (2): rema______",
+   "pembahasan": "\"This remarkable diversity\": kata sifat sebelum kata benda. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "remarkable",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R03",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (3): li__",
+   "pembahasan": "\"algae that live inside\": algae jamak, jadi live. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "live",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R04",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (4): prov___",
+   "pembahasan": "\"provide the coral with sugars\": pola provide somebody with something. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "provide",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R05",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (5): off___",
+   "pembahasan": "\"the coral offers\": subjek tunggal \"the coral\", jadi -s. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "offers",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R06",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (6): sli_____",
+   "pembahasan": "Menerangkan \"above normal\", jadi adverb: slightly (sedikit). Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "slightly",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R07",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (7): bre__",
+   "pembahasan": "\"break down\" = rusak/runtuh. Setelah modal \"can\" pakai bentuk dasar. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "break",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R08",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (8): exp__",
+   "pembahasan": "\"expel the algae\" = mengeluarkan alga. Huruf yang hilang hanya 2. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "expel",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R09",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (9): imme_______",
+   "pembahasan": "\"not immediately dead\" = tidak langsung mati. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "immediately",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R10",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "teks_isian",
+   "pertanyaan": "Complete the word (10): vul_______",
+   "pembahasan": "\"far more vulnerable to disease\" = jauh lebih rentan. Tip: jumlah garis bawah = jumlah huruf yang hilang.",
+   "status": "published",
+   "kunci": "vulnerable",
+   "unit": "TFP-R1",
+   "batas_kata": 1,
+   "tipe": "Complete the Words"
+  },
+  {
+   "id": "TFP-R11",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the main purpose of the email?",
+   "pembahasan": "Inti email: keputusan teaching assistantship mundur ke 30 April, plus opsi perpanjangan batas penerimaan. Keputusan admisi justru \"not affected\".",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "To announce that admission decisions will be late",
+    "To explain why the budget was not approved",
+    "To ask applicants to report their external scholarships",
+    "To inform applicants of a delay in funding decisions and a related option"
+   ],
+   "unit": "TFP-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFP-R12",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What can be inferred about an applicant who is admitted and wants to wait for the funding decision?",
+   "pembahasan": "Keputusan dana keluar 30 April, lewat dari batas penerimaan normal 15 April. Jadi pelamar perlu minta perpanjangan sebelum 10 April. Perpanjangan tidak otomatis.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "The applicant must accept the offer by 15 April.",
+    "The applicant will automatically receive an extension.",
+    "The applicant should request an extension by 10 April.",
+    "The applicant should report external scholarships immediately."
+   ],
+   "unit": "TFP-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFP-R13",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"owing\" in the first paragraph is closest in meaning to",
+   "pembahasan": "\"Owing to a delay\" = karena ada penundaan. Sinonim: due to.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "despite",
+    "due",
+    "prior",
+    "contrary"
+   ],
+   "unit": "TFP-R2",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFP-R14",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A user has two future bookings and tries to make a third. What will happen?",
+   "pembahasan": "\"no more than two future bookings... Additional bookings will be cancelled automatically.\" Waiting list hanya untuk slot yang tidak dipakai.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The third booking will be cancelled automatically.",
+    "The third booking will be placed on the waiting list.",
+    "The user will lose booking privileges.",
+    "The user must attend another training session."
+   ],
+   "unit": "TFP-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFP-R15",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A user arrives 20 minutes after the start of a booking. According to the policy, what is most likely true?",
+   "pembahasan": "Lewat 15 menit, slot dilepas ke waiting list. Kehilangan hak hanya setelah tiga kali tidak hadir dalam satu semester.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "The user can still use the full booking.",
+    "The user must rebook at least 15 minutes in advance.",
+    "The user will immediately lose privileges for the semester.",
+    "The booking may have been released to someone on the waiting list."
+   ],
+   "unit": "TFP-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFP-R16",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Which user is NOT allowed to make a booking under the policy?",
+   "pembahasan": "\"Training is required before a first booking.\" Pengguna yang belum ikut pelatihan tidak boleh memesan.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "A trained user booking 3 days ahead",
+    "A trained user with one future booking",
+    "A new user who has not attended training",
+    "A trained user who missed one booking this semester"
+   ],
+   "unit": "TFP-R3",
+   "tipe": "Daily Life"
+  },
+  {
+   "id": "TFP-R17",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 17,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why does the author mention birds that \"cross open water or fly at night\" in paragraph 1?",
+   "pembahasan": "Contoh ini menunjukkan kelemahan teori landmark: di laut terbuka dan malam hari tidak ada landmark yang terlihat.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "To show that migration is dangerous",
+    "To explain why the landmark explanation was insufficient",
+    "To argue that birds prefer to migrate at night",
+    "To describe the route of the Arctic tern"
+   ],
+   "unit": "TFP-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFP-R18",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 18,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the planetarium study suggest about young buntings?",
+   "pembahasan": "\"learned to treat whatever point the stars rotated around as north\": arah utara dipelajari dari pusat rotasi bintang, bukan bawaan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "They learn to identify north from the point around which the stars rotate.",
+    "They are born knowing the exact position of the North Star.",
+    "They cannot navigate without seeing the sun.",
+    "They prefer artificial skies to natural ones."
+   ],
+   "unit": "TFP-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFP-R19",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 19,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "The word \"contested\" in paragraph 2 is closest in meaning to",
+   "pembahasan": "\"the precise mechanism remains contested\" = masih diperdebatkan (disputed).",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "measured",
+    "confirmed",
+    "ignored",
+    "disputed"
+   ],
+   "unit": "TFP-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFP-R20",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 20,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to paragraph 3, why do migrating animals use several navigation systems?",
+   "pembahasan": "\"By cross-checking one cue against another, migrating animals reduce the risk of catastrophic errors.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Because each system works only during certain seasons",
+    "Because young birds cannot sense magnetic fields",
+    "To reduce the chance of serious errors when one cue is unreliable",
+    "To travel faster than they could with one system"
+   ],
+   "unit": "TFP-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFP-R21",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 21,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What can be inferred from the final sentence of the passage?",
+   "pembahasan": "\"learning refines what instinct provides\": burung muda lebih sering tersesat, jadi pengalaman memperbaiki kemampuan navigasi. Pilihan A bertentangan dengan kalimat itu.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Instinct alone fully explains successful migration.",
+    "Experience improves birds' navigation abilities.",
+    "Adult birds no longer use magnetic cues.",
+    "Young birds migrate along different routes on purpose."
+   ],
+   "unit": "TFP-R4",
+   "tipe": "Academic Passage"
+  },
+  {
+   "id": "TFP-R22",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 22,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Have you decided on your thesis topic?\nB: ________ (yet / not / I / decided / haven't / but / narrowed it down / I've)",
+   "pembahasan": "\"Not yet\" adalah jawaban singkat yang wajar, lalu klausa present perfect: I've narrowed it down.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Not yet, but I've narrowed it down.",
+    "Yet not, but I've narrowed it down.",
+    "Not yet, but narrowed it down I've.",
+    "I've not yet, but narrowed it down."
+   ],
+   "unit": "TFP-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFP-R23",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 23,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Why didn't the experiment work?\nB: ________ (had / if / we / the samples / stored / properly)...",
+   "pembahasan": "Conditional tipe 3: If + had + V3, would have + V3.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "If we had the samples stored properly, it would worked.",
+    "If we stored had the samples properly, it would have worked.",
+    "If had we stored the samples properly, it would have worked.",
+    "If we had stored the samples properly, it would have worked."
+   ],
+   "unit": "TFP-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFP-R24",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 24,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Could you tell me what the professor said about the exam?\nB: ________ (said / she / would / that / it / be / postponed)",
+   "pembahasan": "Reported speech: said that + subjek + would + be + V3 (pasif).",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "She said it that would be postponed.",
+    "She said that would it be postponed.",
+    "She said that it would be postponed.",
+    "She that said it would be postponed."
+   ],
+   "unit": "TFP-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFP-R25",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 25,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: Is the new policy popular?\nB: ________ (hardly / anyone / it / supports)",
+   "pembahasan": "\"Hardly anyone\" = hampir tidak ada orang, diikuti kata kerja tunggal: supports it.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Anyone hardly supports it.",
+    "Hardly anyone supports it.",
+    "It hardly anyone supports.",
+    "Hardly supports anyone it."
+   ],
+   "unit": "TFP-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFP-R26",
+   "exam_type": "toefl",
+   "subtes": "reading",
+   "nomor": 26,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "A: What surprised you most about the results?\nB: ________ (was / what / how / surprised me / small / the effect / was)",
+   "pembahasan": "Kalimat cleft: What surprised me + was + klausa. Di dalam klausa \"how\" urutannya pernyataan: how small the effect was.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "What surprised me was how small the effect was.",
+    "What surprised me was how was the effect small.",
+    "What was surprised me how small the effect was.",
+    "How small surprised me what the effect was."
+   ],
+   "unit": "TFP-R5",
+   "tipe": "Build a Sentence"
+  },
+  {
+   "id": "TFP-L01",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 1: Choose the best response.",
+   "pembahasan": "Pertanyaan bentuk tag (\"haven't... have you?\") artinya mencari barang. Respons membantu: menyarankan tempat untuk dicek.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "Yes, I finished it last night.",
+    "I prefer writing on my laptop.",
+    "No, I've never been to the lab.",
+    "Did you check the shelf by the window?"
+   ],
+   "unit": "TFP-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFP-L02",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 2: Choose the best response.",
+   "pembahasan": "Permintaan sopan untuk masukan sebelum Jumat. Respons yang tepat menyanggupi dengan syarat waktu.",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "I didn't have any trouble with it.",
+    "Friday is the deadline for everyone.",
+    "Sure, send it to me by Wednesday and I'll take a look.",
+    "Yes, I got your feedback."
+   ],
+   "unit": "TFP-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFP-L03",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 3,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 3: Choose the best response.",
+   "pembahasan": "\"Isn't ... supposed to\" menunjukkan pembicara mengira jadwalnya jam dua. Respons yang wajar menjelaskan perubahan jadwal.",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Yes, I'm supposed to.",
+    "It was moved to three, didn't you get the email?",
+    "Two seminars, I think.",
+    "It started on time last week."
+   ],
+   "unit": "TFP-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFP-L04",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 4,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 4: Choose the best response.",
+   "pembahasan": "Pembicara ragu ingin berhenti karena berat. Respons wajar memberi alternatif sebelum memutuskan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "Have you thought about getting a tutor first?",
+    "Statistics is my favorite subject.",
+    "I dropped my phone yesterday.",
+    "It takes about an hour to get there."
+   ],
+   "unit": "TFP-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFP-L05",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 5,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Number 5: Choose the best response.",
+   "pembahasan": "\"Hasn't made up its mind\" = belum memutuskan. Implikasinya proyek belum pasti. Pilihan B bertentangan.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "I'll make up my mind tomorrow.",
+    "Yes, they made it last week.",
+    "The committee has five members.",
+    "So we still don't know if the project can go ahead."
+   ],
+   "unit": "TFP-L1",
+   "tipe": "Choose a Response"
+  },
+  {
+   "id": "TFP-L06",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 6,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the professor's main concern about the proposal?",
+   "pembahasan": "\"I'm a little worried about the scope... that's ambitious, to say the least.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "The research question is not interesting.",
+    "The student has chosen the wrong districts.",
+    "The project is too large for the time available.",
+    "The student does not want to conduct interviews."
+   ],
+   "unit": "TFP-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TFP-L07",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 7,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the professor imply about sample size?",
+   "pembahasan": "\"a smaller, well-designed sample can be just as representative as a huge one, if you choose it carefully.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "Larger samples are always more representative.",
+    "A carefully chosen small sample can be representative.",
+    "Samples should include every district.",
+    "Sample size is not important in research."
+   ],
+   "unit": "TFP-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TFP-L08",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 8,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why does the student think focusing on three districts is a good idea?",
+   "pembahasan": "\"Then I could compare them, which would actually make the analysis more interesting.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "It would allow her to compare districts with different income levels.",
+    "It would let her finish before the semester ends.",
+    "It would mean she no longer needs interviews.",
+    "It was what she had planned originally."
+   ],
+   "unit": "TFP-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TFP-L09",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 9,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the professor mean when he says, \"People always do\"?",
+   "pembahasan": "Ia menanggapi \"I'd assumed I could squeeze them in at the end\". Artinya banyak orang mengira bisa menyelipkan pekerjaan di akhir, dan itu kesalahan umum.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "People always prefer numbers to interviews.",
+    "Most students forget to include interviews.",
+    "Students usually send their work late.",
+    "Many students assume they can fit extra tasks in at the end."
+   ],
+   "unit": "TFP-L2",
+   "tipe": "Conversation"
+  },
+  {
+   "id": "TFP-L10",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 10,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What change is announced about the midterm?",
+   "pembahasan": "\"it's moving to the Hall of Sciences, room 300... The date and time are unchanged.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Its date",
+    "Its length",
+    "Its location",
+    "Its format"
+   ],
+   "unit": "TFP-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TFP-L11",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 11,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "Why does the instructor encourage students to do the practice problems?",
+   "pembahasan": "\"They don't [count]... but the questions on the midterm will be closely modeled on them.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "They count toward the final grade.",
+    "The midterm questions will be similar to them.",
+    "They will be collected on Thursday.",
+    "They replace the office hours."
+   ],
+   "unit": "TFP-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TFP-L12",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 12,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What will happen on Thursday afternoon?",
+   "pembahasan": "\"my teaching assistant will hold extra hours on Thursday afternoon instead.\"",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "The teaching assistant will hold extra office hours.",
+    "The instructor will attend a conference.",
+    "The midterm will take place.",
+    "Students will submit practice problems."
+   ],
+   "unit": "TFP-L3",
+   "tipe": "Announcement"
+  },
+  {
+   "id": "TFP-L13",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 13,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the lecture mainly about?",
+   "pembahasan": "Pembukaannya: \"why do some people refuse free money?\" Seluruh kuliah membahas alasan menolak tawaran.",
+   "status": "published",
+   "kunci": "D",
+   "pilihan": [
+    "How to win the ultimatum game",
+    "Why economists prefer rational models",
+    "How cultures differ in the way they share money",
+    "Why people sometimes reject offers that would benefit them"
+   ],
+   "unit": "TFP-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TFP-L14",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 14,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "According to the professor, what would a purely rational second player do?",
+   "pembahasan": "\"the second player should accept any offer above zero. Even one dollar is better than nothing.\"",
+   "status": "published",
+   "kunci": "C",
+   "pilihan": [
+    "Reject any offer below fifty percent",
+    "Offer an even split",
+    "Accept any offer greater than zero",
+    "Refuse to play the game"
+   ],
+   "unit": "TFP-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TFP-L15",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 15,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What does the professor suggest about the first players?",
+   "pembahasan": "\"the first players seem to anticipate this; most of them offer something close to an even split.\"",
+   "status": "published",
+   "kunci": "B",
+   "pilihan": [
+    "They usually make very low offers.",
+    "They seem to expect that unfair offers will be rejected.",
+    "They do not understand the rules.",
+    "They are not affected by fairness."
+   ],
+   "unit": "TFP-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TFP-L16",
+   "exam_type": "toefl",
+   "subtes": "listening",
+   "nomor": 16,
+   "level": 3,
+   "tipe_ui": "pilihan_tunggal",
+   "pertanyaan": "What is the professor's attitude toward the fairness explanation?",
+   "pembahasan": "\"I don't want to overstate the case... So fairness matters, but it's weighed against other things.\" Sikap: menerima dengan batasan.",
+   "status": "published",
+   "kunci": "A",
+   "pilihan": [
+    "He accepts it but notes that other factors also matter.",
+    "He rejects it completely.",
+    "He believes it applies only to high stakes.",
+    "He thinks it explains all economic behavior."
+   ],
+   "unit": "TFP-L4",
+   "tipe": "Academic Talk"
+  },
+  {
+   "id": "TFP-W1",
+   "exam_type": "toefl",
+   "subtes": "writing",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "Write an Email (about 7 minutes)\n\nYou are a member of a student research group. The group leader, Dr. Haddad, has asked everyone to present their findings at a conference next month. However, your data collection was delayed because the lab equipment you needed was broken for two weeks.\n\nWrite an email to Dr. Haddad. In your email:\n- explain what happened and how it affected your work\n- describe what you have completed so far\n- propose a realistic plan for the presentation",
+   "pembahasan": "Level Pro: penilai mencari ketepatan nada formal, rincian spesifik (angka, tanggal), dan usulan yang realistis, bukan sekadar permintaan maaf. Targetkan 130-170 kata.",
+   "status": "published",
+   "unit": "TFP-W",
+   "part": 1,
+   "minimal_kata": 100,
+   "rubrik": "writing_v1",
+   "kerangka": [
+    "Salam formal: \"Dear Dr. Haddad,\"",
+    "Jelaskan penyebab (alat rusak dua minggu) dan dampaknya secara spesifik.",
+    "Sebut yang sudah selesai (misalnya 60% data, analisis awal).",
+    "Usul rencana konkret: presentasi hasil awal + metode, atau jadwal pengumpulan data yang baru.",
+    "Penutup sopan yang menawarkan diskusi lanjutan."
+   ]
+  },
+  {
+   "id": "TFP-W2",
+   "exam_type": "toefl",
+   "subtes": "writing",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "teks_panjang",
+   "pertanyaan": "Write for an Academic Discussion (about 10 minutes)\n\nProfessor: Some economists argue that cities should charge drivers a fee to enter the city center during busy hours, as London and Singapore have done. Supporters say this reduces traffic and pollution. Critics say it is unfair to people with lower incomes. Should more cities adopt congestion charges? Why or why not?\n\nAisha: I support it. The money can be used to improve public transport, which helps everyone, including people with lower incomes.\n\nMarco: I'm not convinced. Many workers have no choice but to drive, because public transport doesn't reach where they live. A fee would hit them hardest.\n\nWrite a response that contributes to the discussion. Write at least 100 words.",
+   "pembahasan": "Nilai tertinggi untuk respons yang menambah sudut baru, menanggapi kedua teman secara adil, dan memakai kosakata akademik secara tepat.",
+   "status": "published",
+   "unit": "TFP-W",
+   "part": 2,
+   "minimal_kata": 100,
+   "rubrik": "writing_v1",
+   "kerangka": [
+    "Posisi bernuansa di kalimat pertama (setuju dengan syarat, atau menolak dengan alasan).",
+    "Tanggapi argumen paling kuat lawan: \"Marco raises a valid concern, but ...\"",
+    "Ide baru yang belum disebut: misalnya tarif berbeda sesuai pendapatan, atau masa transisi sambil memperluas transportasi umum.",
+    "Contoh nyata atau logika sebab-akibat yang jelas.",
+    "Kalimat penutup yang menegaskan posisimu."
+   ]
+  },
+  {
+   "id": "TFP-S1",
+   "exam_type": "toefl",
+   "subtes": "speaking",
+   "nomor": 1,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Listen and Repeat · Ucapkan ulang setiap kalimat dengan jelas, satu per satu.",
+   "pembahasan": "Bagian ini menilai pelafalan dan ketepatan. Ucapkan setiap kata, jangan menambah atau menghilangkan kata, dan jaga intonasi alami.",
+   "status": "published",
+   "unit": "TFP-S",
+   "part": 1,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "Registration for next semester opens on Monday morning.",
+    "Laboratory safety glasses must be worn at all times.",
+    "The deadline for the scholarship application has been extended by one week.",
+    "Students who wish to change their schedule should consult their academic advisor first.",
+    "The results of the survey suggest that most participants preferred the online version of the course.",
+    "Although the experiment was repeated several times, the researchers were unable to reproduce the original findings."
+   ],
+   "waktu_bicara": 90
+  },
+  {
+   "id": "TFP-S2",
+   "exam_type": "toefl",
+   "subtes": "speaking",
+   "nomor": 2,
+   "level": 3,
+   "tipe_ui": "rekam_audio",
+   "pertanyaan": "Take an Interview · Jawab setiap pertanyaan sekitar 45 detik.",
+   "pembahasan": "Level Pro: jawab langsung, beri alasan yang berlapis (karena... selain itu...), contoh spesifik, lalu akui sisi lain sebelum menutup. Kelancaran dan variasi struktur kalimat menentukan band 5-6.",
+   "status": "published",
+   "unit": "TFP-S",
+   "part": 2,
+   "rubrik": "speaking_v1",
+   "daftar_pertanyaan": [
+    "Describe a decision you made that turned out differently than you expected. What did you learn from it?",
+    "Some people think universities should focus on preparing students for jobs. Others think they should focus on general knowledge. What is your view?",
+    "How has technology changed the way people in your country communicate? Is this change mostly positive?",
+    "If you could study any problem in the world for one year, what would you choose and why?"
+   ],
+   "waktu_bicara": 200
+  }
+ ],
+ "media": {
+  "units": {
+   "TFP-L1": {
+    "audio": "toefl-pro1-listening-1.mp3"
+   },
+   "TFP-L2": {
+    "audio": "toefl-pro1-listening-2.mp3"
+   },
+   "TFP-L3": {
+    "audio": "toefl-pro1-listening-3.mp3"
+   },
+   "TFP-L4": {
+    "audio": "toefl-pro1-listening-4.mp3"
+   }
+  },
+  "questions": {}
+ }
+}

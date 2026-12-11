@@ -72,6 +72,10 @@ class TryoutCatalogService implements TryoutCatalogServiceInterface
             return 'Try Out ini belum tersedia.';
         }
 
+        if (! $tryout->difficulty->isOpen()) {
+            return 'Paket Max segera hadir. Pantau terus ya.';
+        }
+
         if ($tryout->requires_pro && ! $this->entitlements->isPro($user)) {
             return 'Try Out ini khusus paket Pro.';
         }
@@ -115,6 +119,7 @@ class TryoutCatalogService implements TryoutCatalogServiceInterface
     {
         return $this->retakeCost() > 0
             && $tryout->status->isPublished()
+            && $tryout->difficulty->isOpen()
             && ! ($tryout->requires_pro && ! $this->entitlements->isPro($user))
             && $this->activeAttempt($user, $tryout) === null
             && $this->limitReached($user, $tryout);

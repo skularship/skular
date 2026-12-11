@@ -123,3 +123,17 @@ def balance(index, opts, key, why):
     pieces = why.split('"')
     why = '"'.join(piece if i % 2 else _re.sub(r'\b([A-E])\b', lambda m: old_to_new.get(m.group(1), m.group(1)), piece) for i, piece in enumerate(pieces))
     return new_opts, target, why
+
+
+def planned_audio(filename):
+    """Listening audio for the tier packages: never synthesized here.
+
+    The mp3 is produced outside the builder (Gemini TTS, see docs/listening-audio-brief.md) and copied to media/.
+    Returns the media entry; duration is filled only when the file already exists (sync_audio.py refreshes it).
+    The seeder keeps a new set as draft while any of its audio files is missing.
+    """
+    path = os.path.join(MEDIA, filename)
+    entry = {'audio': filename}
+    if os.path.isfile(path):
+        entry['duration'] = duration_of(path)
+    return entry
