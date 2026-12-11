@@ -941,6 +941,105 @@
     }
 }
 
+/* Papan peringkat (revisi 2026-12-10, upgraded 2026-12-11): a soft stage glow, medal rings around the avatars, 3D
+   coral blocks with a lighter top face, a slow shine on #1, and thin progress bars for ranks 4-10. */
+.sk-podium__stage::before {
+    content: '';
+    position: absolute;
+    inset: 0 8% -10px;
+    z-index: 0;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--color-brand-amber) 22%, transparent), transparent);
+    pointer-events: none;
+}
+
+.sk-podium__col {
+    position: relative;
+    z-index: 1;
+}
+
+.sk-podium__avatar {
+    padding: 3px;
+    background: var(--color-brand-line);
+    box-shadow: 0 4px 10px -4px color-mix(in oklab, var(--color-brand-ink) 30%, transparent);
+}
+
+.sk-podium__avatar--gold {
+    background: linear-gradient(135deg, var(--color-brand-amber), var(--color-brand-gold) 55%, var(--color-brand-orange));
+}
+
+.sk-podium__avatar--silver {
+    background: linear-gradient(135deg, var(--color-zinc-100), var(--color-zinc-300) 55%, var(--color-zinc-400));
+}
+
+.sk-podium__avatar--bronze {
+    background: linear-gradient(135deg, var(--color-brand-peach-soft), var(--color-coral) 60%, var(--color-coral-ink));
+}
+
+.sk-podium__avatar.is-me {
+    outline: 2px solid var(--color-brand-teal);
+    outline-offset: 2px;
+}
+
+.sk-podium__block {
+    background-color: var(--color-coral);
+    background-image: linear-gradient(180deg, color-mix(in oklab, var(--color-coral), white 14%) 0%, var(--color-coral) 45%, color-mix(in oklab, var(--color-coral), var(--color-coral-ink) 30%) 100%);
+    box-shadow: inset 0 3px 0 color-mix(in oklab, white 35%, transparent), inset 0 -4px 0 rgb(0 0 0 / 0.12);
+}
+
+.sk-podium__block.is-first::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, color-mix(in oklab, white 35%, transparent), transparent);
+    transform: translateX(-120%) skewX(-12deg);
+    pointer-events: none;
+}
+
+.sk-podium__floor {
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-coral) 30%, transparent) 15%, color-mix(in oklab, var(--color-coral) 30%, transparent) 85%, transparent);
+}
+
+.sk-podium__row::before {
+    content: '';
+    position: absolute;
+    inset: auto auto 0 0;
+    height: 3px;
+    width: var(--w, 0%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--color-coral) 55%, transparent), var(--color-brand-gold));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-podium__block.is-first::after {
+        animation: sk-podium-shine 4.5s ease-in-out 1.4s infinite;
+    }
+
+    .sk-podium__row::before {
+        animation: sk-podium-bar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        transform-origin: 0 50%;
+    }
+
+    .sk-podium__empty {
+        animation: sk-doodle-float 3.5s ease-in-out infinite;
+    }
+}
+
+@keyframes sk-podium-shine {
+    0%, 60% {
+        transform: translateX(-120%) skewX(-12deg);
+    }
+    100% {
+        transform: translateX(260%) skewX(-12deg);
+    }
+}
+
+@keyframes sk-podium-bar {
+    from {
+        transform: scaleX(0);
+    }
+}
+
 /* Papan peringkat (revisi 2026-12-10): the podium blocks rise from the floor (2, 3, then 1) and the crown pops. */
 @media (prefers-reduced-motion: no-preference) {
     .sk-podium__col {
@@ -3948,49 +4047,31 @@ details.sk-accordion[open] > *:not(summary) {
 
 /* 9. Realistic Volumetric Multi-Layer Clouds (smooth cubic fade top, bottom, and sides). */
 .sk-clouds--volumetric {
-    -webkit-mask-image:
-        linear-gradient(
-            to bottom,
-            transparent 0%,
-            rgb(0 0 0 / 0.3) 8%,
-            rgb(0 0 0 / 0.78) 18%,
-            black 30%,
-            black 72%,
-            rgb(0 0 0 / 0.78) 84%,
-            rgb(0 0 0 / 0.3) 93%,
-            transparent 100%
-        ),
-        linear-gradient(
-            to right,
-            transparent 0%,
-            rgb(0 0 0 / 0.55) 9%,
-            black 18%,
-            black 82%,
-            rgb(0 0 0 / 0.55) 91%,
-            transparent 100%
-        );
+    /* Revisi 2026-12-11 (Farhan "garis pemisah yang ga smooth"): the flat cloud undersides used to show as a line,
+       so the band fades out earlier at the bottom and wider at the sides. */
+    --sk-cloud-fade-y: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 0.3) 9%,
+        rgb(0 0 0 / 0.8) 20%,
+        black 30%,
+        black 56%,
+        rgb(0 0 0 / 0.62) 70%,
+        rgb(0 0 0 / 0.22) 84%,
+        transparent 96%
+    );
+    --sk-cloud-fade-x: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(0 0 0 / 0.5) 12%,
+        black 26%,
+        black 74%,
+        rgb(0 0 0 / 0.5) 88%,
+        transparent 100%
+    );
+    -webkit-mask-image: var(--sk-cloud-fade-y), var(--sk-cloud-fade-x);
     -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(
-            to bottom,
-            transparent 0%,
-            rgb(0 0 0 / 0.3) 8%,
-            rgb(0 0 0 / 0.78) 18%,
-            black 30%,
-            black 72%,
-            rgb(0 0 0 / 0.78) 84%,
-            rgb(0 0 0 / 0.3) 93%,
-            transparent 100%
-        ),
-        linear-gradient(
-            to right,
-            transparent 0%,
-            rgb(0 0 0 / 0.55) 9%,
-            black 18%,
-            black 82%,
-            rgb(0 0 0 / 0.55) 91%,
-            transparent 100%
-        );
+    mask-image: var(--sk-cloud-fade-y), var(--sk-cloud-fade-x);
     mask-composite: intersect;
 }
 
@@ -5146,13 +5227,23 @@ html[data-lite] .sk-prolock__fog > span {
     .sk-lane::before {
         content: '';
         position: absolute;
-        inset: 40px -120px 0;
+        /* Revisi 2026-12-11 (Farhan "kepotong, ada garis pemisah"): the glow box had visible edges because the
+           ellipses were still tinted where the box ends. Every edge now fades out through a mask, and the ellipses
+           sit well inside, so the glow melts into the page. */
+        inset: 0 -160px;
         z-index: -1;
-        border-radius: 48px;
         background:
-            radial-gradient(60% 30% at 20% 18%, color-mix(in oklab, var(--color-brand-amber) 16%, transparent), transparent 70%),
-            radial-gradient(50% 26% at 82% 46%, color-mix(in oklab, var(--color-brand-teal-light) 16%, transparent), transparent 70%),
-            radial-gradient(55% 24% at 26% 78%, color-mix(in oklab, var(--color-coral) 10%, transparent), transparent 70%);
+            radial-gradient(34% 22% at 34% 20%, color-mix(in oklab, var(--color-brand-amber) 18%, transparent), transparent),
+            radial-gradient(30% 20% at 68% 47%, color-mix(in oklab, var(--color-brand-teal-light) 16%, transparent), transparent),
+            radial-gradient(32% 20% at 36% 78%, color-mix(in oklab, var(--color-coral) 11%, transparent), transparent);
+        -webkit-mask-image:
+            linear-gradient(to bottom, transparent, black 10%, black 90%, transparent),
+            linear-gradient(to right, transparent, black 22%, black 78%, transparent);
+        -webkit-mask-composite: source-in;
+        mask-image:
+            linear-gradient(to bottom, transparent, black 10%, black 90%, transparent),
+            linear-gradient(to right, transparent, black 22%, black 78%, transparent);
+        mask-composite: intersect;
         pointer-events: none;
     }
 }
@@ -5188,4 +5279,74 @@ html[data-lite] .sk-doodle {
     0%, 100% { transform: translateY(-2px) rotate(0); }
     25% { transform: translateY(-3px) rotate(-6deg); }
     60% { transform: translateY(-3px) rotate(5deg); }
+}
+
+/* Daftar card (revisi 2026-12-11): a breathing dot marks a scholarship whose registration is open now. Transform and
+   opacity only. */
+.sk-live-dot {
+    position: relative;
+}
+
+.sk-live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sk-live-dot::after {
+        animation: sk-live-dot 1.8s ease-out infinite;
+    }
+}
+
+html[data-lite] .sk-live-dot::after {
+    animation: none;
+}
+
+@keyframes sk-live-dot {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2.8);
+    }
+}
+
+/* Profil Diri ala Skular (revisi 2026-12-11): one A4 sheet; colours print as on screen, cards never split. */
+.sk-doc {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+@media print {
+    /* A named page, so other printable pages (Paket Daftar, Profil diri) keep their own margins. */
+    @page sk-doc {
+        size: A4;
+        margin: 12mm 0 14mm;
+    }
+
+    @page sk-doc:first {
+        margin-top: 0;
+    }
+
+    .sk-doc-wrap {
+        page: sk-doc;
+    }
+
+    .sk-doc-avoid {
+        break-inside: avoid;
+    }
+
+    .sk-doc h2 {
+        break-after: avoid;
+    }
+}
+
+.sk-profile-thumb {
+    box-shadow: 8px 10px 0 -2px var(--color-brand-amber-soft), 0 10px 24px -12px rgb(27 27 24 / 0.3);
 }
