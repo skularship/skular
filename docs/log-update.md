@@ -35,6 +35,15 @@ dengan goal Skular**.
 - [Insting Farhan] Audio Listening paket Easy/Pro (IELTS, TOEFL iBT) dibuat di luar lewat Antigravity + Gemini TTS dari `docs/listening-audio-brief.md` (status tiap file, tempo per tingkat, naskah persis + jawaban yang harus terdengar). Paket yang audionya belum lengkap tetap draf dan terbit sendiri setelah audio masuk; paket SAT dan TBS (tanpa Listening) langsung terbit
   - Goal/Value: kualitas latihan (suara natural, bukan robot) tanpa menahan paket lain
   - Ukur dengan: jumlah file berstatus BELUM ADA di brief
+- [Insting Farhan] **TOEFL ITP Easy 1 dan Pro 1** (format Level 1 lengkap: Listening 50, Structure and Written Expression 40, Reading 50, soal dan pembahasan baru). Tingkat Easy/Pro ITP tidak lagi "Segera hadir"; paketnya draf sampai 12 file audionya masuk (brief diperbarui, total 28 file BELUM ADA)
+  - Goal/Value: jalur utama (TOEFL ITP syarat banyak beasiswa dalam negeri) + retensi
+  - Ukur dengan: attempt ITP per tingkat setelah audio terbit
+- [Insting Farhan] **Skor antar tingkat disetarakan sementara (equating)**: jumlah benar subtes objektif paket Easy dikurangi 12% jumlah soal dan paket Pro/Max ditambah 8% sebelum tabel skor dibaca (`tryout.equating`, `TryoutScoringService::equatedRaw()`); raw score yang dilihat mentee tetap jumlah benar asli, Writing/Speaking tidak digeser. Angkanya perkiraan tim tanpa data, ganti setelah ada attempt nyata per tingkat
+  - Goal/Value: skor estimasi jujur (Easy tidak memberi skor tinggi palsu, Pro tidak menghukum)
+  - Ukur dengan: rata-rata persen benar Easy vs Medium vs Pro setelah minimal 30 mentee per tingkat
+- [Insting Farhan] Teks Reading IELTS Pro 1 diperpanjang ke panjang ujian asli (sekitar 860-930 kata per teks, sebelumnya 540-610); soal dan kunci tidak berubah
+  - Goal/Value: kualitas latihan (stamina membaca seperti ujian asli)
+  - Ukur dengan: persen soal Reading Pro yang tidak sempat dijawab
 
 ## V2.32.0 (2026-12-11)
 - [Insting Farhan] Profiling langsung tahu mentee menuju ke mana: setelah jenjang sekarang dan jenjang beasiswa yang dituju, langkah ketiga **Tempat studi**. Bila pindah jenjang (mis. SMA → S1), Skular bertanya negara tujuan lalu sekolah/kampus tujuan; bila jenjangnya sama, Skular bertanya negara tempat dia sekarang (otomatis Indonesia) lalu nama sekolah/kampusnya, kemudian langsung ke nilai rapor/IPK. Jawaban ini menggantikan pertanyaan preferensi lokasi beasiswa dan kampus. Nama kampus muncul sebagai saran saat mengetik (173 kampus Indonesia disusun tim, kampus 47 negara dari daftar terbuka Hipo); kampus terdaftar menentukan negeri/swasta sendiri; nama sekolah ditulis bebas. Kampus tujuan hanya dicek lunak (maksimal *Cocok*). Data beasiswa diaudit ulang terhadap kolom ini: 76 baris diisi negara tujuan/provinsi/kampus dari situs resmi (`audience.json`), 12 baris beasiswa luar negeri (9 program) yang salah tercatat "dalam negeri" (Fulbright, DAAD, GKS-G, TaiwanICDF, MEXT, Jardine, BAZNAS Timur Tengah, Rotary, IsDB) diperbaiki, dan LPDP tidak lagi hanya tampil untuk dalam negeri. Kebijakan Privasi 1.16 (persetujuan ulang)
