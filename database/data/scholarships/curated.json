@@ -16520,6 +16520,707 @@
                 }
             ],
             "qc": "Situs resmi tidak memuat jadwal pendaftaran, besaran dana, atau syarat terbaru (halaman syarat \"Coming Soon\"); panduan terakhir 2021."
+        },
+        {
+            "slug": "baznas-riset-sarjana",
+            "names": [
+                "Beasiswa Riset BAZNAS",
+                "Beasiswa Riset BAZNAS RI",
+                "Beasiswa Riset Tugas Akhir BAZNAS"
+            ],
+            "levels": [
+                "D4",
+                "S1"
+            ],
+            "confidence": "tinggi",
+            "distinct": [
+                "DIY",
+                "MAZAWA",
+                "Daerah"
+            ],
+            "fields": {
+                "institution": "BAZNAS RI",
+                "link": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan dana riset skripsi/tugas akhir Rp4.000.000 + mentoring dan workshop penulisan ilmiah.",
+                "key_benefits": [
+                    "Bantuan dana riset Rp4.000.000",
+                    "Mentoring penulisan riset dengan Pimpinan dan Tim Ahli BAZNAS RI",
+                    "Kesempatan paparan riset dan terbit di book chapter BAZNAS"
+                ],
+                "requirement_tags": [
+                    "proposal"
+                ],
+                "usual_open_month": 11,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "bantuan dana riset skripsi/tugas akhir",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan dana riset",
+                        "amount": 4000000,
+                        "amount_max": null,
+                        "unit": "total",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Unduh panduan dan format berkas",
+                    "needs": "Untuk mahasiswa yang sedang menyusun skripsi/tugas akhir dengan tema zakat (Kategori I). Panduan dan format berkas ada di tautan panduan resmi BAZNAS.",
+                    "example": null,
+                    "timing": "2026: 3-11 November pukul 23.59 WIB",
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir dan unggah berkas",
+                    "needs": "Lewat formulir Kategori I mahasiswa (mahasiswa S1 prodi Manajemen Zakat dan Wakaf memakai formulir MAZAWA).",
+                    "example": null,
+                    "timing": "2026: 3-11 November pukul 23.59 WIB",
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Panduan Beasiswa Riset BAZNAS 2026",
+                    "url": "https://bazn.as/PanduanBeasiswaRisetBAZNAS2026",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "BAZNAS: Telah dibuka Beasiswa Riset BAZNAS 2026",
+                    "url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "note": "Kategori, besaran, jadwal 3-11 November 2026."
+                }
+            ],
+            "qc": "Dicek dari pengumuman resmi BAZNAS 3 Nov 2026: Rp4.000.000 untuk D4/S1, pendaftaran 3-11 November 2026. Daftar berkas ada di panduan (tautan pendek bazn.as) yang belum terbaca."
+        },
+        {
+            "slug": "baznas-riset-magister",
+            "names": [
+                "Beasiswa Riset BAZNAS",
+                "Beasiswa Riset BAZNAS RI",
+                "Beasiswa Riset Tugas Akhir BAZNAS"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "distinct": [
+                "DIY",
+                "MAZAWA",
+                "Daerah"
+            ],
+            "fields": {
+                "institution": "BAZNAS RI",
+                "link": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan dana riset tesis Rp7.000.000 + mentoring dan workshop penulisan ilmiah.",
+                "key_benefits": [
+                    "Bantuan dana riset Rp7.000.000",
+                    "Mentoring penulisan riset dengan Pimpinan dan Tim Ahli BAZNAS RI",
+                    "Kesempatan paparan riset dan terbit di book chapter BAZNAS"
+                ],
+                "requirement_tags": [
+                    "proposal"
+                ],
+                "usual_open_month": 11,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "bantuan dana riset tesis",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan dana riset",
+                        "amount": 7000000,
+                        "amount_max": null,
+                        "unit": "total",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Unduh panduan dan format berkas",
+                    "needs": "Untuk mahasiswa yang sedang menyusun tesis dengan tema zakat (Kategori I). Panduan dan format berkas ada di tautan panduan resmi BAZNAS.",
+                    "example": null,
+                    "timing": "2026: 3-11 November pukul 23.59 WIB",
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir dan unggah berkas",
+                    "needs": "Lewat formulir Kategori I mahasiswa (mahasiswa S1 prodi Manajemen Zakat dan Wakaf memakai formulir MAZAWA).",
+                    "example": null,
+                    "timing": "2026: 3-11 November pukul 23.59 WIB",
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Panduan Beasiswa Riset BAZNAS 2026",
+                    "url": "https://bazn.as/PanduanBeasiswaRisetBAZNAS2026",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "BAZNAS: Telah dibuka Beasiswa Riset BAZNAS 2026",
+                    "url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "note": "Kategori, besaran, jadwal 3-11 November 2026."
+                }
+            ],
+            "qc": "Dicek dari pengumuman resmi BAZNAS 3 Nov 2026: Rp7.000.000 untuk S2, pendaftaran 3-11 November 2026. Daftar berkas ada di panduan (tautan pendek bazn.as) yang belum terbaca."
+        },
+        {
+            "slug": "baznas-riset-doktor",
+            "names": [
+                "Beasiswa Riset BAZNAS",
+                "Beasiswa Riset BAZNAS RI",
+                "Beasiswa Riset Tugas Akhir BAZNAS"
+            ],
+            "levels": [
+                "S3"
+            ],
+            "confidence": "tinggi",
+            "distinct": [
+                "DIY",
+                "MAZAWA",
+                "Daerah"
+            ],
+            "fields": {
+                "institution": "BAZNAS RI",
+                "link": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                "funding_type": "parsial",
+                "funding_summary": "Bantuan dana riset disertasi Rp10.000.000 + mentoring dan workshop penulisan ilmiah.",
+                "key_benefits": [
+                    "Bantuan dana riset Rp10.000.000",
+                    "Mentoring penulisan riset dengan Pimpinan dan Tim Ahli BAZNAS RI",
+                    "Kesempatan paparan riset dan terbit di book chapter BAZNAS"
+                ],
+                "requirement_tags": [
+                    "proposal"
+                ],
+                "usual_open_month": 11,
+                "scope": "dalam_negeri"
+            },
+            "funding": {
+                "basis": "bantuan dana riset disertasi",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Bantuan dana riset",
+                        "amount": 10000000,
+                        "amount_max": null,
+                        "unit": "total",
+                        "currency": "IDR",
+                        "note": null,
+                        "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Unduh panduan dan format berkas",
+                    "needs": "Untuk mahasiswa yang sedang menyusun disertasi dengan tema zakat (Kategori I). Panduan dan format berkas ada di tautan panduan resmi BAZNAS.",
+                    "example": null,
+                    "timing": "2026: 3-11 November pukul 23.59 WIB",
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Isi formulir dan unggah berkas",
+                    "needs": "Lewat formulir Kategori I mahasiswa (mahasiswa S1 prodi Manajemen Zakat dan Wakaf memakai formulir MAZAWA).",
+                    "example": null,
+                    "timing": "2026: 3-11 November pukul 23.59 WIB",
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman penerima",
+                    "needs": null,
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472"
+                }
+            ],
+            "documents": [],
+            "files": [
+                {
+                    "title": "Panduan Beasiswa Riset BAZNAS 2026",
+                    "url": "https://bazn.as/PanduanBeasiswaRisetBAZNAS2026",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "BAZNAS: Telah dibuka Beasiswa Riset BAZNAS 2026",
+                    "url": "https://baznas.go.id/pendistribusian-show/telah-dibuka-beasiswa-riset-baznas-tahun-2026/7472",
+                    "note": "Kategori, besaran, jadwal 3-11 November 2026."
+                }
+            ],
+            "qc": "Dicek dari pengumuman resmi BAZNAS 3 Nov 2026: Rp10.000.000 untuk S3, pendaftaran 3-11 November 2026. Daftar berkas ada di panduan (tautan pendek bazn.as) yang belum terbaca."
+        },
+        {
+            "slug": "humphrey-fellowship",
+            "names": [
+                "Hubert H. Humphrey Fellowship (AMINEF)",
+                "Hubert H. Humphrey Fellowship",
+                "Humphrey Fellowship",
+                "Hubert H. Humphrey Fellowship Program",
+                "Beasiswa Humphrey Fellowship"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "AMINEF (Fulbright Indonesia), didanai Departemen Luar Negeri AS",
+                "link": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                "minimum_value": 2.75,
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "Program non-gelar 10 bulan di AS: tunjangan bulanan, buku, kuliah bila perlu, tiket pulang-pergi.",
+                "key_benefits": [
+                    "Tunjangan hidup bulanan dan tunjangan buku",
+                    "Biaya kuliah bila diperlukan dan tiket pesawat pulang-pergi",
+                    "Dana kegiatan profesional (kunjungan lapangan, konferensi)"
+                ],
+                "requirement_tags": [
+                    "rekomendasi",
+                    "cv",
+                    "toefl_itp",
+                    "toefl_ibt",
+                    "ielts",
+                    "duolingo"
+                ],
+                "language_minimums": {
+                    "toefl_itp": 533,
+                    "toefl_ibt": 72,
+                    "ielts": 6.0,
+                    "duolingo": 115
+                },
+                "usual_open_month": 5,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "program non-gelar 10 bulan (Agustus-Juni)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan hidup",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "USD",
+                        "note": "Ditambah tunjangan buku dan perlengkapan.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "USD",
+                        "note": "Bila diperlukan.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Tiket pesawat pulang-pergi",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "USD",
+                        "note": "Termasuk ke program bahasa Inggris bila perlu, dan seminar di Washington, DC.",
+                        "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Isi aplikasi online",
+                    "needs": "Untuk profesional menengah (minimal 5 tahun kerja penuh waktu setelah S1 di sektor publik/nirlaba), sedang bekerja dengan dukungan atasan, IPK S1 minimal 2,75. Bidang: komunikasi & jurnalisme, hukum & tata kelola, kebijakan SDA, kebijakan publik & ekonomi, kebijakan kesehatan masyarakat, atau kebijakan teknologi. Jangan daftar langsung ke kampus AS.",
+                    "example": null,
+                    "timing": "Tenggat biasanya 15 Juli (bisa berubah)",
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Lampirkan 2 surat referensi dan skor bahasa Inggris",
+                    "needs": "Satu referensi dari atasan langsung, satu dari profesor/mentor di luar tempat kerjamu. Skor maksimal 2 tahun.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dan penempatan kampus",
+                    "needs": "Penerima ditempatkan berkelompok sesuai bidang di kampus AS yang ditunjuk IIE. Program Agustus/September sampai Juni.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Formulir aplikasi online",
+                    "detail": "Dalam bahasa Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "source_quote": "Completed application form"
+                },
+                {
+                    "name": "Skor TOEFL/IELTS/Duolingo (maks 2 tahun)",
+                    "detail": "Minimal TOEFL ITP 533, iBT 72, IELTS 6,0, atau Duolingo 115.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "source_quote": "Copy of most recent (less than two years old) TOEFL ITP/ iBT or IELTS or Duolingo score"
+                },
+                {
+                    "name": "Dua surat referensi",
+                    "detail": "Satu dari atasan langsung, satu dari profesor/mentor di luar tempat kerja.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "source_quote": "Two letters of reference"
+                },
+                {
+                    "name": "Transkrip dan ijazah terlegalisir + terjemahan Inggris",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "source_quote": "Legalized copy of academic transcript and diploma (in original language and English translation)"
+                },
+                {
+                    "name": "KTP atau paspor",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "source_quote": "Copy of a valid identity document (KTP or passport)"
+                },
+                {
+                    "name": "CV",
+                    "detail": "Dalam bahasa Inggris.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "source_quote": "Curriculum vitae"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Bidang studi Humphrey Fellowship (PDF)",
+                    "url": "https://www.aminef.or.id/c/uploads/2026/06/HHH-FOS-Flyer.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "AMINEF: Hubert H. Humphrey Fellowship",
+                    "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/fellowships/hubert-h-humphrey-fellowship-program-mid-career-professionals/",
+                    "note": "Syarat, berkas, manfaat, tenggat 15 Juli."
+                }
+            ],
+            "qc": "Program non-gelar (sertifikat), bukan S2; disimpan di baris S2 lama karena sasarannya lulusan S1 berpengalaman. Status di halaman AMINEF: pendaftaran sedang ditutup, tenggat biasanya 15 Juli."
+        },
+        {
+            "slug": "banach-nawa",
+            "names": [
+                "Stefan Banach NAWA Programme (Polandia)",
+                "Banach NAWA Programme",
+                "Prof. Stefan Banach Programme",
+                "Stefan Banach Scholarship Programme",
+                "Beasiswa Banach NAWA",
+                "Beasiswa Pemerintah Polandia (Banach)"
+            ],
+            "levels": [
+                "S2"
+            ],
+            "confidence": "tinggi",
+            "fields": {
+                "institution": "NAWA (Badan Pertukaran Akademik Polandia) dan Kemlu Polandia",
+                "link": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/documents-for-download",
+                "requires_language_test": true,
+                "funding_type": "penuh",
+                "funding_summary": "PLN2.500/bulan (maks 12 bulan per tahun), bebas biaya kuliah di kampus negeri, dan uang perjalanan sekali.",
+                "key_benefits": [
+                    "Tunjangan PLN2.500 per bulan",
+                    "Bebas biaya kuliah di universitas negeri dan kursus persiapan NAWA",
+                    "Uang perjalanan internasional sekali bayar"
+                ],
+                "requirement_tags": [
+                    "loa_conditional"
+                ],
+                "usual_open_month": 4,
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan selama masa studi S2 (maks 12 bulan/tahun)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": 2500,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "PLN",
+                        "note": "Maks 12 bulan per tahun akademik (5 bulan semester musim dingin, 7 bulan musim panas).",
+                        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Biaya kuliah",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": null,
+                        "currency": "PLN",
+                        "note": "Dibebaskan di universitas negeri; di kampus swasta diatur kampus.",
+                        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                        "confirmations": 1
+                    },
+                    {
+                        "label": "Uang perjalanan internasional",
+                        "amount": null,
+                        "amount_max": null,
+                        "unit": "sekali",
+                        "currency": "PLN",
+                        "note": "Dibayar bersama tunjangan pertama.",
+                        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar ke kampus Polandia pilihanmu",
+                    "needs": "Pilih prodi S2 di kampus yang punya perjanjian dengan NAWA, lalu ikut seleksi masuknya sendiri (NAWA tidak membantu penerimaan). Lulus S1 tahun 2024 atau sesudahnya (atau semester akhir), belum punya gelar S2, dan bahasa Inggris minimal B2 (atau Polandia B2, atau B1 untuk jalur kursus persiapan).",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "berkas",
+                    "title": "Isi aplikasi di sistem NAWA + video presentasi diri 3 menit",
+                    "needs": "Pilih kelompok negara 2 (Indonesia). Video menjelaskan tujuan, minat, dan alasan memilih bidang di Polandia. Kuota tiap kelompok bisa membuat pendaftaran ditutup lebih cepat.",
+                    "example": null,
+                    "timing": "2026: sampai 8 Mei pukul 15.00 waktu Warsawa",
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "after": false
+                },
+                {
+                    "kind": "lainnya",
+                    "title": "Penilaian formal dan substansi",
+                    "needs": "Nilai rata-rata S1 (0-70 poin, minimal 50), presentasi diri (0-30, minimal 20), rekomendasi perwakilan Polandia (0-10). Total minimal 70 poin.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf"
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman hasil",
+                    "needs": "Penerima menandatangani perjanjian beasiswa paling lambat 45 hari.",
+                    "example": null,
+                    "timing": "2026: paling lambat 31 Juli",
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf"
+                }
+            ],
+            "documents": [
+                {
+                    "name": "Paspor (halaman data diri)",
+                    "detail": null,
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "source_quote": "the passport2 page with the Applicant's personal data"
+                },
+                {
+                    "name": "Ijazah S1 + transkrip berisi rata-rata nilai",
+                    "detail": "Bila belum lulus: surat keterangan kampus berisi rata-rata nilai dan daftar mata kuliah (ada template).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "source_quote": "the first-cycle diploma obtained in one of the Programme countries, together with a"
+                },
+                {
+                    "name": "Bukti ikut seleksi masuk kampus Polandia",
+                    "detail": "Surat penerimaan (boleh bersyarat), LoA awal, bukti pendaftaran, atau balasan kampus.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "source_quote": "the document confirming participation in the admission for full-time second-cycle studies"
+                },
+                {
+                    "name": "Bukti kemampuan bahasa (B2)",
+                    "detail": "Sertifikat sesuai daftar Lampiran 4 (Inggris) atau Lampiran 3 (Polandia).",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "source_quote": "the document confirming knowledge of the language in which the Applicant plans to study"
+                },
+                {
+                    "name": "Video presentasi diri (3 menit)",
+                    "detail": "Tujuan, minat, alasan memilih bidang di Polandia, dan dampaknya untukmu.",
+                    "required": true,
+                    "example": null,
+                    "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "source_quote": "length of the recording – 3 minutes"
+                }
+            ],
+            "files": [
+                {
+                    "title": "Banach 2026 Call for Applications (PDF)",
+                    "url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "kind": "booklet"
+                },
+                {
+                    "title": "Daftar universitas mitra NAWA 2026 (PDF)",
+                    "url": "https://nawa.gov.pl/images/Banach/2026/Banach-NAWA---Att.-2.-List-of-universities-2026.pdf",
+                    "kind": "panduan"
+                },
+                {
+                    "title": "Daftar sertifikat bahasa Inggris yang diakui 2026 (PDF)",
+                    "url": "https://nawa.gov.pl/images/Banach/2026/Banach-NAWA---Att.-4-List-of-certificates-confirming-knowledge-of-English-language-2026.pdf",
+                    "kind": "panduan"
+                }
+            ],
+            "sources": [
+                {
+                    "label": "NAWA: Banach 2026 Call for Applications",
+                    "url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+                    "note": "Syarat, berkas, penilaian, PLN2.500/bulan, tenggat 8 Mei 2026."
+                }
+            ],
+            "qc": "Dicek dari pengumuman resmi NAWA 2026: Indonesia termasuk negara program (kelompok 2), lulus S1 >= 2024, B2, PLN2.500/bulan, tenggat 8 Mei 2026, hasil 31 Juli 2026. Call 2027 belum terbit."
+        },
+        {
+            "slug": "jasso-honors",
+            "names": [
+                "Beasiswa JASSO",
+                "JASSO Scholarship",
+                "Monbukagakusho Honors Scholarship for Privately Financed International Students",
+                "Beasiswa JASSO Honors"
+            ],
+            "levels": [
+                "S1",
+                "S2",
+                "S3"
+            ],
+            "confidence": "sedang",
+            "distinct": [
+                "MEXT",
+                "Research Student",
+                "Teacher Training",
+                "Embassy"
+            ],
+            "fields": {
+                "institution": "JASSO (Japan Student Services Organization)",
+                "link": "https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/",
+                "funding_type": "tunjangan",
+                "funding_summary": "¥48.000 per bulan untuk mahasiswa asing biaya sendiri di Jepang, biasanya 1 tahun (April-Maret).",
+                "key_benefits": [
+                    "Tunjangan ¥48.000 per bulan",
+                    "Untuk mahasiswa asing biaya sendiri yang sudah kuliah di Jepang",
+                    "Lulusan SMA bisa dapat reservasi lewat nilai EJU"
+                ],
+                "scope": "luar_negeri"
+            },
+            "funding": {
+                "basis": "per bulan, biasanya April-Maret (atau Oktober-Maret)",
+                "year": 2026,
+                "items": [
+                    {
+                        "label": "Tunjangan bulanan",
+                        "amount": 48000,
+                        "amount_max": null,
+                        "unit": "bulan",
+                        "currency": "JPY",
+                        "note": "Lembaga bahasa Jepang ¥30.000.",
+                        "source_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/",
+                        "confirmations": 1
+                    }
+                ]
+            },
+            "stages": [
+                {
+                    "kind": "berkas",
+                    "title": "Daftar lewat kampusmu di Jepang (atau reservasi lewat EJU)",
+                    "needs": "Sudah kuliah di Jepang sebagai mahasiswa reguler (status residence Student), IPK tahun lalu minimal 2,30, JLPT N2 / EJU Bahasa Jepang 200 / bahasa Inggris CEFR B2, kiriman uang rata-rata di bawah ¥90.000 per bulan. Calon mahasiswa S1 bisa memilih \"Apply for Reservation Program\" saat daftar EJU.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/",
+                    "after": false
+                },
+                {
+                    "kind": "kirim",
+                    "title": "Pengumuman dari JASSO lewat kampus",
+                    "needs": "Jumlah yang bisa direkomendasikan berbeda tiap kampus.",
+                    "example": null,
+                    "timing": null,
+                    "source_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/"
+                }
+            ],
+            "documents": [],
+            "files": [],
+            "sources": [
+                {
+                    "label": "Study in Japan (JASSO): JASSO Scholarships",
+                    "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/",
+                    "note": "Besaran, syarat, cara daftar."
+                }
+            ],
+            "qc": "Hanya untuk mahasiswa biaya sendiri yang sudah di Jepang (atau reservasi lewat EJU); bukan beasiswa penuh. Jadwal mengikuti kampus."
         }
     ]
 }

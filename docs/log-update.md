@@ -27,6 +27,11 @@ dengan goal Skular**.
 
 ---
 
+## V2.30.3 (2026-12-11)
+- [Insting Farhan] Tugas 2 batch C: 9 baris lama lagi berisi data dari sumber resmi: Beasiswa Riset BAZNAS D4/S1 Rp4 juta, S2 Rp7 juta, S3 Rp10 juta (daftar 3-11 November), Hubert H. Humphrey Fellowship (AMINEF, non-gelar 10 bulan, 6 berkas, skor bahasa minimal), Banach NAWA Polandia S2 (PLN2.500/bulan + bebas kuliah, call 2026), dan JASSO Honors S1/S2/S3 (¥48.000/bulan untuk mahasiswa biaya sendiri di Jepang). Tidak ada baris baru
+  - Goal/Value: moat data
+  - Ukur dengan: jumlah "Belum (Tugas 2)" di antrean CSV berikutnya
+
 ## V2.30.2 (2026-12-11)
 - [Insting Farhan] Tugas 2 batch B dari antrean CSV admin: 17 baris lama yang belum punya data kurasi kini berisi data dari sumber resmi: Van Deventer-Maas Indonesia D3/D4/S1 (Rp800.000/bulan, daftar 10 Feb-10 Mar, usia maks 27, IPK 3,00, 9 berkas), Beasiswa Unggulan S2 dan S3 (pedoman 2026: UKBI Unggul, esai 1.500-2.000 kata, rencana studi/proposal disertasi, hanya kampus dalam negeri), Beasiswa Perintis SMA (Learning Camp gratis + UKT dan uang saku PLP), ORBIT Hasri Ainun Habibie SMA/S1, NRC Fellowship 2027 S1/S2 (daftar 10 Des 2026-28 Feb 2027, nama yang benar ditambahkan), MOE Taiwan S2/S3 (NTD40.000/semester + NTD20.000/bulan), Indofood Riset Nugraha S1, dan MEXT Embassy Research Student S2/S3. Tidak ada baris baru
   - Goal/Value: moat data (mentee melihat syarat, berkas, tahapan, dan dana yang benar dari sumber resmi)
