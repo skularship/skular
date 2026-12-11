@@ -125,7 +125,7 @@ seleksi dalam negeri dan LPDP yang volumenya paling besar, dan bentuknya 100% pi
 5. **Audio Listening** set 1 dibuat dengan suara sintetis (espeak-ng + MBROLA) supaya bisa langsung dipakai; ganti
    dengan rekaman penutur asli sebelum promosi besar agar terasa seperti ujian asli.
 
-## 5. Audit soal Try Out dan tingkat paket (2026-12-11, V2.31.0)
+## 5. Audit soal Try Out dan tingkat paket (2026-12-11, V2.33.0)
 
 ### Temuan audit Set 1 (sekarang = tingkat Medium)
 
