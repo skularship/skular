@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\ContentStatus;
+use App\Enums\TryoutDifficulty;
 use App\Enums\TryoutExamType;
 use App\Enums\TryoutSkill;
 use App\Models\Tryout;
@@ -35,6 +36,7 @@ class TryoutFactory extends Factory
             'description' => 'Kerjakan empat subtes berurutan.',
             'status' => ContentStatus::Published,
             'is_trial' => false,
+            'difficulty' => TryoutDifficulty::Medium,
             'requires_pro' => false,
             'ordering' => 0,
         ];

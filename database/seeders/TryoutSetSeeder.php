@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Contracts\TryoutBankImportServiceInterface;
 use App\Enums\ContentStatus;
+use App\Enums\TryoutDifficulty;
 use App\Models\Tryout;
 use App\Models\TryoutQuestion;
 use App\Models\TryoutSection;
@@ -16,7 +17,8 @@ use RuntimeException;
 
 /**
  * Seeds the full Try Out sets written by the team (revisi 2026-12-06): IELTS Academic, TOEFL iBT (format 2026) and
- * the digital SAT, one JSON file each in database/data/tryout/*.json. Units and questions go through the normal bank
+ * the digital SAT, one JSON file each in database/data/tryout/*.json (revisi 2026-12-11: plus the Easy and Pro
+ * packages; `difficulty` in the tryout meta, default medium). Units and questions go through the normal bank
  * importer (upsert by code; a question with mentee answers is never changed), media (Listening audio, Writing Task 1
  * chart) is copied to the public disk, then the Try Out and its sections are upserted by code. Safe to run again:
  * `php artisan db:seed --class=TryoutSetSeeder`.
@@ -61,11 +63,11 @@ class TryoutSetSeeder extends Seeder
             throw new RuntimeException(basename($path).': '.implode(' | ', array_slice($errors, 0, 5)));
         }
 
-        $this->copyMedia((array) ($set['media'] ?? []));
+        $media_ready = $this->copyMedia((array) ($set['media'] ?? []));
 
         /** @var array<string, mixed> $meta */
         $meta = $set['tryout'];
-        // A new set is published right away; on a refresh the status the admin chose (for example draft) is kept.
+        // On a refresh the status the admin chose (for example draft) is kept; see the publish rule below.
         $tryout = Tryout::query()->firstOrNew(['code' => $meta['code']]);
         $tryout->fill([
             'exam_type' => $meta['exam_type'],
@@ -74,13 +76,17 @@ class TryoutSetSeeder extends Seeder
             'description' => $meta['description'] ?? null,
             'instructions' => $meta['instructions'] ?? null,
             'is_trial' => (bool) ($meta['is_trial'] ?? false),
+            'difficulty' => TryoutDifficulty::tryFrom((string) ($meta['difficulty'] ?? '')) ?? TryoutDifficulty::Medium,
             'requires_pro' => (bool) ($meta['requires_pro'] ?? false),
             'ordering' => (int) ($meta['ordering'] ?? 0),
         ]);
 
-        if (! $tryout->exists) {
-            $tryout->status = ContentStatus::Published;
-            $tryout->published_at = now();
+        // A set whose Listening audio is not in the repository yet stays a draft (the recordings are made outside,
+        // see docs/listening-audio-brief.md) and is published by the first sync after the audio arrives, as long
+        // as it was never published before (published_at null: an admin draft after publishing is respected).
+        if (! $tryout->exists || ($tryout->status === ContentStatus::Draft && $tryout->published_at === null)) {
+            $tryout->status = $media_ready ? ContentStatus::Published : ContentStatus::Draft;
+            $tryout->published_at = $media_ready ? now() : null;
         }
 
         $tryout->save();
@@ -117,12 +123,16 @@ class TryoutSetSeeder extends Seeder
     }
 
     /**
-     * Copy audio and images to the public disk and point the units/questions at them.
+     * Copy audio and images to the public disk and point the units/questions at them. A file that is not in the
+     * repository yet is skipped (the unit keeps what it had) and makes the set "not ready".
      *
      * @param  array<string, mixed>  $media
+     * @return bool Whether every referenced file exists.
      */
-    private function copyMedia(array $media): void
+    private function copyMedia(array $media): bool
     {
+        $ready = true;
+
         $disk = Storage::disk(TryoutUnit::MEDIA_DISK);
 
         foreach ((array) ($media['units'] ?? []) as $code => $files) {
@@ -130,6 +140,13 @@ class TryoutSetSeeder extends Seeder
 
             if (! $unit instanceof TryoutUnit) {
                 continue;
+            }
+
+            foreach (['audio', 'image'] as $kind) {
+                if (filled($files[$kind] ?? null) && ! $this->hasSource((string) $files[$kind])) {
+                    $ready = false;
+                    unset($files[$kind]);
+                }
             }
 
             if (filled($files['audio'] ?? null)) {
@@ -145,10 +162,26 @@ class TryoutSetSeeder extends Seeder
         }
 
         foreach ((array) ($media['questions'] ?? []) as $code => $files) {
+            if (filled($files['image'] ?? null) && ! $this->hasSource((string) $files['image'])) {
+                $ready = false;
+
+                continue;
+            }
+
             if (filled($files['image'] ?? null)) {
                 TryoutQuestion::query()->where('code', $code)->update(['prompt_image_path' => $this->put($disk, (string) $files['image'])]);
             }
         }
+
+        return $ready;
+    }
+
+    /**
+     * Whether a media file of a set is in the repository.
+     */
+    private function hasSource(string $file): bool
+    {
+        return is_file(base_path(self::DATA_DIR.'/media/'.$file));
     }
 
     /**

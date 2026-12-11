@@ -143,12 +143,14 @@ it('scores the Tes Bakat Skolastik 0-100 per subtest and 0-300 in total', functi
 it('syncs every set on deploy and keeps a set the admin turned back to draft', function (): void {
     $this->artisan('tryout:sync-sets')->assertSuccessful();
 
-    expect(Tryout::query()->published()->pluck('code')->sort()->values()->all())
-        ->toBe(['IELTS-SET1', 'ITP-SET1', 'SAT-SET1', 'TBS-SET1', 'TOEFL-SET1']);
+    // Tier packages with Listening (IELTS/TOEFL Easy and Pro) go live once their recordings are in the repository.
+    expect(Tryout::query()->published()->pluck('code')->all())
+        ->toContain('IELTS-SET1', 'ITP-SET1', 'SAT-SET1', 'TBS-SET1', 'TOEFL-SET1', 'SAT-EASY1', 'SAT-PRO1', 'TBS-EASY1', 'TBS-PRO1');
 
+    $published = Tryout::query()->published()->count();
     Tryout::query()->where('code', 'SAT-SET1')->update(['status' => ContentStatus::Draft->value]);
     $this->artisan('tryout:sync-sets')->assertSuccessful();
 
     expect(Tryout::query()->where('code', 'SAT-SET1')->value('status'))->toBe(ContentStatus::Draft)
-        ->and(Tryout::query()->published()->count())->toBe(4);
+        ->and(Tryout::query()->published()->count())->toBe($published - 1);
 });

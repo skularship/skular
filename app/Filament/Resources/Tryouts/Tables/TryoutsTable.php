@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Tryouts\Tables;
 
 use App\Enums\ContentStatus;
+use App\Enums\TryoutDifficulty;
 use App\Enums\TryoutExamType;
 use App\Filament\Actions\DuplicateTryoutAction;
 use App\Models\Tryout;
@@ -31,6 +32,7 @@ class TryoutsTable
             ->columns([
                 TextColumn::make('title')->label('Judul')->description(fn (Tryout $record): string => $record->code)->searchable()->wrap(),
                 TextColumn::make('exam_type')->label('Jenis')->formatStateUsing(fn (TryoutExamType $state): string => $state->getLabel())->badge(),
+                TextColumn::make('difficulty')->label('Tingkat')->formatStateUsing(fn (TryoutDifficulty $state): string => $state->getLabel())->badge(),
                 TextColumn::make('status')->label('Status')->badge(),
                 TextColumn::make('theory')
                     ->label('Teori')
@@ -43,6 +45,7 @@ class TryoutsTable
             ])
             ->filters([
                 SelectFilter::make('status')->label('Status')->options(ContentStatus::options()),
+                SelectFilter::make('difficulty')->label('Tingkat')->options(TryoutDifficulty::options()),
             ])
             ->recordActions([
                 EditAction::make(),

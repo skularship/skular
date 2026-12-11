@@ -15,6 +15,12 @@ return [
     // Exams offered to admins and mentees (revisi 2026-12-06: TOEFL iBT format 2026 and the digital SAT open).
     'enabled_exam_types' => ['ielts', 'toefl', 'sat', 'toefl_itp', 'tbs'],
 
+    // Difficulty tiers of the packages (revisi 2026-12-11, Farhan): Easy, Medium, Pro, Max. Max is shown as
+    // "Segera hadir" on every exam page and cannot be started until the team opens it (paket Max).
+    'difficulty' => [
+        'max_open' => (bool) env('TRYOUT_MAX_OPEN', false),
+    ],
+
     // D2: admins choose the number of options freely; A to D is ideal.
     'options' => ['recommended' => 4, 'min' => 2],
 

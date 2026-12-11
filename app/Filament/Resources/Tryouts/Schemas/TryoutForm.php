@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Tryouts\Schemas;
 
 use App\Enums\ContentStatus;
+use App\Enums\TryoutDifficulty;
 use App\Enums\TryoutExamType;
 use App\Models\Module;
 use App\Models\Tryout;
@@ -76,6 +77,12 @@ class TryoutForm
                             ->disabled()
                             ->dehydrated(fn (?Tryout $record): bool => $record === null)
                             ->helperText('Pakai tombol Terbitkan / Jadikan draf di halaman edit. Pool soal dicek dulu sebelum terbit.'),
+                        Select::make('difficulty')
+                            ->label('Tingkat')
+                            ->options(TryoutDifficulty::options())
+                            ->default(TryoutDifficulty::Medium->value)
+                            ->required()
+                            ->helperText('Easy, Medium, Pro, Max. Paket Max tampil "Segera hadir" dan belum bisa dimulai. Paket Pro biasanya juga Khusus Pro.'),
                         Toggle::make('is_trial')->label('Versi uji')->helperText('Menampilkan label "Versi uji" ke mentee.'),
                         Toggle::make('requires_pro')->label('Khusus Pro')->helperText('Hanya mentee Pro yang bisa mulai.'),
                         TextInput::make('ordering')->label('Urutan tampil')->numeric()->default(0),

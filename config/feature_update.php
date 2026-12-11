@@ -8,8 +8,8 @@
  * opens that menu, or until `until` (WIB) has passed.
  */
 return [
-    'key' => env('FEATURE_UPDATE_KEY', '2026-12-10-profiling-ulang'),
-    'nav' => 'pengaturan',
-    'title' => 'Baru: Profiling ulang, bisa langsung ke langkah yang mau diubah',
+    'key' => env('FEATURE_UPDATE_KEY', '2026-12-11-tryout-tingkat'),
+    'nav' => 'latihan',
+    'title' => 'Baru: Try Out tingkat Easy dan Pro, Max segera hadir',
     'until' => '2026-12-31',
 ];
